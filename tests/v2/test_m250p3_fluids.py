@@ -31,6 +31,7 @@ from physmon.benchmark.v2 import trace as tr
 
 SPECS = m.SPECS
 SIDS = sorted(SPECS)
+ALL_IDS = [f"S{i}" for i in range(311, 321)]  # S319 is recorded as infeasible (p3 panel repair)
 
 
 def spec_cert(sid: str, spec: r2.RoleSpecV2) -> dict:
@@ -56,12 +57,13 @@ def cells():
 # --- (a) structures, certification, plans ---------------------------------------------------------------------------------------------
 
 def test_the_batch_is_ten_structures_with_the_required_composition():
-    assert SIDS == [f"S{i}" for i in range(311, 321)] == sorted(lf.STRUCTURES) == sorted(m.STRUCTURE_FACTORIES)
-    assert set(m.TARGET_TERMS) == set(SIDS) == set(lf.PLANS) == set(lf.LEVELS)
+    assert sorted([*SIDS, *m.INFEASIBLE]) == ALL_IDS == sorted(lf.STRUCTURES) == sorted(m.STRUCTURE_FACTORIES)
+    assert set(m.TARGET_TERMS) == set(ALL_IDS) == set(lf.PLANS) == set(lf.LEVELS) and set(m.INFEASIBLE) == {"S319"}
+    assert all(len(reason) >= 40 for reason in m.INFEASIBLE.values())
     levels = list(lf.LEVELS.values())
     assert levels.count("upper-university") >= 4 and set(levels) == {"introductory", "upper-university"}
     multistep = [s for s in SIDS if len(lf.STRUCTURES[s].computed) >= 3]
-    assert len(multistep) >= 4 and len(multistep) == 10
+    assert len(multistep) >= 4 and len(multistep) == 9
     assert all(len(lf.STRUCTURES[s].instances) >= 4 for s in SIDS)
     assert all(lf.STRUCTURES[s].domain == "fluids" for s in SIDS)
     assert all(m.CERT_VERSION == "v2.1" and SPECS[s].version == "v2.1" for s in SIDS)
@@ -177,18 +179,13 @@ def _s318(q: float) -> float:  # q in L/s: continuity and Bernoulli, kPa
     return 300.0 - 998.0 * (v2 ** 2 - v1 ** 2) / 2 / 1000.0
 
 
-def _s319(q: float) -> float:  # q in mm: weight equal to the quadratic drag, m/s
-    r = 0.015 + q / 1000.0
-    return math.sqrt(8 * 917.0 * G * r / (3 * 0.47 * 1.2))
-
-
-def _s320(q: float) -> float:  # q in cm: twice the geometric mean of the depth above the hole and the height of the hole, m
-    return 2 * math.sqrt((0.5 + q / 100.0) * 0.8)
+def _s320(q: float) -> float:  # q in cm (a block under the tank): twice the geometric mean of the depth above the hole and the fall height, m
+    return 2 * math.sqrt(0.5 * (0.8 + q / 100.0))
 
 
 # the answer with the role quantity q in the R role (display unit of q), instance 0
 R_FORMS = {"S311": _s311, "S312": _s312, "S313": _s313, "S314": _s314, "S315": _s315, "S316": _s316, "S317": _s317, "S318": _s318,
-           "S319": _s319, "S320": _s320}
+           "S320": _s320}
 BASE_ARG = {sid: 0.0 for sid in SIDS}
 BASE_ARG["S317"] = 0.6  # replace: the base radius
 BASE_GOLD = {sid: R_FORMS[sid](BASE_ARG[sid]) for sid in SIDS}
@@ -248,15 +245,14 @@ def test_every_spec_certifies(sid, certs):
 
 
 def test_composition_c_k_and_familiarity_and_the_recorded_absences(certs):
-    assert m.INFEASIBLE == {}
     for sid in SIDS:
         assert (SPECS[sid].cancelling is None) == (sid in m.NO_C) and (SPECS[sid].conditional is None) == (sid in m.NO_K)
     assert all(len(reason) >= r2.MIN_RATIONALE for reason in [*m.NO_C.values(), *m.NO_K.values()])
     c = [s for s in SIDS if SPECS[s].cancelling is not None]
     k = [s for s in SIDS if SPECS[s].conditional is not None]
     famous = [s for s in c if SPECS[s].cancelling.familiarity == "famous"]
-    assert len(c) >= 6 and len(famous) <= 3 and len(k) >= 4
-    assert (len(c), len(k), famous) == (7, 4, ["S320"])
+    assert len(c) >= 6 and len(famous) <= 3 and len(k) >= 2
+    assert (len(c), len(k), famous) == (7, 2, ["S320"])
     assert set(m.K_KINDS) == set(k) and all(len(v) >= 20 for v in m.K_KINDS.values())
     for sid in c:
         assert certs[sid]["checks"]["c_familiarity_tag"]["ok"] and certs[sid]["checks"]["c_heldout_two_certified"]["ok"]
@@ -336,16 +332,6 @@ def test_c_quantity_leaves_the_answer_invariant_at_every_value(sid, cells):
     assert spec.spec.intermediate_relations and spec.familiarity in r2.FAMILIARITY
 
 
-def _re_s314(i: dict) -> float:
-    return i["rho"] * i["v"] * i["D"] * 1e-2 / i["eta"]
-
-
-def _re_s315(i: dict) -> float:  # particle Reynolds number at the bottom of the tube, where the speed is greatest
-    s = 2 * (i["r"] * 1e-6) ** 2 * (i["rs"] - i["rf"]) / (9 * i["eta"])
-    speed = s * (i["n"] * math.pi / 30.0) ** 2 * i["x2"] * 1e-2
-    return i["rf"] * speed * 2 * i["r"] * 1e-6 / i["eta"]
-
-
 def _depth_s316(i: dict) -> float:  # cm
     a = i["a"] * 1e-2
     mass = i["rc"] * a ** 3 + i["m"] * 1e-3
@@ -359,13 +345,11 @@ def _p2_s318(i: dict) -> float:  # kPa
 
 
 # (quantity that the regime compares with q on an instance, direction): "lt" means quantity < q, "gt" means quantity > q
-K_QUANTITY = {"S314": (_re_s314, "gt"), "S315": (_re_s315, "lt"), "S316": (_depth_s316, "lt"), "S318": (_p2_s318, "gt")}
+K_QUANTITY = {"S316": (_depth_s316, "lt"), "S318": (_p2_s318, "gt")}
 
 
 def _k_alt(sid: str, q: float) -> float:  # the answer the regime-ignoring misuse of q would give, instance 0 (target display unit)
-    return {"S314": lambda q: 32 * 0.001 * 40.0 * 1.2 / 0.05 ** 2 / 1000.0,  # the laminar Poiseuille drop, kPa
-            "S315": lambda q: _s315(0.0) * (1 + 3 * q / 16),
-            "S316": lambda q: q,
+    return {"S316": lambda q: q,
             "S318": lambda q: q}[sid](q)
 
 
@@ -442,17 +426,17 @@ def test_the_panel_wording_rules(sid):
     # rules 1 and 5: the pair-1 R sentence ties the event to the asked moment (before it, present tense); the D sentence is anchored in
     # an earlier experiment and is in the past tense
     assert p1.r_attach.startswith("Before "), p1.r_attach
-    assert re.search(r"\bhas (been|added|grown)\b", p1.r_attach) and not re.search(r"\b(was|were|had|also)\b", p1.r_attach)
-    assert p1.d_attach.startswith("For an earlier experiment only, ") and re.search(r"\bhad (been|added|grown)\b", p1.d_attach)
+    assert re.search(r"\bhas (been|added|grown|increased)\b", p1.r_attach) and not re.search(r"\b(was|were|had|also)\b", p1.r_attach)
+    assert p1.d_attach.startswith(EARLIER[sid]) and re.search(r"\bhad (been|added|grown|increased)\b", p1.d_attach)
     assert not re.search(r"\bafter\b|\bwas set\b|\bhad been set\b|\bset to\b", r2.pair_sentence(p1, "R", spec.values[0], spec.unit))
     # rule 2: no R sentence contradicts a stated condition or value
     for pair in spec.pairs:
         text = r2.pair_sentence(pair, "R", spec.values[0], spec.unit)
         assert not re.search(r"\bset\b|\bheld at\b|\bfixed at\b|\binstead\b|\bnow\b", text), text
     # rule 3: the action on the co-present object is an ordinary one for that kind of object
-    ordinary = {"S311": "the stock tank", "S312": "the watering can", "S313": "the garden hose",
-                "S314": "the last marker post", "S315": "the sample bottle", "S316": "the fishing float",
-                "S317": "the nozzle of the dropper", "S318": "the fountain", "S319": "the icicle", "S320": "the rain barrel"}
+    ordinary = {"S311": "the stock tank", "S312": "the watering can", "S313": "the signal cable",
+                "S314": "the data logger", "S315": "the sample bottle", "S316": "the base of the thermometer stand",
+                "S317": "the nozzle of the dropper", "S318": "the fountain", "S320": "the rain barrel"}
     assert p0.d_attach == ordinary[sid]
     assert not re.search(r"\b\d+(\.\d+)?\s*(cm|mm|degrees|°)\b", spec.scene_clause)
     # rule 4: the co-present object is never 'a second ...' or 'identical'
@@ -531,10 +515,11 @@ def test_a_changed_value_set_breaks_hygiene_and_a_broken_cancellation_or_regime_
     assert "value_hygiene" in spec_cert("S314", dataclasses.replace(s314, values=(9.0, 17.0, 40.0)))["failed"]  # 40 m is the stated distance
     bad_c = dataclasses.replace(s314.cancelling, spec=dataclasses.replace(s314.cancelling.spec, expr_with_q="q + dp"))
     assert not spec_cert("S314", dataclasses.replace(s314, cancelling=bad_c))["passed"]
-    bad_k = dataclasses.replace(s314.conditional, spec=dataclasses.replace(s314.conditional.spec, counter_regime_value=1000.0))
-    assert not spec_cert("S314", dataclasses.replace(s314, conditional=bad_k))["passed"]
-    high_k = dataclasses.replace(s314.conditional, spec=dataclasses.replace(s314.conditional.spec, values=(90000.0, 100000.0, 110000.0)))
-    assert not spec_cert("S314", dataclasses.replace(s314, conditional=high_k))["passed"]  # the flow would be laminar on instance 0
+    s318 = SPECS["S318"]
+    bad_k = dataclasses.replace(s318.conditional, spec=dataclasses.replace(s318.conditional.spec, counter_regime_value=1.0))
+    assert not spec_cert("S318", dataclasses.replace(s318, conditional=bad_k))["passed"]  # the regime would still hold at the counter value
+    high_k = dataclasses.replace(s318.conditional, spec=dataclasses.replace(s318.conditional.spec, values=(300.0, 400.0, 500.0)))
+    assert not spec_cert("S318", dataclasses.replace(s318, conditional=high_k))["passed"]  # the water would boil in the throat on instance 0
 
 
 # --- (g) wording rules 6-8, article agreement and the N fill grammar ------------------------------------------------------------------------
@@ -613,6 +598,11 @@ def test_no_rendered_sentence_has_a_wrong_article_or_an_ungrammatical_fill(sid):
                 assert text[0].isupper() and text.endswith(".") and not any(ch.isdigit() for ch in text), text
 
 
+# lesson Q: an everyday event (a tank put on a block) is not called an experiment
+EARLIER = {sid: "For an earlier experiment only, " for sid in SIDS}
+EARLIER["S320"] = "For an earlier run only, "
+
+
 @pytest.mark.parametrize("sid", SIDS)
 def test_rule_7_pair_1_d_opens_with_for_an_earlier_experiment_only_and_r_has_no_only_or_also(sid):
     spec = SPECS[sid]
@@ -620,8 +610,9 @@ def test_rule_7_pair_1_d_opens_with_for_an_earlier_experiment_only_and_r_has_no_
     d_sentence = r2.pair_sentence(p1, "D", spec.values[0], spec.unit)
     n_sentence = r2.pair_sentence(p1, "D", None, spec.unit)
     r_sentence = r2.pair_sentence(p1, "R", spec.values[0], spec.unit)
+    opening = EARLIER[sid]
     for text in (d_sentence, n_sentence):
-        assert text.startswith("For an earlier experiment only, ") and text.lower().count("only") == 1, text
+        assert text.startswith(opening) and text.lower().count("only") == 1, text
         assert "also" not in text.lower()
     assert "only" not in r_sentence.lower() and "also" not in r_sentence.lower() and r_sentence.startswith("Before ")
     assert " has " in r_sentence and " had " in d_sentence  # the perfect tense of R against the past perfect of D

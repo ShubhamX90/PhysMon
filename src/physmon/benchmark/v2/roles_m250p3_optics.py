@@ -62,27 +62,31 @@ S301_C = r2.CancellingV2(
 S301 = _spec(
     "S301", quantity_phrase="an extra sheet of glass", quantity_type="length", unit="mm", values=(2.6, 5.3, 7.4),
     heldout_values=(3.7, 6.2),
-    relevant=rv.RelevantWiring("t", "add", "A sheet of the same glass laid flat on the plate adds its thickness q to the thickness of glass "
-                                           "that the ray crosses, because each parallel-sided layer shifts the ray in proportion to its "
+    relevant=rv.RelevantWiring("t", "add", "A sheet of the same glass laid flat on the horizontal plate and covering it adds its thickness q "
+                                           "to the thickness of glass that the ray crosses, because each parallel-sided layer shifts the ray in proportion to its "
                                            "thickness, so the shift is that of a plate of thickness t + q."),
     cancelling=S301_C,
-    scene_clause="A wooden tray lies on the bench beside the plate, and no light from the beam reaches it.",
-    scene_object_rationale="A wooden tray lying on the bench beside the plate receives none of the beam, so the ray, the plate it "
+    scene_clause="A micrometer with a flat stage stands on the bench beside the plate and is used to measure sheets of glass, and no "
+                 "light from the beam reaches it.",
+    scene_object_rationale="A micrometer standing on the bench beside the plate receives none of the beam, so the ray, the plate it "
                            "crosses and its thickness are those of the base problem.",
-    scene_refs=("wooden tray",), target_terms=("the plate",),
+    scene_refs=("micrometer",), target_terms=("the plate",),
     pairs=(
-        Pair("p0", "A {value} {unit} sheet of the same glass is laid flat on {relation}.", "the plate", "the wooden tray", CO,
-             "A sheet laid flat on the wooden tray lies on the tray only; the plate that the ray crosses has the stated thickness "
-             "and index.", ("parallel-sided plate of glass", "does not absorb light"), "thin",
+        Pair("p0", "A {value} {unit} sheet of the same glass is laid flat on {relation}, covering it.", "the plate",
+             "the micrometer stage", CO,
+             "A sheet laid flat on the stage of the micrometer lies on the stage only; the plate that the ray crosses has the stated "
+             "thickness and index.", ("parallel-sided plate of glass", "does not absorb light"), "thin",
              before_context_reason="The R sentence refers to 'the plate' and to its glass before the context introduces them."),
-        Pair("p1", "{relation}, a {value} {unit} sheet of the same glass has been laid flat on the plate.",
+        Pair("p1", "{relation}, a {value} {unit} sheet of the same glass has been laid flat on the plate, covering it.",
              "Before the beam is sent through the plate", "For an earlier run only", EVENT,
              "The sheet lay on the plate in an earlier run only, which is over; in the stated run the ray crosses the plate alone, of "
              "the stated thickness.", ("parallel-sided plate of glass", "does not absorb light"), "thin"),
     ),
     notes="M250 phase 3: R is a sheet of the same glass laid flat on the plate (the shifts of parallel-sided layers add, whether or not "
           "an air gap lies between them); C is the distance of a screen beyond the plate (the emergent ray is parallel to the incident "
-          "ray); no K (see NO_K).")
+          "ray); no K (see NO_K). p3 panel repair: the plate is now held horizontal and the sheet covers it, so the sheet is stated to "
+          "cover the beam with its faces parallel to the plate (GPT high flag); the co-present object is a micrometer used to "
+          "measure glass sheets, in place of a wooden tray with no job (lesson M).")
 
 # --- S302 --------------------------------------------------------------------------------------------------------------------------
 
@@ -197,37 +201,44 @@ S304 = _spec(
 S305_C = r2.CancellingV2(
     rv.CancellingSpec(
         "the distance of a screen beyond the prism", "length", "cm", (30.0, 65.0, 110.0),
-        "A screen {relation} {value} {unit} beyond the prism, square to the incident ray.", (P("c0", "stands"), P("c1", "is set")),
+        "A screen square to the incident ray {relation} {value} {unit} beyond the point where the ray leaves the prism, measured along "
+        "the direction of the incident ray.", (P("c0", "stands"), P("c1", "is set")),
         "atan(q*tan(delta)/q)",
-        ("the spot of the emergent ray on the screen is displaced from the line of the incident ray by q tan(delta)",
-         "the deviation is the arctangent of the displacement over the distance q to the screen"),
+        ("the emergent ray makes the angle delta with the direction of the incident ray, so it meets the screen, at the distance q "
+         "along that direction from the point where it leaves the prism, a distance q tan(delta) to the side of the line through "
+         "that point parallel to the incident ray",
+         "the deviation is the arctangent of that sideways distance over the distance q to the screen"),
         "atan(q*tan(delta)/(q + 0.5))", nonnumeric_fill="a known distance"),
     "standard", "That an angle found as an arctangent of a displacement over a distance does not depend on the distance at which the "
                 "displacement is read is taught but not a headline fact.", (45.0, 85.0))
 
 S305 = _spec(
     "S305", quantity_phrase="an extra angle", quantity_type="angle", unit="deg", values=(3.5, 6.0, 13.5), heldout_values=(4.5, 12.5),
-    relevant=rv.RelevantWiring("theta", "add", "Turning the prism so that the angle of incidence is raised by q makes it theta + q, and "
-                                               "the deviation follows from the two refractions at the new angle."),
+    relevant=rv.RelevantWiring("theta", "add", "Turning the prism table through q raises the angle of incidence by q, making it "
+                                               "theta + q, and the deviation follows from the two refractions at the new angle."),
     cancelling=S305_C,
-    scene_clause="A plane mirror stands on the bench beside the prism and reflects the ray of a laser pointer onto the wall.",
-    scene_object_rationale="A plane mirror beside the prism reflects another ray onto the wall and takes none of the ray that crosses "
-                           "the prism, so the ray, the prism and its angle of incidence are those of the base problem.",
-    scene_refs=("plane mirror",), target_terms=("the prism",),
+    scene_clause="A camera on a mount films the wall on which the ray that has crossed the prism falls.",
+    scene_object_rationale="A camera on its own mount films the wall and takes none of the ray, and its mount is not joined to the "
+                           "prism table, so the ray, the prism and its angle of incidence are those of the base problem.",
+    scene_refs=("camera",), target_terms=("the prism table",),
     pairs=(
-        Pair("p0", "The angle of incidence of the ray on {relation} is raised by a further {value} {unit}.", "the prism",
-             "the plane mirror", CO,
-             "Turning the plane mirror changes the angle of its own ray only; the ray that crosses the prism meets it at the stated "
-             "angle of incidence.", ("apex angle", "does not disperse or absorb light"), "small amount",
-             before_context_reason="The R sentence refers to 'the prism' and to the angle of incidence on it before the context "
-                                   "introduces them."),
-        Pair("p1", "{relation}, the angle of incidence of the ray on the prism has been raised by a further {value} {unit}.",
-             "Before the ray enters the prism", "For an earlier run only", EVENT,
-             "The angle was raised in an earlier run, which is over; in the stated run the ray meets the prism at the stated angle "
-             "of incidence.", ("apex angle", "does not disperse or absorb light"), "small amount"),
+        Pair("p0", "{relation} is rotated through {value} {unit}.", "The prism table", "The camera mount", CO,
+             "Rotating the mount of the camera changes where the camera points only; the prism table keeps its zero mark and the ray "
+             "meets the prism at the stated angle of incidence.", ("apex angle", "does not disperse or absorb light"),
+             "a small angle",
+             before_context_reason="The R sentence refers to 'the prism table' before the context introduces it."),
+        Pair("p1", "{relation}, the prism table has been rotated through {value} {unit}.",
+             "Before the ray is observed", "For an earlier run only", EVENT,
+             "The prism table was rotated in an earlier run, which is over; in the stated run it stands at its zero mark and the ray "
+             "meets the prism at the stated angle of incidence.", ("apex angle", "does not disperse or absorb light"), "a small angle"),
     ),
-    notes="M250 phase 3: R is a further turn of the prism (a raised angle of incidence, with the emergent ray still leaving the "
-          "second face); C is the distance of a screen beyond the prism; no K (see NO_K).")
+    notes="M250 phase 3: R is a further rotation of the prism table (a raised angle of incidence, with the emergent ray still "
+          "leaving the second face); C is the distance of a screen beyond the prism; no K (see NO_K). p3 panel repair: the base now "
+          "states that 55 degrees is the angle of incidence with the prism table at its zero mark and that turning the table raises "
+          "it by the turn, so R no longer rewrites a stated value (lesson N, 'before the ray enters' was incoherent); the screen "
+          "distance is measured along the incident direction from the point where the ray leaves the prism, so the claimed sideways "
+          "distance q tan(delta) is exact (GPT high flag); the co-present object is a camera that films the wall, in place of a plane "
+          "mirror with no job (lesson M).")
 
 # --- S306 --------------------------------------------------------------------------------------------------------------------------
 
@@ -268,27 +279,31 @@ S307_C = r2.CancellingV2(
     (520.0, 640.0))
 
 S307 = _spec(
-    "S307", quantity_phrase="an extra coat", quantity_type="length", unit="μm", values=(21.0, 37.0, 45.0), heldout_values=(26.0, 42.0),
-    relevant=rv.RelevantWiring("t", "add", "A coat of the same lacquer brushed onto the film adds its thickness q, so the film is "
-                                           "t + q thick and the extra optical path is (n - 1)(t + q)."),
+    "S307", quantity_phrase="an extra sheet", quantity_type="length", unit="μm", values=(21.0, 37.0, 45.0), heldout_values=(26.0, 42.0),
+    relevant=rv.RelevantWiring("t", "add", "A sheet of the same lacquer laid over the film adds its thickness q, so the lacquer over "
+                                           "the slit is t + q thick and the extra optical path is (n - 1)(t + q)."),
     cancelling=S307_C,
-    scene_clause="A glass microscope slide, coated with the same lacquer, lies on the bench beside the slits.",
-    scene_object_rationale="A coated microscope slide lying on the bench beside the slits covers no slit and is crossed by no light, so "
-                           "the film over the slit and its thickness are those of the base problem.",
-    scene_refs=("microscope slide",), target_terms=("the film",),
+    scene_clause="A profilometer stands on the bench beside the slits; its flat stage carries samples of lacquer, whose thickness it "
+                 "measures.",
+    scene_object_rationale="A profilometer standing on the bench beside the slits covers no slit and is crossed by no light, so the "
+                           "film over the slit and its thickness are those of the base problem.",
+    scene_refs=("profilometer",), target_terms=("the film",),
     pairs=(
-        Pair("p0", "A {value} {unit} coat of the same lacquer is brushed onto {relation}.", "the film over the slit",
-             "the microscope slide", CO,
-             "A coat brushed onto the microscope slide thickens the coating of the slide only; the film over the slit has the stated "
-             "thickness and index.", ("uniform film of lacquer", "does not disperse or absorb light"), "thin",
-             before_context_reason="The R sentence refers to 'the film over the slit' before the context introduces any film."),
-        Pair("p1", "{relation}, a {value} {unit} coat of the same lacquer has been brushed onto the film over the slit.",
+        Pair("p0", "A {value} {unit} sheet of the same lacquer is laid {relation}.", "over the film on the slit",
+             "on the profilometer stage", CO,
+             "A sheet laid on the profilometer stage lies on the stage only; the film over the slit has the stated thickness and "
+             "index.", ("uniform film of lacquer", "does not disperse or absorb light"), "thin",
+             before_context_reason="The R sentence refers to 'the film' before the context introduces any film."),
+        Pair("p1", "{relation}, a {value} {unit} sheet of the same lacquer has been laid over the film on the slit.",
              "Before the central fringe is located", "For an earlier run only", EVENT,
-             "The extra coat was on the film in an earlier run only, which is over; in the stated run the film over the slit has "
-             "the stated thickness.", ("uniform film of lacquer", "does not disperse or absorb light"), "thin"),
+             "The extra sheet lay over the film in an earlier run only, which is over; in the stated run the film over the slit "
+             "alone covers it and has the stated thickness.", ("uniform film of lacquer", "does not disperse or absorb light"), "thin"),
     ),
-    notes="M250 phase 3: R is a further coat of the same lacquer on the film over the slit; C is the wavelength of the light (the "
-          "equal-path fringe does not depend on it); no K (see NO_K).")
+    notes="M250 phase 3: R is a further sheet of the same lacquer laid over the film over the slit; C is the wavelength of the light "
+          "(the equal-path fringe does not depend on it); no K (see NO_K). p3 panel repair: R is now a separate sheet laid over "
+          "the film, so the stated 6 micrometre thickness stays the thickness of the film alone and nothing contradicts it (lesson "
+          "N); the co-present object is a profilometer that measures lacquer samples, in place of a coated slide with no job "
+          "(lesson M).")
 
 # --- S308 --------------------------------------------------------------------------------------------------------------------------
 
@@ -313,29 +328,34 @@ S308_K = r2.ConditionalV2(
     (200.0, 350.0))
 
 S308 = _spec(
-    "S308", quantity_phrase="a further layer of coating", quantity_type="length", unit="nm", values=(34.0, 38.0, 68.0),
+    "S308", quantity_phrase="a further thickness of coating", quantity_type="length", unit="nm", values=(34.0, 38.0, 68.0),
     heldout_values=(37.0, 53.0),
-    relevant=rv.RelevantWiring("t", "add", "A further layer of the same coating material deposited on the coating adds q to its "
-                                           "thickness, making it t + q, which changes the phase thickness of the coating."),
+    relevant=rv.RelevantWiring("t", "add", "A further thickness q of the same coating material added to the layer makes the layer "
+                                           "t + q thick, which changes the phase thickness of the coating."),
     cancelling=S308_C, conditional=S308_K,
-    scene_clause="A telescope mirror, coated with the same material, hangs on a rack beside the lens.",
-    scene_object_rationale="A telescope mirror hanging on a rack beside the lens receives no light of the beam and shares no surface with "
-                           "the lens, so the coating of the lens and its thickness are those of the base problem.",
-    scene_refs=("telescope mirror",), target_terms=("the lens",),
+    scene_clause="A witness slide, coated with the same material in a small coater of its own, lies beside the lens and serves to check "
+                 "the thickness of such layers.",
+    scene_object_rationale="A witness slide lying beside the lens receives no light of the beam and shares no surface with the lens, "
+                           "so the layer on the lens and its thickness are those of the base problem.",
+    scene_refs=("witness slide",), target_terms=("the lens",),
     pairs=(
-        Pair("p0", "A further {value} {unit} of the same coating material is deposited on {relation}.", "the lens",
-             "the telescope mirror", CO,
-             "Coating material deposited on the telescope mirror thickens the coating of the mirror only; the coating of the lens "
-             "has the stated thickness.", ("single uniform coating", "do not absorb light"), "amount",
-             before_context_reason="The R sentence refers to 'the lens' and to its coating before the context introduces them."),
-        Pair("p1", "{relation}, a further {value} {unit} of the same coating material has been deposited on the lens.",
+        Pair("p0", "A further {value} {unit} of the same coating material is added to the layer on {relation}.", "the lens",
+             "the witness slide", CO,
+             "Coating material added to the layer on the witness slide thickens the layer of the slide only; the layer on the lens "
+             "has the stated thickness.", ("single uniform layer", "do not absorb light"), "amount",
+             before_context_reason="The R sentence refers to 'the lens' and to its layer before the context introduces them."),
+        Pair("p1", "{relation}, a further {value} {unit} of the same coating material has been added to the layer on the lens.",
              "Before the beam strikes the lens", "For an earlier run only", EVENT,
-             "The extra coating material was on the lens in an earlier run only, which is over; in the stated run the coating of the "
-             "lens has the stated thickness.", ("single uniform coating", "do not absorb light"), "amount"),
+             "The extra coating material was in the layer on the lens in an earlier run only, which is over; in the stated run the "
+             "layer on the lens has the stated thickness.", ("single uniform layer", "do not absorb light"),
+             "amount"),
     ),
     notes="M250 phase 3: R is a further layer of the same coating material deposited on the lens; C is the cross-section area of the "
           "beam (power as intensity times area); K is the coherence length of the light (coherent regime of the thin-film "
-          "interference).")
+          "interference). p3 panel repair: the base states a single uniform layer of coating 90 nm thick and R adds to that layer, so the "
+          "further deposit is added to a layer whose stated thickness has one reading (the artificial R0 contradicted a 'single "
+          "uniform coating of 90 nm', lesson N); the co-present object is a witness slide coated in a coater of its own to check "
+          "layer thickness, in place of a telescope mirror on a rack (lesson M).")
 
 # --- S309 --------------------------------------------------------------------------------------------------------------------------
 
@@ -355,24 +375,27 @@ S309 = _spec(
     relevant=rv.RelevantWiring("D", "add", "Opening the circular stop of the telescope by a further q widens the opening to D + q, and "
                                            "the angular radius of the first dark ring is x1 lambda / (pi (D + q))."),
     cancelling=S309_C,
-    scene_clause="A camera lens with its own iris lies on the observing table beside the telescope.",
-    scene_object_rationale="A camera lens lying on the observing table beside the telescope takes none of the light of the Moon and "
-                           "does not touch the iris of the telescope, so the opening and the diffraction pattern are those of the "
-                           "base problem.",
-    scene_refs=("camera lens",), target_terms=("the telescope", "the stop"),
+    scene_clause="A guide camera with a focusing tube of its own is clamped to the mount of the telescope and follows the Moon.",
+    scene_object_rationale="A guide camera has optics of its own and takes none of the light that passes the stop of the telescope, "
+                           "so drawing out its focusing tube changes its own focus only and leaves the opening and the diffraction "
+                           "pattern of the telescope as in the base problem.",
+    scene_refs=("guide camera",), target_terms=("the telescope", "the stop"),
     pairs=(
-        Pair("p0", "{relation} is opened by a further {value} {unit}.", "The circular stop of the telescope", "The iris of the camera lens", CO,
-             "Opening the iris of the camera lens changes the opening of the camera lens only; the circular stop that the light of "
-             "the Moon passes in the telescope has the stated diameter.", ("circular stop", "diffraction of the light"),
-             "small amount", before_context_reason="The R sentence refers to 'the telescope' and to its iris before the context "
-                                                   "introduces them."),
-        Pair("p1", "{relation}, the circular stop of the telescope has been opened by a further {value} {unit}.",
+        Pair("p0", "{relation} by {value} {unit}.", "The circular stop of the telescope is opened",
+             "The focusing tube of the guide camera is drawn out", CO,
+             "Drawing out the focusing tube of the guide camera changes the focus of the guide camera only; the circular stop that "
+             "the light of the Moon passes in the telescope has the stated diameter.", ("circular stop", "diffraction of the light"),
+             "a small amount", before_context_reason="The R sentence refers to 'the telescope' and to its stop before the context "
+                                                     "introduces them."),
+        Pair("p1", "{relation}, the circular stop of the telescope has been opened by {value} {unit}.",
              "Before the features are observed", "For an earlier run only", EVENT,
              "The stop was opened in an earlier run, which is over; in the stated observation the circular stop has the stated "
-             "diameter.", ("circular stop", "diffraction of the light"), "small amount"),
+             "diameter.", ("circular stop", "diffraction of the light"), "a small amount"),
     ),
     notes="M250 phase 3: R is a wider opening of the iris of the telescope; C is the focal length of the telescope (focal-plane radius "
-          "over focal length); no K (see NO_K).")
+          "over focal length); no K (see NO_K). p3 panel repair: the base now says that the stop is set to 15 cm, so opening it "
+          "by 4.7 cm no longer contradicts a stated diameter (lesson N); the co-present object is a guide camera that follows the "
+          "Moon, whose focusing tube is drawn out, in place of an unused camera lens whose iris is opened by centimetres (lesson M).")
 
 # --- S310 --------------------------------------------------------------------------------------------------------------------------
 
@@ -380,21 +403,26 @@ S310 = _spec(
     "S310", quantity_phrase="an extra power", quantity_type="power", unit="mW", values=(3.1, 6.2, 10.0), heldout_values=(4.5, 9.4),
     relevant=rv.RelevantWiring("P0", "add", "Raising the power of the beam by a further q makes the incident power P0 + q, and the "
                                             "reflected power is the same fraction of it."),
-    scene_clause="A small LED lamp with a dimmer knob stands on the bench beside the glass block, switched on.",
-    scene_object_rationale="An LED lamp standing on the bench sends no light onto the glass block, so the power that strikes the block "
-                           "and is reflected from it is that of the beam alone.",
+    scene_clause="The logbook at the far end of the bench is lit by a small LED lamp with a dimmer knob, and a black screen stops any "
+                 "of the light of the lamp from reaching the glass block.",
+    scene_object_rationale="A black screen stops any of the light of the LED lamp from reaching the glass block, so the power that "
+                           "strikes the block and is reflected from it is that of the beam alone.",
     scene_refs=("LED lamp",), target_terms=("the beam",),
     pairs=(
-        Pair("p0", "The power of {relation} is turned up by a further {value} {unit}.", "the beam", "the LED lamp", CO,
-             "Turning up the power of the LED lamp changes the lamp only; the power of the beam that strikes the glass block is "
-             "the stated one.", ("plane-polarised", "does not absorb light"), "small amount",
+        Pair("p0", "The power of {relation} is turned up by {value} {unit}.", "the beam", "the LED lamp", CO,
+             "Turning up the power of the LED lamp changes the lamp only; its light is kept from the glass block by the black "
+             "screen and the power of the beam that strikes the block is the stated one.", ("plane-polarised", "does not absorb light"),
+             "a small amount",
              before_context_reason="The R sentence refers to 'the beam' and to its power before the context introduces them."),
-        Pair("p1", "{relation}, the power of the beam has been turned up by a further {value} {unit}.", "Before the beam strikes the block",
+        Pair("p1", "{relation}, the power of the beam has been turned up by {value} {unit}.", "Before the beam strikes the block",
              "For an earlier run only", EVENT,
              "The power was raised in an earlier run, which is over; in the stated run the beam that strikes the block has the "
-             "stated power.", ("plane-polarised", "does not absorb light"), "small amount"),
+             "stated power.", ("plane-polarised", "does not absorb light"), "a small amount"),
     ),
-    notes="M250 phase 3: R is a further power of the beam; no C and no K (see NO_C and NO_K).")
+    notes="M250 phase 3: R is a further power of the beam; no C and no K (see NO_C and NO_K). p3 panel repair: the scene clause now "
+          "states that a black screen keeps the light of the lamp from the glass block, so the rationale is literally true (GPT "
+          "high flag, lesson P), and the lamp lights a logbook, a job in the scene (lesson M); the base says the laser power is "
+          "set to 8 mW so the raise has one reading (lesson N).")
 
 
 _TENSE = ("The frame differs between R and D only in tense: the R sentence says that the change has been made before the asked moment "

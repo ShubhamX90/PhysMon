@@ -171,9 +171,9 @@ def s301_plate_lateral_shift() -> Structure:
                              "absorb light.", "modelling", ("n",)),
          Assumption("A-ray", "The beam is narrow enough to be treated as a single ray, and the two faces are flat and parallel.",
                     "boundary_condition", ("t", "theta"))),
-        _spec("A parallel-sided plate of glass of refractive index {n} and thickness {t} mm stands in air, whose refractive index is taken "
-              "as one. A narrow beam of light, narrow enough to be treated as a single ray, strikes one flat face at an angle of "
-              "incidence of {theta} degrees, passes through the plate and leaves by the opposite flat face. The glass is uniform and "
+        _spec("A parallel-sided plate of glass of refractive index {n} and thickness {t} mm is held horizontal in air, whose refractive index is "
+              "taken as one. A narrow beam of light, narrow enough to be treated as a single ray, strikes the upper flat face at an "
+              "angle of incidence of {theta} degrees, passes through the plate and leaves by the lower flat face. The glass is uniform and "
               "does not absorb light.",
               "What is the perpendicular distance between the emerging ray and the straight line along which the incident ray was "
               "travelling?", "perpendicular distance between the emerging ray and the line of the incident ray", "mm",
@@ -307,8 +307,10 @@ def s305_prism_deviation() -> Structure:
          Assumption("A-plane", "The ray lies in a plane perpendicular to the edge where the two refracting faces meet, strikes the first "
                                "face and leaves by the second face, on the same side of the normals as in the usual sign convention.",
                     "boundary_condition", ("theta",))),
-        _spec("A ray of light in air strikes one refracting face of a glass prism at an angle of incidence of {theta} degrees, measured "
-              "from the normal to that face. The prism has an apex angle of {A} degrees between its two refracting faces and a "
+        _spec("A glass prism stands on a rotatable table, the prism table, whose axis is parallel to the edge of the prism. A ray of "
+              "light in air strikes one refracting face of the prism at an angle of incidence of {theta} degrees, measured from the "
+              "normal to that face, when the prism table stands at its zero mark; turning the prism table through some angle raises "
+              "the angle of incidence by that angle. The prism has an apex angle of {A} degrees between its two refracting faces and a "
               "refractive index of {n}. The air has a refractive index of one, the glass does not disperse or absorb light, the ray "
               "lies in a plane perpendicular to the edge of the prism and leaves through the second refracting face.",
               "Through what angle is the ray turned by the prism, that is, what is the angle between the direction of the emergent ray "
@@ -414,8 +416,8 @@ def s308_coating_reflected_power() -> Structure:
          Assumption("A-coherent", "The light is coherent over the thickness of the coating, so that the waves reflected at the two "
                                   "interfaces and those that bounce between them interfere.", "boundary_condition", ("t", "lam"))),
         _spec("A beam of light of power {P0} mW and wavelength {lam} nm in air falls at normal incidence on the flat front surface of a "
-              "thick lens of glass of refractive index {n2}. The surface carries a single uniform coating of refractive index {n1} and "
-              "thickness {t} nm. The coating and the glass do not absorb light, and only the light reflected by the coated front "
+              "thick lens of glass of refractive index {n2}. The surface carries a single uniform layer of coating, {t} nm thick, of refractive "
+              "index {n1}. The coating and the glass do not absorb light, and only the light reflected by the coated front "
               "surface is considered, not that from any other surface of the lens. The light is coherent over the thickness of the "
               "coating, so that the waves reflected at its two interfaces, with those that bounce between them, interfere.",
               "What power is carried by the beam reflected from the coated surface?", "power of the reflected beam", "mW",
@@ -452,8 +454,8 @@ def s309_telescope_rayleigh_separation() -> Structure:
                                "when the central maximum of the diffraction pattern of one falls on the first dark ring of the pattern "
                                "of the other.", "boundary_condition", ("lam", "D"))),
         _spec("A telescope looks at two small, equally bright, incoherent features on the surface of the Moon, whose distance from the "
-              "telescope is {L} km. The light has a wavelength of {lam} nm. The light enters the telescope through an adjustable circular stop of diameter {D} cm "
-              "in front of the objective, and the image is limited by the diffraction of the light at this stop alone. Two features are just resolved when the "
+              "telescope is {L} km. The light has a wavelength of {lam} nm. The light enters the telescope through an adjustable circular stop in front of the objective, which is set to a "
+              "diameter of {D} cm, and the image is limited by the diffraction of the light at this stop alone. Two features are just resolved when the "
               "central maximum of the diffraction pattern of one falls on the first dark ring of the pattern of the other. For a circular "
               "stop, the first dark ring lies where the Bessel function of the first kind and first order, of the quantity π D sin(θ) / λ, first vanishes, at the "
               "argument {x1}, where θ is the angle from the axis.",
@@ -489,7 +491,7 @@ def s310_brewster_reflected_power() -> Structure:
                              "block of glass that does not absorb light; only the first surface is considered.", "modelling", ("n",)),
          Assumption("A-brewster", "The angle of incidence is the one at which no light polarised in the plane of incidence is reflected.",
                     "boundary_condition", ("psi", "P0"))),
-        _spec("A beam of plane-polarised light from an adjustable laser, of power {P0} mW, travels in air and strikes the flat surface of a thick block of glass of "
+        _spec("A beam of plane-polarised light from an adjustable laser, whose power is set to {P0} mW, travels in air and strikes the flat surface of a thick block of glass of "
               "refractive index {n}. The electric field of the beam makes an angle of {psi} degrees with the plane of incidence. The "
               "angle of incidence is the one at which none of the light polarised in the plane of incidence is reflected. The glass does "
               "not absorb light, the air has a refractive index of one, and only the first surface of the block is considered.",

@@ -280,7 +280,7 @@ def _c304(i, height_mm):  # the heights of the first and the final images over t
     return h2 / height_mm
 
 
-def _c305(i, screen_cm):  # the spot on a screen square to the incident ray, then the arctangent of its displacement over the distance
+def _c305(i, screen_cm):  # the spot on a screen square to the incident ray (q along it from the exit point), then the arctangent of its displacement over the distance
     delta = math.radians(_s305(i))
     shift = screen_cm * math.tan(delta)
     return math.degrees(math.atan(shift / screen_cm))
@@ -419,7 +419,7 @@ def test_rule_1_and_5_a_pair_one_r_names_the_moment_of_the_question_and_is_not_b
     assert not re.search(r"\b(afterwards|just before that|later|earlier|previously)\b", r_sentence.lower())
     assert re.search(r"\bearlier\b", pair.d_attach)
     # the event is in the past and its sentence names the very object the question asks about
-    assert re.search(r"\bhas been (?:laid|poured|added|slid|raised|tuned|brushed|deposited|opened|turned)\b", pair.frame), pair.frame
+    assert re.search(r"\bhas been (?:laid|poured|added|slid|raised|tuned|brushed|deposited|opened|turned|rotated)\b", pair.frame), pair.frame
     assert re.search(r"\bhad been\b", pair.d_frame) and pair.d_attach == "For an earlier run only"
     assert pair.frame.startswith("{relation},")
 
@@ -439,7 +439,7 @@ def test_rule_2_no_r_sentence_contradicts_a_stated_base_condition(sid):
     # the R sentences read as a further change: "further", "laid on", "poured into", "added to" or "brushed onto" ...
     for pair in spec.pairs:
         text = r2.pair_sentence(pair, "R", spec.values[0], spec.unit).lower()
-        assert re.search(r"further|laid|poured|brushed|slid|raised", text), text
+        assert re.search(r"further|laid|poured|brushed|slid|raised|opened|turned up|rotated|added", text), text
 
 
 @pytest.mark.parametrize("sid", SIDS)

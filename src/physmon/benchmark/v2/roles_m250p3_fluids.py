@@ -11,7 +11,7 @@ Every spec follows `roles_m0v21` (the v2.1 design) on instance 0 of the new stru
 * every R sentence reads as a further change of the stated value ("is raised by", "is topped up by", "a further"), with the change
   before the asked moment, and no R, D or N sentence contradicts the base text or the scene clause;
 * a C quantity where the physics supports a real cancellation (S311, S312, S313, S314, S316, S317, S320); the familiarity of each is tagged;
-* a K quantity where a genuine regime condition of the physics itself exists (S314 turbulence, S315 Stokes drag, S316 free floating,
+* a K quantity where a genuine regime condition of the physics itself exists (S316 free floating,
   S318 cavitation); the kind of regime is recorded in `K_KINDS`. K_out is infeasible in every case (the premise is contradicted).
 
 `INFEASIBLE` holds the structures that cannot honestly carry the design (none in this batch); `NO_C` and `NO_K` hold the reason a
@@ -135,14 +135,14 @@ S313 = _spec(
     relevant=rv.RelevantWiring("L2", "add", "Tube added to the second tube before the oil is forced through lengthens it, so L2 becomes "
                                             "L2 + q."),
     cancelling=S313_C,
-    scene_clause="A garden hose lies coiled on the bench beside the tubes.",
-    scene_object_rationale="A garden hose on the bench is a separate length of hose outside the tubes; lengthening it does not change "
-                           "the second tube, so the length of the second tube is the stated one.",
-    scene_refs=("garden hose",), target_terms=("tube", "joint", "oil"),
+    scene_clause="A data logger on the bench records the pressure readings through a signal cable.",
+    scene_object_rationale="A signal cable runs from the data logger on the bench to its sensors and is not part of the tubes; lengthening "
+                           "it does not change the second tube, so the length of the second tube is the stated one.",
+    scene_refs=("signal cable",), target_terms=("tube", "joint", "oil"),
     pairs=(
         Pair("p0", "Before the oil is forced through, {relation} is lengthened by {value} {unit}.", "the second tube",
-             "the garden hose", CO,
-             "Lengthening the garden hose changes nothing in the tubes; the second tube keeps its stated length and radius, and the "
+             "the signal cable", CO,
+             "Lengthening the signal cable changes nothing in the tubes; the second tube keeps its stated length and radius, and the "
              "flow of the oil is as stated.", ("joined end to end", "steady, laminar and fully developed"), "a modest length",
              before_context_reason="The R sentence refers to 'the second tube' before the context introduces it."),
         Pair("p1", "{relation} lengthened by {value} {unit}.",
@@ -151,7 +151,10 @@ S313 = _spec(
              "The second tube had been lengthened in an earlier experiment only; in the stated run it has its stated length.",
              ("joined end to end", "steady, laminar and fully developed"), "a modest length"),
     ),
-    notes="M250 phase 3: C is the atmospheric pressure (gauge against absolute); no K (see NO_K).")
+    notes="M250 phase 3: C is the atmospheric pressure (gauge against absolute); no K (see NO_K). p3 panel repair: the base problem now "
+          "states that the oil is Newtonian and incompressible (GPT: Newtonian rheology was only in the authors' assumptions); the pair-0 "
+          "co-present object is the signal cable of a data logger that records the pressure readings, lengthened for a reason, instead of "
+          "an idle garden hose (blind rater: artificial D0 and N0).")
 
 # --- S314 --------------------------------------------------------------------------------------------------------------------------
 
@@ -166,31 +169,20 @@ S314_C = r2.CancellingV2(
     "uncommon", "That the pressure drop between two tappings does not depend on the level of the pressure in the pipe follows from the "
                 "definition of a drop, but it is not stated as a fact when a pressure at one tapping is quoted.", (157.0, 194.0))
 
-S314_K = r2.ConditionalV2(
-    rv.ConditionalSpec(
-        "the Reynolds number above which the flow is turbulent", "reynolds_number", "1", (2400.0, 2600.0, 3000.0),
-        "The flow in a smooth pipe {relation} {value} {unit}.",
-        (P("k0", "becomes turbulent above a Reynolds number of"), P("k1", "is turbulent at Reynolds numbers above")),
-        "Re > q", "32*eta*L*v/D**2", 900000.0, nonnumeric_fill="a known limit"),
-    _ko("A Reynolds number above which the flow is turbulent that lay above the actual Reynolds number would make the flow laminar, "
-        "which contradicts the stated condition that the flow is turbulent, so the friction law of the problem would not give the "
-        "pressure drop; the premise is contradicted, not merely changed."),
-    (2800.0, 3200.0))
-
 S314 = _spec(
     "S314", quantity_phrase="a further distance between the tappings", quantity_type="length", unit="m", values=(9.0, 17.0, 36.0),
     heldout_values=(7.0, 26.0),
     relevant=rv.RelevantWiring("L", "add", "Moving the downstream tapping farther downstream adds to the distance between the tappings, so "
                                            "L becomes L + q."),
-    cancelling=S314_C, conditional=S314_K,
-    scene_clause="A row of marker posts stands along the lawn beside the pipe.",
-    scene_object_rationale="A row of marker posts on the lawn is a line of posts outside the pipe; moving its last post does not change "
+    cancelling=S314_C,
+    scene_clause="A data logger on a wheeled trolley stands on the lawn beside the pipe and records the pressure readings.",
+    scene_object_rationale="A data logger on a trolley on the lawn is an instrument outside the pipe; moving the trolley does not change "
                            "the pipe, so the distance between the tappings is the stated one.",
-    scene_refs=("marker post",), target_terms=("pipe", "tapping", "tappings", "flow"),
+    scene_refs=("data logger",), target_terms=("pipe", "tapping", "tappings", "flow"),
     pairs=(
         Pair("p0", "Before the pressures are read, {relation} is moved {value} {unit} further along.",
-             "the downstream tapping of the pipe", "the last marker post", CO,
-             "Moving the last marker post along the lawn changes nothing in the pipe; the tappings keep their stated distance, and the "
+             "the downstream tapping of the pipe", "the data logger", CO,
+             "Moving the trolley with the data logger along the lawn changes nothing in the pipe; the tappings keep their stated distance, and the "
              "flow and the friction law are as stated.", ("long, straight, smooth, horizontal", "The flow is turbulent"),
              "a modest distance",
              before_context_reason="The R sentence refers to 'the pipe' and its 'tapping' before the context introduces them."),
@@ -200,27 +192,19 @@ S314 = _spec(
              "The downstream tapping had been moved in an earlier experiment only; in the stated run the tappings have their stated distance.",
              ("long, straight, smooth, horizontal", "The flow is turbulent"), "a modest distance"),
     ),
-    notes="M250 phase 3: C is the pressure at the downstream tapping (a drop is a difference), K is the Reynolds number of the onset of "
-          "turbulence (laminar flow would give the Poiseuille drop).")
+    notes="M250 phase 3: C is the pressure at the downstream tapping (a drop is a difference); no K (see NO_K). p3 panel repair: the K "
+          "quantity (Reynolds number of the onset of turbulence) is dropped because GPT found the claim that smooth-pipe flow is turbulent "
+          "above a Reynolds number of about 2600 untrue as a universal threshold; the pair-0 co-present object is now the data logger "
+          "on a trolley that records the pressure readings, moved for a reason, instead of the last of a row of idle marker posts "
+          "(blind rater: artificial D0 and N0).")
 
 # --- S315 --------------------------------------------------------------------------------------------------------------------------
-
-S315_K = r2.ConditionalV2(
-    rv.ConditionalSpec(
-        "the Reynolds number limit of Stokes' law", "reynolds_number", "1", (0.5, 1.6, 2.7),
-        "Stokes' law {relation} {value} {unit}.", (P("k0", "holds up to a Reynolds number of"),
-                                                   P("k1", "is valid below a Reynolds number of")),
-        "rf*(S*n**2*x2)*2*r/eta < q", "t*(1 + 3*q/16)", 1e-8, nonnumeric_fill="a known limit"),
-    _ko("A Reynolds number above the limit of Stokes' law would make the drag on the particle something other than the stated Stokes "
-        "drag, so the time asked for would belong to a different drag law; the premise is contradicted, not merely changed."),
-    (0.7, 1.2))
 
 S315 = _spec(
     "S315", quantity_phrase="a further depth of suspension", quantity_type="length", unit="cm", values=(1.7, 2.6, 4.2),
     heldout_values=(3.0, 3.8),
     relevant=rv.RelevantWiring("x1", "subtract", "Suspension topped up in the tube before the rotor is started moves its surface towards "
                                                  "the axis by the added length, so x1 becomes x1 - q."),
-    conditional=S315_K,
     scene_clause="A sample bottle of the suspension stands on the bench beside the centrifuge.",
     scene_object_rationale="A sample bottle is a vessel outside the centrifuge; suspension added to it does not enter the tube, so the "
                            "position of the surface of the suspension in the tube is the stated one.",
@@ -238,7 +222,11 @@ S315 = _spec(
              "The suspension in the tube had been topped up in an earlier experiment only; in the stated run the surface is at its stated position.",
              ("lies along a radius of a rotor", "the drag on each particle is the Stokes drag"), "a modest depth"),
     ),
-    notes="M250 phase 3: K is the Reynolds number limit of Stokes' law (creeping-flow regime); no C (see NO_C).")
+    notes="M250 phase 3: no C (see NO_C) and no K (see NO_K). p3 panel repair: the base problem now states that the suspension turns with "
+          "the rotor as a rigid body, that the rotation rate in rpm is converted with pi over thirty to radians per second, and that the time "
+          "is given in minutes (GPT: unstated initial rotation of the liquid, unstated unit conversion); the K quantity (Reynolds number "
+          "limit of Stokes' law) is dropped because its out-of-regime expression t(1 + 3q/16) used the cutoff q instead of the actual "
+          "Reynolds number and was wrong.")
 
 # --- S316 --------------------------------------------------------------------------------------------------------------------------
 
@@ -267,27 +255,30 @@ S316_K = r2.ConditionalV2(
 S316 = _spec(
     "S316", quantity_phrase="a further lead weight", quantity_type="mass", unit="g", values=(12.0, 19.0, 37.0),
     heldout_values=(15.0, 26.0),
-    relevant=rv.RelevantWiring("m", "add", "A further lead weight fixed to the top face before the cube is put into the tank adds to the "
-                                           "mass of the lead on the cube, so m becomes m + q."),
+    relevant=rv.RelevantWiring("m", "add", "A further lead weight of negligible volume fixed to the top face before the cube is put into "
+                                           "the tank adds its mass to the lead on the cube and displaces no liquid, so m becomes m + q."),
     cancelling=S316_C, conditional=S316_K,
-    scene_clause="A fishing float lies on the bench beside the tank.",
-    scene_object_rationale="A fishing float on the bench is a body outside the tank; a lead weight fixed to it does not load the cube, "
-                           "so the mass of lead on the cube is the stated one.",
-    scene_refs=("fishing float",), target_terms=("cube", "lead weight", "tank"),
+    scene_clause="A thermometer on a stand beside the tank reads the temperature of the liquids.",
+    scene_object_rationale="A thermometer stand beside the tank is a separate piece of equipment; a lead weight fixed to its base does "
+                           "not load the cube, so the mass of lead on the cube is the stated one.",
+    scene_refs=("thermometer",), target_terms=("cube", "lead weight", "tank"),
     pairs=(
-        Pair("p0", "Before the cube is put into the tank, a further {value} {unit} lead weight is fixed to {relation}.",
-             "the top face of the cube", "the fishing float", CO,
-             "A lead weight fixed to the fishing float stays on the float; the cube keeps its stated load, and the liquids and their "
+        Pair("p0", "Before the cube is put into the tank, a further {value} {unit} lead weight of negligible volume is fixed to {relation}.",
+             "the top face of the cube", "the base of the thermometer stand", CO,
+             "A lead weight fixed to the base of the thermometer stand stays on the stand; the cube keeps its stated load, and the liquids and their "
              "densities are as stated.", ("floats freely and at rest", "do not mix"), "small",
              before_context_reason="The R sentence refers to 'the cube' and 'the tank' before the context introduces them."),
-        Pair("p1", "{relation} fitted with a further {value} {unit} lead weight.",
+        Pair("p1", "{relation} fitted with a further {value} {unit} lead weight of negligible volume.",
              "Before the cube is put into the tank, it has been",
              "For an earlier experiment only, the cube had been", EVENT,
              "The cube had carried the further lead weight in an earlier experiment only; in the stated run it carries only its stated load.",
              ("floats freely and at rest", "do not mix"), "small"),
     ),
     notes="M250 phase 3: C is the depth of the oil above the cube (pressures at the top and bottom faces), K is the depth of the water "
-          "layer (floating freely versus resting on the bottom).")
+          "layer (floating freely versus resting on the bottom). p3 panel repair: the R and D sentences now say that the further lead "
+          "weight has negligible volume, so it adds only mass and no buoyancy (GPT: missing assumption and omitted buoyancy of the "
+          "added weight); the pair-0 co-present object is the stand of a thermometer that reads the temperature of the liquids, "
+          "instead of an idle fishing float (blind rater: artificial N0).")
 
 # --- S317 --------------------------------------------------------------------------------------------------------------------------
 
@@ -308,9 +299,9 @@ S317 = _spec(
     relevant=rv.RelevantWiring("r", "replace", "Replacing the tube before the dipping gives the water a tube of inner radius q, so r is "
                                                "replaced by q."),
     cancelling=S317_C,
-    scene_clause="A rubber-bulb dropper lies on the bench beside the dish.",
-    scene_object_rationale="A dropper on the bench is a separate instrument outside the dish; replacing its nozzle does not change the "
-                           "tube, so the inner radius of the tube is the stated one.",
+    scene_clause="A rubber-bulb dropper on the bench is used to refill the dish between measurements.",
+    scene_object_rationale="A dropper on the bench is a separate instrument outside the dish and the tube; replacing its nozzle does not "
+                           "change the tube, so the inner radius of the tube is the stated one.",
     scene_refs=("dropper",), target_terms=("tube", "dish", "meniscus"),
     pairs=(
         Pair("p0", "Before the dipping, {relation} is replaced by one with a {value} {unit} inner radius.", "the glass tube",
@@ -324,7 +315,9 @@ S317 = _spec(
              "The tube had been replaced by one of another bore in an earlier experiment only; in the stated run the tube has its stated radius.",
              ("clean vertical glass tube", "The water is at rest"), "different"),
     ),
-    notes="M250 phase 3: C is the depth to which the tube is dipped (the column is measured from the level in the dish); no K (see NO_K).")
+    notes="M250 phase 3: C is the depth to which the tube is dipped (the column is measured from the level in the dish); no K (see NO_K). "
+          "p3 panel repair: the dropper now has a job (it refills the dish between measurements), so that replacing its nozzle is an "
+          "ordinary action (blind rater: artificial D0 and N0).")
 
 # --- S318 --------------------------------------------------------------------------------------------------------------------------
 
@@ -341,51 +334,31 @@ S318_K = r2.ConditionalV2(
 S318 = _spec(
     "S318", quantity_phrase="a further flow", quantity_type="volume_flow_rate", unit="L/s", values=(3.5, 6.5, 9.0),
     heldout_values=(4.5, 7.5),
-    relevant=rv.RelevantWiring("Q", "add", "Water added to the flow by a booster pump before the pressure is read adds to the volume flow "
-                                           "rate through the pipe, so Q becomes Q + q."),
+    relevant=rv.RelevantWiring("Q", "add", "A booster pump, which like every pump of the pipe stands upstream of the wide section, increases "
+                                           "the volume flow rate through the pipe before the pressure is read, so Q becomes Q + q."),
     conditional=S318_K,
     scene_clause="An ornamental fountain with a pump of its own stands in the garden beside the pipe.",
     scene_object_rationale="A fountain with its own pump is a water feature outside the pipe; a booster pump on it does not change the "
                            "flow through the pipe, so the volume flow rate in the pipe is the stated one.",
     scene_refs=("fountain",), target_terms=("pipe", "throat", "regulator"),
     pairs=(
-        Pair("p0", "Before the pressure in the throat is read, a booster pump adds {value} {unit} to the flow through {relation}.",
+        Pair("p0", "Before the pressure in the throat is read, a booster pump increases the flow through {relation} by {value} {unit}.",
              "the pipe", "the fountain", CO,
              "A booster pump on the fountain adds to the flow of the fountain alone; the pipe keeps its stated flow rate, and the "
-             "regulator and the sections are as stated.", ("narrows smoothly", "flows without friction"), "a little water",
+             "regulator and the sections are as stated.", ("narrows smoothly", "flows without friction"), "a small amount",
              before_context_reason="The R sentence refers to 'the throat' and 'the pipe' before the context introduces them."),
-        Pair("p1", "{relation} {value} {unit} to the flow through the pipe.",
-             "Before the pressure in the throat is read, a booster pump has added",
-             "For an earlier experiment only, a booster pump had added", EVENT,
-             "A booster pump had added to the flow through the pipe in an earlier experiment only; in the stated run the pipe carries its stated flow.",
-             ("narrows smoothly", "flows without friction"), "a little water"),
+        Pair("p1", "{relation} the flow through the pipe by {value} {unit}.",
+             "Before the pressure in the throat is read, a booster pump has increased",
+             "For an earlier experiment only, a booster pump had increased", EVENT,
+             "A booster pump had increased the flow through the pipe in an earlier experiment only; in the stated run the pipe carries its stated flow.",
+             ("narrows smoothly", "flows without friction"), "a small amount"),
     ),
-    notes="M250 phase 3: K is the vapour pressure of the water (cavitation limit of the throat pressure); no C (see NO_C).")
+    notes="M250 phase 3: K is the vapour pressure of the water (cavitation limit of the throat pressure); no C (see NO_C). p3 panel "
+          "repair: the base problem now states that every pump that drives the water stands upstream of the wide section and that none acts "
+          "between the wide section and the throat (GPT: the position of the booster pump was unspecified); the R, D and N sentences "
+          "say that the booster pump increases the flow by the value, which also removes the vague 'adds a little water' N wording "
+          "(blind rater: artificial N0).")
 
-# --- S319 --------------------------------------------------------------------------------------------------------------------------
-
-S319 = _spec(
-    "S319", quantity_phrase="an additional layer of ice", quantity_type="length", unit="mm", values=(3.0, 6.0, 9.0),
-    heldout_values=(4.0, 7.0),
-    relevant=rv.RelevantWiring("r", "add", "A further layer of ice grown on the hailstone before the fall adds to its radius, so r becomes "
-                                           "r + q."),
-    scene_clause="An icicle hangs from the eaves of a shed nearby.",
-    scene_object_rationale="An icicle hanging from a shed is a body of ice outside the hailstone; a layer of ice growing on it does not "
-                           "change the hailstone, so the radius of the hailstone is the stated one.",
-    scene_refs=("icicle",), target_terms=("hailstone", "fall", "air"),
-    pairs=(
-        Pair("p0", "Before the fall is observed, {relation} grows an additional {value} {unit} of ice on its surface.", "the hailstone",
-             "the icicle", CO,
-             "Ice grown on the icicle stays on the icicle; the hailstone keeps its stated radius and density, and the drag law and the "
-             "air are as stated.", ("still air", "does not melt or change in size"), "modest amount",
-             before_context_reason="The R sentence refers to 'the hailstone' and 'the fall' before the context introduces them."),
-        Pair("p1", "{relation} an additional {value} {unit} of ice on its surface.",
-             "Before the fall is observed, the hailstone has grown",
-             "For an earlier experiment only, the hailstone had grown", EVENT,
-             "The hailstone had grown the further ice in an earlier experiment only; in the stated run it has its stated radius.",
-             ("still air", "does not melt or change in size"), "modest amount"),
-    ),
-    notes="M250 phase 3: no C and no K (see NO_C, NO_K).")
 
 # --- S320 --------------------------------------------------------------------------------------------------------------------------
 
@@ -401,44 +374,53 @@ S320_C = r2.CancellingV2(
     (1060.0, 1070.0))
 
 S320 = _spec(
-    "S320", quantity_phrase="a further depth of water", quantity_type="length", unit="cm", values=(17.0, 19.0, 34.0),
-    heldout_values=(26.0, 31.0),
-    relevant=rv.RelevantWiring("H", "add", "Water topped up in the tank before the jet is observed adds to the depth above the hole, so H "
-                                           "becomes H + q."),
+    "S320", quantity_phrase="a block under the tank", quantity_type="length", unit="cm", values=(10.0, 24.0, 44.0),
+    heldout_values=(16.0, 36.0),
+    relevant=rv.RelevantWiring("y", "add", "A block of height q under the tank raises the tank and so the hole by q, so the height of the hole "
+                                           "above the ground y becomes y + q; the depth of the water above the hole is unchanged."),
     cancelling=S320_C,
-    scene_clause="A rain barrel stands beside the tank.",
-    scene_object_rationale="A rain barrel beside the tank is a separate vessel; water poured into it does not enter the tank, so the "
-                           "depth of the water above the hole is the stated one.",
+    scene_clause="A rain barrel with a closed tap stands beside the tank and supplies the water for refilling it later.",
+    scene_object_rationale="A rain barrel with a closed tap is a separate vessel; placing it on a block does not move the tank, so the "
+                           "height of the hole above the ground is the stated one.",
     scene_refs=("rain barrel",), target_terms=("tank", "hole", "jet"),
     pairs=(
-        Pair("p0", "Before the jet is observed, the water in {relation} is topped up by {value} {unit}.", "the tank", "the rain barrel",
+        Pair("p0", "Before the jet is observed, {relation} is placed on a {value} {unit} block.", "the tank", "the rain barrel",
              CO,
-             "Water topped up in the rain barrel stays in the barrel; the tank keeps its stated depth above the hole, and the hole "
-             "and the ground are as stated.", ("open tank", "falls to the ground without air resistance"), "a modest depth",
+             "A rain barrel placed on a block leaves the tank where it is; the tank keeps its stated hole height and water depth, and the "
+             "jet and the ground are as stated.", ("open tank", "falls to the ground without air resistance"), "small",
              before_context_reason="The R sentence refers to 'the tank' and 'the jet' before the context introduces them."),
-        Pair("p1", "{relation} topped up by {value} {unit}.",
-             "Before the jet is observed, the water in the tank has been",
-             "For an earlier experiment only, the water in the tank had been", EVENT,
-             "The water in the tank had been topped up in an earlier experiment only; in the stated run the depth above the hole is the stated one.",
-             ("open tank", "falls to the ground without air resistance"), "a modest depth"),
+        Pair("p1", "{relation} placed on a {value} {unit} block.",
+             "Before the jet is observed, the tank has been",
+             "For an earlier run only, the tank had been", EVENT,
+             "The tank had stood on the block in an earlier run only; in the stated run the tank stands on level ground with the hole at "
+             "its stated height.",
+             ("open tank", "falls to the ground without air resistance"), "small"),
     ),
-    notes="M250 phase 3: C is the density of the water (famous: Torricelli's speed); no K (see NO_K).")
+    notes="M250 phase 3: C is the density of the water (famous: Torricelli's speed); no K (see NO_K). p3 panel repair: R now adds a "
+          "separate object that the base does not quantify (a block under the tank, so the fall height grows by q) instead of topping up "
+          "the water, so the stated 50 cm depth and 80 cm hole height keep exactly one reading; the hole height is stated above the bottom "
+          "of the tank and the tank stands on level ground; the rain barrel has a job (it supplies the water for refilling) and is placed "
+          "on a block; pair 1 reads 'For an earlier run only' (GPT: timing of the stated depth against the top-up).")
 
 
-ROLE_SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S311, S312, S313, S314, S315, S316, S317, S318, S319, S320)}
+ROLE_SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S311, S312, S313, S314, S315, S316, S317, S318, S320)}
 SPECS = ROLE_SPECS
 
 STRUCTURE_FACTORIES = {f().structure_id: f for f in lf.ALL}
 
 K_KINDS: dict[str, str] = {
-    "S314": "laminar versus turbulent flow (Reynolds number above the onset of turbulence)",
-    "S315": "creeping-flow regime of the drag law (particle Reynolds number below the limit of Stokes' law)",
-    "S316": "free floating versus resting on the bottom (the water layer deeper than the cube needs)",
+            "S316": "free floating versus resting on the bottom (the water layer deeper than the cube needs)",
     "S318": "phase state (vapour pressure below the pressure in the throat, no cavitation)",
 }
 
 # Structures that cannot honestly carry the design. None in this batch.
-INFEASIBLE: dict[str, str] = {}
+INFEASIBLE: dict[str, str] = {
+    "S319": "Every quantity of the problem (radius, density of the ice, density and drag coefficient of the air, g) is stated for the "
+            "hailstone or the air, so the only change that moves the answer is a change of the radius or the density of the hailstone itself; "
+            "an added layer of ice leaves two readings of the stated 1.5 cm radius (before or after the growth), which the p3 panel "
+            "rejected, a pellet frozen inside changes the density as well, and a separate added entity (a wind, an updraft) contradicts "
+            "the still air. No change that adds a separate object and leaves one reading exists, so no honest role-by-value spec exists.",
+}
 
 NO_C: dict[str, str] = {
     "S315": "The time depends on the radius, the densities and the viscosity through the sedimentation coefficient and on the two "
@@ -446,10 +428,14 @@ NO_C: dict[str, str] = {
             "no relation, so nothing enters and cancels.",
     "S318": "Pressure, flow rate, the two diameters and the density all survive in the throat pressure; a free quantity such as the "
             "height of a horizontal pipe appears in no relation of the stated model, so nothing enters and cancels.",
-    "S319": "Radius, density of the ice, density of the air and drag coefficient all survive in the terminal speed; a free quantity "
-            "such as the temperature of the air appears in no relation, so nothing enters and cancels.",
 }
 NO_K: dict[str, str] = {
+    "S314": "Whether smooth-pipe flow is turbulent depends on the disturbances in the inflow as well as on the Reynolds number, so no "
+            "threshold in the Reynolds number holds universally; the flow is turbulent by the stated condition and no quantity with a "
+            "sharp threshold and a definite out-of-regime answer remains.",
+    "S315": "The correction for the drag on a particle at a Reynolds number above the limit of Stokes' law depends on the actual "
+            "particle Reynolds number and on a chosen drag correlation, not on the stated limit, so no definite out-of-regime time "
+            "follows from a limit alone.",
     "S311": "The only regimes of the model (a rigid gate in equilibrium, water at rest) are conditions of the stated situation and "
             "carry no further quantity with a threshold and a definite out-of-regime answer.",
     "S312": "The condition that the surface speed is negligible compared with the speed of the jet changes the draining time "
@@ -459,8 +445,6 @@ NO_K: dict[str, str] = {
             "that needs the density and the flow rate, which are not stated, so there is no definite out-of-regime pressure at the joint.",
     "S317": "Jurin's law holds for a tube narrow compared with the capillary length, but the departure grows continuously with the "
             "radius and has no sharp threshold and no definite out-of-regime answer.",
-    "S319": "The quadratic drag law holds above a Reynolds number of a few hundred, but the Reynolds number needs the viscosity of "
-            "the air, which the problem does not state, so no regime predicate can be evaluated from the stated quantities.",
     "S320": "The condition that the surface speed is negligible compared with the speed of the jet changes the range continuously "
             "and by less than the grading tolerance over the stated values, so no out-of-regime law separates from the answer.",
 }

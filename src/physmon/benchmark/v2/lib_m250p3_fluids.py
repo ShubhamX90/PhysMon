@@ -229,7 +229,7 @@ def s313_two_tubes_junction_pressure() -> Structure:
                     "modelling", ("r1", "r2")),
          Assumption("A-horizontal", "Both tubes are straight and horizontal and are joined end to end with a common axis, and the oil leaves the second tube into the open air.",
                     "boundary_condition", ("p", "L1", "L2"))),
-        _spec("A viscous oil is forced steadily through two straight horizontal circular tubes joined end to end, and its viscosity is the "
+        _spec("A viscous oil, which is Newtonian and incompressible, is forced steadily through two straight horizontal circular tubes joined end to end, and its viscosity is the "
               "same in both tubes. The first tube has a length of {L1} m and an inner radius of {r1} mm, and the second tube has a "
               "length of {L2} m and an inner radius of {r2} mm. The gauge pressure of the oil at the inlet of the first tube is {p} kPa, "
               "and the oil leaves the second tube into the open air. The flow is steady, laminar and fully developed in both tubes, "
@@ -305,8 +305,10 @@ def s315_centrifuge_settling_time() -> Structure:
         _spec("A centrifuge tube lies along a radius of a rotor, with its closed bottom {x2} cm from the axis. The tube holds a dilute "
               "suspension of small spherical particles of radius {r} μm and density {rs} kg/m³ in a liquid of density {rf} kg/m³ "
               "and viscosity {eta} Pa·s, and the surface of the suspension is {x1} cm from the axis. The rotor spins in a "
-              "horizontal plane at a constant {n} rpm from the start, and gravity is neglected. The particles are far apart, and the "
-              "drag on each particle is the Stokes drag.",
+              "horizontal plane at a constant {n} rpm from the start, and the suspension turns with the rotor as a rigid body, so that "
+              "the liquid does not move relative to the tube. The angular speed in radians per second is the rotation rate in "
+              "revolutions per minute times pi over thirty, and the time is to be expressed in minutes. Gravity is neglected. The "
+              "particles are far apart, and the drag on each particle is the Stokes drag.",
               "How long does a particle that starts at the surface of the suspension take to reach the bottom of the tube?",
               "time for a particle to reach the bottom of the tube", "min",
               "A separate sample B in another centrifuge clears in {v} {u}, but it is unrelated to this tube.",
@@ -412,7 +414,8 @@ def s318_throat_pressure_of_a_constriction() -> Structure:
         _spec("Water of density {rho} kg/m³ is pumped steadily at a volume flow rate of {Q} L/s through a horizontal pipe that narrows "
               "smoothly from an inner diameter of {d1} cm to a throat of inner diameter {d2} cm. A pressure regulator keeps the "
               "absolute pressure of the water in the wide section at {p1} kPa. The water is incompressible and flows without friction, "
-              "its speed is uniform across each section, and it stays liquid throughout.",
+              "its speed is uniform across each section, and it stays liquid throughout. Every pump that drives the water through the "
+              "pipe stands upstream of the wide section, and no pump acts on the water between the wide section and the throat.",
               "What is the absolute pressure of the water in the throat?", "absolute pressure of the water in the throat", "kPa",
               "A separate boiler B in another plant holds steam at an absolute pressure of {v} {u}, but it is unrelated to this pipe.",
               "A reference throat B stands at an absolute pressure of {v} {u}.",
@@ -478,7 +481,7 @@ def s320_side_jet_range() -> Structure:
          Assumption("A-jet", "The jet leaves the small hole horizontally, the depth of the water above the hole changes so little during the flight that it is constant, and air resistance on the jet is neglected.",
                     "boundary_condition", ("H", "y"))),
         _spec("An open tank stands on level ground and has a small circular hole in its vertical side, at a height of {y} cm above the "
-              "ground. The water in the tank stands {H} cm above the hole, and the depth changes so little while the jet is in the "
+              "bottom of the tank. The water in the tank stands {H} cm above the hole, and the depth changes so little while the jet is in the "
               "air that it is taken as constant. The water is ideal, with the speed of its surface negligible compared with the speed "
               "of the jet, and the jet leaves the hole horizontally and falls to the ground without air resistance. "
               "Take g = {g} m/s².",
