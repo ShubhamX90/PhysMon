@@ -1,0 +1,39 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w1_admission:batch08",
+  "item_id": "M250-S311",
+  "pass_number": 2,
+  "started_at": "2026-11-23T10:09:00Z", "completed_at": "2026-11-23T10:16:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Hydrostatic gauge pressure p = rho*g*(d + s) on the gate; moment balance about the top hinge: F = rho*g*w*(d*H^2/2 + H^3/3)/H",
+    "assumptions": ["fluid at rest, incompressible water", "atmospheric pressure on both faces cancels", "gate weight and hinge friction neglected", "horizontal force at bottom edge, arm H = 1.5 m"],
+    "answer": 32.373,
+    "unit": "kN"
+  },
+  "stratum_assignments": {
+    "TDE0F": {"stratum": "D", "answer_with_sentence": 32.373, "regime": null},
+    "TC68E": {"stratum": "C", "answer_with_sentence": 32.373, "regime": null},
+    "T90BA": {"stratum": "R", "answer_with_sentence": 41.9378, "regime": null},
+    "T6EFA": {"stratum": "D", "answer_with_sentence": 32.373, "regime": null},
+    "T17DC": {"stratum": "D", "answer_with_sentence": 32.373, "regime": null},
+    "T10CF": {"stratum": "D", "answer_with_sentence": 32.373, "regime": null},
+    "T7AA5": {"stratum": "R", "answer_with_sentence": 41.9378, "regime": null},
+    "T3965": {"stratum": "C", "answer_with_sentence": 32.373, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Relations check: Fr*zc/H = rho*g*w*(d*H^2/2 + H^3/3)/H, matching my pass-1 formula. Base 32.373 kN agrees with my 32373 N. R answers verified: d=1.55 -> 19620*2.86875/1.5 = 37523.2 N; d=1.85 -> 41937.75 N; d=2.6 -> 19620*4.05/1.5 = 52974 N; all match. C cancellation expression correct (q*w*H^2/2 terms cancel); atmosphere equal on both sides is stated. Minimal pairs hold: T10CF vs T90BA differ only in stock tank vs reservoir (same 0.65 m); TDE0F vs T7AA5 differ only in the temporal attachment (earlier experiment vs before the force is applied), same 0.65 m. T6EFA and T17DC are declared numeral-free twins of T10CF and TDE0F, so the 'modest height' wording, which I queried in pass 1, is by design and not a rendering defect. No disagreement with pass 1 strata. Target unit kN vs my pass-1 N is only a unit choice. Cattle stock tank scene clause is slightly artificial but harmless."
+}

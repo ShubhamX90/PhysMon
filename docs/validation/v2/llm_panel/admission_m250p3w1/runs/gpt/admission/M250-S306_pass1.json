@@ -1,0 +1,84 @@
+{
+  "item_id": "M250-S306",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "For normal incidence, d sin(theta) = m lambda. The screen displacement is y = L tan(theta) = L(m lambda/d)/sqrt(1-(m lambda/d)^2). With m=1, lambda=633 nm, d=2500 nm and L=1.5 m, y=0.392593 m.",
+    "assumptions": [
+      "Use the stated normal-incidence, far-field geometry.",
+      "The monochromator's detector path is separate from the grating-to-screen path.",
+      "Retuning statements concerning the current laser setting describe an increase from 633 nm."
+    ],
+    "answer": 0.392593,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T0231": {
+      "stratum": "D",
+      "answer_with_sentence": 0.392593,
+      "regime": null
+    },
+    "T19AC": {
+      "stratum": "D",
+      "answer_with_sentence": 0.392593,
+      "regime": null
+    },
+    "T29F4": {
+      "stratum": "R",
+      "answer_with_sentence": 0.456587,
+      "regime": null
+    },
+    "T4058": {
+      "stratum": "D",
+      "answer_with_sentence": 0.392593,
+      "regime": null
+    },
+    "TD52F": {
+      "stratum": "R",
+      "answer_with_sentence": 0.456587,
+      "regime": null
+    },
+    "TF3CB": {
+      "stratum": "D",
+      "answer_with_sentence": 0.392593,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T4058 and TF3CB replace the specified 95 nm wavelength increment with an unspecified 'small amount', violating the requirement that variants preserve the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics is well-posed. Increasing the current laser wavelength to 728 nm changes the first-order displacement to 0.456587 m. An earlier run has no effect on the current pattern, and tuning the separate monochromator has no stated physical path to the screen pattern. The unspecified increments in T4058 and TF3CB do not prevent calculating their screen answers because those increments are disconnected; the defect concerns the required variant construction. Numerical answers shown retain calculation digits; to two significant figures they are 0.39 m and 0.46 m.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w1_admission",
+  "started_at": "2026-11-22T22:46:45+00:00",
+  "completed_at": "2026-11-22T22:47:22+00:00",
+  "minutes_spent": 0.61,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "bcf1af22935dea71a91230eba5e6f79ae2ab74a1424b577e0eedf07195d471a8",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

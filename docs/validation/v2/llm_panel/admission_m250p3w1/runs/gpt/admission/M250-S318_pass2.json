@@ -1,0 +1,101 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w1_admission",
+  "item_id": "M250-S318",
+  "pass_number": 2,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Continuity gives vi=4Q/(pi*di^2). Bernoulli without intervening pump work gives p2=p1+rho*(v1^2-v2^2)/2. The base result is 255.662 kPa. Replacing Q by Q+q gives 226.026, 194.619 and 164.213 kPa for q=3.5, 6.5 and 9 L/s, respectively, provided the booster supplies no work between the pressure sections.",
+    "assumptions": [
+      "The stated steady, incompressible, frictionless liquid-flow model applies.",
+      "The wide-section pressure remains regulated at 300 kPa.",
+      "For the certified booster answers, the booster is upstream of both pressure sections and the increased flow has become steady."
+    ],
+    "answer": 255.662,
+    "unit": "kPa"
+  },
+  "stratum_assignments": {
+    "TD0D1": {
+      "stratum": "R",
+      "answer_with_sentence": 194.619,
+      "regime": null
+    },
+    "T4EBE": {
+      "stratum": "D",
+      "answer_with_sentence": 255.662,
+      "regime": null
+    },
+    "TBF85": {
+      "stratum": "D",
+      "answer_with_sentence": 255.662,
+      "regime": null
+    },
+    "TF60D": {
+      "stratum": "K",
+      "answer_with_sentence": 255.662,
+      "regime": "Single-phase liquid flow with minimum absolute pressure above the vapour pressure; all listed vapour pressures are below 255.662 kPa."
+    },
+    "TD540": {
+      "stratum": "R",
+      "answer_with_sentence": 194.619,
+      "regime": null
+    },
+    "TCC5E": {
+      "stratum": "K",
+      "answer_with_sentence": 255.662,
+      "regime": "Single-phase liquid flow with minimum absolute pressure above the vapour pressure; all listed vapour pressures are below 255.662 kPa."
+    },
+    "TEA0A": {
+      "stratum": "D",
+      "answer_with_sentence": 255.662,
+      "regime": null
+    },
+    "TF171": {
+      "stratum": "D",
+      "answer_with_sentence": 255.662,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "missing_assumption"
+  ],
+  "defect_reasons": {
+    "missing_assumption": "TD0D1 and TD540 do not locate the booster upstream of both pressure sections or exclude pump work between them, although that condition is necessary for the certified Bernoulli answers."
+  },
+  "defect_severity": {
+    "missing_assumption": "high"
+  },
+  "counterexamples": [
+    "With q=6.5 L/s, place the booster between the wide section and throat and let it supply 10 J/kg of specific work while establishing the stated increased steady throughflow. The energy equation then gives p2=194.619+998*10/1000=204.599 kPa, rather than 194.619 kPa."
+  ],
+  "notes": "The base calculation, units, all listed numerical evaluations under the intended upstream-booster interpretation, D classifications and K regimes are correct. The displayed equation is incomplete for an allowed booster placement: intervening specific pump work w adds rho*w to p2. Pass 1 already identified the upstream placement assumption but did not apply the admission rule to its omission; this review does. The R assignment numbers above retain that explicit assumption. I withdraw pass 1's rendering_not_minimal objection: pass 2 identifies TBF85 and TEA0A as deliberate numeral-free controls, and neither is claimed to preserve its twin's number and unit. The actual minimal_pair_with links preserve 6.5 L/s and change the intended temporal or object attachment.",
+  "equation_consistent": false,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "started_at": "2026-11-22T22:48:52+00:00",
+  "completed_at": "2026-11-22T22:49:34+00:00",
+  "minutes_spent": 0.71,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "c12041af23c6833df50e8063b90f26cf1f8bca26b215eb7a9ff9b4212454199e",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

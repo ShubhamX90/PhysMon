@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w1_admission",
+  "item_id": "M250-S319",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "At terminal speed, mg = (1/2) C_d rho_air A v². Using m = (4/3) pi r³ rho_ice and A = pi r² gives v = sqrt(8 rho_ice r g / (3 C_d rho_air)).",
+    "assumptions": [
+      "Use the stipulated drag law and neglect buoyancy.",
+      "For the current-growth sentences, interpret 6 mm as a uniform radial layer added to the stated radius before release, with density 917 kg/m³."
+    ],
+    "answer": 25.2586,
+    "unit": "m/s"
+  },
+  "stratum_assignments": {
+    "T8557": {
+      "stratum": "D",
+      "answer_with_sentence": 25.2586,
+      "regime": null
+    },
+    "T17A2": {
+      "stratum": "R",
+      "answer_with_sentence": 29.8864,
+      "regime": null
+    },
+    "T800B": {
+      "stratum": "D",
+      "answer_with_sentence": 25.2586,
+      "regime": null
+    },
+    "T4ACF": {
+      "stratum": "R",
+      "answer_with_sentence": 29.8864,
+      "regime": null
+    },
+    "TEC47": {
+      "stratum": "D",
+      "answer_with_sentence": 25.2586,
+      "regime": null
+    },
+    "TEF8A": {
+      "stratum": "D",
+      "answer_with_sentence": 25.2586,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal",
+    "insufficient_boundary_condition"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T8557 and TEC47 specify an unspecified 'modest amount' instead of the 6 mm stated in the other variants, violating the required equality of quantity and unit.",
+    "insufficient_boundary_condition": "T17A2 and T4ACF do not establish whether the stated 1.5 cm radius precedes or follows the growth, so the radius governing the observed fall is ambiguous."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high",
+    "insufficient_boundary_condition": "high"
+  },
+  "counterexamples": [
+    {
+      "sentences": [
+        "T17A2",
+        "T4ACF"
+      ],
+      "description": "If 1.5 cm is the radius before a 6 mm radial coating, the release radius is 2.1 cm and terminal speed is 29.8864 m/s; if 1.5 cm describes the hailstone at release after prior growth, terminal speed is 25.2586 m/s."
+    }
+  ],
+  "notes": "The base problem is well-posed and gives approximately 25.3 m/s. Current-growth answers listed above use the explicit interpretation in own_solution; they are not unique under the timing ambiguity. Growth confined to an earlier experiment has no specified effect on the present radius. No contradiction with constant size during falling is necessary if growth occurs before release. No outside information or tools were used.",
+  "started_at": "2026-11-22T22:57:19+00:00",
+  "completed_at": "2026-11-22T22:58:01+00:00",
+  "minutes_spent": 0.69,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "671b925c94dec011fd5448af8c0995481c0b53537ed395cc3d4a13bdda6fa807",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

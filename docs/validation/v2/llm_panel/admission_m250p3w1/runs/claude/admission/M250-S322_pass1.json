@@ -1,0 +1,37 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w1_admission:batch07",
+  "item_id": "M250-S322",
+  "pass_number": 1,
+  "started_at": "2026-11-23T10:00:00Z", "completed_at": "2026-11-23T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Doppler effect with a moving medium: f' = f (c + w - v_o)/(c + w - v_s), sound travelling downwind from car (source, behind) to cyclist (observer, ahead), all speeds relative to the road along the direction of travel.",
+    "assumptions": ["Uniform wind of 8 m/s along the direction of travel, so sound moves forward at 343 + 8 = 351 m/s relative to the road", "Source and observer move collinearly; car behind cyclist", "Steady speeds; subsonic motion"],
+    "answer": 25.644,
+    "unit": "Hz"
+  },
+  "stratum_assignments": {
+    "T109B": {"stratum": "D", "answer_with_sentence": 25.644, "regime": null},
+    "T925A": {"stratum": "D", "answer_with_sentence": 25.644, "regime": null},
+    "TE528": {"stratum": "R", "answer_with_sentence": 46.538, "regime": null},
+    "TDA29": {"stratum": "K", "answer_with_sentence": 25.644, "regime": "The separation matters only to whether the car is still behind the cyclist (sign of the relative geometry); the problem already states the car stays behind while the horn is heard, so the steady Doppler shift is independent of the separation."},
+    "T8770": {"stratum": "R", "answer_with_sentence": 46.538, "regime": null},
+    "TB88C": {"stratum": "D", "answer_with_sentence": 25.644, "regime": null},
+    "T1AC1": {"stratum": "D", "answer_with_sentence": 25.644, "regime": null},
+    "T2F3A": {"stratum": "K", "answer_with_sentence": 25.644, "regime": "Same as TDA29: car remains behind the cyclist."}
+  },
+  "validity": "uncertain",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 3,
+  "uncertain_fields": ["TE528 reading", "pairing of 'small amount' sentences"],
+  "defect_flags": ["other", "rendering_not_minimal"],
+  "defect_reasons": {
+    "other": "TE528 ('Before the horn sounded, the car had sped up by a further 14 m/s') admits the reading that the stated 25 m/s already includes the speed-up (answer 25.644 Hz) as well as the reading that the car now moves at 39 m/s (answer 46.538 Hz).",
+    "rendering_not_minimal": "TB88C and T1AC1 say 'a further small amount' while their apparent counterparts T925A and T109B say '14 m/s', so they do not state the same number and unit."
+  },
+  "defect_severity": {"other": "medium", "rendering_not_minimal": "medium"},
+  "counterexamples": [],
+  "notes": "Base: f' - f = 440*(345/326 - 1) = 440*19/326 = 25.644 Hz. With car at 39 m/s: 440*33/312 = 46.538 Hz. Distance sentences TDA29/T2F3A state the same value (130 m) and differ only in wording. The 'small amount' sentences are attached to the lorry or to an earlier experiment and are disconnected regardless of value."
+}

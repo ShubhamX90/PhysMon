@@ -1,0 +1,115 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w1_admission",
+  "item_id": "M250-S301",
+  "pass_number": 1,
+  "started_at": "2026-11-22T22:50:54+00:00",
+  "completed_at": "2026-11-22T22:52:15+00:00",
+  "minutes_spent": 1.35,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Snell's law gives r = arcsin(sin(50 degrees)/1.52) = approximately 30.26 degrees. Parallel faces with air on both sides give an emerging ray parallel to the incident ray. Their perpendicular separation is d = t sin(i-r)/cos(r), giving d = 4.69 mm.",
+    "assumptions": [
+      "Geometrical optics applies, as stipulated by the single-ray description.",
+      "The stated refractive index applies to the incident light."
+    ],
+    "answer": 4.69,
+    "unit": "mm"
+  },
+  "stratum_assignments": {
+    "TB949": {
+      "stratum": "D",
+      "answer_with_sentence": 4.69,
+      "regime": null
+    },
+    "T8E1D": {
+      "stratum": "C",
+      "answer_with_sentence": 4.69,
+      "regime": null
+    },
+    "T1CEA": {
+      "stratum": "D",
+      "answer_with_sentence": 4.69,
+      "regime": null
+    },
+    "TE654": {
+      "stratum": "C",
+      "answer_with_sentence": 4.69,
+      "regime": null
+    },
+    "T7DEB": {
+      "stratum": "D",
+      "answer_with_sentence": 4.69,
+      "regime": null
+    },
+    "T15D7": {
+      "stratum": "D",
+      "answer_with_sentence": 4.69,
+      "regime": null
+    },
+    "TEE37": {
+      "stratum": "R",
+      "answer_with_sentence": 6.76,
+      "regime": null
+    },
+    "T4EFC": {
+      "stratum": "R",
+      "answer_with_sentence": 6.76,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal",
+    "insufficient_boundary_condition"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The sheet-thickness variants do not all retain the same stated number and unit: TB949 and T15D7 say only 'thin', whereas the other sheet variants specify 5.3 mm.",
+    "insufficient_boundary_condition": "TEE37 and T4EFC do not specify that the added sheet covers the illuminated broad face and is traversed by the beam, so its placement on the standing plate does not uniquely determine the displacement."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high",
+    "insufficient_boundary_condition": "high"
+  },
+  "counterexamples": [
+    {
+      "sentences": [
+        "TEE37",
+        "T4EFC"
+      ],
+      "case": "A sheet laid across the upper edge of the standing plate, above the beam, is not traversed by the ray.",
+      "answer": 4.69,
+      "unit": "mm"
+    },
+    {
+      "sentences": [
+        "TEE37",
+        "T4EFC"
+      ],
+      "case": "A sheet laid flush against a broad face, covering the beam position, adds 5.3 mm of glass along the face normal.",
+      "answer": 6.76,
+      "unit": "mm"
+    }
+  ],
+  "notes": "The base problem is well-posed. The R assignments and their numerical answers use the intended interpretation that the sheet forms an additional parallel layer traversed by the beam; the total glass thickness is then 17.3 mm. The screen distance cancels when comparing the emerging ray with the extrapolated incident ray at a common screen plane, so both screen sentences are C. The tray sheets and sheets explicitly restricted to an earlier run are D. Both screen variants retain 55 cm, and all explicitly numerical sheet variants retain 5.3 mm. No thin-sheet approximation is needed for the displacement formula.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "cb73e516b7409fa8ffe709c6b5cb276bc0c0d21fc28d92aa47f2c48f282bcaf1",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

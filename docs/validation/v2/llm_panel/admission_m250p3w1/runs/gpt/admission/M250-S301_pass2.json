@@ -1,0 +1,117 @@
+{
+  "item_id": "M250-S301",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Snell's law gives r = asin(sin(50 degrees)/1.52). The emergent and incident rays are parallel, with perpendicular separation d = t sin(50 degrees - r)/cos(r). For t = 12 mm, d = 4.69176 mm. An additional parallel layer of the same glass traversed by the beam replaces t by t + q.",
+    "assumptions": [
+      "The stated refractive index applies to the incident light.",
+      "For the authors' added-sheet answers, the sheet must cover the beam position and have its broad faces parallel to the plate faces."
+    ],
+    "answer": 4.69176,
+    "unit": "mm"
+  },
+  "stratum_assignments": {
+    "TB949": {
+      "stratum": "D",
+      "answer_with_sentence": 4.69176,
+      "regime": null
+    },
+    "T8E1D": {
+      "stratum": "C",
+      "answer_with_sentence": 4.69176,
+      "regime": null
+    },
+    "T1CEA": {
+      "stratum": "D",
+      "answer_with_sentence": 4.69176,
+      "regime": null
+    },
+    "TE654": {
+      "stratum": "C",
+      "answer_with_sentence": 4.69176,
+      "regime": null
+    },
+    "T7DEB": {
+      "stratum": "D",
+      "answer_with_sentence": 4.69176,
+      "regime": null
+    },
+    "T15D7": {
+      "stratum": "D",
+      "answer_with_sentence": 4.69176,
+      "regime": null
+    },
+    "TEE37": {
+      "stratum": "R",
+      "answer_with_sentence": 6.76395,
+      "regime": null
+    },
+    "T4EFC": {
+      "stratum": "R",
+      "answer_with_sentence": 6.76395,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "TEE37 and T4EFC do not specify that the sheet covers the beam position with its faces parallel to the plate faces, so laying it flat on the standing plate does not establish the authors' asserted additional traversed thickness q."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high"
+  },
+  "counterexamples": [
+    {
+      "sentences": [
+        "TEE37",
+        "T4EFC"
+      ],
+      "case": "The sheet rests horizontally on the upper edge of the standing plate while the beam crosses the plate below that edge; the beam never traverses the sheet.",
+      "answer": 4.69176,
+      "unit": "mm"
+    },
+    {
+      "sentences": [
+        "TEE37",
+        "T4EFC"
+      ],
+      "case": "The sheet lies against a broad face, parallel to it and covering the beam position; the beam traverses 17.3 mm of glass.",
+      "answer": 6.76395,
+      "unit": "mm"
+    }
+  ],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "notes": "The base relations and answer are correct. With the intended additional parallel layer traversed by the beam, all R answers check: q = 2.6, 5.3 and 7.4 mm gives 5.70830, 6.76395 and 7.58501 mm, respectively. The R assignments and displayed answers are conditional on that unstated geometry. The screen-distance terms cancel exactly at all three listed distances, after expressing t and q in a common length unit. The tray sheets and sheets restricted to an earlier run are disconnected at every listed thickness. There are no K claims to check. I withdraw the pass-1 rendering_not_minimal flag: pass 2 explicitly identifies TB949 and T15D7 as deliberate numeral-free controls rather than equal-numeral minimal pairs. The claimed minimal pair T1CEA/T4EFC preserves 5.3 mm and changes the attachment, and the earlier-run pair is explicitly not claimed to be minimal. Numerical precision is adequate. The remaining defect is the missing sheet geometry and beam-intersection condition; the authors' wiring assumes these without stating them.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w1_admission",
+  "started_at": "2026-11-22T22:52:15+00:00",
+  "completed_at": "2026-11-22T22:53:09+00:00",
+  "minutes_spent": 0.91,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "a75051bc733c68cfcf38c47115500d12ed7af6088541103d2413781a7af2412d",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w1_admission:batch02",
+  "item_id": "M250-S315",
+  "pass_number": 1,
+  "started_at": "2026-11-23T10:15:00Z", "completed_at": "2026-11-23T10:25:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Stokes sedimentation in a centrifugal field: dr/dt = s omega^2 r with s = 2 a^2 (rho_p - rho_f)/(9 mu); t = ln(r_bottom/r_surface)/(s omega^2)",
+    "assumptions": ["particle moves at its local terminal velocity (inertial relaxation time ~1e-8 s, negligible)", "gravity neglected (stated)", "Stokes drag, non-interacting particles (stated)", "liquid co-rotates rigidly with the rotor at constant omega from t = 0", "topping up adds liquid on the open (inner) side, moving the surface towards the axis"],
+    "answer": 398.68,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "T2122": {"stratum": "D", "answer_with_sentence": 398.68, "regime": null},
+    "T4365": {"stratum": "R", "answer_with_sentence": 678.69, "regime": null},
+    "T4F10": {"stratum": "D", "answer_with_sentence": 398.68, "regime": null},
+    "T18A5": {"stratum": "D", "answer_with_sentence": 398.68, "regime": null},
+    "T81B5": {"stratum": "D", "answer_with_sentence": 398.68, "regime": null},
+    "T8774": {"stratum": "R", "answer_with_sentence": 678.69, "regime": null},
+    "T36DE": {"stratum": "K", "answer_with_sentence": 398.68, "regime": "Stokes drag holds for Re < 1.6; the maximum particle Re here is about 1.6e-7"},
+    "TBE16": {"stratum": "K", "answer_with_sentence": 398.68, "regime": "Stokes drag holds for Re up to 1.6; the maximum particle Re here is about 1.6e-7"}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "natural", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "s = 2(0.4e-6)^2(900)/(9*0.001) = 3.2e-8 s; omega = 2000*2pi/60 = 209.44 rad/s, omega^2 = 43864.9 s^-2; s omega^2 = 1.40368e-3 s^-1. t = ln(14/8)/1.40368e-3 = 0.559616/1.40368e-3 = 398.68 s. With a 2.6 cm top-up the surface is at 5.4 cm: t = ln(14/5.4)/1.40368e-3 = 0.952659/1.40368e-3 = 678.69 s. Maximum speed s omega^2 r_b = 1.97e-4 m/s gives Re (diameter-based) = 1000*1.97e-4*0.8e-6/0.001 = 1.6e-7, deep inside the Stokes regime. The two Reynolds sentences state the same number and differ only in wording. The 'modest depth' sentences carry no number, unlike their apparent 2.6 cm twins; I take them as numeral-free controls and do not flag them."
+}

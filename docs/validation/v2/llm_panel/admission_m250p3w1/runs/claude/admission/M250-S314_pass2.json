@@ -1,0 +1,32 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w1_admission:batch01",
+  "item_id": "M250-S314",
+  "pass_number": 2,
+  "started_at": "2026-11-23T10:08:30Z", "completed_at": "2026-11-23T10:14:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Darcy-Weisbach dp = f (L/D) (rho v^2/2) with Blasius f = 0.316 Re^(-1/4), Re = rho v D / mu",
+    "assumptions": ["steady, fully developed, incompressible turbulent flow", "smooth horizontal pipe", "Blasius correlation as stated"],
+    "answer": 11.6123,
+    "unit": "kPa"
+  },
+  "stratum_assignments": {
+    "TC8D5": {"stratum": "D", "answer_with_sentence": 11.6123, "regime": null},
+    "T19AE": {"stratum": "K", "answer_with_sentence": 11.6123, "regime": "Re > threshold; Re = 59880 > 2600"},
+    "T5154": {"stratum": "R", "answer_with_sentence": 16.5476, "regime": null},
+    "TE188": {"stratum": "D", "answer_with_sentence": 11.6123, "regime": null},
+    "T255C": {"stratum": "D", "answer_with_sentence": 11.6123, "regime": null},
+    "TD6A0": {"stratum": "C", "answer_with_sentence": 11.6123, "regime": null},
+    "T110D": {"stratum": "K", "answer_with_sentence": 11.6123, "regime": "Re > threshold; Re = 59880 > 2600"},
+    "TFB2B": {"stratum": "C", "answer_with_sentence": 11.6123, "regime": null},
+    "T91A0": {"stratum": "R", "answer_with_sentence": 16.5476, "regime": null},
+    "T431C": {"stratum": "D", "answer_with_sentence": 11.6123, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Base answer 11.6123 kPa agrees with my pass-1 value (11612 Pa). R answers check: dp scales linearly with L, so 11.6123*49/40 = 14.2251, *57/40 = 16.5476, *76/40 = 22.0634 kPa. C sentences: dp = (q + dp) - q, the downstream absolute pressure cancels; 181 kPa is physically reasonable. K: Re = 59880 exceeds each listed threshold (2400, 2600, 3000), and the base problem already states the flow is turbulent, so the K sentences are consistent with it; Re is also below ~1e5 where Blasius holds. Minimal pairs T255C/T91A0 and TC8D5/T5154 share 17 m and differ only in attachment or time; TE188 and T431C are declared numeral-free twins, which explains the absence of a number noted in pass 1. Pass-1 strata agree with all claims."
+}

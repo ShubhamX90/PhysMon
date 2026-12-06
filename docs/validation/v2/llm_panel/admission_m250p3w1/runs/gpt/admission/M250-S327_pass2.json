@@ -1,0 +1,115 @@
+{
+  "item_id": "M250-S327",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "From omega² = gk, cg = d(omega)/dk = sqrt(g/k)/2, with k = 2*pi/lambda. Thus cg = 7.64784 m/s and t = D/cg, converting distance to metres and time to hours.",
+    "assumptions": [
+      "The stated deep-water, small-amplitude gravity-wave dispersion relation governs propagation.",
+      "Energy travels at the group speed over the stated straight-line distance.",
+      "A current-case storm displacement increases the propagation distance from 1800 km to 2320 km."
+    ],
+    "answer": 65.3779,
+    "unit": "h"
+  },
+  "stratum_assignments": {
+    "TE59D": {
+      "stratum": "C",
+      "answer_with_sentence": 65.3779,
+      "regime": null
+    },
+    "T7D88": {
+      "stratum": "K",
+      "answer_with_sentence": 65.3779,
+      "regime": "Deep water requires kh much greater than 1; all listed depths satisfy this comfortably."
+    },
+    "T2B29": {
+      "stratum": "D",
+      "answer_with_sentence": 65.3779,
+      "regime": null
+    },
+    "T36F0": {
+      "stratum": "D",
+      "answer_with_sentence": 65.3779,
+      "regime": null
+    },
+    "T0243": {
+      "stratum": "C",
+      "answer_with_sentence": 65.3779,
+      "regime": null
+    },
+    "TE8CB": {
+      "stratum": "D",
+      "answer_with_sentence": 65.3779,
+      "regime": null
+    },
+    "T34E6": {
+      "stratum": "K",
+      "answer_with_sentence": 65.3779,
+      "regime": "Deep water requires kh much greater than 1; all listed depths satisfy this comfortably."
+    },
+    "TCA91": {
+      "stratum": "R",
+      "answer_with_sentence": 84.2649,
+      "regime": null
+    },
+    "T1C6B": {
+      "stratum": "R",
+      "answer_with_sentence": 84.2649,
+      "regime": null
+    },
+    "TCB8C": {
+      "stratum": "D",
+      "answer_with_sentence": 65.3779,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "inconsistent_units",
+    "other"
+  ],
+  "defect_reasons": {
+    "inconsistent_units": "Both density-cancellation explanations incorrectly give inertia per unit area as q*y/k, whose dimensions are kg/m; the effective mass per unit area is q/k, with dimensions kg/m².",
+    "other": "The outside-regime reference time D/sqrt(g*q) requires shallow water, kq much less than 1, and does not correctly describe the cited depth of 30 m or the general complement of q > lambda/2."
+  },
+  "defect_severity": {
+    "inconsistent_units": "high",
+    "other": "high"
+  },
+  "counterexamples": [
+    "With q = 1024 kg/m³, y = 1 m and k = 2*pi/150 m⁻¹, q*y/k has units kg/m rather than the required kg/m².",
+    "At depth 30 m and wavelength 150 m, kh = 1.257. The finite-depth relation omega² = gk*tanh(kh) gives a group speed about 9.94 m/s and a travel time about 50.3 h; D/sqrt(g*h) instead gives about 29.2 h."
+  ],
+  "notes": "The base problem, all stratum assignments, the explicitly linked numerical minimal pairs, and every certified numerical answer are correct within rounding. Density cancels using effective mass per unit area q/k. The depth threshold lambda/2 is a conventional approximate deep-water cutoff; every listed depth is far inside the valid regime. The incorrect shallow-water reference remains a physics claim even though it is excluded from the certified answers. I withdraw the pass-1 rendering_not_minimal flag because pass 2 explicitly identifies the numeral-free sentences as controls rather than numerical minimal pairs. Their missing numbers are intentional, and neither is named in a minimal_pair_with claim.",
+  "equation_consistent": false,
+  "units_consistent": false,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w1_admission",
+  "started_at": "2026-11-22T22:59:18+00:00",
+  "completed_at": "2026-11-22T23:00:04+00:00",
+  "minutes_spent": 0.76,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "d165488e70835695f6f63ad3842541cfda21f339276bf26893543bb820a10434",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

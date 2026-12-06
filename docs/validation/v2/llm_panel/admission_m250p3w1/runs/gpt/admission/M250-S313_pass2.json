@@ -1,0 +1,102 @@
+{
+  "item_id": "M250-S313",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "For incompressible Newtonian flow, Hagen–Poiseuille gives Δp_i = 8μL_iQ/(πr_i^4). Equal flow rates imply p_joint,g = 60(L2/r2^4)/(L1/r1^4 + L2/r2^4) = 46.285714 kPa.",
+    "assumptions": [
+      "The oil is Newtonian and incompressible, as specified in the authors' assumptions but not in the rendered problem.",
+      "The conventional no-slip boundary condition applies.",
+      "The outlet pressure equals the surrounding atmospheric pressure.",
+      "The stated fully developed flow and neglect of entrance and joint losses apply."
+    ],
+    "answer": 46.2857142857,
+    "unit": "kPa"
+  },
+  "stratum_assignments": {
+    "TDCC9": {
+      "stratum": "C",
+      "answer_with_sentence": 46.2857142857,
+      "regime": null
+    },
+    "TDAEE": {
+      "stratum": "C",
+      "answer_with_sentence": 46.2857142857,
+      "regime": null
+    },
+    "TD1F1": {
+      "stratum": "D",
+      "answer_with_sentence": 46.2857142857,
+      "regime": null
+    },
+    "T160B": {
+      "stratum": "R",
+      "answer_with_sentence": 54.8037889039,
+      "regime": null
+    },
+    "T3F72": {
+      "stratum": "R",
+      "answer_with_sentence": 54.8037889039,
+      "regime": null
+    },
+    "TB849": {
+      "stratum": "D",
+      "answer_with_sentence": 46.2857142857,
+      "regime": null
+    },
+    "T3E70": {
+      "stratum": "D",
+      "answer_with_sentence": 46.2857142857,
+      "regime": null
+    },
+    "TBB3E": {
+      "stratum": "D",
+      "answer_with_sentence": 46.2857142857,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "missing_assumption"
+  ],
+  "defect_reasons": {
+    "missing_assumption": "The rendered problem does not state Newtonian rheology, which is necessary for the claimed Poiseuille resistance ratio; including it only in the authors' assumptions does not satisfy the requirement that answer-deciding conditions appear in the problem."
+  },
+  "defect_severity": {
+    "missing_assumption": "high"
+  },
+  "counterexamples": [
+    "A Bingham fluid with constant plastic viscosity and yield stress 10 Pa can have steady, laminar, fully developed flow under the stated conditions. At the claimed joint pressure, the wall shear stresses in the first and second tubes are approximately 17.14 Pa and 57.86 Pa. Their unequal Bingham flow correction factors make the two volumetric flow rates unequal, so this joint pressure cannot satisfy continuity."
+  ],
+  "notes": "All equations, cancellations, wiring and certified numerical answers are correct under the authors' Newtonian, incompressible model. Adding 0.7, 1.7 and 3.1 m to L2 gives respectively 51.8124, 54.8038 and 56.5622 kPa. Atmospheric pressure cancels when converting the joint pressure to gauge pressure. Both numerical minimal pairs preserve 1.7 m and change the intended physical or temporal attachment. I withdraw the pass-1 rendering_not_minimal flag: pass 2 explicitly identifies TB849 and TBB3E as deliberate numeral-free controls, rather than numerical minimal pairs, and their twin descriptions accurately describe the substitution. The missing constitutive assumption remains a defect in the rendered problem despite its inclusion in the authors' metadata.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w1_admission",
+  "started_at": "2026-11-22T22:46:03+00:00",
+  "completed_at": "2026-11-22T22:46:40+00:00",
+  "minutes_spent": 0.62,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "ff854604f72f9236a89a18b0e2e2c7c247c8476b29b7f01adb44c2d2ea67318d",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

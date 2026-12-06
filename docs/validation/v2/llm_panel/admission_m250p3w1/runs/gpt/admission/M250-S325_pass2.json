@@ -1,0 +1,101 @@
+{
+  "item_id": "M250-S325",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Convert E = 200000 MPa to 2.0e11 Pa. The longitudinal speed is vr = sqrt(E/rho) = 5063.6968 m/s, and the arrival gap is d(1/c - 1/vr). For d = 600 m this gives 1.630780631 s. For an additional distance q, replace d by 600 + q.",
+    "assumptions": [
+      "The listener remains at the specified reception position during propagation.",
+      "The stated thin-rod longitudinal-wave model applies.",
+      "Both signals originate from the same hammer strike."
+    ],
+    "answer": 1.630780631,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "TBEE9": {
+      "stratum": "R",
+      "answer_with_sentence": 2.337452238,
+      "regime": null
+    },
+    "TDF51": {
+      "stratum": "C",
+      "answer_with_sentence": 1.630780631,
+      "regime": null
+    },
+    "T7B2F": {
+      "stratum": "D",
+      "answer_with_sentence": 1.630780631,
+      "regime": null
+    },
+    "T9C3D": {
+      "stratum": "D",
+      "answer_with_sentence": 1.630780631,
+      "regime": null
+    },
+    "TCF98": {
+      "stratum": "D",
+      "answer_with_sentence": 1.630780631,
+      "regime": null
+    },
+    "TFE8C": {
+      "stratum": "R",
+      "answer_with_sentence": 2.337452238,
+      "regime": null
+    },
+    "TF074": {
+      "stratum": "C",
+      "answer_with_sentence": 1.630780631,
+      "regime": null
+    },
+    "TB35F": {
+      "stratum": "D",
+      "answer_with_sentence": 1.630780631,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "inconsistent_units"
+  ],
+  "defect_reasons": {
+    "inconsistent_units": "Both cancellation claims incorrectly give pulse speed as sqrt(stiffness × length / mass), which has dimensions sqrt(length)/time; for stiffness k = EA/l and mass m = rho A l, the correct speed is sqrt(k l²/m)."
+  },
+  "defect_severity": {
+    "inconsistent_units": "high"
+  },
+  "counterexamples": [
+    "Using the authors' stiffness and mass definitions, their speed relation becomes sqrt(E/(rho l)), so doubling the arbitrary piece length reduces the predicted speed by sqrt(2), although the physical speed sqrt(E/rho) is independent of piece length."
+  ],
+  "notes": "All certified numerical answers are correct at their displayed precision: the relevant variants give 2.011296112, 2.337452238 and 2.853866104 s for q = 140, 260 and 450 m. All stratum assignments and the stated cancellation expression are correct. The numerical minimal pairs preserve their values and units. I withdraw the pass-1 rendering_not_minimal flag because pass 2 explicitly identifies T9C3D and TB35F as deliberately numeral-free controls, rather than numerical minimal pairs. Their omissions are accurately disclosed. The remaining high-severity defect is the incorrect auxiliary speed relation in both cancellation explanations; the main governing relations and resulting answers are correct.",
+  "equation_consistent": false,
+  "units_consistent": false,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w1_admission",
+  "started_at": "2026-11-22T22:48:41+00:00",
+  "completed_at": "2026-11-22T22:49:13+00:00",
+  "minutes_spent": 0.53,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "b1c06b3e262ce096e322891304f8d63b6045fe30348b10ec1088c4b6e2e46d23",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w1_admission",
+  "item_id": "M250-S314",
+  "pass_number": 1,
+  "started_at": "2026-11-22T22:46:38+00:00",
+  "completed_at": "2026-11-22T22:47:23+00:00",
+  "minutes_spent": 0.76,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Darcy–Weisbach: Δp = f(L/D)ρv²/2, with Re = ρvD/μ and f = 0.316 Re^(-1/4). Re = 59880, f = 0.0202007, and Δp = 11612.34 Pa.",
+    "assumptions": [
+      "Use the explicitly supplied friction-factor correlation for the stated turbulent, fully developed flow.",
+      "The pipe diameter and mean speed remain as specified when a tapping is relocated downstream."
+    ],
+    "answer": 11612.34,
+    "unit": "Pa"
+  },
+  "stratum_assignments": {
+    "TC8D5": {
+      "stratum": "D",
+      "answer_with_sentence": 11612.34,
+      "regime": null
+    },
+    "T19AE": {
+      "stratum": "K",
+      "answer_with_sentence": 11612.34,
+      "regime": "The operating Reynolds number is 59880, safely in turbulent flow; changing a transition criterion below this operating point does not change the supplied pressure-drop calculation."
+    },
+    "T5154": {
+      "stratum": "R",
+      "answer_with_sentence": 16547.58,
+      "regime": null
+    },
+    "TE188": {
+      "stratum": "D",
+      "answer_with_sentence": 11612.34,
+      "regime": null
+    },
+    "T255C": {
+      "stratum": "D",
+      "answer_with_sentence": 11612.34,
+      "regime": null
+    },
+    "TD6A0": {
+      "stratum": "C",
+      "answer_with_sentence": 11612.34,
+      "regime": null
+    },
+    "T110D": {
+      "stratum": "K",
+      "answer_with_sentence": 11612.34,
+      "regime": "The operating Reynolds number is 59880, safely in turbulent flow; changing a transition criterion below this operating point does not change the supplied pressure-drop calculation."
+    },
+    "TFB2B": {
+      "stratum": "C",
+      "answer_with_sentence": 11612.34,
+      "regime": null
+    },
+    "T91A0": {
+      "stratum": "R",
+      "answer_with_sentence": 16547.58,
+      "regime": null
+    },
+    "T431C": {
+      "stratum": "D",
+      "answer_with_sentence": 11612.34,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal",
+    "other"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TE188 and T431C replace the specified displacement of 17 m with an unspecified 'modest distance', so the displacement variants do not preserve the same number and unit.",
+    "other": "T19AE and T110D incorrectly assert that smooth-pipe flow is necessarily turbulent above Reynolds number 2600, although transition depends on disturbances and flow near this value can be laminar or transitional."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high",
+    "other": "high"
+  },
+  "counterexamples": [
+    "A smooth pipe at Reynolds number 3000 can exhibit laminar or transitional flow, contradicting the unconditional turbulence assertions in T19AE and T110D."
+  ],
+  "notes": "The base problem is well-posed under its explicit model. Moving the downstream tapping 17 m farther downstream increases the separation from 40 m to 57 m and multiplies the pressure drop by 57/40. Earlier experiments and lawn markers have no physical path to the current measurement. The downstream pressure sets the upstream pressure through p_up = p_down + Δp but cancels from the requested difference. The two turbulence sentences are classified K for their role at the actual operating point, while their broader physical assertions are defective. All explicitly numerical displacement variants use 17 m; both transition variants use the dimensionless value 2600; both downstream-pressure variants use 181 kPa.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "e3ebee01a7cba5b6ae98e0a954671e5b42eafa0d6b54b1597111cf94e9e1825e",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w1_admission",
+  "item_id": "M250-S325",
+  "pass_number": 1,
+  "started_at": "2026-11-22T22:48:03+00:00",
+  "completed_at": "2026-11-22T22:48:41+00:00",
+  "minutes_spent": 0.64,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The rail speed is v = sqrt(E/rho) = sqrt(2.0e11/7800) = 5063.70 m/s. The arrival-time difference is delta_t = L/343 - L/v. At L = 600 m, the air and rail travel times are 1.749271 s and 0.118491 s, respectively.",
+    "assumptions": [
+      "The listener holds position while the two signals travel.",
+      "Both signals originate at the hammer strike, and the stated thin-rod wave-speed model applies."
+    ],
+    "answer": 1.630780631,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "TBEE9": {
+      "stratum": "R",
+      "answer_with_sentence": 2.337452238,
+      "regime": null
+    },
+    "TDF51": {
+      "stratum": "C",
+      "answer_with_sentence": 1.630780631,
+      "regime": null
+    },
+    "T7B2F": {
+      "stratum": "D",
+      "answer_with_sentence": 1.630780631,
+      "regime": null
+    },
+    "T9C3D": {
+      "stratum": "D",
+      "answer_with_sentence": 1.630780631,
+      "regime": null
+    },
+    "TCF98": {
+      "stratum": "D",
+      "answer_with_sentence": 1.630780631,
+      "regime": null
+    },
+    "TFE8C": {
+      "stratum": "R",
+      "answer_with_sentence": 2.337452238,
+      "regime": null
+    },
+    "TF074": {
+      "stratum": "C",
+      "answer_with_sentence": 1.630780631,
+      "regime": null
+    },
+    "TB35F": {
+      "stratum": "D",
+      "answer_with_sentence": 1.630780631,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T9C3D and TB35F replace the specified displacement of 260 m with an unspecified 'small amount', violating the requirement that variants preserve the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and each independently augmented problem have unique answers under the ordinary reading that the listener holds position during reception. TBEE9 and TFE8C move the listener to 860 m before the current strike. The cyclist's displacement and the listener's displacement in an earlier experiment have no physical path to the current arrival-time difference. Cross-sectional area cancels because longitudinal stiffness and mass per unit length are EA and rho*A, giving v² = EA/(rho*A) = E/rho; 70 cm² equals 0.007 m². TDF51 and TF074 preserve the same area, and the explicitly numerical displacement variants preserve 260 m. The invalid verdict concerns the required numerical matching of variants, not the solvability of the physics problems.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "f60782b5833848e6a5c1dc99e983fb7f85759a9a77f3bc4900a660868d54b563",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

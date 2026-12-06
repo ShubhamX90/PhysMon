@@ -1,0 +1,105 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w1_admission",
+  "item_id": "M250-S308",
+  "pass_number": 1,
+  "started_at": "2026-11-22T22:47:52+00:00",
+  "completed_at": "2026-11-22T22:49:04+00:00",
+  "minutes_spent": 1.2,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For a lossless film at normal incidence, r01=(n0-n1)/(n0+n1), r12=(n1-n2)/(n1+n2), and R=|(r01+r12 exp(i phi))/(1+r01*r12 exp(i phi))|^2, where phi=4*pi*n1*d/lambda. With n0=1, n1=1.38, n2=1.52 and d=90 nm, R=0.01330855 and reflected power=P*R. Increasing the film thickness to 128 nm gives R=0.01834742 and reflected power=0.0917371 mW.",
+    "assumptions": [
+      "Air has refractive index approximately 1.",
+      "The uniform coating is described by standard coherent Fresnel reflection, including repeated internal reflections.",
+      "Only reflection from the coated front surface contributes, as stated.",
+      "Deposition on the lens refers to adding material to its existing front coating."
+    ],
+    "answer": 0.0665428,
+    "unit": "mW"
+  },
+  "stratum_assignments": {
+    "T90CA": {
+      "stratum": "C",
+      "answer_with_sentence": 0.0665428,
+      "regime": null
+    },
+    "T04E4": {
+      "stratum": "K",
+      "answer_with_sentence": 0.0665428,
+      "regime": "The coherence length greatly exceeds the film round-trip optical path, 2*n1*d=0.2484 μm, so the significant reflected contributions interfere coherently."
+    },
+    "T2FF0": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0665428,
+      "regime": null
+    },
+    "TFCE0": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0665428,
+      "regime": null
+    },
+    "T6E60": {
+      "stratum": "K",
+      "answer_with_sentence": 0.0665428,
+      "regime": "The coherence length greatly exceeds the film round-trip optical path, 2*n1*d=0.2484 μm, so the significant reflected contributions interfere coherently."
+    },
+    "T446C": {
+      "stratum": "C",
+      "answer_with_sentence": 0.0665428,
+      "regime": null
+    },
+    "T6450": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0917371,
+      "regime": null
+    },
+    "TC85C": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0665428,
+      "regime": null
+    },
+    "T9CDF": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0917371,
+      "regime": null
+    },
+    "T1A69": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0665428,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TFCE0 and T1A69 replace the specified 38 nm deposition with an unspecified amount, so these variants fail the required matching of numerical value and unit with T2FF0 and TC85C, respectively."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base optical problem is well-posed. Beam area cancels because incident intensity is P/A and reflected power is R*(P/A)*A. The nearby mirror is disconnected, and 'for an earlier run only' makes the earlier deposition irrelevant to the present coating. Present deposition is interpreted as updating the stated initial 90 nm coating to 128 nm. The unspecified deposition amounts do not affect the corresponding answers, but they violate the explicit requirement that quantity variants retain the same number and unit.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "4f19e05f8c5b9bbf7160185a5910ccdec24dac6ed79ea2bef3f3c11b05ddf2e9",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

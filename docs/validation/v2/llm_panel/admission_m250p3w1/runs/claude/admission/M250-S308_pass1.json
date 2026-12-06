@@ -1,0 +1,30 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w1_admission:batch06",
+  "item_id": "M250-S308",
+  "pass_number": 1,
+  "started_at": "2026-11-23T10:33:00Z", "completed_at": "2026-11-23T10:48:00Z", "minutes_spent": 15,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Single-layer thin-film (Airy) reflectance at normal incidence: R = (r01^2 + r12^2 + 2 r01 r12 cos delta)/(1 + r01^2 r12^2 + 2 r01 r12 cos delta), delta = 4 pi n1 d / lambda; P_r = R P",
+    "assumptions": ["normal incidence", "non-absorbing coating and glass", "only front coated surface reflection", "coherent multiple-beam interference within the coating", "incident medium air n = 1"],
+    "answer": 0.06654,
+    "unit": "mW"
+  },
+  "stratum_assignments": {
+    "T90CA": {"stratum": "C", "answer_with_sentence": 0.06654, "regime": null},
+    "T04E4": {"stratum": "K", "answer_with_sentence": 0.06654, "regime": "matters only if the coherence length were comparable to or shorter than the round-trip optical path in the coating, 2 n1 d ~ 0.25 um (or 0.35 um with the extra layer); 300 um is far longer"},
+    "T2FF0": {"stratum": "D", "answer_with_sentence": 0.06654, "regime": null},
+    "TFCE0": {"stratum": "D", "answer_with_sentence": 0.06654, "regime": null},
+    "T6E60": {"stratum": "K", "answer_with_sentence": 0.06654, "regime": "as T04E4: coherence length >> 2 n1 d"},
+    "T446C": {"stratum": "C", "answer_with_sentence": 0.06654, "regime": null},
+    "T6450": {"stratum": "R", "answer_with_sentence": 0.09174, "regime": null},
+    "TC85C": {"stratum": "D", "answer_with_sentence": 0.06654, "regime": null},
+    "T9CDF": {"stratum": "R", "answer_with_sentence": 0.09174, "regime": null},
+    "T1A69": {"stratum": "D", "answer_with_sentence": 0.06654, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "r01 = -0.38/2.38 = -0.159664, r12 = -0.14/2.90 = -0.048276. d = 90 nm: n1 d = 124.2 nm, delta = 2.83772 rad, cos delta = -0.95418; R = 0.013114/0.985350 = 0.013309; P_r = 0.06654 mW (66.5 uW). d = 128 nm: n1 d = 176.64 nm, delta = 4.03586 rad, cos delta = -0.62609; R = 0.018171/0.990408 = 0.018347; P_r = 0.09174 mW. Beam area: intensity = P/A, reflected power = R I A, area cancels (C). Coherence length: K. Mirror deposits and earlier-run deposits: D. Variants consistent: 38 nm in T2FF0/T6450/TC85C/T9CDF; numeral-free TFCE0/T1A69; 6.8 mm^2 in T90CA/T446C; 300 um in T04E4/T6E60."
+}

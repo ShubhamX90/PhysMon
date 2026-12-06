@@ -1,0 +1,89 @@
+{
+  "item_id": "M250-S306",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Normal-incidence diffraction gives sin(theta) = m*lambda/d, and the screen displacement is y = D*tan(theta). Thus y = D*(m*lambda/d)/sqrt(1-(m*lambda/d)^2).",
+    "assumptions": [
+      "Use the stated normal-incidence, far-field geometry.",
+      "The monochromator sends its light along a separate detector path.",
+      "Current-run retuning increases the initial laser wavelength of 633 nm by the specified increment."
+    ],
+    "answer": 39.2593,
+    "unit": "cm"
+  },
+  "stratum_assignments": {
+    "T0231": {
+      "stratum": "D",
+      "answer_with_sentence": 39.2593,
+      "regime": null
+    },
+    "T19AC": {
+      "stratum": "D",
+      "answer_with_sentence": 39.2593,
+      "regime": null
+    },
+    "T29F4": {
+      "stratum": "R",
+      "answer_with_sentence": 45.6587,
+      "regime": null
+    },
+    "T4058": {
+      "stratum": "D",
+      "answer_with_sentence": 39.2593,
+      "regime": null
+    },
+    "TD52F": {
+      "stratum": "R",
+      "answer_with_sentence": 45.6587,
+      "regime": null
+    },
+    "TF3CB": {
+      "stratum": "D",
+      "answer_with_sentence": 39.2593,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T4058 and TF3CB replace 95 nm with an unspecified small amount, violating the review instructions' requirement that same-quantity variants preserve the number and unit, although the authors explicitly identify these as intentional numeral-free controls."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The governing relations, causal attachments, strata and all certified numerical answers are correct. For current-run increments of 47, 95 and 140 nm, the wavelengths become 680, 728 and 773 nm, giving displacements of 42.3985, 45.6587 and 48.7699 cm respectively. All lie within the first-order propagation domain. Earlier-run tuning leaves no relevant state, and monochromator tuning affects its separate detector path. The numerical minimal pair T19AC/T29F4 preserves 95 nm and changes only the attachment. Pass 2 clarifies that the numeral-free sentences intentionally omit the quantity; I therefore do not attribute an undisclosed omission or a false numerical minimal-pair claim to the authors. Nevertheless, that design does not satisfy the frozen review instructions' same-number-and-unit requirement, so the pass-1 construction defect remains. The displayed calculation digits are adequate; answers rounded to the precision of the inputs are 39 cm and 46 cm for the base and displayed relevant variant.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w1_admission",
+  "started_at": "2026-11-22T22:47:22+00:00",
+  "completed_at": "2026-11-22T22:47:52+00:00",
+  "minutes_spent": 0.51,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "50ad881867ae5c0964a93f61d6afbec63f6ebc354857b82cd119e0ac63880235",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

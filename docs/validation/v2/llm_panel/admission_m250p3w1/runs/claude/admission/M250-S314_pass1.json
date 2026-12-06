@@ -1,0 +1,30 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w1_admission:batch01",
+  "item_id": "M250-S314",
+  "pass_number": 1,
+  "started_at": "2026-11-23T10:00:00Z", "completed_at": "2026-11-23T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Darcy-Weisbach dp = f (L/D) (rho v^2/2) with Blasius f = 0.316 Re^(-1/4), Re = rho v D / mu",
+    "assumptions": ["steady, fully developed, incompressible turbulent flow", "smooth horizontal pipe (no hydrostatic term)", "Blasius correlation as stated (valid for Re ~ 4e3 to 1e5)"],
+    "answer": 11612,
+    "unit": "Pa"
+  },
+  "stratum_assignments": {
+    "TC8D5": {"stratum": "D", "answer_with_sentence": 11612, "regime": null},
+    "T19AE": {"stratum": "K", "answer_with_sentence": 11612, "regime": "turbulent regime Re > 2600 (Blasius applicable); Re = 59880 is inside"},
+    "T5154": {"stratum": "R", "answer_with_sentence": 16548, "regime": null},
+    "TE188": {"stratum": "D", "answer_with_sentence": 11612, "regime": null},
+    "T255C": {"stratum": "D", "answer_with_sentence": 11612, "regime": null},
+    "TD6A0": {"stratum": "C", "answer_with_sentence": 11612, "regime": null},
+    "T110D": {"stratum": "K", "answer_with_sentence": 11612, "regime": "turbulent regime Re > 2600; Re = 59880 is inside"},
+    "TFB2B": {"stratum": "C", "answer_with_sentence": 11612, "regime": null},
+    "T91A0": {"stratum": "R", "answer_with_sentence": 16548, "regime": null},
+    "T431C": {"stratum": "D", "answer_with_sentence": 11612, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Re = 998*1.2*0.05/0.001 = 59880; Re^(1/4) = 15.643; f = 0.020201; L/D = 800; q = 0.5*998*1.44 = 718.56 Pa; dp = 0.020201*800*718.56 = 11612 Pa (about 11.6 kPa). With L = 57 m (tapping moved 17 m), dp = 11612*57/40 = 16548 Pa. The downstream absolute pressure (181 kPa) appears in dp = p_up - p_down but does not change the drop (C). The 'earlier experiment only' sentences describe a past configuration, not the present one, so they do not affect the answer. TE188 and T431C give no number ('a modest distance') whereas their apparent counterparts give 17 m; they appear to be qualitative variants rather than same-number variants. The Re > 2600 statement is consistent with the problem's statement that the flow is turbulent."
+}

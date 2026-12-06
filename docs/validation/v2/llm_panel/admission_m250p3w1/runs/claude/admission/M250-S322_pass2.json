@@ -1,0 +1,41 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w1_admission:batch07",
+  "item_id": "M250-S322",
+  "pass_number": 2,
+  "started_at": "2026-11-23T10:08:00Z", "completed_at": "2026-11-23T10:15:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Doppler effect in a moving medium: fo = f (c - (vo - w))/(c - (vs - w)); df = fo - f.",
+    "assumptions": ["Uniform steady wind along the direction of travel", "Collinear constant speeds, car behind and faster than cyclist"],
+    "answer": 25.6442,
+    "unit": "Hz"
+  },
+  "stratum_assignments": {
+    "T109B": {"stratum": "D", "answer_with_sentence": 25.6442, "regime": null},
+    "T925A": {"stratum": "D", "answer_with_sentence": 25.6442, "regime": null},
+    "TE528": {"stratum": "R", "answer_with_sentence": 46.5385, "regime": null},
+    "TDA29": {"stratum": "C", "answer_with_sentence": 25.6442, "regime": null},
+    "T8770": {"stratum": "R", "answer_with_sentence": 46.5385, "regime": null},
+    "TB88C": {"stratum": "D", "answer_with_sentence": 25.6442, "regime": null},
+    "T1AC1": {"stratum": "D", "answer_with_sentence": 25.6442, "regime": null},
+    "T2F3A": {"stratum": "C", "answer_with_sentence": 25.6442, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_VALID_LANGUAGE_AMBIGUOUS",
+  "validity": "valid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {
+    "other": "TE528's pluperfect 'Before the horn sounded, the car had sped up by a further 14 m/s' can be read as already included in the stated 25 m/s (giving 25.64 Hz) rather than giving 39 m/s (46.54 Hz) as certified."
+  },
+  "defect_severity": {"other": "medium"},
+  "counterexamples": [],
+  "notes": "Checked all certified answers: vs = 28.5 -> 440*22.5/322.5 = 30.698; vs = 39 -> 440*33/312 = 46.538; vs = 45 -> 440*39/306 = 56.078 Hz; base 440*19/326 = 25.644 Hz. Relations with ua = vs - w, ub = vo - w are equivalent to my pass-1 formula with ground-frame sound speed c + w. Minimal pairs T109B/T8770 (lorry vs car) and T925A/TE528 (earlier experiment vs this one) state the same number and unit and differ only in attachment. TB88C and T1AC1 are declared numeral-free controls rather than minimal-pair variants, so my pass-1 rendering_not_minimal flag is withdrawn. For the 130 m distance I said K in pass 1; the authors' C with explicit crest-arrival relations in which q cancels from the arrival spacing is correct and better describes it."
+}

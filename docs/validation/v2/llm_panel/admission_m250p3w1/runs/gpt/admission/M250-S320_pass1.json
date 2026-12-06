@@ -1,0 +1,100 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w1_admission",
+  "item_id": "M250-S320",
+  "pass_number": 1,
+  "started_at": "2026-11-22T22:49:34+00:00",
+  "completed_at": "2026-11-22T22:50:33+00:00",
+  "minutes_spent": 0.97,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Bernoulli between the free surface and the outlet gives v = sqrt(2gh). Horizontal projectile motion gives t = sqrt(2H/g), hence x = vt = 2sqrt(hH). With h = 0.50 m and H = 0.80 m, x = 1.264911 m.",
+    "assumptions": [
+      "The free surface and emerging jet are at atmospheric pressure.",
+      "The stated nearly constant head permits quasi-steady ideal outflow.",
+      "The ground is horizontal at the stated outlet height."
+    ],
+    "answer": 1.264911,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T33FB": {
+      "stratum": "R",
+      "answer_with_sentence": 1.485934,
+      "regime": null
+    },
+    "T6ACF": {
+      "stratum": "C",
+      "answer_with_sentence": 1.264911,
+      "regime": null
+    },
+    "TA958": {
+      "stratum": "D",
+      "answer_with_sentence": 1.264911,
+      "regime": null
+    },
+    "T547A": {
+      "stratum": "C",
+      "answer_with_sentence": 1.264911,
+      "regime": null
+    },
+    "T811D": {
+      "stratum": "D",
+      "answer_with_sentence": 1.264911,
+      "regime": null
+    },
+    "T5859": {
+      "stratum": "R",
+      "answer_with_sentence": 1.485934,
+      "regime": null
+    },
+    "T34E8": {
+      "stratum": "D",
+      "answer_with_sentence": 1.264911,
+      "regime": null
+    },
+    "T3B25": {
+      "stratum": "D",
+      "answer_with_sentence": 1.264911,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "For T33FB and T5859, the text does not specify whether the stated 50 cm head is measured before or after topping up, allowing different observed heads and landing distances.",
+    "rendering_not_minimal": "T811D and T34E8 replace the explicit 19 cm quantity in corresponding top-up variants with an unspecified 'modest depth', violating the required matching number and unit."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "If the 50 cm head precedes the 19 cm tank top-up, the observed head is 69 cm and the range is 1.485934 m; if 'stands 50 cm above the hole' describes the observed state after topping up from 31 cm, the range is 1.264911 m.",
+    "A rain-barrel top-up of 5 cm can satisfy 'a modest depth' but does not match the explicit 19 cm in TA958."
+  ],
+  "notes": "The base problem is well-posed. The R assignments and numerical answers for T33FB and T5859 use the interpretation that topping up adds 19 cm to the stated 50 cm head. Under the alternative interpretation that 50 cm is the observed final head, these sentences describe irrelevant history and leave the base answer unchanged. Density cancels between hydrostatic pressure and inertial terms in Bernoulli. The separate rain barrel has no stated connection to the tank or jet. Earlier-experiment top-ups do not alter the presently specified head. The unspecified depths do not obstruct solving the disconnected variants, but they fail the packet's explicit matching requirement.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "906354819ffd424907d11a09c6bd12da07429e52b1ba8e2e824714cd0602398a",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

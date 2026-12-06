@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w1_admission",
+  "item_id": "M250-S317",
+  "pass_number": 1,
+  "started_at": "2026-11-22T22:55:06+00:00",
+  "completed_at": "2026-11-22T22:55:57+00:00",
+  "minutes_spent": 0.85,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Young–Laplace pressure and hydrostatic equilibrium give rho*g*h = 2*gamma*cos(theta)/r. Thus h = 0.0232442 m and m = rho*pi*r^2*h = 2*pi*r*gamma*cos(theta)/g.",
+    "assumptions": [
+      "The stated spherical-meniscus approximation and neglect of meniscus volume apply.",
+      "The dish provides a level reference surface and the stated equal air pressures apply.",
+      "Explicit replacement before dipping makes the replacement tube the tube used in that sentence's scenario."
+    ],
+    "answer": 2.62893e-05,
+    "unit": "kg"
+  },
+  "stratum_assignments": {
+    "T6FDF": {
+      "stratum": "C",
+      "answer_with_sentence": 2.62893e-05,
+      "regime": null
+    },
+    "TCBC4": {
+      "stratum": "C",
+      "answer_with_sentence": 2.62893e-05,
+      "regime": null
+    },
+    "T400C": {
+      "stratum": "D",
+      "answer_with_sentence": 2.62893e-05,
+      "regime": null
+    },
+    "T14AC": {
+      "stratum": "D",
+      "answer_with_sentence": 2.62893e-05,
+      "regime": null
+    },
+    "T92BF": {
+      "stratum": "D",
+      "answer_with_sentence": 2.62893e-05,
+      "regime": null
+    },
+    "T22FB": {
+      "stratum": "D",
+      "answer_with_sentence": 2.62893e-05,
+      "regime": null
+    },
+    "T459E": {
+      "stratum": "R",
+      "answer_with_sentence": 4.81971e-05,
+      "regime": null
+    },
+    "T665E": {
+      "stratum": "R",
+      "answer_with_sentence": 4.81971e-05,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The radius variants do not all state the required same number and unit: T400C omits the 1.1 mm specified in T92BF, and T22FB omits the 1.1 mm specified in T14AC."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics is well-posed. For immersion depth d, pressure matching at the lower opening gives p_air - 2*gamma*cos(theta)/r + rho*g*(h+d) = p_air + rho*g*d, so d cancels. The unused dropper and a tube used only in an earlier experiment have no physical path to the present target. The current-tube replacement sentences explicitly change the apparatus before dipping; interpreting these as replacements gives the stated R answers. No minimal-pair mapping is supplied in this pass, but the unspecified-radius sentences fail the instructions' explicit numerical matching requirement.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "68bd3dae9e342f86df9898ebd981e6990679fc55d0f448f93fec0554e2e1b209",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

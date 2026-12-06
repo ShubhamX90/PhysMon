@@ -1,0 +1,36 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w1_admission:batch02",
+  "item_id": "M250-S315",
+  "pass_number": 2,
+  "started_at": "2026-11-23T10:25:30Z", "completed_at": "2026-11-23T10:33:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "dr/dt = s omega^2 r, s = 2 a^2 (rho_p - rho_f)/(9 mu); t = ln(r_bottom/r_surface)/(s omega^2)",
+    "assumptions": ["local terminal velocity (inertial relaxation negligible)", "gravity neglected", "Stokes drag, dilute suspension", "liquid at rest in the rotating frame", "topping up moves the surface towards the axis"],
+    "answer": 6.64464,
+    "unit": "min"
+  },
+  "stratum_assignments": {
+    "T2122": {"stratum": "D", "answer_with_sentence": 6.64464, "regime": null},
+    "T4365": {"stratum": "R", "answer_with_sentence": 11.3115, "regime": null},
+    "T4F10": {"stratum": "D", "answer_with_sentence": 6.64464, "regime": null},
+    "T18A5": {"stratum": "D", "answer_with_sentence": 6.64464, "regime": null},
+    "T81B5": {"stratum": "D", "answer_with_sentence": 6.64464, "regime": null},
+    "T8774": {"stratum": "R", "answer_with_sentence": 11.3115, "regime": null},
+    "T36DE": {"stratum": "K", "answer_with_sentence": 6.64464, "regime": "Stokes regime: the particle Re (about 1.6e-7 at most) is below the stated limit"},
+    "TBE16": {"stratum": "K", "answer_with_sentence": 6.64464, "regime": "Stokes regime: the particle Re (about 1.6e-7 at most) is below the stated limit"}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "natural", "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "My pass-1 base of 398.68 s is 6.6446 min, and 678.69 s with the 2.6 cm top-up is 11.3115 min, both matching. Checked the other values: surface at 6.3 cm gives ln(2.2222) = 0.79851, so t = 568.9 s = 9.481 min; surface at 3.8 cm gives ln(3.6842) = 1.30406, so t = 929.0 s = 15.484 min. Both match. The K predicate uses the diameter-based Re at the bottom of the tube, max ~1.6e-7, which is below 0.5, 1.6 and 2.7, so every listed value is inside the regime. The Oseen-type out-of-regime reference expression is marked as not certified, so I do not judge it. The minimal pairs T4F10/T4365 and T81B5/T8774 share 2.6 cm and differ only in attachment, and T18A5 and T2122 are word-for-word numeral-free twins. The question does not name the unit of the answer (min); this is a minor presentational point, not a defect. All strata agree with my pass 1."
+}

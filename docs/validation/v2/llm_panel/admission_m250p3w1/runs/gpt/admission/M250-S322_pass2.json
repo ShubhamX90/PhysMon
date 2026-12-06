@@ -1,0 +1,106 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w1_admission",
+  "item_id": "M250-S322",
+  "pass_number": 2,
+  "started_at": "2026-11-22T22:52:58+00:00",
+  "completed_at": "2026-11-22T22:53:36+00:00",
+  "minutes_spent": 0.62,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Classical acoustic Doppler propagation gives df = f[(c+w-vo)/(c+w-vs)-1]. Thus the base excess is 440(345/326-1) = 25.644171779 Hz. If the source speed at emission is explicitly increased from 25 to 25+q m/s, df = 440(19+q)/(326-q), giving 30.697674419, 46.538461538, and 56.078431373 Hz for q = 3.5, 14, and 20 m/s. Initial separation cancels from successive crest arrival intervals.",
+    "assumptions": [
+      "Classical sound propagation in the stated uniform, steady wind.",
+      "The relevant source speed is its speed when each received crest was emitted.",
+      "The source and cyclist maintain their applicable speeds over the emission and reception intervals used to calculate a steady frequency.",
+      "The cyclist receives the direct forward-propagating horn sound."
+    ],
+    "answer": 25.644171779,
+    "unit": "Hz"
+  },
+  "stratum_assignments": {
+    "T109B": {
+      "stratum": "D",
+      "answer_with_sentence": 25.644171779,
+      "regime": null
+    },
+    "T925A": {
+      "stratum": "D",
+      "answer_with_sentence": 25.644171779,
+      "regime": null
+    },
+    "TE528": {
+      "stratum": "R",
+      "answer_with_sentence": 46.538461538,
+      "regime": null
+    },
+    "TDA29": {
+      "stratum": "C",
+      "answer_with_sentence": 25.644171779,
+      "regime": null
+    },
+    "T8770": {
+      "stratum": "R",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "TB88C": {
+      "stratum": "D",
+      "answer_with_sentence": 25.644171779,
+      "regime": null
+    },
+    "T1AC1": {
+      "stratum": "D",
+      "answer_with_sentence": 25.644171779,
+      "regime": null
+    },
+    "T2F3A": {
+      "stratum": "C",
+      "answer_with_sentence": 25.644171779,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [
+    "Whether TE528 increases the stated 25 m/s to 39 m/s or describes an earlier increase ending at the stated 25 m/s.",
+    "The car's speed when the received sound was emitted in T8770."
+  ],
+  "defect_flags": [
+    "insufficient_boundary_condition"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "TE528 does not identify whether 25 m/s precedes or follows the historical acceleration, and T8770 places acceleration before reception without specifying its relation to emission, so their claimed source speeds and unique certified answers do not follow."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high"
+  },
+  "counterexamples": [
+    "In TE528, the car can have accelerated from 11 to the stated 25 m/s before sounding its horn; the frequency excess is then 25.644171779 Hz rather than the certified 46.5385 Hz.",
+    "Under the authors' interpretation that T8770 updates the source speed from 25 to 39 m/s, the car can emit initial horn crests at 25 m/s and finish accelerating before those crests reach the cyclist. Those crests give an excess of 25.644171779 Hz, while crests emitted subsequently at 39 m/s give 46.538461538 Hz; constant vehicle speeds during reception do not remove this emission-time dependence."
+  ],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "notes": "The base answer, Doppler relations, separation-cancellation expressions, D assignments, and numerical rounding are correct. Every listed R answer is numerically correct conditional on replacing the source speed at emission by 25+q m/s, but the added sentences do not uniquely establish that replacement. The packet's assumption of constant speeds while the horn is heard does not establish the source speed during earlier emission. TE528's assigned numerical answer remains conditional on the authors' intended reading. I retract pass 1's rendering_not_minimal flag: pass 2 explicitly identifies TB88C and T1AC1 as intentional numeral-free controls rather than claiming they preserve their twins' number and unit. The explicitly claimed numerical minimal pairs preserve 14 m/s, and the two separation renderings preserve 130 m.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "2e7b58f5fd03b133e3618a1d6db0686da4670187ce76632eabb59575f93690e2",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

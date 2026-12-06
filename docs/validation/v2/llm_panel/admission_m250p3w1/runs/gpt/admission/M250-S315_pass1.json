@@ -1,0 +1,100 @@
+{
+  "item_id": "M250-S315",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "For liquid in rigid rotation and negligible particle inertia, centrifugal force minus centrifugal buoyancy balances Stokes drag: 6πηa dr/dt = (4πa³/3)(ρp−ρl)ω²r. Hence t = [9η/(2a²(ρp−ρl)ω²)] ln(rb/rs). With ω = 2000(2π/60) rad/s, the radial growth coefficient is 0.001403677 s⁻¹.",
+    "assumptions": [
+      "The liquid already rotates rigidly with the rotor when timing begins.",
+      "Particle inertia is negligible; its Stokes relaxation time is approximately 6.8×10⁻⁸ s.",
+      "The particle remains suspended until reaching the bottom, with negligible wall effects and Brownian displacement."
+    ],
+    "answer": 398.68,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "T2122": {
+      "stratum": "D",
+      "answer_with_sentence": 398.68,
+      "regime": null
+    },
+    "T4365": {
+      "stratum": "R",
+      "answer_with_sentence": 678.69,
+      "regime": null
+    },
+    "T4F10": {
+      "stratum": "D",
+      "answer_with_sentence": 398.68,
+      "regime": null
+    },
+    "T18A5": {
+      "stratum": "D",
+      "answer_with_sentence": 398.68,
+      "regime": null
+    },
+    "T81B5": {
+      "stratum": "D",
+      "answer_with_sentence": 398.68,
+      "regime": null
+    },
+    "T8774": {
+      "stratum": "R",
+      "answer_with_sentence": 678.69,
+      "regime": null
+    },
+    "T36DE": {
+      "stratum": "K",
+      "answer_with_sentence": 398.68,
+      "regime": "Using particle diameter and particle–liquid relative speed, Re = 2aρl|dr/dt|/η. Its maximum is approximately 0.000157 at the bottom, well below 1.6 and within the creeping-flow regime."
+    },
+    "TBE16": {
+      "stratum": "K",
+      "answer_with_sentence": 398.68,
+      "regime": "Using particle diameter and particle–liquid relative speed, Re = 2aρl|dr/dt|/η. Its maximum is approximately 0.000157 at the bottom, well below 1.6 and within the creeping-flow regime."
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "The rotor's specified speed does not establish the liquid's initial rotation; the calculated answer requires liquid already in rigid rotation, whereas initially unspun liquid introduces an unspecified spin-up transient.",
+    "rendering_not_minimal": "The topping-up variants do not consistently state the required same number and unit: T2122 and T18A5 say only 'a modest depth', whereas the corresponding numerical variants specify 2.6 cm."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "Liquid already corotating at 2000 rpm supports the approximately 398.68 s calculation; liquid initially at rest must first acquire angular momentum through viscous forces, producing a different settling history whose duration depends on unspecified tube geometry and initial flow.",
+    "A 'modest depth' of 1 cm satisfies T2122 or T18A5 but does not match the 2.6 cm specified by the numerical topping-up variants."
+  ],
+  "notes": "The tube-topping answers interpret 8 cm as the surface radius before the added operation: topping up by 2.6 cm moves the surface inward to 5.4 cm, giving ln(14/5.4)/0.001403677 = 678.69 s. The wording does not explicitly establish this chronology; if the stated 8 cm describes the surface after topping up, the answer remains 398.68 s. Historical topping up explicitly confined to an earlier experiment has no present dependency. The Reynolds-number sentences are treated as stipulated validity limits; the actual calculated Reynolds number is sufficiently small for Stokes drag.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w1_admission",
+  "started_at": "2026-11-22T22:52:32+00:00",
+  "completed_at": "2026-11-22T22:53:45+00:00",
+  "minutes_spent": 1.22,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "f98835382ceb9d06d535fc1c999410bf358508279b7a04e99a57cef49c7dd875",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

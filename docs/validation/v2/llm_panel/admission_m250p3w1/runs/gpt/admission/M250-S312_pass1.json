@@ -1,0 +1,95 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w1_admission",
+  "item_id": "M250-S312",
+  "pass_number": 1,
+  "started_at": "2026-11-22T22:55:34+00:00",
+  "completed_at": "2026-11-22T22:56:16+00:00",
+  "minutes_spent": 0.7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Torricelli's law gives v = sqrt(2gh). Conservation of volume gives pi(2Rh-h^2) dh/dt = -a sqrt(2gh), where R = 0.30 m and a = pi(0.004 m)^2. Integrating from initial depth H to zero gives t = [(4R/3)H^(3/2) - (2/5)H^(5/2)]/[0.004^2 sqrt(2g)]. For H = 0.15 m, t = 278.706 s.",
+    "assumptions": [
+      "The free surface and emerging jet are at atmospheric pressure.",
+      "The stated ideal-water and negligible-surface-speed model permits quasi-steady Torricelli flow.",
+      "The effective outlet area equals the stated hole area.",
+      "Topping up by 7.3 cm increases the initial depth from 15 cm to 22.3 cm."
+    ],
+    "answer": 278.706,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "T33EF": {
+      "stratum": "R",
+      "answer_with_sentence": 461.816,
+      "regime": null
+    },
+    "T7925": {
+      "stratum": "D",
+      "answer_with_sentence": 278.706,
+      "regime": null
+    },
+    "TA320": {
+      "stratum": "D",
+      "answer_with_sentence": 278.706,
+      "regime": null
+    },
+    "T92E9": {
+      "stratum": "D",
+      "answer_with_sentence": 278.706,
+      "regime": null
+    },
+    "T47E2": {
+      "stratum": "C",
+      "answer_with_sentence": 278.706,
+      "regime": null
+    },
+    "T477E": {
+      "stratum": "C",
+      "answer_with_sentence": 278.706,
+      "regime": null
+    },
+    "T2660": {
+      "stratum": "R",
+      "answer_with_sentence": 461.816,
+      "regime": null
+    },
+    "T7F66": {
+      "stratum": "D",
+      "answer_with_sentence": 278.706,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T7925 and T92E9 replace the specified 7.3 cm top-up with an unspecified 'modest depth', so the depth variants do not all preserve the same number and unit as required."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base draining problem and each individual augmented problem have determinate answers under the stated model. The invalid verdict concerns the required matching of sentence variants: T7925 versus TA320 and T92E9 versus T7F66 change numerical specificity. Both density sentences consistently state 1040 kg/m³; density appears in Bernoulli's equation and cancels. The watering can has no stated connection to the bowl, and earlier experiments do not change the current specified initial depth.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "d92baa28f92cf67d5efda0b9a2f2e92a35c5efa8c1dc7ea66246c0b674e71799",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

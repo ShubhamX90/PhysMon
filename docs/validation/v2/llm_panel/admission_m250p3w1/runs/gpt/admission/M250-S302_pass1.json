@@ -1,0 +1,93 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w1_admission",
+  "item_id": "M250-S302",
+  "pass_number": 1,
+  "started_at": "2026-11-22T22:46:40+00:00",
+  "completed_at": "2026-11-22T22:47:20+00:00",
+  "minutes_spent": 0.65,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Paraxial Snell refraction through parallel layers gives apparent depth below the upper surface: d_app = n_air(d_water/n_water + d_oil/n_oil) = 30/1.33 + 6/1.47.",
+    "assumptions": [
+      "Paraxial geometrical optics, as specified by the tiny ray angles.",
+      "An additional 23 cm of water denotes a 23 cm increase in water-layer depth, with the oil layer retaining its stated thickness."
+    ],
+    "answer": 26.63802363,
+    "unit": "cm"
+  },
+  "stratum_assignments": {
+    "T45F5": {
+      "stratum": "R",
+      "answer_with_sentence": 43.93125671,
+      "regime": null
+    },
+    "T04BC": {
+      "stratum": "D",
+      "answer_with_sentence": 26.63802363,
+      "regime": null
+    },
+    "T3A5B": {
+      "stratum": "D",
+      "answer_with_sentence": 26.63802363,
+      "regime": null
+    },
+    "TA893": {
+      "stratum": "C",
+      "answer_with_sentence": 26.63802363,
+      "regime": null
+    },
+    "T9900": {
+      "stratum": "D",
+      "answer_with_sentence": 26.63802363,
+      "regime": null
+    },
+    "T2BBB": {
+      "stratum": "D",
+      "answer_with_sentence": 26.63802363,
+      "regime": null
+    },
+    "TA9FF": {
+      "stratum": "R",
+      "answer_with_sentence": 43.93125671,
+      "regime": null
+    },
+    "TDA9E": {
+      "stratum": "C",
+      "answer_with_sentence": 26.63802363,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The water-addition variants do not preserve the required number and unit: T9900 and T2BBB omit '23 cm', which is specified in the corresponding bucket and earlier-run sentences T3A5B and T04BC."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base optical problem and all individual augmented problems have determinate answers under the usual depth interpretation of '23 cm of water'; the invalid verdict concerns the packet's required numerical matching of variants. Adding water to the current tank changes the result to 53/1.33 + 6/1.47 cm. The bucket and explicitly earlier-only run have no physical path to the current image. If the eye height is h and the emerging paraxial angle is theta, the transverse displacement is theta[h + 30/1.33 + 6/1.47]; back-projection subtracts h, so the eye height cancels. Both eye-height sentences preserve 75 cm, and T45F5 and TA9FF preserve 23 cm.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "72f8bdae851ce023ac6e25cfdaa96922dc45e3e58999160f82f1090665b86c31",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

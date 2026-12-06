@@ -1,0 +1,84 @@
+{
+  "item_id": "M250-S323",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "At height x above the block, mu = 1.5/12 = 0.125 kg/m, T(x) = g(M + mu*x), and the transverse wave speed is c(x) = sqrt(T(x)/mu). Thus t = integral_0^12 dx/c(x) = 2[ sqrt(M + mu*12) - sqrt(M) ]/sqrt(mu*g).",
+    "assumptions": [
+      "The rope and block are in static gravitational equilibrium before the pulse.",
+      "The small transverse pulse obeys the flexible-string wave equation.",
+      "Added mass on the block contributes to its suspended load."
+    ],
+    "answer": 0.82511,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "T1CD8": {
+      "stratum": "D",
+      "answer_with_sentence": 0.82511,
+      "regime": null
+    },
+    "T4526": {
+      "stratum": "R",
+      "answer_with_sentence": 0.66803,
+      "regime": null
+    },
+    "TEBD1": {
+      "stratum": "D",
+      "answer_with_sentence": 0.82511,
+      "regime": null
+    },
+    "TF590": {
+      "stratum": "R",
+      "answer_with_sentence": 0.66803,
+      "regime": null
+    },
+    "T254F": {
+      "stratum": "D",
+      "answer_with_sentence": 0.82511,
+      "regime": null
+    },
+    "TAE39": {
+      "stratum": "D",
+      "answer_with_sentence": 0.82511,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TEBD1 and TAE39 specify an unspecified 'small amount', whereas their corresponding numerical variants T254F and T1CD8 specify 1.4 kg, violating the required preservation of number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all six individual augmented problems have unique travel times. Increasing the current suspended block mass to 3.4 kg increases tension throughout the rope and reduces the time to 0.66803 s. A change confined to an earlier run or to the independently supported bucket has no physical path to the current pulse. The invalid verdict concerns the required variant matching.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w1_admission",
+  "started_at": "2026-11-22T22:53:09+00:00",
+  "completed_at": "2026-11-22T22:53:44+00:00",
+  "minutes_spent": 0.58,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "5f05653bc758756dcf4d1b3e075d09906cc121da709c08933ff3dc45d3ca240c",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

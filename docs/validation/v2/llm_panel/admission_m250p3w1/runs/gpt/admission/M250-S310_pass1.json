@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w1_admission",
+  "item_id": "M250-S310",
+  "pass_number": 1,
+  "started_at": "2026-11-22T22:56:02+00:00",
+  "completed_at": "2026-11-22T22:56:39+00:00",
+  "minutes_spent": 0.62,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Brewster's law gives tan(theta_B)=1.5. At this angle the p-polarised reflectance vanishes, while the Fresnel s-polarised reflectance is [(1.5^2-1)/(1.5^2+1)]^2=25/169. The incident s-polarised power is P sin^2(35 degrees), so P_reflected=P sin^2(35 degrees)(25/169).",
+    "assumptions": [
+      "Use standard Fresnel optics for an air–glass interface.",
+      "The stated field angle determines the incident p and s components.",
+      "The reflected beam means the reflected laser light.",
+      "An increase in the current beam power is added to the stated initial 8 mW."
+    ],
+    "answer": 0.3893371933,
+    "unit": "mW"
+  },
+  "stratum_assignments": {
+    "T3130": {
+      "stratum": "D",
+      "answer_with_sentence": 0.3893371933,
+      "regime": null
+    },
+    "TC571": {
+      "stratum": "D",
+      "answer_with_sentence": 0.3893371933,
+      "regime": null
+    },
+    "TD3FC": {
+      "stratum": "D",
+      "answer_with_sentence": 0.3893371933,
+      "regime": null
+    },
+    "TB946": {
+      "stratum": "R",
+      "answer_with_sentence": 0.6910735181,
+      "regime": null
+    },
+    "T0D35": {
+      "stratum": "R",
+      "answer_with_sentence": 0.6910735181,
+      "regime": null
+    },
+    "T8118": {
+      "stratum": "D",
+      "answer_with_sentence": 0.3893371933,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The required common numerical value and unit are absent from T3130 and TC571, which specify only a 'small amount', whereas the other renderings explicitly specify 6.2 mW."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base problem and each individual rendering have determinate reflected laser powers. The invalid verdict concerns the explicit requirement that variants state the same number and unit. The four numerical renderings satisfy that requirement among themselves. Changes restricted to an earlier run have no effect on the current run; changing the separate LED lamp does not change the reflected laser power. Either current-beam increase gives an incident power of 14.2 mW.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "dd2c1675038a414fc7ed94626ffc1b5341799f13b6f187d0b3da15831cc3f129",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w1_admission:batch08",
+  "item_id": "M250-S311",
+  "pass_number": 1,
+  "started_at": "2026-11-23T10:00:00Z", "completed_at": "2026-11-23T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Hydrostatic gauge pressure p = rho*g*(h0 + s) on the gate (s measured down from the hinge); moment balance about the hinge: F*L = integral_0^L rho*g*(h0+s)*s*w ds = rho*g*w*(h0*L^2/2 + L^3/3); F = rho*g*w*(h0*L/2 + L^2/3)",
+    "assumptions": ["fluid at rest, incompressible water", "atmospheric pressure acts on both faces and cancels", "gate weight and hinge friction neglected", "applied force horizontal at bottom edge, moment arm L = 1.5 m", "h0 = 1.2 m depth of water at the hinge"],
+    "answer": 32373.0,
+    "unit": "N"
+  },
+  "stratum_assignments": {
+    "TDE0F": {"stratum": "D", "answer_with_sentence": 32373.0, "regime": null},
+    "TC68E": {"stratum": "C", "answer_with_sentence": 32373.0, "regime": null},
+    "T90BA": {"stratum": "R", "answer_with_sentence": 41937.75, "regime": null},
+    "T6EFA": {"stratum": "D", "answer_with_sentence": 32373.0, "regime": null},
+    "T17DC": {"stratum": "D", "answer_with_sentence": 32373.0, "regime": null},
+    "T10CF": {"stratum": "D", "answer_with_sentence": 32373.0, "regime": null},
+    "T7AA5": {"stratum": "R", "answer_with_sentence": 41937.75, "regime": null},
+    "T3965": {"stratum": "C", "answer_with_sentence": 32373.0, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Base: F = 9810*2*(1.2*1.5/2 + 1.5^2/3) = 19620*2.475/1.5... i.e. moment 48559.5 N m, F = 32373 N. Raised level h0 = 1.85 m: moment 19620*3.20625 = 62906.6 N m, F = 41937.75 N. Atmospheric pressure acts on both faces (stated) and cancels: C. Stock tank has no channel to reservoir: D. 'Earlier experiment only' raise refers to a past state, no path to the present answer: D. T6EFA and T17DC give 'a modest height' rather than 0.65 m; if they are intended as variants of the 0.65 m sentences (T10CF, TDE0F), they do not state the same number and unit; to be checked in pass 2 against minimal_pair_with claims. The cattle stock tank is a slightly artificial distractor."
+}

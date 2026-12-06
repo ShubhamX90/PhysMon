@@ -1,0 +1,94 @@
+{
+  "item_id": "M250-S324",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "For linear transverse waves, mu = rho*pi*d^2/4 and the string impedance is Z = sqrt(T*mu). Continuity of displacement and transverse force balance on the bead give the mean power transmission coefficient 4*Z1*Z2/((Z1+Z2)^2+(2*pi*f*m)^2). Here Z1 = 0.392600 kg/s and Z2 = 0.785199 kg/s, giving transmitted power 16.1257 mW. Increasing the bead mass to 1.2 g gives 11.1801 mW.",
+    "assumptions": [
+      "The flexible strings follow the linear, lossless tension-wave model.",
+      "The bead moves transversely with the knot and contributes only point-mass inertia.",
+      "The stated powers are averages over a wave period."
+    ],
+    "answer": 16.1257,
+    "unit": "mW"
+  },
+  "stratum_assignments": {
+    "T91CF": {
+      "stratum": "R",
+      "answer_with_sentence": 11.1801,
+      "regime": null
+    },
+    "T03F0": {
+      "stratum": "C",
+      "answer_with_sentence": 16.1257,
+      "regime": null
+    },
+    "T05D7": {
+      "stratum": "C",
+      "answer_with_sentence": 16.1257,
+      "regime": null
+    },
+    "T53AA": {
+      "stratum": "D",
+      "answer_with_sentence": 16.1257,
+      "regime": null
+    },
+    "TB055": {
+      "stratum": "D",
+      "answer_with_sentence": 16.1257,
+      "regime": null
+    },
+    "T2C94": {
+      "stratum": "R",
+      "answer_with_sentence": 11.1801,
+      "regime": null
+    },
+    "TCF94": {
+      "stratum": "D",
+      "answer_with_sentence": 16.1257,
+      "regime": null
+    },
+    "T52ED": {
+      "stratum": "D",
+      "answer_with_sentence": 16.1257,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TCF94 and T52ED replace the explicit 0.7 g in their corresponding quantitative variants with 'a further small amount', so these variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics problem is well-posed under the standard ideal flexible-string model. Observation position enters the travelling-wave phase but cancels from mean power, so T03F0 and T05D7 are C. 'For an earlier run only' confines the solder modification to a different experiment. The invalid verdict concerns the required variant construction, not the transmitted-power calculation.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w1_admission",
+  "started_at": "2026-11-22T22:57:04+00:00",
+  "completed_at": "2026-11-22T22:57:42+00:00",
+  "minutes_spent": 0.63,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "a51fd6e62cc326b851d5d87f29fdd4bd4de5a5b8267229f7c96ae89ed9475a09",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

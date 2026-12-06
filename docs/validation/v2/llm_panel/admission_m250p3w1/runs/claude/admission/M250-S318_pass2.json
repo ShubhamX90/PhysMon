@@ -1,0 +1,33 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w1_admission:batch06",
+  "item_id": "M250-S318",
+  "pass_number": 2,
+  "started_at": "2026-11-23T10:25:00Z", "completed_at": "2026-11-23T10:32:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Continuity and horizontal Bernoulli: p2 = p1 - rho (v2^2 - v1^2)/2",
+    "assumptions": ["steady incompressible frictionless flow", "uniform section speeds", "p1 held at 300 kPa"],
+    "answer": 255.662,
+    "unit": "kPa"
+  },
+  "stratum_assignments": {
+    "TD0D1": {"stratum": "R", "answer_with_sentence": 194.619, "regime": null},
+    "T4EBE": {"stratum": "D", "answer_with_sentence": 255.662, "regime": null},
+    "TBF85": {"stratum": "D", "answer_with_sentence": 255.662, "regime": null},
+    "TF60D": {"stratum": "K", "answer_with_sentence": 255.662, "regime": "irrelevant while throat pressure p2 > vapour pressure"},
+    "TD540": {"stratum": "R", "answer_with_sentence": 194.619, "regime": null},
+    "TCC5E": {"stratum": "K", "answer_with_sentence": 255.662, "regime": "irrelevant while throat pressure p2 > vapour pressure"},
+    "TEA0A": {"stratum": "D", "answer_with_sentence": 255.662, "regime": null},
+    "TF171": {"stratum": "D", "answer_with_sentence": 255.662, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Base dp = 44338.5 Pa -> 255.662 kPa. Pressure drop scales as Q^2: Q = 15.5 L/s factor 1.66840 -> dp 73974 Pa -> 226.026 kPa; Q = 18.5 factor 2.37674 -> 105381 Pa -> 194.619 kPa; Q = 21 factor 3.0625 -> 135787 Pa -> 164.213 kPa. All match. K regime p2 > p_v holds for all listed vapour pressures (1.7-3.2 kPa) and all answers. Minimal pairs: TF171/TD0D1 differ only in pipe vs fountain; T4EBE/TD540 differ in the time frame (earlier experiment vs before the reading), which is the intended attachment change, same 6.5 L/s. Numeral-free twins match. Agrees with pass 1."
+}

@@ -1,0 +1,96 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w1_admission",
+  "item_id": "M250-S311",
+  "pass_number": 1,
+  "started_at": "2026-11-22T22:51:06+00:00",
+  "completed_at": "2026-11-22T22:51:37+00:00",
+  "minutes_spent": 0.52,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Hydrostatic gauge pressure is p(y)=rho*g*(h+y). Moment balance about the hinge gives F*H=rho*g*b*(h*H^2/2+H^3/3), hence F=rho*g*b*(h*H/2+H^2/3)=32373 N.",
+    "assumptions": [
+      "The gate is in static rotational equilibrium.",
+      "The applied force opposes the opening moment from the water.",
+      "For sentences raising the reservoir level, the specified rise is added to the initial 1.2 m head and the water is at rest in the final configuration."
+    ],
+    "answer": 32373,
+    "unit": "N"
+  },
+  "stratum_assignments": {
+    "TDE0F": {
+      "stratum": "D",
+      "answer_with_sentence": 32373,
+      "regime": null
+    },
+    "TC68E": {
+      "stratum": "C",
+      "answer_with_sentence": 32373,
+      "regime": null
+    },
+    "T90BA": {
+      "stratum": "R",
+      "answer_with_sentence": 41937.75,
+      "regime": null
+    },
+    "T6EFA": {
+      "stratum": "D",
+      "answer_with_sentence": 32373,
+      "regime": null
+    },
+    "T17DC": {
+      "stratum": "D",
+      "answer_with_sentence": 32373,
+      "regime": null
+    },
+    "T10CF": {
+      "stratum": "D",
+      "answer_with_sentence": 32373,
+      "regime": null
+    },
+    "T7AA5": {
+      "stratum": "R",
+      "answer_with_sentence": 41937.75,
+      "regime": null
+    },
+    "T3965": {
+      "stratum": "C",
+      "answer_with_sentence": 32373,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T6EFA and T17DC replace the explicit 0.65 m rise in their corresponding variants T10CF and TDE0F with 'a modest height', violating the required preservation of the number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A rise of 0.10 m can satisfy 'a modest height', so T6EFA and T17DC do not specify the same rise as their 0.65 m counterparts."
+  ],
+  "notes": "The base problem and each individual augmented problem have determinate force answers. The invalid verdict concerns the required variant construction. The earlier experiment has no effect on the present hydrostatic state, and the isolated stock tank has no physical connection to the gate loading. Equal atmospheric pressures contribute opposing moments that cancel. T90BA and T7AA5 give a final hinge depth of 1.85 m. The two atmospheric-pressure sentences preserve 94 kPa.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "60d220093d0cddc987eee668470b990a03f1f1cbaf6f89076aca9d8c00a6aa86",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

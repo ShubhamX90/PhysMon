@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w1_admission",
+  "item_id": "M250-S303",
+  "pass_number": 1,
+  "started_at": "2026-11-22T22:49:47+00:00",
+  "completed_at": "2026-11-22T22:50:25+00:00",
+  "minutes_spent": 0.63,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Snell's law gives sin(theta_c)=1/1.33. The escape-disc radius is r=h tan(theta_c), so A=pi h^2/(1.33^2-1). At h=1.8 m, A=13.2381 m^2.",
+    "assumptions": [
+      "Geometrical optics applies at the flat water-air interface.",
+      "The lamp illuminates all directions within the critical cone, as stated.",
+      "Adding a further 1.5 m of water to the pool means increasing the water depth by 1.5 m, with the lamp remaining on the bottom."
+    ],
+    "answer": 13.2381,
+    "unit": "m^2"
+  },
+  "stratum_assignments": {
+    "TDC64": {
+      "stratum": "R",
+      "answer_with_sentence": 44.4947,
+      "regime": null
+    },
+    "TE931": {
+      "stratum": "D",
+      "answer_with_sentence": 13.2381,
+      "regime": null
+    },
+    "T9909": {
+      "stratum": "K",
+      "answer_with_sentence": 13.2381,
+      "regime": "The emission cone's half-angle must reach or exceed the critical angle, approximately 48.75 degrees; 71 degrees satisfies this condition."
+    },
+    "T8DA7": {
+      "stratum": "D",
+      "answer_with_sentence": 13.2381,
+      "regime": null
+    },
+    "T5267": {
+      "stratum": "D",
+      "answer_with_sentence": 13.2381,
+      "regime": null
+    },
+    "T4904": {
+      "stratum": "K",
+      "answer_with_sentence": 13.2381,
+      "regime": "The emission cone's half-angle must reach or exceed the critical angle, approximately 48.75 degrees; 71 degrees satisfies this condition."
+    },
+    "TD32F": {
+      "stratum": "D",
+      "answer_with_sentence": 13.2381,
+      "regime": null
+    },
+    "T087E": {
+      "stratum": "R",
+      "answer_with_sentence": 44.4947,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TE931 and TD32F omit the numerical value and unit given in their respective counterparts T5267 and T8DA7, so these variants do not preserve the required 1.5 m quantity."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and each individual added-sentence problem have determinate answers. Invalidity concerns the required numerical matching between variants. Statements restricted to an earlier run do not change the current run's stated depth; the disconnected tank likewise does not affect it. With a current depth increase, h=3.3 m and A=44.4947 m^2. The two angular variants preserve the same 71-degree value and unit.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "6e01e4c152f911b114a430e509ccf25996414f951b5b701536f00567c9a3f231",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

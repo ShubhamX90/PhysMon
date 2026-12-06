@@ -1,0 +1,34 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w1_admission:batch07",
+  "item_id": "M250-S303",
+  "pass_number": 1,
+  "started_at": "2026-11-23T10:30:00Z", "completed_at": "2026-11-23T10:37:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Snell's law with total internal reflection: sin(theta_c) = 1/n; disc radius R = h tan(theta_c) = h/sqrt(n^2 - 1); area = pi h^2/(n^2 - 1).",
+    "assumptions": ["Point source on the bottom", "Flat still surface", "Lamp cone half-angle at least the critical angle", "Air index 1"],
+    "answer": 13.238,
+    "unit": "m^2"
+  },
+  "stratum_assignments": {
+    "TDC64": {"stratum": "R", "answer_with_sentence": 44.495, "regime": null},
+    "TE931": {"stratum": "D", "answer_with_sentence": 13.238, "regime": null},
+    "T9909": {"stratum": "K", "answer_with_sentence": 13.238, "regime": "The cone half-angle matters only if it is smaller than the critical angle arcsin(1/1.33) = 48.8 deg; 71 deg exceeds it, so the disc edge is set by total internal reflection."},
+    "T8DA7": {"stratum": "D", "answer_with_sentence": 13.238, "regime": null},
+    "T5267": {"stratum": "D", "answer_with_sentence": 13.238, "regime": null},
+    "T4904": {"stratum": "K", "answer_with_sentence": 13.238, "regime": "Same as T9909: half-angle 71 deg exceeds the critical angle 48.8 deg."},
+    "TD32F": {"stratum": "D", "answer_with_sentence": 13.238, "regime": null},
+    "T087E": {"stratum": "R", "answer_with_sentence": 44.495, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "1/(n^2 - 1) = 1/0.7689 = 1.300559. Base area = pi*3.24*1.300559 = 13.238 m^2. With depth 3.3 m (lamp stays on the bottom): pi*10.89*1.300559 = 44.495 m^2. TE931 and TD32F carry no number; they are attached to the tank or an earlier run and are disconnected regardless. T9909/T4904 state the same 71 deg."
+}
