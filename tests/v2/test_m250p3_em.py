@@ -511,8 +511,8 @@ def test_every_answer_deciding_condition_is_stated_and_the_prompt_carries_only_g
                "S336": ("same direction", "much longer than their separations", "far from any other current"),
                "S337": ("frictionless", "self-inductance of the circuit is negligible", "come to rest on them", "energy stored in the spring"),
                "S338": ("open circuit", "only magnetic field present", "stay constant"),
-               "S339": ("non-relativistic", "static", "perpendicular to their velocity"),
-               "S340": ("evacuated", "without touching", "far below that of light")}[sid]
+               "S339": ("non-relativistic", "static", "perpendicular to their velocity", "no other field"),
+               "S340": ("evacuated", "without touching", "far below that of light", "no other field")}[sid]
     assert all(n in text for n in needles)
 
 

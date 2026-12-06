@@ -458,7 +458,7 @@ def s339_velocity_selector_radius() -> Structure:
               "electric field of {E} kV/m between two flat parallel plates is crossed with a uniform magnetic field of {B1} mT, both "
               "perpendicular to the beam and to each other. The ions that leave the selector undeflected then enter a region of uniform "
               "magnetic field of {B2} mT perpendicular to their velocity, where they move on a circle. The motion is in vacuum and "
-              "non-relativistic, gravity is neglected, and the fields are static. Take e = {e} C.",
+              "non-relativistic, gravity is neglected, the fields are static, and no other field acts on the ions. Take e = {e} C.",
               "What is the radius of the circular path of these ions in the second field?",
               "radius of the circular path of these ions in the second field", "cm",
               "A separate beam B in another instrument moves on a circle of radius {v} {u}, but it is unrelated to this beam.",
@@ -496,7 +496,7 @@ def s340_electron_deflection_angle() -> Structure:
               "parallel plates and moves parallel to them. Over a length of {ell} cm of the beam there is a uniform electric field of "
               "{E} kV/m between the plates, perpendicular to the beam, and there is none outside this length. The electrons leave "
               "the plates without touching either of them. Their speed is far below that of light, so Newtonian mechanics applies; "
-              "the region is evacuated and gravity is neglected. Take e = {e} C.",
+              "the region is evacuated, gravity is neglected, and no other field acts on the electrons. Take e = {e} C.",
               "Through what angle is the beam deflected from its original direction on leaving the plates?",
               "angle through which the beam is deflected", "deg",
               "A separate beam B in another tube is deflected through {v} {u}, but it is unrelated to this beam.",
