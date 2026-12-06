@@ -51,11 +51,12 @@ def _solve_lead_count_rate(activity, yield_, area, r, t, mu):
 
 
 def _solve_photoelectron_speed(z, n, e_ph, ry, mc2, c):
-    # The bound energy from the Bohr level, then the speed from the momentum p = sqrt(2 m T) of a Newtonian electron: v = p / m with m c^2 and c.
+    # The bound energy from the Bohr level, then the relativistic speed from the momentum, (p c)^2 = T (T + 2 m c^2), and the total energy,
+    # v = p c^2 / (T + m c^2) = c (p c) / (T + m c^2).
     binding = ry * z * z / (n * n)
     kinetic = e_ph - binding
-    momentum_over_mc = math.sqrt(2.0 * kinetic / mc2)
-    return float(c * momentum_over_mc)
+    pc = math.sqrt(kinetic * (kinetic + 2.0 * mc2))
+    return float(c * pc / (kinetic + mc2))
 
 
 def _solve_carbon_activity(m, atom_mass, ratio, t_half, age):
@@ -113,7 +114,7 @@ def _solve_flushed_tracer(a0, t_half, volume, flow, t):
 def s351_radon_in_a_radium_capsule() -> Structure:
     return Structure(
         "S351", "Mass of the radon in a sealed radium capsule", "nuclear", "secular_equilibrium_daughter_atom_number_from_half_lives",
-        (_in("m", "mass", "g", "mass of the radium in the capsule", 0.004, (0.001, 0.01)),
+        (_in("m", "mass", "g", "mass of the piece of radium that is put into the capsule", 0.004, (0.001, 0.01)),
          _in("Ma", "mass", "u", "mass of one radium atom, a stated constant", 226.03, (225.0, 227.0), provenance="assumed"),
          _in("Mr", "mass", "u", "mass of one radon atom, a stated constant", 222.02, (221.0, 223.0), provenance="assumed"),
          _in("Tra", "time", "yr", "half-life of radium, a stated constant", 1600.0, (1500.0, 1700.0), provenance="assumed"),
@@ -127,7 +128,7 @@ def s351_radon_in_a_radium_capsule() -> Structure:
                     "boundary_condition", ("m", "Ma", "Mr")),
          Assumption("A-equilibrium", "The capsule has been sealed for a time very long compared with the half-life of radon, so that the number of radon atoms no longer changes, and the number of radium atoms is constant because its half-life is so long; the half-lives are the stated constants.",
                     "boundary_condition", ("Tra", "Trn"))),
-        _spec("A capsule holds a piece of pure radium metal of mass {m} g, in which the mass of one radium atom is {Ma} u. "
+        _spec("A piece of pure radium metal of mass {m} g is put into a capsule; the mass of one radium atom is {Ma} u. "
               "The mass of one radon atom is {Mr} u. The half-life of radium is {Tra} years. Its decay product is radon, of half-life {Trn} days, and the capsule is sealed so that no "
               "radon escapes from it. The capsule has been sealed for a time very long compared with the half-life of radon, so that the "
               "number of radon atoms in it no longer changes, and the number of radium atoms is constant. The decay products of the radon are left "
@@ -162,11 +163,11 @@ def s352_count_rate_behind_lead() -> Structure:
         "R",
         (Assumption("A-source", "The source is a point that emits its photons equally in all directions, and the detector face is small compared with the square of its distance from the source and is perpendicular to the line to the source.",
                     "boundary_condition", ("A", "Ad", "r")),
-         Assumption("A-lead", "The lead sheet lies against the detector face perpendicular to the line to the source; every photon that is absorbed or scattered in the lead is lost to the count, the attenuation is exponential with the stated coefficient, and absorption in the air is neglected.",
+         Assumption("A-lead", "The lead sheet has parallel faces, covers the whole detector face and lies against it perpendicular to the line to the source; every photon that is absorbed or scattered in the lead is lost to the count, the attenuation is exponential with the stated coefficient, and absorption in the air is neglected.",
                     "modelling", ("t", "mu"))),
         _spec("A point source of caesium of activity {A} Bq emits gamma photons equally in all directions, with {y} photons per decay. "
               "A detector with a flat face of area {Ad} cm² stands {r} m from the source, with its face perpendicular to the line to the source and "
-              "small compared with the square of that distance. A sheet of lead of thickness {t} mm lies against the face of the detector. For "
+              "small compared with the square of that distance. A sheet of lead of thickness {t} mm lies against the face of the detector; the sheet has parallel faces and covers the whole face. For "
               "these gamma rays the linear attenuation coefficient of lead is {mu} m⁻¹, and the intensity falls exponentially with the thickness. "
               "A photon that is absorbed or scattered in the lead is lost to the count, and absorption in the air is neglected.",
               "At what rate do gamma photons reach the detector?", "rate at which gamma photons reach the detector", "Hz",
@@ -185,7 +186,7 @@ def s352_count_rate_behind_lead() -> Structure:
 def s353_photoelectron_from_hydrogen_like_ion() -> Structure:
     return Structure(
         "S353", "Speed of the electron freed from a hydrogen-like ion by an X-ray photon", "atomic",
-        "bohr_level_photoionisation_electron_speed_newtonian",
+        "bohr_level_photoionisation_relativistic_electron_speed",
         (_in("Z", "count", "1", "number of protons in the nucleus of the ion", 26.0, (10.0, 30.0)),
          _in("n", "count", "1", "principal quantum number of the level of the electron", 1.0, (1.0, 2.0)),
          _in("Eph", "energy", "keV", "energy of the photon", 20.0, (15.0, 40.0)),
@@ -194,25 +195,25 @@ def s353_photoelectron_from_hydrogen_like_ion() -> Structure:
          _in("c", "speed", "m/s", "speed of light, a stated constant", 2.998e8, (2.99e8, 3.0e8), provenance="assumed"),
          _co("B", "energy", "keV", "energy needed to remove the electron from its level", "Ry*Z**2/n**2"),
          _co("KE", "energy", "keV", "kinetic energy of the freed electron", "Eph - B"),
-         _co("v", "speed", "km/s", "speed of the freed electron", "c*sqrt(2*KE/mc2)")),
+         _co("v", "speed", "km/s", "speed of the freed electron", "c*sqrt(1 - 1/(1 + KE/mc2)**2)")),
         "v",
         (Assumption("A-bohr", "The ion has a single electron, and its energy levels are those of the Bohr model, in which the level of principal quantum number n has the energy minus Z squared times the Rydberg energy over n squared; relativistic corrections to the levels are ignored.",
                     "modelling", ("Z", "n", "Ry")),
-         Assumption("A-absorption", "The photon is absorbed by the electron in the given level and the electron leaves the ion; the ion is so heavy that its recoil is neglected, and the speed of the electron is described by Newtonian mechanics.",
+         Assumption("A-absorption", "The photon is absorbed by the electron in the given level and the electron leaves the ion and travels through vacuum to a detector far from the ion; the ion is so heavy that its recoil is neglected, and the electron obeys special relativity, with kinetic energy equal to the Lorentz factor minus one times its rest energy.",
                     "boundary_condition", ("Eph", "mc2", "c"))),
         _spec("A hydrogen-like ion with {Z} protons in its nucleus has a single electron, in the level of principal quantum number {n}. "
               "The energy levels of the ion are those of the Bohr model, in which the energy needed to remove the electron from the level of "
               "principal quantum number n is the Rydberg energy {Ry} eV times the square of the number of protons, divided by the square of n; "
               "relativistic corrections to the levels are ignored. The ion absorbs a single photon of energy {Eph} keV, and the electron "
-              "leaves the ion. The ion is so heavy that its recoil is neglected, and the speed of the electron is low enough for Newtonian mechanics to describe it. Take the rest energy of the electron to be {mc2} MeV and the "
+              "leaves the ion and travels through vacuum to a detector far from the ion. The ion is so heavy that its recoil is neglected, and the electron obeys special relativity, so that its kinetic energy is the Lorentz factor minus one, times its rest energy. A kiloelectronvolt is a thousand electronvolts and a megaelectronvolt is a thousand kiloelectronvolts. Take the rest energy of the electron to be {mc2} MeV and the "
               "speed of light to be {c} m/s.",
-              "What is the speed of the electron far from the ion?", "speed of the electron far from the ion", "km/s",
+              "What is the speed of the electron when it reaches the detector?", "speed of the electron when it reaches the detector", "km/s",
               "A separate electron B in another apparatus moves at {v} {u}, but it is unrelated to this ion.",
               "A reference electron B moves at {v} {u}.",
               "A separate lamp B is rated at {v} {u}, but it plays no part in the ionisation.", "W", equivalent="m/s",
               formats={"c": ".4g", "mc2": ".4g", "Ry": ".5g"}),
         ("Eph", 1.25), _solve_photoelectron_speed, 6,
-        "the momentum of a Newtonian electron, p = sqrt(2 m T), divided by its mass written through m c^2 and c, instead of the speed from the kinetic energy directly",
+        "the relativistic momentum from (p c)^2 = T (T + 2 m c^2) divided by the total energy T + m c^2 and multiplied by c, instead of the Lorentz-factor form",
         solver_rel_tol=1e-9,
         instances=({"Z": 26.0, "n": 1.0, "Eph": 20.0, "Ry": 13.606, "mc2": 0.511, "c": 2.998e8},
                    {"Z": 22.0, "n": 1.0, "Eph": 18.0, "Ry": 13.606, "mc2": 0.511, "c": 2.998e8},
@@ -223,7 +224,7 @@ def s353_photoelectron_from_hydrogen_like_ion() -> Structure:
 def s354_radiocarbon_in_charcoal() -> Structure:
     return Structure(
         "S354", "Radiocarbon activity of a piece of charcoal of known age", "nuclear", "radiocarbon_activity_from_mass_and_age",
-        (_in("m", "mass", "g", "mass of the charcoal in the dish", 25.0, (5.0, 60.0)),
+        (_in("m", "mass", "g", "mass of the charcoal that is put into the dish", 25.0, (5.0, 60.0)),
          _in("Ma", "mass", "u", "mass of one carbon atom, a stated constant", 12.011, (12.0, 12.02), provenance="assumed"),
          _in("r0", "ratio", "1", "number of radiocarbon atoms per million million carbon atoms in living wood", 1.2, (1.1, 1.3)),
          _in("Th", "time", "yr", "half-life of radiocarbon, a stated constant", 5730.0, (5700.0, 5760.0), provenance="assumed"),
@@ -236,11 +237,11 @@ def s354_radiocarbon_in_charcoal() -> Structure:
         (Assumption("A-ratio", "The charcoal is pure carbon, all of it from one piece of wood, and the ratio of radiocarbon to carbon atoms in the wood was that of living wood at the moment it was cut; the number of carbon atoms is the mass divided by the mass of one atom.",
                     "boundary_condition", ("m", "Ma", "r0")),
          Assumption("A-decay", "The radiocarbon has only decreased by free radioactive decay since the wood was cut, and no radiocarbon has been added.", "modelling", ("Th", "age"))),
-        _spec("A dish holds {m} g of charcoal, which is pure carbon, all of it from one old wooden beam. The mass of one carbon atom is {Ma} u. "
+        _spec("{m} g of charcoal, which is pure carbon, all of it from one old wooden beam, is put into a dish. The mass of one carbon atom is {Ma} u. "
               "In living wood there are {r0} atoms of radiocarbon for every million million carbon atoms, and the beam had this proportion "
               "when it was cut, {age} years ago. The radiocarbon has decayed freely since then, and no radiocarbon has been added. "
               "The half-life of radiocarbon is {Th} years.",
-              "What is the activity of the radiocarbon in the charcoal?", "activity of the radiocarbon in the charcoal", "Bq",
+              "What is the activity of the radiocarbon in the charcoal in the dish?", "activity of the radiocarbon in the charcoal in the dish", "Bq",
               "A separate sample B in another laboratory has a radiocarbon activity of {v} {u}, but it is unrelated to this dish.",
               "A reference dish B has an activity of {v} {u}.",
               "A separate lamp B is rated at {v} {u}, but it plays no part in the decay.", "W", equivalent="Hz", formats={"Ma": ".5g"}),
@@ -257,7 +258,7 @@ def s355_deuterium_fusion_energy() -> Structure:
     return Structure(
         "S355", "Energy released when a mass of deuterium fuses to helium-3 and neutrons", "nuclear",
         "fusion_energy_from_atomic_masses_and_fuel_mass",
-        (_in("M", "mass", "g", "mass of the deuterium gas", 0.5, (0.1, 2.0)),
+        (_in("M", "mass", "g", "mass of the deuterium gas that is let into the chamber", 0.5, (0.1, 2.0)),
          _in("mD", "ratio", "1", "mass of a deuterium atom as a number of atomic mass units", 2.014102, (2.0, 2.03), provenance="assumed"),
          _in("mHe", "ratio", "1", "mass of an atom of the light isotope of helium as a number of atomic mass units", 3.016029, (3.0, 3.03), provenance="assumed"),
          _in("mn", "ratio", "1", "mass of a neutron as a number of atomic mass units", 1.008665, (1.0, 1.01), provenance="assumed"),
@@ -272,11 +273,11 @@ def s355_deuterium_fusion_energy() -> Structure:
         (Assumption("A-reaction", "Every deuterium atom takes part in the reaction in which two deuterium nuclei form a nucleus of the light helium isotope and a neutron, and in no other reaction; the masses are those of neutral atoms, so that the electrons balance, and the energy released is the energy equivalent of the mass lost.",
                     "boundary_condition", ("M", "mD", "mHe", "mn")),
          Assumption("A-constants", "The energy equivalent and the mass of one atomic mass unit are the stated constants.", "modelling", ("uc2", "mu"))),
-        _spec("A reaction chamber holds {M} g of deuterium gas. All of the deuterium undergoes the one reaction in which two deuterium nuclei "
+        _spec("{M} g of deuterium gas is let into a reaction chamber. All of the deuterium in the chamber undergoes the one reaction in which two deuterium nuclei "
               "form a nucleus of the light isotope of helium and a neutron, and it undergoes no other reaction. The masses of the neutral atoms are {mD} u for deuterium "
               "and {mHe} u for the light isotope of helium, and the mass of the neutron is {mn} u. The energy released is the energy equivalent of the mass that "
               "is lost. Take the energy equivalent of one atomic mass unit to be {uc2} J and the mass of one atomic mass unit to be {mu} kg.",
-              "How much energy is released by the fusion of all the deuterium?", "energy released by the fusion of all the deuterium", "kJ",
+              "How much energy is released by the fusion of all the deuterium in the chamber?", "energy released by the fusion of all the deuterium in the chamber", "kJ",
               "A separate reactor B in another plant releases {v} {u}, but it is unrelated to this chamber.",
               "A reference chamber B releases {v} {u}.",
               "A separate lamp B is rated at {v} {u}, but it plays no part in the fusion.", "W", equivalent="J",
@@ -293,7 +294,7 @@ def s355_deuterium_fusion_energy() -> Structure:
 def s356_uranium_burned_in_a_reactor() -> Structure:
     return Structure(
         "S356", "Mass of fissile uranium that fissions during a run of a reactor", "nuclear", "fission_rate_from_thermal_power_mass_burned",
-        (_in("P", "power", "kW", "thermal power of the reactor", 500.0, (100.0, 900.0)),
+        (_in("P", "power", "kW", "thermal power of the fuel assembly", 500.0, (100.0, 900.0)),
          _in("t", "time", "d", "length of the run", 2.0, (0.5, 5.0)),
          _in("Ef", "energy", "J", "heat released by one fission of a nucleus of the fissile isotope of uranium", 3.204e-11, (3.1e-11, 3.3e-11), provenance="assumed"),
          _in("mA", "ratio", "1", "mass of an atom of the fissile isotope of uranium as a number of atomic mass units", 235.04, (235.0, 235.1), provenance="assumed"),
@@ -302,13 +303,13 @@ def s356_uranium_burned_in_a_reactor() -> Structure:
          _co("N", "count", "1", "number of nuclei that fission during the run", "Eday/Ef"),
          _co("mass", "mass", "g", "mass of the uranium isotope that fissions during the run", "N*mA*mu")),
         "mass",
-        (Assumption("A-heat", "All of the thermal power comes from the fission of the one isotope of uranium, each fission releases the stated heat, and the power is constant over the run.",
+        (Assumption("A-heat", "All of the heat of the reactor comes from the fission of the one isotope of uranium, each fission releases the stated heat, and the power is constant over the run.",
                     "boundary_condition", ("P", "t", "Ef")),
          Assumption("A-mass", "The mass of the nuclei that fission is the number of them times the mass of one atom; uranium that is lost in other ways is not counted.", "modelling", ("mA", "mu"))),
-        _spec("A research reactor runs at a constant thermal power of {P} kW for {t} days. All of its heat comes from the fission of the fissile isotope of uranium, "
+        _spec("A research reactor has a fuel assembly in its core and runs for {t} days. The assembly produces a constant thermal power of {P} kW. All of the heat of the reactor comes from the fission of the fissile isotope of uranium, "
               "and each fission of a nucleus of this isotope releases {Ef} J of heat. The mass of an atom of this isotope is {mA} u, "
               "and one atomic mass unit is {mu} kg. Uranium of this isotope that is lost in any other way is not counted.",
-              "What mass of this isotope of uranium fissions during the run?", "mass of the uranium isotope that fissions during the run", "g",
+              "What mass of this isotope of uranium fissions in the reactor during the run?", "mass of the uranium isotope that fissions during the run", "g",
               "A separate fuel store B in another plant holds {v} {u} of uranium, but it is unrelated to this reactor.",
               "A reference reactor B burns {v} {u} of uranium.",
               "A separate lamp B is rated at {v} {u}, but it plays no part in the fission.", "W", equivalent="kg",
@@ -337,11 +338,11 @@ def s357_products_of_the_nitrogen_alpha_reaction() -> Structure:
          _co("Ecm", "energy", "MeV", "kinetic energy of the alpha particle and the nucleus in the centre-of-mass frame", "E*(1 - f)"),
          _co("Ep", "energy", "MeV", "kinetic energy of the products in the centre-of-mass frame", "Ecm + Q")),
         "Ep",
-        (Assumption("A-reaction", "The alpha particle strikes a nitrogen nucleus at rest and the reaction forms a nucleus of a rare oxygen isotope and a proton; the masses are those of neutral atoms, so that the electrons balance, and the motion is non-relativistic.",
+        (Assumption("A-reaction", "The alpha particle leaves the accelerator with the stated kinetic energy and strikes a nitrogen nucleus at rest and the reaction forms a nucleus of a rare oxygen isotope and a proton; the masses are those of neutral atoms, so that the electrons balance, and the motion is non-relativistic.",
                     "boundary_condition", ("E", "mN")),
          Assumption("A-energy", "Energy is conserved, and the energy released by the reaction is the energy equivalent of the mass lost, with the stated atomic masses; the kinetic energy of the centre-of-mass motion is not available to the products.",
                     "modelling", ("uc2", "ma", "mO", "mp"))),
-        _spec("An alpha particle of kinetic energy {E} MeV in the laboratory strikes a nucleus of the common isotope of nitrogen at rest and causes the reaction in "
+        _spec("An alpha particle leaves an accelerator with a kinetic energy of {E} MeV in the laboratory and strikes a nucleus of the common isotope of nitrogen at rest and causes the reaction in "
               "which a nucleus of a rare isotope of oxygen and a proton are formed. The masses of the neutral atoms are {ma} u for helium, {mN} u for "
               "the nitrogen isotope, {mO} u for the oxygen isotope and {mp} u for the common isotope of hydrogen. The energy equivalent of one atomic mass unit is {uc2} MeV, "
               "and the motion of all the particles is non-relativistic.",
@@ -377,11 +378,11 @@ def s358_kalpha_photons_through_aluminium() -> Structure:
         "T",
         (Assumption("A-moseley", "The photon energy of the K-alpha line of the target metal follows Moseley's law, three quarters of the Rydberg energy times the square of one less than the atomic number.",
                     "modelling", ("Zs", "Ry")),
-         Assumption("A-absorption", "The foil is perpendicular to a narrow beam; a photon that is absorbed or scattered in the foil is lost, the intensity falls exponentially with the thickness, and the absorption coefficient varies inversely as the cube of the photon energy.",
+         Assumption("A-absorption", "The foil has parallel faces, covers the whole of a narrow beam and is perpendicular to it; a photon that is absorbed or scattered in the foil is lost, the intensity falls exponentially with the thickness, and the absorption coefficient varies inversely as the cube of the photon energy.",
                     "modelling", ("mu0", "E0", "t"))),
         _spec("The K-alpha line of the metal of an X-ray tube target, of atomic number {Zs}, follows Moseley's law: its photon energy is three quarters "
               "of the Rydberg energy {Ry} eV times the square of the atomic number less one. A narrow beam of these photons strikes an aluminium foil "
-              "of thickness {t} mm, perpendicular to the foil. The intensity falls exponentially with the thickness, a photon that is absorbed or scattered "
+              "of thickness {t} mm, perpendicular to the foil; the foil has parallel faces and covers the whole beam. The intensity falls exponentially with the thickness, a photon that is absorbed or scattered "
               "in the foil is lost to the beam, and the linear attenuation coefficient of aluminium varies inversely as the cube of the "
               "photon energy. At the photon energy {E0} keV it is {mu0} m⁻¹.",
               "What fraction of the photons passes through the foil?", "fraction of the photons that passes through the foil", "1",
@@ -414,7 +415,7 @@ def s359_two_layer_half_value_shield() -> Structure:
          Assumption("A-hvl", "In each material the intensity falls exponentially with the thickness, so that each half-value layer halves it, and the half-value layers are the stated constants for the energy of these gamma rays.",
                     "modelling", ("h1", "h2"))),
         _spec("A narrow beam of gamma rays of one energy passes perpendicularly through a steel plate of thickness {x1} cm and then through a concrete "
-              "wall of thickness {x2} cm. In each material the intensity falls exponentially with the thickness, and for these gamma rays the "
+              "wall of thickness {x2} cm; the plate and the wall have parallel faces and cover the whole beam. In each material the intensity falls exponentially with the thickness, and for these gamma rays the "
               "half-value layer, the thickness that halves the intensity, is {h1} cm for steel and {h2} cm for concrete. A photon that "
               "is absorbed or scattered in either layer is lost to the beam, and no build-up of scattered photons behind the shield is counted.",
               "What fraction of the intensity of the incident beam is transmitted through both layers?",
@@ -449,7 +450,7 @@ def s360_tracer_in_a_flushed_tank() -> Structure:
                     "boundary_condition", ("A0", "V", "Q")),
          Assumption("A-decay", "The tracer is lost only by radioactive decay and by the outflow of water, and the decay products are left out of account.", "modelling", ("Th", "t"))),
         _spec("A tank holds {V} L of water that is perfectly mixed at every moment, and its volume stays constant. Clean water, which carries no "
-              "tracer, flows steadily through the tank at {Q} L/s, and the water that leaves carries the tracer at the concentration in the tank. "
+              "tracer, flows steadily through the inlet pipe of the tank at {Q} L/s, the outflow equals the inflow, and the water that leaves carries the tracer at the concentration in the tank. "
               "At the start the tracer in the tank has an activity of {A0} Bq. The tracer has a half-life of {Th} hours, and it is lost only by "
               "decay and by the outflow of water. The decay products are left out of account. The activity is measured {t} hours after the start.",
               "What is the activity of the tracer in the tank at the measurement?", "activity of the tracer in the tank", "Bq",
@@ -517,12 +518,12 @@ PLANS: dict[str, Plan] = {
     "S353": _plan(
         "S353",
         "The photon gives the electron the energy that it needs to leave its level and the rest becomes kinetic energy. Find the binding energy from the "
-        "Bohr level, the kinetic energy, and then the speed from the Newtonian relation between kinetic energy and speed.",
+        "Bohr level, the kinetic energy, and then the speed from the relativistic relation between kinetic energy and speed.",
         {"B": ("Bohr energy level of a hydrogen-like ion, B = Ry Z^2/n^2", "The single electron moves in the field of the nucleus of Z protons, so the Bohr energy of its level is the Rydberg energy times Z squared over n squared."),
          "KE": ("Conservation of energy for the absorption, KE = E_photon - B", "The ion is so heavy that it takes no appreciable energy, so the energy of the photon in excess of the binding energy goes to the electron."),
-         "v": ("Newtonian kinetic energy, KE = m v^2/2, written with the rest energy of the electron, v = c sqrt(2 KE/(m c^2))", "The kinetic energy of the freed electron is a small fraction of its rest energy, so the Newtonian relation gives its speed.")},
-        "The speed is a fraction of about one fifth of the speed of light for these values, consistent with the Newtonian treatment, and it grows with the "
-        "square root of the photon energy in excess of the binding energy."),
+         "v": ("Relativistic kinetic energy, KE = (gamma - 1) m c^2, so that v = c sqrt(1 - 1/(1 + KE/(m c^2))^2)", "The kinetic energy of the freed electron is a few per cent of its rest energy, and the Lorentz factor gives its speed without approximation.")},
+        "The speed is a fraction of about one fifth of the speed of light for these values, a little below the Newtonian value, and it grows with the "
+        "photon energy in excess of the binding energy."),
     "S354": _plan(
         "S354",
         "The activity of the radiocarbon is its decay constant times the number of radiocarbon atoms that are left. Find the number of carbon atoms, the number "

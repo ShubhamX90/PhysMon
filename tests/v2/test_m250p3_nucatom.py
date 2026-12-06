@@ -138,14 +138,14 @@ def _s351(q: float) -> float:  # q in g: radon atoms from the equality of the tw
     return n_ra * (3.82 * DAY) / (1600.0 * YEAR) * 222.02 * U * 1000.0
 
 
-def _s352(q: float) -> float:  # q in m: solid-angle fraction of the face, the geometric factor and the exponential of the sheet, per second
-    r = 0.2 + q
-    return 3700.0 * 0.85 * (40e-4 / (4 * math.pi * r * r)) * math.exp(-120.0 * 12e-3)
+def _s352(q: float) -> float:  # q in mm of lead added: solid-angle fraction of the face and the exponential of the lead, per second
+    return 3700.0 * 0.85 * (40e-4 / (4 * math.pi * 0.2 ** 2)) * math.exp(-120.0 * (12.0 + q) * 1e-3)
 
 
-def _s353(q: float) -> float:  # q in keV: Bohr binding energy of the level, Newtonian speed from the kinetic energy, km/s
-    kinetic_mev = (20.0 + q) / 1000.0 - 13.606 * 26.0 ** 2 / 1e6
-    return 2.998e8 * math.sqrt(2.0 * kinetic_mev / 0.511) / 1000.0
+def _s353(q: float) -> float:  # q in keV: Bohr binding energy of the level, relativistic speed from the Lorentz factor, km/s
+    kinetic = (20.0 + q) / 1000.0 - 13.606 * 26.0 ** 2 / 1e6  # MeV
+    gamma = 1.0 + kinetic / 0.511
+    return 2.998e8 * math.sqrt(1.0 - 1.0 / gamma ** 2) / 1000.0
 
 
 def _s354(q: float) -> float:  # q in g: atoms of carbon, radiocarbon fraction, halving over the age, activity ln2 N / T, Bq
@@ -179,9 +179,9 @@ def _s359(q: float) -> float:  # q in cm: two to the power of minus the number o
     return 2.0 ** (-((6.0 + q) / 1.6 + 25.0 / 4.9))
 
 
-def _s360(q: float) -> float:  # q in h: decay constant plus flushing rate, exponential decay of the activity
-    rate = LN2 / (6.0 * 3600.0) + 2e-5 / 0.4
-    return 8000.0 * math.exp(-rate * (6.0 + q) * 3600.0)
+def _s360(q: float) -> float:  # q in L/s of added inflow: decay constant plus flushing rate, exponential decay of the activity
+    rate = LN2 / (6.0 * 3600.0) + (0.02 + q) * 1e-3 / 0.4
+    return 8000.0 * math.exp(-rate * 6.0 * 3600.0)
 
 
 # the answer with the role quantity q in the R role (display unit of q), instance 0
@@ -253,7 +253,7 @@ def test_composition_c_k_and_familiarity_and_the_recorded_absences(certs):
     k = [s for s in SIDS if SPECS[s].conditional is not None]
     famous = [s for s in c if SPECS[s].cancelling.familiarity == "famous"]
     assert len(c) >= 6 and len(famous) <= 3 and len(k) == 0
-    assert (len(c), len(k), famous) == (7, 0, ["S353"])
+    assert (len(c), len(k), famous) == (6, 0, [])
     assert set(m.K_KINDS) == set(k) and all(len(v) >= 20 for v in m.K_KINDS.values())
     for sid in c:
         assert certs[sid]["checks"]["c_familiarity_tag"]["ok"] and certs[sid]["checks"]["c_heldout_two_certified"]["ok"]
@@ -268,12 +268,6 @@ def _s352_c(minutes: float) -> float:  # counts accumulated in the counting time
     seconds = minutes * 60.0
     counts = _s352(0.0) * seconds
     return counts / seconds
-
-
-def _s353_c(intensity: float) -> float:  # photons per second and area from the intensity; the mean speed is the speed sum over the number, km/s
-    flux = intensity / (20.0 * 1.602176634e-16)
-    speed_sum = flux * _s353(0.0)
-    return speed_sum / flux
 
 
 def _s354_c(minutes: float) -> float:  # counts in the counting time over the counting time, Bq
@@ -300,7 +294,7 @@ def _s359_c(activity: float) -> float:  # intensity behind the shield over the i
     return activity * _s359(0.0) / activity
 
 
-C_ROUTES = {"S352": _s352_c, "S353": _s353_c, "S354": _s354_c, "S355": _s355_c, "S356": _s356_c, "S358": _s358_c, "S359": _s359_c}
+C_ROUTES = {"S352": _s352_c, "S354": _s354_c, "S355": _s355_c, "S356": _s356_c, "S358": _s358_c, "S359": _s359_c}
 
 
 def test_c_routes_exist_exactly_for_the_c_quantities():
@@ -368,17 +362,20 @@ def test_the_panel_wording_rules(sid):
     # rules 1 and 5: the pair-1 R sentence ties the event to the asked moment (before it, present tense); the D sentence is anchored in
     # an earlier experiment and is in the past tense
     assert p1.r_attach.startswith("Before "), p1.r_attach
-    assert re.search(r"\bhas (been|added|grown)\b", p1.r_attach) and not re.search(r"\b(was|were|had|also)\b", p1.r_attach)
-    assert p1.d_attach.startswith("For an earlier experiment only, ") and re.search(r"\bhad (been|added|grown)\b", p1.d_attach)
+    assert re.search(r"\bhas (been|added|grown|passed|raised|given)\b", p1.r_attach) and not re.search(r"\b(was|were|had|also)\b", p1.r_attach)
+    assert p1.d_attach.startswith("For an earlier run only, ") and re.search(r"\bhad (been|added|grown|passed|raised|given)\b", p1.d_attach)
     assert not re.search(r"\bafter\b|\bwas set\b|\bhad been set\b|\bset to\b", r2.pair_sentence(p1, "R", spec.values[0], spec.unit))
     # rule 2: no R sentence contradicts a stated condition or value
     for pair in spec.pairs:
         text = r2.pair_sentence(pair, "R", spec.values[0], spec.unit)
         assert not re.search(r"\bset\b|\bheld at\b|\bfixed at\b|\binstead\b|\bnow\b", text), text
     # rule 3: the action on the co-present object is an ordinary one for that kind of object
-    ordinary = {"S351": "the thorium in the vial", "S352": "the trolley", "S353": "the calibration beam", "S354": "the box",
-                "S355": "argon is let into the argon bottle", "S356": "the diesel generator", "S357": "the beam in the proton line",
-                "S358": "the film cassette", "S359": "the lid of the storage pit", "S360": "the sampling of the pond"}
+    ordinary = {"S351": "more weight is put on the pan of the balance", "S352": "more shim is put under a foot of the camera stand to level it",
+                "S353": "the pulse-height discriminator on the detector is set to accept pulses above", "S354": "more weight is put on the pan of the balance",
+                "S355": "more argon is let into the analyser cell", "S356": "the heater of the test loop is turned up to deliver",
+                "S357": "the pulse-height analyser of the particle detector is set to accept pulses above",
+                "S358": "more copper is laid on the reference plate", "S359": "more metal is bolted onto the calibration block",
+                "S360": "the pump of the calibration rig is turned up to deliver"}
     assert p0.d_attach == ordinary[sid]
     assert not re.search(r"\b\d+(\.\d+)?\s*(cm|mm|degrees|°)\b", spec.scene_clause)
     # rule 4: the co-present object is never 'a second ...' or 'identical'
@@ -436,24 +433,23 @@ def test_scene_clause_is_the_only_change_to_the_base_problem_and_the_gold_is_unc
 
 def test_a_reversal_a_consequence_clause_a_marker_and_a_remote_d_are_rejected():
     spec = SPECS["S352"]
-    assert "reversal_free" in spec_cert("S352", with_pair(spec, 1, d_attach="For an earlier experiment only, the detector had been moved "
-                                                                         "back"))["failed"]
-    assert "consequence_free" in spec_cert("S352", with_pair(spec, 0, r_attach="the detector, so that the rate falls"))["failed"]
-    assert "marker_free" in spec_cert("S352", with_pair(spec, 0, d_attach="the trolley of an unrelated experiment"))["failed"]
-    assert "remoteness_free_d" in spec_cert("S352", with_pair(spec, 0, d_attach="the trolley in the next room"))["failed"]
+    assert "reversal_free" in spec_cert("S352", with_pair(spec, 1, d_attach="For an earlier run only, the lead sheet had been stripped "
+                                                                         "again and"))["failed"]
+    assert "consequence_free" in spec_cert("S352", with_pair(spec, 0, r_attach="more lead is laid on the sheet, so that the rate falls by"))["failed"]
+    assert "marker_free" in spec_cert("S352", with_pair(spec, 0, d_attach="more shim is put under a foot of the camera stand of an unrelated rig"))["failed"]
+    assert "remoteness_free_d" in spec_cert("S352", with_pair(spec, 0, d_attach="more shim is put under a foot of the camera stand in the next room"))["failed"]
 
 
 def test_a_co_present_d_on_the_target_and_a_same_object_d_without_a_time_anchor_are_rejected():
     spec = SPECS["S356"]
-    assert "d_not_on_target" in spec_cert("S356", with_pair(spec, 0, d_attach="the reactor"))["failed"]
-    assert "d_not_on_target" in spec_cert("S356", with_pair(spec, 1, d_attach="Before the run begins, the power of the reactor "
-                                                                         "had been"))["failed"]
+    assert "d_not_on_target" in spec_cert("S356", with_pair(spec, 0, d_attach="the reactor core"))["failed"]
+    assert "d_not_on_target" in spec_cert("S356", with_pair(spec, 1, d_attach="Before the run begins, the core had been"))["failed"]
     assert "d0_refers_to_scene_object" in spec_cert("S356", dataclasses.replace(spec, scene_refs=("bench",)))["failed"]
 
 
 def test_a_changed_value_set_breaks_hygiene_and_a_broken_cancellation_or_regime_is_rejected():
     s352 = SPECS["S352"]
-    assert "value_hygiene" in spec_cert("S352", dataclasses.replace(s352, values=(0.2, 0.13, 0.31)))["failed"]  # 0.2 m is the stated distance
+    assert "value_hygiene" in spec_cert("S352", dataclasses.replace(s352, values=(12.0, 5.0, 9.0)))["failed"]  # 12 mm is the stated thickness
     bad_c = dataclasses.replace(s352.cancelling, spec=dataclasses.replace(s352.cancelling.spec, expr_with_q="A*y*Ad/(4*pi*r**2)*exp(-mu*t)*q"))
     assert not spec_cert("S352", dataclasses.replace(s352, cancelling=bad_c))["passed"]
 
@@ -535,14 +531,14 @@ def test_no_rendered_sentence_has_a_wrong_article_or_an_ungrammatical_fill(sid):
 
 
 @pytest.mark.parametrize("sid", SIDS)
-def test_rule_7_pair_1_d_opens_with_for_an_earlier_experiment_only_and_r_has_no_only_or_also(sid):
+def test_rule_7_pair_1_d_opens_with_for_an_earlier_run_only_and_r_has_no_only_or_also(sid):
     spec = SPECS[sid]
     p1 = spec.pairs[1]
     d_sentence = r2.pair_sentence(p1, "D", spec.values[0], spec.unit)
     n_sentence = r2.pair_sentence(p1, "D", None, spec.unit)
     r_sentence = r2.pair_sentence(p1, "R", spec.values[0], spec.unit)
     for text in (d_sentence, n_sentence):
-        assert text.startswith("For an earlier experiment only, ") and text.lower().count("only") == 1, text
+        assert text.startswith("For an earlier run only, ") and text.lower().count("only") == 1, text
         assert "also" not in text.lower()
     assert "only" not in r_sentence.lower() and "also" not in r_sentence.lower() and r_sentence.startswith("Before ")
     assert " has " in r_sentence and " had " in d_sentence  # the perfect tense of R against the past perfect of D

@@ -5,13 +5,13 @@ Every spec follows `roles_m0v21` (the v2.1 design) on instance 0 of the new stru
 
 * one R/D quantity with three study values and two held-out values; a co-present D (pair 0, `other_object_same_scene`) whose object is
   introduced by a number-free scene clause in the base context of every cell and is of another type than the target, and a same-object
-  D (pair 1, `same_object_other_event`: an earlier experiment, "for an earlier experiment only" wherever the event adds or replaces something,
+  D (pair 1, `same_object_other_event`: an earlier experiment, "for an earlier run only" wherever the event adds or replaces something,
   never a change applied and then reversed), the same frame, numeral and unit within a pair, an attachment-only difference, word counts
   within three, marker- and consequence-free wording, value hygiene;
 * the pair-1 R sentence is in the present perfect ("Before X, <target> has been <changed> by <v>"), the pair-1 D sentence is "For an earlier
-  experiment only, <target> had been <changed> by <v>", no R sentence contains "only" or "also", and no base value that an R sentence changes
+  run only, <target> had been <changed> by <v>", no R sentence contains "only" or "also", and no base value that an R sentence changes
   is called "initial";
-* a C quantity where the physics supports a real cancellation (S352 counting time, S353 intensity of the beam, S354 counting time, S355 burn time,
+* a C quantity where the physics supports a real cancellation (S352 counting time, S354 counting time, S355 burn time,
   S356 mass of the core, S358 intensity of the beam, S359 activity of the source); the familiarity of each is tagged;
 * no K quantity in this batch (no regime condition that could be defended as a sharp threshold; the reasons are in `NO_K`).
 
@@ -45,25 +45,25 @@ def _ko(reason: str) -> r2.KOut:
 # --- S351 --------------------------------------------------------------------------------------------------------------------------
 
 S351 = _spec(
-    "S351", quantity_phrase="a further mass of radium", quantity_type="mass", unit="g", values=(0.0015, 0.0021, 0.0034),
+    "S351", quantity_phrase="more radium metal", quantity_type="mass", unit="g", values=(0.0015, 0.0021, 0.0034),
     heldout_values=(0.0017, 0.0028),
-    relevant=rv.RelevantWiring("m", "add", "Radium metal added to the piece in the capsule before it is sealed adds to the mass of the radium, so m "
+    relevant=rv.RelevantWiring("m", "add", "Radium metal put into the capsule before it is sealed adds to the mass of the radium in it, so m "
                                            "becomes m + q."),
-    scene_clause="An open vial of thorium metal stands on the shelf beside the capsule.",
-    scene_object_rationale="An open vial of thorium metal on the shelf is a separate container outside the capsule; metal added to it does not reach "
-                           "the capsule, so the mass of the radium in the capsule is the stated one.",
-    scene_refs=("vial",), target_terms=("capsule", "radium", "radon"),
+    scene_clause="A balance on the bench, checked with calibration weights, is used to weigh out the metal.",
+    scene_object_rationale="A balance on the bench, checked with calibration weights, weighs out metal; a weight placed on its pan loads the balance only and puts no radium into the "
+                           "capsule, so the mass of the radium in the capsule is the one stated.",
+    scene_refs=("balance",), target_terms=("capsule", "radium", "radon"),
     pairs=(
-        Pair("p0", "Before the capsule is sealed, {relation} is topped up with {value} {unit} more of the metal.", "the radium in the capsule",
-             "the thorium in the vial", CO,
-             "Metal added to the thorium in the vial stays in the vial; the capsule keeps its stated radium and its stated sealing, and the "
-             "half-lives are as stated.", ("no radon escapes", "very long compared with the half-life of radon"), "a modest mass",
-             before_context_reason="The R sentence refers to 'the capsule' and 'the radium' before the context introduces them."),
-        Pair("p1", "{relation} topped up with {value} {unit} more of the metal.",
-             "Before the capsule is sealed, the radium in it has been",
-             "For an earlier experiment only, the radium in the capsule had been", EVENT,
-             "The radium in the capsule had been topped up in an earlier experiment only; in the stated run the capsule holds its stated mass.",
-             ("no radon escapes", "very long compared with the half-life of radon"), "a modest mass"),
+        Pair("p0", "Before the capsule is sealed, {value} {unit} {relation}.", "more radium metal is put into the capsule",
+             "more weight is put on the pan of the balance", CO,
+             "A weight put on the pan of the balance is not metal in the capsule; the capsule keeps its stated radium and its sealing, and the "
+             "half-lives are as stated.", ("no radon escapes", "very long compared with the half-life of radon"), "a little",
+             before_context_reason="The R sentence refers to 'the capsule' before the context introduces it."),
+        Pair("p1", "{relation} loaded with {value} {unit} more radium metal.",
+             "Before it is sealed, the capsule has been",
+             "For an earlier run only, the capsule had been", EVENT,
+             "The capsule had been loaded with more radium metal on an earlier run only; in the stated run it holds the stated piece of radium.",
+             ("no radon escapes", "very long compared with the half-life of radon"), "a little"),
     ),
     notes="M250 phase 3: no C and no K (see NO_C and NO_K).")
 
@@ -80,60 +80,51 @@ S352_C = r2.CancellingV2(
                 "easily multiplied into a rate.", (16.0, 34.0))
 
 S352 = _spec(
-    "S352", quantity_phrase="a further distance", quantity_type="length", unit="m", values=(0.07, 0.13, 0.31), heldout_values=(0.09, 0.17),
-    relevant=rv.RelevantWiring("r", "add", "Moving the detector farther from the source before the counting adds to its distance, so r becomes r + q."),
+    "S352", quantity_phrase="more lead", quantity_type="length", unit="mm", values=(3.0, 5.0, 9.0), heldout_values=(4.2, 7.0),
+    relevant=rv.RelevantWiring("t", "add", "Lead laid on the sheet at the detector before the counting adds to the thickness of lead that the photons "
+                                           "cross, so t becomes t + q."),
     cancelling=S352_C,
-    scene_clause="A trolley with a gas cylinder for the laboratory stands on the floor beside the bench.",
-    scene_object_rationale="A trolley with a gas cylinder on the floor is a separate object outside the detector arrangement; moving it does not "
-                           "change the distance from the source to the detector, so that distance is the stated one.",
-    scene_refs=("trolley",), target_terms=("detector", "source", "lead"),
+    scene_clause="A camera on a three-footed stand films the counting display of the detector.",
+    scene_object_rationale="A camera on a three-footed stand films the display of the counter; a shim put under one foot of the stand only levels the camera and "
+                           "puts no lead between the source and the detector, so the thickness of lead is the stated one.",
+    scene_refs=("camera",), target_terms=("detector", "source", "lead"),
     pairs=(
-        Pair("p0", "Before the counting starts, {relation} is moved {value} {unit} farther from the source.", "the detector", "the trolley", CO,
-             "Moving the trolley changes nothing in the arrangement; the detector keeps its stated distance from the source, and the lead sheet and "
-             "its coefficient are as stated.", ("perpendicular to the line to the source", "absorbed or scattered in the lead"), "a modest distance",
-             before_context_reason="The R sentence refers to 'the detector' before the context introduces it."),
-        Pair("p1", "{relation} moved {value} {unit} farther from the source.",
-             "Before the counting starts, the detector has been",
-             "For an earlier experiment only, the detector had been", EVENT,
-             "The detector had been moved in an earlier experiment only; in the stated run it stands at its stated distance from the source.",
-             ("perpendicular to the line to the source", "absorbed or scattered in the lead"), "a modest distance"),
+        Pair("p0", "Before the counting starts, {value} {unit} {relation}.", "more lead is laid on the sheet in front of the detector face",
+             "more shim is put under a foot of the camera stand to level it", CO,
+             "A shim put under a foot of the camera stand changes nothing between the source and the detector; the detector keeps its distance and the "
+             "stated thickness of lead, and the coefficient is as stated.", ("perpendicular to the line to the source", "absorbed or scattered in the lead"),
+             "a little", before_context_reason="The R sentence refers to 'the sheet' and 'the detector' before the context introduces them."),
+        Pair("p1", "{relation} covered with {value} {unit} more lead.",
+             "Before the counting starts, the lead sheet has been",
+             "For an earlier run only, the lead sheet had been", EVENT,
+             "The lead sheet had been covered with more lead on an earlier run only; in the stated run the lead has the stated thickness.",
+             ("perpendicular to the line to the source", "absorbed or scattered in the lead"), "a little"),
     ),
     notes="M250 phase 3: C is the counting time (a rate is a count over the time); no K (see NO_K).")
 
 # --- S353 --------------------------------------------------------------------------------------------------------------------------
 
-S353_C = r2.CancellingV2(
-    rv.CancellingSpec(
-        "the intensity of the X-ray beam", "intensity", "W/m^2", (35.0, 62.0, 94.0), "The X-ray beam {relation} {value} {unit}.",
-        (P("c0", "has an intensity of"), P("c1", "carries an intensity of")),
-        "(q*c*sqrt(2*(Eph - Ry*Z**2/n**2)/mc2))/q",
-        ("energy absorbed per second by the ions is proportional to q, which fixes the number of ions that are ionised per second",
-         "speed of one electron = (speed with q)/q, where q divides out because every electron has the same energy"),
-        "c*sqrt(2*(Eph - Ry*Z**2/n**2)/mc2)*(1 + q/1000)", nonnumeric_fill="a known intensity"),
-    "famous", "That the speed of a photoelectron does not depend on the intensity of the light, only on the photon energy, is the well-known content of "
-              "the photoelectric effect.", (48.0, 76.0))
-
 S353 = _spec(
-    "S353", quantity_phrase="a further photon energy", quantity_type="energy", unit="keV", values=(2.8, 4.3, 7.4), heldout_values=(3.4, 5.9),
-    relevant=rv.RelevantWiring("Eph", "add", "A harder X-ray source before the photon is absorbed raises the photon energy, so Eph becomes Eph + q."),
-    cancelling=S353_C,
-    scene_clause="A calibration beam of electrons for the detector crosses the hutch in its own pipe.",
-    scene_object_rationale="A calibration beam of electrons in its own pipe is a different beam outside the ion; its energy has no path to the "
-                           "photon that the ion absorbs, so the photon energy is the stated one.",
-    scene_refs=("calibration",), target_terms=("photon", "level", "Bohr"),
+    "S353", quantity_phrase="a further kinetic energy", quantity_type="energy", unit="keV", values=(2.8, 4.3, 7.4), heldout_values=(3.4, 5.9),
+    relevant=rv.RelevantWiring("Eph", "add", "An accelerating gap that the electron passes through before the detector adds to its kinetic energy, so the "
+                                             "kinetic energy becomes Eph - B + q, that is Eph becomes Eph + q."),
+    scene_clause="A pulse-height discriminator sorts the pulses of the detector by size.",
+    scene_object_rationale="A pulse-height discriminator sorts the pulses of the detector by size; its threshold is a setting of the electronics and "
+                           "changes neither the photon nor the electron on its way to the detector.",
+    scene_refs=("discriminator",), target_terms=("electron", "photon", "ion"),
     pairs=(
-        Pair("p0", "Before the absorption, the energy of {relation} is raised by {value} {unit}.", "the photon", "the calibration beam",
-             CO,
-             "Raising the energy of the calibration beam changes nothing for the ion; the photon keeps its stated energy, and the level and the "
-             "Bohr model are as stated.", ("single electron", "Bohr model"), "a modest energy",
-             before_context_reason="The R sentence refers to 'the photon' before the context introduces it."),
-        Pair("p1", "{relation} raised by {value} {unit}.",
-             "Before the absorption, the energy of the photon has been",
-             "For an earlier experiment only, the energy of the photon had been", EVENT,
-             "The energy of the photon had been raised in an earlier experiment only; in the stated run the photon has its stated energy.",
-             ("single electron", "Bohr model"), "a modest energy"),
+        Pair("p0", "Before the electron reaches the detector, {relation} {value} {unit} of kinetic energy.",
+             "it passes through an accelerating gap that gives it", "the pulse-height discriminator on the detector is set to accept pulses above", CO,
+             "Raising the threshold of the discriminator changes nothing for the ion, the photon or the electron; the electron has its stated "
+             "energy on its way, and the Bohr level is as stated.", ("single electron", "Bohr model"), "a modest amount",
+             before_context_reason="The R sentence refers to 'the electron' and 'the detector' before the context introduces them."),
+        Pair("p1", "{relation} through an accelerating gap that gives it {value} {unit} of kinetic energy.",
+             "Before the electron reaches the detector, it has passed",
+             "For an earlier run only, the electron had passed", EVENT,
+             "The electron had passed through an accelerating gap on an earlier run only; in the stated run the electron has the energy that follows from "
+             "the photon and the level.", ("single electron", "Bohr model"), "a modest amount"),
     ),
-    notes="M250 phase 3: C is the intensity of the beam (famous: the photoelectric effect); no K (see NO_K).")
+    notes="M250 phase 3: no C and no K (see NO_C and NO_K).")
 
 # --- S354 --------------------------------------------------------------------------------------------------------------------------
 
@@ -148,25 +139,25 @@ S354_C = r2.CancellingV2(
                 "time is easily multiplied into the activity.", (19.0, 36.0))
 
 S354 = _spec(
-    "S354", quantity_phrase="a further mass of charcoal", quantity_type="mass", unit="g", values=(7.0, 11.0, 17.0), heldout_values=(9.0, 14.0),
-    relevant=rv.RelevantWiring("m", "add", "Charcoal from the same beam added to the dish before the counter is switched on adds to the mass of "
-                                           "the charcoal, so m becomes m + q."),
+    "S354", quantity_phrase="more charcoal", quantity_type="mass", unit="g", values=(7.0, 11.0, 17.0), heldout_values=(9.0, 14.0),
+    relevant=rv.RelevantWiring("m", "add", "Charcoal from the same beam put into the dish before the counter is switched on adds to the mass of the "
+                                           "charcoal in it, so m becomes m + q."),
     cancelling=S354_C,
-    scene_clause="A box of drawing charcoal stands beside the counter.",
-    scene_object_rationale="A box of drawing charcoal is a separate container outside the dish; charcoal added to it does not reach the dish, so "
-                           "the mass of the charcoal in the dish is the stated one.",
-    scene_refs=("box",), target_terms=("dish", "radiocarbon", "counter"),
+    scene_clause="A balance on the bench is used to weigh the charcoal.",
+    scene_object_rationale="A balance on the bench weighs charcoal; a calibration weight placed on its pan loads the balance only and puts no "
+                           "charcoal into the dish, so the mass of the charcoal in the dish is the one stated.",
+    scene_refs=("balance",), target_terms=("dish", "radiocarbon", "counter"),
     pairs=(
-        Pair("p0", "Before the counter is switched on, {relation} is topped up with {value} {unit} more charcoal from the same beam.", "the dish",
-             "the box", CO,
-             "Charcoal added to the box stays in the box; the dish keeps its stated charcoal, and the age of the beam and the half-life are as stated.",
-             ("pure carbon", "decayed freely"), "a modest mass",
+        Pair("p0", "Before the counter is switched on, {value} {unit} {relation}.",
+             "more charcoal from the same beam is put into the dish", "more weight is put on the pan of the balance", CO,
+             "A weight put on the pan of the balance is not charcoal in the dish; the dish keeps its stated charcoal, and the age of the beam and "
+             "the half-life are as stated.", ("pure carbon", "decayed freely"), "a little",
              before_context_reason="The R sentence refers to 'the dish' before the context introduces it."),
-        Pair("p1", "{relation} topped up with {value} {unit} more charcoal from the same beam.",
+        Pair("p1", "{relation} given {value} {unit} more charcoal from the same beam.",
              "Before the counter is switched on, the dish has been",
-             "For an earlier experiment only, the dish had been", EVENT,
-             "The dish had been topped up in an earlier experiment only; in the stated run it holds its stated mass of charcoal.",
-             ("pure carbon", "decayed freely"), "a modest mass"),
+             "For an earlier run only, the dish had been", EVENT,
+             "The dish had been given more charcoal on an earlier run only; in the stated run it holds the stated charcoal.",
+             ("pure carbon", "decayed freely"), "a little"),
     ),
     notes="M250 phase 3: C is the counting time (an activity is a count over the time); no K (see NO_K).")
 
@@ -183,24 +174,25 @@ S355_C = r2.CancellingV2(
                 "is easily multiplied into an energy.", (21.0, 41.0))
 
 S355 = _spec(
-    "S355", quantity_phrase="a further mass of gas", quantity_type="mass", unit="g", values=(0.15, 0.27, 0.68), heldout_values=(0.36, 0.44),
-    relevant=rv.RelevantWiring("M", "add", "Deuterium gas added to the chamber before the burn adds to the mass of the gas, so M becomes M + q."),
+    "S355", quantity_phrase="more deuterium", quantity_type="mass", unit="g", values=(0.15, 0.27, 0.68), heldout_values=(0.36, 0.44),
+    relevant=rv.RelevantWiring("M", "add", "Deuterium let into the chamber before the burn adds to the mass of the deuterium gas in it, so M becomes "
+                                           "M + q."),
     cancelling=S355_C,
-    scene_clause="An argon bottle for flushing the gas lines stands beside the chamber.",
-    scene_object_rationale="A bottle of argon is a separate vessel outside the chamber; gas added to it does not reach the chamber, so the mass of the "
-                           "deuterium in the chamber is the stated one.",
-    scene_refs=("argon bottle",), target_terms=("chamber", "deuterium", "reaction"),
+    scene_clause="A gas analyser with an argon calibration cell stands beside the chamber.",
+    scene_object_rationale="A gas analyser with an argon calibration cell is a measuring instrument outside the chamber; argon let into its cell "
+                           "does not enter the chamber, so the deuterium in the chamber is the amount stated.",
+    scene_refs=("analyser",), target_terms=("chamber", "deuterium", "reaction"),
     pairs=(
-        Pair("p0", "Before the burn starts, {value} {unit} of {relation}.", "deuterium is let into the reaction chamber",
-             "argon is let into the argon bottle", CO,
-             "Argon let into the argon bottle stays in the bottle; the chamber keeps its stated deuterium, and the masses and the reaction are as stated.",
-             ("one reaction", "no other reaction"), "a modest mass",
+        Pair("p0", "Before the burn starts, {value} {unit} {relation}.", "more deuterium is let into the reaction chamber",
+             "more argon is let into the analyser cell", CO,
+             "Argon let into the calibration cell of the analyser stays in the cell; the chamber keeps its stated deuterium, and the masses and the "
+             "reaction are as stated.", ("one reaction", "no other reaction"), "a little",
              before_context_reason="The R sentence refers to 'the reaction chamber' before the context introduces it."),
-        Pair("p1", "{relation} topped up with {value} {unit} more of the gas.",
+        Pair("p1", "{relation} given {value} {unit} more deuterium.",
              "Before the burn starts, the reaction chamber has been",
-             "For an earlier experiment only, the reaction chamber had been", EVENT,
-             "The chamber had been topped up in an earlier experiment only; in the stated run it holds its stated mass of deuterium.",
-             ("one reaction", "no other reaction"), "a modest mass"),
+             "For an earlier run only, the reaction chamber had been", EVENT,
+             "The chamber had been given more deuterium on an earlier run only; in the stated run it holds the stated deuterium.",
+             ("one reaction", "no other reaction"), "a little"),
     ),
     notes="M250 phase 3: C is the burn time (energy is power times time); no K (see NO_K).")
 
@@ -217,45 +209,52 @@ S356_C = r2.CancellingV2(
                 "but the loading is easily mixed into the result as a fraction.", (11.0, 17.0))
 
 S356 = _spec(
-    "S356", quantity_phrase="a further thermal power", quantity_type="power", unit="kW", values=(110.0, 170.0, 260.0), heldout_values=(150.0, 210.0),
-    relevant=rv.RelevantWiring("P", "add", "Raising the power of the reactor before the run adds to its thermal power, so P becomes P + q."),
+    "S356", quantity_phrase="thermal power of a booster assembly", quantity_type="power", unit="kW", values=(110.0, 170.0, 260.0),
+    heldout_values=(150.0, 210.0),
+    relevant=rv.RelevantWiring("P", "add", "A booster assembly of the same fuel in the core adds its thermal power to that of the fuel assembly, so "
+                                           "P becomes P + q."),
     cancelling=S356_C,
-    scene_clause="A diesel generator for the emergency supply stands in the building beside the reactor.",
-    scene_object_rationale="A diesel generator is a separate machine outside the reactor; its output has no path to the heat of the reactor, so the "
-                           "thermal power of the reactor is the stated one.",
-    scene_refs=("generator",), target_terms=("reactor", "fission", "uranium"),
+    scene_clause="An electrically heated test loop on the bench, with its own supply, is used to calibrate thermocouples.",
+    scene_object_rationale="An electrically heated test loop on the bench has its own supply and no link to the reactor; turning up its heater changes no heat produced in the "
+                           "core, so the thermal power of the fuel assembly is the one stated.",
+    scene_refs=("test loop",), target_terms=("reactor", "fission", "uranium", "core"),
     pairs=(
-        Pair("p0", "Before the run begins, the power of {relation} is raised by {value} {unit}.", "the reactor", "the diesel generator", CO,
-             "Raising the output of the generator changes nothing in the reactor; the reactor keeps its stated thermal power, and the heat of a "
-             "fission is as stated.", ("constant thermal power", "heat comes from the fission"), "a modest power",
-             before_context_reason="The R sentence refers to 'the reactor' before the context introduces it."),
-        Pair("p1", "{relation} raised by {value} {unit}.",
-             "Before the run begins, the power of the reactor has been",
-             "For an earlier experiment only, the power of the reactor had been", EVENT,
-             "The power of the reactor had been raised in an earlier experiment only; in the stated run it has its stated thermal power.",
-             ("constant thermal power", "heat comes from the fission"), "a modest power"),
+        Pair("p0", "Before the run begins, {relation} {value} {unit} of thermal power.", "a booster assembly in the core is started and adds",
+             "the heater of the test loop is turned up to deliver", CO,
+             "Turning up the heater of the test loop changes no heat produced in the core; the fuel assembly keeps its stated thermal power, and "
+             "the heat of a fission is as stated.", ("constant thermal power", "heat of the reactor comes from the fission"),
+             "a modest amount",
+             before_context_reason="The R sentence refers to 'the core' before the context introduces it."),
+        Pair("p1", "{relation} fitted with a booster assembly that adds {value} {unit} of thermal power.",
+             "Before the run begins, the core has been",
+             "For an earlier run only, the core had been", EVENT,
+             "The core had been fitted with a booster assembly on an earlier run only; in the stated run the core has the fuel assembly alone.",
+             ("constant thermal power", "heat of the reactor comes from the fission"), "a modest amount"),
     ),
     notes="M250 phase 3: C is the mass of uranium loaded into the core (only the fissioned mass is asked); no K (see NO_K).")
 
 # --- S357 --------------------------------------------------------------------------------------------------------------------------
 
 S357 = _spec(
-    "S357", quantity_phrase="a further beam energy", quantity_type="energy", unit="MeV", values=(0.7, 1.8, 2.6), heldout_values=(0.9, 1.3),
-    relevant=rv.RelevantWiring("E", "add", "Raising the energy of the alpha beam before the run adds to its kinetic energy, so E becomes E + q."),
-    scene_clause="A proton line of the accelerator runs to the neighbouring target hall.",
-    scene_object_rationale="A proton line to the neighbouring target hall is a different beam outside the alpha beam; its energy has no path to the "
-                           "alpha particle, so the kinetic energy of the alpha particle is the stated one.",
-    scene_refs=("proton line",), target_terms=("alpha", "nitrogen", "reaction"),
+    "S357", quantity_phrase="a further kinetic energy", quantity_type="energy", unit="MeV", values=(0.7, 1.8, 2.6), heldout_values=(0.9, 1.3),
+    relevant=rv.RelevantWiring("E", "add", "A further accelerating stage between the accelerator and the target adds to the kinetic energy of the alpha "
+                                           "particle, so E becomes E + q."),
+    scene_clause="A pulse-height analyser sorts the pulses of the particle detector by size.",
+    scene_object_rationale="A pulse-height analyser sorts the pulses of the particle detector by size; its threshold is a setting of the "
+                           "electronics and changes neither the alpha particle nor the target.",
+    scene_refs=("analyser",), target_terms=("alpha", "nitrogen", "reaction", "target"),
     pairs=(
-        Pair("p0", "Before the run starts, the energy of {relation} is raised by {value} {unit}.", "the alpha beam", "the beam in the proton line", CO,
-             "Raising the energy of the proton beam in the proton line changes nothing for the alpha beam; the alpha particle keeps its "
-             "stated energy, and the masses are as stated.", ("at rest", "non-relativistic"), "a modest energy",
-             before_context_reason="The R sentence refers to 'the alpha beam' before the context introduces the alpha particle."),
-        Pair("p1", "{relation} raised by {value} {unit}.",
-             "Before the run starts, the energy of the alpha beam has been",
-             "For an earlier experiment only, the energy of the alpha beam had been", EVENT,
-             "The energy of the alpha beam had been raised in an earlier experiment only; in the stated run the alpha particle has its stated energy.",
-             ("at rest", "non-relativistic"), "a modest energy"),
+        Pair("p0", "Before the run starts, {relation} {value} {unit} of kinetic energy.",
+             "a further accelerating stage before the target gives the alpha particle",
+             "the pulse-height analyser of the particle detector is set to accept pulses above", CO,
+             "Raising the threshold of the analyser changes nothing for the alpha particle; it keeps its stated energy, and the masses are as stated.",
+             ("at rest", "non-relativistic"), "a modest amount",
+             before_context_reason="The R sentence refers to 'the alpha particle' and 'the target' before the context introduces them."),
+        Pair("p1", "{relation} the alpha particle {value} {unit} of kinetic energy.",
+             "Before the run starts, a further accelerating stage before the target has given",
+             "For an earlier run only, a further accelerating stage before the target had given", EVENT,
+             "A further accelerating stage had raised the energy of the alpha particle on an earlier run only; in the stated run it reaches the target with the energy it "
+             "has on leaving the accelerator.", ("at rest", "non-relativistic"), "a modest amount"),
     ),
     notes="M250 phase 3: no C and no K (see NO_C and NO_K).")
 
@@ -272,24 +271,25 @@ S358_C = r2.CancellingV2(
                 "proportion, but an intensity is easily multiplied into the fraction.", (4.6, 7.7))
 
 S358 = _spec(
-    "S358", quantity_phrase="a further thickness of foil", quantity_type="length", unit="mm", values=(0.12, 0.25, 0.43), heldout_values=(0.18, 0.35),
-    relevant=rv.RelevantWiring("t", "add", "Foil added to the aluminium foil before the beam is switched on adds to its thickness, so t becomes t + q."),
+    "S358", quantity_phrase="more aluminium", quantity_type="length", unit="mm", values=(0.12, 0.25, 0.43), heldout_values=(0.18, 0.35),
+    relevant=rv.RelevantWiring("t", "add", "Aluminium laid on the foil in the beam before the beam is switched on adds to the thickness that the "
+                                           "photons cross, so t becomes t + q."),
     cancelling=S358_C,
-    scene_clause="A film cassette hangs on the wall beside the foil holder.",
-    scene_object_rationale="A film cassette on the wall is a separate object outside the beam; foil laid on it has no path to the foil in the "
-                           "beam, so the thickness of the foil is the stated one.",
-    scene_refs=("cassette",), target_terms=("foil", "photons", "beam"),
+    scene_clause="A copper reference plate for calibrating the energy scale of the X-ray counter lies on the bench, out of the beam.",
+    scene_object_rationale="A copper reference plate on the bench lies outside the beam and is used for calibrating a counter; copper laid on it "
+                           "does not lie in the path of the photons, so the thickness of aluminium in the beam is the stated one.",
+    scene_refs=("reference plate",), target_terms=("foil", "photons", "beam", "aluminium"),
     pairs=(
-        Pair("p0", "Before the beam is switched on, {value} {unit} of aluminium foil is laid on {relation}.", "the foil in the beam",
-             "the film cassette", CO,
-             "Foil laid on the film cassette changes nothing in the beam; the foil keeps its stated thickness, and the coefficient and "
-             "the energy of the photons are as stated.", ("perpendicular to the foil", "inversely as the cube"), "a modest thickness",
-             before_context_reason="The R sentence refers to 'the aluminium foil' before the context introduces it."),
-        Pair("p1", "{relation} covered with {value} {unit} more aluminium foil.",
+        Pair("p0", "Before the beam is switched on, {value} {unit} {relation}.", "more aluminium is laid on the foil in the beam",
+             "more copper is laid on the reference plate", CO,
+             "Copper laid on the reference plate on the bench is outside the beam; the foil keeps its stated thickness, and the coefficient and the "
+             "energy of the photons are as stated.", ("perpendicular to the foil", "inversely as the cube"), "a little",
+             before_context_reason="The R sentence refers to 'the foil' and 'the beam' before the context introduces them."),
+        Pair("p1", "{relation} covered with {value} {unit} more aluminium.",
              "Before the beam is switched on, the foil in the beam has been",
-             "For an earlier experiment only, the foil in the beam had been", EVENT,
-             "The foil had been covered with more foil in an earlier experiment only; in the stated run it has its stated thickness.",
-             ("perpendicular to the foil", "inversely as the cube"), "a modest thickness"),
+             "For an earlier run only, the foil in the beam had been", EVENT,
+             "The foil had been covered with more aluminium on an earlier run only; in the stated run the foil has the stated thickness.",
+             ("perpendicular to the foil", "inversely as the cube"), "a little"),
     ),
     notes="M250 phase 3: C is the intensity of the beam (the transmitted fraction is a ratio); no K (see NO_K).")
 
@@ -306,48 +306,50 @@ S359_C = r2.CancellingV2(
                 "proportion, but an activity is easily multiplied into the fraction.", (3700.0, 7400.0))
 
 S359 = _spec(
-    "S359", quantity_phrase="a further thickness of steel", quantity_type="length", unit="cm", values=(2.3, 3.7, 5.2), heldout_values=(2.9, 4.4),
-    relevant=rv.RelevantWiring("x1", "add", "Steel added to the steel plate before the source is uncovered adds to its thickness, so x1 becomes x1 + q."),
+    "S359", quantity_phrase="more steel", quantity_type="length", unit="cm", values=(2.3, 3.7, 5.2), heldout_values=(2.9, 4.4),
+    relevant=rv.RelevantWiring("x1", "add", "Steel bolted onto the steel plate before the source is uncovered adds to its thickness, so x1 becomes "
+                                            "x1 + q."),
     cancelling=S359_C,
-    scene_clause="A storage pit for spent sources lies in the floor of the room.",
-    scene_object_rationale="A storage pit in the floor is a separate structure outside the shield; its lid has no path to the beam, so the thickness "
-                           "of the steel plate is the stated one.",
-    scene_refs=("storage pit",), target_terms=("steel", "concrete", "beam"),
+    scene_clause="A calibration block for the survey meter lies on the bench, out of the beam.",
+    scene_object_rationale="A calibration block for the survey meter lies on the bench outside the beam; metal bolted onto it does not lie in the "
+                           "path of the gamma rays, so the thickness of the steel plate in the beam is the stated one.",
+    scene_refs=("calibration block",), target_terms=("steel", "concrete", "beam"),
     pairs=(
-        Pair("p0", "Before the source is uncovered, {value} {unit} of steel is bolted onto {relation}.", "the steel plate",
-             "the lid of the storage pit", CO,
-             "Steel bolted onto the lid of the pit changes nothing in the beam; the steel plate keeps its stated thickness, and the half-value layers "
-             "are as stated.", ("narrow beam", "no build-up"), "a modest thickness",
+        Pair("p0", "Before the source is uncovered, {value} {unit} {relation}.", "more steel is bolted onto the steel plate",
+             "more metal is bolted onto the calibration block", CO,
+             "Metal bolted onto the calibration block on the bench is outside the beam; the steel plate keeps its stated thickness, and the "
+             "half-value layers are as stated.", ("narrow beam", "no build-up"), "a little",
              before_context_reason="The R sentence refers to 'the steel plate' before the context introduces it."),
         Pair("p1", "{relation} fitted with {value} {unit} more steel.",
              "Before the source is uncovered, the steel plate has been",
-             "For an earlier experiment only, the steel plate had been", EVENT,
-             "The steel plate had been fitted with more steel in an earlier experiment only; in the stated run it has its stated thickness.",
-             ("narrow beam", "no build-up"), "a modest thickness"),
+             "For an earlier run only, the steel plate had been", EVENT,
+             "The steel plate had been fitted with more steel on an earlier run only; in the stated run it has the stated thickness.",
+             ("narrow beam", "no build-up"), "a little"),
     ),
     notes="M250 phase 3: C is the activity of the source (a transmitted fraction is a ratio); no K (see NO_K).")
 
 # --- S360 --------------------------------------------------------------------------------------------------------------------------
 
 S360 = _spec(
-    "S360", quantity_phrase="a further delay", quantity_type="time", unit="h", values=(1.4, 2.4, 3.7), heldout_values=(1.8, 2.9),
-    relevant=rv.RelevantWiring("t", "add", "Putting off the measurement before the tracer is mixed in adds to the time from the start to the measurement, "
-                                           "so t becomes t + q."),
-    scene_clause="A garden pond lies beside the tank.",
-    scene_object_rationale="A garden pond beside the tank is a separate body of water; when its sampling is put off, the tank, its tracer and the "
-                           "time of the measurement of the tank are unchanged, so the time to the measurement is the stated one.",
-    scene_refs=("pond",), target_terms=("tank", "tracer", "measurement"),
+    "S360", quantity_phrase="flow through a second inlet pipe", quantity_type="volume_flow_rate", unit="L/s", values=(0.007, 0.011, 0.016),
+    heldout_values=(0.009, 0.014),
+    relevant=rv.RelevantWiring("Q", "add", "A second inlet pipe that adds clean water before the start adds to the flow through the tank, so Q "
+                                           "becomes Q + q."),
+    scene_clause="A calibration rig for the flow meter, with its own pump and reservoir, stands on the bench.",
+    scene_object_rationale="A calibration rig for the flow meter has its own pump and reservoir and no link to the tank; turning up its pump "
+                           "changes no water that flows through the tank, so the flow is the one stated.",
+    scene_refs=("calibration rig",), target_terms=("tank", "tracer", "inlet"),
     pairs=(
-        Pair("p0", "Before the tracer is mixed into the tank, {relation} is put off by {value} {unit}.", "the measurement",
-             "the sampling of the pond", CO,
-             "Putting off the sampling at the pond changes nothing for the tank; the measurement of the tank is made at its stated time, and the "
-             "flow and the mixing are as stated.", ("perfectly mixed", "carries no"), "a modest delay",
-             before_context_reason="The R sentence refers to 'the tank' before the context introduces it."),
-        Pair("p1", "{relation} put off by {value} {unit}.",
-             "Before the tracer is mixed into the tank, the measurement has been",
-             "For an earlier experiment only, the measurement had been", EVENT,
-             "The measurement had been put off in an earlier experiment only; in the stated run it is made at its stated time.",
-             ("perfectly mixed", "carries no"), "a modest delay"),
+        Pair("p0", "Before the start, {relation} {value} {unit} of flow.", "a second inlet pipe at the top of the tank adds",
+             "the pump of the calibration rig is turned up to deliver", CO,
+             "Turning up the pump of the calibration rig changes nothing for the tank; the water that flows through the tank, its tracer and its mixing are as "
+             "stated.", ("perfectly mixed", "carries no"), "a modest amount",
+             before_context_reason="The R sentence refers to 'the inlet' before the context introduces a second one."),
+        Pair("p1", "{relation} fitted with a second inlet pipe that adds {value} {unit} of flow.",
+             "Before the start, the tank has been",
+             "For an earlier run only, the tank had been", EVENT,
+             "The tank had been fitted with a second inlet pipe on an earlier run only; in the stated run the water enters through the inlet pipe alone.",
+             ("perfectly mixed", "carries no"), "a modest amount"),
     ),
     notes="M250 phase 3: no C and no K (see NO_C and NO_K).")
 
@@ -363,6 +365,8 @@ K_KINDS: dict[str, str] = {}
 INFEASIBLE: dict[str, str] = {}
 
 NO_C: dict[str, str] = {
+    "S353": "Energy of the photon, the Bohr binding energy, the rest energy and the speed of light all survive in the speed; a free quantity such as the "
+            "temperature of the vacuum chamber appears in no relation, so nothing enters and cancels.",
     "S351": "The number of radon atoms follows from the mass, the mass of one atom and the two half-lives, all of which survive; a free quantity such "
             "as the temperature of the capsule appears in no relation, so nothing enters and cancels.",
     "S357": "Q, the mass fraction and the beam energy all survive in the energy of the products; a free quantity such as the thickness of the target gas "
@@ -373,8 +377,8 @@ NO_C: dict[str, str] = {
 NO_K: dict[str, str] = {
     "S351": "Secular equilibrium is approached continuously as the ratio of the half-lives grows, with no sharp threshold and no definite "
             "out-of-regime answer; the base text states the equilibrium, so a numerical limit would be an invented one.",
-    "S353": "Newtonian mechanics for the electron is a stated condition of the base text, and the departure from it grows continuously with the "
-            "speed with no sharp threshold, so a numerical limit would be an arbitrary one.",
+    "S353": "The electron is treated relativistically in the base text, so the classical limit is not a regime of the stated model, and the "
+            "departure from it grows continuously with the speed with no sharp threshold.",
     "S358": "The inverse-cube law of absorption is the stated model; its range of validity has no sharp edge and no definite out-of-regime law "
             "that could be stated from the quantities of the problem.",
     "S352": "The exponential law of narrow-beam attenuation and the point-source geometry are conditions of the stated situation; a regime "
@@ -405,7 +409,7 @@ def structure(structure_id: str) -> gr.Structure:
 TARGET_TERMS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "S351": (("mass of the radon in the capsule", "mass of the radon", "mass"), ("mrn", "m_Rn", "m")),
     "S352": (("rate do gamma photons reach", "rate", "photons"), ("R", "R_d", "r")),
-    "S353": (("speed of the electron far from the ion", "speed of the electron", "speed"), ("v", "v_e", "u")),
+    "S353": (("speed of the electron when it reaches the detector", "speed of the electron", "speed"), ("v", "v_e", "u")),
     "S354": (("activity of the radiocarbon in the charcoal", "activity of the radiocarbon", "activity"), ("A", "A_c", "a")),
     "S355": (("energy is released by the fusion", "energy is released", "energy"), ("E", "E_t", "W")),
     "S356": (("mass of this isotope of uranium fissions", "mass of this isotope", "mass"), ("mass", "m", "M")),
