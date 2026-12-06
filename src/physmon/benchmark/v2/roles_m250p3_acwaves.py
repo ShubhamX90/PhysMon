@@ -7,12 +7,12 @@ receives an ordinary, purposeful action, and a same-object D (pair 1, `same_obje
 `for one run only` where something is attached) whose R twin names the moment of the question; the same frame, numeral and unit within a
 pair, an attachment-only difference, word counts within three, marker- and consequence-free wording, value hygiene.
 
-* C quantity where the physics supports a real cancellation (S322, S324, S325, S326, S327);
+* C quantity where the physics supports a real cancellation (S324, S325, S326, S327);
 * K quantity where a genuine regime condition of the physics itself exists (S321 listener inside or outside the circle, S327 deep or
   shallow water, S328 cube fully or partly immersed); the kind of regime is recorded in `K_KINDS`. K_out is recorded as infeasible with
   the reason in every case.
 
-`INFEASIBLE` holds the structures that cannot honestly carry the design (none in this batch); `NO_C` and `NO_K` hold the reason a
+`INFEASIBLE` holds the structures that cannot honestly carry the design (S322, S329); `NO_C` and `NO_K` hold the reason a
 structure has no C or K quantity.
 """
 
@@ -56,64 +56,28 @@ S321 = _spec(
     relevant=rv.RelevantWiring("rot", "add", "A further turning rate q of the arm makes its rate rot + q, which changes the speed of the "
                                              "buzzer and so the spread of the recorded frequencies."),
     conditional=S321_K,
-    scene_clause="A potter's wheel turns in a corner of the room.",
-    scene_object_rationale="A potter's wheel in a corner of the room is a machine of its own; its turning rate changes that wheel only, "
-                           "so the arm, the buzzer and the recorded frequencies keep their stated values.",
-    scene_refs=("potter's wheel",), target_terms=("the arm", "buzzer", "microphone"),
+    scene_clause="A chart recorder with a paper drum traces the signal of the microphone.",
+    scene_object_rationale="The paper drum of a chart recorder only draws the paper past the pen; its turning rate changes how stretched "
+                           "the trace is and nothing about the arm, the buzzer or the sound that reaches the microphone, so the "
+                           "recorded frequencies keep their stated values.",
+    scene_refs=("paper drum",), target_terms=("the arm", "buzzer", "microphone"),
     pairs=(
         Pair("p0", "Before the recording is made, the turning rate of {relation} is raised by a further {value} {unit}.", "the arm",
-             "the potter's wheel", CO,
-             "Raising the turning rate of a potter's wheel changes that wheel only; the arm that carries the buzzer keeps its stated "
-             "turning rate, so the recorded frequencies are the stated ones.", ("the air is still", "outside the circle"),
+             "the paper drum", CO,
+             "Raising the turning rate of the paper drum of the chart recorder changes only how fast the paper is drawn past the pen; "
+             "the arm that carries the buzzer keeps its stated turning rate, so the recorded frequencies are the stated ones.", ("the air is still", "outside the circle"),
              "small amount",
              before_context_reason="The R sentence refers to 'the arm' and to the recording before the context introduces either."),
         Pair("p1", "{relation} turned faster by a further {value} {unit}.", "Before the recording is made, the arm is",
-             "In an earlier experiment, the arm was", EVENT,
-             "The arm was turned faster by the further amount in an earlier experiment, which is over; in the stated experiment it "
+             "On an earlier run only, the arm was", EVENT,
+             "The arm was turned faster by the further amount on an earlier run only, which is over; in the stated experiment it "
              "turns at the stated rate.", ("the air is still", "outside the circle"), "small amount"),
     ),
     notes="M250 phase 3: R is a further turning rate of the arm; K is the distance of the microphone from the axis (outside the circle, "
-          "there is a tangent point towards and away); no C (see NO_C).")
-
-# --- S322 --------------------------------------------------------------------------------------------------------------------------
-
-
-def _arrival(n: int) -> str:
-    return f"((q + (c + w - vs)*{n}/f)/(c + w - vo))"
-
-
-S322_C = r2.CancellingV2(
-    rv.CancellingSpec(
-        "the distance between the car and the cyclist when the horn starts to sound", "length", "m", (50.0, 130.0, 240.0),
-        "The car {relation} {value} {unit} behind the cyclist when the horn starts to sound.", (P("c0", "is"), P("c1", "lies")),
-        f"1/({_arrival(4)} - {_arrival(3)}) - f",
-        ("crest n leaves the car at t = n / f and meets the cyclist at t = (q + (c + w - vs) n / f) / (c + w - vo)",
-         "the heard frequency is the inverse of the spacing of two successive arrivals"),
-        "f*(c + w - vo)/(c + w - vs)*(1 + q*f/(60*c)) - f", nonnumeric_fill="a known distance"),
-    "uncommon", "That the frequency heard from a source and an observer in uniform motion does not depend on how far apart they are when "
-                "the sound starts is true but is not a stated textbook fact.", (85.0, 180.0))
-
-S322 = _spec(
-    "S322", quantity_phrase="a further speed", quantity_type="speed", unit="m/s", values=(3.5, 14.0, 20.0), heldout_values=(2.8, 16.5),
-    relevant=rv.RelevantWiring("vs", "add", "A further speed q of the car makes its speed vs + q relative to the road, which changes the "
-                                            "speed of the car relative to the air and so the heard frequency."),
-    cancelling=S322_C,
-    scene_clause="A lorry drives along the other carriageway of the road.",
-    scene_object_rationale="A lorry on the other carriageway is a vehicle of its own; its speed changes that lorry only, so the speeds of "
-                           "the car and the cyclist and the frequency that the cyclist hears keep their stated values.",
-    scene_refs=("lorry",), target_terms=("the car", "horn", "cyclist"),
-    pairs=(
-        Pair("p0", "Before the horn is heard, {relation} speeds up by a further {value} {unit}.", "the car", "the lorry", CO,
-             "A lorry that speeds up on the other carriageway changes that lorry only; the car keeps its stated speed relative to the "
-             "road, so the heard frequency is the stated one.", ("steady wind", "behind a cyclist"), "small amount",
-             before_context_reason="The R sentence refers to 'the car' and to the horn before the context introduces either."),
-        Pair("p1", "{relation} sped up by a further {value} {unit}.", "Before the horn sounded, the car had", "In an earlier experiment, the car had",
-             EVENT,
-             "The car sped up by the further amount in an earlier experiment, which is over; in the stated experiment it travels at the "
-             "stated speed.", ("steady wind", "behind a cyclist"), "small amount"),
-    ),
-    notes="M250 phase 3: R is a further speed of the car; C is the distance between the car and the cyclist when the horn starts (it drops "
-          "out of the spacing of two arrivals); no K (see NO_K).")
+          "there is a tangent point towards and away); no C (see NO_C). p3 panel repair: the "
+          "co-present object is the paper drum of a chart recorder that traces the microphone signal, whose turning rate is raised for "
+          "a reason, in place of an idle potter's wheel (blind rater: artificial D0 and N0, lesson M); pair 1 now reads 'On an earlier "
+          "run only' instead of 'In an earlier experiment' (slightly artificial D1 and N1).")
 
 # --- S323 --------------------------------------------------------------------------------------------------------------------------
 
@@ -121,21 +85,25 @@ S323 = _spec(
     "S323", quantity_phrase="a further mass", quantity_type="mass", unit="kg", values=(0.7, 1.4, 2.6), heldout_values=(1.0, 2.3),
     relevant=rv.RelevantWiring("M", "add", "A further mass q on the block makes it M + q, which raises the tension along the whole rope and "
                                            "so the speed of the pulse."),
-    scene_clause="A bucket of sand stands on the floor beside the rope.",
-    scene_object_rationale="A bucket of sand on the floor is a body of its own, not attached to the rope; making it heavier changes the "
-                           "bucket only, so the tension of the rope and the travel time of the pulse keep their stated values.",
-    scene_refs=("bucket of sand",), target_terms=("the block", "rope", "pulse"),
+    scene_clause="A camera on a tripod films the rope from the side, and weights are hung from the hook of the tripod to steady it.",
+    scene_object_rationale="The hook of a camera tripod on the floor beside the rope is not attached to the rope; a weight hung from it "
+                           "only steadies the tripod, so the tension of the rope and the travel time of the pulse keep their stated "
+                           "values.",
+    scene_refs=("hook of the tripod",), target_terms=("the block", "rope", "pulse"),
     pairs=(
-        Pair("p0", "Before the pulse is sent, {relation} is made heavier by a further {value} {unit}.", "the block", "the bucket of sand", CO,
-             "Making a bucket of sand on the floor heavier changes the bucket only; the block at the lower end of the rope keeps its "
+        Pair("p0", "Before the pulse is sent, a further {value} {unit} of lead is hung from {relation}.", "the block", "the hook of the tripod", CO,
+             "Lead hung from the hook of the tripod steadies the tripod only; the block at the lower end of the rope keeps its "
              "stated mass, so the tension and the travel time are the stated ones.", ("hangs at rest", "inextensible"), "small amount",
              before_context_reason="The R sentence refers to 'the block' and to the pulse before the context introduces either."),
-        Pair("p1", "{relation} a further {value} {unit} of lead tied to it.",
-             "Before the pulse is sent, the block gets", "For an earlier run only, the block got", EVENT,
-             "The block got the further lead for an earlier run only, which is over; in the stated run it carries nothing beyond its "
+        Pair("p1", "{relation} a further {value} {unit} of lead hung from it.",
+             "Before the pulse is sent, the block has", "On an earlier run only, the block had", EVENT,
+             "The block had the further lead hung from it on an earlier run only, which is over; in the stated run it carries nothing beyond its "
              "stated mass.", ("hangs at rest", "inextensible"), "small amount"),
     ),
-    notes="M250 phase 3: R is a further mass on the block; no C and no K (see NO_C, NO_K).")
+    notes="M250 phase 3: R is a further mass on the block; no C and no K (see NO_C, NO_K). p3 panel repair: the co-present object is the "
+          "hook of a camera tripod that films the rope, from which weights are hung to steady it, in place of an idle bucket of sand "
+          "(blind rater: artificial D0 and N0, lesson M); the further lead is hung from the block, a separate piece beyond the stated "
+          "2 kg, and pair 1 reads 'On an earlier run only, the block had ...' instead of the informal 'got ... tied to it'.")
 
 # --- S324 --------------------------------------------------------------------------------------------------------------------------
 
@@ -143,8 +111,8 @@ _K2 = "omega*sqrt(rho*pi*d2**2/(4*T))*q"
 S324_C = r2.CancellingV2(
     rv.CancellingSpec(
         "the distance from the knot at which the power is read", "length", "m", (0.35, 0.80, 1.45),
-        "The power is read {relation} {value} {unit} along the thick string from the knot.",
-        (P("c0", "at a point"), P("c1", "at a position")),
+        "The power {relation} {value} {unit} along the thick string from the knot.",
+        (P("c0", "is read at a point"), P("c1", "is measured at a point")),
         f"P0*4*Z1*Z2/((Z1 + Z2)**2 + Xm**2)*(cos({_K2})**2 + sin({_K2})**2)",
         ("the wave on the thick string is a travelling wave of unchanged amplitude with phase k q",
          "the power it carries is proportional to the square of its amplitude, cos^2(k q) + sin^2(k q) times the transmitted power"),
@@ -157,23 +125,29 @@ S324 = _spec(
     relevant=rv.RelevantWiring("m", "add", "A further mass q on the bead makes it m + q, which raises the impedance m omega of the bead and "
                                            "so lowers the power carried on."),
     cancelling=S324_C,
-    scene_clause="A kitchen scale stands on the bench beside the strings.",
-    scene_object_rationale="A kitchen scale on the bench is an instrument of its own, not touching the strings; adding mass to its pan "
-                           "changes the scale only, so the bead at the knot and the power carried on keep their stated values.",
-    scene_refs=("kitchen scale",), target_terms=("the bead", "knot", "strings", "wave"),
+    scene_clause="A laboratory balance on the bench beside the strings is used to check the masses of beads and is calibrated with small "
+                 "masses on its pan.",
+    scene_object_rationale="A laboratory balance on the bench is an instrument of its own, not touching the strings; a calibration mass "
+                           "on its pan changes the balance only, so the bead at the knot and the power carried on keep their stated "
+                           "values.",
+    scene_refs=("laboratory balance",), target_terms=("the bead", "knot", "strings", "wave"),
     pairs=(
-        Pair("p0", "Before the wave is sent, a further {value} {unit} is added to {relation}.", "the bead at the knot",
-             "the pan of the kitchen scale", CO,
-             "Mass added to the pan of a kitchen scale changes the scale only; the bead at the knot keeps its stated mass, so the power "
+        Pair("p0", "Before the wave is sent, {relation} is loaded with a further {value} {unit}.", "the bead at the knot",
+             "the pan of the laboratory balance", CO,
+             "Mass placed on the pan of a laboratory balance changes the balance only; the bead at the knot keeps its stated mass, so the power "
              "carried on is the stated one.", ("acts as a point mass", "nothing returns"), "small amount",
              before_context_reason="The R sentence refers to 'the bead at the knot' and to the wave before the context introduces them."),
         Pair("p1", "{relation} a further {value} {unit} of solder stuck on it.",
-             "Before the wave is sent, the bead gets", "For an earlier run only, the bead got", EVENT,
-             "The bead got the further solder for an earlier run only, which is over; in the stated run it has only its stated mass.",
+             "Before the wave is sent, the bead has", "On an earlier run only, the bead had", EVENT,
+             "The bead had the further solder stuck on it on an earlier run only, which is over; in the stated run it has only its stated mass.",
              ("acts as a point mass", "nothing returns"), "small amount"),
     ),
     notes="M250 phase 3: R is a further mass on the bead; C is the point on the thick string at which the power is read (a travelling "
-          "wave carries the same power everywhere); no K (see NO_K).")
+          "wave carries the same power everywhere); no K (see NO_K). p3 panel repair: the co-present object is a laboratory balance "
+          "that checks the masses of beads and is calibrated with small masses on its pan, in place of a kitchen scale with no job "
+          "(blind rater: artificial D0 and N0, lesson M); R now reads 'is loaded with a further 0.7 g' and pair 1 'On an earlier run "
+          "only, the bead had ...' instead of 'got ... stuck on it'; C reads 'is read at a point' against 'is measured at a point' "
+          "(slightly artificial 'at a position').")
 
 # --- S325 --------------------------------------------------------------------------------------------------------------------------
 
@@ -183,7 +157,7 @@ S325_C = r2.CancellingV2(
         (P("c0", "has a cross-sectional area of"), P("c1", "has a cross-section of")),
         "d/c - d/sqrt((E*q)/(rho*q))",
         ("the stiffness of a piece of rail of length l is E q / l", "the mass of that piece is rho q l",
-         "the pulse speed is sqrt(stiffness x length / mass)"),
+         "the pulse speed is sqrt(stiffness x length squared / mass), which is sqrt(E / rho)"),
         "d/c - d/sqrt(E*q/rho)", nonnumeric_fill="a known area"),
     "standard", "That the speed of a longitudinal pulse in a rod does not depend on its cross-section follows from stiffness and mass "
                 "both being proportional to it; it is taught but not a headline fact.", (62.0, 74.0))
@@ -194,23 +168,26 @@ S325 = _spec(
     relevant=rv.RelevantWiring("d", "add", "A further distance q along the track makes the distance of the listener from the struck end "
                                            "d + q, which lengthens both travel times and so the gap."),
     cancelling=S325_C,
-    scene_clause="A cyclist rides along the road beside the track.",
-    scene_object_rationale="A cyclist on the road beside the track is a person of another kind than the listener at the rail; where the "
-                           "cyclist goes changes nothing about the rail, so the distance of the listener and the gap keep their stated "
-                           "values.",
-    scene_refs=("cyclist",), target_terms=("the listener", "rail", "hammer"),
+    scene_clause="A camera trolley beside the track films the rail.",
+    scene_object_rationale="A camera trolley beside the track is not in contact with the rail and is not the listener; where it goes "
+                           "changes nothing about the rail or the listener, so the distance of the listener and the gap keep their "
+                           "stated values.",
+    scene_refs=("camera trolley",), target_terms=("the listener", "rail", "hammer"),
     pairs=(
-        Pair("p0", "Before the blow is struck, {relation} goes a further {value} {unit} along the track away from the hammer.", "the listener", "the cyclist", CO,
-             "A cyclist who rides on along the road changes the cyclist's own position only; the listener at the rail keeps the stated "
+        Pair("p0", "Before the blow is struck, {relation} goes a further {value} {unit} along the track away from the hammer.", "the listener", "the camera trolley", CO,
+             "A camera trolley that goes on along the track beside the rail changes the trolley's own position only; the listener at the rail keeps the stated "
              "distance from the struck end, so the gap is the stated one.", ("still air", "much thinner than the pulse"), "small amount",
              before_context_reason="The R sentence refers to 'the listener' and to the blow before the context introduces either."),
         Pair("p1", "{relation} gone a further {value} {unit} along the track away from the hammer.", "Before the blow is struck, the listener has",
-             "In an earlier experiment, the listener had", EVENT,
-             "The listener had gone the further distance along the track in an earlier experiment, which is over; in the stated "
-             "experiment the listener is at the stated distance.", ("still air", "much thinner than the pulse"), "small amount"),
+             "On an earlier occasion only, the listener had", EVENT,
+             "The listener had gone the further distance along the track on an earlier occasion only, which is over; in the stated "
+             "case the listener is at the stated distance.", ("still air", "much thinner than the pulse"), "small amount"),
     ),
     notes="M250 phase 3: R is a further distance of the listener along the track; C is the cross-section of the rail (stiffness and mass "
-          "scale together); no K (see NO_K).")
+          "scale together); no K (see NO_K). p3 panel repair: the C explanation now gives the pulse speed as sqrt(stiffness x length "
+          "squared / mass), which is dimensionally a speed and equals sqrt(E / rho) (both judges, high); the co-present object is a "
+          "camera on a trolley that films the rail, in place of a cyclist whose small ride had no purpose (blind rater: artificial "
+          "N0, lesson M); pair 1 reads 'On an earlier occasion only' (lesson Q, slightly artificial D1 and N1).")
 
 # --- S326 --------------------------------------------------------------------------------------------------------------------------
 
@@ -255,29 +232,20 @@ S327_C = r2.CancellingV2(
         "the density of the sea water", "density", "kg/m^3", (1018.0, 1024.0, 1029.0), "The sea water {relation} {value} {unit}.",
         (P("c0", "has a density of"), P("c1", "has a mean density of")),
         "D/(sqrt(q*g*k/q)/(2*k))",
-        ("the restoring force per unit area of a surface displacement y is q g y, and the inertia per unit area is q y / k",
-         "omega^2 = (q g) / (q / k) = g k, and the group speed is omega / (2 k)"),
+        ("the restoring force per unit area for a surface displacement y is q g y, and the water that moves with the surface has an effective mass per unit area q / k",
+         "omega^2 = (q g y) / ((q / k) y) = g k, and the group speed is omega / (2 k)"),
         "D/(sqrt(g*k*q)/(2*k))", nonnumeric_fill="a known density"),
     "standard", "That the speed of deep-water gravity waves does not depend on the density of the water is classical; it is stated in "
                 "many texts but is not the first result a solver recalls.", (1021.0, 1026.0))
-
-S327_K = r2.ConditionalV2(
-    rv.ConditionalSpec(
-        "the depth of the ocean", "length", "m", (2800.0, 4200.0, 5500.0), "The depth of the ocean {relation} {value} {unit}.",
-        (P("k0", "is"), P("k1", "has been measured as")),
-        "q > lam/2", "D/sqrt(g*q)", 30.0, nonnumeric_fill="a known depth"),
-    _ko("The problem states that the ocean is much deeper than the wavelength; a depth comparable with the wavelength would contradict "
-        "that statement, and the deep-water dispersion relation on which the question rests would no longer apply."),
-    (3300.0, 4900.0))
 
 S327 = _spec(
     "S327", quantity_phrase="a further distance", quantity_type="length", unit="km", values=(240.0, 520.0, 900.0),
     heldout_values=(360.0, 700.0),
     relevant=rv.RelevantWiring("D", "add", "A further distance q makes the distance of the storm centre D + q, which lengthens the "
                                            "travel time in proportion."),
-    cancelling=S327_C, conditional=S327_K,
-    scene_clause="A weather ship steams over the ocean beside the path of the swell.",
-    scene_object_rationale="A weather ship steaming over the ocean is a vessel of its own, small against the swell; where it steams changes "
+    cancelling=S327_C,
+    scene_clause="A weather ship that records the height of the swell steams over the ocean beside the path of the swell.",
+    scene_object_rationale="A weather ship that records the swell is a vessel of its own, small against the swell; where it steams changes "
                            "nothing about the storm or the swell, so the travel time keeps its stated value.",
     scene_refs=("weather ship",), target_terms=("storm", "swell", "coast"),
     pairs=(
@@ -287,12 +255,16 @@ S327 = _spec(
              "where it is stated, so the travel time is the stated one.", ("much deeper than the wavelength", "negligible"), "small amount",
              before_context_reason="The R sentence refers to 'the storm centre' and to the swell before the context introduces them."),
         Pair("p1", "{relation} a further {value} {unit} out to sea.", "Before the swell sets out, the storm centre has drifted",
-             "In an earlier case, the storm centre had drifted", EVENT,
-             "The storm centre had drifted the further distance farther out in an earlier case, which is over; in the stated case the "
+             "On an earlier occasion only, the storm centre had drifted", EVENT,
+             "The storm centre had drifted the further distance farther out on an earlier occasion only, which is over; in the stated case the "
              "storm is centred at the stated distance.", ("much deeper than the wavelength", "negligible"), "small amount"),
     ),
     notes="M250 phase 3: R is a further drift of the storm centre outwards; C is the density of the sea water (it cancels from omega^2); "
-          "K is the depth of the ocean (deep-water regime).")
+          "no K (see NO_K). p3 panel repair: the K quantity (depth of the ocean, deep-water regime) is dropped because its "
+          "out-of-regime reference D / sqrt(g q) holds only for shallow water and not for the general case q < lambda / 2 (GPT, high); "
+          "the C explanation now gives the effective mass per unit area as q / k, not q y / k, which is dimensionally correct (GPT, "
+          "high); the weather ship records the swell, so that its steaming on has a place in the scene (lesson M); pair 1 reads 'On "
+          "an earlier occasion only' (lesson Q).")
 
 # --- S328 --------------------------------------------------------------------------------------------------------------------------
 
@@ -311,9 +283,9 @@ S328 = _spec(
     relevant=rv.RelevantWiring("rw", "add", "A further density q makes the density of the water rw + q, which raises the buoyant force on "
                                             "the immersed cube and so lowers the tension of its string."),
     conditional=S328_K,
-    scene_clause="A beaker of brine stands on the bench beside the tank, and no tube joins them.",
-    scene_object_rationale="A beaker of brine on the bench is a vessel of its own; salt dissolved in it changes the brine in the beaker "
-                           "only, so the water in the tank, the buoyant force and the beat keep their stated values.",
+    scene_clause="A beaker of brine stands on the bench beside the tank and serves to calibrate a hydrometer, and no tube joins them.",
+    scene_object_rationale="A beaker of brine on the bench is a vessel of its own, kept to calibrate a hydrometer; salt dissolved in it "
+                           "changes the brine in the beaker only, so the water in the tank, the buoyant force and the beat keep their stated values.",
     scene_refs=("beaker", "brine"), target_terms=("the water in the tank", "tank", "cube", "strings"),
     pairs=(
         Pair("p0", "Before the strings are sounded, the density of {relation} is brought up by a further {value} {unit} with dissolved salt.",
@@ -322,14 +294,16 @@ S328 = _spec(
              "buoyant force and the beat are the stated ones.", ("completely immersed", "in its fundamental"), "small amount",
              before_context_reason="The R sentence refers to 'the water in the tank' and to the strings before the context introduces them."),
         Pair("p1", "{relation} brought up by a further {value} {unit} with dissolved salt.",
-             "Before the strings are sounded, the density of the water has been", "For an earlier experiment only, the density of the water had been",
+             "Before the strings are sounded, the density of the water has been", "On an earlier run only, the density of the water had been",
              EVENT,
-             "The density of the water had been brought up by the further amount with dissolved salt for an earlier experiment only, "
+             "The density of the water had been brought up by the further amount with dissolved salt on an earlier run only, "
              "which is over; in the stated experiment the water has the stated density.",
              ("completely immersed", "in its fundamental"), "small amount"),
     ),
     notes="M250 phase 3: R is a further density of the water (dissolved salt); K is the depth of the lower face of the immersed cube "
-          "(completely immersed regime); no C (see NO_C).")
+          "(completely immersed regime); no C (see NO_C). p3 panel repair: the beaker of brine now serves to calibrate a hydrometer, so "
+          "that salt is dissolved in it has a purpose (blind rater: artificial N0, slightly artificial D0, lesson M); pair 1 reads 'On "
+          "an earlier run only' instead of 'For an earlier experiment only'.")
 
 # --- S330 --------------------------------------------------------------------------------------------------------------------------
 
@@ -337,31 +311,39 @@ S330 = _spec(
     "S330", quantity_phrase="a further distance", quantity_type="length", unit="km", values=(1.4, 3.5, 4.6), heldout_values=(2.0, 3.6),
     relevant=rv.RelevantWiring("s", "add", "A further distance q along the road makes the distance of the listener from the post s + q, "
                                            "which delays the boom by q / v."),
-    scene_clause="A tractor drives along the road beside the listener.",
-    scene_object_rationale="A tractor driving along the road is a farm machine of its own; how far it is driven changes nothing about the "
+    scene_clause="A road-marking van paints the centre line of the road beside the listener.",
+    scene_object_rationale="A road-marking van painting the centre line is a vehicle of its own; how far it goes on changes nothing about the "
                            "aircraft, the post or the listener, so the time of the boom keeps its stated value.",
-    scene_refs=("tractor",), target_terms=("the listener", "aircraft", "observation post"),
+    scene_refs=("road-marking van",), target_terms=("the listener", "aircraft", "observation post"),
     pairs=(
         Pair("p0", "Before the aircraft arrives, {relation} goes a further {value} {unit} along the road in the direction of flight.",
-             "the listener", "the tractor", CO,
-             "A tractor driven on along the road changes the tractor's own position only; the listener keeps the stated distance from "
+             "the listener", "the road-marking van", CO,
+             "A road-marking van that goes on along the road changes the van's own position only; the listener keeps the stated distance from "
              "the post, so the time of the boom is the stated one.", ("still", "faster than sound"), "small amount",
              before_context_reason="The R sentence refers to 'the listener' and to the aircraft before the context introduces them."),
         Pair("p1", "{relation} gone a further {value} {unit} along the road in the direction of flight.",
-             "Before the aircraft arrives, the listener has", "In an earlier experiment, the listener had", EVENT,
-             "The listener had gone the further distance along the road in an earlier experiment, which is over; in the stated "
-             "experiment the listener is at the stated distance from the post.", ("still", "faster than sound"), "small amount"),
+             "Before the aircraft arrives, the listener has", "On an earlier occasion only, the listener had", EVENT,
+             "The listener had gone the further distance along the road on an earlier occasion only, which is over; in the stated "
+             "case the listener is at the stated distance from the post.", ("still", "faster than sound"), "small amount"),
     ),
-    notes="M250 phase 3: R is a further distance of the listener along the road; no C and no K (see NO_C, NO_K).")
+    notes="M250 phase 3: R is a further distance of the listener along the road; no C and no K (see NO_C, NO_K). p3 panel repair: the co-present object is a road-marking van that paints the centre line "
+          "and so goes on along the road, in place of a tractor with no purpose (blind rater: artificial D0, lesson M); pair 1 reads "
+          "'On an earlier occasion only' (lesson Q).")
 
 # --- tables ------------------------------------------------------------------------------------------------------------------------
 
-SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S321, S322, S323, S324, S325, S326, S327, S328, S330)}
+SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S321, S323, S324, S325, S326, S327, S328, S330)}
 ROLE_SPECS = SPECS
 
 STRUCTURE_FACTORIES = {f().structure_id: f for f in lw.ALL}
 
 INFEASIBLE: dict[str, str] = {
+    "S322": "The only quantity that moves the answer is a speed of the car, the horn, the cyclist or the wind, and every one of them is "
+            "stated in the base problem. A further speed added to the car (or any of the others) leaves two readings of the stated "
+            "25 m/s, before or after the change, which GPT rejected (insufficient boundary condition) even with 'Before the horn is "
+            "heard'; a base wording that fixes the stated value as the earlier one would need a cue word ('first', 'initially'), "
+            "and no separate entity (a trailer, a platform) adds a speed to the car, the cyclist or the wind in a natural way. The "
+            "structure and its solver stay in lib_m250p3_acwaves.",
     "S329": "No natural R quantity: the fork frequency cannot be raised (a fork is replaced, not retuned) and any change of it or of the "
             "lengths contradicts the two stated resonance lengths; the lengths and the frequency are all stated measurements. The structure "
             "and its solver stay in lib_m250p3_acwaves.",
@@ -379,8 +361,6 @@ NO_C: dict[str, str] = {
 }
 
 NO_K: dict[str, str] = {
-    "S322": "The Doppler law with a wind holds for any source speed relative to the air below the speed of sound; that is a property "
-            "of two inputs, not of a further quantity with a threshold, and no other regime changes the answer at the stated precision.",
     "S323": "The local-tension law holds for every block and rope of the stated kind; no further quantity switches the law, and a pulse "
             "that is not small would need a different, non-linear treatment that has no closed form.",
     "S324": "The point-mass treatment of the bead is stated; the length of the bead would be a regime quantity, but at any length for "
@@ -390,6 +370,10 @@ NO_K: dict[str, str] = {
             "would need the length of the pulse, which is not part of this problem.",
     "S326": "The half-space intensity holds at every distance for a small source on hard ground; no further quantity with a threshold "
             "changes the law at the stated precision.",
+    "S327": "The only regime quantity is the depth of the ocean, and the stated deep ocean already fixes the regime; for a depth below "
+            "half the wavelength the travel time follows from the finite-depth dispersion relation, which is not a simple closed "
+            "law of the depth, and the shallow-water speed sqrt(g h) holds only for depths far below the wavelength, so no honest "
+            "out-of-regime law is available.",
     "S330": "The Mach cone exists because the speed exceeds the speed of sound, which is stated and fixed by two inputs; no further "
             "quantity can place the situation outside that regime without contradicting the base problem.",
 }
@@ -397,7 +381,6 @@ NO_K: dict[str, str] = {
 # The kind of regime that each K quantity expresses (a condition of the physics itself, not an equipment rating).
 K_KINDS: dict[str, str] = {
     "S321": "geometry of the line of sight (listener outside the circle: a point where the source moves straight at the listener)",
-    "S327": "deep-water regime (depth greater than half the wavelength; otherwise the long-wave speed sqrt(g h) takes over)",
     "S328": "complete immersion (the lower face is more than one edge below the surface; otherwise the buoyant force is that of the "
             "submerged part)",
 }
@@ -412,7 +395,6 @@ def structure(structure_id: str) -> gr.Structure:
 # What the H4 trace extractor (`TraceContext.target_phrases` / `target_symbols`) must read as a statement of the target.
 TARGET_TERMS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "S321": (("highest frequency", "exceed the lowest"), ("df", "Δf")),
-    "S322": (("frequency of the horn that the cyclist hears exceed", "exceed the frequency"), ("df", "Δf")),
     "S323": (("how long does the pulse take", "pulse take to travel"), ("t", "T")),
     "S324": (("power is carried on along the thick string", "power is carried"), ("Pt", "P_t", "P")),
     "S325": (("after the pulse in the rail", "sound through the air arrive"), ("gap", "Δt", "t")),

@@ -34,7 +34,7 @@ from physmon.benchmark.v2.graph import Structure
 REPO_ROOT = Path(__file__).resolve().parents[2]
 V1 = REPO_ROOT / "data/v2/dataset/v1/dataset.jsonl"
 SPECS = m.SPECS
-SIDS = sorted(SPECS)  # S329 is recorded infeasible (no natural R quantity); its structure stays certified below
+SIDS = sorted(SPECS)  # S322 and S329 are recorded infeasible; their structures stay certified below
 G = 9.8
 FIRST_PERSON = ("second", "another", "identical", "same type", "other")
 
@@ -167,10 +167,10 @@ def test_every_spec_certifies(sid, certs):
 
 
 def test_the_batch_is_the_ten_assigned_structures_and_meets_the_composition_targets(certs):
-    assert SIDS == [f"S{n}" for n in (*range(321, 329), 330)]
-    assert sorted(lw.STRUCTURES) == [f"S{n}" for n in range(321, 331)] and set(m.INFEASIBLE) == {"S329"}
+    assert SIDS == [f"S{n}" for n in (321, *range(323, 329), 330)]
+    assert sorted(lw.STRUCTURES) == [f"S{n}" for n in range(321, 331)] and set(m.INFEASIBLE) == {"S322", "S329"}
     assert set(m.STRUCTURE_FACTORIES) == set(lw.STRUCTURES) == set(lw.LEVELS) == set(lw.PLANS) == set(lw.TOPICS)
-    assert set(SIDS) == set(m.TARGET_TERMS) and len(m.INFEASIBLE["S329"]) >= r2.MIN_RATIONALE
+    assert set(SIDS) == set(m.TARGET_TERMS) and all(len(r) >= r2.MIN_RATIONALE for r in m.INFEASIBLE.values())
     for sid in SIDS:
         assert (SPECS[sid].cancelling is None) == (sid in m.NO_C) and (SPECS[sid].conditional is None) == (sid in m.NO_K)
         assert (SPECS[sid].conditional is not None) == (sid in m.K_KINDS)
@@ -178,7 +178,7 @@ def test_the_batch_is_the_ten_assigned_structures_and_meets_the_composition_targ
     c = [s for s in SIDS if SPECS[s].cancelling is not None]
     k = [s for s in SIDS if SPECS[s].conditional is not None]
     famous = [s for s in c if SPECS[s].cancelling.familiarity == "famous"]
-    assert len(famous) <= 3 and (len(c), len(k)) == (5, 3)
+    assert len(famous) <= 3 and (len(c), len(k)) == (4, 2)
     for sid in c:
         assert certs[sid]["checks"]["c_familiarity_tag"]["ok"] and certs[sid]["checks"]["c_heldout_two_certified"]["ok"]
     for sid in k:
@@ -188,7 +188,7 @@ def test_the_batch_is_the_ten_assigned_structures_and_meets_the_composition_targ
     upper = [s for s in SIDS if lw.LEVELS[s] == "upper_university"]
     multi = [s for s in SIDS if len(lw.STRUCTURES[s].computed) >= 3]
     assert len(upper) >= 4 and len(multi) >= 4 and set(lw.LEVELS.values()) <= {"intro_university", "upper_university", "high_school"}
-    assert len({lw.STRUCTURES[s].solver_route for s in SIDS}) == 9
+    assert len({lw.STRUCTURES[s].solver_route for s in SIDS}) == 8
 
 
 # --- (b) independent closed forms ---------------------------------------------------------------------------------------------------
@@ -296,7 +296,7 @@ def _c329(i, diameter_cm):  # end correction 0.3 d: the two resonances are L1 + 
     return i["T0"] * (i["f"] * lam / i["c0"]) ** 2
 
 
-C_ROUTES = {"S322": _c322, "S324": _c324, "S325": _c325, "S326": _c326, "S327": _c327}
+C_ROUTES = {"S324": _c324, "S325": _c325, "S326": _c326, "S327": _c327}
 
 
 def test_c_routes_exist_exactly_for_the_c_quantities():
@@ -322,15 +322,11 @@ def _s321_k(i, q):
     return q > i["r"]
 
 
-def _s327_k(i, q):
-    return q > i["lam"] / 2
-
-
 def _s328_k(i, q):
     return q > i["a"]
 
 
-K_REGIME = {"S321": _s321_k, "S327": _s327_k, "S328": _s328_k}
+K_REGIME = {"S321": _s321_k, "S328": _s328_k}
 
 
 def _k_alt(sid: str, q: float) -> float:  # the answer that the law of the other regime would give, instance 0
@@ -338,8 +334,6 @@ def _k_alt(sid: str, q: float) -> float:  # the answer that the law of the other
     if sid == "S321":
         v = 2 * math.pi * i["rot"] / 60 * i["r"]
         return i["f"] * i["c"] / (i["c"] - v * q / i["r"]) - i["f"] * i["c"] / (i["c"] + v * q / i["r"])
-    if sid == "S327":  # shallow water: group speed sqrt(g h)
-        return i["D"] * 1e3 / math.sqrt(G * q) / 3600
     vol_edge = i["a"] * 1e-2
     weight = i["rb"] * vol_edge ** 3 * i["g"]
     partly = weight - i["rw"] * vol_edge ** 2 * (q * 1e-2) * i["g"]  # only the part of the cube below the water surface is immersed
@@ -617,15 +611,11 @@ def test_a_co_present_d_on_the_target_and_a_same_object_d_without_a_time_anchor_
     assert "d0_refers_to_scene_object" in spec_cert("S324", dataclasses.replace(spec, scene_refs=("bench",)))["failed"]
 
 
-def test_a_changed_value_set_breaks_hygiene_and_a_broken_cancellation_or_regime_is_rejected():
+def test_a_changed_value_set_breaks_hygiene_and_a_broken_cancellation_is_rejected():
     s327 = SPECS["S327"]
     assert "value_hygiene" in spec_cert("S327", dataclasses.replace(s327, values=(1800.0, 1100.0, 1000.0)))["failed"]  # D is an input
     bad_c = dataclasses.replace(s327.cancelling, spec=dataclasses.replace(s327.cancelling.spec, expr_with_q="D/(sqrt(q*g*k/q)/(2*k)) + q"))
     assert not spec_cert("S327", dataclasses.replace(s327, cancelling=bad_c))["passed"]
-    bad_k = dataclasses.replace(s327.conditional, spec=dataclasses.replace(s327.conditional.spec, counter_regime_value=3000.0))
-    assert not spec_cert("S327", dataclasses.replace(s327, conditional=bad_k))["passed"]
-    low_k = dataclasses.replace(s327.conditional, spec=dataclasses.replace(s327.conditional.spec, values=(40.0, 60.0, 70.0)))
-    assert not spec_cert("S327", dataclasses.replace(s327, conditional=low_k))["passed"]  # the ocean would not be deep on instance 3
 
 
 def test_the_certifier_rejects_a_planted_defect_in_a_new_structure():
@@ -637,7 +627,6 @@ def test_the_certifier_rejects_a_planted_defect_in_a_new_structure():
 
 # --- (g) wording rules 6-8, the article rule and the N grammar --------------------------------------------------------------------------
 
-ATTACHING_P1 = {"S323", "S324", "S328"}  # the pair-1 event attaches or adds something (and says for an earlier run only)
 BANNED_FILLS = ("further a little", "another a little", "a further a ", "another a ", "by a further a", "a further an ")
 A_VOWEL_WORD = re.compile(r"\ba ([aeiou]\w*)", re.IGNORECASE)
 A_VOWEL_OK = re.compile(r"^(uni\w*|use\w*|usual\w*|one\w*|once|eu\w*|ubiquit\w*|ultra\w*\b)", re.IGNORECASE)
@@ -695,18 +684,18 @@ def test_n_sentences_follow_the_fill_grammar(sid):
 
 
 @pytest.mark.parametrize("sid", SIDS)
-def test_rule_7_attaching_pair_1_d_says_for_an_earlier_run_only(sid):
+def test_rule_7_pair_1_d_says_on_an_earlier_run_or_occasion_only(sid):
     spec = SPECS[sid]
     p1 = spec.pairs[1]
     d_sentence = r2.pair_sentence(p1, "D", spec.values[0], spec.unit)
     n_sentence = r2.pair_sentence(p1, "D", None, spec.unit)
-    if sid in ATTACHING_P1:
-        for text in (d_sentence, n_sentence):
-            assert re.search(r"\bfor an earlier (experiment|run|trial|test|survey|mission|day) only\b", text, re.IGNORECASE), text
-            assert "in an earlier" not in text.lower()
-        assert "only" not in r2.pair_sentence(p1, "R", spec.values[0], spec.unit).lower()
-    else:
+    if sid == "S326":  # not repaired in the p3 panel round: history without an attachment
         assert "earlier" in d_sentence and "only" not in d_sentence.lower()
+        return
+    for text in (d_sentence, n_sentence):
+        assert re.search(r"\b(for|on) an earlier (experiment|run|trial|test|survey|mission|day|occasion) only\b", text, re.IGNORECASE), text
+        assert "in an earlier" not in text.lower()
+    assert "only" not in r2.pair_sentence(p1, "R", spec.values[0], spec.unit).lower()
 
 
 @pytest.mark.parametrize("sid", SIDS)
