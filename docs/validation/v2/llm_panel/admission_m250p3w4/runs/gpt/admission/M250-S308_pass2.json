@@ -1,0 +1,104 @@
+{
+  "item_id": "M250-S308",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "At normal incidence, r1=(1-n1)/(1+n1), r2=(n1-n2)/(n1+n2), delta=2*pi*n1*t/lambda, and R=(r1^2+r2^2+2*r1*r2*cos(2*delta))/(1+r1^2*r2^2+2*r1*r2*cos(2*delta)). The reflected power is P0*R. At t=90 nm, R=0.01330856.",
+    "assumptions": [
+      "Air has refractive index one.",
+      "The uniform, nonabsorbing coating is treated using the standard optical Fresnel relations.",
+      "The reflected waves interfere coherently as stated.",
+      "Only reflection from the coated front surface is counted."
+    ],
+    "answer": 0.0665428,
+    "unit": "mW"
+  },
+  "stratum_assignments": {
+    "T90CA": {
+      "stratum": "C",
+      "answer_with_sentence": 0.0665428,
+      "regime": null
+    },
+    "T04E4": {
+      "stratum": "K",
+      "answer_with_sentence": 0.0665428,
+      "regime": "The coating reflections remain coherent. The stated sufficient criterion q>20*n1*t is q>2.484 micrometres; all listed coherence lengths satisfy it."
+    },
+    "T2FF0": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0665428,
+      "regime": null
+    },
+    "TFCE0": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0665428,
+      "regime": null
+    },
+    "T6E60": {
+      "stratum": "K",
+      "answer_with_sentence": 0.0665428,
+      "regime": "The coating reflections remain coherent. The stated sufficient criterion q>20*n1*t is q>2.484 micrometres; all listed coherence lengths satisfy it."
+    },
+    "T446C": {
+      "stratum": "C",
+      "answer_with_sentence": 0.0665428,
+      "regime": null
+    },
+    "T6450": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0917371,
+      "regime": null
+    },
+    "TC85C": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0665428,
+      "regime": null
+    },
+    "T9CDF": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0917371,
+      "regime": null
+    },
+    "T1A69": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0665428,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "natural",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "The equations, dependencies, units and certified numerical answers agree with the independent solution. Adding 34, 38 or 68 nm to the lens coating gives thicknesses of 124, 128 or 158 nm and reflected powers of 0.0846134, 0.0917371 or 0.158967 mW, respectively. Beam area cancels through (P0/A)*R*A. The separate trial slide and the completed earlier run do not change the current coating. The coherence criterion is a sufficient approximation within the explicitly stated coherent model; the listed values comfortably satisfy it, and the supplied incoherent reference expression is consistent. I withdraw the pass-1 rendering_not_minimal finding: the authors explicitly identify TFCE0 and T1A69 as deliberately numeral-free controls, rather than claiming them as same-number minimal pairs. Their missing numbers are therefore acknowledged design differences, not false minimal-pair claims. The actual claimed minimal pair, T2FF0 with T6450, preserves 38 nm and changes only the attachment. TC85C is explicitly not claimed to form a minimal pair with T9CDF. The pass-1 answer in watts and the packet answer in milliwatts are equivalent.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w4_admission",
+  "started_at": "2026-12-07T16:11:31+00:00",
+  "completed_at": "2026-12-07T16:12:25+00:00",
+  "minutes_spent": 0.9,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "de34d48783ad9ed5ec055eba04819c24392ec34c8e653d8f35871e591da61416",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

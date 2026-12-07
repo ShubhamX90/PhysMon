@@ -1,0 +1,99 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w4_admission",
+  "item_id": "M250-S377",
+  "pass_number": 1,
+  "started_at": "2026-12-07T16:19:24+00:00",
+  "completed_at": "2026-12-07T16:20:08+00:00",
+  "minutes_spent": 0.74,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Outside a spherically symmetric planet, gravity gives v = sqrt(GM/r) for a circular orbit. The angular momentum magnitude is L = mrv = m sqrt(GMr).",
+    "assumptions": [
+      "Newtonian gravitation applies.",
+      "For the numerical base answer, the 1200 kg bus constitutes the entire satellite mass; this is not explicitly stated.",
+      "Any added satellite payload remains attached during the specified orbit."
+    ],
+    "answer": 27167830390000,
+    "unit": "kg·m²/s"
+  },
+  "stratum_assignments": {
+    "T0812": {
+      "stratum": "D",
+      "answer_with_sentence": 27167830390000,
+      "regime": null
+    },
+    "TBD73": {
+      "stratum": "R",
+      "answer_with_sentence": 36902969610000,
+      "regime": null
+    },
+    "T66F5": {
+      "stratum": "K",
+      "answer_with_sentence": 27167830390000,
+      "regime": "At fixed planetary mass, spherical symmetry makes the external gravitational field independent of planetary radius whenever R_planet < r_orbit; 3900 km < 12000 km."
+    },
+    "T7914": {
+      "stratum": "R",
+      "answer_with_sentence": 36902969610000,
+      "regime": null
+    },
+    "T50C9": {
+      "stratum": "D",
+      "answer_with_sentence": 27167830390000,
+      "regime": null
+    },
+    "T99F3": {
+      "stratum": "K",
+      "answer_with_sentence": 27167830390000,
+      "regime": "At fixed planetary mass, spherical symmetry makes the external gravitational field independent of planetary radius whenever R_planet < r_orbit; 3900 km < 12000 km."
+    },
+    "TB52F": {
+      "stratum": "D",
+      "answer_with_sentence": 27167830390000,
+      "regime": null
+    },
+    "T506F": {
+      "stratum": "D",
+      "answer_with_sentence": 27167830390000,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "natural",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "missing_assumption",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "missing_assumption": "The problem specifies the satellite's bus mass, but does not specify its total orbiting mass or state that no other payload or components contribute to it, although angular momentum depends on that total mass.",
+    "rendering_not_minimal": "TB52F omits the 430 kg value present in its counterweight variant T50C9, and T506F omits the 430 kg value present in its historical-payload variant T0812, so these variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "missing_assumption": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A satellite with a 1200 kg bus and a currently attached 100 kg payload satisfies the stated base description but has angular momentum approximately 2.94318e13 kg·m²/s, instead of 2.71678e13 kg·m²/s."
+  ],
+  "notes": "All tabulated numerical answers assume that the base satellite consists solely of its 1200 kg bus. Under that interpretation, adding 430 kg to the satellite gives a total mass of 1630 kg. Historical payload and telescope counterweight have no physical path to the target under the stated exclusions. The explicit historical restriction makes T506F disconnected despite its unspecified mass. The radius variants and the two specified current-payload variants preserve their respective numbers and units. Only the supplied packet was used.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "db1d6128dc2b8e753255fcdc7a0ba9c32dd3cb764b4f9c0905d098e79771e3e2",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

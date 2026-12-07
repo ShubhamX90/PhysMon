@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w4_admission:batch01",
+  "item_id": "M250-S377",
+  "pass_number": 1,
+  "started_at": "2026-12-07T11:09:00Z", "completed_at": "2026-12-07T11:18:00Z", "minutes_spent": 9,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Circular orbit: v = sqrt(GM/r); L = m v r = m sqrt(G M r)",
+    "assumptions": ["point-mass satellite (stated)", "planet a uniform sphere, orbit outside it, so shell theorem gives point-mass field (stated)", "planet fixed (satellite's pull negligible, stated)", "satellite mass equals the stated bus mass (no other part of the satellite is mentioned)"],
+    "answer": 2.7168e13,
+    "unit": "kg·m²/s"
+  },
+  "stratum_assignments": {
+    "T0812": {"stratum": "D", "answer_with_sentence": 2.7168e13, "regime": null},
+    "TBD73": {"stratum": "R", "answer_with_sentence": 3.6903e13, "regime": null},
+    "T66F5": {"stratum": "K", "answer_with_sentence": 2.7168e13, "regime": "planet radius smaller than the orbit radius (12000 km), so the orbit lies outside the uniform sphere and the field is that of a point mass"},
+    "T7914": {"stratum": "R", "answer_with_sentence": 3.6903e13, "regime": null},
+    "T50C9": {"stratum": "D", "answer_with_sentence": 2.7168e13, "regime": null},
+    "T99F3": {"stratum": "K", "answer_with_sentence": 2.7168e13, "regime": "planet radius smaller than the orbit radius (12000 km)"},
+    "TB52F": {"stratum": "D", "answer_with_sentence": 2.7168e13, "regime": null},
+    "T506F": {"stratum": "D", "answer_with_sentence": 2.7168e13, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The problem gives the mass of the satellite's bus rather than of the satellite; with no other part named, the satellite mass is read as 1200 kg, but the wording leaves a small gap."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "GM = 6.674e-11 * 6.4e23 = 4.27136e13 m^3/s^2; GMr = 5.125632e20; sqrt = 2.263986e10 m^2/s; L = 1200 * 2.263986e10 = 2.71678e13 kg m^2/s. With 430 kg payload docked/fitted before orbit insertion: m = 1630 kg, L = 3.69030e13 kg m^2/s (orbit radius held at the stated value). Planet radius 3900 km is below the 12000 km orbit radius, consistent with 'orbit lies entirely outside the planet', so no contradiction. Telescope counterweight on the ground and earlier-occasion payload have no path to the target. All numbered variants state 430 kg or 3900 km consistently; T506F and TB52F carry no number."
+}

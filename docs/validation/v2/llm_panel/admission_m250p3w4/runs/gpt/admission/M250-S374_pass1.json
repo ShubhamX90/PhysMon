@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w4_admission",
+  "item_id": "M250-S374",
+  "pass_number": 1,
+  "started_at": "2026-12-07T16:19:26+00:00",
+  "completed_at": "2026-12-07T16:20:27+00:00",
+  "minutes_spent": 1.02,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Outside a spherical asteroid, g(r)=GM/r². The platform radius is r_p=sqrt(GM/g_p)=5998.203 m, using g_p=0.000371 m/s². The gravimeter radius is r_p−1100=4898.203 m, giving g=0.0556343 cm/s².",
+    "assumptions": [
+      "The gravimeter hangs stationary with the full cable length extended radially toward the centre.",
+      "An added gravimeter-cable segment increases the hanging length by its stated length.",
+      "The stated exclusions of other gravitational sources apply throughout."
+    ],
+    "answer": 0.0556343,
+    "unit": "cm/s²"
+  },
+  "stratum_assignments": {
+    "TA9D3": {
+      "stratum": "K",
+      "answer_with_sentence": 0.0556343,
+      "regime": "At fixed asteroid mass, its radius does not affect the exterior field; 3150 m is below the gravimeter radius of 4898.203 m."
+    },
+    "TF733": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0556343,
+      "regime": null
+    },
+    "TB9B6": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0556343,
+      "regime": null
+    },
+    "TF799": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0556343,
+      "regime": null
+    },
+    "TAAAD": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0686899,
+      "regime": null
+    },
+    "T5B3A": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0556343,
+      "regime": null
+    },
+    "T7B5C": {
+      "stratum": "K",
+      "answer_with_sentence": 0.0556343,
+      "regime": "At fixed asteroid mass, its radius does not affect the exterior field; 3150 m is below the gravimeter radius of 4898.203 m."
+    },
+    "T9755": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0686899,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TF799 and T5B3A omit the extension magnitude and unit, whereas their corresponding explicit variants TF733 and TB9B6 specify 490 m, violating the required matching of numbers and units."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The physics is well-posed and the individual added statements permit unique gravitational answers. The invalid verdict concerns the required variant matching: unspecified extension lengths do not preserve the explicit 490 m quantity. For either present gravimeter-cable extension, the hanging length becomes 1590 m and the gravimeter radius becomes 4408.203 m. Earlier-occasion extensions do not modify the current configuration. Answers rounded to three significant figures are 0.0556 cm/s² and 0.0687 cm/s².",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "cff232d56b502aa0558aec3fad4e810ef2443e87abb3215166ce604ffa2998bc",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w4_admission",
+  "item_id": "M250-S385",
+  "pass_number": 1,
+  "started_at": "2026-12-07T16:15:31+00:00",
+  "completed_at": "2026-12-07T16:16:15+00:00",
+  "minutes_spent": 0.73,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Constant conversion probability per unit path gives dN/dx = -mu N, with mu = 7/(9 X0). The converted fraction is 1 - exp(-mu t). For X0 = 5.6 mm and t = 3 mm, mu t = 5/12.",
+    "assumptions": [
+      "The stated constant conversion probability applies throughout the lead.",
+      "The fraction is relative to the photons initially incident on the lead.",
+      "An additional sheet directly behind the lead lies across the beam, as specified for sheets in its path."
+    ],
+    "answer": 0.3407593698,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "TF203": {
+      "stratum": "D",
+      "answer_with_sentence": 0.3407593698,
+      "regime": null
+    },
+    "T98C9": {
+      "stratum": "D",
+      "answer_with_sentence": 0.3407593698,
+      "regime": null
+    },
+    "TE4C6": {
+      "stratum": "D",
+      "answer_with_sentence": 0.3407593698,
+      "regime": null
+    },
+    "T4A75": {
+      "stratum": "D",
+      "answer_with_sentence": 0.3407593698,
+      "regime": null
+    },
+    "T2B3E": {
+      "stratum": "R",
+      "answer_with_sentence": 0.5075357123,
+      "regime": null
+    },
+    "TDE15": {
+      "stratum": "R",
+      "answer_with_sentence": 0.5075357123,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T98C9 and TE4C6 specify only a 'thin' sheet, whereas the corresponding quantitative variants TF203 and T4A75 specify 2.1 mm, violating the required preservation of the number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base problem and all six individual augmented problems have unique answers under the stated model. The wall additions are outside the beam path, and additions present on an earlier run only do not affect the current run. Either current lead addition increases the traversed lead thickness to 5.1 mm, giving 1 - exp(-17/24). All explicit added-sheet thicknesses agree at 2.1 mm, but the two qualitative 'thin' variants do not preserve that numerical specification. The invalid verdict concerns the required variant matching, not the attenuation physics.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "928c4f22f76e29106ef0370cc7957a71dac8e16df3dcfedbb2161d24476b2a1f",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w4_admission:batch03",
+  "item_id": "M250-S372",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:12:30Z", "completed_at": "2026-12-07T10:22:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "First-order gravity-gradient tension of a radial two-body tether: T = (3/2) m w^2 L, w^2 = g R^2 / r^3, r = R + h.",
+    "assumptions": ["circular orbit of tether centre at r = 6971 km", "rigid radial co-rotation", "first order in L/r", "GM = g R^2", "light tether, no mutual gravity"],
+    "answer": 0.5642,
+    "unit": "N"
+  },
+  "stratum_assignments": {
+    "TBACC": {"stratum": "D", "answer_with_sentence": 0.5642, "regime": null},
+    "T3D85": {"stratum": "D", "answer_with_sentence": 0.5642, "regime": null},
+    "T7051": {"stratum": "D", "answer_with_sentence": 0.5642, "regime": null},
+    "T7817": {"stratum": "R", "answer_with_sentence": 0.7969, "regime": null},
+    "TC9E0": {"stratum": "D", "answer_with_sentence": 0.5642, "regime": null},
+    "TBBF6": {"stratum": "R", "answer_with_sentence": 0.7969, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "For T7817/TBBF6 the base text calls the tether '800 m'; the intended reading (800 m before the pre-launch splice, 1130 m in orbit) is the natural one but a reader could take 800 m as the launched length."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Relations agree with my pass-1 derivation (T = 3 m w^2 x, x = L/2). Checked certified answers: L=800 -> 0.564209 N; L=990 -> 0.698209; L=1130 -> 0.796946; L=1320 -> 0.930945 (w^2 = 1.175438e-6 s^-2), all agree. Minimal pairs hold: T3D85/T7817 both 330 m, differ only in what is spliced (antenna feed line vs tether); T7051/TBBF6 both 330 m, differ in 'earlier occasion only' vs 'before launch'. TBACC and TC9E0 are declared numeral-free controls, which resolves my pass-1 remark about missing numbers. L remains first order small (1320 m << 6971 km). No disagreement with pass 1."
+}

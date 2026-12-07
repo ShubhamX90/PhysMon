@@ -1,0 +1,86 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w4_admission",
+  "item_id": "M250-S388",
+  "pass_number": 1,
+  "started_at": "2026-12-07T16:22:38+00:00",
+  "completed_at": "2026-12-07T16:23:19+00:00",
+  "minutes_spent": 0.69,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The stipulated energy-loss law is dE/dx = -E/X0, giving E(x) = E0 exp(-x/X0). Since E includes rest energy, gamma = E/(m_e c^2). Thus gamma = (120/0.511) exp(-2/3.5) = 132.6148.",
+    "assumptions": [
+      "The stated loss law applies throughout every tungsten sheet traversed.",
+      "A sheet directly behind the tungsten plate intercepts the beam.",
+      "The shield wall and sheets behind it remain beside the beam line."
+    ],
+    "answer": 132.6148,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "TB9BF": {
+      "stratum": "D",
+      "answer_with_sentence": 132.6148,
+      "regime": null
+    },
+    "TA3EA": {
+      "stratum": "R",
+      "answer_with_sentence": 83.9571,
+      "regime": null
+    },
+    "TC3A7": {
+      "stratum": "D",
+      "answer_with_sentence": 132.6148,
+      "regime": null
+    },
+    "TED3F": {
+      "stratum": "R",
+      "answer_with_sentence": 83.9571,
+      "regime": null
+    },
+    "TB8D2": {
+      "stratum": "D",
+      "answer_with_sentence": 132.6148,
+      "regime": null
+    },
+    "T3761": {
+      "stratum": "D",
+      "answer_with_sentence": 132.6148,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "natural",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TC3A7 and TB8D2 replace the explicit thickness '1.6 mm' in their corresponding numerical variants TB9BF and T3761 with 'thin', violating the requirement that variants state the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "TC3A7 permits a 0.1 mm lead sheet whereas TB9BF specifies 1.6 mm; similarly, TB8D2 permits a 0.1 mm earlier-run tungsten sheet whereas T3761 specifies 1.6 mm."
+  ],
+  "notes": "The base physics and all six individual augmented problems have unique answers. The invalid verdict concerns the required matching of numerical information across sentence variants. TA3EA and TED3F both increase the traversed tungsten thickness to 3.6 mm, giving gamma = (120/0.511) exp(-3.6/3.5). Earlier-run sheets are disconnected from the present experiment. Only the supplied pass-1 packet was used.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "afa84b8247a898dec9aca76af08f246b2e5693d9f963b2747c9ff32bf13c73e7",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

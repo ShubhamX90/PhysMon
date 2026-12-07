@@ -1,0 +1,85 @@
+{
+  "item_id": "M250-S343",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Steady axial conduction gives Qdot = A/L times the integral of k(T) from 77 K to 293 K. Here A = pi(0.015^2 - 0.014^2) m^2 and k(T) = (15/300)T W/(m K). Thus Qdot = 0.728121 W and m = Qdot(86400 s)/(199000 J/kg) = 0.316129 kg.",
+    "assumptions": [
+      "The stated steady, one-dimensional conduction model applies throughout the steel.",
+      "The endpoint temperatures remain fixed during measurement.",
+      "The added tube has the same annular cross section and conductivity, with an ideal thermal joint.",
+      "The stated latent heat applies throughout the boil-off."
+    ],
+    "answer": 0.316129,
+    "unit": "kg"
+  },
+  "stratum_assignments": {
+    "TA414": {
+      "stratum": "R",
+      "answer_with_sentence": 0.219534,
+      "regime": null
+    },
+    "TDB55": {
+      "stratum": "D",
+      "answer_with_sentence": 0.316129,
+      "regime": null
+    },
+    "T92C2": {
+      "stratum": "D",
+      "answer_with_sentence": 0.316129,
+      "regime": null
+    },
+    "T4C2F": {
+      "stratum": "D",
+      "answer_with_sentence": 0.316129,
+      "regime": null
+    },
+    "TAD20": {
+      "stratum": "R",
+      "answer_with_sentence": 0.219534,
+      "regime": null
+    },
+    "T7255": {
+      "stratum": "D",
+      "answer_with_sentence": 0.316129,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TDB55 and T92C2 omit the extension's numerical length and unit, whereas their corresponding explicit-length variants T7255 and T4C2F specify 11 cm, violating the required preservation of number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The physical problems have unique answers under the stated model; the invalid verdict concerns the required variant matching. TA414 and TAD20 increase the conducting length from 0.25 m to 0.36 m, reducing boil-off by the factor 25/36. The historical modifications explicitly apply only to an earlier experiment. Thermocouple-wire extensions do not affect the fixed endpoint temperatures or the specified heat path to the liquid. The calculated masses round to approximately 0.32 kg and 0.22 kg at two significant figures.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w4_admission",
+  "started_at": "2026-12-07T16:16:50+00:00",
+  "completed_at": "2026-12-07T16:18:23+00:00",
+  "minutes_spent": 1.54,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "9f2fa62a217a150e46ec91919aef1fca34d00802fe986d506ed877b43496e03a",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

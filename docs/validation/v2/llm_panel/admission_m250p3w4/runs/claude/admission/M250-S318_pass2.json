@@ -1,0 +1,33 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w4_admission:batch07",
+  "item_id": "M250-S318",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:08:00Z", "completed_at": "2026-12-07T10:14:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Continuity Q = A v and Bernoulli on a horizontal streamline: p2 = p1 - (rho/2)(v2^2 - v1^2)",
+    "assumptions": ["steady, incompressible, inviscid flow", "uniform speed per section", "horizontal pipe", "no pump work between wide section and throat", "p1 held at 300 kPa"],
+    "answer": 255.66,
+    "unit": "kPa"
+  },
+  "stratum_assignments": {
+    "TD0D1": {"stratum": "R", "answer_with_sentence": 194.62, "regime": null},
+    "T4EBE": {"stratum": "D", "answer_with_sentence": 255.66, "regime": null},
+    "TBF85": {"stratum": "D", "answer_with_sentence": 255.66, "regime": null},
+    "TF60D": {"stratum": "K", "answer_with_sentence": 255.66, "regime": "p2 > vapour pressure (no cavitation)"},
+    "TD540": {"stratum": "R", "answer_with_sentence": 194.62, "regime": null},
+    "TCC5E": {"stratum": "K", "answer_with_sentence": 255.66, "regime": "p2 > vapour pressure (no cavitation)"},
+    "TEA0A": {"stratum": "D", "answer_with_sentence": 255.66, "regime": null},
+    "TF171": {"stratum": "D", "answer_with_sentence": 255.66, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Base 255.662 kPa matches my 255.66. R answers verified: drop 44338.5 Pa scaled by ((12+q)/12)^2 gives 226.026 (q=3.5), 194.619 (q=6.5), 164.213 (q=9) kPa, all far above any listed vapour pressure (1.7-3.2 kPa), so the K regime p2 > q holds at every listed value and also in the R cases. Minimal pairs hold: T4EBE vs TD540 and TF171 vs TD0D1 share 6.5 L/s and differ only in attachment (earlier experiment / calibration rig). TBF85 and TEA0A are declared numeral-free controls, which resolves the number mismatch I noted in pass 1; no disagreement with pass 1."
+}

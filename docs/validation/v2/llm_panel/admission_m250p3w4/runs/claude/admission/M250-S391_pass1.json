@@ -1,0 +1,21 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w4_admission:batch05",
+  "item_id": "M250-S391",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:00:00Z", "completed_at": "2026-12-07T10:06:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Underdamped series RLC: current envelope I0 exp(-R t / 2L); t = (2L/R) ln(1/0.25) = 2(0.040)(1.386294)/12", "assumptions": ["series RLC with only the 12 ohm resistance dissipating", "underdamped as stated, envelope exp(-alpha t) with alpha = R/2L", "lumped ideal elements"], "answer": 0.0092420, "unit": "s"},
+  "stratum_assignments": {
+    "T5AD0": {"stratum": "D", "answer_with_sentence": 0.0092420, "regime": null},
+    "T1F66": {"stratum": "D", "answer_with_sentence": 0.0092420, "regime": null},
+    "T3961": {"stratum": "D", "answer_with_sentence": 0.0092420, "regime": null},
+    "T59D1": {"stratum": "R", "answer_with_sentence": 0.0063013, "regime": null},
+    "TDD62": {"stratum": "D", "answer_with_sentence": 0.0092420, "regime": null},
+    "T35E0": {"stratum": "R", "answer_with_sentence": 0.0063013, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "With R = 17.6 ohm: alpha = 17.6/0.08 = 220 s^-1, t = 1.386294/220 = 6.3013e-3 s. Base alpha = 150 s^-1, t = 9.2420e-3 s. The earlier-run resistor (T5AD0, T1F66) does not belong to the present run, so it is disconnected. The reference-cell rheostat (T3961, TDD62) is in a separate loop. T1F66 and T3961 state no number ('a modest amount') unlike the other sentences, which state 5.6 ohm; if these are meant as variants of the 5.6 ohm sentences, they are not minimal. With extra resistance the circuit's underdamping is not re-guaranteed since C is not given, but the problem text states the circuit is underdamped and the sentence is added before that is asserted for the question, so the reading is acceptable. The background sentence about the bench voltmeter is an unnatural attachment."
+}

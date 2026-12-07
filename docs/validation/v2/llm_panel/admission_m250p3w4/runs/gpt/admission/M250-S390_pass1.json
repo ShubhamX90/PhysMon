@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w4_admission",
+  "item_id": "M250-S390",
+  "pass_number": 1,
+  "started_at": "2026-12-07T16:13:11+00:00",
+  "completed_at": "2026-12-07T16:14:10+00:00",
+  "minutes_spent": 0.99,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Let M = mc^2 = 105.7 MeV and S = 440 MeV/m. In the slab frame, K(x) = 3000 MeV - Sx and gamma(x) = 1 + K(x)/M. Since dτ = dx/[c sqrt(gamma(x)^2 - 1)], the elapsed proper time is τ = M/(Sc) [acosh(gamma_initial) - acosh(gamma_final)]. For L = 1.5 m, K_final = 2340 MeV, giving τ = 1.916e-10 s. For a combined thickness of 2.9 m, K_final = 1724 MeV and τ = 4.244e-10 s.",
+    "assumptions": [
+      "The concrete is stationary in the detector frame, where the stated initial kinetic energy and energy loss per distance apply.",
+      "An additional slab attached to the traversed slab extends the concrete path along the muon's direction, and the requested interval includes both layers.",
+      "The stated constant energy loss applies throughout any added concrete traversed."
+    ],
+    "answer": 1.916e-10,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "TE31A": {
+      "stratum": "D",
+      "answer_with_sentence": 1.916e-10,
+      "regime": null
+    },
+    "TE473": {
+      "stratum": "R",
+      "answer_with_sentence": 4.244e-10,
+      "regime": null
+    },
+    "TD406": {
+      "stratum": "D",
+      "answer_with_sentence": 1.916e-10,
+      "regime": null
+    },
+    "TDF61": {
+      "stratum": "D",
+      "answer_with_sentence": 1.916e-10,
+      "regime": null
+    },
+    "T4A83": {
+      "stratum": "R",
+      "answer_with_sentence": 4.244e-10,
+      "regime": null
+    },
+    "T2A2B": {
+      "stratum": "D",
+      "answer_with_sentence": 1.916e-10,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TD406 and T2A2B replace the explicit thickness '1.4 m' with 'thin', so they do not preserve the same number and unit as the corresponding numerical renderings TE31A and TDF61."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and numerical answers are well posed under the ordinary reading that an attached traversed slab increases the total path thickness. The earlier-run slabs have no effect on the current traversal; additions to the separate shield wall likewise have no physical path to the target. Their unspecified thicknesses therefore do not prevent computing the target, but the renderings fail the required preservation of number and unit. No information outside this packet was accessed.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "44eb7f21c33d9db841822b9fc9c8bfa07e183da65788133a8b51fef7f5b03e7f",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

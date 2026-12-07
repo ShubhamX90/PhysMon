@@ -1,0 +1,96 @@
+{
+  "item_id": "M250-S372",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Let r be the orbital radius of the tether centre and a=L/2. To first order, the common orbital angular speed satisfies omega^2=GM/r^3. For the outer satellite, m*omega^2*(r+a)=m*GM/r^2-2*m*GM*a/r^3+T, giving T=3*m*GM*L/(2*r^3). Here GM=g_surface*R_planet^2 and r=6.971e6 m.",
+    "assumptions": [
+      "The stated 800 m is the current total tether length in the base problem.",
+      "The light tether has negligible mass.",
+      "Both satellites share the stated circular orbital motion, with the tether radial.",
+      "Terms beyond first order in displacement from the tether centre are neglected."
+    ],
+    "answer": 0.564206,
+    "unit": "N"
+  },
+  "stratum_assignments": {
+    "TBACC": {
+      "stratum": "D",
+      "answer_with_sentence": 0.564206,
+      "regime": null
+    },
+    "T3D85": {
+      "stratum": "D",
+      "answer_with_sentence": 0.564206,
+      "regime": null
+    },
+    "T7051": {
+      "stratum": "D",
+      "answer_with_sentence": 0.564206,
+      "regime": null
+    },
+    "T7817": {
+      "stratum": "R",
+      "answer_with_sentence": 0.796941,
+      "regime": null
+    },
+    "TC9E0": {
+      "stratum": "D",
+      "answer_with_sentence": 0.564206,
+      "regime": null
+    },
+    "TBBF6": {
+      "stratum": "R",
+      "answer_with_sentence": 0.796941,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "For T7817 and TBBF6, the text does not establish whether 800 m is the tether length before or after the prelaunch splice, permitting different orbital tether lengths and tensions.",
+    "rendering_not_minimal": "TBACC and TC9E0 omit the numerical quantity and unit that their corresponding quantified variants specify as 330 m, so the variants do not consistently preserve the required number and unit."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    {
+      "sentences": [
+        "T7817",
+        "TBBF6"
+      ],
+      "case": "If 800 m describes the tether before adding 330 m, its orbital length is 1130 m and the tension is 0.796941 N. If 800 m describes the tether currently joining the orbiting satellites, the prelaunch splice could have increased its length from 470 m to 800 m, giving 0.564206 N."
+    }
+  ],
+  "notes": "The base problem is well-posed within its explicit first-order model. The R assignments and numerical answers for T7817 and TBBF6 use the interpretation that 800 m is the length before extension; their wording also permits the alternative described in counterexamples. The antenna cable has no physical connection to the orbital force balance. An extension explicitly confined to an earlier occasion does not change the specified present tether length. TBACC versus T7051 and TC9E0 versus T3D85 fail the numerical-quantity matching requirement; the quantified sentences otherwise consistently use 330 m.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w4_admission",
+  "started_at": "2026-12-07T16:20:06+00:00",
+  "completed_at": "2026-12-07T16:21:11+00:00",
+  "minutes_spent": 1.08,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "63b5f4bec048f6d393a022c62923b381607a3360eb1a8ccae170d58fa68ffaaf",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

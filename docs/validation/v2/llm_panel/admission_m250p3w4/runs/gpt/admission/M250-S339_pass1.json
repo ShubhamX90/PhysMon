@@ -1,0 +1,95 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w4_admission",
+  "item_id": "M250-S339",
+  "pass_number": 1,
+  "started_at": "2026-12-07T16:08:51+00:00",
+  "completed_at": "2026-12-07T16:09:48+00:00",
+  "minutes_spent": 0.94,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Undeflected transmission requires eE = evB_s, so v = E/B_s = 100000 m/s. Circular motion requires evB_a = mv^2/r, giving r = mE/(eB_sB_a) = 0.16585 m.",
+    "assumptions": [
+      "Use 1 u = 1.66054e-27 kg.",
+      "The electric and magnetic forces oppose for the transmitted ions, as implied by their undeflected passage."
+    ],
+    "answer": 0.166,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T5F1A": {
+      "stratum": "D",
+      "answer_with_sentence": 0.166,
+      "regime": null
+    },
+    "T12A8": {
+      "stratum": "C",
+      "answer_with_sentence": 0.166,
+      "regime": null
+    },
+    "T2486": {
+      "stratum": "R",
+      "answer_with_sentence": 0.213,
+      "regime": null
+    },
+    "TD2CE": {
+      "stratum": "D",
+      "answer_with_sentence": 0.166,
+      "regime": null
+    },
+    "T95FA": {
+      "stratum": "C",
+      "answer_with_sentence": 0.166,
+      "regime": null
+    },
+    "TE6AB": {
+      "stratum": "R",
+      "answer_with_sentence": 0.213,
+      "regime": null
+    },
+    "T528C": {
+      "stratum": "D",
+      "answer_with_sentence": 0.166,
+      "regime": null
+    },
+    "T7817": {
+      "stratum": "D",
+      "answer_with_sentence": 0.166,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T5F1A and T528C specify only a 'small amount', whereas their corresponding numerical variants TD2CE and T7817 specify 1.7 kV/m, violating the required preservation of number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A 'small amount' of 0.1 kV/m satisfies the wording of T5F1A or T528C but differs from the 1.7 kV/m specified by the corresponding numerical variant."
+  ],
+  "notes": "The base physics is well-posed. Increasing the selector field to 7.7 kV/m selects v = 128333 m/s and gives r = 0.21284 m. Plate spacing cancels: with plate voltage V = Ed, r = mV/(eB_sB_a d) = mE/(eB_sB_a). The screened calibration cell has no stated coupling to the actual selector fields. For the earlier-experiment sentences, I interpret 'For an earlier experiment only' as restricting the change to the earlier run; the subsequent present-tense 'while the beam runs' makes that temporal scope awkward and potentially ambiguous. T12A8/T95FA and T2486/TE6AB preserve their respective numbers and units. The invalid verdict concerns the required variant construction, rather than the numerical solution of the base problem.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "00eb2d9097f9d8da50e7c2292f4ccf489bbf8a93ba5b642283dc66d0645c5d3c",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

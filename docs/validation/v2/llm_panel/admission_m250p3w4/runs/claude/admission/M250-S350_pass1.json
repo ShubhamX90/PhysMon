@@ -1,0 +1,28 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w4_admission:batch07",
+  "item_id": "M250-S350",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:27:00Z", "completed_at": "2026-12-07T10:34:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Steady 1-D conduction P = k A dT / L through six faces; melted mass m = P t / L_f",
+    "assumptions": ["each face area = (0.40 m)^2 = 0.16 m^2, total 0.96 m^2", "inner face 273 K, outer face 303 K", "steady flow, no other heat input", "ice present throughout so inner face stays at 273 K", "all conducted heat melts ice"],
+    "answer": 2.1729,
+    "unit": "kg"
+  },
+  "stratum_assignments": {
+    "TF7D9": {"stratum": "K", "answer_with_sentence": 2.1729, "regime": "initial ice mass matters only if it is less than the mass that would melt (ice runs out); 5.2 kg > 2.17 kg"},
+    "T5DFA": {"stratum": "D", "answer_with_sentence": 2.1729, "regime": null},
+    "TD6CC": {"stratum": "D", "answer_with_sentence": 2.1729, "regime": null},
+    "T79B4": {"stratum": "R", "answer_with_sentence": 3.0421, "regime": null},
+    "T92A8": {"stratum": "D", "answer_with_sentence": 2.1729, "regime": null},
+    "T5649": {"stratum": "K", "answer_with_sentence": 2.1729, "regime": "initial ice mass matters only if it is less than the mass that would melt (ice runs out); 5.2 kg > 2.17 kg"},
+    "T8499": {"stratum": "D", "answer_with_sentence": 2.1729, "regime": null},
+    "T472A": {"stratum": "R", "answer_with_sentence": 3.0421, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "P = 0.035*0.96*30/0.03 = 33.6 W; Q = 33.6*21600 = 725760 J; m = 725760/334000 = 2.1729 kg. With a further 2.4 h closed (total 8.4 h): m = 33.6*30240/334000 = 3.0421 kg, still below 5.2 kg, and the problem states ice is still present at the end. The K sentences (5.2 kg) are consistent with 'ice is still present at the end'. T5DFA and T92A8 say 'a further short time' instead of 2.4 h; acceptable only as numeral-free controls."
+}

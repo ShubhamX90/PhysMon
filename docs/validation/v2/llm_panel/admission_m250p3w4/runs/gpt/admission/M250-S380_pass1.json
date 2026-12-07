@@ -1,0 +1,86 @@
+{
+  "item_id": "M250-S380",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Static force balance gives T = integral(lambda*g_surface*R^2/r^2 dr) from r_top-L to r_top, hence T = lambda*g_surface*R^2*[1/(r_top-L)-1/r_top]. Here R=6371000 m, r_top=7871000 m, and L=800000 m.",
+    "assumptions": [
+      "Hovering means the platform and cable are stationary in the planet's frame.",
+      "The cable's lower end is free, so its endpoint tension is zero.",
+      "The stated static configuration also applies after an extension is attached."
+    ],
+    "answer": 2575585.48,
+    "unit": "N"
+  },
+  "stratum_assignments": {
+    "T6773": {
+      "stratum": "D",
+      "answer_with_sentence": 2575585.48,
+      "regime": null
+    },
+    "TD603": {
+      "stratum": "D",
+      "answer_with_sentence": 2575585.48,
+      "regime": null
+    },
+    "TCCAE": {
+      "stratum": "R",
+      "answer_with_sentence": 4379865.83,
+      "regime": null
+    },
+    "TEF34": {
+      "stratum": "D",
+      "answer_with_sentence": 2575585.48,
+      "regime": null
+    },
+    "T51C8": {
+      "stratum": "D",
+      "answer_with_sentence": 2575585.48,
+      "regime": null
+    },
+    "TC1E4": {
+      "stratum": "R",
+      "answer_with_sentence": 4379865.83,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TEF34 and T51C8 omit the number and unit supplied as 470 km in the other extra-length sentences, violating the stipulated requirement that variants preserve the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "TEF34 permits an earlier extension of 100 km, whereas T6773 specifies 470 km; similarly, T51C8 permits a 100 km data-line extension whereas TD603 specifies 470 km."
+  ],
+  "notes": "The base physics and all six individual scenarios have determinate tensions. The invalid verdict concerns the required variant matching. The unspecified lengths in TEF34 and T51C8 do not create tension ambiguity because those quantities are disconnected from the present suspended cable. With the relevant extension, the total cable length is 1270 km and its lower end remains 230 km above the surface. Historical extensions have no present mechanical effect, and the ground data line has no stated mechanical connection to the suspended cable.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w4_admission",
+  "started_at": "2026-12-07T16:12:12+00:00",
+  "completed_at": "2026-12-07T16:13:13+00:00",
+  "minutes_spent": 1.02,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "ad33c0a1e7ff00b947dd82901e51aefbaccf65abfad74da48bfbda94f1c60ecb",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

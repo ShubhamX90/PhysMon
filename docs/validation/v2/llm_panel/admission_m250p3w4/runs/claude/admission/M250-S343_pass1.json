@@ -1,0 +1,32 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w4_admission:batch02",
+  "item_id": "M250-S343",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:00:00Z", "completed_at": "2026-12-07T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Steady 1D Fourier conduction with k = aT, a = 15/300 = 0.05 W/(m K^2): P = (A/L) * (a/2) * (T1^2 - T2^2); boil-off m = P t / L_v",
+    "assumptions": ["steady state, conduction along tube only", "A = pi(ro^2 - ri^2) = pi*2.9e-5 m^2 = 9.1106e-5 m^2", "all conducted heat boils liquid; no other heat input", "ends fixed at 293 K and 77 K"],
+    "answer": 0.3161,
+    "unit": "kg"
+  },
+  "stratum_assignments": {
+    "TA414": {"stratum": "R", "answer_with_sentence": 0.2195, "regime": null},
+    "TDB55": {"stratum": "D", "answer_with_sentence": 0.3161, "regime": null},
+    "T92C2": {"stratum": "D", "answer_with_sentence": 0.3161, "regime": null},
+    "T4C2F": {"stratum": "D", "answer_with_sentence": 0.3161, "regime": null},
+    "TAD20": {"stratum": "R", "answer_with_sentence": 0.2195, "regime": null},
+    "T7255": {"stratum": "D", "answer_with_sentence": 0.3161, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Integral of k dT from 77 to 293 K: 0.025*(85849-5929) = 1998 W/m; A/L = 3.6442e-4 m; P = 0.72812 W; Q(24 h) = 62910 J; m = 0.31613 kg. With the 11 cm extension (whole tube 36 cm held between the same end temperatures) P scales by 25/36: m = 0.21953 kg. Thermocouple extension wire at the free end of the lead has no thermal path affecting the neck conduction (D). Earlier-experiment sentences describe a past configuration only (D). Note: TDB55 and T92C2 state no number, whereas TA414, TAD20, T4C2F and T7255 state 11 cm; if any number-less sentence is meant as a variant of an 11 cm sentence, the pair differs in more than attachment. Phrase 'including any piece joined on to it' in the base problem is slightly artificial but makes the extension case well-posed."
+}

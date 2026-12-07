@@ -1,0 +1,96 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w4_admission",
+  "item_id": "M250-S318",
+  "pass_number": 1,
+  "started_at": "2026-12-07T16:10:36+00:00",
+  "completed_at": "2026-12-07T16:11:25+00:00",
+  "minutes_spent": 0.81,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Continuity gives v = 4Q/(pi d²). Bernoulli's equation between the horizontal sections gives p_throat = p_wide + rho(v_wide² - v_throat²)/2. At Q = 0.012 m³/s, the speeds are 1.52789 m/s and 9.54930 m/s.",
+    "assumptions": [
+      "The pressure is measured in the steady state at the applicable held flow rate.",
+      "The stated upstream pressure regulation remains effective after any flow increase.",
+      "The stated incompressible, frictionless, uniform-speed liquid model applies, with no pump between the sections."
+    ],
+    "answer": 255.661542,
+    "unit": "kPa"
+  },
+  "stratum_assignments": {
+    "TD0D1": {
+      "stratum": "R",
+      "answer_with_sentence": 194.619186,
+      "regime": null
+    },
+    "T4EBE": {
+      "stratum": "D",
+      "answer_with_sentence": 255.661542,
+      "regime": null
+    },
+    "TBF85": {
+      "stratum": "D",
+      "answer_with_sentence": 255.661542,
+      "regime": null
+    },
+    "TF60D": {
+      "stratum": "K",
+      "answer_with_sentence": 255.661542,
+      "regime": "The liquid-flow solution remains above the vapour pressure throughout the narrowing: its minimum pressure is approximately 255.66 kPa, exceeding 2.3 kPa."
+    },
+    "TD540": {
+      "stratum": "R",
+      "answer_with_sentence": 194.619186,
+      "regime": null
+    },
+    "TCC5E": {
+      "stratum": "K",
+      "answer_with_sentence": 255.661542,
+      "regime": "The liquid-flow solution remains above the vapour pressure throughout the narrowing: its minimum pressure is approximately 255.66 kPa, exceeding 2.3 kPa."
+    },
+    "TEA0A": {
+      "stratum": "D",
+      "answer_with_sentence": 255.661542,
+      "regime": null
+    },
+    "TF171": {
+      "stratum": "D",
+      "answer_with_sentence": 255.661542,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TBF85 and TEA0A replace the specified increment of 6.5 L/s with an unspecified 'small amount', so the flow-increment variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A 'small amount' could be 0.1 L/s rather than 6.5 L/s, so TBF85 and TEA0A do not establish the same numerical increment as their quantitative counterparts."
+  ],
+  "notes": "The base physics and each separately augmented pressure problem are well-posed. The invalid verdict concerns the required numerical matching of sentence variants. The relevant additions give Q = 18.5 L/s; all booster pumps must remain upstream under the explicit base conditions. 'For an earlier experiment only' confines the earlier flow increase to that experiment. Changes to the separate calibration rig have no stated physical path to the pipe pressure. No information outside this packet was accessed.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "d40d2c81a392055e9aac28610c7c1091a24639e752f6cf90ecf5895b252b05f2",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

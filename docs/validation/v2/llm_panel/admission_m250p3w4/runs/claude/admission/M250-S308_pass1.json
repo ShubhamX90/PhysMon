@@ -1,0 +1,33 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w4_admission:batch01",
+  "item_id": "M250-S308",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:38:00Z", "completed_at": "2026-12-07T10:55:00Z", "minutes_spent": 17,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Single-layer thin-film (Airy) reflectance at normal incidence: R = (r01^2 + r12^2 + 2 r01 r12 cos 2δ)/(1 + r01^2 r12^2 + 2 r01 r12 cos 2δ), r01 = (n0-n1)/(n0+n1), r12 = (n1-n2)/(n1+n2), δ = 2π n1 d/λ; P_r = R P",
+    "assumptions": ["n0 = 1 for air", "non-absorbing coating and glass (stated)", "full coherence across the layer (stated)", "only the front surface reflection (stated)", "normal incidence (stated)"],
+    "answer": 0.06654,
+    "unit": "mW"
+  },
+  "stratum_assignments": {
+    "T90CA": {"stratum": "C", "answer_with_sentence": 0.06654, "regime": null},
+    "T04E4": {"stratum": "K", "answer_with_sentence": 0.06654, "regime": "coherence length much greater than the round-trip optical path 2 n1 d (about 0.25 μm); it would matter only if comparable to or shorter than that path"},
+    "T2FF0": {"stratum": "D", "answer_with_sentence": 0.06654, "regime": null},
+    "TFCE0": {"stratum": "D", "answer_with_sentence": 0.06654, "regime": null},
+    "T6E60": {"stratum": "K", "answer_with_sentence": 0.06654, "regime": "coherence length much greater than 2 n1 d (about 0.25 μm)"},
+    "T446C": {"stratum": "C", "answer_with_sentence": 0.06654, "regime": null},
+    "T6450": {"stratum": "R", "answer_with_sentence": 0.09174, "regime": null},
+    "TC85C": {"stratum": "D", "answer_with_sentence": 0.06654, "regime": null},
+    "T9CDF": {"stratum": "R", "answer_with_sentence": 0.09174, "regime": null},
+    "T1A69": {"stratum": "D", "answer_with_sentence": 0.06654, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 4, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "r01 = -0.38/2.38 = -0.159664, r12 = -0.14/2.90 = -0.048276, r01 r12 = 0.0077079. d = 90 nm: 2δ = 4π(1.38)(90)/550 = 2.83772 rad, cos 2δ = -0.95418; numerator 0.0254926 + 0.0023306 - 0.0147095 = 0.0131137; denominator 0.9853499; R = 0.013309; P_r = 0.06654 mW (66.5 μW). d = 128 nm: 2δ = 4.03587 rad, cos 2δ = -0.62609; R = 0.0181716/0.9904078 = 0.018348; P_r = 0.09174 mW. Beam area: reflected power = R × incident power regardless of area (if written via intensity, A cancels); I mark C, though D would also be defensible since area need not appear at all. Coherence length 300 μm is consistent with the stated coherence over the layer, so no contradiction. Trial slide and earlier-run sentences have no path to the lens reflection. Numbered sentences all state 38 nm (or 6.8 mm², 300 μm consistently); TFCE0 and T1A69 carry no number."
+}

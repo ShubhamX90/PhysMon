@@ -1,0 +1,97 @@
+{
+  "item_id": "M250-S372",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Writing r = Rp + h and mu = g0*Rp^2, the first-order circular-orbit force balances give omega^2 = mu/r^3 and T = 3*m*mu*L/(2*r^3). With all lengths converted to metres, r = 6971000 m and L = 800 m.",
+    "assumptions": [
+      "The stated 800 m describes the orbital tether length.",
+      "The satellites share the stated circular motion with a radial, negligibly massive tether.",
+      "Planetary gravity is expanded to first order about the tether centre, as stipulated."
+    ],
+    "answer": 0.564209,
+    "unit": "N"
+  },
+  "stratum_assignments": {
+    "TBACC": {
+      "stratum": "D",
+      "answer_with_sentence": 0.564209,
+      "regime": null
+    },
+    "T3D85": {
+      "stratum": "D",
+      "answer_with_sentence": 0.564209,
+      "regime": null
+    },
+    "T7051": {
+      "stratum": "D",
+      "answer_with_sentence": 0.564209,
+      "regime": null
+    },
+    "T7817": {
+      "stratum": "R",
+      "answer_with_sentence": 0.796946,
+      "regime": null
+    },
+    "TC9E0": {
+      "stratum": "D",
+      "answer_with_sentence": 0.564209,
+      "regime": null
+    },
+    "TBBF6": {
+      "stratum": "R",
+      "answer_with_sentence": 0.796946,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "T7817 and TBBF6 do not establish that 800 m is the length before the prelaunch splice rather than the stated orbital length, so the authors' replacement L -> L + q is not uniquely established by the problem."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high"
+  },
+  "counterexamples": [
+    {
+      "sentences": [
+        "T7817",
+        "TBBF6"
+      ],
+      "case": "A tether initially 470 m long receives a 330 m prelaunch splice and joins the orbiting satellites at the stated length of 800 m, giving 0.564209 N. Interpreting 800 m as the length before that splice instead gives an orbital length of 1130 m and 0.796946 N."
+    }
+  ],
+  "notes": "The governing relations and dimensions are correct with consistent length conversions. All certified numerical answers follow from those relations under the authors' intended interpretation: orbital lengths 990, 1130 and 1320 m give 0.698209, 0.796946 and 0.930945 N. However, the rendered relevant sentences do not uniquely specify that interpretation; their R assignments and answers above are conditional on it. The disconnected antenna and earlier-occasion claims are consistent with the stated present configuration. I correct the small arithmetic discrepancy in pass 1: the base result is 0.564209 N. I withdraw pass 1's rendering_not_minimal flag because pass 2 explicitly identifies TBACC and TC9E0 as numeral-free controls, rather than quantified minimal pairs. The actual claimed minimal pairs preserve 330 m and change the intended attachment or event.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w4_admission",
+  "started_at": "2026-12-07T16:21:11+00:00",
+  "completed_at": "2026-12-07T16:21:58+00:00",
+  "minutes_spent": 0.79,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "5359192751b60d1303ed8ba7d6c5fd4f599740702b5f1a2adb4662cd1b027ffe",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

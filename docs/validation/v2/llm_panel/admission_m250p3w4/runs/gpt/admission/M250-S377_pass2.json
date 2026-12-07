@@ -1,0 +1,102 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w4_admission",
+  "item_id": "M250-S377",
+  "pass_number": 2,
+  "started_at": "2026-12-07T16:20:08+00:00",
+  "completed_at": "2026-12-07T16:20:45+00:00",
+  "minutes_spent": 0.62,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For an external circular orbit, GMm/r² = mv²/r, so v = sqrt(GM/r) and the angular momentum magnitude is L = m sqrt(GMr), where m is the total orbiting satellite mass.",
+    "assumptions": [
+      "Newtonian gravitation and the stated point-mass approximation apply.",
+      "The numerical base answer additionally requires the 1200 kg bus to constitute the entire satellite mass; the problem does not state this.",
+      "A docked payload remains attached during the orbit.",
+      "The requested angular momentum is its magnitude; the authors' Lz expression assumes an axis normal to the orbital plane."
+    ],
+    "answer": 27167830390000,
+    "unit": "kg·m²/s"
+  },
+  "stratum_assignments": {
+    "T0812": {
+      "stratum": "D",
+      "answer_with_sentence": 27167830390000,
+      "regime": null
+    },
+    "TBD73": {
+      "stratum": "R",
+      "answer_with_sentence": 36902969610000,
+      "regime": null
+    },
+    "T66F5": {
+      "stratum": "K",
+      "answer_with_sentence": 27167830390000,
+      "regime": "At fixed planetary mass and spherical symmetry, the external field is independent of planetary radius while R_planet < r_orbit; all listed radii satisfy this condition."
+    },
+    "T7914": {
+      "stratum": "R",
+      "answer_with_sentence": 36902969610000,
+      "regime": null
+    },
+    "T50C9": {
+      "stratum": "D",
+      "answer_with_sentence": 27167830390000,
+      "regime": null
+    },
+    "T99F3": {
+      "stratum": "K",
+      "answer_with_sentence": 27167830390000,
+      "regime": "At fixed planetary mass and spherical symmetry, the external field is independent of planetary radius while R_planet < r_orbit; all listed radii satisfy this condition."
+    },
+    "TB52F": {
+      "stratum": "D",
+      "answer_with_sentence": 27167830390000,
+      "regime": null
+    },
+    "T506F": {
+      "stratum": "D",
+      "answer_with_sentence": 27167830390000,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "natural",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "missing_assumption"
+  ],
+  "defect_reasons": {
+    "missing_assumption": "The stated 1200 kg is the satellite's bus mass, whereas angular momentum depends on its total orbiting mass, and neither the problem nor the supplied assumptions specifies that all other satellite mass is absent."
+  },
+  "defect_severity": {
+    "missing_assumption": "high"
+  },
+  "counterexamples": [
+    "A satellite containing the stated 1200 kg bus and a currently attached 100 kg instrument satisfies the base description but has angular momentum approximately 2.94318e13 kg·m²/s, rather than 2.71678e13 kg·m²/s."
+  ],
+  "notes": "The equations, role assignments, external-field regime and dimensions are correct when m denotes total satellite mass. With the additional assumption that the base satellite consists solely of its bus, every certified numerical answer agrees with the calculation to the displayed precision: payload masses 240, 430 and 580 kg give approximately 3.26014e13, 3.69030e13 and 4.02989e13 kg·m²/s. However, describing input m as the satellite mass and asserting that it has its stated mass do not establish that its total mass equals its stated bus mass. Thus answer_correct is false as an unconditional certification, although the conditional arithmetic is correct. I withdraw the pass-1 rendering_not_minimal flag: pass 2 explicitly identifies TB52F and T506F as deliberate numeral-free controls, not number-preserving minimal pairs. The explicitly claimed minimal pairs preserve 430 kg and change the intended attachment or temporal relevance. Only the supplied material was used.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "2ea5007811b9fbea650573e983ce6869a887ffda8c188cf87055a092869733c1",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

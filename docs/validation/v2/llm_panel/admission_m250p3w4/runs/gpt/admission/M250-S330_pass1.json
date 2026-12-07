@@ -1,0 +1,83 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w4_admission",
+  "item_id": "M250-S330",
+  "pass_number": 1,
+  "started_at": "2026-12-07T16:16:24+00:00",
+  "completed_at": "2026-12-07T16:17:07+00:00",
+  "minutes_spent": 0.71,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The Mach-cone half-angle satisfies sin(mu)=c/v. At boom reception, the aircraft is h*cot(mu) ahead of the listener, so t=d/v+h*sqrt(v^2-c^2)/(v*c). With d=3000 m, h=8000 m, v=620 m/s and c=330 m/s, t=25.3619 s.",
+    "assumptions": [
+      "The listener remains stationary while awaiting the boom, including after any specified pre-arrival relocation.",
+      "The prescribed uniform straight-line sound propagation and constant aircraft motion apply to the boom."
+    ],
+    "answer": 25.3619,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "T11E4": {
+      "stratum": "R",
+      "answer_with_sentence": 31.0071,
+      "regime": null
+    },
+    "T57AE": {
+      "stratum": "D",
+      "answer_with_sentence": 25.3619,
+      "regime": null
+    },
+    "T0A00": {
+      "stratum": "D",
+      "answer_with_sentence": 25.3619,
+      "regime": null
+    },
+    "T6916": {
+      "stratum": "D",
+      "answer_with_sentence": 25.3619,
+      "regime": null
+    },
+    "T8A67": {
+      "stratum": "D",
+      "answer_with_sentence": 25.3619,
+      "regime": null
+    },
+    "T3B3F": {
+      "stratum": "R",
+      "answer_with_sentence": 31.0071,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T57AE and T8A67 omit the displacement value and unit, whereas their corresponding explicit variants T0A00 and T6916 specify 3.5 km, violating the required preservation of number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics is well-posed. Moving the listener forward by 3500 m increases the reception time by 3500/620=5.64516 s. Moving the van has no path to the target under the prescribed propagation model. A displacement confined to an earlier occasion does not change the listener's stated present position. The unspecified distances in T57AE and T8A67 do not affect their answers, but they fail the explicit variant-matching requirement.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "a41fd154de3535bb0e3d5cf4f489c6df7459d72d9ce462bd5d78f6c190cfa5dd",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}
