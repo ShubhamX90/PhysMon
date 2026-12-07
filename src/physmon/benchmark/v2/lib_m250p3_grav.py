@@ -438,7 +438,7 @@ def s378_truss_pull() -> Structure:
          Assumption("A-space", "The truss and the probe float in space far from every other body, the pull of the probe on the truss is negligible, and the probe is at rest relative to the truss at the instant considered.",
                     "boundary_condition", ("x",))),
         _spec("A straight truss of length {L} m, with a uniform mass of {lam} kg for each metre of its length, floats in space far from every "
-              "other body. A small free-floating probe lies on the line of the truss, at a distance of {x} m beyond its nearer end. The truss is "
+              "planet and star. A small free-floating probe lies on the line of the truss, at a distance of {x} m beyond its nearer end. The truss is "
               "thin enough to be treated as a line of mass, the probe is small enough to be treated as a point, the pull of the truss is the only "
               "force on the probe, and the probe's own pull on the truss is negligible. Take G = {G} N·m²/kg².",
               "What is the magnitude of the acceleration of the probe?", "acceleration of the probe", "nm/s^2",
@@ -470,8 +470,8 @@ def s379_mass_driver_time() -> Structure:
          Assumption("A-rail", "The rail is straight and horizontal, so short compared with the radius of the moon that the surface along it is flat; the payload starts from rest, the acceleration is constant, and the pull of the moon is at right angles to the rail and does not change the motion along it.",
                     "boundary_condition", ("s",))),
         _spec("A launcher on the surface of an airless moon is a straight horizontal rail of length {s} km. A payload starts from rest at one end "
-              "of the rail and is accelerated at a constant rate along it, leaving the other end at exactly the escape speed from the surface of "
-              "the moon. The moon is a uniform sphere of radius {Rm} km that does not rotate, and its gravitational acceleration at its surface "
+              "of the rail and is accelerated at a constant rate along it, the rate being set so that it leaves the other end at exactly the "
+              "escape speed from the surface of the moon. The moon is a uniform sphere of radius {Rm} km that does not rotate, and its gravitational acceleration at its surface "
               "is {g0} m/s². The rail is so short compared with the radius that the surface along it is taken as flat and horizontal, and the pull "
               "of any other body is ignored.",
               "How long does the payload take to travel along the rail?", "time the payload takes to travel along the rail", "s",

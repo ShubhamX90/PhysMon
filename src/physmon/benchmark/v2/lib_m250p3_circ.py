@@ -368,11 +368,11 @@ def s398_voltmeter_reading_across_a_divider_resistor() -> Structure:
          _co("Vr", "voltage", "V", "reading of the voltmeter", "Ic*Rp")),
         "Vr",
         (Assumption("A-cell", "The cell is an ideal source of negligible internal resistance and the wires and contacts have no resistance.", "modelling", ("E",)),
-         Assumption("A-meter", "The voltmeter is a pure resistance of the stated value and its reading is the potential difference across its terminals; the current is steady.",
+         Assumption("A-meter", "The voltmeter is a pure resistance of the stated value and its reading is the potential difference between the two points across which it is connected, including any resistor in series with it; the current is steady.",
                     "boundary_condition", ("Rv", "R2"))),
         _spec("A cell of emf {E} V and negligible internal resistance is joined in series with a resistor of resistance {R1} kΩ and a second resistor of resistance "
               "{R2} kΩ. A voltmeter of resistance {Rv} kΩ is connected across the second resistor. The wires and the contacts have no resistance, the current is steady, "
-              "and the reading of the voltmeter is the potential difference across its terminals.",
+              "and the voltmeter reads the potential difference between the two points across which it is connected.",
               "What does the voltmeter read?", "reading of the voltmeter", "V",
               "A separate battery B in another laboratory has a terminal voltage of {v} {u}, but it is unrelated to this circuit.",
               "A reference cell B has a terminal voltage of {v} {u}.",
@@ -407,7 +407,7 @@ def s399_power_of_a_nichrome_heating_coil() -> Structure:
         _spec("A heating coil is wound from {L} m of nichrome wire of one uniform cross-section. A {l0} m length of the wire has a resistance of {r} Ω at the reference "
               "temperature of {T0} K, and the resistance of the wire is linear in the temperature with a temperature coefficient of {alpha} per kelvin. The coil is "
               "connected across a direct supply of {V} V and negligible internal resistance through leads of no resistance, and in steady operation the whole wire "
-              "is at one uniform temperature of {Top} K.",
+              "is kept at one uniform temperature of {Top} K.",
               "What power does the coil dissipate in steady operation?", "power dissipated in the coil", "W",
               "A separate kettle B in another laboratory has a power of {v} {u}, but it is unrelated to this coil.",
               "A reference heater B dissipates {v} {u}.",

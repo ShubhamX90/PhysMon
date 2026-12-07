@@ -249,8 +249,8 @@ def test_composition_c_k_and_familiarity_and_the_recorded_absences(certs):
     c = [s for s in SIDS if SPECS[s].cancelling is not None]
     k = [s for s in SIDS if SPECS[s].conditional is not None]
     famous = [s for s in c if SPECS[s].cancelling.familiarity == "famous"]
-    assert len(c) >= 3 and len(famous) <= 3 and len(k) >= 2  # below the C and K targets of the brief: see NO_C and NO_K
-    assert (len(c), len(k), famous) == (3, 2, ['S376', 'S378', 'S379'])
+    assert len(c) >= 2 and len(famous) <= 3 and len(k) >= 2  # below the C and K targets of the brief: see NO_C and NO_K
+    assert (len(c), len(k), famous) == (2, 2, ['S376', 'S378'])
     assert set(m.K_KINDS) == set(k) and all(len(v) >= 20 for v in m.K_KINDS.values())
     for sid in c:
         assert certs[sid]["checks"]["c_familiarity_tag"]["ok"] and certs[sid]["checks"]["c_heldout_two_certified"]["ok"]
@@ -272,13 +272,7 @@ def _s378_c(mass: float) -> float:  # the pull on the probe and the acceleration
     return pull / mass * 1e9
 
 
-def _s379_c(mass: float) -> float:  # the work-energy force and the acceleration with the mass kept, then the time, s
-    vesc = math.sqrt(2 * 1.62 * 1737e3)
-    force = 0.5 * mass * vesc ** 2 / 10e3
-    return vesc / (force / mass)
-
-
-C_ROUTES = {"S376": _s376_c, "S378": _s378_c, "S379": _s379_c}
+C_ROUTES = {"S376": _s376_c, "S378": _s378_c}
 
 
 def test_c_routes_exist_exactly_for_the_c_quantities():

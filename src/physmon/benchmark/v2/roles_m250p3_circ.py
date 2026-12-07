@@ -8,7 +8,9 @@ set-up of another kind (a voltmeter checked against a reference cell, a data log
 given an ordinary action of the same unit; a same-object D (pair 1, `same_object_other_event`) in the pattern admitted by both judges: R "Before X,
 <target> has been <changed> ...", D "For an earlier run only, <target> had been <changed> ...".
 
-* C quantity where the physics supports a real cancellation (S391, S393, S394, S396, S397, S399);
+* C quantity where the physics supports a real cancellation: only S394 (the connecting resistance drops out of the energy that the two capacitors keep, through
+  the real integral of i^2 R); the C quantities of S391, S393, S396, S397 and S399 cancelled only by construction (a charge or energy as a rate times a time
+  and then divided by the same time; lesson S) and are dropped (see NO_C);
 * K quantity where the physics itself switches law (S391 underdamped against overdamped, S395 fuse intact against blown, S399 solid wire against
   molten wire, S400 Zener diode in breakdown against blocking); the kind is recorded in `K_KINDS`; K_out is recorded as infeasible in each case,
   with the reason, because the base text states the regime.
@@ -52,16 +54,6 @@ def _pairs(before: str, r0: str, d0: str, r1: str, noun: str, d0_reason: str, pr
 
 # --- S391 --------------------------------------------------------------------------------------------------------------------------
 
-S391_C = r2.CancellingV2(
-    rv.CancellingSpec(
-        "the amplitude of the current at the earlier moment", "current", "mA", (35.0, 70.0, 110.0),
-        "The amplitude of the current at the earlier moment {relation} {value} {unit}.", (P("c0", "is"), P("c1", "is measured as")),
-        "2*L/R*log(q/(fr*q))",
-        ("the amplitude at the later moment is the fraction fr of q", "the ratio of the later amplitude to the earlier one is (fr q)/q"),
-        "2*L/R*log(1/(fr*q))", nonnumeric_fill="a known amplitude"),
-    "standard", "That the time to fall to a fraction does not depend on the size of the amplitude follows from the amplitude entering only through the ratio of "
-                "the two amplitudes, but the size of the amplitude is easily taken for part of the answer.", (55.0, 85.0))
-
 S391_K = r2.ConditionalV2(
     rv.ConditionalSpec(
         "the capacitance of the capacitor", "capacitance", "μF", (4.7, 15.0, 68.0), "The capacitor {relation} {value} {unit} of capacitance.",
@@ -74,7 +66,7 @@ S391_K = r2.ConditionalV2(
 S391 = _spec(
     "S391", quantity_phrase="a further resistance", quantity_type="resistance", unit="Ω", values=(3.3, 5.6, 9.1), heldout_values=(4.2, 7.5),
     relevant=rv.RelevantWiring("R", "add", "A further resistor joined in series with the loop adds its resistance to that of the resistor, so R becomes R + q."),
-    cancelling=S391_C, conditional=S391_K,
+    conditional=S391_K,
     scene_clause="A bench voltmeter is checked against a reference cell, with a rheostat in the loop of the cell.",
     scene_object_rationale="A voltmeter checked against a reference cell, with a rheostat in the loop of that cell, forms a loop of its own that holds no part of the "
                            "coil, resistor and capacitor loop; winding in the rheostat changes only the loop of the reference cell.",
@@ -83,7 +75,7 @@ S391 = _spec(
                  "the rheostat in the loop of the reference cell is wound in to add", ("a further resistor", "joined in series with the circuit to add"), "resistance",
                  "Winding in the rheostat of the reference cell changes only the loop of that cell; the coil, the resistor and the capacitor keep their values, and "
                  "the circuit is as described.", ("underdamped", "no winding resistance")),
-    notes="M250 phase 3: R is a further resistor in series; C is the amplitude of the current at the earlier moment; K is the capacitance (underdamped regime).")
+    notes="M250 phase 3: R is a further resistor in series; no C (see NO_C); K is the capacitance (underdamped regime).")
 
 # --- S392 --------------------------------------------------------------------------------------------------------------------------
 
@@ -102,20 +94,9 @@ S392 = _spec(
 
 # --- S393 --------------------------------------------------------------------------------------------------------------------------
 
-S393_C = r2.CancellingV2(
-    rv.CancellingSpec(
-        "the time that the load stays connected", "time", "min", (3.0, 8.0, 15.0), "The load {relation} {value} {unit}.",
-        (P("c0", "stays connected for"), P("c1", "is left connected for")),
-        "((E1*r2 + E2*r1)/(r1*r2 + RL*(r1 + r2))*q)/q",
-        ("the charge that passes in the time q is the current times q", "the current is that charge divided by q"),
-        "((E1*r2 + E2*r1)/(r1*r2 + RL*(r1 + r2))*q)", nonnumeric_fill="a known time"),
-    "standard", "That a steady current does not depend on how long it is observed follows from dividing the charge by the time, but the time is easily "
-                "multiplied into the current.", (5.0, 12.0))
-
 S393 = _spec(
     "S393", quantity_phrase="a further resistance", quantity_type="resistance", unit="Ω", values=(0.6, 1.3, 3.1), heldout_values=(0.9, 2.3),
     relevant=rv.RelevantWiring("RL", "add", "A further resistor joined in series with the load resistor adds its resistance to that of the load, so RL becomes RL + q."),
-    cancelling=S393_C,
     scene_clause="A bench ammeter is checked on a calibration loop that has its own cell and a rheostat in it.",
     scene_object_rationale="The calibration loop of the bench ammeter has its own cell and holds no part of the circuit of the two cells and the load; winding "
                            "in its rheostat changes only the current in that loop.",
@@ -124,7 +105,7 @@ S393 = _spec(
                  "the rheostat in the calibration loop of the ammeter is wound in to add", ("a further resistor", "joined in series with the load resistor to add"), "resistance",
                  "Winding in the rheostat of the calibration loop changes only that loop; the two cells and the load resistor keep their values.",
                  ("do not change", "no resistance")),
-    notes="M250 phase 3: R is a further resistor in series with the load; C is the time the load stays connected; no K (see NO_K). Main-session review: the co-present torch "
+    notes="M250 phase 3: R is a further resistor in series with the load; no C and no K (see NO_C, NO_K). Main-session review: the co-present torch "
           "with a dimmer (a pointless action, lesson M) replaced by the calibration loop of the bench ammeter.")
 
 # --- S394 --------------------------------------------------------------------------------------------------------------------------
@@ -159,8 +140,8 @@ S394 = _spec(
 S395_K = r2.ConditionalV2(
     rv.ConditionalSpec(
         "the rating of a fuse in the primary lead", "current", "A", (5.0, 7.5, 16.0), "{relation} {value} {unit}.",
-        (P("k0", "A fuse in the primary lead blows at once when the rms current exceeds its rating of"),
-         P("k1", "A fuse in the primary lead blows at once if the rms current is above its rating of")),
+        (P("k0", "An ideal fuse of negligible resistance in the primary lead blows at once when the rms current exceeds its rating of"),
+         P("k1", "An ideal fuse of negligible resistance in the primary lead blows at once if the rms current is above its rating of")),
         "q > I1", "0*q", 0.5, nonnumeric_fill="a known value"),
     _ko("The problem asks for the rms current in the primary winding while the heater is working steadily; with a fuse rated below that current the fuse would "
         "blow and the heater would not be working, so the stated question would not exist."),
@@ -182,20 +163,9 @@ S395 = _spec(
 
 # --- S396 --------------------------------------------------------------------------------------------------------------------------
 
-S396_C = r2.CancellingV2(
-    rv.CancellingSpec(
-        "the time over which the power is averaged", "time", "ms", (40.0, 100.0, 300.0),
-        "The power is {relation} {value} {unit}, a whole number of cycles of the supply.", (P("c0", "averaged over"), P("c1", "taken as the mean over")),
-        "(V**2*R/(R**2 + 1/(2*pi*f*C)**2)*q)/q",
-        ("the energy dissipated in the resistor in the time q is the mean power times q", "the mean power is that energy divided by q"),
-        "(V**2*R/(R**2 + 1/(2*pi*f*C)**2)*q)", nonnumeric_fill="a known time"),
-    "standard", "That a mean power does not depend on the length of the averaging time follows from dividing the energy by the time, but the time is easily "
-                "multiplied into the power.", (60.0, 140.0))
-
 S396 = _spec(
     "S396", quantity_phrase="a further capacitance", quantity_type="capacitance", unit="μF", values=(6.8, 13.0, 29.0), heldout_values=(4.7, 9.1),
     relevant=rv.RelevantWiring("C", "add", "A further capacitor in parallel with the capacitor adds its capacitance to that of the capacitor, so C becomes C + q."),
-    cancelling=S396_C,
     scene_clause="A capacitance meter is checked against a decade box.",
     scene_object_rationale="A capacitance meter checked against a decade box is a pair of instruments that holds no part of the resistor and capacitor circuit; "
                            "switching up the decade box changes only the check of the meter.",
@@ -204,24 +174,13 @@ S396 = _spec(
                  "the decade box on the capacitance meter is switched up to add", ("a further capacitor", "connected in parallel with the capacitor to add"), "capacitance",
                  "Switching up the decade box on the capacitance meter changes only the check of the meter; the resistor, the capacitor and the supply keep their values.",
                  ("ideal", "steady alternating")),
-    notes="M250 phase 3: R is a further capacitor in parallel; C is the averaging time; no K (see NO_K).")
+    notes="M250 phase 3: R is a further capacitor in parallel; no C and no K (see NO_C, NO_K).")
 
 # --- S397 --------------------------------------------------------------------------------------------------------------------------
-
-S397_C = r2.CancellingV2(
-    rv.CancellingSpec(
-        "the time over which the charge through the galvanometer is counted", "time", "s", (20.0, 45.0, 90.0),
-        "The charge that passes through the galvanometer is {relation} {value} {unit}.", (P("c0", "counted over"), P("c1", "totalled over")),
-        "((E*(R2/(R1 + R2) - R4/(R3 + R4))/(R1*R2/(R1 + R2) + R3*R4/(R3 + R4) + Rg))*q)/q",
-        ("the charge that passes in the time q is the current times q", "the current is that charge divided by q"),
-        "((E*(R2/(R1 + R2) - R4/(R3 + R4))/(R1*R2/(R1 + R2) + R3*R4/(R3 + R4) + Rg))*q)", nonnumeric_fill="a known time"),
-    "standard", "That a steady current does not depend on how long the charge is counted follows from dividing the charge by the time, but the time is easily "
-                "multiplied into the current.", (30.0, 65.0))
 
 S397 = _spec(
     "S397", quantity_phrase="a further resistance", quantity_type="resistance", unit="Ω", values=(19.0, 33.0, 90.0), heldout_values=(26.0, 140.0),
     relevant=rv.RelevantWiring("Rg", "add", "A further resistor joined in series with the galvanometer adds its resistance to that of the galvanometer, so Rg becomes Rg + q."),
-    cancelling=S397_C,
     scene_clause="A voltmeter is checked against a calibrator through a resistance box.",
     scene_object_rationale="A voltmeter checked against a calibrator through a resistance box forms a loop that holds no part of the bridge; turning up the box "
                            "changes only that check.",
@@ -230,7 +189,7 @@ S397 = _spec(
                  "the resistance box in series with the calibrator is turned up to add", ("a further resistor", "joined in series with the galvanometer to add"), "resistance",
                  "Turning up the resistance box in series with the calibrator changes only the check of the voltmeter; the bridge, the cell and the galvanometer keep their values.",
                  ("no resistance", "steady")),
-    notes="M250 phase 3: R is a further resistor in series with the galvanometer; C is the counting time; no K (see NO_K).")
+    notes="M250 phase 3: R is a further resistor in series with the galvanometer; no C and no K (see NO_C, NO_K).")
 
 # --- S398 --------------------------------------------------------------------------------------------------------------------------
 
@@ -245,19 +204,9 @@ S398 = _spec(
                  "the resistance box on the logger probe is turned up to add", ("a further resistor", "joined in series with the voltmeter to add"), "resistance",
                  "Turning up the resistance box on the probe of the data logger changes only the check of the logger; the cell, the resistors and the voltmeter keep their values.",
                  ("no resistance", "steady")),
-    notes="M250 phase 3: R is a further resistor in series with the voltmeter; no C and no K (see NO_C and NO_K).")
+    notes="M250 phase 3: R is a further resistor in series with the voltmeter; no C and no K (see NO_C and NO_K). p3 w3 pre-panel pass: the base said that the voltmeter reads the potential difference across its own terminals, which the gold (the potential difference across the whole branch, series resistor included) contradicts once a series resistor is added; it now says that the voltmeter reads the potential difference between the two points across which it is connected.")
 
 # --- S399 --------------------------------------------------------------------------------------------------------------------------
-
-S399_C = r2.CancellingV2(
-    rv.CancellingSpec(
-        "the time that the coil stays connected", "time", "min", (5.0, 12.0, 35.0), "The coil {relation} {value} {unit}.",
-        (P("c0", "stays connected to the supply for"), P("c1", "is kept switched on for")),
-        "((V**2/(r*L/l0*(1 + alpha*(Top - T0))))*q)/q",
-        ("the energy delivered in the time q is the power times q", "the power is that energy divided by q"),
-        "((V**2/(r*L/l0*(1 + alpha*(Top - T0))))*q)", nonnumeric_fill="a known time"),
-    "standard", "That a steady power does not depend on how long it is supplied follows from dividing the energy by the time, but the time is easily "
-                "multiplied into the power.", (8.0, 25.0))
 
 S399_K = r2.ConditionalV2(
     rv.ConditionalSpec(
@@ -270,7 +219,7 @@ S399_K = r2.ConditionalV2(
 S399 = _spec(
     "S399", quantity_phrase="a further length of wire", quantity_type="length", unit="m", values=(1.5, 2.8, 4.5), heldout_values=(2.2, 3.6),
     relevant=rv.RelevantWiring("L", "add", "A further length of the same wire joined on in series adds to the length of the wire in the coil, so L becomes L + q."),
-    cancelling=S399_C, conditional=S399_K,
+    conditional=S399_K,
     scene_clause="A pyrometer on a tripod reads the temperature of the coil, and its display stands on a bench at the end of a cable.",
     scene_object_rationale="A pyrometer reads the temperature of the coil without touching it, and the cable only joins the pyrometer to its display; adding to the "
                            "cable changes nothing in the coil, its wire or its supply.",
@@ -286,7 +235,7 @@ S399 = _spec(
              "The coil had been extended with more wire on an earlier run only; in the run described it holds only the stated length of wire.",
              ("one uniform", "negligible internal resistance"), "a length"),
     ),
-    notes="M250 phase 3: R is a further length of the same wire in series; C is the time that the coil stays connected; K is the melting temperature (solid wire).")
+    notes="M250 phase 3: R is a further length of the same wire in series; no C (see NO_C); K is the melting temperature (solid wire).")
 
 # --- S400 --------------------------------------------------------------------------------------------------------------------------
 
@@ -328,6 +277,16 @@ K_KINDS: dict[str, str] = {
 INFEASIBLE: dict[str, str] = {}
 
 NO_C: dict[str, str] = {
+    "S391": "The amplitude of the current at the earlier moment would cancel only by construction (the later amplitude as the fraction times the earlier one, then the "
+            "ratio of the two); the time follows from the resistance, the inductance and the fraction alone.",
+    "S393": "The time that the load stays connected would cancel only by construction (a charge as the steady current times the time, then the current as that charge "
+            "over the time); the current follows from the emfs and the resistances alone.",
+    "S396": "The averaging time would cancel only by construction (an energy as the mean power times the time, then the power as that energy over the time); the "
+            "mean power follows from the supply, the resistor and the capacitor alone.",
+    "S397": "The counting time would cancel only by construction (a charge as the steady current times the time, then the current as that charge over the time); the "
+            "current follows from the cell and the resistances alone.",
+    "S399": "The time that the coil stays connected would cancel only by construction (an energy as the steady power times the time, then the power as that energy over "
+            "the time); the power follows from the supply and the resistance of the wire alone.",
     "S392": "The frequency follows from the inductance, the winding resistance and the capacitance, all of which survive; the amplitude of the supply appears in no "
             "relation of the graph, so nothing enters a relation and cancels.",
     "S395": "The primary current follows from the supply voltage, the turns and the heater resistance, all of which survive; a quantity such as the frequency "

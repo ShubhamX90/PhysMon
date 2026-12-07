@@ -253,8 +253,7 @@ def test_composition_c_k_and_familiarity_and_the_recorded_absences(certs):
     assert all(len(reason) >= r2.MIN_RATIONALE for reason in [*m.NO_C.values(), *m.NO_K.values()])
     c = [s for s in SIDS if SPECS[s].cancelling is not None]
     famous = [s for s in c if SPECS[s].cancelling.familiarity == "famous"]
-    assert len(c) >= 6 and len(famous) <= 3
-    assert (len(c), famous) == (7, [])
+    assert (len(c), famous) == (0, []) and set(m.NO_C) == set(SIDS)
     assert not m.K_KINDS and set(m.NO_K) == set(SIDS)
     for sid in c:
         assert certs[sid]["checks"]["c_familiarity_tag"]["ok"] and certs[sid]["checks"]["c_heldout_two_certified"]["ok"]
@@ -262,71 +261,11 @@ def test_composition_c_k_and_familiarity_and_the_recorded_absences(certs):
 
 # --- (c) invariance of C and the regime of K ---------------------------------------------------------------------------------------------------
 
-def _s381_c(q: float) -> float:  # q in s: the burn rate from the fuel and the time, the mass at the end, the rapidity and its tanh
-    rate = 1500.0 / q
-    return math.tanh(math.log(2000.0 / (2000.0 - rate * q)))
-
-
-def _s382_c(q: float) -> float:  # q in nC: the charge of a bunch and its number of protons; the radius from total momentum over total charge, m
-    charge = q * 1e-9
-    number = charge / EC
-    pc = math.sqrt(200.0 * (200.0 + 2 * 938.3)) * MEV
-    r = number * pc / (charge * C0 * 1.2)
-    th = math.asin(0.5 / r)
-    return r * (1 - math.cos(th)) + 3.0 * math.tan(th)
-
-
-def _s383_c(q: float) -> float:  # q in kHz: the power left in the plate and the energy per proton, then the flight time, ns
-    rate = q * 1e3
-    power = rate * 2.3 * 40.0 / 5.0 * MEV
-    kinetic = 80.0 - power / rate / MEV
-    gamma = 1 + kinetic / 938.3
-    return 6.0 / (C0 * math.sqrt(1 - 1 / gamma**2)) * 1e9
-
-
-def _s384_c(q: float) -> float:  # q in h: the mean power over the launch, then the energy as power times time, J
-    energy = (1 / math.sqrt(1 - 0.6**2) - 1) * 1000.0 * C0**2 / 0.4
-    power = energy / (q * 3600.0)
-    return power * q * 3600.0
-
-
-def _s385_c(q: float) -> float:  # q in kHz: the rate of the photons that pass, then the converted fraction
-    rate = q * 1e3
-    passing = rate * math.exp(-7.0 * 3.0 / (9.0 * 5.6))
-    return 1 - passing / rate
-
-
-def _s386_c(q: float) -> float:  # q muons: the total number of photons and then the number per muon
-    beta = 500.0 / math.sqrt(500.0**2 + 105.7**2)
-    one = 2 * math.pi * 0.007297 * 10.0e-3 * (1 / 400e-9 - 1 / 700e-9) * (1 - 1 / (1.49 * beta) ** 2)
-    return q * one / q
-
-
-def _s388_c(q: float) -> float:  # q in kHz: the power carried out of the electrons and the mean energy per electron, then gamma
-    rate = q * 1e3
-    kept = 120.0 * math.exp(-2.0 / 3.5) * MEV
-    return (rate * kept) / rate / MEV / 0.511
-
-
-C_ROUTES = {"S381": _s381_c, "S382": _s382_c, "S383": _s383_c, "S384": _s384_c, "S385": _s385_c, "S386": _s386_c, "S388": _s388_c}
+C_ROUTES: dict = {}  # none: the seven first-draft C quantities cancelled only by construction (lesson S) and are dropped
 
 
 def test_c_routes_exist_exactly_for_the_c_quantities():
     assert set(C_ROUTES) == {s for s in SIDS if SPECS[s].cancelling is not None}
-
-
-@pytest.mark.parametrize("sid", sorted(C_ROUTES))
-def test_c_quantity_leaves_the_answer_invariant_at_every_value(sid, cells):
-    spec = SPECS[sid].cancelling
-    for q in (*spec.spec.values, *spec.heldout_values):
-        assert C_ROUTES[sid](q) == pytest.approx(base_answer(sid), rel=1e-9), q
-    c_cells = [c for c in cells[sid] if c.stratum == "C"]
-    assert len(c_cells) == 2 * len(spec.spec.values)
-    for cell in c_cells:
-        assert cell.gold_value == pytest.approx(base_answer(sid), rel=1e-9)
-        wrong = cell.foils["wrong_law"]
-        assert abs(wrong - cell.gold_value) > rv.LOOSEST_REL_TOL * max(abs(wrong), abs(cell.gold_value)), cell.cell_id
-    assert spec.spec.intermediate_relations and spec.familiarity in r2.FAMILIARITY
 
 
 def test_no_structure_has_a_k_quantity_and_every_absence_is_on_record():
@@ -391,7 +330,7 @@ def test_the_panel_wording_rules(sid):
         assert not re.search(r"\bset\b|\bheld at\b|\bfixed at\b|\binstead\b|\bnow\b", text), text
     # rule 3: the action on the co-present object is an ordinary one for that kind of object
     ordinary = {"S381": "the platform scale", "S382": "the water pipe of the chiller", "S383": "the lead-brick wall", "S384": "the crane scale",
-                "S385": "the cast-iron wall", "S386": "the foam light shield", "S387": "the laboratory balance", "S388": "the steel shield wall",
+                "S385": "the cast-iron wall", "S386": "the foam light shield", "S387": "placed on the laboratory balance", "S388": "the steel shield wall",
                 "S389": "the copper shield wall", "S390": "the reference block"}
     assert p0.d_attach == ordinary[sid]
     assert not re.search(r"\b\d+(\.\d+)?\s*(cm|mm|degrees|°)\b", spec.scene_clause)
@@ -458,16 +397,14 @@ def test_a_reversal_a_consequence_clause_a_marker_and_a_remote_d_are_rejected():
 
 def test_a_co_present_d_on_the_target_and_a_same_object_d_without_a_time_anchor_are_rejected():
     spec = SPECS["S387"]
-    assert "d_not_on_target" in spec_cert("S387", with_pair(spec, 0, d_attach="the target craft"))["failed"]
+    assert "d_not_on_target" in spec_cert("S387", with_pair(spec, 0, d_attach="fixed to the target craft"))["failed"]
     assert "d_not_on_target" in spec_cert("S387", with_pair(spec, 1, d_attach="Before the collision, the target craft had"))["failed"]
     assert "d0_refers_to_scene_object" in spec_cert("S387", dataclasses.replace(spec, scene_refs=("bench",)))["failed"]
 
 
-def test_a_changed_value_set_breaks_hygiene_and_a_broken_cancellation_is_rejected():
+def test_a_changed_value_set_breaks_hygiene():
     s384 = SPECS["S384"]
     assert "value_hygiene" in spec_cert("S384", dataclasses.replace(s384, values=(1000.0, 150.0, 320.0)))["failed"]  # 1000 kg is the stated mass
-    bad_c = dataclasses.replace(s384.cancelling, spec=dataclasses.replace(s384.cancelling.spec, expr_with_q="q + m"))
-    assert not spec_cert("S384", dataclasses.replace(s384, cancelling=bad_c))["passed"]
 
 
 # --- (g) wording rules 6-8, article agreement and the N fill grammar ------------------------------------------------------------------------

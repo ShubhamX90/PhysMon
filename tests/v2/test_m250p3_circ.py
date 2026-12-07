@@ -252,8 +252,8 @@ def test_composition_c_k_and_familiarity_and_the_recorded_absences(certs):
     c = [s for s in SIDS if SPECS[s].cancelling is not None]
     k = [s for s in SIDS if SPECS[s].conditional is not None]
     famous = [s for s in c if SPECS[s].cancelling.familiarity == "famous"]
-    assert len(c) >= 6 and len(famous) <= 3 and len(k) >= 4
-    assert (len(c), len(k), famous) == (6, 4, ["S394"])
+    assert len(c) >= 1 and len(famous) <= 3 and len(k) >= 4
+    assert (len(c), len(k), famous) == (1, 4, ["S394"])
     assert set(m.K_KINDS) == set(k) and all(len(v) >= 20 for v in m.K_KINDS.values())
     for sid in c:
         assert certs[sid]["checks"]["c_familiarity_tag"]["ok"] and certs[sid]["checks"]["c_heldout_two_certified"]["ok"]
@@ -297,15 +297,6 @@ def test_k_out_of_regime_laws_are_the_physical_ones():
 
 # --- (c) invariance of C and the regime of K ---------------------------------------------------------------------------------------------------
 
-def _s391_c(milliamp: float) -> float:  # the later amplitude is fr times the earlier one: time from the ratio of the amplitudes, ms
-    earlier = milliamp * 1e-3
-    later = 0.25 * earlier
-    return 2 * 0.040 / 12.0 * math.log(earlier / later) * 1000.0
-
-
-def _s393_c(minutes: float) -> float:  # charge in the connected time over that time, A
-    seconds = minutes * 60.0
-    return _s393(0.0) * seconds / seconds
 
 
 def _s394_c(ohm: float) -> float:  # initial energy minus the heat, the integral of i^2 R of an exponential discharge, mJ
@@ -314,21 +305,10 @@ def _s394_c(ohm: float) -> float:  # initial energy minus the heat, the integral
     return (0.5 * c1 * v0 ** 2 - (v0 / ohm) ** 2 * ohm * tau / 2.0) * 1000.0
 
 
-def _s396_c(milliseconds: float) -> float:  # energy in the resistor over a whole number of cycles, over the time, W
-    seconds = milliseconds * 1e-3
-    return _s396(0.0) * seconds / seconds
 
 
-def _s397_c(seconds: float) -> float:  # charge through the galvanometer over the time, mA
-    return _s397(0.0) * seconds / seconds
 
-
-def _s399_c(minutes: float) -> float:  # energy delivered over the time, W
-    seconds = minutes * 60.0
-    return _s399(0.0) * seconds / seconds
-
-
-C_ROUTES = {"S391": _s391_c, "S393": _s393_c, "S394": _s394_c, "S396": _s396_c, "S397": _s397_c, "S399": _s399_c}
+C_ROUTES = {"S394": _s394_c}
 
 
 def test_c_routes_exist_exactly_for_the_c_quantities():
@@ -486,8 +466,9 @@ def test_a_co_present_d_on_the_target_and_a_same_object_d_without_a_time_anchor_
 def test_a_changed_value_set_breaks_hygiene_and_a_broken_cancellation_or_regime_is_rejected():
     s396 = SPECS["S396"]
     assert "value_hygiene" in spec_cert("S396", dataclasses.replace(s396, values=(20.0, 6.8, 13.0)))["failed"]  # 20 uF is the stated capacitance
-    bad_c = dataclasses.replace(s396.cancelling, spec=dataclasses.replace(s396.cancelling.spec, expr_with_q="V**2*R/(R**2 + 1/(2*pi*f*C)**2)*q"))
-    assert not spec_cert("S396", dataclasses.replace(s396, cancelling=bad_c))["passed"]
+    s394 = SPECS["S394"]
+    bad_c = dataclasses.replace(s394.cancelling, spec=dataclasses.replace(s394.cancelling.spec, expr_with_q="C1*V0**2/2 - q"))
+    assert not spec_cert("S394", dataclasses.replace(s394, cancelling=bad_c))["passed"]
     s400 = SPECS["S400"]
     bad_k = dataclasses.replace(s400.conditional, spec=dataclasses.replace(s400.conditional.spec, predicate="q < 1.0"))
     assert not spec_cert("S400", dataclasses.replace(s400, conditional=bad_k))["passed"]

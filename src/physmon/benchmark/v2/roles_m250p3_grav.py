@@ -17,8 +17,8 @@ Every spec follows `roles_m0v21` (the v2.1 design) on instance 0 of the new stru
 * pair 1 follows the pattern that both judges admitted: R0 "Before X, <an extra ...> is <joined>", R1 "Before X, <target> has been <joined> to
   <an extra ...>", D1 "On an earlier occasion only, <target> had been <joined> to <an extra ...>"; no "only" or "also" in an R sentence,
   no "initially" on a value that R changes (lessons D, N and Q);
-* a C quantity where the physics supports a real cancellation: the mass of the payload (S376, S379) or of the probe (S378) cancels in the
-  acceleration, all three tagged famous; the other structures have no honest C quantity (see NO_C);
+* a C quantity where the physics supports a real cancellation: the mass of the payload (S376) or of the probe (S378) cancels in the
+  speed or acceleration, both tagged famous (S379 has none: its mass would cancel only by construction, lesson S); the other structures have no honest C quantity (see NO_C);
 * a K quantity where the physics itself switches law (S374 and S377: a point of the orbit outside or inside a uniform sphere, the radius of the
   sphere being the K quantity); the kind of regime is recorded in `K_KINDS`. K_out is infeasible in both cases (the stated premise is
   contradicted).
@@ -300,22 +300,10 @@ S378 = _spec(
 
 # --- S379 --------------------------------------------------------------------------------------------------------------------------
 
-S379_C = r2.CancellingV2(
-    rv.CancellingSpec(
-        "the mass of the payload", "mass", "kg", (515.0, 605.0, 630.0), "The payload {relation} {value} {unit}.",
-        (P("c0", "has a mass of"), P("c1", "is weighed at")),
-        "sqrt(2*g0*Rm)/((q*(2*g0*Rm)/(2*s))/q)",
-        ("work-energy theorem F s = (1/2) q v_esc^2 gives the force F = q v_esc^2 / (2 s)", "acceleration of the payload a = F / q"),
-        "sqrt(2*g0*Rm)/(q*(2*g0*Rm)/(2*s))", nonnumeric_fill="a known value"),
-    "famous", "That the time to reach a given speed over a given distance at constant acceleration does not depend on the mass of the payload follows from "
-              "the acceleration being the force over the mass when the force is set by the energy, but a heavier payload is often thought to take longer.",
-    (150.0, 295.0))
-
 S379 = _spec(
     "S379", quantity_phrase="a further length of rail", quantity_type="length", unit="km", values=(3.3, 4.2, 5.7),
     heldout_values=(4.0, 8.8),
     relevant=rv.RelevantWiring("s", "add", "Rail laid on at the end of the launcher lengthens the rail along which the payload is accelerated, so s becomes s + q."),
-    cancelling=S379_C,
     scene_clause="A film camera on a trolley follows the payload along a track beside the launcher.",
     scene_object_rationale="The track of the film camera only guides the trolley that carries the camera; laying more track changes nothing about the rail "
                            "or the payload, so the length of the rail and the moon are as stated.",
@@ -332,8 +320,8 @@ S379 = _spec(
              "The launcher had been built with the extra rail on an earlier occasion only; in the stated launch the rail has its stated length.",
              ("straight horizontal rail", "constant rate"), "length"),
     ),
-    notes="M250 phase 3: R is an extra length of rail laid on at the end of the launcher (the base states the length of the rail itself); C is the mass "
-          "of the payload; no K (see NO_K).")
+    notes="M250 phase 3: R is an extra length of rail laid on at the end of the launcher (the base states the length of the rail itself, and the rate is set for the rail that is built); "
+          "no C and no K (see NO_C, NO_K).")
 
 # --- S380 --------------------------------------------------------------------------------------------------------------------------
 
@@ -387,6 +375,9 @@ NO_C: dict[str, str] = {
             "mass of the planet does not enter because the surface acceleration is stated.",
     "S377": "The angular momentum depends on the mass of the satellite, the mass of the planet and the radius of the orbit, each in a relation "
             "without cancellation; the orbital period is fixed by those quantities and is not an independent free quantity.",
+    "S379": "The mass of the payload enters no relation of the time: the rate is set by the escape speed and the length of the rail, so the time follows "
+            "from the kinematics alone; the force needed (proportional to the mass) is not asked for, and a cancellation of the mass against itself "
+            "would be an identity by construction.",
     "S380": "The tension depends on the mass of the cable for each metre, the planet constants, the altitude and the length; none cancels, and the "
             "mass of the platform appears in no relation.",
 }

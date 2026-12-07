@@ -189,8 +189,8 @@ def s382_dipole_beam_spot_displacement() -> Structure:
         _spec("A beam of protons with a kinetic energy of {T} MeV travels in vacuum and enters a dipole magnet. The magnetic field of {B} T is uniform "
               "and perpendicular to the beam inside a region of length {L} m, measured along the initial direction of the beam, and it is zero outside "
               "that region; the boundaries of the region are planes perpendicular to the initial direction of the beam. After the magnet the protons drift "
-              "along a straight vacuum pipe of length {D} m, which starts at the end of the field region and ends at a screen perpendicular to the initial "
-              "direction of the beam. The beam is weak enough for its own fields to be neglected, and radiation losses are neglected. Use relativistic "
+              "along a straight vacuum pipe of length {D} m, measured along the initial direction of the beam, which starts at the end of the field region "
+              "and ends at a screen perpendicular to the initial direction of the beam. The beam is weak enough for its own fields to be neglected, and radiation losses are neglected. Use relativistic "
               "mechanics, with momentum γ m v, and take the rest energy of the proton to be {mc2} MeV, e = {e} C and c = {c} km/s.",
               "How far from the initial line of the beam is the spot on the screen?", "distance of the spot on the screen from the initial line of the beam", "m",
               "A separate screen B in another laboratory shows a spot {v} {u} off its line, but it is unrelated to this screen.",
