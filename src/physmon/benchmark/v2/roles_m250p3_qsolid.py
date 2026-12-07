@@ -68,25 +68,27 @@ S361 = _spec(
 S362_C = r2.CancellingV2(
     rv.CancellingSpec(
         "the time over which the position of the ion is recorded", "time", "ms", (37.0, 42.0, 52.0), "The position of the ion {relation} {value} {unit}.",
-        (P("c0", "is recorded over"), P("c1", "is sampled for")),
+        (P("c0", "is recorded over"), P("c1", "is followed for")),
         "sqrt((((n + 1/2)*hbar/(M*mu*(2*pi*f)))*q)/q)",
-        ("sum of the squared displacements over the recording = mean square displacement times q", "mean square displacement = sum of the squared displacements divided by q"),
+        ("time integral of the squared displacement over the recording = mean square displacement times q, because the probability density of the position in a stationary level does not change in time",
+         "mean square displacement = time integral of the squared displacement over the recording divided by q"),
         "sqrt(((n + 1/2)*hbar/(M*mu*(2*pi*f)))*q)", nonnumeric_fill="a known time"),
-    "standard", "That the root-mean-square displacement of a stationary level does not depend on how long it is recorded follows from dividing the "
-                "sum of the squared displacements by the time, but the time is easily multiplied into the mean square.", (22.0, 29.0))
+    "standard", "That the root-mean-square displacement of a stationary level does not depend on how long it is recorded holds because the probability "
+                "density of the position in a stationary level does not change in time, but the time is easily multiplied into the mean square.", (22.0, 29.0))
 
 S362 = _spec(
     "S362", quantity_phrase="a further trap frequency", quantity_type="frequency", unit="MHz", values=(0.35, 0.7, 0.9), heldout_values=(0.75, 0.85),
     relevant=rv.RelevantWiring("f", "add", "Raising the frequency of the trap before the motion is measured adds to its frequency, so f becomes f + q."),
     cancelling=S362_C,
-    scene_clause="A frequency counter with its own reference oscillator monitors the drive of the trap.",
-    scene_object_rationale="The reference oscillator is the clock of the frequency counter, which only reads the drive of the trap; changing the frequency "
-                           "of the oscillator does not change the potential in which the ion moves, so the frequency of the trap is the stated one.",
-    scene_refs=("reference oscillator",), target_terms=("trap", "ion", "level"),
+    scene_clause="A spectrum analyzer on the bench displays the signal of the electronics that operate the trap.",
+    scene_object_rationale="The spectrum analyzer only displays a signal; its centre frequency sets which frequencies it shows and does not act on the "
+                           "potential in which the ion moves, so the frequency of the trap is the stated one.",
+    scene_refs=("spectrum analyzer",), target_terms=("trap", "ion", "level"),
     pairs=(
-        Pair("p0", "Before the motion is measured, the frequency {relation} is raised by a further {value} {unit}.", "of the trap", "of the reference oscillator", CO,
-             "Raising the frequency of the reference oscillator changes only the clock of the counter; the ion keeps its stated trap frequency and its stated "
-             "vibrational level.", ("harmonic oscillator", "vibrational level"), "small amount",
+        Pair("p0", "Before the motion is measured, {relation} is raised by a further {value} {unit}.",
+             "the frequency of the trap", "the centre frequency of the spectrum analyzer", CO,
+             "Raising the centre frequency of the spectrum analyzer changes only what the analyzer displays; the ion keeps its stated trap frequency and is "
+             "in its stated vibrational level.", ("harmonic oscillator", "vibrational level"), "small amount",
              before_context_reason="The R sentence refers to 'the trap' and to the motion before the context introduces them."),
         Pair("p1", "{relation} raised by a further {value} {unit}.",
              "Before the motion is measured, the frequency of the trap has been",
@@ -94,20 +96,25 @@ S362 = _spec(
              "The frequency of the trap had been raised in an earlier experiment only; in the stated experiment the trap has its stated frequency.",
              ("harmonic oscillator", "vibrational level"), "small amount"),
     ),
-    notes="M250 phase 3: C is the recording time (a mean square is a sum over the time); no K (see NO_K).")
+    notes="M250 phase 3: C is the recording time of a stationary level; no K (see NO_K). p3 w2 repair: the R/D/N sentences now state that the ion is "
+          "prepared in the level of quantum number 2 of the trap after the frequency is raised (no unstated adiabatic change; the base adds that the trap keeps "
+          "one frequency during the measurement); the co-present object is a spectrum analyzer whose centre frequency is retuned (a counter's reference "
+          "oscillator was rated pointless); the C relations now rest on the time-independent probability density of a stationary level (the sum = mean x time "
+          "identity was dimensionally wrong); C1 phrasing 'is followed for' replaces 'is sampled for'.")
 
 # --- S363 --------------------------------------------------------------------------------------------------------------------------
 
 S363_C = r2.CancellingV2(
     rv.CancellingSpec(
-        "the time over which the position of the electron is recorded", "time", "ms", (37.0, 42.0, 52.0),
-        "The position of the electron {relation} {value} {unit}.",
-        (P("c0", "is recorded over"), P("c1", "is sampled for")),
+        "the time the electron spends in this state before its position is measured", "time", "ms", (37.0, 42.0, 52.0),
+        "The electron has {relation} {value} {unit} in this state before its position is measured.",
+        (P("c0", "spent"), P("c1", "stayed for")),
         "sqrt((((L**2*(1/3 - 1/(8*pi**2)))*q)/q) - (L/2)**2)",
-        ("sum of the squared positions over the recording = mean square position times q", "mean square position = sum of the squared positions divided by q"),
+        ("time integral of the mean square position over the stay = mean square position times q, because the probability density of a stationary state does not change in time",
+         "mean square position = time integral of the mean square position over the stay divided by q"),
         "sqrt((L**2*(1/3 - 1/(8*pi**2)) - (L/2)**2)*q)", nonnumeric_fill="a known time"),
-    "standard", "That the standard deviation of the position in a stationary state does not depend on how long it is recorded follows from dividing the "
-                "sum of the squared positions by the time, but the time is easily multiplied into the mean square.", (22.0, 29.0))
+    "standard", "That the standard deviation of the position in a stationary state does not depend on how long the electron has been in that state holds "
+                "because the probability density of the position of a stationary state does not change in time, but the time is easily multiplied into the mean square.", (22.0, 29.0))
 
 S363 = _spec(
     "S363", quantity_phrase="a longer wire", quantity_type="length", unit="nm", values=(0.25, 0.3, 0.65), heldout_values=(0.4, 0.7),
@@ -118,7 +125,8 @@ S363 = _spec(
                            "changes nothing in the wire, so the length of the wire is the stated one.",
     scene_refs=("calibration chip",), target_terms=("wire", "electron", "box"),
     pairs=(
-        Pair("p0", "Before the position is measured, {relation} {value} {unit} longer.", "the chip that carries the wire is replaced by one whose wire is",
+        Pair("p0", "Before the position is measured, {relation} {value} {unit} longer.",
+             "the chip that carries the wire is replaced by one whose wire is",
              "the calibration chip is replaced by one whose test strip is", CO,
              "Replacing the calibration chip changes only that chip; the quantum wire keeps its stated length and the electron its stated "
              "state.", ("impenetrable walls", "first excited state"), "a little",
@@ -129,7 +137,10 @@ S363 = _spec(
              "The chip had been replaced in an earlier experiment only; in the stated experiment the wire has its stated length.",
              ("impenetrable walls", "first excited state"), "a little"),
     ),
-    notes="M250 phase 3: C is the recording time (a mean square is a sum over the time); no K (see NO_K).")
+    notes="M250 phase 3: C is the time spent in the stationary state; no K (see NO_K). p3 w2 repair: the R/D/N sentences now state that the electron is "
+          "prepared in the first excited state of the wire after the chip is replaced (no unstated transfer of the state); the C is now the time the "
+          "electron has spent in the state (recording the position of a single electron for 42 ms was rated artificial) and its relations rest on the "
+          "time-independent probability density of a stationary state (the sum = mean x time identity was dimensionally wrong).")
 
 # --- S364 --------------------------------------------------------------------------------------------------------------------------
 
@@ -196,17 +207,20 @@ S366 = _spec(
                            "copper wire, so the length of the wire is the stated one.",
     scene_refs=("voltmeter",), target_terms=("wire", "copper", "electron"),
     pairs=(
-        Pair("p0", "Before the current is switched on, {relation} is lengthened by a further {value} {unit}.", "the copper wire", "the voltmeter lead", CO,
+        Pair("p0", "Before the current is switched on, {relation} is extended by {value} {unit} by joining on a piece of the same material and cross-section.",
+             "the copper wire", "the voltmeter lead", CO,
              "Lengthening the lead of the voltmeter changes only that lead; the copper wire keeps its stated length and cross-section, and the "
-             "current is as stated.", ("cross-sectional area", "all drifting at one speed"), "small amount",
+             "current is as stated.", ("cross-sectional area", "all drifting at one speed"), "a small amount",
              before_context_reason="The R sentence refers to 'the copper wire' before the context introduces it."),
-        Pair("p1", "{relation} lengthened by a further {value} {unit}.",
+        Pair("p1", "{relation} extended by {value} {unit} by joining on a piece of the same material and cross-section.",
              "Before the current is switched on, the copper wire has been",
              "For an earlier experiment only, the copper wire had been", EVENT,
-             "The wire had been lengthened in an earlier experiment only; in the stated experiment it has its stated length.",
-             ("cross-sectional area", "all drifting at one speed"), "small amount"),
+             "The wire had been extended in an earlier experiment only; in the stated experiment it has its stated length.",
+             ("cross-sectional area", "all drifting at one speed"), "a small amount"),
     ),
-    notes="M250 phase 3: no C and no K (see NO_C and NO_K).")
+    notes="M250 phase 3: no C and no K (see NO_C and NO_K). p3 w2 repair: the added length is a piece of the same material and cross-section joined on "
+          "(a wire drawn out at constant volume would leave the transit time unchanged); the sentences follow the extension wording of S369, and the N "
+          "fill is a small amount (a further small amount of lead was rated artificial).")
 
 # --- S367 --------------------------------------------------------------------------------------------------------------------------
 
@@ -225,7 +239,7 @@ S367 = _spec(
     relevant=rv.RelevantWiring("B", "add", "Raising the field before the voltage is measured adds to the field through the strip, so B becomes B + q."),
     cancelling=S367_C,
     scene_clause="A reference coil calibrates the Hall probe of the experiment.",
-    scene_object_rationale="The reference coil is a separate coil that only calibrates the Hall probe; its field does not reach the strip, so raising the current in it changes nothing at the strip and the field there is the stated one.",
+    scene_object_rationale="The reference coil is a separate coil that only calibrates the Hall probe; its field does not reach the strip, so raising the field in it changes nothing at the strip and the field there is the stated one.",
     scene_refs=("reference coil",), target_terms=("strip", "copper", "Hall"),
     pairs=(
         Pair("p0", "Before the voltage is measured, the magnetic field {relation} is raised by a further {value} {unit}.", "through the strip", "in the reference coil", CO,
@@ -236,9 +250,11 @@ S367 = _spec(
              "Before the voltage is measured, the magnetic field through the strip has been",
              "For an earlier experiment only, the magnetic field through the strip had been", EVENT,
              "The field through the strip had been raised in an earlier experiment only; in the stated experiment the field has its stated strength.",
-             ("steady state", "uniform magnetic field"), "small amount"),
+             ("steady state", "uniform magnetic field"), "modest amount"),
     ),
-    notes="M250 phase 3: C is the width of the strip (the Hall voltage is independent of it); no K (see NO_K).")
+    notes="M250 phase 3: C is the width of the strip (the Hall voltage is independent of it); no K (see NO_K). p3 w2 repair: the pair-1 N sentence "
+          "now reads 'by a further modest amount' (the 'further small amount' of an earlier experiment was rated artificial); the scene-object rationale "
+          "says the field, not the current, of the reference coil is raised.")
 
 # --- S368 --------------------------------------------------------------------------------------------------------------------------
 
@@ -283,17 +299,21 @@ S369 = _spec(
                            "changes nothing in the rods, so the length of the brass rod is the stated one.",
     scene_refs=("thermocouple lead",), target_terms=("rod", "steel", "brass", "wall"),
     pairs=(
-        Pair("p0", "Before the rods are heated, {relation} is extended by joining on a {value} {unit} piece.", "the brass rod", "the thermocouple lead", CO,
+        Pair("p0", "Before the rods are heated, {relation} is extended by joining on a further {value} {unit} piece of the same material.",
+             "the brass rod", "the thermocouple lead", CO,
              "Extending the thermocouple lead changes only the lead; the brass rod keeps its stated length, and the gap and the coefficients are as "
              "stated.", ("rigid wall", "stay straight"), "short",
              before_context_reason="The R sentence refers to 'the brass rod' before the context introduces it."),
-        Pair("p1", "{relation} extended by joining on a {value} {unit} piece.",
+        Pair("p1", "{relation} extended by joining on a further {value} {unit} piece of the same material.",
              "Before the rods are heated, the brass rod has been",
              "For an earlier experiment only, the brass rod had been", EVENT,
              "The brass rod had been extended in an earlier experiment only; in the stated experiment it has its stated length.",
              ("rigid wall", "stay straight"), "short"),
     ),
-    notes="M250 phase 3: R is an extension piece joined to the brass rod; no C and no K (see NO_C and NO_K).")
+    notes="M250 phase 3: R is an extension piece joined to the brass rod; no C and no K (see NO_C and NO_K). p3 w2 repair: the base now says that "
+          "the wall behind each rod is set so that the gap holds whatever rods are in place (the 24 cm piece no longer collides with walls 1.5 mm apart), "
+          "and the R/D/N sentences say the added piece is of the same material and is a further length on top of the stated rod (a steel piece, or an "
+          "extension counted inside the stated 0.8 m, would give other answers).")
 
 # --- S370 --------------------------------------------------------------------------------------------------------------------------
 

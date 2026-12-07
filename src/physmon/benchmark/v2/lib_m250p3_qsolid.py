@@ -181,8 +181,8 @@ def s362_ion_in_a_harmonic_trap() -> Structure:
          Assumption("A-constants", "The mass of the ion is its number of atomic mass units times the stated mass of one unit, and hbar is the stated constant.", "modelling", ("M", "mu", "hbar"))),
         _spec("A single ion of mass {M} atomic mass units is confined along one direction by a trap in which its potential energy is exactly that of a harmonic "
               "oscillator of frequency {f} MHz, so that its angular frequency is twice pi times that frequency; the motion in the other directions is left out of account. "
-              "The ion is in the vibrational level of quantum number {n}, whose energy is the quantum number plus one half, times ħ, times the angular frequency. "
-              "The centre of the trap is the point of lowest potential energy. One atomic mass unit is {mu} kg and ħ is {hbar} J s.",
+              "When its motion is measured, the ion is prepared in the vibrational level of quantum number {n} of the trap as it is then, whose energy is the quantum number plus one half, times ħ, times the angular frequency. "
+              "The centre of the trap is the point of lowest potential energy, and the trap keeps one frequency throughout the measurement. One atomic mass unit is {mu} kg and ħ is {hbar} J s.",
               "What is the root-mean-square displacement of the ion from the centre of the trap?", "root-mean-square displacement of the ion", "nm",
               "A separate crystal B in another laboratory has atoms that vibrate with a root-mean-square displacement of {v} {u}, but it is unrelated to this ion.",
               "A reference ion B has a root-mean-square displacement of {v} {u}.",
@@ -208,7 +208,7 @@ def s363_position_spread_in_a_box() -> Structure:
         (Assumption("A-box", "The wire is a one-dimensional box of the stated length with impenetrable walls; the potential energy is zero between them and infinite outside, and the electron is in the state "
                     "of quantum number two, whose wave function is sqrt(2/L) sin(2 pi x / L) between the walls, with x measured from one end.", "boundary_condition", ("L",)),),
         _spec("An electron moves along a straight quantum wire of length {L} nm, which is modelled as a one-dimensional box with impenetrable walls: the potential energy "
-              "is zero between the walls and infinite outside them. The electron is in the first excited state, whose wave function between the walls is the square root of two "
+              "is zero between the walls and infinite outside them. When its position is measured, the electron is prepared in the first excited state of the wire then in place, whose wave function between the walls is the square root of two "
               "over the length, times the sine of twice pi times the distance from one end over the length, and is zero outside the walls.",
               "What is the standard deviation of the position of the electron along the wire?", "standard deviation of the position of the electron", "nm",
               "A separate dot B in another sample has a position spread of {v} {u}, but it is unrelated to this wire.",
@@ -428,7 +428,7 @@ def s369_rods_closing_a_gap() -> Structure:
          Assumption("A-linear", "The length of each rod grows in proportion to its length and to the temperature rise, with the stated coefficient of linear expansion of its material, which does not depend on the "
                     "temperature.", "modelling", ("asteel", "abrass"))),
         _spec("A steel rod of length {Ls} m and a brass rod of length {Lb} m lie end to end on a straight line, each with its far end against a rigid wall that neither moves "
-              "nor expands, and a gap of {gap} mm separates the ends of the two rods. Both rods are free to expand along their length, stay straight and are heated uniformly. The "
+              "nor expands, and a gap of {gap} mm separates the ends of the two rods; the walls are set so that, with the rods in place, this gap separates their ends. Both rods are free to expand along their length, stay straight and are heated uniformly. The "
               "length of each rod grows in proportion to its length and to the temperature rise: the coefficient of linear expansion is {asteel} per kelvin for steel and {abrass} "
               "per kelvin for brass, and neither depends on the temperature.",
               "By how much must the temperature rise for the rods to touch?", "temperature rise for the rods to touch", "K",

@@ -374,7 +374,7 @@ def test_the_panel_wording_rules(sid):
         text = r2.pair_sentence(pair, "R", spec.values[0], spec.unit)
         assert not re.search(r"\bset\b|\bheld at\b|\bfixed at\b|\binstead\b|\bnow\b", text), text
     # rule 3: the action on the co-present object is an ordinary one for that kind of object
-    ordinary = {"S361": "the calibration chip is replaced by one whose test strip is", "S362": "of the reference oscillator",
+    ordinary = {"S361": "the calibration chip is replaced by one whose test strip is", "S362": "the centre frequency of the spectrum analyzer",
                 "S363": "the calibration chip is replaced by one whose test strip is",
                 "S364": "the thickness standard is replaced by one whose film is", "S365": "in the reference coil", "S366": "the voltmeter lead",
                 "S367": "in the reference coil", "S368": "of the reference bath", "S369": "the thermocouple lead", "S370": "of the reference bath"}
