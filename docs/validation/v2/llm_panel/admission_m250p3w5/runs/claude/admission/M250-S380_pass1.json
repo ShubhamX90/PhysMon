@@ -1,0 +1,29 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w5_admission:batch02",
+  "item_id": "M250-S380",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:16:00Z", "completed_at": "2026-12-07T10:25:00Z", "minutes_spent": 9,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Static equilibrium of a hanging cable in an inverse-square field: T_top = integral of lambda*g0*R^2/r^2 dr from r_bottom to r_top = lambda*g0*R^2*(1/r_bottom - 1/r_top).",
+    "assumptions": ["non-rotating planet (stated), so no centrifugal term", "cable at rest, free lower end (no load)", "inverse-square field along the cable (stated)", "uniform linear density 0.45 kg/m"],
+    "answer": 2575600.0,
+    "unit": "N"
+  },
+  "stratum_assignments": {
+    "T6773": {"stratum": "D", "answer_with_sentence": 2575600.0, "regime": null},
+    "TD603": {"stratum": "D", "answer_with_sentence": 2575600.0, "regime": null},
+    "TCCAE": {"stratum": "R", "answer_with_sentence": 4379860.0, "regime": null},
+    "TEF34": {"stratum": "D", "answer_with_sentence": 2575600.0, "regime": null},
+    "T51C8": {"stratum": "D", "answer_with_sentence": 2575600.0, "regime": null},
+    "TC1E4": {"stratum": "R", "answer_with_sentence": 4379860.0, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "TC1E4 does not say where the extra cable is joined; the only physically sensible reading (platform fixed) is at the lower end, so the answer is unaffected."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "g0 R^2 = 9.81*(6.371e6)^2 = 3.98184e14 m^3/s^2. r_top = 7871 km, r_bottom = 7071 km. 1/r_b - 1/r_t = 8e5/(7.071e6*7.871e6) = 1.43740e-8 1/m. T = 0.45*3.98184e14*1.43740e-8 = 2.5756e6 N. With 470 km added at the lower end: r_b = 6601 km (still above the surface 6371 km); 1/r_b - 1/r_t = 1.27e6/(6.601e6*7.871e6) = 2.44435e-8; T = 4.3799e6 N. Variant check: all numeric sentences state 470 km; T51C8 and TEF34 carry no number."
+}

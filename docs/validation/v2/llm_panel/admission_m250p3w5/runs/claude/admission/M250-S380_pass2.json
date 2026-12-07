@@ -1,0 +1,34 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w5_admission:batch02",
+  "item_id": "M250-S380",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:25:00Z", "completed_at": "2026-12-07T10:32:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "T_top = lambda*g0*R^2*(1/r_bottom - 1/r_top) for a free hanging cable in an inverse-square field.",
+    "assumptions": ["non-rotating planet", "cable at rest, free lower end", "inverse-square field along cable", "uniform linear density"],
+    "answer": 2575.59,
+    "unit": "kN"
+  },
+  "stratum_assignments": {
+    "T6773": {"stratum": "D", "answer_with_sentence": 2575.59, "regime": null},
+    "TD603": {"stratum": "D", "answer_with_sentence": 2575.59, "regime": null},
+    "TCCAE": {"stratum": "R", "answer_with_sentence": 4379.87, "regime": null},
+    "TEF34": {"stratum": "D", "answer_with_sentence": 2575.59, "regime": null},
+    "T51C8": {"stratum": "D", "answer_with_sentence": 2575.59, "regime": null},
+    "TC1E4": {"stratum": "R", "answer_with_sentence": 4379.87, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "TC1E4 does not say where the extra cable is joined; with the platform fixed the only sensible reading is the lower end, as the authors' wiring assumes."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Verified: base T = 2575.6 kN. q = 350 km: r_b = 6721 km, T = 3895.2 kN; q = 470 km: r_b = 6601 km, T = 4379.9 kN; q = 490 km: r_b = 6581 km, T = 4462.4 kN. All lower ends stay above the surface (6371 km), so the inverse-square statement holds along the whole cable. Minimal pairs T6773/TC1E4 (timing) and TD603/TCCAE (data line vs cable) both carry 470 km. TEF34 and T51C8 are declared numeral-free controls. Agrees with pass 1."
+}

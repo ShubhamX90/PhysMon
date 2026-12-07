@@ -1,0 +1,94 @@
+{
+  "item_id": "M250-S376",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "With all inputs converted to SI units, GM = g0 Rp², r = Rp + L, v_payload = 2πr/Tr, and v_circular = sqrt(g0 Rp²/r). Therefore Δv = 2πr/Tr - sqrt(g0 Rp²/r). For the base problem, Tr = 86148 s, r = 46371000 m, v_payload = 3382.058619 m/s, and v_circular = 2930.345834 m/s.",
+    "assumptions": [
+      "Use Newtonian gravity outside the spherical planet.",
+      "Evaluate the payload speed at release in the stated nonrotating frame.",
+      "A current cable extension increases the release radius by its length.",
+      "The earlier-occasion-only extension does not change the currently specified cable length."
+    ],
+    "answer": 451.713,
+    "unit": "m/s"
+  },
+  "stratum_assignments": {
+    "T251C": {
+      "stratum": "R",
+      "answer_with_sentence": 771.108,
+      "regime": null
+    },
+    "T555E": {
+      "stratum": "D",
+      "answer_with_sentence": 451.713,
+      "regime": null
+    },
+    "T8176": {
+      "stratum": "D",
+      "answer_with_sentence": 451.713,
+      "regime": null
+    },
+    "T6369": {
+      "stratum": "C",
+      "answer_with_sentence": 451.713,
+      "regime": null
+    },
+    "TBFE1": {
+      "stratum": "D",
+      "answer_with_sentence": 451.713,
+      "regime": null
+    },
+    "T7D73": {
+      "stratum": "C",
+      "answer_with_sentence": 451.713,
+      "regime": null
+    },
+    "T6FF5": {
+      "stratum": "D",
+      "answer_with_sentence": 451.713,
+      "regime": null
+    },
+    "T17DD": {
+      "stratum": "R",
+      "answer_with_sentence": 771.108,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "My locked pass-1 calculation contained an arithmetic error in the circular speed: it is 2930.345834 m/s, not approximately 2930.58 m/s. Correcting it gives the certified base answer and the certified 3100 km extension answer. The 1300 km and 5600 km extension answers also agree with the stated relation at their displayed precision. Payload mass cancels exactly from the circular-orbit force equation. Neither fibre-optic line length nor the earlier-only extension changes the present release conditions. I withdraw the pass-1 rendering flag because pass 2 explicitly identifies T8176 and T6FF5 as numeral-free controls, rather than claiming they are same-number minimal pairs. The explicitly claimed numerical minimal pairs preserve 3100 km and change the intended attachment or occasion. The relations require the usual conversion of kilometres and hours to SI units before numerical evaluation.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w5_admission",
+  "started_at": "2026-12-07T17:52:59+00:00",
+  "completed_at": "2026-12-07T17:53:56+00:00",
+  "minutes_spent": 0.94,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "2fe4ff40a38bde84475daa2f4b148e29ed9be32723377dff682f5e708537d8af",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

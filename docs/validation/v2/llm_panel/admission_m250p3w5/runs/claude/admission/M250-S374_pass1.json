@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w5_admission:batch02",
+  "item_id": "M250-S374",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:00:00Z", "completed_at": "2026-12-07T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Newtonian gravity outside a uniform sphere: g(r) = GM/r^2. Platform radius r_p = sqrt(GM/g_p); gravimeter at r = r_p - L.",
+    "assumptions": ["asteroid non-rotating uniform sphere (stated)", "gravimeter at rest relative to asteroid, cable radial", "platform and gravimeter outside asteroid (stated)", "other bodies ignored (stated)"],
+    "answer": 0.05563,
+    "unit": "cm/s^2"
+  },
+  "stratum_assignments": {
+    "TA9D3": {"stratum": "K", "answer_with_sentence": 0.05563, "regime": "Radius matters only if the gravimeter were inside the asteroid (r < R); here r = 4898 m > R = 3150 m."},
+    "TF733": {"stratum": "D", "answer_with_sentence": 0.05563, "regime": null},
+    "TB9B6": {"stratum": "D", "answer_with_sentence": 0.05563, "regime": null},
+    "TF799": {"stratum": "D", "answer_with_sentence": 0.05563, "regime": null},
+    "TAAAD": {"stratum": "R", "answer_with_sentence": 0.06869, "regime": null},
+    "T5B3A": {"stratum": "D", "answer_with_sentence": 0.05563, "regime": null},
+    "T7B5C": {"stratum": "K", "answer_with_sentence": 0.05563, "regime": "Same as TA9D3: r > R so interior field formula not needed."},
+    "T9755": {"stratum": "R", "answer_with_sentence": 0.06869, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The problem calls the craft a 'platform' and then 'the ship' in the aerial sentence; a minor wording inconsistency."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "GM = 6.674e-11*2e14 = 13348 m^3/s^2. g_p = 3.71e-4 m/s^2 gives r_p = sqrt(13348/3.71e-4) = 5998.2 m. Gravimeter at 4898.2 m: g = 13348/4898.2^2 = 5.5634e-4 m/s^2 = 0.05563 cm/s^2. With 490 m more cable (TAAAD, T9755): r = 4408.2 m, g = 6.869e-4 m/s^2 = 0.06869 cm/s^2; still outside R = 3150 m. Variant check: TA9D3/T7B5C both 3150 m; TF733/TB9B6/TAAAD/T9755 all state 490 m. TF799 and T5B3A state no number (an 'extra length'); if they are meant as numeric variants of the 490 m sentences, they are not minimal - to be checked in pass 2. T9755 'has been spliced' is read as the splice still in place when readings are taken."
+}

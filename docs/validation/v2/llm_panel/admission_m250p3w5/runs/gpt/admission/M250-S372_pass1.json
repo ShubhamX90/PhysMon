@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w5_admission",
+  "item_id": "M250-S372",
+  "pass_number": 1,
+  "started_at": "2026-12-07T17:53:56+00:00",
+  "completed_at": "2026-12-07T17:54:52+00:00",
+  "minutes_spent": 0.95,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Let r = 6.971e6 m, mu = 9.81(6.371e6)^2 m^3/s^2, and x = L/2. To first order, the orbital angular speed satisfies omega^2 = mu/r^3. The outer satellite obeys m omega^2(r+x) = m mu/r^2 - 2m mu x/r^3 + T, giving T = 3m mu L/(2r^3).",
+    "assumptions": [
+      "The light tether has negligible mass and its stated length is its taut length, using the standard inextensible-tether idealization.",
+      "The satellites lie at equal distances from the tether centre.",
+      "Terms beyond first order in satellite displacement divided by orbital radius are neglected.",
+      "The phrase 'on an earlier occasion only' excludes the historical extra segment from the present configuration."
+    ],
+    "answer": 0.56421,
+    "unit": "N"
+  },
+  "stratum_assignments": {
+    "TBACC": {
+      "stratum": "D",
+      "answer_with_sentence": 0.56421,
+      "regime": null
+    },
+    "T3D85": {
+      "stratum": "D",
+      "answer_with_sentence": 0.56421,
+      "regime": null
+    },
+    "T7051": {
+      "stratum": "D",
+      "answer_with_sentence": 0.56421,
+      "regime": null
+    },
+    "T7817": {
+      "stratum": "R",
+      "answer_with_sentence": 0.79695,
+      "regime": null
+    },
+    "TC9E0": {
+      "stratum": "D",
+      "answer_with_sentence": 0.56421,
+      "regime": null
+    },
+    "TBBF6": {
+      "stratum": "R",
+      "answer_with_sentence": 0.79695,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TBACC and TC9E0 omit the numerical length and unit, whereas the corresponding variants specify 330 m, violating the required same-number-and-unit construction."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics is well-posed. A current splice increases L from 800 m to 1130 m, multiplying tension by 1130/800 while leaving the tether-centre altitude fixed. Antenna feed-line changes have no physical path to the tension. The historical sentences are read as describing an extra segment present only in the earlier configuration. TBACC versus T7051 and TC9E0 versus T3D85 additionally differ by omission of the specified amount, independently of attachment.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "75b6382d62fddf5302c691786d9e241669ae4da5097cebafad7e73677d95672c",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

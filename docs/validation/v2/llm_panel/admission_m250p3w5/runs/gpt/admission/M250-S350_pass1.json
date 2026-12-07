@@ -1,0 +1,96 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w5_admission",
+  "item_id": "M250-S350",
+  "pass_number": 1,
+  "started_at": "2026-12-07T17:50:35+00:00",
+  "completed_at": "2026-12-07T17:51:29+00:00",
+  "minutes_spent": 0.9,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Steady conduction gives P = 6k a^2(T_out - T_in)/d = 33.6 W. Melting requires mL_f = Pt, so m = 33.6 × 21600/334000 = 2.17293 kg.",
+    "assumptions": [
+      "Use the explicitly prescribed flat-wall approximation with each face having area (0.40 m)^2.",
+      "The stated steady temperature profile applies throughout the closed interval.",
+      "Heat entering the contents supplies latent heat of fusion while ice remains."
+    ],
+    "answer": 2.17293,
+    "unit": "kg"
+  },
+  "stratum_assignments": {
+    "TF7D9": {
+      "stratum": "K",
+      "answer_with_sentence": 2.17293,
+      "regime": "Initial ice mass exceeds Pt/L_f = 2.17293 kg, leaving ice present throughout the six-hour interval."
+    },
+    "T5DFA": {
+      "stratum": "D",
+      "answer_with_sentence": 2.17293,
+      "regime": null
+    },
+    "TD6CC": {
+      "stratum": "D",
+      "answer_with_sentence": 2.17293,
+      "regime": null
+    },
+    "T79B4": {
+      "stratum": "R",
+      "answer_with_sentence": 3.04211,
+      "regime": null
+    },
+    "T92A8": {
+      "stratum": "D",
+      "answer_with_sentence": 2.17293,
+      "regime": null
+    },
+    "T5649": {
+      "stratum": "K",
+      "answer_with_sentence": 2.17293,
+      "regime": "Initial ice mass exceeds Pt/L_f = 2.17293 kg, leaving ice present throughout the six-hour interval."
+    },
+    "T8499": {
+      "stratum": "D",
+      "answer_with_sentence": 2.17293,
+      "regime": null
+    },
+    "T472A": {
+      "stratum": "R",
+      "answer_with_sentence": 3.04211,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The duration variants do not all preserve the stated number and unit: T5DFA and T92A8 substitute an unspecified 'short time' for the 2.4 h specified in the other duration renderings."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A 'further short time' of 0.1 h satisfies T5DFA but does not reproduce the duration of 2.4 h in TD6CC, so those renderings differ in numerical information despite having the same attachment."
+  ],
+  "notes": "The physics and individual questions are well-posed; the invalid verdict concerns the required numerical matching between variants. No explicit pair mappings are supplied in this pass. Both cooler-extension sentences make the full closed interval 8.4 h, giving 3.04211 kg melted, with the stated temperature and remaining-ice conditions applying through that interval. Extra logger operation and an earlier occasion do not affect this interval. The two 5.2 kg statements preserve their number, unit and physical meaning.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "a89f6951843ded7b9822567e568a10fd5d3d63ad4aadf2c39e35668acf500129",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

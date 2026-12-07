@@ -1,0 +1,36 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w5_admission:batch02",
+  "item_id": "M250-S377",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:56:00Z", "completed_at": "2026-12-07T11:04:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "L = m sqrt(G M r) for a circular orbit.",
+    "assumptions": ["point-mass satellite, uniform spherical planet, orbit outside planet", "planet fixed, no drag or other bodies"],
+    "answer": 2.71678e13,
+    "unit": "kg*m^2/s"
+  },
+  "stratum_assignments": {
+    "T0812": {"stratum": "D", "answer_with_sentence": 2.71678e13, "regime": null},
+    "TBD73": {"stratum": "R", "answer_with_sentence": 3.6903e13, "regime": null},
+    "T66F5": {"stratum": "K", "answer_with_sentence": 2.71678e13, "regime": "planet radius < orbit radius"},
+    "T7914": {"stratum": "R", "answer_with_sentence": 3.6903e13, "regime": null},
+    "T50C9": {"stratum": "D", "answer_with_sentence": 2.71678e13, "regime": null},
+    "T99F3": {"stratum": "K", "answer_with_sentence": 2.71678e13, "regime": "planet radius < orbit radius"},
+    "TB52F": {"stratum": "D", "answer_with_sentence": 2.71678e13, "regime": null},
+    "T506F": {"stratum": "D", "answer_with_sentence": 2.71678e13, "regime": null}
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 3,
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "uncertain_fields": [],
+  "defect_flags": ["contradictory_distractor_statement"],
+  "defect_reasons": {"contradictory_distractor_statement": "The base text gives the orbiting satellite a 'total mass' of 1200 kg, but T7914 and TBD73 say 430 kg more was added before it entered orbit, so the orbiting mass is stated both as 1200 kg and (by the authors' wiring m -> m + q) as 1630 kg; a reader taking 'total' literally gets the base answer, not the certified 3.69e13."},
+  "defect_severity": {"contradictory_distractor_statement": "high"},
+  "counterexamples": ["T7914 read with 'total mass 1200 kg' as the mass in orbit: L = 2.717e13 kg m^2/s, not the certified 3.690e13 kg m^2/s."],
+  "notes": "Arithmetic verified: base 2.71678e13; m + q = 1440, 1630, 1780 kg give 3.2601e13, 3.6903e13, 4.0299e13 kg m^2/s, all matching. K regime (planet radius < 12000 km) holds for 3500-4250 km. Minimal pairs T0812/T7914 and T50C9/TBD73 carry the same 430 kg and differ only in timing/attachment. TB52F and T506F are numeral-free controls. The defect is only in the R sentences combined with the word 'total' in the base text; the authors' assumption 'all of its mass, including whatever it carries, moves on the orbit' is not in the problem and does not resolve whether 1200 kg already includes the added payload. Removing 'total' (or saying 1200 kg is the mass before fitting) would fix the item. TBD73 also leaves open whether 'the satellite' includes the docked module. Agrees with pass 1."
+}

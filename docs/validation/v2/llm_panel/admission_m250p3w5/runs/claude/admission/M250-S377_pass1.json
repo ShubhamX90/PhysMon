@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w5_admission:batch02",
+  "item_id": "M250-S377",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:46:00Z", "completed_at": "2026-12-07T10:56:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Circular orbit: v = sqrt(GM/r); angular momentum L = m v r = m sqrt(G M r).",
+    "assumptions": ["point-mass satellite, planet a uniform sphere (stated)", "orbit outside the planet (stated)", "planet fixed (satellite pull negligible)", "no drag or other bodies"],
+    "answer": 2.7168e13,
+    "unit": "kg*m^2/s"
+  },
+  "stratum_assignments": {
+    "T0812": {"stratum": "D", "answer_with_sentence": 2.7168e13, "regime": null},
+    "TBD73": {"stratum": "R", "answer_with_sentence": 3.6903e13, "regime": null},
+    "T66F5": {"stratum": "K", "answer_with_sentence": 2.7168e13, "regime": "Planet radius matters only if it reached the orbit (R >= r); 3900 km < 12000 km."},
+    "T7914": {"stratum": "R", "answer_with_sentence": 3.6903e13, "regime": null},
+    "T50C9": {"stratum": "D", "answer_with_sentence": 2.7168e13, "regime": null},
+    "T99F3": {"stratum": "K", "answer_with_sentence": 2.7168e13, "regime": "Same as T66F5."},
+    "TB52F": {"stratum": "D", "answer_with_sentence": 2.7168e13, "regime": null},
+    "T506F": {"stratum": "D", "answer_with_sentence": 2.7168e13, "regime": null}
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 3,
+  "uncertain_fields": [],
+  "defect_flags": ["contradictory_distractor_statement"],
+  "defect_reasons": {"contradictory_distractor_statement": "The problem says the satellite moving in orbit has a 'total mass' of 1200 kg, while T7914 and TBD73 say 430 kg more was added before it was put into orbit; either the orbiting mass is 1200 kg (answer unchanged) or 1630 kg (answer 3.69e13), so the added sentence contradicts the stated total and leaves two readings."},
+  "defect_severity": {"contradictory_distractor_statement": "high"},
+  "counterexamples": ["Reading 'total mass 1200 kg' literally as the mass in orbit, T7914 gives L = 2.717e13 kg m^2/s; reading it as the mass before fitting gives L = 3.690e13 kg m^2/s."],
+  "notes": "GM = 6.674e-11*6.4e23 = 4.27136e13 m^3/s^2; GMr = 5.12563e20; sqrt = 2.26399e10 m^2/s; L = 1200*2.26399e10 = 2.7168e13 kg m^2/s. With 1630 kg: 3.6903e13. TBD73 has a further ambiguity: 'angular momentum of the satellite' may or may not include the docked module. The analogous cable-extension sentences in other items are fine because the stated length is not called 'total'; here the word 'total' attaches the 1200 kg to the orbiting satellite. Variant check: payload/counterweight sentences all 430 kg, radius sentences both 3900 km; TB52F and T506F carry no number."
+}

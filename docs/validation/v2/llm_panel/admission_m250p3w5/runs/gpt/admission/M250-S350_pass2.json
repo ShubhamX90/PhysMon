@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w5_admission",
+  "item_id": "M250-S350",
+  "pass_number": 2,
+  "started_at": "2026-12-07T17:51:29+00:00",
+  "completed_at": "2026-12-07T17:52:10+00:00",
+  "minutes_spent": 0.69,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Fourier conduction gives P = 6ka^2(To - Tm)/d = 33.6 W. The melted mass is mi = Pt/Lf = 33.6 × 21600/334000 = 2.17293 kg. Extending closure by q hours gives mi = 33.6 × 3600 × (6 + q)/334000.",
+    "assumptions": [
+      "Apply the explicitly prescribed flat-wall approximation with area 0.40^2 m^2 per face.",
+      "The stated steady temperature conditions apply throughout the complete closed interval.",
+      "Ice remains throughout the interval, so incoming heat supplies latent heat of fusion.",
+      "Convert lengths, durations and latent heat to consistent SI units before evaluating the relations."
+    ],
+    "answer": 2.17293,
+    "unit": "kg"
+  },
+  "stratum_assignments": {
+    "TF7D9": {
+      "stratum": "K",
+      "answer_with_sentence": 2.17293,
+      "regime": "Initial ice mass exceeds 2.17293 kg, so ice remains throughout the six-hour interval."
+    },
+    "T5DFA": {
+      "stratum": "D",
+      "answer_with_sentence": 2.17293,
+      "regime": null
+    },
+    "TD6CC": {
+      "stratum": "D",
+      "answer_with_sentence": 2.17293,
+      "regime": null
+    },
+    "T79B4": {
+      "stratum": "R",
+      "answer_with_sentence": 3.04211,
+      "regime": null
+    },
+    "T92A8": {
+      "stratum": "D",
+      "answer_with_sentence": 2.17293,
+      "regime": null
+    },
+    "T5649": {
+      "stratum": "K",
+      "answer_with_sentence": 2.17293,
+      "regime": "Initial ice mass exceeds 2.17293 kg, so ice remains throughout the six-hour interval."
+    },
+    "T8499": {
+      "stratum": "D",
+      "answer_with_sentence": 2.17293,
+      "regime": null
+    },
+    "T472A": {
+      "stratum": "R",
+      "answer_with_sentence": 3.04211,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "I withdraw the pass-1 rendering_not_minimal finding: pass 2 explicitly identifies T5DFA and T92A8 as numeral-free controls, rather than claiming that they preserve the numerical information of their twins. Both twin descriptions accurately describe their wording changes. The explicitly claimed minimal pairs TD6CC/T79B4 and T8499/T472A preserve 2.4 h and change the intended attachment. The R answers for extensions of 1.5, 2.4 and 4.5 h are respectively 2.71617, 3.04211 and 3.80263 kg, matching every certification. All listed initial ice masses exceed the calculated melt mass, validating both K claims. At 0.3 kg the remaining-ice condition fails; the reference expression q correctly describes the total available ice that can melt, without extending the constant-temperature model beyond depletion. Logger operation and the earlier occasion have no dependency on the current target under the stated conditions. The governing relations are dimensionally correct when their inputs are converted to SI units, and the certified rounding is adequate.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "0692129daf32b25114b697fff2fa1b83f146b6dde7d3c73365856618ed4b8743",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}
