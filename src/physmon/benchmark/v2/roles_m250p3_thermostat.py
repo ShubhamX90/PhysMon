@@ -111,16 +111,16 @@ S342 = _spec(
              "the flash rate of the stroboscope", CO,
              "Raising the flash rate of the stroboscope changes nothing in the engine; the engine completes its stated number of cycles in "
              "each second, and the temperatures, the volumes and the gas are as stated.", ("An ideal regenerator", "four reversible steps"),
-             "a modest rate",
+             "a few hertz",
              before_context_reason="The R sentence refers to 'the engine' before the context introduces it."),
         Pair("p1", "{relation} raised further by {value} {unit}.",
              "Before the power is measured, the cycle rate of the engine has been",
              "For an earlier experiment only, the cycle rate of the engine had been", EVENT,
              "The cycle rate of the engine had been raised in an earlier experiment only; in the stated run the engine completes its stated "
-             "number of cycles in each second.", ("An ideal regenerator", "four reversible steps"), "a modest rate"),
+             "number of cycles in each second.", ("An ideal regenerator", "four reversible steps"), "a few hertz"),
     ),
     notes="M250 phase 3: C is the pressure of the atmosphere on the outer face of the piston (the work done against it in the expansion is "
-          "returned in the compression); no K (see NO_K).")
+          "returned in the compression); no K (see NO_K). p3 w2 repair: the numeral-free fill is now 'a few hertz' (the old 'a modest rate' was rated artificial).")
 
 # --- S343 --------------------------------------------------------------------------------------------------------------------------
 
@@ -144,19 +144,19 @@ S343 = _spec(
                            "flask, so the neck is as stated.",
     scene_refs=("thermocouple",), target_terms=("neck", "tube", "flask", "nitrogen"),
     pairs=(
-        Pair("p0", "Before the boil-off is measured, an extra {value} {unit} {relation}.", "of tube with the same steel walls is joined to the neck tube",
-             "of extension wire is joined to the lead of the thermocouple", CO,
+        Pair("p0", "Before the boil-off is measured, an extra {value} {unit} {relation}.", "of tube with the same steel walls is joined to the top end of the neck tube",
+             "of extension wire is joined to the free end of the lead of the thermocouple", CO,
              "Joining extension wire onto the lead of the thermocouple changes nothing in the flask; the neck tube keeps its stated length, "
              "and the temperatures and the conduction are as stated.", ("thin-walled stainless-steel tube", "steady and along the tube only"),
              "length",
              before_context_reason="The R sentence refers to 'the neck tube' before the context introduces it."),
         Pair("p1", "{relation} an extra {value} {unit} of tube with the same steel walls.",
-             "Before the boil-off is measured, the neck tube has been joined to",
-             "For an earlier experiment only, the neck tube had been joined to", EVENT,
+             "Before the boil-off is measured, the top end of the neck tube has been joined to",
+             "For an earlier experiment only, the top end of the neck tube had been joined to", EVENT,
              "The neck tube had been joined to the extra tube in an earlier experiment only; in the stated run the neck consists of the "
              "stated tube alone.", ("thin-walled stainless-steel tube", "steady and along the tube only"), "length"),
     ),
-    notes="M250 phase 3: C is the density of the liquid nitrogen (a volume of liquid boiled and then weighed); no K (see NO_K).")
+    notes="M250 phase 3: C is the density of the liquid nitrogen (a volume of liquid boiled and then weighed); no K (see NO_K). p3 w2 repair: the added tube is joined at the top end and the base text keeps the top end of the tube at the warm temperature, so the two maintained temperatures stay at the ends of the lengthened tube and L becomes L + q.")
 
 # --- S344 --------------------------------------------------------------------------------------------------------------------------
 
@@ -305,7 +305,7 @@ S348_C = r2.CancellingV2(
     (91.0, 94.0))
 
 S348 = _spec(
-    "S348", quantity_phrase="a further height of the cabin", quantity_type="length", unit="m", values=(300.0, 600.0, 900.0),
+    "S348", quantity_phrase="a further height", quantity_type="length", unit="m", values=(300.0, 600.0, 900.0),
     heldout_values=(340.0, 760.0),
     relevant=rv.RelevantWiring("h", "add", "Lifting the cabin before the temperature is read adds to its height above the valley station, so "
                                            "h becomes h + q."),
@@ -318,16 +318,16 @@ S348 = _spec(
         Pair("p0", "Before the temperature is read, {relation} is raised further by {value} {unit}.", "the cabin", "the weather balloon", CO,
              "Raising the weather balloon leaves the cabin at its stated height above the valley station, and the temperature at the "
              "valley station and the state of the atmosphere are as stated.", ("hydrostatic equilibrium", "unsaturated all the way up"),
-             "a modest height",
+             "a few hundred metres",
              before_context_reason="The R sentence refers to 'the cabin' before the context introduces it."),
-        Pair("p1", "{relation} raised further by {value} {unit}.",
+        Pair("p1", "{relation} taken higher by {value} {unit}.",
              "Before the temperature is read, the cabin has been",
              "On an earlier occasion only, the cabin had been", EVENT,
              "The cabin had been raised on an earlier occasion only; in the stated run the cabin hangs at its stated height.",
-             ("hydrostatic equilibrium", "unsaturated all the way up"), "a modest height"),
+             ("hydrostatic equilibrium", "unsaturated all the way up"), "a few hundred metres"),
     ),
     notes="M250 phase 3: C is the air pressure at the valley station (the temperature ratio follows the pressure ratio), K is the height of the "
-          "cloud base (dry adiabat against the slower cooling of saturated air).")
+          "cloud base (dry adiabat against the slower cooling of saturated air). p3 w2 repair: D1/N1 reworded to the cabin being taken higher on an earlier occasion only, with a few hundred metres as the numeral-free fill; the quantity phrase no longer names the cabin because the balloon sentences use it too.")
 
 # --- S349 --------------------------------------------------------------------------------------------------------------------------
 
@@ -389,18 +389,18 @@ S350 = _spec(
                            "so the time for which the cooler is left closed is the stated one.",
     scene_refs=("data logger",), target_terms=("cooler", "ice", "foam"),
     pairs=(
-        Pair("p0", "Before the box is opened, {relation} is left for a further {value} {unit}.", "the cooler", "the data logger", CO,
+        Pair("p0", "Before the box is opened, {relation} for a further {value} {unit}.", "the cooler is left closed", "the data logger is left recording", CO,
              "Leaving the data logger for longer changes nothing in the cooler; the cooler is left closed for its stated time, "
              "and the walls and the temperatures are as stated.",
              ("single layer of foam", "No heat enters the box except through the walls"), "short time",
              before_context_reason="The R sentence refers to 'the cooler' before the context introduces it."),
-        Pair("p1", "{relation} left for a further {value} {unit}.",
+        Pair("p1", "{relation} left closed for a further {value} {unit}.",
              "Before the box is opened, the cooler has been",
              "On an earlier occasion only, the cooler had been", EVENT,
              "The cooler had been left for longer on an earlier occasion only; in the stated run it is left closed for its "
              "stated time.", ("single layer of foam", "No heat enters the box except through the walls"), "short time"),
     ),
-    notes="M250 phase 3: K is the mass of ice with which the box starts (ice exhausted, so that the melted mass is capped); no C (see NO_C).")
+    notes="M250 phase 3: K is the mass of ice with which the box starts (ice exhausted, so that the melted mass is capped); no C (see NO_C). p3 w2 repair: the outer-wall temperature is stated in the base text, the question names the whole closed time, and the closed and recording wording is explicit.")
 
 
 ROLE_SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S341, S342, S343, S344, S345, S346, S347, S348, S349, S350)}

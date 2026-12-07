@@ -254,7 +254,7 @@ def s343_neck_boiloff_mass() -> Structure:
                     "boundary_condition", ("T1", "T2", "Lv", "t"))),
         _spec("A storage flask of liquid nitrogen has a neck made of a thin-walled stainless-steel tube. The tube runs from the warm top of "
               "the flask, at a temperature of {T2} K, down to the surface of the liquid, which is at its boiling point of {T1} K. The tube "
-              "has an outer radius of {ro} cm, an inner radius of {ri} cm and a length of {L} cm. The thermal conductivity of the steel is "
+              "has an outer radius of {ro} cm, an inner radius of {ri} cm and a length of {L} cm. The top end of the tube is kept at the temperature of the warm top and its lower end at the temperature of the liquid. The thermal conductivity of the steel is "
               "{k0} W/(m·K) at {T0} K and is proportional to the absolute temperature. The heat flow down the tube is steady and along "
               "the tube only. All the heat that reaches the liquid through the steel boils it, no heat reaches the liquid in any other way, "
               "and the escaping vapour takes no heat from the tube. The latent heat of vaporisation of nitrogen is {Lv} kJ/kg.",
@@ -518,11 +518,11 @@ def s350_cooler_box_ice_melted() -> Structure:
                     "boundary_condition", ("Tm", "To", "Lf", "t"))),
         _spec("A picnic cooler is a cubic box of outer edge {a} cm whose six walls are a single layer of foam of thickness {d} cm "
               "and thermal conductivity {k} W/(m·K). The box holds ice, water and drinks at the melting point of ice, {Tm} K, so the "
-              "inner face of every wall stays at that temperature for as long as ice remains. The air outside is at {To} K. The walls are "
+              "inner face of every wall stays at that temperature for as long as ice remains. The air outside is at {To} K and the outer face of every wall is at this temperature. The walls are "
               "thin compared with the edge, so each face is a flat wall with the area of a face of the cube, and the heat flow through it is "
               "steady and perpendicular to it. No heat enters the box except through the walls, and ice is still present at the end. The "
               "latent heat of fusion of ice is {Lf} kJ/kg. The box is left closed for {t} h.",
-              "What mass of ice melts in this time?", "mass of ice that melts", "kg",
+              "What total mass of ice melts during the whole time for which the box is left closed?", "mass of ice that melts", "kg",
               "A separate freezer B in another shop melts {v} {u} of ice, but it is unrelated to this box.",
               "A reference box B melts {v} {u} of ice.",
               "A separate lamp B is rated at {v} {u}, but it plays no part in the melting.", "W", equivalent="g"),
