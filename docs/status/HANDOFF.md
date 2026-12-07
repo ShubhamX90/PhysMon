@@ -1,4 +1,4 @@
-# Handoff · 2026-12-07 IST · Claude Opus 5.5 main session (user: Shubham Mishra)
+# Handoff · 2026-12-08 IST · Claude Opus 5.5 main session (user: Shubham Mishra)
 
 Format and rules: `skills/physmon-journaling/SKILL.md`. Overwrite at every checkpoint.
 
@@ -11,15 +11,15 @@ Ready: **236** = 143 in `data/v2/dataset/m250_explore_v4` + 93 phase-3 (S301-S40
 S377 dropped (J15.1-094). Journal J15.1-094.
 
 ## Running now
-Nothing.
+Phase 4 (plan `docs/status/m500_phase4_brief.md`; S401-S680, batches b01-b28, builder `--round p4`): b01 accepted (J15.1-095);
+b02 worker running (one Sonnet worker at a time). Full p3 rebuild `checks/p3_full_4` (systemd unit physmon-p3-full4) running.
 
 ## Next steps, in order
-1. Drop S377 in `roles_m250p3_grav.py` (+ test); rewrite S350 N1, S374 D0, S376 D0; re-judge them with the first new wave.
-2. Write ~264 more structures to 500 (S401 onward): more K, genuine C only (lesson S), domain balance, lessons A-W
-   (`/scratch/pabitra/physmon/new_m250_p3/BRIEF_3_phase3.md`). Same two-judge panel.
-3. Build the M250 dataset (`s198`; drop "mixed" from `P3_BATCHES` or add it), then assign FIRST_USE / CHECK_LATER per A3
-   (script to write: seed 20261207, cluster-level, stratified).
-4. Later: G2 step 3 calibration on FIRST_USE; S281 human adjudication; B5.3 awaits the user.
+1. Check `p3_full_4`: all 96 structures MACHINE_ADMITTED; prompt hashes changed only in S350, S374, S376.
+2. Phase-4 batches one at a time; review each (recompute some golds by hand); commit per batch.
+3. Panel waves of about 30 structures (three batches) + S350/S374/S376 in the first wave; same two-judge recipe as `admission_m250p3w5`.
+4. When all batches are judged: build `m500_v1` (`s198 --round p4`), then assign FIRST_USE / CHECK_LATER per A3 (script to write).
+5. Later: G2 step 3 calibration on FIRST_USE; S281 human adjudication; B5.3 awaits the user.
 
 ## Do not
 * Modify files in `g1_frozen_files_sha256.json` without a dated amendment; committed `data/v2/dataset/*` (incl. m250_explore_v1..v4),
