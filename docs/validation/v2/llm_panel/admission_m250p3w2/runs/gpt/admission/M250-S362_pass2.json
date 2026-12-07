@@ -1,0 +1,106 @@
+{
+  "item_id": "M250-S362",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "For a harmonic-oscillator energy eigenstate, <x^2> = (n + 1/2) hbar/(m omega), with m = M mu and omega = 2 pi f. Thus x_rms = sqrt(<x^2>).",
+    "assumptions": [
+      "The base problem specifies an energy eigenstate with n = 2.",
+      "Root-mean-square displacement means the quantum expectation sqrt(<x^2>).",
+      "The certified answers after a frequency increase additionally require that n = 2 describe the final oscillator state, for example through adiabatic evolution."
+    ],
+    "answer": 22.9563,
+    "unit": "nm"
+  },
+  "stratum_assignments": {
+    "T8B3A": {
+      "stratum": "D",
+      "answer_with_sentence": 22.9563,
+      "regime": null
+    },
+    "TA927": {
+      "stratum": "R",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "T2A68": {
+      "stratum": "C",
+      "answer_with_sentence": 22.9563,
+      "regime": null
+    },
+    "TEC6A": {
+      "stratum": "D",
+      "answer_with_sentence": 22.9563,
+      "regime": null
+    },
+    "T7AC6": {
+      "stratum": "D",
+      "answer_with_sentence": 22.9563,
+      "regime": null
+    },
+    "T6610": {
+      "stratum": "R",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "TC1B1": {
+      "stratum": "D",
+      "answer_with_sentence": 22.9563,
+      "regime": null
+    },
+    "T656A": {
+      "stratum": "C",
+      "answer_with_sentence": 22.9563,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "missing_assumption",
+    "inconsistent_units"
+  ],
+  "defect_reasons": {
+    "missing_assumption": "TA927 and T6610 specify a frequency increase without specifying its evolution or explicitly assigning n = 2 to the final state, so replacing f by f + q while retaining n = 2 does not give a uniquely justified answer.",
+    "inconsistent_units": "For T2A68 and T656A, the claimed sum of squared displacements has dimensions of length squared, whereas mean square displacement multiplied by recording duration q has dimensions of length squared times time; the stated relation requires a time integral instead of a sum."
+  },
+  "defect_severity": {
+    "missing_assumption": "high",
+    "inconsistent_units": "high"
+  },
+  "counterexamples": [
+    "For an adiabatic increase from 1.2 MHz to 1.9 MHz, n remains 2 and the final root-mean-square displacement is 18.2438 nm.",
+    "For an instantaneous increase from 1.2 MHz to 1.9 MHz, the position distribution immediately after the change is unchanged, giving 22.9563 nm. Subsequently <x^2>(t) = <x^2>(0)[cos^2(omega_final t) + (omega_initial/omega_final)^2 sin^2(omega_final t)], so the displacement variance depends on measurement time.",
+    "For N discrete position samples, the expected sum of their squares is N<x^2>, independently of whether their recording duration is expressed as 42 ms or 0.042 s; multiplying <x^2> by the duration cannot represent that sum."
+  ],
+  "notes": "The base governing relations, mass conversion, target unit and base numerical answer are correct. All listed frequency-dependent answers are numerically correct conditional on n = 2 being the final quantum number: increments of 0.35, 0.7 and 0.9 MHz give 20.1988, 18.2438 and 17.3533 nm respectively. The stated assumptions do not supply the missing state-preparation condition. The disconnected classifications and their certified answers hold. For a stationary eigenstate, recording duration cancels from the normalized integral of the expected squared displacement; the cancellation expression itself is correct when interpreted this way, but the supplied sum relation is dimensionally incorrect. Finite measurement records need not equal the expectation exactly. I withdraw the pass-1 rendering_not_minimal flag: pass 2 explicitly identifies T8B3A and TC1B1 as numeral-free controls rather than numerical minimal pairs. The actual minimal_pair_with claims preserve 0.7 MHz and change the intended attachment. No external information was accessed.",
+  "equation_consistent": false,
+  "units_consistent": false,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "started_at": "2026-12-07T05:49:04+00:00",
+  "completed_at": "2026-12-07T05:49:59+00:00",
+  "minutes_spent": 0.92,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "9edc237197b7c9bc285f747627c2c201f6230f0ac545d6b3cedfc95d7fecab1a",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

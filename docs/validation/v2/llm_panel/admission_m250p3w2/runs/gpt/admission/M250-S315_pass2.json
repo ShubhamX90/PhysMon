@@ -1,0 +1,105 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S315",
+  "pass_number": 2,
+  "started_at": "2026-12-07T05:47:03+00:00",
+  "completed_at": "2026-12-07T05:47:59+00:00",
+  "minutes_spent": 0.93,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Balance centrifugal buoyancy against Stokes drag: dr/dt = [2*a^2*(rho_p-rho_l)*omega^2/(9*eta)]*r. Consequently t_min = 9*eta*ln(x2/x1)/[120*a^2*(rho_p-rho_l)*(n*pi/30)^2], with particle radius a in metres and n in rpm. The base travel time is 398.6784 s = 6.64464 min. If the added depth q changes the initial surface radius from 8 cm to (8-q) cm, the times for q = 1.7, 2.6 and 4.2 cm are respectively 9.48114, 11.31146 and 15.4838 min.",
+    "assumptions": [
+      "The viscosity is dynamic viscosity, and the stipulated Stokes drag applies.",
+      "The particle remains immersed and away from the tube wall.",
+      "The initial velocity transient is negligible at the reported precision.",
+      "The authors' topped-up answers require 8 cm to describe the surface before the additional suspension is added."
+    ],
+    "answer": 6.64464,
+    "unit": "min"
+  },
+  "stratum_assignments": {
+    "T2122": {
+      "stratum": "D",
+      "answer_with_sentence": 6.64464,
+      "regime": null
+    },
+    "T4365": {
+      "stratum": "R",
+      "answer_with_sentence": 11.31146,
+      "regime": null
+    },
+    "T81B5": {
+      "stratum": "D",
+      "answer_with_sentence": 6.64464,
+      "regime": null
+    },
+    "T8774": {
+      "stratum": "R",
+      "answer_with_sentence": 11.31146,
+      "regime": null
+    },
+    "T18A5": {
+      "stratum": "D",
+      "answer_with_sentence": 6.64464,
+      "regime": null
+    },
+    "T4F10": {
+      "stratum": "D",
+      "answer_with_sentence": 6.64464,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "inconsistent_units",
+    "insufficient_boundary_condition"
+  ],
+  "defect_reasons": {
+    "inconsistent_units": "The supplied relation t = log(x2/x1)/(S*n^2) omits the rpm-to-angular-speed conversion and the seconds-to-minutes conversion required by the declared input and target units.",
+    "insufficient_boundary_condition": "The tube-top-up renderings do not establish whether the stated 8 cm surface radius applies before or after topping up, allowing materially different travel times."
+  },
+  "defect_severity": {
+    "inconsistent_units": "high",
+    "insufficient_boundary_condition": "high"
+  },
+  "counterexamples": [
+    {
+      "claim": "The listed relations produce the certified base answer using the declared inputs and target unit.",
+      "case": "With particle radius converted to metres, S = 3.2e-8 s; substituting the declared n = 2000 directly gives log(14/8)/(S*n^2) = 4.371998, not 6.64464. Substituting angular speed instead gives 398.6784 seconds, which still requires division by 60."
+    },
+    {
+      "sentences": [
+        "T4365",
+        "T8774"
+      ],
+      "case": "If 8 cm describes the surface after the pre-start top-up, the earlier surface was at 10.6 cm and the travel time is 6.64464 min. If 8 cm describes the surface before topping up, the new surface is at 5.4 cm and the time is 11.31146 min."
+    }
+  ],
+  "notes": "All certified numerical answers agree with the correct centrifugal Stokes calculation under the authors' intended interpretation of the top-up. The D attachments have no stated causal path to the target. The explicitly claimed minimal pairs T4F10/T4365 and T81B5/T8774 retain the same number and unit and change the intended attachment. I withdraw the pass-1 rendering_not_minimal flag because pass 2 explicitly identifies T2122 and T18A5 as numeral-free controls rather than numerical minimal pairs. I elevate the temporal ambiguity from the pass-1 medium wording concern to a high insufficient_boundary_condition defect because the two readings specify different initial surface positions and materially different answers. R assignments above remain conditional on the authors' intended reading. The listed equation would be correct for angular speed in radians per second and time in seconds, but those are not its declared input and target units. No external information was accessed.",
+  "equation_consistent": false,
+  "units_consistent": false,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "e05054f2037fecb0abe6ffc5cfafad8f4e58c442c900f0b3c57674b4325160d9",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

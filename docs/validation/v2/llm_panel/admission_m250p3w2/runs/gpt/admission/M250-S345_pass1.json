@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S345",
+  "pass_number": 1,
+  "started_at": "2026-12-07T05:40:47+00:00",
+  "completed_at": "2026-12-07T05:41:34+00:00",
+  "minutes_spent": 0.78,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The effusive loss rate is dN/dt = -NA<v>/(4V), where <v> = sqrt(8kB*T/(pi*m)). Since p = NkB*T/V at constant temperature, p(t)/p(0) = exp[-A<v>t/(4V)] and t_half = 4V*ln(2)/(A<v>). Using V = 0.002 m^3, A = pi*(0.0001 m)^2 and m = 28u gives <v> = 476.35 m/s.",
+    "assumptions": [
+      "The stated equilibrium Maxwell distribution and one-way effusion model apply throughout the pressure decrease.",
+      "The gas remains at 300 K unless an added sentence specifies warming before opening.",
+      "The standard atomic mass conversion is u = 1.66053906660e-27 kg."
+    ],
+    "answer": 370.55,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "T1253": {
+      "stratum": "D",
+      "answer_with_sentence": 370.55,
+      "regime": null
+    },
+    "T5C65": {
+      "stratum": "D",
+      "answer_with_sentence": 370.55,
+      "regime": null
+    },
+    "T491F": {
+      "stratum": "R",
+      "answer_with_sentence": 335.94,
+      "regime": null
+    },
+    "TE4F8": {
+      "stratum": "R",
+      "answer_with_sentence": 335.94,
+      "regime": null
+    },
+    "T2082": {
+      "stratum": "D",
+      "answer_with_sentence": 370.55,
+      "regime": null
+    },
+    "T3169": {
+      "stratum": "C",
+      "answer_with_sentence": 370.55,
+      "regime": null
+    },
+    "TBA6B": {
+      "stratum": "C",
+      "answer_with_sentence": 370.55,
+      "regime": null
+    },
+    "TA16B": {
+      "stratum": "D",
+      "answer_with_sentence": 370.55,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The temperature-increment variants do not preserve the same number and unit: T1253 and T5C65 specify an unspecified 'few kelvin', whereas the other warming sentences specify 65 K."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and each individually augmented problem are well-posed. Warming the current gas gives T = 365 K and multiplies the half-time by sqrt(300/365). Warming confined to an earlier experiment has no effect on the stated current state; warming the insulated calibration block has no physical path to the target. Starting pressure enters the pressure evolution but cancels from the half-time. The invalid verdict concerns the explicit requirement that temperature variants preserve their numerical increment.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "a4cb8c96e98dccaaf7ff42160ee4ef7f287e868d3ca488f503c1751b8810b0dd",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

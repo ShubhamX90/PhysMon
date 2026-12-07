@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch07",
+  "item_id": "M250-S349",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:34:00Z", "completed_at": "2026-12-07T10:45:00Z", "minutes_spent": 11,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Reverse Brayton cycle, steady-flow energy equation with isentropic relations T2/T1 = T3/T4 = r^((gamma-1)/gamma); P_net = mdot cp [(T2 - T1) - (T3 - T4)]",
+    "assumptions": ["ideal gas, gamma = 7/5 (diatomic, no vibration; stated)", "cp = 1005 J/(kg K) (stated)", "reversible adiabatic compression and expansion (stated)", "no shaft losses, negligible KE/PE (stated)"],
+    "answer": 13308,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "TD11A": {"stratum": "D", "answer_with_sentence": 13308, "regime": null},
+    "T949E": {"stratum": "R", "answer_with_sentence": 23954, "regime": null},
+    "TF527": {"stratum": "C", "answer_with_sentence": 13308, "regime": null},
+    "TA77C": {"stratum": "D", "answer_with_sentence": 13308, "regime": null},
+    "TABEF": {"stratum": "D", "answer_with_sentence": 13308, "regime": null},
+    "T43E0": {"stratum": "C", "answer_with_sentence": 13308, "regime": null},
+    "TD786": {"stratum": "R", "answer_with_sentence": 23954, "regime": null},
+    "T2D9D": {"stratum": "D", "answer_with_sentence": 13308, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "4^(2/7) = 1.48600. T2 = 270 x 1.48600 = 401.22 K; T4 = 300/1.48600 = 201.88 K. Net work per kg = 1005 x [(401.22 - 270) - (300 - 201.88)] = 1005 x 33.104 = 33269 J/kg; x 0.4 kg/s = 13308 W (13.31 kW). With 0.72 kg/s: 23954 W. The inlet density 0.95 kg/m^3 fixes the absolute pressure (about 73.6 kPa with R = 287 J/(kg K)), which is not otherwise stated and cancels because only the pressure ratio enters the isentropic temperature ratios; I label it C (D would also be defensible). cp = 1005 is consistent with 7R/2 for air. Paired sentences share 0.32 kg/s and 0.95 kg/m^3; TD11A and T2D9D carry no number (presumably numeral-free controls)."
+}

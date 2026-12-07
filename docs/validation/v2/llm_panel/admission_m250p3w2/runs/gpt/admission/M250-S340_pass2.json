@@ -1,0 +1,111 @@
+{
+  "item_id": "M250-S340",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "For a constant transverse field, Newton's second law gives a=eE/me, t=ell/v, and theta=atan(eEell/(me v^2)). The base field gives theta=5.02538 degrees. A field increased throughout the traversal by 0.6, 1.7, or 2.4 kV/m gives 5.77442, 7.14236, or 8.00872 degrees, respectively.",
+    "assumptions": [
+      "Newtonian mechanics applies, as explicitly stated.",
+      "The specified field is uniform over the stated length and absent outside it.",
+      "For the certified increased-field answers, the increased field must be established throughout the electrons' traversal; the added sentences do not explicitly ensure this timing."
+    ],
+    "answer": 5.02538,
+    "unit": "deg"
+  },
+  "stratum_assignments": {
+    "T4BF6": {
+      "stratum": "D",
+      "answer_with_sentence": 5.02538,
+      "regime": null
+    },
+    "T637C": {
+      "stratum": "R",
+      "answer_with_sentence": 7.14236,
+      "regime": null
+    },
+    "T35BE": {
+      "stratum": "D",
+      "answer_with_sentence": 5.02538,
+      "regime": null
+    },
+    "T3D09": {
+      "stratum": "D",
+      "answer_with_sentence": 5.02538,
+      "regime": null
+    },
+    "TF100": {
+      "stratum": "K",
+      "answer_with_sentence": 5.02538,
+      "regime": "For separation d, the electrons avoid the plates when d>(eE/me)(ell/v)^2, approximately 0.439675 cm; all listed separations satisfy this."
+    },
+    "TE855": {
+      "stratum": "K",
+      "answer_with_sentence": 5.02538,
+      "regime": "For separation d, the electrons avoid the plates when d>(eE/me)(ell/v)^2, approximately 0.439675 cm; all listed separations satisfy this."
+    },
+    "TEE4A": {
+      "stratum": "D",
+      "answer_with_sentence": 5.02538,
+      "regime": null
+    },
+    "T70B8": {
+      "stratum": "R",
+      "answer_with_sentence": 7.14236,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal",
+    "insufficient_boundary_condition"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T4BF6 and TEE4A omit the number and unit present in their same-quantity twins T3D09 and T35BE, contrary to the review requirement that such variants retain the same number and unit, although the authors explicitly describe these omissions as intentional controls.",
+    "insufficient_boundary_condition": "T637C and T70B8 specify that the field increases before measurement but do not specify that it increases before the measured electrons enter and remains at the increased value throughout their passage."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high",
+    "insufficient_boundary_condition": "high"
+  },
+  "counterexamples": [
+    {
+      "sentence_ids": [
+        "T637C",
+        "T70B8"
+      ],
+      "case": "The measured electrons traverse the plates at 4 kV/m, then the plate field increases by 1.7 kV/m after they exit but before their outgoing direction is measured.",
+      "result": "The sentences' timing condition is satisfied, but the exit angle remains 5.02538 degrees instead of the certified 7.14236 degrees."
+    }
+  ],
+  "notes": "All listed numerical answers agree with the intended steady-field calculation and have adequate precision. The screened, independently supplied calibration cell is disconnected from the beam, and the earlier experiment has no stated persistent effect. Both K predicates are dimensionally correct, every listed spacing satisfies them, and the reference expression outside the regime correctly gives the direction at plate impact. The explicitly named numerical minimal pairs retain 1.7 kV/m. Pass 2 explains that the numeral-free twins are intentional, but this does not satisfy the blanket matching requirement in the review instructions, so the pass-1 rendering flag is retained. An additional issue is identified in pass 2: pass 1 assumed the increased field was established throughout traversal without flagging that this timing is unstated. The R answers recorded above are conditional on that assumption; the base problem remains well-posed.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "started_at": "2026-12-07T06:04:02+00:00",
+  "completed_at": "2026-12-07T06:05:25+00:00",
+  "minutes_spent": 1.38,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "0a6e8918e537a770e7b589eed01145d127e467b683932d6207d2e9bc26e91200",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

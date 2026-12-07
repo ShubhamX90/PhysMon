@@ -1,0 +1,37 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch02",
+  "item_id": "M250-S357",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:08:00Z", "completed_at": "2026-12-07T10:15:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Q = (m_He + m_N - m_O - m_H) c^2; K_cm,before = E m_N/(m_He + m_N); K_cm,after = K_cm,before + Q",
+    "assumptions": ["nitrogen at rest", "non-relativistic", "atomic masses (electrons cancel in Q)"],
+    "answer": 1.1408,
+    "unit": "MeV"
+  },
+  "stratum_assignments": {
+    "T8633": {"stratum": "D", "answer_with_sentence": 1.1408, "regime": null},
+    "TB895": {"stratum": "D", "answer_with_sentence": 1.1408, "regime": null},
+    "TF42C": {"stratum": "R", "answer_with_sentence": 2.54066, "regime": null},
+    "T79B3": {"stratum": "D", "answer_with_sentence": 1.1408, "regime": null},
+    "T61BF": {"stratum": "R", "answer_with_sentence": 2.54066, "regime": null},
+    "T8784": {"stratum": "D", "answer_with_sentence": 1.1408, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "'gives the alpha particle 1.8 MeV of kinetic energy' (TF42C/T61BF) admits a 'sets to 1.8 MeV' reading (answer 0.2076 MeV), though the additive reading claimed by the authors is the more natural one, and 'before the run starts' is slightly odd timing for an in-beam stage."},
+  "defect_severity": {"other": "medium"},
+  "counterexamples": [],
+  "notes": "Verified: Q = -1.19231 MeV; CM fraction m_N/(m_a+m_N) = 0.777703. Certified R answers: E=3.7 -> 2.87750-1.19231 = 1.68519; E=4.8 -> 2.54066; E=5.6 -> 4.35514-1.19231 = 3.16283 MeV, all match. Base 1.1408 matches. All values exceed the ~1.533 MeV lab threshold. Minimal pairs T8633/T61BF and T8784/TF42C both carry 1.8 MeV and differ only in attachment (earlier run vs current run; analyser threshold vs accelerating stage). TB895 and T79B3 are declared numeral-free controls, so the absence of a number is by design, not a minimal-pair defect. Analyser threshold does not affect the CM energy, so D holds. Consistent with pass 1."
+}

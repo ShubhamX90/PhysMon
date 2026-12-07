@@ -1,0 +1,23 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch04",
+  "item_id": "M250-S366",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:41:00Z", "completed_at": "2026-12-07T10:52:00Z", "minutes_spent": 11,
+  "blinding_attestation": true,
+  "own_solution": {"law": "n = rho/m_atom (one electron per atom); I = n e A v_d; t = L/v_d = n e A L / I", "assumptions": ["uniform drift speed (stated)", "one conduction electron per atom (stated)"], "answer": 17003.0, "unit": "s"},
+  "stratum_assignments": {
+    "T50BF": {"stratum": "D", "answer_with_sentence": 17003.0, "regime": null},
+    "TC027": {"stratum": "D", "answer_with_sentence": 17003.0, "regime": null},
+    "TE1BD": {"stratum": "D", "answer_with_sentence": 17003.0, "regime": null},
+    "T1E82": {"stratum": "R", "answer_with_sentence": 37406.6, "regime": null},
+    "TFC77": {"stratum": "D", "answer_with_sentence": 17003.0, "regime": null},
+    "TDE7B": {"stratum": "R", "answer_with_sentence": 37406.6, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "ambiguous", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 3,
+  "uncertain_fields": [], "defect_flags": ["missing_assumption"],
+  "defect_reasons": {"missing_assumption": "For T1E82/TDE7B it is not said how the wire is lengthened: adding wire of the same 2.5 mm^2 section gives 37407 s, but drawing (stretching) the same copper at constant volume shrinks the area so that A*L and hence t stay 17003 s; the base's 'same cross-sectional area all along its length' and constant 10 A favour the first reading."},
+  "defect_severity": {"missing_assumption": "medium"},
+  "counterexamples": ["If the wire is stretched to 11 m at constant volume, A becomes 2.5*5/11 mm^2 and t = n e A L / I is unchanged at 17003 s."],
+  "notes": "n = 8960/(63.55*1.6605e-27) = 8.4909e28 m^-3; v_d = 10/(8.4909e28*1.602e-19*2.5e-6) = 2.9407e-4 m/s; t = 5/v_d = 1.7003e4 s; with L = 11 m, t = 3.7407e4 s. Voltmeter lead and earlier-experiment sentences have no path to the present drift (D). TC027 and TE1BD carry no number."
+}

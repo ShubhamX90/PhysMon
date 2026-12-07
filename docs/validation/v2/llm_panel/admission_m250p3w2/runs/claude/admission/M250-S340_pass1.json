@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch03",
+  "item_id": "M250-S340",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:00:00Z", "completed_at": "2026-12-07T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Newtonian motion in a uniform transverse field: a = eE/m, t = L/v, v_perp = eEL/(mv), tan(theta) = eEL/(m v^2)",
+    "assumptions": ["uniform field confined to the 5 cm length, no fringing", "non-relativistic", "no gravity or other fields", "electrons do not hit plates (stated)"],
+    "answer": 5.025,
+    "unit": "degree"
+  },
+  "stratum_assignments": {
+    "T4BF6": {"stratum": "D", "answer_with_sentence": 5.025, "regime": null},
+    "T637C": {"stratum": "R", "answer_with_sentence": 7.142, "regime": null},
+    "T35BE": {"stratum": "D", "answer_with_sentence": 5.025, "regime": null},
+    "T3D09": {"stratum": "D", "answer_with_sentence": 5.025, "regime": null},
+    "TF100": {"stratum": "K", "answer_with_sentence": 5.025, "regime": "half-gap 9 mm exceeds the transverse displacement eEL^2/(2mv^2) = 2.20 mm, so electrons clear the plates; gap would matter only if below about 4.4 mm"},
+    "TE855": {"stratum": "K", "answer_with_sentence": 5.025, "regime": "same as TF100"},
+    "TEE4A": {"stratum": "D", "answer_with_sentence": 5.025, "regime": null},
+    "T70B8": {"stratum": "R", "answer_with_sentence": 7.142, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["rendering_not_minimal"],
+  "defect_reasons": {"rendering_not_minimal": "T4BF6 and TEE4A say 'a further small amount' whereas their apparent variants T3D09/T35BE/T70B8 state 1.7 kV/m, so the same-quantity variants do not all state the same number."},
+  "defect_severity": {"rendering_not_minimal": "low"},
+  "counterexamples": [],
+  "notes": "tan(theta) = (1.602e-19*4000*0.05)/(9.109e-31*(2e7)^2) = 0.087935; theta = 0.08771 rad = 5.025 deg. With E = 5.7 kV/m: tan = 0.125307, theta = 0.12466 rad = 7.142 deg. Transverse displacement at exit 2.20 mm (3.13 mm at 5.7 kV/m), well within the 9 mm half-gap. The unit of the angle (degrees vs radians) is not specified but either is acceptable. Whether the 'small amount' sentences are meant as variants is unclear from pass 1 alone."
+}

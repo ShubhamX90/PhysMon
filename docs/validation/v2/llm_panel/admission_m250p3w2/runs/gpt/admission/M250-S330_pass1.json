@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S330",
+  "pass_number": 1,
+  "started_at": "2026-12-07T05:49:12+00:00",
+  "completed_at": "2026-12-07T05:50:03+00:00",
+  "minutes_spent": 0.84,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The sonic boom arrives with the Mach cone. Equivalently, minimize t_e + sqrt((x-v*t_e)^2+h^2)/c over emission time t_e. This gives t = x/v + h*sqrt(v^2-c^2)/(v*c). With x=3000 m, h=8000 m, v=620 m/s and c=330 m/s, t=25.3619 s.",
+    "assumptions": [
+      "The listener is stationary at the specified location when the boom arrives, including after completing any added relocation.",
+      "The stated uniform aircraft trajectory extends through the relevant sound-emission time.",
+      "The van's location does not affect sound propagation under the stated acoustic model."
+    ],
+    "answer": 25.3619,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "T11E4": {
+      "stratum": "R",
+      "answer_with_sentence": 31.0071,
+      "regime": null
+    },
+    "T57AE": {
+      "stratum": "D",
+      "answer_with_sentence": 25.3619,
+      "regime": null
+    },
+    "T0A00": {
+      "stratum": "D",
+      "answer_with_sentence": 25.3619,
+      "regime": null
+    },
+    "T6916": {
+      "stratum": "D",
+      "answer_with_sentence": 25.3619,
+      "regime": null
+    },
+    "T8A67": {
+      "stratum": "D",
+      "answer_with_sentence": 25.3619,
+      "regime": null
+    },
+    "T3B3F": {
+      "stratum": "R",
+      "answer_with_sentence": 31.0071,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T57AE and T8A67 replace the specified displacement of 3.5 km with an unspecified 'small amount', so these displacement variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all individual questions have determinate answers. Relocating the listener to 6.5 km ahead of the post adds 3500/620 = 5.64516 s to the arrival time. Moving the van or describing a listener displacement confined to an earlier occasion leaves the current arrival time unchanged. Invalidity concerns the required matching of variant quantities.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "255b28beda79b09d44a140aec05c0c4bcf78c85294e94312283a0cec92f7393d",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

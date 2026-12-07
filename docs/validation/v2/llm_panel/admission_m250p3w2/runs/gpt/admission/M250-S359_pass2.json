@@ -1,0 +1,107 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S359",
+  "pass_number": 2,
+  "started_at": "2026-12-07T06:01:58+00:00",
+  "completed_at": "2026-12-07T06:03:08+00:00",
+  "minutes_spent": 1.16,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Independent exponential attenuation factors multiply: F = 2^[-(6/1.6 + 25/4.9)] = 0.00216406. Adding q cm of steel in the beam gives F(q) = 2^[-((6+q)/1.6 + 25/4.9)]. For q = 2.3, 3.7 and 5.2 cm, the fractions are respectively 0.000798987, 0.000435651 and 0.000227469.",
+    "assumptions": [
+      "The exponential attenuation model and constant half-value layers stated in the problem apply.",
+      "Absorbed and scattered photons are excluded as specified.",
+      "Steel added to the plate increases the steel thickness traversed by the beam.",
+      "Earlier-run additions do not remain in the current run.",
+      "The calibration block and its additions remain outside the beam."
+    ],
+    "answer": 0.00216406,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "TE764": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00216406,
+      "regime": null
+    },
+    "T8365": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00216406,
+      "regime": null
+    },
+    "T6517": {
+      "stratum": "C",
+      "answer_with_sentence": 0.00216406,
+      "regime": null
+    },
+    "T9E53": {
+      "stratum": "C",
+      "answer_with_sentence": 0.00216406,
+      "regime": null
+    },
+    "TA411": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00216406,
+      "regime": null
+    },
+    "T7817": {
+      "stratum": "R",
+      "answer_with_sentence": 0.000435651,
+      "regime": null
+    },
+    "T97AB": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00216406,
+      "regime": null
+    },
+    "T5F48": {
+      "stratum": "R",
+      "answer_with_sentence": 0.000435651,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "natural",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "other"
+  ],
+  "defect_reasons": {
+    "other": "For T6517 and T9E53, the authors incorrectly identify source activity q with incident beam intensity: the physical relations require I_in = alpha*q and I_out = alpha*q*F, where alpha includes emission yield, beam acceptance and the conversion to the chosen intensity measure."
+  },
+  "defect_severity": {
+    "other": "high"
+  },
+  "counterexamples": [
+    {
+      "claim": "For T6517 and T9E53, intensity behind the shield equals source activity times the transmitted fraction.",
+      "case": "A 5100 Bq source emits one gamma photon per decay isotropically, and the incident narrow beam accepts 1% of these photons.",
+      "result": "The incident photon rate is 51 photons/s and the transmitted rate is approximately 0.110367 photons/s. Multiplying activity directly by F instead gives 11.0367 per second. The transmitted fraction remains 0.00216406 because the acceptance factor cancels."
+    }
+  ],
+  "notes": "The base problem is well-posed, all stratum assignments are correct, and every certified numerical fraction agrees with exponential attenuation at the displayed precision. The stated attenuation graph, thickness updates and disconnected attachments are sound. Source activity cancels from the fraction, but the authors' physical intermediate relations omit the conversion between activity and beam intensity; their algebraic cancellation expression nevertheless returns the correct fraction. No additional source information is needed to solve the actual problem. I revise the pass-1 high-severity rendering judgement: pass 2 explicitly identifies T8365 and T97AB as numeral-free controls, rather than claiming that they preserve their twins' number and unit. Their omission is therefore deliberate and is not a false minimal-pair claim. The explicitly claimed numbered pairs preserve 3.7 cm and change the relevant attachment. Pass 1 remains unchanged.",
+  "equation_consistent": false,
+  "units_consistent": false,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "3838a1c254b4a581721d147b2542b9f20270512713a9f111dae6bebc03a45ed5",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

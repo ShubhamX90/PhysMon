@@ -1,0 +1,100 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S343",
+  "pass_number": 1,
+  "started_at": "2026-12-07T05:49:47+00:00",
+  "completed_at": "2026-12-07T05:50:37+00:00",
+  "minutes_spent": 0.84,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Steady Fourier conduction gives Qdot = A/L × integral from 77 K to 293 K of k(T)dT. Here A = π(0.015² − 0.014²) = 9.11062×10⁻⁵ m² and k(T) = 0.05T W/(m·K), giving Qdot = 0.728121 W. The boiled mass is Qdot × 86400 s / (199000 J/kg).",
+    "assumptions": [
+      "The stated endpoint temperatures remain fixed during the 24 h.",
+      "The stated conductivity law applies throughout 77–293 K.",
+      "The specified steady, axial heat flow and absence of other heat transfers apply throughout the measurement."
+    ],
+    "answer": 0.316128763,
+    "unit": "kg"
+  },
+  "stratum_assignments": {
+    "TDB55": {
+      "stratum": "D",
+      "answer_with_sentence": 0.316128763,
+      "regime": null
+    },
+    "T4C2F": {
+      "stratum": "D",
+      "answer_with_sentence": 0.316128763,
+      "regime": null
+    },
+    "TA414": {
+      "stratum": "R",
+      "answer_with_sentence": 0.219533863,
+      "regime": null
+    },
+    "T61E0": {
+      "stratum": "C",
+      "answer_with_sentence": 0.316128763,
+      "regime": null
+    },
+    "TAD20": {
+      "stratum": "R",
+      "answer_with_sentence": 0.219533863,
+      "regime": null
+    },
+    "TF181": {
+      "stratum": "C",
+      "answer_with_sentence": 0.316128763,
+      "regime": null
+    },
+    "T92C2": {
+      "stratum": "D",
+      "answer_with_sentence": 0.316128763,
+      "regime": null
+    },
+    "T7255": {
+      "stratum": "D",
+      "answer_with_sentence": 0.316128763,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "TA414 and TAD20 specify a tube attachment without locating it relative to the maintained temperature boundaries, so they do not establish that the conducting distance between 293 K and 77 K increases to 36 cm.",
+    "rendering_not_minimal": "TDB55 and T92C2 omit the numerical length and unit supplied in their corresponding 11 cm variants, violating the required matching of numbers and units."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "If the extension increases the distance between the maintained 293 K and 77 K endpoints to 36 cm, the boiled mass is 0.219533863 kg.",
+    "If the extension is attached above the original maintained 293 K warm top, the original 25 cm conduction path to the liquid remains and the boiled mass is 0.316128763 kg."
+  ],
+  "notes": "The base problem is well-posed. The answers and R assignments for TA414 and TAD20 assume the extension lies in series between the maintained temperature boundaries; their wording does not uniquely establish that arrangement. Density cancels when writing Q = ρV L_v and m = ρV. The earlier-experiment statements are disconnected from the current measurement. Thermocouple lead extensions do not affect the answer under the stipulated heat-transfer model. Both density sentences specify 810 kg/m³; all explicitly quantified extension sentences specify 11 cm.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "86ebdd83538828c4856b5b231688469373196dca9f0efccf5394b995305697e9",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

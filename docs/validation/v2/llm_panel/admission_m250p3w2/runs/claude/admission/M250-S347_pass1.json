@@ -1,0 +1,32 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch02",
+  "item_id": "M250-S347",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:28:00Z", "completed_at": "2026-12-07T10:38:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Two-level Boltzmann distribution: N_along - N_against = N tanh(Delta E/(2 kB T))",
+    "assumptions": ["non-interacting spins in thermal equilibrium", "only two levels populated", "1 eV = 1.602177e-19 J (not stated)", "answer expressed as amount of substance (mol); in number of ions it is 0.083327 x 6.022e23 = 5.018e22"],
+    "answer": 0.083327,
+    "unit": "mol"
+  },
+  "stratum_assignments": {
+    "TD3C1": {"stratum": "D", "answer_with_sentence": 0.083327, "regime": null},
+    "TFF06": {"stratum": "R", "answer_with_sentence": 0.13142, "regime": null},
+    "T7EEB": {"stratum": "D", "answer_with_sentence": 0.083327, "regime": null},
+    "T9E0B": {"stratum": "D", "answer_with_sentence": 0.083327, "regime": null},
+    "T0312": {"stratum": "D", "answer_with_sentence": 0.083327, "regime": null},
+    "T1A54": {"stratum": "R", "answer_with_sentence": 0.13142, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "natural",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The question 'by what amount' does not state whether the excess is wanted in moles or as a number of ions (Avogadro constant not given), so the unit of the answer is not pinned down."},
+  "defect_severity": {"other": "medium"},
+  "counterexamples": [],
+  "notes": "Delta E = 1.16e-4 eV = 1.85853e-23 J. At 4 K: x = Delta E/(kB T) = 0.336446; tanh(x/2) = 0.166654; excess = 0.5 x 0.166654 = 0.083327 mol. At 2.5 K (lowered by 1.5 K): x = 0.538314; tanh(0.269157) = 0.262841; excess = 0.131420 mol. Using 1 eV = 1.602e-19 J changes the 4th-5th significant figure only. The reference bath is thermally insulated from the crystal, so its temperature is D; the earlier-experiment sentences describe a finished event (D)."
+}

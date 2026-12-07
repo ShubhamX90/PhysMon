@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S334",
+  "pass_number": 1,
+  "started_at": "2026-12-07T05:38:17+00:00",
+  "completed_at": "2026-12-07T05:39:08+00:00",
+  "minutes_spent": 0.85,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Biot–Savart law for each finite straight side: B = 6[mu0 I/(2 pi a)]sin(pi/6), where a = R cos(pi/6). Thus B = mu0 I sqrt(3)/(pi R).",
+    "assumptions": [
+      "The requested answer is the field magnitude; its direction is perpendicular to the loop according to the right-hand rule.",
+      "The stated current applies at measurement, except where an added sentence explicitly changes it.",
+      "The distant reference circuit contributes negligible field at the polygon."
+    ],
+    "answer": 0.00027712,
+    "unit": "T"
+  },
+  "stratum_assignments": {
+    "T6ED0": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00027712,
+      "regime": null
+    },
+    "T0589": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00036857,
+      "regime": null
+    },
+    "T93B5": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00027712,
+      "regime": null
+    },
+    "TDCB3": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00027712,
+      "regime": null
+    },
+    "TF294": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00036857,
+      "regime": null
+    },
+    "T1190": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00027712,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T6ED0 and T1190 specify only a 'small amount', whereas their otherwise corresponding variants TDCB3 and T93B5 specify 6.6 A, violating the required preservation of the number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all six sentence-specific answers are well-posed. The invalid verdict concerns the required numerical matching between variants. Increasing the polygon current gives I = 26.6 A and multiplies its field by 1.33. Changes restricted to an earlier experiment have no remaining effect in the stated steady-current vacuum setting; changes to the distant independent reference circuit are disconnected to the stated approximation.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "6d52bd9b93c6ff49c8b565fd487cdb8ca057554944775a0fa63c563c6e23d9f9",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

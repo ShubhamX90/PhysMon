@@ -1,0 +1,109 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S344",
+  "pass_number": 1,
+  "started_at": "2026-12-07T05:59:21+00:00",
+  "completed_at": "2026-12-07T06:00:20+00:00",
+  "minutes_spent": 0.97,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Energy conservation: Pt = m*c_ice*(273-258) + m*L_f + m*c_water*(T-273). The heater supplies 180000 J; warming and melting the ice requires 109650 J. Thus T = 273 + 70350/1255.8.",
+    "assumptions": [
+      "The quoted specific heat capacities are constant over the temperature intervals.",
+      "The heater supplies its stated constant power throughout the heating interval.",
+      "The stated thermal isolation and uniform temperature apply throughout."
+    ],
+    "answer": 329.0201,
+    "unit": "K"
+  },
+  "stratum_assignments": {
+    "T586A": {
+      "stratum": "D",
+      "answer_with_sentence": 329.0201,
+      "regime": null
+    },
+    "T505E": {
+      "stratum": "R",
+      "answer_with_sentence": 339.0535,
+      "regime": null
+    },
+    "T62D1": {
+      "stratum": "R",
+      "answer_with_sentence": 339.0535,
+      "regime": null
+    },
+    "TBAA4": {
+      "stratum": "D",
+      "answer_with_sentence": 329.0201,
+      "regime": null
+    },
+    "T92EE": {
+      "stratum": "C",
+      "answer_with_sentence": 329.0201,
+      "regime": null
+    },
+    "T5AFF": {
+      "stratum": "D",
+      "answer_with_sentence": 329.0201,
+      "regime": null
+    },
+    "T1895": {
+      "stratum": "K",
+      "answer_with_sentence": 329.0201,
+      "regime": "The final temperature is below 373.5 K, so no boiling transition is reached."
+    },
+    "T781E": {
+      "stratum": "K",
+      "answer_with_sentence": 329.0201,
+      "regime": "The final temperature is below 373.5 K, so no boiling transition is reached."
+    },
+    "T1053": {
+      "stratum": "C",
+      "answer_with_sentence": 329.0201,
+      "regime": null
+    },
+    "T028B": {
+      "stratum": "D",
+      "answer_with_sentence": 329.0201,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal",
+    "other"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The duration variants do not all preserve the same number and unit: T586A and TBAA4 specify only a 'short time', whereas the corresponding quantified variants specify 0.7 min.",
+    "other": "The additional-heating sentences describe what happens before a reading, while the question asks for the temperature at switch-off; explicitly placing switch-off after the extended heating would clarify the intended timing."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high",
+    "other": "medium"
+  },
+  "counterexamples": [
+    "A 'further short time' of 0.2 min satisfies T586A or TBAA4 but does not preserve the 0.7 min specified in their quantified counterparts."
+  ],
+  "notes": "The base thermal problem is well-posed and its final temperature is consistent with complete melting and no boiling. For T505E and T62D1, I interpret the extra 0.7 min as continuous heating before the final switch-off: the additional energy is 12600 J and the total heating time is 642 s. Earlier experiments do not alter the explicitly specified initial state. Logger operating time has no stated thermal connection to the contents. Supply voltage cancels because the heater power is already fixed: I=P/V and Q=VIt=Pt. The voltage pair and boiling-point pair preserve their respective numbers and units; all explicitly quantified duration variants preserve 0.7 min.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "e8806062682c7c2e28b7a927ebd3dc43b8fff42601036aca156e3359acdc1916",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

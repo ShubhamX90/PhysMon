@@ -1,0 +1,96 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S370",
+  "pass_number": 1,
+  "started_at": "2026-12-07T05:53:24+00:00",
+  "completed_at": "2026-12-07T05:54:18+00:00",
+  "minutes_spent": 0.9,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For Einstein oscillators, U = 3nR theta_E/[exp(theta_E/T)-1] plus a temperature-independent zero-point term. Thus C_V,m = 3R(theta_E/T)^2 exp(-theta_E/T)/[1-exp(-theta_E/T)]^2. At T = 300 K and theta_E = 1320 K, C_V,m = 6.08 J/(mol K).",
+    "assumptions": [
+      "The stated Einstein model applies in thermal equilibrium.",
+      "Heat capacity is evaluated at constant volume and at the specimen's temperature after any stated current temperature increase.",
+      "The earlier experiment does not alter the specified Einstein temperature or present equilibrium state."
+    ],
+    "answer": 6.08,
+    "unit": "J/(mol K)"
+  },
+  "stratum_assignments": {
+    "T3422": {
+      "stratum": "D",
+      "answer_with_sentence": 6.08,
+      "regime": null
+    },
+    "T12FB": {
+      "stratum": "R",
+      "answer_with_sentence": 9.49,
+      "regime": null
+    },
+    "T309E": {
+      "stratum": "R",
+      "answer_with_sentence": 9.49,
+      "regime": null
+    },
+    "T0E1E": {
+      "stratum": "C",
+      "answer_with_sentence": 6.08,
+      "regime": null
+    },
+    "TE37C": {
+      "stratum": "C",
+      "answer_with_sentence": 6.08,
+      "regime": null
+    },
+    "TFD6D": {
+      "stratum": "D",
+      "answer_with_sentence": 6.08,
+      "regime": null
+    },
+    "T0B5E": {
+      "stratum": "D",
+      "answer_with_sentence": 6.08,
+      "regime": null
+    },
+    "T5D58": {
+      "stratum": "D",
+      "answer_with_sentence": 6.08,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The temperature-increase variants do not preserve the required numerical quantity: TFD6D and T0B5E specify only a 'small amount', whereas the other temperature-increase sentences specify 70 K."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A 1 K increase satisfies the unspecified 'small amount' wording but does not preserve the 70 K quantity required across variants."
+  ],
+  "notes": "The base physics and each individual rendering are solvable; the invalid verdict concerns the required numerical matching across variants. The two current specimen-temperature increases give T = 370 K. Specimen amount multiplies total heat capacity and cancels upon division by the amount to obtain molar heat capacity. An earlier experiment has no influence on the specified present equilibrium state. The insulated reference bath has no stated physical path that changes the specimen's temperature or intrinsic heat capacity; changing its calibration temperature does not itself imply a thermometer error.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "651eebc9005067acbfa396ddfffc88777d9144bca5e025e5649fe66d13255a41",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch08",
+  "item_id": "M250-S369",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:08:00Z", "completed_at": "2026-12-07T10:15:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Linear thermal expansion; contact when (alpha_s Ls + alpha_b Lb) dT = gap", "assumptions": ["fixed walls", "uniform equal temperature rise", "constant alpha"], "answer": 51.44, "unit": "K"},
+  "stratum_assignments": {
+    "TD740": {"stratum": "D", "answer_with_sentence": 51.44, "regime": null},
+    "T1824": {"stratum": "R", "answer_with_sentence": 44.52, "regime": null},
+    "T60E8": {"stratum": "D", "answer_with_sentence": 51.44, "regime": null},
+    "T6C77": {"stratum": "D", "answer_with_sentence": 51.44, "regime": null},
+    "T17BD": {"stratum": "D", "answer_with_sentence": 51.44, "regime": null},
+    "T9B3F": {"stratum": "R", "answer_with_sentence": 44.52, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "validity": "invalid",
+  "clarity": "ambiguous", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["missing_assumption", "insufficient_boundary_condition"],
+  "defect_reasons": {
+    "missing_assumption": "The R sentences T1824/T9B3F never say the 24 cm piece is brass, yet the wiring Lb -> Lb + q (with brass alpha) requires it; a steel piece would give 46.81 K at q = 24 cm.",
+    "insufficient_boundary_condition": "The base text fixes both far ends against rigid walls with a 1.5 mm gap; adding 24 cm to the brass rod is incompatible with that geometry unless the gap is re-established, and nothing states whether the 0.8 m length and 1.5 mm gap are before or after the extension (51.44 K vs 44.52 K)."
+  },
+  "defect_severity": {"missing_assumption": "high", "insufficient_boundary_condition": "high"},
+  "counterexamples": ["T1824 with a steel piece: 1.5e-3/(1.404e-5+1.512e-5+2.808e-6) = 46.81 K vs certified 44.52 K", "T1824 read as 0.8 m being the length after extension: 51.44 K"],
+  "notes": "Certified numbers verified: base 51.4403 K; q=21,24,29 cm give 45.278, 44.516, 43.301 K under the authors' wiring. The D claims (thermocouple lead, earlier experiment) hold. My pass-1 rendering_not_minimal flag on TD740/T17BD is withdrawn: they are declared numeral-free controls by design, not minimal-pair variants. The remaining defects are in the R sentences' unstated piece material and the geometric conflict with the rigid walls and fixed gap."
+}

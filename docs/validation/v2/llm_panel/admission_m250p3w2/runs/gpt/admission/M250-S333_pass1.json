@@ -1,0 +1,96 @@
+{
+  "item_id": "M250-S333",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Gauss's law gives D = Q/A and E = D/(epsilon_0 epsilon_r). With A = 0.015 m², E = (8e-9)/(8.854e-12 × 4 × 0.015) = 15059.86 V/m. Increasing the charge magnitude to 12.6 nC gives 23718.09 V/m.",
+    "assumptions": [
+      "The field is electrostatic and the stated relative permittivity describes the uniform dielectric.",
+      "An increase in the charge on each plate means an increase in the magnitudes of their equal and opposite charges.",
+      "Changes confined to an earlier experiment do not alter the stated charge in the present experiment."
+    ],
+    "answer": 15059.86,
+    "unit": "V/m"
+  },
+  "stratum_assignments": {
+    "T561B": {
+      "stratum": "C",
+      "answer_with_sentence": 15059.86,
+      "regime": null
+    },
+    "T4725": {
+      "stratum": "R",
+      "answer_with_sentence": 23718.09,
+      "regime": null
+    },
+    "T92BA": {
+      "stratum": "C",
+      "answer_with_sentence": 15059.86,
+      "regime": null
+    },
+    "TBFB6": {
+      "stratum": "D",
+      "answer_with_sentence": 15059.86,
+      "regime": null
+    },
+    "T20CF": {
+      "stratum": "D",
+      "answer_with_sentence": 15059.86,
+      "regime": null
+    },
+    "T3A88": {
+      "stratum": "D",
+      "answer_with_sentence": 15059.86,
+      "regime": null
+    },
+    "T06F2": {
+      "stratum": "D",
+      "answer_with_sentence": 15059.86,
+      "regime": null
+    },
+    "T49D4": {
+      "stratum": "R",
+      "answer_with_sentence": 23718.09,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 1,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TBFB6 and T3A88 specify only a 'small amount', whereas their corresponding numerical variants T06F2 and T20CF specify 4.6 nC, violating the required preservation of the number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A pulse-charge increase of 0.1 nC can satisfy TBFB6 but cannot satisfy T06F2, which specifies 4.6 nC."
+  ],
+  "notes": "The base physics is well-posed. Plate separation cancels because C = epsilon_0 epsilon_r A/d, V = Q/C and E = V/d. The two separation sentences both specify 1.6 mm. All explicitly numerical charge increments specify 4.6 nC, but the two 'small amount' sentences do not preserve that specification. The validity defect concerns the required variant construction; each disconnected sentence still leaves the field uniquely determined.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "started_at": "2026-12-07T05:32:47+00:00",
+  "completed_at": "2026-12-07T05:33:34+00:00",
+  "minutes_spent": 0.77,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "f5fe7ac88136ccf3120c1e20ea4a97a36325f454d6ebf040a952de3df2966e2a",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

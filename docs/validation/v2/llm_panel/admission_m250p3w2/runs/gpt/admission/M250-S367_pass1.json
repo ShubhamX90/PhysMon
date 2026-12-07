@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S367",
+  "pass_number": 1,
+  "started_at": "2026-12-07T06:01:58+00:00",
+  "completed_at": "2026-12-07T06:02:49+00:00",
+  "minutes_spent": 0.84,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Steady transverse force balance gives E_H = v_d B. With I = n e v_d w t and V_H = E_H w, the Hall-voltage magnitude is V_H = IB/(net). The electron density is n = rho/m_atom, where m_atom = 63.55(1.6605e-27) = 1.05524775e-25 kg and rho = 8960 kg/m^3. Thus n = 8.491e28 m^-3 and V_H = 6.17537e-6 V. Raising the strip field to 2.3 T gives 1.01453e-5 V.",
+    "assumptions": [
+      "The requested Hall voltage is its magnitude; the edges are not assigned a polarity.",
+      "The stated single drift speed and steady transverse force balance apply at measurement.",
+      "The reference-coil field is distinct from the specified magnetic field through the strip."
+    ],
+    "answer": 6.17537e-06,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "TEB5B": {
+      "stratum": "R",
+      "answer_with_sentence": 1.01453e-05,
+      "regime": null
+    },
+    "T2BA3": {
+      "stratum": "D",
+      "answer_with_sentence": 6.17537e-06,
+      "regime": null
+    },
+    "T277A": {
+      "stratum": "D",
+      "answer_with_sentence": 6.17537e-06,
+      "regime": null
+    },
+    "T3603": {
+      "stratum": "C",
+      "answer_with_sentence": 6.17537e-06,
+      "regime": null
+    },
+    "T14C1": {
+      "stratum": "C",
+      "answer_with_sentence": 6.17537e-06,
+      "regime": null
+    },
+    "TF8EF": {
+      "stratum": "D",
+      "answer_with_sentence": 6.17537e-06,
+      "regime": null
+    },
+    "TD634": {
+      "stratum": "R",
+      "answer_with_sentence": 1.01453e-05,
+      "regime": null
+    },
+    "TCF72": {
+      "stratum": "D",
+      "answer_with_sentence": 6.17537e-06,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The magnetic-field variants do not all preserve the required number and unit: T277A and TCF72 replace the specified increment of 0.9 T with an unspecified 'small amount'."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and individual numerical answers are well-posed. Width enters both the current relation and the transverse voltage and cancels. Historical changes explicitly restricted to an earlier experiment do not change the present field. Changing the reference-coil field does not change the actual voltage across the strip under the stated strip field; a calibration-dependent instrument reading is not requested. T277A versus TF8EF and TCF72 versus T2BA3 fail the required preservation of the numerical increment and unit. The invalid verdict concerns that variant requirement.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "68f84361eef7e08b068458c2e4d2f78547f40a9394ecac4e6513511eb34fa04f",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

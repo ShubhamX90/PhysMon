@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S314",
+  "pass_number": 1,
+  "started_at": "2026-12-07T05:33:55+00:00",
+  "completed_at": "2026-12-07T05:34:47+00:00",
+  "minutes_spent": 0.87,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Re = rho*v*D/mu = 59880; f = 0.316/Re^(1/4) = 0.0202007; delta_p = f*(L/D)*(rho*v^2/2). With L = 40 m, delta_p = 11612.3 Pa, approximately 12 kPa at two significant figures.",
+    "assumptions": [
+      "Use the explicitly supplied friction-factor correlation and pressure-drop relation.",
+      "Moving the downstream tapping further along increases the tapping separation from 40 m to 57 m while the stated flow conditions continue to apply.",
+      "Statements restricted to an earlier experiment do not modify the current configuration."
+    ],
+    "answer": 11612.3,
+    "unit": "Pa"
+  },
+  "stratum_assignments": {
+    "T255C": {
+      "stratum": "D",
+      "answer_with_sentence": 11612.3,
+      "regime": null
+    },
+    "TC8D5": {
+      "stratum": "D",
+      "answer_with_sentence": 11612.3,
+      "regime": null
+    },
+    "TFB2B": {
+      "stratum": "C",
+      "answer_with_sentence": 11612.3,
+      "regime": null
+    },
+    "TE188": {
+      "stratum": "D",
+      "answer_with_sentence": 11612.3,
+      "regime": null
+    },
+    "T5154": {
+      "stratum": "R",
+      "answer_with_sentence": 16547.6,
+      "regime": null
+    },
+    "TD6A0": {
+      "stratum": "C",
+      "answer_with_sentence": 11612.3,
+      "regime": null
+    },
+    "T431C": {
+      "stratum": "D",
+      "answer_with_sentence": 11612.3,
+      "regime": null
+    },
+    "T91A0": {
+      "stratum": "R",
+      "answer_with_sentence": 16547.6,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TE188 and T431C replace the numerical displacement '17 m' used in the other displacement variants with 'a modest distance', violating the required preservation of the number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all numerical displacement renderings are well-posed. Invalidity concerns the required matching of displacement variants. Logger movement has no physical path to the pipe pressure drop. Earlier-experiment changes do not affect the present tapping separation. The downstream pressure is an additive pressure datum: p_upstream = p_downstream + delta_p, so its value cancels from the requested difference. No external information was consulted.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "9960e079ce5c0131411b4a5ff9563908c31c2a36cc7815d14df8f1d7e564bd89",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

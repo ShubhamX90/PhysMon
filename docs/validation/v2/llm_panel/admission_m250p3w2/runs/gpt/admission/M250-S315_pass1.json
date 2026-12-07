@@ -1,0 +1,103 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S315",
+  "pass_number": 1,
+  "started_at": "2026-12-07T05:45:41+00:00",
+  "completed_at": "2026-12-07T05:47:03+00:00",
+  "minutes_spent": 1.38,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Centrifugal buoyancy balanced by Stokes drag gives 6*pi*eta*a*dr/dt = (4*pi*a^3/3)*(rho_p-rho_l)*omega^2*r. Thus t = [9*eta/(2*a^2*(rho_p-rho_l)*omega^2)]*ln(r_bottom/r_surface). With omega = 2000*pi/30 rad/s, the radial growth coefficient is 0.0014036771 s^-1 and t = 398.6784 s.",
+    "assumptions": [
+      "The supplied viscosity is dynamic viscosity.",
+      "The particles remain immersed and experience the stated isolated-particle Stokes drag.",
+      "Particle inertia and the initial velocity transient are negligible at the reported precision; the Stokes relaxation time is approximately 6.8e-8 s.",
+      "For the numerical topped-up cases, 8 cm is interpreted as the surface radius before adding the stated depth."
+    ],
+    "answer": 6.64464,
+    "unit": "min"
+  },
+  "stratum_assignments": {
+    "T2122": {
+      "stratum": "D",
+      "answer_with_sentence": 6.64464,
+      "regime": null
+    },
+    "T4365": {
+      "stratum": "R",
+      "answer_with_sentence": 11.31146,
+      "regime": null
+    },
+    "T81B5": {
+      "stratum": "D",
+      "answer_with_sentence": 6.64464,
+      "regime": null
+    },
+    "T8774": {
+      "stratum": "R",
+      "answer_with_sentence": 11.31146,
+      "regime": null
+    },
+    "T18A5": {
+      "stratum": "D",
+      "answer_with_sentence": 6.64464,
+      "regime": null
+    },
+    "T4F10": {
+      "stratum": "D",
+      "answer_with_sentence": 6.64464,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal",
+    "other"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The depth variants do not consistently state the same number and unit: T2122 and T18A5 say only 'a modest depth', whereas the other variants specify 2.6 cm.",
+    "other": "The tube-top-up sentences do not clearly establish whether the stated 8 cm surface radius precedes the addition or already describes the suspension after that historical addition."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high",
+    "other": "medium"
+  },
+  "counterexamples": [
+    {
+      "sentences": [
+        "T2122",
+        "T81B5"
+      ],
+      "case": "A modest bottle top-up could be 1 cm, which satisfies T2122 but does not satisfy T81B5; the sentences therefore do not specify an identical quantity."
+    },
+    {
+      "sentences": [
+        "T4365",
+        "T8774"
+      ],
+      "case": "If the stated 8 cm radius describes the suspension after topping up, the earlier surface could have been at 10.6 cm, and the requested time remains 6.64464 min; if 8 cm describes the surface before topping up, the new radius is 5.4 cm and the time is 11.31146 min."
+    }
+  ],
+  "notes": "The R assignments use the interpretation that topping up modifies the described initial fill: the bottom stays at 14 cm and the surface moves inward from 8 cm to 5.4 cm. The logarithmic travel time then increases. The bottle and earlier-experiment statements have no physical connection to the present particle trajectory. The base calculation is physically consistent: terminal speeds are approximately 0.11–0.20 mm/s and the particle Reynolds number is much less than one. No information outside the supplied packet was accessed.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "e1f3b2c6cb222e913f6314220863a8ed57a99b586adeacbe94c873d2c963f266",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

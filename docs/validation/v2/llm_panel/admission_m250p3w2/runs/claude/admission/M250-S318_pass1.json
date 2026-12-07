@@ -1,0 +1,28 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch01",
+  "item_id": "M250-S318",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:00:00Z", "completed_at": "2026-12-07T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Continuity Q = A v and Bernoulli for horizontal steady incompressible inviscid flow: p2 = p1 - (rho/2)(v2^2 - v1^2)",
+    "assumptions": ["steady, incompressible, frictionless flow", "uniform speed across each section", "horizontal pipe", "p1 held at 300 kPa by regulator", "no pump between sections", "water stays liquid"],
+    "answer": 255.66,
+    "unit": "kPa"
+  },
+  "stratum_assignments": {
+    "TD0D1": {"stratum": "R", "answer_with_sentence": 194.62, "regime": null},
+    "T4EBE": {"stratum": "D", "answer_with_sentence": 255.66, "regime": null},
+    "TBF85": {"stratum": "D", "answer_with_sentence": 255.66, "regime": null},
+    "TF60D": {"stratum": "K", "answer_with_sentence": 255.66, "regime": "Vapour pressure matters only if the throat pressure would fall to or below it (cavitation); 255.66 kPa >> 2.3 kPa"},
+    "TD540": {"stratum": "R", "answer_with_sentence": 194.62, "regime": null},
+    "TCC5E": {"stratum": "K", "answer_with_sentence": 255.66, "regime": "Vapour pressure matters only if the throat pressure would fall to or below it (cavitation); 255.66 kPa >> 2.3 kPa"},
+    "TEA0A": {"stratum": "D", "answer_with_sentence": 255.66, "regime": null},
+    "TF171": {"stratum": "D", "answer_with_sentence": 255.66, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "v1 = 0.012/(pi*0.05^2) = 1.5279 m/s, v2 = 9.5493 m/s; dp = 499*(91.189-2.334) = 44338 Pa; p2 = 255.66 kPa. With Q = 18.5 L/s, dp scales by (18.5/12)^2 = 2.3767 to 105381 Pa, p2 = 194.62 kPa (still far above 2.3 kPa, regulator keeps p1 = 300 kPa; booster understood as upstream per the base statement). Variants: TD0D1/TD540 differ only in tense (both 6.5 L/s, both R). T4EBE (6.5 L/s) and TBF85 ('a small amount') do not state the same number; likewise TF171 (6.5 L/s) vs TEA0A ('small amount'). TF60D/TCC5E state the same value 2.3 kPa. The 'small amount' sentences give no number, so if they are meant as minimal pairs of the 6.5 L/s sentences they are not exact variants; I will check the claimed pairings in pass 2."
+}

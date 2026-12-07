@@ -1,0 +1,93 @@
+{
+  "item_id": "M250-S345",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "For effusion, dN/dt = -NA<v>/(4V), with <v> = sqrt(8kB*T/(pi*m)). At constant temperature, pressure is proportional to N, so t_half = 4V*ln(2)/(A<v>), where A = pi*d^2/4. Convert the resulting seconds to minutes.",
+    "assumptions": [
+      "The stated ideal-gas, equilibrium Maxwell-distribution and effusion assumptions hold throughout.",
+      "Temperature is constant during leakage; current-run warming changes that temperature to 300 K plus the specified increment.",
+      "Use u = 1.66053906660e-27 kg."
+    ],
+    "answer": 6.17576,
+    "unit": "min"
+  },
+  "stratum_assignments": {
+    "T1253": {
+      "stratum": "D",
+      "answer_with_sentence": 6.17576,
+      "regime": null
+    },
+    "T5C65": {
+      "stratum": "D",
+      "answer_with_sentence": 6.17576,
+      "regime": null
+    },
+    "T491F": {
+      "stratum": "R",
+      "answer_with_sentence": 5.59892,
+      "regime": null
+    },
+    "TE4F8": {
+      "stratum": "R",
+      "answer_with_sentence": 5.59892,
+      "regime": null
+    },
+    "T2082": {
+      "stratum": "D",
+      "answer_with_sentence": 6.17576,
+      "regime": null
+    },
+    "T3169": {
+      "stratum": "C",
+      "answer_with_sentence": 6.17576,
+      "regime": null
+    },
+    "TBA6B": {
+      "stratum": "C",
+      "answer_with_sentence": 6.17576,
+      "regime": null
+    },
+    "TA16B": {
+      "stratum": "D",
+      "answer_with_sentence": 6.17576,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "I withdraw the pass-1 minimal-pair defect: pass 2 explicitly identifies T1253 and T5C65 as intentional numeral-free controls, rather than numbered minimal pairs. Both claimed numbered minimal pairs preserve the increment and unit, changing its attachment. All stratum assignments agree with pass 1. The supplied target unit is minutes, explaining the conversion from my pass-1 answer in seconds. Current-run warming gives t_half(q) = 6.17576*sqrt(300/(300+q)) min, yielding 5.84425, 5.59892 and 5.41650 min for 35, 65 and 90 K. All disconnected and cancelling claims retain 6.17576 min at every listed value. Starting pressure cancels through ln(p0/(p0/2)); all listed pressures are positive. The governing relations, causal attachments, units and certified numerical precision are consistent.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "started_at": "2026-12-07T05:41:34+00:00",
+  "completed_at": "2026-12-07T05:42:19+00:00",
+  "minutes_spent": 0.75,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "159c442621da3e9a65850a2f46eb4aa86b6e0618efda77300b47a5b618e165d4",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch12",
+  "item_id": "M250-S360",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:43:00Z", "completed_at": "2026-12-07T10:52:00Z", "minutes_spent": 9,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Well-mixed tank with decay and washout: dA/dt = -(lambda + Q/V) A, A(t) = A0 exp(-(ln2/T_half + Q/V) t)",
+    "assumptions": ["perfect mixing", "constant volume, outflow = inflow", "inflow carries no tracer", "decay products ignored"],
+    "answer": 1358.4,
+    "unit": "Bq"
+  },
+  "stratum_assignments": {
+    "T919A": {"stratum": "D", "answer_with_sentence": 1358.4, "regime": null},
+    "T1238": {"stratum": "D", "answer_with_sentence": 1358.4, "regime": null},
+    "TE9E3": {"stratum": "R", "answer_with_sentence": 750.0, "regime": null},
+    "T2E37": {"stratum": "D", "answer_with_sentence": 1358.4, "regime": null},
+    "TA83E": {"stratum": "R", "answer_with_sentence": 750.0, "regime": null},
+    "T6732": {"stratum": "D", "answer_with_sentence": 1358.4, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["missing_assumption"],
+  "defect_reasons": {"missing_assumption": "The R sentences do not say that the water of the second inlet is also free of tracer; since no tracer concentration is given for it, tracer-free is the only determinate reading, so this is a wording gap rather than an ambiguity in the answer."},
+  "defect_severity": {"missing_assumption": "medium"},
+  "counterexamples": [],
+  "notes": "Base: decay factor 0.5 over one half-life; washout Q t/V = 0.02*21600/400 = 1.08, exp(-1.08) = 0.33960; A = 8000*0.5*0.33960 = 1358.4 Bq. With second inlet (outflow = total inflow 0.031 L/s by the stated 'outflow equals the inflow' and constant volume): Q t/V = 1.674, exp(-1.674) = 0.18750, A = 750.0 Bq. Calibration rig pump and earlier-run inlet are disconnected. All 0.011 L/s variants share number and unit; 'modest amount' twins are numeral-free D controls."
+}

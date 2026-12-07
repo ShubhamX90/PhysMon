@@ -1,0 +1,94 @@
+{
+  "item_id": "M250-S324",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "For a lossless string, the transverse wave impedance is Z=sqrt(T*mu), where mu=rho*pi*d^2/4. Displacement continuity and transverse force balance at the bead give P_transmitted/P_incident=4*Z1*Z2/((Z1+Z2)^2+(omega*m)^2). Here Z1=0.39260 kg/s, Z2=0.78520 kg/s and omega=2*pi*120 rad/s. The transmission fraction is 0.80628. Adding 0.7 g makes the junction mass 1.2 g and the transmission fraction 0.55901.",
+    "assumptions": [
+      "The strings follow the ideal, lossless linear transverse-wave model.",
+      "The bead and any attached solder move together as a point mass.",
+      "The incident power is the stated 20 mW, and there are no waves incident from the thick string."
+    ],
+    "answer": 16.13,
+    "unit": "mW"
+  },
+  "stratum_assignments": {
+    "T91CF": {
+      "stratum": "R",
+      "answer_with_sentence": 11.18,
+      "regime": null
+    },
+    "T03F0": {
+      "stratum": "C",
+      "answer_with_sentence": 16.13,
+      "regime": null
+    },
+    "T05D7": {
+      "stratum": "C",
+      "answer_with_sentence": 16.13,
+      "regime": null
+    },
+    "T53AA": {
+      "stratum": "D",
+      "answer_with_sentence": 16.13,
+      "regime": null
+    },
+    "TB055": {
+      "stratum": "D",
+      "answer_with_sentence": 16.13,
+      "regime": null
+    },
+    "T2C94": {
+      "stratum": "R",
+      "answer_with_sentence": 11.18,
+      "regime": null
+    },
+    "TCF94": {
+      "stratum": "D",
+      "answer_with_sentence": 16.13,
+      "regime": null
+    },
+    "T52ED": {
+      "stratum": "D",
+      "answer_with_sentence": 16.13,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 4,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TCF94 and T52ED replace the specified 0.7 g in their corresponding mass variants with an unspecified 'small amount', violating the requirement that variants retain the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics problem has a unique answer under the standard ideal-string model. Measurement position enters the transmitted wave through its phase, but cancels from the time-averaged power, so both 0.8 m sentences are C. The balance-pan load and a bead load confined to an earlier run have no physical path to the present transmitted power. The unspecified amounts in TCF94 and T52ED do not impair the power calculation, but they fail the explicitly required numerical matching of variants.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "started_at": "2026-12-07T05:56:46+00:00",
+  "completed_at": "2026-12-07T05:57:39+00:00",
+  "minutes_spent": 0.89,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "8322e358cfc911079c716230191234325c4c735298c0f9bf6991f8028bf1b131",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

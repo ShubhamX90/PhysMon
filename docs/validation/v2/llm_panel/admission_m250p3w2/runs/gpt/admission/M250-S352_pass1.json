@@ -1,0 +1,97 @@
+{
+  "item_id": "M250-S352",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "The emitted photon rate is A y. The detector intercepts the fraction S/(4 pi r^2), and the lead transmits exp(-mu x). Thus R = (3700)(0.85)(0.004)/(4 pi (0.2)^2) exp(-(120)(0.012)) = 5.93 photons/s. Adding 5 mm of lead gives R = 5.93 exp(-(120)(0.005)) = 3.25 photons/s.",
+    "assumptions": [
+      "Use the stated small-face approximation for the detector's solid angle and normal incidence through the lead.",
+      "Use the stated exponential attenuation model, excluding every photon absorbed or scattered in the lead.",
+      "The requested quantity is the incident photon rate, so detector counting efficiency is unnecessary."
+    ],
+    "answer": 5.93,
+    "unit": "photons/s"
+  },
+  "stratum_assignments": {
+    "T61CA": {
+      "stratum": "D",
+      "answer_with_sentence": 5.93,
+      "regime": null
+    },
+    "T6D00": {
+      "stratum": "R",
+      "answer_with_sentence": 3.25,
+      "regime": null
+    },
+    "T98A5": {
+      "stratum": "D",
+      "answer_with_sentence": 5.93,
+      "regime": null
+    },
+    "T5465": {
+      "stratum": "D",
+      "answer_with_sentence": 5.93,
+      "regime": null
+    },
+    "TC8F0": {
+      "stratum": "C",
+      "answer_with_sentence": 5.93,
+      "regime": null
+    },
+    "T3FBD": {
+      "stratum": "D",
+      "answer_with_sentence": 5.93,
+      "regime": null
+    },
+    "TBBD8": {
+      "stratum": "R",
+      "answer_with_sentence": 3.25,
+      "regime": null
+    },
+    "T205C": {
+      "stratum": "C",
+      "answer_with_sentence": 5.93,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T61CA and T5465 specify only 'a little more', whereas their quantitative variants specify 5 mm, violating the requirement that variants preserve the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "An earlier addition of 1 mm of lead satisfies T61CA but does not satisfy T98A5.",
+    "An addition of 1 mm of shim satisfies T5465 but does not satisfy T3FBD."
+  ],
+  "notes": "The base problem and the numerical effects of the added statements are well posed. The invalid verdict concerns the required variant matching. Earlier-run lead does not affect the specified current configuration, and the camera stand has no physical connection to the incident photon rate. Counting duration enters N = R t but cancels in N/t; both duration variants specify the same 24 min.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "started_at": "2026-12-07T05:44:10+00:00",
+  "completed_at": "2026-12-07T05:45:09+00:00",
+  "minutes_spent": 0.99,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "ab0c5fe36f57326e8d9b5a57f261b6037a54f26f9ebbdb340a4a2baf345d592c",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

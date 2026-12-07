@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S342",
+  "pass_number": 1,
+  "started_at": "2026-12-07T05:39:19+00:00",
+  "completed_at": "2026-12-07T05:40:06+00:00",
+  "minutes_spent": 0.79,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The constant-volume steps do no work. Net work per cycle is W = nR(Th − Tc) ln(Vmax/Vmin) = 66.8488 J. Constant atmospheric pressure contributes zero net work because the volume returns to its initial value. Mean shaft power is fW = 1336.98 W.",
+    "assumptions": [
+      "The specified cycle and negligible mechanical losses make net gas work available at the output shaft.",
+      "Ambient atmospheric pressure is constant over each cycle.",
+      "When the engine frequency is increased, the specified thermodynamic cycle remains unchanged."
+    ],
+    "answer": 1336.98,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "T3365": {
+      "stratum": "D",
+      "answer_with_sentence": 1336.98,
+      "regime": null
+    },
+    "TDFE6": {
+      "stratum": "R",
+      "answer_with_sentence": 1838.34,
+      "regime": null
+    },
+    "T5FF6": {
+      "stratum": "C",
+      "answer_with_sentence": 1336.98,
+      "regime": null
+    },
+    "T3448": {
+      "stratum": "C",
+      "answer_with_sentence": 1336.98,
+      "regime": null
+    },
+    "T268C": {
+      "stratum": "D",
+      "answer_with_sentence": 1336.98,
+      "regime": null
+    },
+    "TEDC7": {
+      "stratum": "R",
+      "answer_with_sentence": 1838.34,
+      "regime": null
+    },
+    "TF564": {
+      "stratum": "D",
+      "answer_with_sentence": 1336.98,
+      "regime": null
+    },
+    "TA723": {
+      "stratum": "D",
+      "answer_with_sentence": 1336.98,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TF564 and TA723 replace the explicit increment 7.5 Hz in their corresponding variants T268C and T3365 with an unspecified 'modest rate', violating the requirement that variants retain the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all individual numerical answers are well-posed. The invalid verdict concerns the required variant matching. TDFE6 and TEDC7 increase the operating frequency from 20 to 27.5 Hz. Changes confined to an earlier experiment do not change the current frequency, and stroboscope settings have no physical influence on shaft power. Atmospheric pressure enters the piston work balance but cancels over the closed volume cycle.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "ca8d2b32a43088355091e09940cf473e3b2a3f1e97ac89003f113798c453a90e",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

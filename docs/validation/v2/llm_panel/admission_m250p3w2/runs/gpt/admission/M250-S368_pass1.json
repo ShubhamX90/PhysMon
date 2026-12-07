@@ -1,0 +1,94 @@
+{
+  "item_id": "M250-S368",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "For intrinsic carriers, n = p = 2(2*pi*m_e*k_B*T/h^2)^(3/2)*exp[-E_g/(2*k_B*T)]. The current density is J = e(n*v_e + p*v_h). Using E_g = 1.05732e-19 J gives n = p approximately 7.211e19 m^-3 and J approximately 6700 A/m^2.",
+    "assumptions": [
+      "The stated thermal carrier-density model applies at the measurement temperature.",
+      "The stated drift speeds describe the carriers when the current is measured.",
+      "The two conventional-current contributions add as specified."
+    ],
+    "answer": 6700,
+    "unit": "A/m^2"
+  },
+  "stratum_assignments": {
+    "T13BA": {
+      "stratum": "D",
+      "answer_with_sentence": 6700,
+      "regime": null
+    },
+    "TB386": {
+      "stratum": "D",
+      "answer_with_sentence": 6700,
+      "regime": null
+    },
+    "TFFA2": {
+      "stratum": "C",
+      "answer_with_sentence": 6700,
+      "regime": null
+    },
+    "T1BEA": {
+      "stratum": "D",
+      "answer_with_sentence": 6700,
+      "regime": null
+    },
+    "T7EC1": {
+      "stratum": "D",
+      "answer_with_sentence": 6700,
+      "regime": null
+    },
+    "T5A46": {
+      "stratum": "R",
+      "answer_with_sentence": 20161,
+      "regime": null
+    },
+    "T62CC": {
+      "stratum": "R",
+      "answer_with_sentence": 20161,
+      "regime": null
+    },
+    "TDAF8": {
+      "stratum": "C",
+      "answer_with_sentence": 6700,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TB386 and T7EC1 replace the explicit 25 K increment in their corresponding temperature sentences with an unspecified 'small amount', so these variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base calculation is well-posed. For T5A46 and T62CC, the final temperature is 325 K; retaining the explicitly supplied drift speeds gives J(325)/J(300) approximately 3.00906. The earlier experiment does not change the specified present state. Heating the reference bath has no stated physical coupling to the crystal's actual temperature or current density; changes in thermometer indication are not the requested target. Cross-sectional area cancels between I = e*n*(v_e+v_h)*A and J = I/A. The two area sentences preserve 7.5 mm², and the two relevant heating sentences preserve 25 K.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "started_at": "2026-12-07T05:44:25+00:00",
+  "completed_at": "2026-12-07T05:45:41+00:00",
+  "minutes_spent": 1.27,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "97e65c046118f640f3a2063f40fa5da60cbdc81285a924aef376950e879aa3b7",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

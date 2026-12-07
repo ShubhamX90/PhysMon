@@ -1,0 +1,111 @@
+{
+  "item_id": "M250-S338",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Faraday's law gives emf = NBA(2πf) sin(2πft+φ), hence emf_rms = NBA(2πf)/sqrt(2). Using A = 0.006 m², B = 0.050 T, N = 200 and f = 50 Hz gives 13.32865 V. For a frequency increment q, multiply this answer by (50+q)/50.",
+    "assumptions": [
+      "The uniform field applies throughout the coil.",
+      "For the relevant additions, the increased rotation rate remains constant during measurement.",
+      "Statements about constant rotation rate describe the measurement interval."
+    ],
+    "answer": 13.32865,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "T5050": {
+      "stratum": "D",
+      "answer_with_sentence": 13.32865,
+      "regime": null
+    },
+    "TC104": {
+      "stratum": "C",
+      "answer_with_sentence": 13.32865,
+      "regime": null
+    },
+    "T17B3": {
+      "stratum": "D",
+      "answer_with_sentence": 13.32865,
+      "regime": null
+    },
+    "T0B02": {
+      "stratum": "R",
+      "answer_with_sentence": 15.59452,
+      "regime": null
+    },
+    "T45F0": {
+      "stratum": "D",
+      "answer_with_sentence": 13.32865,
+      "regime": null
+    },
+    "T9C73": {
+      "stratum": "D",
+      "answer_with_sentence": 13.32865,
+      "regime": null
+    },
+    "TD408": {
+      "stratum": "C",
+      "answer_with_sentence": 13.32865,
+      "regime": null
+    },
+    "T764C": {
+      "stratum": "R",
+      "answer_with_sentence": 15.59452,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "inconsistent_units",
+    "other"
+  ],
+  "defect_reasons": {
+    "inconsistent_units": "For both TC104 and TD408, the first cancellation relation incorrectly equates the mean squared emf, with units V², to (E_peak²/2) multiplied by a duration, with units V²·s; that expression represents the time integral instead.",
+    "other": "The constant-rate wording does not explicitly distinguish the measurement interval from the preceding rate adjustment in T0B02 and T764C."
+  },
+  "defect_severity": {
+    "inconsistent_units": "high",
+    "other": "low"
+  },
+  "counterexamples": [
+    {
+      "sentence_ids": [
+        "TC104",
+        "TD408"
+      ],
+      "case": "At f = 50 Hz, seven rotations take 0.14 s and E_peak = 6π V.",
+      "result": "The mean squared emf is 18π² = 177.6529 V². Multiplying this by seven periods gives 24.8714 V²·s, which is the integral of squared emf, not its mean."
+    }
+  ],
+  "notes": "All stratum assignments and certified numerical answers agree with my independent solution. The relevant answers for increments 4.5, 8.5 and 12.9 Hz are respectively 14.5282, 15.5945 and 16.7674 V. The base Faraday-law equations and the displayed cancellation expression are correct, but the accompanying first cancellation relation is false as written. The correct relations are integral(emf² dt) = (E_peak²/2)(q/f) and mean(emf²) = integral(emf² dt)/(q/f). The integers 3, 7 and 12 all give complete-period averages independent of initial phase. I withdraw pass 1's rendering_not_minimal flag because pass 2 explicitly identifies T17B3 and T9C73 as deliberately numeral-free controls, rather than asserting that they preserve the numerical value and unit. Both explicitly claimed minimal pairs preserve 8.5 Hz and change the intended attachment or experiment. The temporal ambiguity remains low severity under the natural reading that the adjustment precedes steady measurement.",
+  "equation_consistent": false,
+  "units_consistent": false,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "started_at": "2026-12-07T05:58:33+00:00",
+  "completed_at": "2026-12-07T05:59:21+00:00",
+  "minutes_spent": 0.8,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "317f67b26a2c3e5faa4314b5082e00285211467461143027e98b45419bddb676",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

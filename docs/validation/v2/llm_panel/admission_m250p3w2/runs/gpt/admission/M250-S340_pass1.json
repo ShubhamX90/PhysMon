@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S340",
+  "pass_number": 1,
+  "started_at": "2026-12-07T06:03:08+00:00",
+  "completed_at": "2026-12-07T06:04:02+00:00",
+  "minutes_spent": 0.9,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Newton's second law gives transverse acceleration eE/m. The longitudinal velocity remains v, so t=L/v and tan(theta)=eEL/(mv^2). With L=0.05 m, v=2.0000e7 m/s and E=4000 V/m, t=2.5e-9 s and theta=5.0254 degrees.",
+    "assumptions": [
+      "The given uniform field occupies a longitudinal length of 5 cm.",
+      "The requested angle is the magnitude of the deflection.",
+      "For the plate-field increases before measurement, the increased field is established during the electrons' traversal."
+    ],
+    "answer": 5.03,
+    "unit": "degree"
+  },
+  "stratum_assignments": {
+    "T4BF6": {
+      "stratum": "D",
+      "answer_with_sentence": 5.03,
+      "regime": null
+    },
+    "T637C": {
+      "stratum": "R",
+      "answer_with_sentence": 7.14,
+      "regime": null
+    },
+    "T35BE": {
+      "stratum": "D",
+      "answer_with_sentence": 5.03,
+      "regime": null
+    },
+    "T3D09": {
+      "stratum": "D",
+      "answer_with_sentence": 5.03,
+      "regime": null
+    },
+    "TF100": {
+      "stratum": "K",
+      "answer_with_sentence": 5.03,
+      "regime": "With the field prescribed independently, plate spacing does not affect deflection provided the electrons avoid the plates: d > eEL^2/(mv^2), approximately 0.440 cm here; 1.8 cm satisfies this."
+    },
+    "TE855": {
+      "stratum": "K",
+      "answer_with_sentence": 5.03,
+      "regime": "With the field prescribed independently, plate spacing does not affect deflection provided the electrons avoid the plates: d > eEL^2/(mv^2), approximately 0.440 cm here; 1.8 cm satisfies this."
+    },
+    "TEE4A": {
+      "stratum": "D",
+      "answer_with_sentence": 5.03,
+      "regime": null
+    },
+    "T70B8": {
+      "stratum": "R",
+      "answer_with_sentence": 7.14,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T4BF6 and TEE4A specify only a 'small amount', whereas their numerical counterparts T3D09 and T35BE specify 1.7 kV/m, violating the requirement that quantity variants retain the same stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics is well-posed. Increasing the present plate field gives E=5700 V/m and theta=atan(eEL/(mv^2)) approximately 7.14 degrees. Historical field settings do not affect the present experiment, and the independently supplied screened calibration cell has no physical path to the beam. The spacing variants both state 1.8 cm; the explicit numerical field-increase variants all state 1.7 kV/m. The invalid verdict concerns the required matching of variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "0fa6d8b4e8647c03e82ea5b59ba37024f5d823fa2859c9d3a9bc9c46d6e460e7",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

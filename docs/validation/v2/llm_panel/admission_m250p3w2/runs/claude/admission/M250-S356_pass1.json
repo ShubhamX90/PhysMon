@@ -1,0 +1,28 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch11",
+  "item_id": "M250-S356",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:16:00Z", "completed_at": "2026-12-07T10:23:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Energy = P t; number of fissions N = P t / E_f; mass = N m_atom",
+    "assumptions": ["constant power", "all heat from U-235 fission", "1 day = 86400 s", "other losses (capture) not counted"],
+    "answer": 0.0010525,
+    "unit": "kg"
+  },
+  "stratum_assignments": {
+    "T2368": {"stratum": "D", "answer_with_sentence": 0.0010525, "regime": null},
+    "T44D1": {"stratum": "R", "answer_with_sentence": 0.0014103, "regime": null},
+    "T0E5F": {"stratum": "R", "answer_with_sentence": 0.0014103, "regime": null},
+    "TEFED": {"stratum": "D", "answer_with_sentence": 0.0010525, "regime": null},
+    "TB04F": {"stratum": "D", "answer_with_sentence": 0.0010525, "regime": null},
+    "T6324": {"stratum": "K", "answer_with_sentence": 0.0010525, "regime": "fuel inventory larger than the mass fissioned (15 kg >> 1.05 g), so the core does not run out of fuel"},
+    "T5F1E": {"stratum": "D", "answer_with_sentence": 0.0010525, "regime": null},
+    "T13F1": {"stratum": "K", "answer_with_sentence": 0.0010525, "regime": "fuel inventory larger than the mass fissioned (15 kg >> 1.05 g)"}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "natural", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "E = 500e3 W x 172800 s = 8.64e10 J; N = 8.64e10/3.204e-11 = 2.6966e21; m_atom = 235.04 x 1.6605e-27 = 3.90284e-25 kg; m = 1.05245e-3 kg (about 1.052 g). Booster adding 170 kW in the core during the run: total 670 kW, m = 1.05245e-3 x 1.34 = 1.41028e-3 kg (booster heat counts as reactor heat, from U-235 fission per the problem). Test loop and earlier-run sentences are disconnected. Fuel inventory 15 kg is K. 'Modest amount' sentences carry no number, presumably as numeral-free controls."
+}

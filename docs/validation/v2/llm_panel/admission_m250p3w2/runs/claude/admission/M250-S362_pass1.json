@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch14",
+  "item_id": "M250-S362",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:43:00Z", "completed_at": "2026-12-07T10:52:00Z", "minutes_spent": 9,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Quantum harmonic oscillator eigenstate: <x^2> = (n + 1/2) hbar/(m omega), <x> = 0, x_rms = sqrt(<x^2>)",
+    "assumptions": ["one-dimensional exact harmonic potential", "ion in energy eigenstate n = 2", "rms taken about the trap centre"],
+    "answer": 2.2956e-8,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T8B3A": {"stratum": "D", "answer_with_sentence": 2.2956e-8, "regime": null},
+    "TA927": {"stratum": "R", "answer_with_sentence": 1.8244e-8, "regime": null},
+    "T2A68": {"stratum": "C", "answer_with_sentence": 2.2956e-8, "regime": null},
+    "TEC6A": {"stratum": "D", "answer_with_sentence": 2.2956e-8, "regime": null},
+    "T7AC6": {"stratum": "D", "answer_with_sentence": 2.2956e-8, "regime": null},
+    "T6610": {"stratum": "R", "answer_with_sentence": 1.8244e-8, "regime": null},
+    "TC1B1": {"stratum": "D", "answer_with_sentence": 2.2956e-8, "regime": null},
+    "T656A": {"stratum": "C", "answer_with_sentence": 2.2956e-8, "regime": null}
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 3,
+  "uncertain_fields": [],
+  "defect_flags": ["missing_assumption"],
+  "defect_reasons": {"missing_assumption": "With TA927/T6610 the trap frequency is changed after the ion is stated to be in level 2, but the item does not say the change is adiabatic (ion stays in n = 2 of the new trap, x_rms = 18.24 nm) rather than sudden (wavefunction initially unchanged, x_rms starts at 22.96 nm and then oscillates), so the answer is not unique."},
+  "defect_severity": {"missing_assumption": "high"},
+  "counterexamples": ["Sudden raise to 1.9 MHz: immediately after, x_rms = 22.96 nm, and <x^2>(t) oscillates at 2 omega' between 22.96 nm and about 22.96*(1.2/1.9) = 14.50 nm in rms, time-averaging to about sqrt((1+(1.2/1.9)^2)/2)*22.96 nm = 19.2 nm, not 18.24 nm."],
+  "notes": "m = 6.6354e-26 kg; omega = 7.5398e6 rad/s; hbar/(m omega) = 2.1080e-16 m^2; <x^2> = 2.5 * that = 5.2699e-16 m^2; x_rms = 2.2956e-8 m. With 1.9 MHz and the ion in n = 2 of the new trap: x_rms = 2.2956e-8 * sqrt(1.2/1.9) = 1.8244e-8 m. The recording duration does not enter a stationary-state expectation value (C). Reference oscillator frequency is a separate instrument (D). T8B3A and TC1B1 carry no number ('a further small amount'), unlike their apparent variants."
+}

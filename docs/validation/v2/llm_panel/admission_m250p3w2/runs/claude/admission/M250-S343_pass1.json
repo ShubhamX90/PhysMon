@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch07",
+  "item_id": "M250-S343",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:15:00Z", "completed_at": "2026-12-07T10:25:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Fourier conduction with k = k0 T/T0: P = (A/L) (k0/T0) (T_h^2 - T_c^2)/2; boil-off mass m = P t / L_v",
+    "assumptions": ["steady one-dimensional conduction along the tube (stated)", "k proportional to T (stated)", "all conducted heat boils liquid (stated)", "t = 86400 s"],
+    "answer": 0.3161,
+    "unit": "kg"
+  },
+  "stratum_assignments": {
+    "TDB55": {"stratum": "D", "answer_with_sentence": 0.3161, "regime": null},
+    "T4C2F": {"stratum": "D", "answer_with_sentence": 0.3161, "regime": null},
+    "TA414": {"stratum": "R", "answer_with_sentence": 0.2195, "regime": null},
+    "T61E0": {"stratum": "D", "answer_with_sentence": 0.3161, "regime": null},
+    "TAD20": {"stratum": "R", "answer_with_sentence": 0.2195, "regime": null},
+    "TF181": {"stratum": "D", "answer_with_sentence": 0.3161, "regime": null},
+    "T92C2": {"stratum": "D", "answer_with_sentence": 0.3161, "regime": null},
+    "T7255": {"stratum": "D", "answer_with_sentence": 0.3161, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "natural", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "TA414/TAD20 do not say explicitly that the extended tube still spans the 293 K top to the 77 K liquid surface; the natural reading (neck lengthened to 36 cm, same end temperatures) is the one used."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "A = pi(0.015^2 - 0.014^2) = 9.1106e-5 m^2; integral of k dT = 0.05 W/(m K^2) x (293^2 - 77^2)/2 = 1998 W/m; P = 9.1106e-5 x 1998 / 0.25 = 0.72812 W; energy in 86400 s = 62910 J; m = 62910/199000 = 0.31613 kg. With L = 0.36 m: 0.31613 x 0.25/0.36 = 0.21953 kg. The liquid density (810 kg/m^3, a realistic value) does not enter the mass boiled off; it is a property of the liquid with no path to the target, so D (one could also call it a property of the system, but it appears in no governing relation, so not C). T61E0 and TF181 state the same number and unit. Thermocouple lead extension and earlier-experiment sentences are disconnected."
+}

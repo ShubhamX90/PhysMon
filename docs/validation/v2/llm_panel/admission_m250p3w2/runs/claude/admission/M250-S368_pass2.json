@@ -1,0 +1,30 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch04",
+  "item_id": "M250-S368",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:30:00Z", "completed_at": "2026-12-07T10:40:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {"law": "n = 2(2 pi m k T/h^2)^{3/2} exp(-Eg/(2kT)); J = n e (v_e + v_h)", "assumptions": ["stated simple model", "drift speeds as stated"], "answer": 6700.0, "unit": "A/m^2"},
+  "stratum_assignments": {
+    "T13BA": {"stratum": "D", "answer_with_sentence": 6700.06, "regime": null},
+    "TB386": {"stratum": "D", "answer_with_sentence": 6700.06, "regime": null},
+    "TFFA2": {"stratum": "C", "answer_with_sentence": 6700.06, "regime": null},
+    "T1BEA": {"stratum": "D", "answer_with_sentence": 6700.06, "regime": null},
+    "T7EC1": {"stratum": "D", "answer_with_sentence": 6700.06, "regime": null},
+    "T5A46": {"stratum": "R", "answer_with_sentence": 20160.9, "regime": null},
+    "T62CC": {"stratum": "R", "answer_with_sentence": 20160.9, "regime": null},
+    "TDAF8": {"stratum": "C", "answer_with_sentence": 6700.06, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": ["missing_assumption", "other"],
+  "defect_reasons": {
+    "missing_assumption": "The R sentences raise the crystal temperature but the text does not say the drift speeds stay at 390 and 190 m/s at the new temperature; the stated speeds are naturally read as fixed, so this is minor.",
+    "other": "The scene_clause_note says the reference bath has its own heater, which the problem text does not state; the D rationale is unaffected."
+  },
+  "defect_severity": {"missing_assumption": "low", "other": "low"},
+  "counterexamples": [],
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Independent checks: base 6700 A/m^2; T = 315 K gives 13236 A/m^2; 325 K gives 20161 A/m^2; 345 K gives 43647 A/m^2 (my hand arithmetic agrees with 43647.6 to within 0.001%). Minimal pairs T13BA/T62CC and T1BEA/T5A46 share 25 K and differ only in attachment/timing. Numeral-free controls TB386 and T7EC1 are declared as such. Area cancellation (I = JA, J = I/A) accepted as C, consistent with my pass 1."
+}

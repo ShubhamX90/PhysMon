@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S356",
+  "pass_number": 1,
+  "started_at": "2026-12-07T06:00:58+00:00",
+  "completed_at": "2026-12-07T06:01:52+00:00",
+  "minutes_spent": 0.9,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Energy conservation: N = Pt/E_f and m = N m_atom. The duration is 172800 s, the heat produced is 8.64e10 J, and the atomic mass is 3.9028392e-25 kg.",
+    "assumptions": [
+      "The stated assembly supplies the base reactor's thermal power throughout the run.",
+      "Each fission consumes one atom of the specified isotope.",
+      "A booster stated to add power contributes that power throughout the run, in addition to the assembly's 500 kW."
+    ],
+    "answer": 0.00105245102,
+    "unit": "kg"
+  },
+  "stratum_assignments": {
+    "T2368": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00105245102,
+      "regime": null
+    },
+    "T44D1": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00141028437,
+      "regime": null
+    },
+    "T0E5F": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00141028437,
+      "regime": null
+    },
+    "TEFED": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00105245102,
+      "regime": null
+    },
+    "TB04F": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00105245102,
+      "regime": null
+    },
+    "T6324": {
+      "stratum": "K",
+      "answer_with_sentence": 0.00105245102,
+      "regime": "The available fuel exceeds the approximately 0.00105245 kg required to sustain the specified power and duration; 15 kg comfortably satisfies this condition."
+    },
+    "T5F1E": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00105245102,
+      "regime": null
+    },
+    "T13F1": {
+      "stratum": "K",
+      "answer_with_sentence": 0.00105245102,
+      "regime": "The available fuel exceeds the approximately 0.00105245 kg required to sustain the specified power and duration; 15 kg comfortably satisfies this condition."
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "natural",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T2368 and TEFED specify only 'a modest amount' of thermal power, whereas the corresponding quantitative booster and test-loop variants specify 170 kW, violating the required matching of numerical values and units."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and every individual numerical answer are well-posed. The invalid verdict concerns the required numerical matching between sentence variants. An active core booster raises the reactor's total thermal power to 670 kW; the statement that all reactor heat comes from the specified isotope also covers this contribution. Earlier-run equipment and the independently powered bench loop have no physical path to the requested current-run fission mass.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "cb103a0715f0ca7a7bc0221d766620c399bc605239ea1e8811db5c67b409c9ae",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S308",
+  "pass_number": 1,
+  "started_at": "2026-12-07T05:34:19+00:00",
+  "completed_at": "2026-12-07T05:35:40+00:00",
+  "minutes_spent": 1.35,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For coherent reflection including all internal bounces, R = |(r01 + r12 exp(iδ))/(1 + r01 r12 exp(iδ))|², where rij = (ni − nj)/(ni + nj), δ = 4πn1d/λ, and P_reflected = R P_incident. With n0 = 1, n1 = 1.38, n2 = 1.52 and d = 90 nm, R = 0.0133086.",
+    "assumptions": [
+      "Air has refractive index approximately 1.",
+      "Use the usual planar-interface optical model for the uniform coating.",
+      "Apply the stated coherence and absence of absorption, and exclude reflection from other lens surfaces."
+    ],
+    "answer": 6.65428e-05,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "T90CA": {
+      "stratum": "C",
+      "answer_with_sentence": 6.65428e-05,
+      "regime": null
+    },
+    "T04E4": {
+      "stratum": "K",
+      "answer_with_sentence": 6.65428e-05,
+      "regime": "The coherence length greatly exceeds the optical path differences of appreciable reflected components. Here 300 μm is much greater than the round-trip optical thickness 2nd = 0.2484 μm."
+    },
+    "T2FF0": {
+      "stratum": "D",
+      "answer_with_sentence": 6.65428e-05,
+      "regime": null
+    },
+    "TFCE0": {
+      "stratum": "D",
+      "answer_with_sentence": 6.65428e-05,
+      "regime": null
+    },
+    "T6E60": {
+      "stratum": "K",
+      "answer_with_sentence": 6.65428e-05,
+      "regime": "The coherence length greatly exceeds the optical path differences of appreciable reflected components. Here 300 μm is much greater than the round-trip optical thickness 2nd = 0.2484 μm."
+    },
+    "T446C": {
+      "stratum": "C",
+      "answer_with_sentence": 6.65428e-05,
+      "regime": null
+    },
+    "T6450": {
+      "stratum": "R",
+      "answer_with_sentence": 9.17371e-05,
+      "regime": null
+    },
+    "TC85C": {
+      "stratum": "D",
+      "answer_with_sentence": 6.65428e-05,
+      "regime": null
+    },
+    "T9CDF": {
+      "stratum": "R",
+      "answer_with_sentence": 9.17371e-05,
+      "regime": null
+    },
+    "T1A69": {
+      "stratum": "D",
+      "answer_with_sentence": 6.65428e-05,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TFCE0 and T1A69 omit the numerical thickness increment and its unit, whereas their corresponding coating-addition variants specify 38 nm, violating the required same-number-and-unit condition."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base optical problem and the individual augmented problems are physically well-posed; the invalid verdict concerns the required controlled variants. TFCE0 does not preserve the 38 nm value in T2FF0, and T1A69 does not preserve it in TC85C. The area variants both specify 6.8 mm², and the coherence-length variants both specify 300 μm. Area cancels because P_reflected = (R P_incident/A)A. Adding 38 nm to the lens gives total thickness 128 nm and reflectance 0.0183474. Changes to the independently coated witness slide have no path to the target. Statements explicitly confined to an earlier run do not change the present 90 nm coating.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "a74d4b091ad5e0e5521bfe905c7cbfb7c07115dea556c17ced547186fd6755ac",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

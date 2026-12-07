@@ -1,0 +1,36 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch01",
+  "item_id": "M250-S348",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:37:00Z", "completed_at": "2026-12-07T10:43:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Dry adiabatic lapse rate: T = T0 - g M h / cp, cp = 7R/2 per mole",
+    "assumptions": ["ideal diatomic gas, vibrations frozen", "hydrostatic, isentropic atmosphere", "no condensation", "uniform g"],
+    "answer": 273.35,
+    "unit": "K"
+  },
+  "stratum_assignments": {
+    "TDC7F": {"stratum": "C", "answer_with_sentence": 273.35, "regime": null},
+    "TFFB1": {"stratum": "D", "answer_with_sentence": 273.35, "regime": null},
+    "TF579": {"stratum": "D", "answer_with_sentence": 273.35, "regime": null},
+    "T5F3E": {"stratum": "R", "answer_with_sentence": 267.49, "regime": null},
+    "T0F9A": {"stratum": "D", "answer_with_sentence": 273.35, "regime": null},
+    "T5D62": {"stratum": "D", "answer_with_sentence": 273.35, "regime": null},
+    "T781E": {"stratum": "R", "answer_with_sentence": 267.49, "regime": null},
+    "T6315": {"stratum": "C", "answer_with_sentence": 273.35, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The claims for the balloon sentences T0F9A and TF579 label the quantity 'a further height of the cabin' although those sentences raise the weather balloon; this is a metadata label only and does not affect any answer or stratum."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Gamma = 9.7665e-3 K/m. Base 273.35 K agrees. R answers: 1800 m -> 270.42, 2100 m -> 267.49, 2400 m -> 264.56 K, all match. The C relations are correct: p = p0(1 - 2Mgh/(7RT0))^(7/2) and T = T0(p/p0)^(2/7), so p0 cancels. Minimal pairs T0F9A/T781E (balloon vs cabin, 600 m) and T5D62/T5F3E (earlier vs now, 600 m) hold; TF579 and TFFB1 are declared numeral-free twins. g is taken as uniform, which is standard over 2.4 km and covered by 'Take g = 9.81 m/s^2'."
+}

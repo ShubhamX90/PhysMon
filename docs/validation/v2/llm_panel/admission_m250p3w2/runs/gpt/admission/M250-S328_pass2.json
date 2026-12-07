@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S328",
+  "pass_number": 2,
+  "started_at": "2026-12-07T05:38:28+00:00",
+  "completed_at": "2026-12-07T05:39:19+00:00",
+  "minutes_spent": 0.85,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Static equilibrium and Archimedes' principle give T_air = rho_cube*a^3*g and T_water = (rho_cube-rho_water)*a^3*g. With string linear density mu = m_string/L, the fundamental frequency is sqrt(T/mu)/(2L). Thus T_air = 9.555 N, T_water = 8.330 N, f_air = 49.88267 Hz, f_water = 46.57543 Hz, and the beat frequency is their absolute difference.",
+    "assumptions": [
+      "The hanging loads establish static string tensions.",
+      "The strings execute small transverse vibrations with uniform tension.",
+      "The immersed cube displaces its full volume of uniform-density liquid.",
+      "Numerical inputs are converted to SI units before evaluating the relations."
+    ],
+    "answer": 3.30724,
+    "unit": "Hz"
+  },
+  "stratum_assignments": {
+    "TB548": {
+      "stratum": "R",
+      "answer_with_sentence": 3.43756,
+      "regime": null
+    },
+    "T2D8C": {
+      "stratum": "D",
+      "answer_with_sentence": 3.30724,
+      "regime": null
+    },
+    "T5F34": {
+      "stratum": "R",
+      "answer_with_sentence": 3.43756,
+      "regime": null
+    },
+    "TBE18": {
+      "stratum": "D",
+      "answer_with_sentence": 3.30724,
+      "regime": null
+    },
+    "TD025": {
+      "stratum": "D",
+      "answer_with_sentence": 3.30724,
+      "regime": null
+    },
+    "T1F55": {
+      "stratum": "D",
+      "answer_with_sentence": 3.30724,
+      "regime": null
+    },
+    "T3287": {
+      "stratum": "K",
+      "answer_with_sentence": 3.30724,
+      "regime": "Complete immersion without tank contact in uniform-density liquid; for horizontal cube faces, lower-face depth q > a is sufficient. All listed depths satisfy this."
+    },
+    "T919B": {
+      "stratum": "K",
+      "answer_with_sentence": 3.30724,
+      "regime": "Complete immersion without tank contact in uniform-density liquid; for horizontal cube faces, lower-face depth q > a is sufficient. All listed depths satisfy this."
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "All stated relations are dimensionally correct when evaluated in SI units. Increasing the tank density by 22, 38 and 55 kg/m³ gives beat frequencies 3.38265, 3.43756 and 3.49598 Hz, respectively, agreeing with every relevant certified answer. The beaker and earlier-run statements leave the current tank density unchanged. All listed depths preserve complete immersion and hence constant displaced volume. The reference expression for partial immersion is correct for horizontal cube faces and 0 < q < a; it describes a hypothetical change from the base complete-immersion condition. Equality q = a need not affect this review because no listed value reaches it. I revise the pass-1 rendering_not_minimal assessment: the authors explicitly identify TD025 and T1F55 as numeral-free controls rather than number-preserving minimal pairs. Their stated numeral-removal transformation is accurate, and both actual minimal_pair_with links preserve the density increment and its unit.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "726933d8a5411f2fffb80172ea70a6b73a75a726a080bc967fbf01523beb9b5c",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

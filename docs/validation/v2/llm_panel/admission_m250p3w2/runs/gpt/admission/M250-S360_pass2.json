@@ -1,0 +1,107 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S360",
+  "pass_number": 2,
+  "started_at": "2026-12-07T05:52:55+00:00",
+  "completed_at": "2026-12-07T05:53:53+00:00",
+  "minutes_spent": 0.96,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Perfect mixing gives dA/dt = -(lambda + Q/V)A, where lambda = ln(2)/21600 s^-1. Thus the base activity is 8000 exp[-ln(2) - 0.02(21600)/400]. A continuous additional tracer-free inflow q, with matching additional outflow, replaces Q by Q + q.",
+    "assumptions": [
+      "The stated base conditions hold throughout the measurement interval.",
+      "The certified answers for the relevant sentences additionally require continuous tracer-free flow through the second inlet during that interval."
+    ],
+    "answer": 1358.3821,
+    "unit": "Bq"
+  },
+  "stratum_assignments": {
+    "T919A": {
+      "stratum": "D",
+      "answer_with_sentence": 1358.3821,
+      "regime": null
+    },
+    "T1238": {
+      "stratum": "D",
+      "answer_with_sentence": 1358.3821,
+      "regime": null
+    },
+    "TE9E3": {
+      "stratum": "R",
+      "answer_with_sentence": 749.9823,
+      "regime": null
+    },
+    "T2E37": {
+      "stratum": "D",
+      "answer_with_sentence": 1358.3821,
+      "regime": null
+    },
+    "TA83E": {
+      "stratum": "R",
+      "answer_with_sentence": 749.9823,
+      "regime": null
+    },
+    "T6732": {
+      "stratum": "D",
+      "answer_with_sentence": 1358.3821,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [
+    "The tracer concentration of the second inlet's water.",
+    "Whether flow described as occurring before the start continues throughout the measurement interval."
+  ],
+  "defect_flags": [
+    "insufficient_boundary_condition"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "TE9E3 and TA83E do not specify that the additional inlet supplies tracer-free water throughout the measurement interval, although their certified answers require that boundary condition."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high"
+  },
+  "counterexamples": [
+    {
+      "sentence_ids": [
+        "TE9E3",
+        "TA83E"
+      ],
+      "case": "A continuous second inlet supplying tracer-free water at 0.011 L/s, with total outflow 0.031 L/s, gives 749.9823 Bq.",
+      "alternative": "If the second inlet instead supplies water at the tank's instantaneous tracer concentration, its tracer input offsets the additional outflow loss, giving 1358.3821 Bq."
+    },
+    {
+      "sentence_ids": [
+        "TA83E"
+      ],
+      "case": "The second inlet supplies water before the start and is stopped at the start.",
+      "alternative": "The specified initial activity remains 8000 Bq and subsequent flow is 0.02 L/s, giving 1358.3821 Bq."
+    }
+  ],
+  "notes": "The base problem is well-posed. All certified numerical values agree with the intended continuous tracer-free-flow model: approximately 930.805, 749.982 and 572.521 Bq for additional flows of 0.007, 0.011 and 0.016 L/s. The equations are dimensionally correct when time units are converted consistently. The authors' assumptions and wiring specify clean water for the additional inlet, but that condition is absent from the rendered relevant sentences; stating it in the claims does not repair the problem wording. The stratum assignments and relevant-sentence numerical answers above use that intended model. The earlier-run and calibration-rig disconnections are sound. I withdraw pass 1's rendering_not_minimal flag because pass 2 explicitly identifies T1238 and T6732 as numeral-free controls, rather than numerical minimal pairs; the numerical pairs named by minimal_pair_with preserve 0.011 L/s and change the intended attachment.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "94d0dc8f0764f3dcee82cc81f36d2059caf287e5abda3cc13f1b58fd58a38eb0",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

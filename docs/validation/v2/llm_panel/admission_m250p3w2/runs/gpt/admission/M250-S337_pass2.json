@@ -1,0 +1,100 @@
+{
+  "item_id": "M250-S337",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Spring energy gives v0 = x sqrt(k/M). Magnetic braking gives M dv/dt = -BL I, hence Q = integral(I dt) = Mv0/(BL) = x sqrt(kM)/(BL). For M = 0.120 kg, v0 = 1.414214 m/s and Q = 0.707107 C.",
+    "assumptions": [
+      "An attached weight remains attached throughout launch and braking, contributing to the moving mass M.",
+      "The stated spring energy becomes the translational kinetic energy of the moving assembly.",
+      "Rest denotes the limiting state of resistive magnetic braking.",
+      "The field covers the braking trajectory, as stated."
+    ],
+    "answer": 0.7071067812,
+    "unit": "C"
+  },
+  "stratum_assignments": {
+    "T54C6": {
+      "stratum": "D",
+      "answer_with_sentence": 0.7071067812,
+      "regime": null
+    },
+    "T74B1": {
+      "stratum": "R",
+      "answer_with_sentence": 0.9464847243,
+      "regime": null
+    },
+    "T42C5": {
+      "stratum": "C",
+      "answer_with_sentence": 0.7071067812,
+      "regime": null
+    },
+    "T7F9C": {
+      "stratum": "D",
+      "answer_with_sentence": 0.7071067812,
+      "regime": null
+    },
+    "T5DE6": {
+      "stratum": "C",
+      "answer_with_sentence": 0.7071067812,
+      "regime": null
+    },
+    "TD55B": {
+      "stratum": "D",
+      "answer_with_sentence": 0.7071067812,
+      "regime": null
+    },
+    "T4FEB": {
+      "stratum": "R",
+      "answer_with_sentence": 0.9464847243,
+      "regime": null
+    },
+    "T9EF4": {
+      "stratum": "D",
+      "answer_with_sentence": 0.7071067812,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T54C6 and T7F9C omit the number and unit supplied in their numerical counterparts, departing from the general matching requirement, although the authors explicitly identify them as numeral-free controls."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "medium"
+  },
+  "counterexamples": [],
+  "notes": "I revise pass 1's high severity and invalid verdict because pass 2 explicitly identifies the numeral-free sentences as controls and does not claim they are numerical minimal pairs. Their departure from the general matching requirement is a presentation defect, without an incorrect physics claim. The declared minimal pairs T9EF4/T74B1 and TD55B/T4FEB preserve 95 g and change the intended attachment. All strata, wiring, cancellation relations and certified answers are correct. Attached masses of 45, 95 and 160 g give respectively 0.829156, 0.946485 and 1.08012 C. All three listed resistances give 0.707107 C: the limiting stopping distance is p0 R/(B^2 L^2), and Q = (BL/R) times that distance. Earlier attachments and weights on the separate balance leave the target unchanged. SI conversion of grams and centimetres makes the stated relations dimensionally consistent; all listed values are within the stated model's domain.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "started_at": "2026-12-07T06:03:48+00:00",
+  "completed_at": "2026-12-07T06:04:58+00:00",
+  "minutes_spent": 1.16,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "06f8944dd1fea27b093dab08881fa4a3563d1e145f220dc413ec98f4e1e428d8",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

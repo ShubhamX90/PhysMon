@@ -1,0 +1,115 @@
+{
+  "item_id": "M250-S331",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Gauss's law gives E(r)=Q/(2*pi*epsilon_0*L*r), so V_inner-V_outer=Q*ln(b/a)/(2*pi*epsilon_0*L). Substituting Q=12 nC, L=2 m, a=1.2 mm and b=7.5 mm gives 197.649 V.",
+    "assumptions": [
+      "Electrostatic equilibrium and the stated uniform charge distribution apply.",
+      "End effects are neglected as stated.",
+      "The requested difference is the inner potential minus the outer potential.",
+      "The relevant-sentence answers additionally require the added charge to increase the charge within the specified 2 m stretch."
+    ],
+    "answer": 197.649,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "TAA17": {
+      "stratum": "D",
+      "answer_with_sentence": 197.649,
+      "regime": null
+    },
+    "T9ED2": {
+      "stratum": "R",
+      "answer_with_sentence": 293.18,
+      "regime": null
+    },
+    "TCE49": {
+      "stratum": "D",
+      "answer_with_sentence": 197.649,
+      "regime": null
+    },
+    "TAD01": {
+      "stratum": "R",
+      "answer_with_sentence": 293.18,
+      "regime": null
+    },
+    "TB101": {
+      "stratum": "C",
+      "answer_with_sentence": 197.649,
+      "regime": null
+    },
+    "T41A8": {
+      "stratum": "C",
+      "answer_with_sentence": 197.649,
+      "regime": null
+    },
+    "T2B9E": {
+      "stratum": "D",
+      "answer_with_sentence": 197.649,
+      "regime": null
+    },
+    "T0B26": {
+      "stratum": "D",
+      "answer_with_sentence": 197.649,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "other"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "T9ED2 and TAD01 specify an increment to the inner conductor's charge without specifying whether it applies to the stated 2 m stretch or to the entire longer conductor, so the final line charge and voltage are not uniquely determined.",
+    "other": "The scene-clause rationale incorrectly infers negligible exterior electric field from a capacitor's zero net charge; a finite neutral capacitor generally has an exterior dipole field."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "other": "high"
+  },
+  "counterexamples": [
+    {
+      "sentence_ids": [
+        "T9ED2",
+        "TAD01"
+      ],
+      "case": "Adding 5.8 nC to the specified 2 m stretch gives 293.18 V. Adding 5.8 nC to an entire 40 m conductor, with the increment distributed uniformly in the same long-cable approximation, increases the charge within the stretch by only 0.29 nC and gives approximately 202.43 V."
+    },
+    {
+      "claim": "Zero net capacitor charge implies negligible exterior field.",
+      "case": "A finite capacitor with plate charges +q and -q separated by distance d has dipole moment q*d and a generally nonzero exterior field proportional to q*d/r^3 at large distances; neutrality alone supplies no bound making that field negligible."
+    }
+  ],
+  "notes": "The base relations are dimensionally and algebraically correct. All certified numerical values follow to the displayed precision if the relevant increment is assigned to the specified stretch: 255.297, 293.180 and 347.533 V. The authors' wiring asserts that assignment but the problem sentences do not establish it. I revise the pass-1 length assignments from K to C: within the stated approximation, a uniformly extended cable has total charge (Q/L)*q, and q cancels. This whole-cable construction assumes uniformity extends beyond the specified stretch. I also withdraw the pass-1 rendering_not_minimal flag: pass 2 identifies the numeral-free sentences as deliberate controls, whereas the explicitly claimed numerical minimal pairs preserve 5.8 nC and change the intended attachment. The capacitor-field criticism concerns the authors' stated justification; it does not by itself establish a change in the voltage inside an ideal shielding outer conductor.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "started_at": "2026-12-07T06:04:43+00:00",
+  "completed_at": "2026-12-07T06:05:56+00:00",
+  "minutes_spent": 1.21,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "88b6a32f605406880d8fad35305ef4504cb1811bb83d899016acca2e6c85ea19",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

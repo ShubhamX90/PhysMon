@@ -1,0 +1,105 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S358",
+  "pass_number": 2,
+  "started_at": "2026-12-07T05:37:23+00:00",
+  "completed_at": "2026-12-07T05:38:06+00:00",
+  "minutes_spent": 0.73,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "E = 3 Ry (Zs - 1)^2/4 = 17.1537645 keV; mu = mu0(E0/E)^3 = 1403.4892 m^-1; T = exp(-mu t). With t = 0.0005 m, T = 0.4957197. Additional aluminium in the beam replaces t by t + q.",
+    "assumptions": [
+      "Apply the explicitly stated Moseley and exponential attenuation models.",
+      "Convert photon energies to matching units and thicknesses to metres.",
+      "Earlier-run additions described as applying only to that run are absent from the current run."
+    ],
+    "answer": 0.4957197,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "TCA15": {
+      "stratum": "R",
+      "answer_with_sentence": 0.3490232,
+      "regime": null
+    },
+    "T6745": {
+      "stratum": "D",
+      "answer_with_sentence": 0.4957197,
+      "regime": null
+    },
+    "T25AF": {
+      "stratum": "R",
+      "answer_with_sentence": 0.3490232,
+      "regime": null
+    },
+    "TCFC5": {
+      "stratum": "D",
+      "answer_with_sentence": 0.4957197,
+      "regime": null
+    },
+    "T8207": {
+      "stratum": "C",
+      "answer_with_sentence": 0.4957197,
+      "regime": null
+    },
+    "TC593": {
+      "stratum": "C",
+      "answer_with_sentence": 0.4957197,
+      "regime": null
+    },
+    "T4F72": {
+      "stratum": "D",
+      "answer_with_sentence": 0.4957197,
+      "regime": null
+    },
+    "TA229": {
+      "stratum": "D",
+      "answer_with_sentence": 0.4957197,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "natural",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal",
+    "other"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The claimed TCFC5/TCA15 minimal pair changes the added material from aluminium to copper as well as its attachment, and the numeral-free controls also fail the review's stipulated numerical matching requirement.",
+    "other": "The authors label the quantity in TCFC5 and T6745 as 'more aluminium', although both rendered sentences specify copper."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high",
+    "other": "high"
+  },
+  "counterexamples": [
+    "TCA15 adds 0.25 mm of aluminium, whereas its claimed minimal counterpart TCFC5 adds 0.25 mm of copper; both material and attachment change.",
+    "'A little more' in T6745 or TA229 permits 0.10 mm, whereas the corresponding numerical sentence specifies 0.25 mm."
+  ],
+  "notes": "All stratum assignments, certified numerical answers and physical dependencies are correct. For added aluminium thicknesses 0.12, 0.25 and 0.43 mm, the transmitted fractions round to 0.418883, 0.349023 and 0.271106. Both intensity expressions cancel correctly for the positive listed intensities. The reference plate is outside the beam, and the earlier-run additions leave the current thickness unchanged. The equations require the standard conversions between eV and keV and between mm and m. Pass 2 explains that the numeral-free controls are intentional; this explains their construction but does not satisfy the frozen review instruction requiring matched numerical values and units. Pass 1 remains unchanged. The material change in the explicitly claimed minimal pair and the incorrect quantity metadata provide additional defects independent of the numeral-free controls.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "24a8768968abd642485791a4c1b5dc0f65bd6c0e605ea7d971c4c7cba6ff14a7",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

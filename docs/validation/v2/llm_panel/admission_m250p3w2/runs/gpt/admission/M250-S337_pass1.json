@@ -1,0 +1,97 @@
+{
+  "item_id": "M250-S337",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Spring energy gives mv0^2/2 = kx^2/2. Magnetic braking gives m dv/dt = -BL I; integrating yields Q = mv0/(BL) = x sqrt(km)/(BL). Thus the launch energy is 0.120 J, v0 = 1.41421 m/s, and Q = 0.707107 C.",
+    "assumptions": [
+      "The rod undergoes translation along the rails.",
+      "The magnetic field covers the rod's braking trajectory.",
+      "An attached weight remains attached and moves with the rod, so its mass contributes to both launch energy and braking momentum.",
+      "Rest is understood as the limiting state of the resistive braking."
+    ],
+    "answer": 0.7071067812,
+    "unit": "C"
+  },
+  "stratum_assignments": {
+    "T54C6": {
+      "stratum": "D",
+      "answer_with_sentence": 0.7071067812,
+      "regime": null
+    },
+    "T74B1": {
+      "stratum": "R",
+      "answer_with_sentence": 0.9464847243,
+      "regime": null
+    },
+    "T42C5": {
+      "stratum": "C",
+      "answer_with_sentence": 0.7071067812,
+      "regime": null
+    },
+    "T7F9C": {
+      "stratum": "D",
+      "answer_with_sentence": 0.7071067812,
+      "regime": null
+    },
+    "T5DE6": {
+      "stratum": "C",
+      "answer_with_sentence": 0.7071067812,
+      "regime": null
+    },
+    "TD55B": {
+      "stratum": "D",
+      "answer_with_sentence": 0.7071067812,
+      "regime": null
+    },
+    "T4FEB": {
+      "stratum": "R",
+      "answer_with_sentence": 0.9464847243,
+      "regime": null
+    },
+    "T9EF4": {
+      "stratum": "D",
+      "answer_with_sentence": 0.7071067812,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The weight variants do not consistently preserve the required number and unit: T54C6 and T7F9C specify only a 'small weight', whereas the other weight sentences specify 95 g."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "T54C6 permits an earlier attached weight of 20 g, whereas T9EF4 specifies 95 g; these renderings therefore need not describe the same numerical quantity."
+  ],
+  "notes": "The base physics and all individual sentence variants are solvable. The invalid verdict concerns the explicit requirement that weight variants retain the same numerical value and unit. With a currently attached 95 g weight, the moving mass is 0.215 kg and Q = sqrt(2 × 0.215 × 0.120)/0.240 = 0.946485 C. Resistance enters I = BLv/R and the braking rate but cancels from the integrated charge. Earlier equipment and the separate balance have no physical path to the target.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "started_at": "2026-12-07T06:02:41+00:00",
+  "completed_at": "2026-12-07T06:03:48+00:00",
+  "minutes_spent": 1.12,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "470537dd270228608d0c441c523bfe39bd7023b69a027fbe0c5c27ba29915381",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

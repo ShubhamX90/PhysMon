@@ -1,0 +1,34 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch03",
+  "item_id": "M250-S315",
+  "pass_number": 2,
+  "started_at": "2026-12-07T11:00:00Z", "completed_at": "2026-12-07T11:09:00Z", "minutes_spent": 9,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Stokes sedimentation in a centrifugal field: dx/dt = S omega^2 x, S = 2 a^2 (rho_p - rho_l)/(9 eta); t = ln(x2/x1)/(S omega^2)",
+    "assumptions": ["terminal drift velocity (inertial relaxation negligible)", "rigid-body rotation", "gravity neglected", "dilute suspension, Stokes drag"],
+    "answer": 6.64464,
+    "unit": "min"
+  },
+  "stratum_assignments": {
+    "T2122": {"stratum": "D", "answer_with_sentence": 6.64464, "regime": null},
+    "T4365": {"stratum": "R", "answer_with_sentence": 11.3115, "regime": null},
+    "T81B5": {"stratum": "D", "answer_with_sentence": 6.64464, "regime": null},
+    "T8774": {"stratum": "R", "answer_with_sentence": 11.3115, "regime": null},
+    "T18A5": {"stratum": "D", "answer_with_sentence": 6.64464, "regime": null},
+    "T4F10": {"stratum": "D", "answer_with_sentence": 6.64464, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The displayed relation t = lr/(S*n**2) uses n with unit rpm; it is correct only if n is converted to SI (rev = 2 pi rad, i.e. omega = n*pi/30), which the problem text states but the relation list does not show; the certified numbers use the correct conversion."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Verified: k = S*omega^2 = 1.40368e-3 s^-1; base t = ln(1.75)/k = 398.68 s = 6.64464 min. R values: x1 = 6.3 cm -> ln(2.2222)/k = 568.87 s = 9.4811 min; 5.4 cm -> 678.69 s = 11.3115 min; 3.8 cm -> 929.03 s = 15.4838 min; all match. Minimal pairs T4F10-T4365 and T81B5-T8774 share 2.6 cm and differ only in attachment/time; T18A5 and T2122 are declared numeral-free controls. Sample bottle has no path to the tube (D). Tube length is not stated, so whether a 4.2 cm top-up fits is assumed, as is usual. Agrees with pass 1."
+}

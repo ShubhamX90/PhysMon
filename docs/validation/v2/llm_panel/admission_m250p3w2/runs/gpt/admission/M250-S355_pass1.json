@@ -1,0 +1,97 @@
+{
+  "item_id": "M250-S355",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "For 2D -> He-3 + n, the mass defect is 2(2.014102)-3.016029-1.008665 = 0.003510 u. Each reaction releases 5.2383942e-13 J. The number of reactions is (0.0005 kg)/(2 × 2.014102 × 1.66054e-27 kg), so the total energy is 3.91568e10 J.",
+    "assumptions": [
+      "Each reaction consumes two deuterium nuclei, and all supplied deuterium undergoes the specified reaction.",
+      "Electron masses cancel when using the supplied neutral-atom masses.",
+      "Molecular and electronic binding corrections are negligible at the stated precision."
+    ],
+    "answer": 39156800000.0,
+    "unit": "J"
+  },
+  "stratum_assignments": {
+    "T44E8": {
+      "stratum": "R",
+      "answer_with_sentence": 60301500000.0,
+      "regime": null
+    },
+    "T4FF1": {
+      "stratum": "C",
+      "answer_with_sentence": 39156800000.0,
+      "regime": null
+    },
+    "T0DFD": {
+      "stratum": "D",
+      "answer_with_sentence": 39156800000.0,
+      "regime": null
+    },
+    "T29AE": {
+      "stratum": "D",
+      "answer_with_sentence": 39156800000.0,
+      "regime": null
+    },
+    "T3004": {
+      "stratum": "R",
+      "answer_with_sentence": 60301500000.0,
+      "regime": null
+    },
+    "T6637": {
+      "stratum": "C",
+      "answer_with_sentence": 39156800000.0,
+      "regime": null
+    },
+    "T135D": {
+      "stratum": "D",
+      "answer_with_sentence": 39156800000.0,
+      "regime": null
+    },
+    "T0A7A": {
+      "stratum": "D",
+      "answer_with_sentence": 39156800000.0,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The variants do not consistently preserve the required number and unit: T29AE omits the 0.27 g specified in T135D, and T0A7A omits the 0.27 g specified in T0DFD."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "T29AE allows an argon addition of 0.10 g, whereas T135D specifies 0.27 g.",
+    "T0A7A allows an earlier-run deuterium addition of 0.10 g, whereas T0DFD specifies 0.27 g."
+  ],
+  "notes": "The base physics and all individual augmented problems are well-posed. The invalid verdict concerns the required numerical matching between variants. Adding 0.27 g of deuterium to the current run increases the reacting mass to 0.77 g and multiplies the energy by 1.54. Burn duration cancels through E = P_average t with P_average = N_reactions Q/t. Earlier-run fuel and argon in the separate analyser cell do not affect the stipulated fusion energy.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "started_at": "2026-12-07T06:00:14+00:00",
+  "completed_at": "2026-12-07T06:00:59+00:00",
+  "minutes_spent": 0.75,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "94003d5aba34a8feca8dad608ba6bfeceac7845601dfe8b0ea0c4fe3e6be71e5",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

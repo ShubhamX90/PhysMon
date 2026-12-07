@@ -1,0 +1,33 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch01",
+  "item_id": "M250-S342",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:23:00Z", "completed_at": "2026-12-07T10:30:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "W = n R (Th - Tc) ln(V2/V1) per cycle with ideal regenerator; P = f W; atmospheric work cancels over the closed cycle",
+    "assumptions": ["ideal gas", "reversible steps", "ideal regenerator", "frictionless, massless moving parts", "constant atmospheric pressure"],
+    "answer": 1336.98,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "T3365": {"stratum": "D", "answer_with_sentence": 1336.98, "regime": null},
+    "TDFE6": {"stratum": "R", "answer_with_sentence": 1838.34, "regime": null},
+    "T5FF6": {"stratum": "C", "answer_with_sentence": 1336.98, "regime": null},
+    "T3448": {"stratum": "C", "answer_with_sentence": 1336.98, "regime": null},
+    "T268C": {"stratum": "D", "answer_with_sentence": 1336.98, "regime": null},
+    "TEDC7": {"stratum": "R", "answer_with_sentence": 1838.34, "regime": null},
+    "TF564": {"stratum": "D", "answer_with_sentence": 1336.98, "regime": null},
+    "TA723": {"stratum": "D", "answer_with_sentence": 1336.98, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "W = 96.4424*ln2 = 66.8488 J; P(20 Hz) = 1336.98 W (my pass-1 1336.97 was a rounding slip in my own arithmetic, not a disagreement). R answers: 23.5*66.8488 = 1570.95, 27.5* = 1838.34, 31* = 2072.31 W, all match. C relations are correct: shaft work in expansion = nRTh ln2 - p_atm dV (103.7 - 24.3 J at 97 kPa, positive), shaft work in compression = nRTc ln2 - p_atm dV (36.9 - 24.3 J, positive, so the shaft still does work for all listed pressures), and p_atm dV cancels. The constant-volume steps do no piston work. Minimal pairs T268C/TEDC7 (earlier vs now) and T3365/TDFE6 (strobe vs engine) share 7.5 Hz; TA723 and TF564 are declared numeral-free twins. Minor wording: 'raised further by a modest rate' is a little awkward."
+}

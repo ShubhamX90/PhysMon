@@ -1,0 +1,28 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch13",
+  "item_id": "M250-S345",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:49:00Z", "completed_at": "2026-12-07T11:00:00Z", "minutes_spent": 11,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Effusion flux Phi = n vbar A/4 with vbar = sqrt(8 kB T/(pi m)); dN/dt = -N vbar A/(4V) gives exponential decay of N (and p at constant T) with tau = 4V/(vbar A); t_half = tau ln 2.",
+    "assumptions": ["1 u = 1.66054e-27 kg so m = 4.6495e-26 kg", "isothermal vessel", "effusive (Knudsen) regime as stated", "A = pi (1e-4 m)^2 = 3.1416e-8 m^2, V = 2e-3 m^3"],
+    "answer": 370.55,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "T1253": {"stratum": "D", "answer_with_sentence": 370.55, "regime": null},
+    "T5C65": {"stratum": "D", "answer_with_sentence": 370.55, "regime": null},
+    "T491F": {"stratum": "R", "answer_with_sentence": 335.94, "regime": null},
+    "TE4F8": {"stratum": "R", "answer_with_sentence": 335.94, "regime": null},
+    "T2082": {"stratum": "D", "answer_with_sentence": 370.55, "regime": null},
+    "T3169": {"stratum": "K", "answer_with_sentence": 370.55, "regime": "starting pressure low enough that the mean free path greatly exceeds the hole diameter (effusive regime); at 1.8 Pa and 300 K the mean free path of N2 is about 4 mm >> 0.2 mm"},
+    "TBA6B": {"stratum": "K", "answer_with_sentence": 370.55, "regime": "same as T3169: mean free path >> 0.2 mm, satisfied at 1.8 Pa"},
+    "TA16B": {"stratum": "D", "answer_with_sentence": 370.55, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "vbar = sqrt(8 x 4.143e-21/(pi x 4.6495e-26)) = 476.35 m/s; tau = 8e-3/(476.35 x 3.1416e-8) = 534.6 s; t_half = 370.55 s. At 365 K, t_half scales as 1/sqrt(T): 370.55 x sqrt(300/365) = 335.94 s. Starting pressure cancels in the exponential decay (could also be classed C since p appears in n and cancels from the ratio); it matters only if the flow left the effusive regime. T3169/TBA6B are wording variants with the same value. The atomic mass unit value is not given in the text but is standard. Numeral-free 'few kelvin' sentences differ in number from the 65 K sentences."
+}

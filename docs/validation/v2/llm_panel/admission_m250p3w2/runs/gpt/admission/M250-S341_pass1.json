@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S341",
+  "pass_number": 1,
+  "started_at": "2026-12-07T05:42:57+00:00",
+  "completed_at": "2026-12-07T05:43:42+00:00",
+  "minutes_spent": 0.75,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For diatomic ideal air with inactive vibrations, gamma = 7/5. Reversible adiabatic compression gives T2 = T1*r^(gamma-1). Constant-volume heat addition gives T3 = T2 + q_in/c_v. The maximum temperature is T3 = 300*8^0.4 + 1100000/718 = 2221.252439 K.",
+    "assumptions": [
+      "The stated 300 K is the initial temperature before any separately added warming.",
+      "The specified heat capacity remains constant throughout the idealized cycle.",
+      "The target is the physical air temperature, rather than a potentially miscalibrated thermometer reading."
+    ],
+    "answer": 2221.252439,
+    "unit": "K"
+  },
+  "stratum_assignments": {
+    "TC94A": {
+      "stratum": "D",
+      "answer_with_sentence": 2221.252439,
+      "regime": null
+    },
+    "T16B9": {
+      "stratum": "D",
+      "answer_with_sentence": 2221.252439,
+      "regime": null
+    },
+    "TD9C1": {
+      "stratum": "C",
+      "answer_with_sentence": 2221.252439,
+      "regime": null
+    },
+    "T89C2": {
+      "stratum": "D",
+      "answer_with_sentence": 2221.252439,
+      "regime": null
+    },
+    "T1F7B": {
+      "stratum": "R",
+      "answer_with_sentence": 2297.066531,
+      "regime": null
+    },
+    "TEE9F": {
+      "stratum": "C",
+      "answer_with_sentence": 2221.252439,
+      "regime": null
+    },
+    "T1AC6": {
+      "stratum": "R",
+      "answer_with_sentence": 2297.066531,
+      "regime": null
+    },
+    "T9FC8": {
+      "stratum": "D",
+      "answer_with_sentence": 2221.252439,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The temperature-increment variants do not preserve the specified numerical value: T16B9 and T89C2 say 'a few kelvin', whereas the other temperature-increment sentences specify 33 K."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base problem and each individual augmented problem have a determinate physical answer. The invalid verdict concerns the required numerical equivalence of the sentence variants. Current-cylinder warming raises the compression starting temperature to 333 K. Reference-cell warming has no stated physical path to the cylinder temperature; thermometer calibration could affect a reported reading but does not change the physical target. Earlier-experiment warming does not affect this cycle. Initial pressure appears in the ideal-gas and adiabatic relations but cancels when compression is specified by a volume ratio and heat input is specified per kilogram.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "26ea92a752c22eef054f562baa3caf8275ac4eef0b88689a4b06cf8d12536304",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

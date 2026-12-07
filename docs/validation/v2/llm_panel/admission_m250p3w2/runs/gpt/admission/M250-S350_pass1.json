@@ -1,0 +1,103 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S350",
+  "pass_number": 1,
+  "started_at": "2026-12-07T05:46:09+00:00",
+  "completed_at": "2026-12-07T05:47:14+00:00",
+  "minutes_spent": 1.08,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For an imposed outer-wall temperature of 303 K, steady Fourier conduction gives P = 6kL²(T_outer - T_inner)/d = 33.6 W. The melted mass is m = Pt/L_f = 2.17293 kg over 6 h. The stated air temperature alone does not determine the outer-wall temperature, so this numerical answer requires an additional boundary assumption.",
+    "assumptions": [
+      "Each outer wall face is maintained at 303 K, requiring negligible external thermal resistance; this is not explicitly stated.",
+      "Use the prescribed flat-wall approximation with six areas of (0.40 m)² and thickness 0.03 m.",
+      "All net heat entering the contents melts ice at 273 K.",
+      "The stated steady conditions persist throughout the exposure."
+    ],
+    "answer": 2.17293,
+    "unit": "kg"
+  },
+  "stratum_assignments": {
+    "TF7D9": {
+      "stratum": "K",
+      "answer_with_sentence": 2.17293,
+      "regime": "Initial ice mass exceeds the mass melted during the exposure, so ice remains and the interior stays at 273 K; 5.2 kg exceeds 2.17293 kg under the assumed outer-wall boundary condition."
+    },
+    "T5DFA": {
+      "stratum": "D",
+      "answer_with_sentence": 2.17293,
+      "regime": null
+    },
+    "TD6CC": {
+      "stratum": "D",
+      "answer_with_sentence": 2.17293,
+      "regime": null
+    },
+    "T79B4": {
+      "stratum": "R",
+      "answer_with_sentence": 3.04211,
+      "regime": null
+    },
+    "T92A8": {
+      "stratum": "D",
+      "answer_with_sentence": 2.17293,
+      "regime": null
+    },
+    "T5649": {
+      "stratum": "K",
+      "answer_with_sentence": 2.17293,
+      "regime": "Initial ice mass exceeds the mass melted during the exposure, so ice remains and the interior stays at 273 K; 5.2 kg exceeds 2.17293 kg under the assumed outer-wall boundary condition."
+    },
+    "T8499": {
+      "stratum": "D",
+      "answer_with_sentence": 2.17293,
+      "regime": null
+    },
+    "T472A": {
+      "stratum": "R",
+      "answer_with_sentence": 3.04211,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "rendering_not_minimal",
+    "other"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "The outside air is at 303 K, but neither the outer-wall temperature nor an external heat-transfer boundary law is specified, leaving the conductive heat input undetermined.",
+    "rendering_not_minimal": "The timing variants T5DFA and T92A8 say only 'a further short time', whereas the corresponding quantitative timing statements specify 2.4 h, violating the required common number and unit.",
+    "other": "With T79B4 or T472A added, 'in this time' can refer either to the original 6 h or to the full 8.4 h before opening."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "rendering_not_minimal": "high",
+    "other": "medium"
+  },
+  "counterexamples": [
+    "An exterior convection boundary with h = 5 W/(m²·K), outside air at 303 K and negligible exterior radiation satisfies steady perpendicular wall conduction. It gives P = 0.96 × 30 / (0.03/0.035 + 1/5) = 27.2432 W and melts 1.76184 kg in 6 h, rather than 2.17293 kg. Sufficient initial ice can remain in either case."
+  ],
+  "notes": "All tabulated numerical answers assume that the outer wall faces are held at the stated outside-air temperature. The relevant added-duration answers use 8.4 h and describe melting through opening; if 'this time' retains its original 6 h referent, those answers remain 2.17293 kg. Logger-only waiting and a cooler exposure confined to an earlier occasion have no stated physical path to the present target. The explicit flat-wall approximation fixes the area convention despite the finite foam thickness.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "f98325cb4560d6d7e22118f742658e17ce55d0c1eb88905353a3ce8ed459d8ea",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

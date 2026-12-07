@@ -1,0 +1,33 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch01",
+  "item_id": "M250-S307",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:51:00Z", "completed_at": "2026-12-07T10:58:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Zero optical-path-difference condition d sin(theta) = (n - 1) t; y = L tan(theta)",
+    "assumptions": ["far-field geometry", "normal incidence", "non-dispersive, non-absorbing uniform film"],
+    "answer": 12.0002,
+    "unit": "mm"
+  },
+  "stratum_assignments": {
+    "T839A": {"stratum": "D", "answer_with_sentence": 12.0002, "regime": null},
+    "TA163": {"stratum": "R", "answer_with_sentence": 86.08, "regime": null},
+    "TF3B5": {"stratum": "R", "answer_with_sentence": 86.08, "regime": null},
+    "T3274": {"stratum": "C", "answer_with_sentence": 12.0002, "regime": null},
+    "TF6DD": {"stratum": "C", "answer_with_sentence": 12.0002, "regime": null},
+    "TF11F": {"stratum": "D", "answer_with_sentence": 12.0002, "regime": null},
+    "T6EED": {"stratum": "D", "answer_with_sentence": 12.0002, "regime": null},
+    "T3CC6": {"stratum": "D", "answer_with_sentence": 12.0002, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Checked R answers with exact asin/tan: t=27 um -> sin=0.027, y=54.0197 mm; t=43 um -> 86.0796 mm; t=51 um -> sin=0.051, y=102.133 mm; base 12.0002 mm. All match, and they agree with my pass-1 values (86.0 small-angle / 86.08 exact). The wavelength cancellation (fringe count (n-1)t/lambda times spacing lambda/d) is correct. Minimal pair TF11F/TF3B5 (37 um, stage vs slit) holds; T6EED/TA163 is honestly declared paired but not minimal; T839A and T3CC6 are numeral-free twins. Minor point, not flagged: the extra path (n-1)t is exact only for the ray crossing the film normally. If the film were on the exit side of the slit, oblique rays would change the path by a fraction of order theta^2, about 0.1% at the largest listed value. That is below the stated input precision, but it means the 6-digit displayed answers carry more digits than the model supports."
+}

@@ -1,0 +1,36 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch14",
+  "item_id": "M250-S362",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:52:00Z", "completed_at": "2026-12-07T11:00:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "<x^2> = (n + 1/2) hbar/(m omega), x_rms = sqrt(<x^2>)",
+    "assumptions": ["exact 1D harmonic potential", "ion in eigenstate n = 2 of the trap at the time of measurement"],
+    "answer": 22.956,
+    "unit": "nm"
+  },
+  "stratum_assignments": {
+    "T8B3A": {"stratum": "D", "answer_with_sentence": 22.956, "regime": null},
+    "TA927": {"stratum": "R", "answer_with_sentence": 18.244, "regime": null},
+    "T2A68": {"stratum": "C", "answer_with_sentence": 22.956, "regime": null},
+    "TEC6A": {"stratum": "D", "answer_with_sentence": 22.956, "regime": null},
+    "T7AC6": {"stratum": "D", "answer_with_sentence": 22.956, "regime": null},
+    "T6610": {"stratum": "R", "answer_with_sentence": 18.244, "regime": null},
+    "TC1B1": {"stratum": "D", "answer_with_sentence": 22.956, "regime": null},
+    "T656A": {"stratum": "C", "answer_with_sentence": 22.956, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "validity": "invalid",
+  "clarity": "ambiguous", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 3,
+  "uncertain_fields": [],
+  "defect_flags": ["missing_assumption"],
+  "defect_reasons": {"missing_assumption": "The R wiring for TA927/T6610 assumes the ion is still in level n = 2 of the raised-frequency trap, i.e. an adiabatic change, but the item states the level before the frequency is raised and never says the raise is adiabatic; a sudden raise leaves the original wavefunction, which is not an eigenstate of the new trap, and gives a different, time-dependent rms displacement."},
+  "defect_severity": {"missing_assumption": "high"},
+  "counterexamples": ["TA927 with a sudden raise from 1.2 to 1.9 MHz: just after the raise x_rms = 22.96 nm (not 18.24 nm); thereafter <x^2> oscillates at 2 omega' with rms between about 14.50 nm and 22.96 nm, time-averaging to about 19.2 nm."],
+  "notes": "Base 22.9563 nm agrees with my 2.2956e-8 m. Under the authors' (adiabatic / new-eigenstate) reading the R answers check: 1.55 MHz -> 20.199 nm, 1.9 MHz -> 18.244 nm, 2.1 MHz -> 17.353 nm. C claim for the recording time holds for a stationary state. Minimal pairs T7AC6/T6610 and TEC6A/TA927 share 0.7 MHz and differ only in attachment; T8B3A and TC1B1 are declared numeral-free controls, resolving my pass-1 note. I keep my pass-1 missing_assumption flag: adding e.g. 'slowly enough that the ion stays in level 2' would fix it."
+}

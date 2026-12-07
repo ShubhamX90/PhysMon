@@ -1,0 +1,28 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch08",
+  "item_id": "M250-S369",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:00:00Z", "completed_at": "2026-12-07T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Linear thermal expansion dL = alpha L dT; contact when alpha_s L_s dT + alpha_b L_b dT = gap", "assumptions": ["walls fixed", "uniform heating, same temperature rise for both rods", "constant alpha"], "answer": 51.44, "unit": "K"},
+  "stratum_assignments": {
+    "TD740": {"stratum": "D", "answer_with_sentence": 51.44, "regime": null},
+    "T1824": {"stratum": "R", "answer_with_sentence": 44.52, "regime": null},
+    "T60E8": {"stratum": "D", "answer_with_sentence": 51.44, "regime": null},
+    "T6C77": {"stratum": "D", "answer_with_sentence": 51.44, "regime": null},
+    "T17BD": {"stratum": "D", "answer_with_sentence": 51.44, "regime": null},
+    "T9B3F": {"stratum": "R", "answer_with_sentence": 44.52, "regime": null}
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 3,
+  "uncertain_fields": [],
+  "defect_flags": ["missing_assumption", "insufficient_boundary_condition", "rendering_not_minimal"],
+  "defect_reasons": {
+    "missing_assumption": "T1824/T9B3F do not state the material of the 24 cm piece; 44.52 K holds only if it is brass (a steel piece would give 1.5e-3/(1.404e-5+1.512e-5+0.24*1.17e-5)=46.81 K).",
+    "insufficient_boundary_condition": "With far ends against rigid walls and a 1.5 mm gap, adding 24 cm to the brass rod cannot leave the stated geometry intact; it is not stated whether the 0.8 m length and 1.5 mm gap refer to the rod before or after extension (51.44 K vs 44.52 K).",
+    "rendering_not_minimal": "TD740 and T17BD say 'a short piece' while their counterparts say 'a 24 cm piece', so the variants do not state the same number."
+  },
+  "defect_severity": {"missing_assumption": "high", "insufficient_boundary_condition": "high", "rendering_not_minimal": "medium"},
+  "counterexamples": ["T1824 with a steel extension piece: 46.81 K instead of 44.52 K", "T1824 read as 0.8 m being the post-extension length: 51.44 K"],
+  "notes": "Base: dT = 1.5e-3/(1.2*1.17e-5 + 0.8*1.89e-5) = 1.5e-3/2.916e-5 = 51.44 K. With brass 1.04 m: 1.5e-3/(1.404e-5+1.9656e-5)=1.5e-3/3.3696e-5=44.52 K, assuming the gap is still 1.5 mm and the piece is brass."
+}

@@ -1,0 +1,23 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch15",
+  "item_id": "M250-S314",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:27:00Z", "completed_at": "2026-12-07T10:35:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Darcy-Weisbach with Blasius friction factor: dp = f (L/D) (rho v^2/2), f = 0.316 Re^-0.25, Re = rho v D/mu", "assumptions": ["steady, fully developed turbulent flow in a smooth pipe", "horizontal pipe, incompressible water", "Re = 59880 within Blasius range"], "answer": 11612.3, "unit": "Pa"},
+  "stratum_assignments": {
+    "T255C": {"stratum": "D", "answer_with_sentence": 11612.3, "regime": null},
+    "TC8D5": {"stratum": "D", "answer_with_sentence": 11612.3, "regime": null},
+    "TFB2B": {"stratum": "K", "answer_with_sentence": 11612.3, "regime": "absolute pressure high enough that the water stays liquid, incompressible, without cavitation; the drop depends only on the pressure difference"},
+    "TE188": {"stratum": "D", "answer_with_sentence": 11612.3, "regime": null},
+    "T5154": {"stratum": "R", "answer_with_sentence": 16547.6, "regime": null},
+    "TD6A0": {"stratum": "K", "answer_with_sentence": 11612.3, "regime": "absolute pressure well above vapour pressure (no cavitation), incompressible flow"},
+    "T431C": {"stratum": "D", "answer_with_sentence": 11612.3, "regime": null},
+    "T91A0": {"stratum": "R", "answer_with_sentence": 16547.6, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Re = 998*1.2*0.05/0.001 = 59880; Re^0.25 = 15.6430; f = 0.0202007; dynamic pressure = 718.56 Pa; L/D = 800; dp = 11612.3 Pa (11.61 kPa). With L = 57 m: dp = 11612.3*57/40 = 16547.6 Pa. The downstream absolute pressure (181 kPa) does not enter the drop; it could be labelled C (it appears in dp = p1 - p2 but the drop is fixed by friction) or K (irrelevant while the water stays incompressible and does not cavitate); 181 kPa is in that regime and implies an upstream pressure of about 192.6 kPa, no contradiction. Numeral-free sentences ('a modest distance') noted as presumed controls."
+}

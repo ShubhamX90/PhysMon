@@ -1,0 +1,99 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S305",
+  "pass_number": 1,
+  "started_at": "2026-12-07T05:30:33+00:00",
+  "completed_at": "2026-12-07T05:32:03+00:00",
+  "minutes_spent": 1.5,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Snell's law gives r1 = asin(sin(i)/1.5), r2 = 40° - r1, e = asin(1.5 sin(r2)); the deviation is δ = i + e - 40°.",
+    "assumptions": [
+      "For the numerical base answer, assume the table is currently at its zero mark, giving i = 55°; the text explicitly specifies the incidence at zero but does not explicitly establish the current table setting.",
+      "For the numerical answers with a current 6° rotation, assume rotation begins at the zero mark, giving i = 61°.",
+      "Use the stated transmitted ray through the second refracting face."
+    ],
+    "answer": 25.38,
+    "unit": "degrees"
+  },
+  "stratum_assignments": {
+    "T7D1F": {
+      "stratum": "R",
+      "answer_with_sentence": 27.51,
+      "regime": null
+    },
+    "TDD6B": {
+      "stratum": "D",
+      "answer_with_sentence": 25.38,
+      "regime": null
+    },
+    "TE2AC": {
+      "stratum": "D",
+      "answer_with_sentence": 25.38,
+      "regime": null
+    },
+    "T54F5": {
+      "stratum": "D",
+      "answer_with_sentence": 25.38,
+      "regime": null
+    },
+    "TB918": {
+      "stratum": "D",
+      "answer_with_sentence": 25.38,
+      "regime": null
+    },
+    "TDC7F": {
+      "stratum": "D",
+      "answer_with_sentence": 25.38,
+      "regime": null
+    },
+    "T3968": {
+      "stratum": "D",
+      "answer_with_sentence": 25.38,
+      "regime": null
+    },
+    "T301F": {
+      "stratum": "R",
+      "answer_with_sentence": 27.51,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "The problem supplies the incidence when the table is at zero but does not explicitly state its current setting or the starting setting for the added rotations, so a unique current incidence is not established.",
+    "rendering_not_minimal": "The rotation variants include both an explicit 6° and an unspecified 'small angle', so they do not uniformly preserve the required numerical magnitude and unit."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A present table setting of zero gives i = 55° and δ ≈ 25.38°, whereas a present setting of +6° gives i = 61° and δ ≈ 27.51°; both satisfy the base statement specifying incidence at the zero mark."
+  ],
+  "notes": "All reported numerical answers are conditional on the zero-setting assumptions recorded above. Current prism rotation changes the incidence and deviation. Camera orientation, screen distance and rotations confined to an earlier run have no physical path to the present emergent direction. Both screen sentences preserve 65 cm, and the explicitly numerical rotation sentences preserve 6°. TDC7F and T3968 match each other in using an unspecified small angle, but they do not preserve the magnitude of the 6° versions.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "bef0eb5f95d9f56da6b17dd578a6eee699580a53828e89ba97c74c028bb4f797",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

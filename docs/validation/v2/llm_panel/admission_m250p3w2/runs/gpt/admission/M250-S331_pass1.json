@@ -1,0 +1,105 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S331",
+  "pass_number": 1,
+  "started_at": "2026-12-07T06:03:34+00:00",
+  "completed_at": "2026-12-07T06:04:43+00:00",
+  "minutes_spent": 1.16,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Gauss's law gives E(r) = lambda/(2*pi*epsilon_0*r) between the conductors. Thus V_inner - V_outer = [Q/(2*pi*epsilon_0*ell)]*ln(b/a), with ell = 2 m, Q = 12 nC, a = 1.2 mm and b = 7.5 mm.",
+    "assumptions": [
+      "The conductors are in electrostatic equilibrium.",
+      "The specified uniform charge distribution and negligible end effects permit cylindrical symmetry.",
+      "The requested potential difference is the inner potential minus the outer potential."
+    ],
+    "answer": 197.65,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "TAA17": {
+      "stratum": "D",
+      "answer_with_sentence": 197.65,
+      "regime": null
+    },
+    "T9ED2": {
+      "stratum": "R",
+      "answer_with_sentence": 293.18,
+      "regime": null
+    },
+    "TCE49": {
+      "stratum": "D",
+      "answer_with_sentence": 197.65,
+      "regime": null
+    },
+    "TAD01": {
+      "stratum": "R",
+      "answer_with_sentence": 293.18,
+      "regime": null
+    },
+    "TB101": {
+      "stratum": "K",
+      "answer_with_sentence": 197.65,
+      "regime": "The measurement is sufficiently far from cable ends that end effects are negligible; axial distances to the ends greatly exceed the conductor radii."
+    },
+    "T41A8": {
+      "stratum": "K",
+      "answer_with_sentence": 197.65,
+      "regime": "The measurement is sufficiently far from cable ends that end effects are negligible; axial distances to the ends greatly exceed the conductor radii."
+    },
+    "T2B9E": {
+      "stratum": "D",
+      "answer_with_sentence": 197.65,
+      "regime": null
+    },
+    "T0B26": {
+      "stratum": "D",
+      "answer_with_sentence": 197.65,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "T9ED2 and TAD01 do not specify whether the additional 5.8 nC increases the charge in the stated 2 m stretch or the total charge on the entire, longer inner conductor, which gives different final line charges and voltages.",
+    "rendering_not_minimal": "TAA17 versus TCE49 and T0B26 versus T2B9E replace the numerical increment 5.8 nC with an unspecified small amount, violating the requirement that variants preserve the stated number and unit."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    {
+      "sentence_ids": [
+        "T9ED2",
+        "TAD01"
+      ],
+      "case": "If the additional 5.8 nC increases the uniformly distributed charge in the specified 2 m stretch, its final charge is 17.8 nC and the voltage is 293.18 V. If instead 5.8 nC is added to the entire inner conductor of a 40 m cable and distributes uniformly along it in the same long-cable approximation, the additional line charge is 0.145 nC/m and the voltage is approximately 202.43 V. The relevant sentences do not specify the cable length or which charge increment is intended."
+    }
+  ],
+  "notes": "The base problem has a definite answer. The numerical entries for T9ED2 and TAD01 are conditional on the intended increment applying uniformly to the specified 2 m stretch; their wording also permits the whole-conductor interpretation described in the counterexample. Earlier-experiment statements are disconnected from the presently specified charge state. The isolated reference capacitor is treated as disconnected under the stated idealization. No individual added sentence directly contradicts the base charge, because the relevant additions explicitly describe a subsequent change.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "5b3b64eb6d14674c3a630b9348153d53e927271e042c999b080d7431a6a4dad2",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch12",
+  "item_id": "M250-S308",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:15:00Z", "completed_at": "2026-12-07T10:30:00Z", "minutes_spent": 15,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Single-layer thin-film (Airy) reflectance at normal incidence: R = (r1^2 + r2^2 + 2 r1 r2 cos d)/(1 + r1^2 r2^2 + 2 r1 r2 cos d), r1 = (1 - n1)/(1 + n1), r2 = (n1 - n2)/(n1 + n2), d = 4 pi n1 t / lambda; P_r = R P",
+    "assumptions": ["normal incidence", "non-absorbing media, air index 1", "full multiple-beam coherent interference within the film", "only the front coated surface reflects"],
+    "answer": 0.06654,
+    "unit": "mW"
+  },
+  "stratum_assignments": {
+    "T90CA": {"stratum": "C", "answer_with_sentence": 0.06654, "regime": null},
+    "T04E4": {"stratum": "K", "answer_with_sentence": 0.06654, "regime": "Interference as stated holds while the coherence length greatly exceeds the round-trip optical path in the film (2 n1 t = 0.25 μm); 300 μm is well inside that regime."},
+    "T2FF0": {"stratum": "D", "answer_with_sentence": 0.06654, "regime": null},
+    "TFCE0": {"stratum": "D", "answer_with_sentence": 0.06654, "regime": null},
+    "T6E60": {"stratum": "K", "answer_with_sentence": 0.06654, "regime": "Coherence length >> 2 n1 t = 0.25 μm; 300 μm is inside the regime."},
+    "T446C": {"stratum": "C", "answer_with_sentence": 0.06654, "regime": null},
+    "T6450": {"stratum": "R", "answer_with_sentence": 0.09174, "regime": null},
+    "TC85C": {"stratum": "D", "answer_with_sentence": 0.06654, "regime": null},
+    "T9CDF": {"stratum": "R", "answer_with_sentence": 0.09174, "regime": null},
+    "T1A69": {"stratum": "D", "answer_with_sentence": 0.06654, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 4, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "r1 = -0.159664, r2 = -0.048276, r1 r2 = 0.0077079. Base: d = 4 pi (1.38)(90)/550 = 2.8377 rad, cos d = -0.95418, R = 0.013114/0.98535 = 0.013309, P = 0.0665 mW. With 128 nm: d = 4.0358 rad, cos d = -0.62610, R = 0.018172/0.99041 = 0.018348, P = 0.0917 mW. The beam area enters intensity (P/A) but cancels when converting reflected intensity back to power, so C (could also be read as D). Coherence length: K, inside the regime; consistent with the stated coherence assumption. Witness slide and earlier-run additions are disconnected. Variants share number and unit (38 nm; 6.8 mm²; 300 μm)."
+}

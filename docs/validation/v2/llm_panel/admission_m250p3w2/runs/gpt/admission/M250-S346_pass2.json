@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S346",
+  "pass_number": 2,
+  "started_at": "2026-12-07T05:53:32+00:00",
+  "completed_at": "2026-12-07T05:54:11+00:00",
+  "minutes_spent": 0.66,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Fourier conduction gives Q = k*pi*d^2*(Th-Tc)*t/(4L). At steady state the rod's entropy is constant, so the total entropy generation is Q*(1/Tc-1/Th). With SI inputs, Q = 3023.78293 J and entropy generation = 2.519819108 J/K. An extension in the conducting path replaces L by L+q.",
+    "assumptions": [
+      "The stated steady conditions apply throughout the 600 s interval.",
+      "Thermal contact between the rod and reservoirs is ideal.",
+      "The thermocouple is an ideal measuring instrument with negligible thermal disturbance.",
+      "The added copper rod extends the insulated conducting path between the reservoirs, with the same diameter and conductivity."
+    ],
+    "answer": 2.519819108,
+    "unit": "J/K"
+  },
+  "stratum_assignments": {
+    "T9025": {
+      "stratum": "D",
+      "answer_with_sentence": 2.519819108,
+      "regime": null
+    },
+    "TB698": {
+      "stratum": "D",
+      "answer_with_sentence": 2.519819108,
+      "regime": null
+    },
+    "T73AC": {
+      "stratum": "D",
+      "answer_with_sentence": 2.519819108,
+      "regime": null
+    },
+    "TB8C2": {
+      "stratum": "D",
+      "answer_with_sentence": 2.519819108,
+      "regime": null
+    },
+    "TC1CB": {
+      "stratum": "R",
+      "answer_with_sentence": 1.938322391,
+      "regime": null
+    },
+    "TCBF0": {
+      "stratum": "R",
+      "answer_with_sentence": 1.938322391,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "The pass-1 rendering_not_minimal objection is withdrawn for this pass: the authors explicitly identify T9025 and TB698 as numeral-free controls, rather than claiming that they share the numerical value of their quantified twins. Their stated wording transformations hold. The actual claimed minimal pairs T73AC/TC1CB and TB8C2/TCBF0 consistently use 18 cm and change the physical attachment or experimental timing as intended. All D answers remain 2.519819108 J/K. For either R sentence, extensions of 12, 18 and 26 cm give respectively 2.099849257, 1.938322391 and 1.758013331 J/K, agreeing with every certified answer at the displayed precision. The governing relations are dimensionally correct when the supplied millimetres, centimetres and minutes are converted to SI. The combined reservoir entropy increase equals the entropy generated in the rod; these must not be added as two separate generation contributions. The thermocouple claims are understood within the standard ideal measuring-instrument approximation.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "92588f515f211d0d67f4ede813599f361a7793a00cdb050334b081e63494e115",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

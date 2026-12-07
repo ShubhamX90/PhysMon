@@ -1,0 +1,36 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch11",
+  "item_id": "M250-S356",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:23:30Z", "completed_at": "2026-12-07T10:31:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Energy = P t; number of fissions N = P t / E_f; mass = N m_atom",
+    "assumptions": ["constant power", "all heat from U-235 fission", "1 day = 86400 s", "other losses (capture) not counted"],
+    "answer": 1.05245,
+    "unit": "g"
+  },
+  "stratum_assignments": {
+    "T2368": {"stratum": "D", "answer_with_sentence": 1.05245, "regime": null},
+    "T44D1": {"stratum": "R", "answer_with_sentence": 1.41028, "regime": null},
+    "T0E5F": {"stratum": "R", "answer_with_sentence": 1.41028, "regime": null},
+    "TEFED": {"stratum": "D", "answer_with_sentence": 1.05245, "regime": null},
+    "TB04F": {"stratum": "D", "answer_with_sentence": 1.05245, "regime": null},
+    "T6324": {"stratum": "K", "answer_with_sentence": 1.05245, "regime": "fuel inventory exceeds the mass fissioned"},
+    "T5F1E": {"stratum": "D", "answer_with_sentence": 1.05245, "regime": null},
+    "T13F1": {"stratum": "K", "answer_with_sentence": 1.05245, "regime": "fuel inventory exceeds the mass fissioned"}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "natural", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The fuel-inventory sentences are certified as C via an artificial identity (fraction = m/q, m = fraction*q) in which q never genuinely enters the governing relations; physically the inventory is irrelevant only while it exceeds the mass fissioned, which is closer to K, though the answer 1.05245 g is unaffected at all listed values."},
+  "defect_severity": {"other": "medium"},
+  "counterexamples": [],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Verified: E = 8.64e10 J, N = 2.6966e21, m_atom = 3.90284e-25 kg, m = 1.05245 g. R answers: 110 kW -> x1.22 = 1.28399 g; 170 kW -> x1.34 = 1.41028 g; 260 kW -> x1.52 = 1.59972 g (authors 1.59973, rounding-level). D sentences (earlier run, test loop) correctly invariant; minimal pairs TB04F/T0E5F and T5F1E/T44D1 share 170 kW and differ only in attachment; numeral-free twins declared. My pass 1 labelled the fuel inventory K; the authors label it C with a contrived cancellation. The answer is the same either way; I record this as a medium classification issue, not an error in any certified answer. Pass-1 answers were in kg; same values."
+}

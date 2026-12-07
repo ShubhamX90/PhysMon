@@ -1,0 +1,33 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch13",
+  "item_id": "M250-S345",
+  "pass_number": 2,
+  "started_at": "2026-12-07T11:01:00Z", "completed_at": "2026-12-07T11:07:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Effusion: dN/dt = -N a vbar/(4V), vbar = sqrt(8 kB T/(pi m)); p = p0 exp(-t/tau), tau = 4V/(a vbar); t_half = tau ln 2.",
+    "assumptions": ["1 u = 1.66054e-27 kg", "isothermal", "effusive regime as stated"],
+    "answer": 6.1758,
+    "unit": "min"
+  },
+  "stratum_assignments": {
+    "T1253": {"stratum": "D", "answer_with_sentence": 6.1758, "regime": null},
+    "T5C65": {"stratum": "D", "answer_with_sentence": 6.1758, "regime": null},
+    "T491F": {"stratum": "R", "answer_with_sentence": 5.5989, "regime": null},
+    "TE4F8": {"stratum": "R", "answer_with_sentence": 5.5989, "regime": null},
+    "T2082": {"stratum": "D", "answer_with_sentence": 6.1758, "regime": null},
+    "T3169": {"stratum": "C", "answer_with_sentence": 6.1758, "regime": null},
+    "TBA6B": {"stratum": "C", "answer_with_sentence": 6.1758, "regime": null},
+    "TA16B": {"stratum": "D", "answer_with_sentence": 6.1758, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Base t_half = 370.55 s = 6.1758 min (pass 1 gave seconds; same value). Warming checks (t_half proportional to T^-1/2): 335 K -> 350.66 s = 5.8443 min; 365 K -> 335.94 s = 5.5990 min; 390 K -> 324.99 s = 5.4165 min; all match. In pass 1 I classed the starting pressure as K (irrelevant while in the effusive regime); the authors' C (p0 enters N and cancels from the half-time) is equally defensible since the problem stipulates effusion, and at 1.6-2.1 Pa the mean free path (~3-5 mm) greatly exceeds the 0.2 mm hole, so the stipulation is physically consistent. Minimal pairs T2082/TE4F8 (calibration block vs gas, 65 K) and TA16B/T491F (earlier experiment vs before opening, 65 K) differ only in attachment. T3169/TBA6B same value and unit. Question does not name the unit; minutes as target unit is fine."
+}

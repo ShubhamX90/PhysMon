@@ -1,0 +1,36 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch14",
+  "item_id": "M250-S350",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:22:00Z", "completed_at": "2026-12-07T10:28:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "P = k A dT / L with A = 6 a^2; m = P t / L_f",
+    "assumptions": ["steady one-dimensional conduction", "inner faces at 273 K while ice remains", "thin-wall area approximation", "no other heat input"],
+    "answer": 2.173,
+    "unit": "kg"
+  },
+  "stratum_assignments": {
+    "TF7D9": {"stratum": "K", "answer_with_sentence": 2.173, "regime": "irrelevant while the initial ice mass exceeds the melted mass"},
+    "T5DFA": {"stratum": "D", "answer_with_sentence": 2.173, "regime": null},
+    "TD6CC": {"stratum": "D", "answer_with_sentence": 2.173, "regime": null},
+    "T79B4": {"stratum": "R", "answer_with_sentence": 3.042, "regime": null},
+    "T92A8": {"stratum": "D", "answer_with_sentence": 2.173, "regime": null},
+    "T5649": {"stratum": "K", "answer_with_sentence": 2.173, "regime": "irrelevant while the initial ice mass exceeds the melted mass"},
+    "T8499": {"stratum": "D", "answer_with_sentence": 2.173, "regime": null},
+    "T472A": {"stratum": "R", "answer_with_sentence": 3.042, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_VALID_LANGUAGE_AMBIGUOUS",
+  "validity": "valid",
+  "clarity": "ambiguous", "difficulty": 2, "naturalness": "natural", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "For the R sentences T79B4/T472A, the question 'in this time' most naturally points back to the stated 6 h, while the certified answers count the total 6 h + q; a solver could answer 2.17 kg."},
+  "defect_severity": {"other": "medium"},
+  "counterexamples": [],
+  "notes": "Base 2.17293 kg agrees with mine. R answers checked: 7.5 h -> 2.716 kg, 8.4 h -> 3.042 kg, 10.5 h -> 3.803 kg; all agree. K regime (melted mass < initial ice) holds for 4.4, 5.2, 5.8 kg against 2.17 kg, and even against the largest R answer 3.80 kg. Minimal pairs T8499/T472A and TD6CC/T79B4 share 2.4 h and differ in attachment only. T5DFA and T92A8 are declared numeral-free controls, resolving my pass-1 note. The K regime predicate 'mi < q' is written in terms of the computed melted mass, which is correct."
+}

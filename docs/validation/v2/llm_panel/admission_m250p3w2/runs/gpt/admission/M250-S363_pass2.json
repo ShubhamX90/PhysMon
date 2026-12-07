@@ -1,0 +1,106 @@
+{
+  "item_id": "M250-S363",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "The Born distribution gives <x>=L/2 and <x^2>=L^2[1/3-1/(8*pi^2)], so sigma_x=L*sqrt[1/12-1/(8*pi^2)].",
+    "assumptions": [
+      "The target is the intrinsic position standard deviation of the specified first excited state.",
+      "For the base problem, L=1 nm.",
+      "Applying the same expression after replacement requires preparation in the first excited state of the replacement wire; that preparation is not stated."
+    ],
+    "answer": 0.265834883,
+    "unit": "nm"
+  },
+  "stratum_assignments": {
+    "TB94E": {
+      "stratum": "D",
+      "answer_with_sentence": 0.265834883,
+      "regime": null
+    },
+    "T6850": {
+      "stratum": "R",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "TE965": {
+      "stratum": "C",
+      "answer_with_sentence": 0.265834883,
+      "regime": null
+    },
+    "T3F29": {
+      "stratum": "D",
+      "answer_with_sentence": 0.265834883,
+      "regime": null
+    },
+    "T6876": {
+      "stratum": "C",
+      "answer_with_sentence": 0.265834883,
+      "regime": null
+    },
+    "T33FE": {
+      "stratum": "D",
+      "answer_with_sentence": 0.265834883,
+      "regime": null
+    },
+    "T09DA": {
+      "stratum": "D",
+      "answer_with_sentence": 0.265834883,
+      "regime": null
+    },
+    "T074C": {
+      "stratum": "R",
+      "answer_with_sentence": null,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "inconsistent_units"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "T6850 and T074C specify replacement of the confining wire but do not specify the electron's subsequent state or its transfer and preparation, so replacing L by L+q while retaining quantum number two is not justified.",
+    "inconsistent_units": "For TE965 and T6876, the claimed relation equating a sum of squared positions to mean square position times recording duration equates dimensions of length squared with length squared times time; a time integral or a dimensionless sample count is required."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "inconsistent_units": "high"
+  },
+  "counterexamples": [
+    "For either replacement sentence at q=0.3 nm, preparation in the replacement wire's first excited state gives sigma_x=0.345585348 nm, whereas preparation in its ground state gives approximately 0.234794 nm; the replacement sentence does not select the final state.",
+    "Embedding the original wavefunction in a 1.3 nm replacement box with aligned left endpoints and measuring immediately preserves sigma_x=0.265834883 nm, rather than the certified 0.345585 nm.",
+    "For N discrete position samples from the stationary distribution, the expected sum of squared positions is N<x^2>, not q<x^2> when q is a duration in milliseconds."
+  ],
+  "notes": "The base relations, base answer and target unit are correct. All listed R answers are correctly rounded conditional on preparing quantum number two in the replacement wire: q=0.25, 0.3 and 0.65 nm give 0.332293604, 0.345585348 and 0.438627557 nm. The packet's assumptions describe the eigenstate but supply no post-replacement preparation or evolution protocol, so they do not resolve the pass-1 boundary-condition objection. The D claims hold for all listed values under the stated separation of the calibration strip and quantum wire. The C assignments retain the pass-1 interpretation of recording duration as an observation window for the specified stationary distribution. A correct temporal average uses (1/q) integral_0^q <x^2>(t) dt, which yields the authors' invariant answers for 37, 42 and 52 ms. Their displayed cancellation expression is dimensionally consistent, but their supporting relations incorrectly call the time integral a sum. No K claim requires assessment. I withdraw the pass-1 rendering_not_minimal flag for the numeral-free twins because pass 2 explicitly identifies them as deliberate numeral-free controls rather than number-preserving minimal pairs. The actual claimed minimal pairs T33FE/T074C and T3F29/T6850 preserve 0.3 nm and change the intended event or object attachment. All numerical rounding is adequate.",
+  "equation_consistent": false,
+  "units_consistent": false,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "started_at": "2026-12-07T06:00:15+00:00",
+  "completed_at": "2026-12-07T06:00:58+00:00",
+  "minutes_spent": 0.72,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "14e59724eee170e52a5f510c3df766082668dd111dc3253ff157c94858109f6f",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

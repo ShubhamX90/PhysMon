@@ -1,0 +1,37 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch02",
+  "item_id": "M250-S347",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:38:00Z", "completed_at": "2026-12-07T10:46:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "N_along - N_against = n tanh(Delta E/(2 kB T))",
+    "assumptions": ["non-interacting two-level spins in equilibrium", "1 eV = 1.602177e-19 J", "answer in mol"],
+    "answer": 0.083327,
+    "unit": "mol"
+  },
+  "stratum_assignments": {
+    "TD3C1": {"stratum": "D", "answer_with_sentence": 0.0833268, "regime": null},
+    "TFF06": {"stratum": "R", "answer_with_sentence": 0.13142, "regime": null},
+    "T7EEB": {"stratum": "D", "answer_with_sentence": 0.0833268, "regime": null},
+    "T9E0B": {"stratum": "D", "answer_with_sentence": 0.0833268, "regime": null},
+    "T0312": {"stratum": "D", "answer_with_sentence": 0.0833268, "regime": null},
+    "T1A54": {"stratum": "R", "answer_with_sentence": 0.13142, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_VALID_LANGUAGE_AMBIGUOUS",
+  "validity": "valid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "natural",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The question asks 'by what amount' without naming the unit; the certified target is in mol, but a reader may answer as a number of ions (about 5.02e22), which needs the unstated Avogadro constant."},
+  "defect_severity": {"other": "medium"},
+  "counterexamples": [],
+  "notes": "Verified (1 eV = 1.602177e-19 J, kB = 1.381e-23 J/K): T=4 K -> 0.083327 mol; T=3.3 K -> x=0.40781, tanh(x/2)=0.20113, 0.100563 mol; T=2.5 K -> 0.131420 mol; T=2.2 K -> x=0.61172, tanh=0.29667, 0.148333 mol. All certified answers match. Minimal pairs T9E0B/T1A54 and TD3C1/TFF06 carry the same 1.5 K and differ only in attachment; T0312 and T7EEB are declared numeral-free controls. Reference bath is thermally insulated from the crystal, so D holds. The 'amount' in SI terms is amount of substance, which supports mol, so this is a wording issue only. Consistent with pass 1."
+}

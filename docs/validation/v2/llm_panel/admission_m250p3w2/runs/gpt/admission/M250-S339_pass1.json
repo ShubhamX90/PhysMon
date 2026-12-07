@@ -1,0 +1,113 @@
+{
+  "item_id": "M250-S339",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Undeflected motion requires eE = evB_selector, so v = E/B_selector. Circular motion requires evB_second = mv^2/r, giving r = mE/(e B_selector B_second).",
+    "assumptions": [
+      "Use 1 u = 1.66053906660e-27 kg.",
+      "The ions experience the stated selector fields during selection and retain their selected speed upon entering the second magnetic field."
+    ],
+    "answer": 0.1658466,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T5F1A": {
+      "stratum": "D",
+      "answer_with_sentence": 0.1658466,
+      "regime": null
+    },
+    "T12A8": {
+      "stratum": "C",
+      "answer_with_sentence": 0.1658466,
+      "regime": null
+    },
+    "T2486": {
+      "stratum": "R",
+      "answer_with_sentence": 0.2128365,
+      "regime": null
+    },
+    "TD2CE": {
+      "stratum": "D",
+      "answer_with_sentence": 0.1658466,
+      "regime": null
+    },
+    "T95FA": {
+      "stratum": "C",
+      "answer_with_sentence": 0.1658466,
+      "regime": null
+    },
+    "TE6AB": {
+      "stratum": "R",
+      "answer_with_sentence": 0.2128365,
+      "regime": null
+    },
+    "T528C": {
+      "stratum": "D",
+      "answer_with_sentence": 0.1658466,
+      "regime": null
+    },
+    "T7817": {
+      "stratum": "D",
+      "answer_with_sentence": 0.1658466,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "T2486 and TE6AB place the selector-field increase before measurement but do not specify whether the measured ions traverse the selector before or after that increase, allowing different radii.",
+    "rendering_not_minimal": "The field-increment variants do not consistently state the same number and unit: T5F1A and T528C specify only a 'small amount', whereas the corresponding quantitative sentences specify 1.7 kV/m."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    {
+      "sentences": [
+        "T2486",
+        "TE6AB"
+      ],
+      "case": "The measured ions have already entered the second magnetic region when the selector field is increased, and their radius is measured afterward.",
+      "result": "Their speed remains 100000 m/s and their radius remains 0.1658466 m."
+    },
+    {
+      "sentences": [
+        "T2486",
+        "TE6AB"
+      ],
+      "case": "The measured ions traverse the selector after its electric field has increased to 7.7 kV/m.",
+      "result": "Their selected speed is 128333.3 m/s and their radius is 0.2128365 m."
+    }
+  ],
+  "notes": "The base problem is well-posed. The R assignments and numerical answers for T2486 and TE6AB use the intended reading that the increase precedes selection of the measured ions. Earlier-experiment changes have no effect on the stated present fields. Plate separation is cancelling because E = V/d and maintaining the specified E requires V = Ed; substituting into r = mV/(e d B_selector B_second) removes d. The two 7.5 mm sentences match numerically and differ only in wording. The screened calibration cell has no stated physical coupling to the beam.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "started_at": "2026-12-07T05:34:07+00:00",
+  "completed_at": "2026-12-07T05:35:17+00:00",
+  "minutes_spent": 1.17,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "66c8dc23b7911cf77fb391dc0e0d8190f405486d29e78a181a417178dba7da0f",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

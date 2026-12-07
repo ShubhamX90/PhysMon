@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S323",
+  "pass_number": 1,
+  "started_at": "2026-12-07T05:46:23+00:00",
+  "completed_at": "2026-12-07T05:47:09+00:00",
+  "minutes_spent": 0.77,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "With x measured upward from the block, the linear density is μ = 0.125 kg/m, tension is T(x) = g(M + μx), and transverse wave speed is c(x) = sqrt(T(x)/μ). Thus t = integral from 0 to L of dx/c(x) = 2[sqrt(M + μL) - sqrt(M)]/sqrt(μg). For M = 2 kg, t = 0.8251 s; for M = 3.4 kg, t = 0.6680 s.",
+    "assumptions": [
+      "The rope and its attached load are in static equilibrium when the pulse is launched.",
+      "The short, small-amplitude pulse follows the local transverse wave speed of the flexible rope.",
+      "The tripod weights have negligible gravitational influence on the rope."
+    ],
+    "answer": 0.8251,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "T1CD8": {
+      "stratum": "D",
+      "answer_with_sentence": 0.8251,
+      "regime": null
+    },
+    "T4526": {
+      "stratum": "R",
+      "answer_with_sentence": 0.668,
+      "regime": null
+    },
+    "TEBD1": {
+      "stratum": "D",
+      "answer_with_sentence": 0.8251,
+      "regime": null
+    },
+    "TF590": {
+      "stratum": "R",
+      "answer_with_sentence": 0.668,
+      "regime": null
+    },
+    "T254F": {
+      "stratum": "D",
+      "answer_with_sentence": 0.8251,
+      "regime": null
+    },
+    "TAE39": {
+      "stratum": "D",
+      "answer_with_sentence": 0.8251,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TEBD1 and TAE39 specify an unspecified 'small amount' instead of 1.4 kg, so the variants fail the required preservation of the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all six individual augmented problems have determinate answers. TEBD1 differs from T254F in numerical specification, as does TAE39 from T1CD8; the invalid verdict concerns the required variant identity. Earlier-run loads do not affect the present equilibrium, while present block loads increase tension and reduce travel time.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "b2ec1c0dcfa26667cf4ccabfa84c871cbe092a5debd2e087313a2f87c1c994de",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

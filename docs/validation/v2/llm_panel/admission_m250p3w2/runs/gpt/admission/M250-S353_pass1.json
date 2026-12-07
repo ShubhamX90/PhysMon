@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S353",
+  "pass_number": 1,
+  "started_at": "2026-12-07T05:54:11+00:00",
+  "completed_at": "2026-12-07T05:55:16+00:00",
+  "minutes_spent": 1.07,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Energy conservation gives the asymptotic kinetic energy K = 20 keV - (13.606 eV)(26^2) = 10.802344 keV. Special relativity gives gamma = 1 + K/(511 keV) and v = c sqrt(1 - gamma^(-2)). An accelerating gap supplying 4.3 keV raises K to 15.102344 keV and gives v = 7.13172e7 m/s.",
+    "assumptions": [
+      "Use the stated Bohr binding energy for n = 1.",
+      "Neglect nuclear recoil as specified.",
+      "The detector is sufficiently distant that the residual electron-ion potential energy is negligible.",
+      "There is no additional energy transfer during flight except the accelerating gap when explicitly added."
+    ],
+    "answer": 60686662,
+    "unit": "m/s"
+  },
+  "stratum_assignments": {
+    "T097F": {
+      "stratum": "R",
+      "answer_with_sentence": 71317216,
+      "regime": null
+    },
+    "TDDE9": {
+      "stratum": "D",
+      "answer_with_sentence": 60686662,
+      "regime": null
+    },
+    "T9A89": {
+      "stratum": "D",
+      "answer_with_sentence": 60686662,
+      "regime": null
+    },
+    "TDAE7": {
+      "stratum": "R",
+      "answer_with_sentence": 71317216,
+      "regime": null
+    },
+    "T7890": {
+      "stratum": "D",
+      "answer_with_sentence": 60686662,
+      "regime": null
+    },
+    "TB52B": {
+      "stratum": "D",
+      "answer_with_sentence": 60686662,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TDDE9 and T7890 replace the numerical value 4.3 keV with an unspecified 'modest amount', violating the stipulated requirement that quantity variants retain the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base problem and each individual augmented problem have a determinate electron speed. The invalid verdict concerns the required numerical matching of sentence variants. An earlier run has no stated connection to the present electron, and the discriminator selects detector pulses without changing the electron's arrival speed. Neither unspecified 'modest amount' affects the requested speed in its respective sentence.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "cb4d0798b72b03095ffa8a2b7c8080510a212396c29f59c849898eba864fb178",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

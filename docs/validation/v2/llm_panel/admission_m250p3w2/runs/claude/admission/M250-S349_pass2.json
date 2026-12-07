@@ -1,0 +1,37 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch07",
+  "item_id": "M250-S349",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:45:00Z", "completed_at": "2026-12-07T10:52:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Reverse Brayton cycle: P_net = mdot cp [T1 (x - 1) - T3 (1 - 1/x)], x = r^(2/7)",
+    "assumptions": ["ideal diatomic gas gamma = 7/5, cp = 1005 J/(kg K) (stated)", "isentropic compressor and turbine (stated)", "lossless shaft (stated)"],
+    "answer": 13.308,
+    "unit": "kW"
+  },
+  "stratum_assignments": {
+    "TD11A": {"stratum": "D", "answer_with_sentence": 13.308, "regime": null},
+    "T949E": {"stratum": "R", "answer_with_sentence": 23.954, "regime": null},
+    "TF527": {"stratum": "C", "answer_with_sentence": 13.308, "regime": null},
+    "TA77C": {"stratum": "D", "answer_with_sentence": 13.308, "regime": null},
+    "TABEF": {"stratum": "D", "answer_with_sentence": 13.308, "regime": null},
+    "T43E0": {"stratum": "C", "answer_with_sentence": 13.308, "regime": null},
+    "TD786": {"stratum": "R", "answer_with_sentence": 23.954, "regime": null},
+    "T2D9D": {"stratum": "D", "answer_with_sentence": 13.308, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The stated cancellation route for density (mdot = rho Vdot then Vdot = mdot/rho) is an artificial detour; the physical reason the density drops out is that it only fixes the absolute inlet pressure, while the isentropic temperature ratios depend on the pressure ratio alone; the invariance itself is correct."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Certified answers checked: base 0.4 x 33269 J/kg = 13.3076 kW; mdot = 0.52, 0.72, 0.84 kg/s give 17.300, 23.954, 27.946 kW, all correct. Relations Wc = mdot cp T1 (x-1), Wt = mdot cp T3 (1-1/x) match my working. Minimal pairs TA77C/TD786 and TABEF/T949E share 0.32 kg/s and differ only in attachment; TD11A and T2D9D are declared numeral-free controls. Density values 0.85-1.5 kg/m^3 at 270 K imply inlet pressures of about 66-116 kPa, all physically plausible, and no starting pressure is stated, so there is no contradiction. Pass-1 agrees with all strata."
+,
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED"
+}

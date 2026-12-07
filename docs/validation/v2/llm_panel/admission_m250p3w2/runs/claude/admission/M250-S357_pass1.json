@@ -1,0 +1,32 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch02",
+  "item_id": "M250-S357",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:00:00Z", "completed_at": "2026-12-07T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Q = (m_He + m_N - m_O - m_H) c^2 (atomic masses, electrons cancel); non-relativistic CM kinetic energy before = K_lab * m_N/(m_He + m_N); total CM kinetic energy after = K_cm,before + Q",
+    "assumptions": ["nitrogen target at rest", "non-relativistic kinematics", "atomic-mass ratio used for the CM fraction (nuclear vs atomic masses changes it by <1e-5 relative)"],
+    "answer": 1.1408,
+    "unit": "MeV"
+  },
+  "stratum_assignments": {
+    "T8633": {"stratum": "D", "answer_with_sentence": 1.1408, "regime": null},
+    "TB895": {"stratum": "D", "answer_with_sentence": 1.1408, "regime": null},
+    "TF42C": {"stratum": "R", "answer_with_sentence": 2.5407, "regime": null},
+    "T79B3": {"stratum": "D", "answer_with_sentence": 1.1408, "regime": null},
+    "T61BF": {"stratum": "R", "answer_with_sentence": 2.5407, "regime": null},
+    "T8784": {"stratum": "D", "answer_with_sentence": 1.1408, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 3,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "In TF42C/T61BF 'gives the alpha particle 1.8 MeV of kinetic energy' most naturally means an extra 1.8 MeV (total 4.8 MeV at the target, answer 2.5407 MeV), but could be read as setting the energy to 1.8 MeV (answer 0.2076 MeV); also 'before the run starts' is odd timing for a stage acting on the beam."},
+  "defect_severity": {"other": "medium"},
+  "counterexamples": [],
+  "notes": "Q = (18.005677 - 18.006957) u x 931.494 MeV/u = -1.19231 MeV. CM fraction 14.003074/18.005677 = 0.777703; K_cm = 2.33311 MeV; answer 2.33311 - 1.19231 = 1.14080 MeV. With 4.8 MeV lab: 3.73298 - 1.19231 = 2.54066 MeV. Threshold lab energy ~1.533 MeV. TB895 and T79B3 state 'a modest amount' rather than 1.8 MeV, so if they are meant as variants of the 1.8 MeV sentences they would not be minimal (no number). Pulse-height analyser threshold affects only which events are recorded, not the CM energy."
+}

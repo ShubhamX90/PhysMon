@@ -1,0 +1,96 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "item_id": "M250-S327",
+  "pass_number": 1,
+  "started_at": "2026-12-07T06:04:58+00:00",
+  "completed_at": "2026-12-07T06:05:50+00:00",
+  "minutes_spent": 0.88,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "With k = 2π/λ and ω = √(gk), the energy speed is c_g = dω/dk = √(gλ/(8π)) = 7.64784 m/s. Thus t = L/c_g = 1800000/7.64784 ≈ 235361 s, or 65.4 hours.",
+    "assumptions": [
+      "The stated deep-water dispersion relation applies throughout the propagation path.",
+      "The base propagation distance is 1800 km.",
+      "A further outward displacement of the storm before emission increases the propagation distance by that displacement."
+    ],
+    "answer": 235361,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "T36F0": {
+      "stratum": "D",
+      "answer_with_sentence": 235361,
+      "regime": null
+    },
+    "TCA91": {
+      "stratum": "R",
+      "answer_with_sentence": 303354,
+      "regime": null
+    },
+    "TE59D": {
+      "stratum": "C",
+      "answer_with_sentence": 235361,
+      "regime": null
+    },
+    "T1C6B": {
+      "stratum": "R",
+      "answer_with_sentence": 303354,
+      "regime": null
+    },
+    "TE8CB": {
+      "stratum": "D",
+      "answer_with_sentence": 235361,
+      "regime": null
+    },
+    "T0243": {
+      "stratum": "C",
+      "answer_with_sentence": 235361,
+      "regime": null
+    },
+    "T2B29": {
+      "stratum": "D",
+      "answer_with_sentence": 235361,
+      "regime": null
+    },
+    "TCB8C": {
+      "stratum": "D",
+      "answer_with_sentence": 235361,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TE8CB and T2B29 use an unspecified 'small amount' instead of the explicit 520 km in the other displacement variants, violating the requirement to preserve the number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "T2B29 permits a ship displacement of 1 km, whereas T36F0 fixes it at 520 km; these variants need not describe the same displacement."
+  ],
+  "notes": "The base physics and all individual numerical answers are well-posed. The invalid verdict concerns the required matching of displacement variants. Moving the storm outward before emission gives L = 2320 km and t ≈ 303354 s (84.3 hours). A displacement on an earlier occasion only does not change the present source distance. Water density multiplies both fluid inertia and gravitational restoring terms and cancels from the stated dispersion relation and group speed. The ship's position does not affect the swell's coastward travel time.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "78acad18a30da1e5afbf9fad2a2ad06c1c1b1067d42a9db9e075ccc3b6faf132",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

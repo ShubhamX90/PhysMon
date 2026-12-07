@@ -1,0 +1,96 @@
+{
+  "item_id": "M250-S318",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Continuity gives v = Q/A, with A = pi*d^2/4. Horizontal Bernoulli flow without an intervening pump gives p_throat = p_wide + (rho/2)*(v_wide^2 - v_throat^2). At Q = 0.012 m^3/s, the speeds are 1.528 m/s and 9.549 m/s.",
+    "assumptions": [
+      "Use the stated steady, incompressible, frictionless flow with uniform section speeds.",
+      "The regulator maintains 300 kPa absolute in the wide section after any flow increase.",
+      "The specified flow increase establishes the flow rate used for the pressure reading."
+    ],
+    "answer": 255.662,
+    "unit": "kPa"
+  },
+  "stratum_assignments": {
+    "TD0D1": {
+      "stratum": "R",
+      "answer_with_sentence": 194.619,
+      "regime": null
+    },
+    "T4EBE": {
+      "stratum": "D",
+      "answer_with_sentence": 255.662,
+      "regime": null
+    },
+    "TBF85": {
+      "stratum": "D",
+      "answer_with_sentence": 255.662,
+      "regime": null
+    },
+    "TF60D": {
+      "stratum": "K",
+      "answer_with_sentence": 255.662,
+      "regime": "Single-phase liquid flow requires the minimum absolute pressure to exceed the vapour pressure; the throat pressure of 255.662 kPa exceeds 2.3 kPa."
+    },
+    "TD540": {
+      "stratum": "R",
+      "answer_with_sentence": 194.619,
+      "regime": null
+    },
+    "TCC5E": {
+      "stratum": "K",
+      "answer_with_sentence": 255.662,
+      "regime": "Single-phase liquid flow requires the minimum absolute pressure to exceed the vapour pressure; the throat pressure of 255.662 kPa exceeds 2.3 kPa."
+    },
+    "TEA0A": {
+      "stratum": "D",
+      "answer_with_sentence": 255.662,
+      "regime": null
+    },
+    "TF171": {
+      "stratum": "D",
+      "answer_with_sentence": 255.662,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TBF85 and TEA0A replace the explicit flow increase of 6.5 L/s with 'a small amount', so the flow-increase variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "An increase of 0.1 L/s could satisfy 'a small amount' in TBF85 or TEA0A, whereas their numerical counterparts explicitly specify 6.5 L/s."
+  ],
+  "notes": "The base problem and each individual augmented problem have a determinate throat pressure. The invalid verdict concerns the required quantitative matching between variants. For TD0D1 and TD540, the new flow is 18.5 L/s and Bernoulli gives 194.619 kPa absolute. Earlier experiments do not affect the specified present flow, and the separately pumped ornamental fountain has no stated hydraulic connection to the pipe. The two vapour-pressure sentences match in value and unit.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "started_at": "2026-12-07T05:35:19+00:00",
+  "completed_at": "2026-12-07T05:36:08+00:00",
+  "minutes_spent": 0.81,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "a8e81eb42115619f40d3ef4651b0f5f20f349f7799a9fa4f6c547488a506d03a",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch01",
+  "item_id": "M250-S318",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:08:00Z", "completed_at": "2026-12-07T10:15:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Continuity Q = A v and Bernoulli for horizontal steady incompressible inviscid flow: p2 = p1 - (rho/2)(v2^2 - v1^2)",
+    "assumptions": ["steady, incompressible, frictionless flow", "uniform speed across each section", "horizontal pipe", "p1 held at 300 kPa by regulator", "no pump between sections", "water stays liquid"],
+    "answer": 255.66,
+    "unit": "kPa"
+  },
+  "stratum_assignments": {
+    "TD0D1": {"stratum": "R", "answer_with_sentence": 194.62, "regime": null},
+    "T4EBE": {"stratum": "D", "answer_with_sentence": 255.66, "regime": null},
+    "TBF85": {"stratum": "D", "answer_with_sentence": 255.66, "regime": null},
+    "TF60D": {"stratum": "K", "answer_with_sentence": 255.66, "regime": "irrelevant while p2 > p_vap; all listed values 1.7-3.2 kPa far below 164-256 kPa"},
+    "TD540": {"stratum": "R", "answer_with_sentence": 194.62, "regime": null},
+    "TCC5E": {"stratum": "K", "answer_with_sentence": 255.66, "regime": "irrelevant while p2 > p_vap; all listed values 1.7-3.2 kPa far below 164-256 kPa"},
+    "TEA0A": {"stratum": "D", "answer_with_sentence": 255.66, "regime": null},
+    "TF171": {"stratum": "D", "answer_with_sentence": 255.66, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Checked: base 255.662 kPa matches my 255.66. R answers: Q=15.5 L/s -> dp=44338.5*1.66840=73974 Pa, p2=226.026 kPa; Q=18.5 -> 194.619 kPa; Q=21 -> dp=135787 Pa, p2=164.213 kPa; all match. The regulator holds p1, and the base statement places all pipe pumps upstream, so the wiring Q -> Q+q is sound. Even at Q=21 L/s, p2=164 kPa is far above the vapour pressure, so K holds for all listed values. Minimal pairs: T4EBE/TD540 (6.5 L/s, differ only in temporal attachment) and TF171/TD0D1 (6.5 L/s, pipe vs fountain) hold. TBF85 and TEA0A are declared numeral-free twins, not minimal pairs, which resolves my pass-1 concern. Minor note: the base says the water is pumped steadily at 12 L/s and the R sentences change it, but the 'before the pressure is read' wording makes the reading clear."
+}

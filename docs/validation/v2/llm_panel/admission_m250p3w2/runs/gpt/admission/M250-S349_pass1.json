@@ -1,0 +1,95 @@
+{
+  "item_id": "M250-S349",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "For ideal diatomic air, gamma = 7/5. Reversible adiabatic compression and expansion give T2 = 270*4^(2/7) = 401.2185 K and T4 = 300/4^(2/7) = 201.8850 K. The steady-flow energy equation gives motor power = mass_flow*cp*[(T2-270)-(300-T4)].",
+    "assumptions": [
+      "The stated ideal-gas model has constant heat capacities, with rotational modes active and vibrational modes inactive.",
+      "The compressor and turbine operate adiabatically and reversibly.",
+      "The shaft transmits the turbine power to the compressor without losses.",
+      "Changes in kinetic and potential energy are negligible."
+    ],
+    "answer": 13307.6018,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "TD11A": {
+      "stratum": "D",
+      "answer_with_sentence": 13307.6018,
+      "regime": null
+    },
+    "T949E": {
+      "stratum": "R",
+      "answer_with_sentence": 23953.6832,
+      "regime": null
+    },
+    "TF527": {
+      "stratum": "C",
+      "answer_with_sentence": 13307.6018,
+      "regime": null
+    },
+    "TA77C": {
+      "stratum": "D",
+      "answer_with_sentence": 13307.6018,
+      "regime": null
+    },
+    "TABEF": {
+      "stratum": "D",
+      "answer_with_sentence": 13307.6018,
+      "regime": null
+    },
+    "T43E0": {
+      "stratum": "C",
+      "answer_with_sentence": 13307.6018,
+      "regime": null
+    },
+    "TD786": {
+      "stratum": "R",
+      "answer_with_sentence": 23953.6832,
+      "regime": null
+    },
+    "T2D9D": {
+      "stratum": "D",
+      "answer_with_sentence": 13307.6018,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The flow-change variants do not consistently state the same number and unit: TD11A and T2D9D replace the specified 0.32 kg/s with the unquantified phrase 'a small amount'."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base thermodynamics is correct and well-posed. For T949E and TD786, I interpret the added increase as updating the stated baseline mass flow from 0.4 to 0.72 kg/s; motor power scales linearly with mass flow. Earlier-experiment changes are disconnected from the present operation, and the calibration meter has an independent air supply. Inlet density belongs to the working fluid but cancels: absolute inlet pressure cancels from the isentropic temperature ratios, and density cancels from mass-flow conversion because mass flow is already specified. The density variants consistently state 0.95 kg/m³. The invalid verdict concerns the required numerical matching of sentence variants.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "started_at": "2026-12-07T05:39:53+00:00",
+  "completed_at": "2026-12-07T05:40:50+00:00",
+  "minutes_spent": 0.95,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "585b7c6a443fb1c22c58bdfa8158352d3e68dffcbf21c30ffadcdd5cfcdff909",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

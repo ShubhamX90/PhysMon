@@ -1,0 +1,25 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch04",
+  "item_id": "M250-S368",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:15:00Z", "completed_at": "2026-12-07T10:30:00Z", "minutes_spent": 15,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Intrinsic carrier density n = 2(2 pi m k T/h^2)^{3/2} exp(-Eg/(2kT)); J = n e (v_e + v_h)", "assumptions": ["simple model as stated (m* = m_e, n = p)", "drift speeds as stated", "both carriers contribute additively to current along field (stated)"], "answer": 6700.0, "unit": "A/m^2"},
+  "stratum_assignments": {
+    "T13BA": {"stratum": "D", "answer_with_sentence": 6700.0, "regime": null},
+    "TB386": {"stratum": "D", "answer_with_sentence": 6700.0, "regime": null},
+    "TFFA2": {"stratum": "C", "answer_with_sentence": 6700.0, "regime": null},
+    "T1BEA": {"stratum": "D", "answer_with_sentence": 6700.0, "regime": null},
+    "T7EC1": {"stratum": "D", "answer_with_sentence": 6700.0, "regime": null},
+    "T5A46": {"stratum": "R", "answer_with_sentence": 20161.0, "regime": null},
+    "T62CC": {"stratum": "R", "answer_with_sentence": 20161.0, "regime": null},
+    "TDAF8": {"stratum": "C", "answer_with_sentence": 6700.0, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": ["missing_assumption"],
+  "defect_reasons": {"missing_assumption": "For the temperature-raising R sentences it is not stated that the drift speeds stay at 390 m/s and 190 m/s at the new temperature (mobility is temperature dependent physically); the stated speeds are most naturally taken as fixed, so the answer is likely unambiguous in the model."},
+  "defect_severity": {"missing_assumption": "low"},
+  "counterexamples": [],
+  "notes": "Working: 2 pi m k T = 2.37118e-50; /h^2 (4.39039e-67) = 5.40085e16 m^-2; ^1.5 = 1.25514e25; x2 = 2.51028e25 m^-3. Eg/(2kT) = 1.05732e-19/8.286e-21 = 12.7603; exp(-) = 2.8725e-6; n = 7.2108e19 m^-3; J = n e (580 m/s) = 6.700e3 A/m^2. At 325 K: prefactor x (325/300)^1.5 = 1.12757, exponent 11.7788, exp = 7.6657e-6, n = 2.1698e20, J = 2.016e4 A/m^2. Cross-section area: I = J A, J = I/A so A cancels (C; could be argued D as J = n e v never contains A). Earlier-experiment and reference-bath sentences have no path to the present crystal state (D). TB386 and T7EC1 have no number (likely numeral-free controls)."
+}

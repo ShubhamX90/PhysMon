@@ -1,0 +1,116 @@
+{
+  "item_id": "M250-S339",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Force balance in the selector gives eE = evB1, hence v = E/B1. Magnetic circular motion gives r = mv/(eB2) = mE/(eB1B2).",
+    "assumptions": [
+      "Use 1 u = 1.66053906660e-27 kg.",
+      "The ions retain their selected speed on entering the second magnetic field.",
+      "For the claimed increased-field answers, the measured ions must traverse the selector after its field has increased."
+    ],
+    "answer": 16.58465984,
+    "unit": "cm"
+  },
+  "stratum_assignments": {
+    "T5F1A": {
+      "stratum": "D",
+      "answer_with_sentence": 16.58465984,
+      "regime": null
+    },
+    "T12A8": {
+      "stratum": "C",
+      "answer_with_sentence": 16.58465984,
+      "regime": null
+    },
+    "T2486": {
+      "stratum": "R",
+      "answer_with_sentence": 21.2836468,
+      "regime": null
+    },
+    "TD2CE": {
+      "stratum": "D",
+      "answer_with_sentence": 16.58465984,
+      "regime": null
+    },
+    "T95FA": {
+      "stratum": "C",
+      "answer_with_sentence": 16.58465984,
+      "regime": null
+    },
+    "TE6AB": {
+      "stratum": "R",
+      "answer_with_sentence": 21.2836468,
+      "regime": null
+    },
+    "T528C": {
+      "stratum": "D",
+      "answer_with_sentence": 16.58465984,
+      "regime": null
+    },
+    "T7817": {
+      "stratum": "D",
+      "answer_with_sentence": 16.58465984,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "T2486 and TE6AB specify that the selector field increases before radius measurement but do not specify that the measured ions pass through the selector after the increase, so their radius is not uniquely determined."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high"
+  },
+  "counterexamples": [
+    {
+      "sentences": [
+        "T2486",
+        "TE6AB"
+      ],
+      "case": "The measured ions enter the second magnetic region before the selector field increases, and their radius is measured afterward.",
+      "result": "Their speed remains 100000 m/s and their radius remains 16.58465984 cm, contradicting the certified 21.2836 cm."
+    },
+    {
+      "sentences": [
+        "T2486",
+        "TE6AB"
+      ],
+      "case": "The measured ions traverse the selector after its field increases to 7.7 kV/m.",
+      "result": "Their selected speed is 128333.3 m/s and their radius is 21.2836468 cm."
+    }
+  ],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "notes": "All certified numbers are arithmetically correct under the intended timing assumption. The increased-field radii at increments 0.8, 1.7 and 2.6 kV/m are respectively 18.7959478, 21.2836468 and 23.7713458 cm. However, that timing assumption is absent from the problem and added sentences, so the R certificates are not unconditionally correct. The R assignments and displayed answers above use the intended interpretation. The cancellation expression is dimensionally correct with consistent unit conversions: V = E d and E = V/d remove the plate separation when E is specified. The screened calibration cell and completed earlier experiment have no stated coupling to the present beam. I withdraw the pass-1 rendering_not_minimal flag: pass 2 identifies the numeral-free sentences as intentional controls, and neither is claimed as a minimal pair. Both explicitly claimed minimal pairs preserve the numerical increment and unit while changing its attachment. The two plate-separation sentences also match.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "started_at": "2026-12-07T05:35:17+00:00",
+  "completed_at": "2026-12-07T05:36:04+00:00",
+  "minutes_spent": 0.78,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "9afe8f32c4a365b2d2d2eeb65ad210150e407afef7cd794d728a8ad79dac04ea",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

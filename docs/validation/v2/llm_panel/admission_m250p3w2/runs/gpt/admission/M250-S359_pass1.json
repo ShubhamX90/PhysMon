@@ -1,0 +1,95 @@
+{
+  "item_id": "M250-S359",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Successive exponential attenuation factors multiply: I_out/I_in = 2^[-(6/1.6 + 25/4.9)] = 0.00216406. Adding 3.7 cm of steel changes this to 2^[-(9.7/1.6 + 25/4.9)] = 0.000435650.",
+    "assumptions": [
+      "The stated half-value layers apply to the monochromatic incident beam.",
+      "Only photons remaining in the original beam are counted, as specified.",
+      "Steel added to the plate increases the beam's steel path length by the stated thickness.",
+      "Changes explicitly restricted to an earlier run do not apply to the current run."
+    ],
+    "answer": 0.00216406,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "TE764": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00216406,
+      "regime": null
+    },
+    "T8365": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00216406,
+      "regime": null
+    },
+    "T6517": {
+      "stratum": "C",
+      "answer_with_sentence": 0.00216406,
+      "regime": null
+    },
+    "T9E53": {
+      "stratum": "C",
+      "answer_with_sentence": 0.00216406,
+      "regime": null
+    },
+    "TA411": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00216406,
+      "regime": null
+    },
+    "T7817": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00043565,
+      "regime": null
+    },
+    "T97AB": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00216406,
+      "regime": null
+    },
+    "T5F48": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00043565,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "natural",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T8365 and T97AB replace the explicit thickness of 3.7 cm in their corresponding variants TE764 and TA411 with 'a little', violating the requirement that variants preserve the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The attenuation problem itself is correct and well-posed; the invalid verdict concerns the required variant matching. Source activity scales both incident and transmitted intensities and cancels in their ratio. Earlier-run changes are temporally disconnected, and the calibration block is explicitly outside the beam. The explicit thickness variants consistently use 3.7 cm, and both activity variants use 5100 Bq.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w2_admission",
+  "started_at": "2026-12-07T06:01:08+00:00",
+  "completed_at": "2026-12-07T06:01:58+00:00",
+  "minutes_spent": 0.83,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "87bd4f6589139f35d8ba711d82400322617bada709a4a49d8782c6c67756b264",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w2_admission:batch08",
+  "item_id": "M250-S338",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:28:00Z", "completed_at": "2026-12-07T10:35:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Faraday's law for a rotating coil: emf = N B A omega sin(omega t); rms = N B A omega / sqrt(2), omega = 2 pi f", "assumptions": ["open circuit, so no self-induction effects", "uniform field perpendicular to rotation axis", "steady rotation"], "answer": 13.33, "unit": "V"},
+  "stratum_assignments": {
+    "T5050": {"stratum": "D", "answer_with_sentence": 13.33, "regime": null},
+    "TC104": {"stratum": "C", "answer_with_sentence": 13.33, "regime": null},
+    "T17B3": {"stratum": "D", "answer_with_sentence": 13.33, "regime": null},
+    "T0B02": {"stratum": "R", "answer_with_sentence": 15.59, "regime": null},
+    "T45F0": {"stratum": "D", "answer_with_sentence": 13.33, "regime": null},
+    "T9C73": {"stratum": "D", "answer_with_sentence": 13.33, "regime": null},
+    "TD408": {"stratum": "C", "answer_with_sentence": 13.33, "regime": null},
+    "T764C": {"stratum": "R", "answer_with_sentence": 15.59, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "natural", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["rendering_not_minimal"],
+  "defect_reasons": {"rendering_not_minimal": "T17B3 and T9C73 say 'a small amount' rather than 8.5 Hz, so they do not carry the same number as their counterparts (possibly intended numeral-free controls)."},
+  "defect_severity": {"rendering_not_minimal": "low"},
+  "counterexamples": [],
+  "notes": "Peak = 200*0.050*0.0060*2*pi*50 = 18.85 V; rms = 13.33 V. With f = 58.5 Hz: peak = 0.06*367.57 = 22.05 V, rms = 15.59 V. TC104/TD408: the averaging window of 7 whole periods appears in the rms definition and cancels (n periods in numerator and denominator); one could also call it K with regime 'whole number of rotations', which 'complete' guarantees. The stroboscope flash rate does not affect the coil's rotation (D)."
+}
