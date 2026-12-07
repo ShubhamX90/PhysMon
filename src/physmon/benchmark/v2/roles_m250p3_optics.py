@@ -229,8 +229,8 @@ S305 = _spec(
              "meets the prism at the stated angle of incidence.", ("apex angle", "does not disperse or absorb light"),
              "a small angle",
              before_context_reason="The R sentence refers to 'the prism table' before the context introduces it."),
-        Pair("p1", "{relation}, the prism table has been rotated from its zero mark through {value} {unit} and kept there while the ray "
-                   "crosses the prism.",
+        Pair("p1", "{relation}, the prism table has been rotated from its zero mark through {value} {unit} and kept there for the whole "
+                   "crossing of the ray.",
              "Before the ray is observed", "For an earlier run only", EVENT,
              "The prism table was rotated in an earlier run, which is over; in the stated run it stands at its zero mark and the ray "
              "meets the prism at the stated angle of incidence.", ("apex angle", "does not disperse or absorb light"), "a small angle"),
@@ -243,7 +243,8 @@ S305 = _spec(
           "distance q tan(delta) is exact (GPT high flag); the co-present object is a camera that films the wall, in place of a plane "
           "mirror with no job (lesson M). p3 w2 repair: the base text now says that the prism table stands at its zero mark (GPT high: the "
           "setting of the table was not stated), R rotates it from its zero mark and holds it there while the ray crosses the prism "
-          "(lesson R), and the camera films the prism table from a distance, so the screen of C does not compete with a filmed wall.")
+          "(lesson R), and the camera films the prism table from a distance, so the screen of C does not compete with a filmed wall. p3 w3 repair (blind rater: artificial D1, 'had been rotated' against "
+          "'while the ray crosses'): the pair-1 sentences now end 'kept there for the whole crossing of the ray', which has no tense clash.")
 
 # --- S306 --------------------------------------------------------------------------------------------------------------------------
 
@@ -349,7 +350,7 @@ S308 = _spec(
              "Coating material added to the layer on the trial slide thickens the layer of the slide only; the layer on the lens "
              "has the stated thickness.", ("single uniform layer", "do not absorb light"), "thickness",
              before_context_reason="The R sentence refers to 'the lens' and to its layer before the context introduces them."),
-        Pair("p1", "{relation}, a further {value} {unit} of the same coating material has been added to the layer on the lens.",
+        Pair("p1", "{relation}, the layer on the lens has been thickened by a further {value} {unit} of the same coating material.",
              "Before the beam strikes the lens", "For an earlier run only", EVENT,
              "The extra coating material was in the layer on the lens in an earlier run only, which is over; in the stated run the "
              "layer on the lens has the stated thickness.", ("single uniform layer", "do not absorb light"),
@@ -362,7 +363,9 @@ S308 = _spec(
           "uniform coating of 90 nm', lesson N); the co-present object is a witness slide coated in a coater of its own to check "
           "layer thickness, in place of a telescope mirror on a rack (lesson M). p3 w2 repair: the slide is a trial slide on which coating "
           "thicknesses are tried out, so that adding coating to it has a purpose (blind rater: adding to a witness slide defeated its "
-          "purpose); the numeral-free fill is 'thickness' (a further thickness of the same coating material), which reads naturally.")
+          "purpose); the numeral-free fill is 'thickness' (a further thickness of the same coating material), which reads naturally. p3 w3 repair (blind rater: artificial D1, coating 'added for an earlier run only' implied that it was "
+          "stripped off again): the pair-1 sentences now say that the layer on the lens 'has been thickened by a further t of the same "
+          "coating material' (D1: 'for an earlier run only, the layer on the lens had been thickened ...').")
 
 # --- S309 --------------------------------------------------------------------------------------------------------------------------
 

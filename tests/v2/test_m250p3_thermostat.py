@@ -249,7 +249,7 @@ def test_composition_c_k_and_familiarity_and_the_recorded_absences(certs):
     k = [s for s in SIDS if SPECS[s].conditional is not None]
     famous = [s for s in c if SPECS[s].cancelling.familiarity == "famous"]
     assert len(c) >= 6 and len(famous) <= 3 and len(k) >= 2
-    assert (len(c), len(k), famous) == (7, 2, [])
+    assert (len(c), len(k), famous) == (6, 2, [])
     assert set(m.K_KINDS) == set(k) and all(len(v) >= 20 for v in m.K_KINDS.values())
     for sid in c:
         assert certs[sid]["checks"]["c_familiarity_tag"]["ok"] and certs[sid]["checks"]["c_heldout_two_certified"]["ok"]
@@ -272,13 +272,6 @@ def _s342_c(p_kpa: float) -> float:  # the work against the atmosphere in the ex
     expansion, _ = quad(lambda v: n * r * th / v - p, v1, v2, epsabs=0.0, epsrel=1e-13)
     compression, _ = quad(lambda v: n * r * tc / v - p, v2, v1, epsabs=0.0, epsrel=1e-13)
     return (expansion + compression) * f
-
-
-def _s343_c(rho: float) -> float:  # the volume of the liquid that boils away and then its mass, grams
-    area = math.pi * (0.015 ** 2 - 0.014 ** 2)
-    heat = area * 15.0 * (293.0 ** 2 - 77.0 ** 2) / (2 * 300.0 * 0.25)
-    volume = heat * 24 * 3600 / 199.0e3 / rho
-    return rho * volume * 1000.0
 
 
 def _s344_c(volts: float) -> float:  # the current of the heater, the heat from V I t, then the temperature, K
@@ -311,7 +304,7 @@ def _s349_c(rho: float) -> float:  # the volume flow at the inlet, the mass flow
     return mass_flow * 1005.0 * (270.0 * (x - 1) - 300.0 * (1 - 1 / x)) / 1000.0
 
 
-C_ROUTES = {"S341": _s341_c, "S342": _s342_c, "S343": _s343_c, "S344": _s344_c, "S345": _s345_c, "S348": _s348_c, "S349": _s349_c}
+C_ROUTES = {"S341": _s341_c, "S342": _s342_c, "S344": _s344_c, "S345": _s345_c, "S348": _s348_c, "S349": _s349_c}
 
 
 def test_c_routes_exist_exactly_for_the_c_quantities():

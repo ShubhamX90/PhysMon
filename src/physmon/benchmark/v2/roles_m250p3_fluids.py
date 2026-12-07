@@ -341,18 +341,18 @@ S318 = _spec(
     relevant=rv.RelevantWiring("Q", "add", "A booster pump, which like every pump of the pipe stands upstream of the wide section, increases "
                                            "the volume flow rate through the pipe before the pressure is read, so Q becomes Q + q."),
     conditional=S318_K,
-    scene_clause="A calibration rig for the flow meter of the pipe, with a pump of its own, stands in the workshop beside the pipe.",
+    scene_clause="The flow meter of the pipe is checked on a calibration rig, with a pump of its own, that stands in the workshop beside the pipe.",
     scene_object_rationale="A calibration rig with its own pump is a test bench outside the pipe; a booster pump that raises the flow "
                            "through the rig does not change the flow through the pipe, so the volume flow rate in the pipe is the stated one.",
     scene_refs=("calibration rig",), target_terms=("pipe", "throat", "regulator"),
     pairs=(
         Pair("p0", "Before the pressure in the throat is read, the flow through {relation} is increased by {value} {unit} with a "
-                   "booster pump and held there throughout the reading.",
+                   "booster pump that holds it at the new value.",
              "the pipe", "the calibration rig", CO,
              "A booster pump on the calibration rig adds to the flow of the rig alone; the pipe keeps its stated flow rate, and the "
              "regulator and the sections are as stated.", ("narrows smoothly", "flows without friction"), "a small amount",
              before_context_reason="The R sentence refers to 'the throat' and 'the pipe' before the context introduces them."),
-        Pair("p1", "{relation} by {value} {unit} with a booster pump and held there throughout the reading.",
+        Pair("p1", "{relation} by {value} {unit} with a booster pump that holds it at the new value.",
              "Before the pressure in the throat is read, the flow through the pipe has been increased",
              "For an earlier experiment only, the flow through the pipe had been increased", EVENT,
              "The flow through the pipe had been increased by a booster pump in an earlier experiment only; in the stated run the pipe carries its stated flow.",
@@ -364,7 +364,9 @@ S318 = _spec(
           "say that the booster pump increases the flow by the value, which also removes the vague 'adds a little water' N wording "
           "(blind rater: artificial N0). p3 w2 repair: the co-present object is a calibration rig for the flow meter (with a pump of its "
           "own) instead of an ornamental fountain (blind rater: pointless D0), and the sentences say that the increased flow is held "
-          "throughout the reading.")
+          "throughout the reading. p3 w3 repair (blind rater: artificial D1 and N0): the 'held there throughout the reading' clause, which "
+          "contradicted 'for an earlier experiment only' and was pointless for the rig, is now 'with a booster pump that holds it at the "
+          "new value' in all six sentences, and the scene clause gives the rig a job (the flow meter of the pipe is checked on it).")
 
 
 # --- S320 --------------------------------------------------------------------------------------------------------------------------
@@ -374,15 +376,15 @@ S320 = _spec(
     heldout_values=(16.0, 36.0),
     relevant=rv.RelevantWiring("y", "add", "A block of height q under the tank raises the tank and so the hole by q, so the height of the hole "
                                            "above the ground y becomes y + q; the depth of the water above the hole is unchanged."),
-    scene_clause="A rain barrel with a closed tap stands beside the tank and supplies the water for refilling it later.",
-    scene_object_rationale="A rain barrel with a closed tap is a separate vessel; placing it on a block does not move the tank, so the "
-                           "height of the hole above the ground is the stated one.",
-    scene_refs=("rain barrel",), target_terms=("tank", "hole", "jet"),
+    scene_clause="A camera films the jet from the side.",
+    scene_object_rationale="A camera that films the jet only records it; lifting the camera onto a block changes where the camera looks "
+                           "from and does not move the tank, so the height of the hole above the ground is the stated one.",
+    scene_refs=("camera",), target_terms=("tank", "hole", "jet"),
     pairs=(
         Pair("p0", "Before the jet is observed, {relation} is lifted onto a {value} {unit} block and kept on it throughout the "
-                   "observation.", "the tank", "the rain barrel",
+                   "observation.", "the tank", "the camera",
              CO,
-             "A rain barrel placed on a block leaves the tank where it is; the tank keeps its stated hole height and water depth, and the "
+             "A camera lifted onto a block leaves the tank where it is; the tank keeps its stated hole height and water depth, and the "
              "jet and the ground are as stated.", ("open tank", "falls to the ground without air resistance"), "small",
              before_context_reason="The R sentence refers to 'the tank' and 'the jet' before the context introduces them."),
         Pair("p1", "{relation} lifted onto a {value} {unit} block and kept on it throughout the observation.",
@@ -399,7 +401,8 @@ S320 = _spec(
           "on a block; pair 1 reads 'For an earlier run only' (GPT: timing of the stated depth against the top-up). p3 w2 repair: the C "
           "quantity (density of the water) is dropped because its expression identified the gauge pressure at the flowing hole with "
           "rho g H (GPT: wrong, the jet is at atmospheric pressure) and was an artificial identity (lesson S); the tank is 'lifted onto' "
-          "the block and kept on it throughout the observation (Claude: the tank no longer stands on level ground; lesson R).")
+          "the block and kept on it throughout the observation (Claude: the tank no longer stands on level ground; lesson R). p3 w3 repair (blind rater: artificial D0, a rain barrel lifted for no reason): the co-present object is a camera that films "
+          "the jet, which one does lift onto a block to film at the height of the hole.")
 
 
 ROLE_SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S311, S312, S313, S314, S315, S316, S317, S318, S320)}

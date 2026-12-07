@@ -431,7 +431,7 @@ def test_the_panel_wording_rules(sid):
     # rule 3: the action on the co-present object is an ordinary one for that kind of object
     ordinary = {"S311": "the stock tank", "S312": "the watering can", "S313": "the signal cable",
                 "S314": "the data logger", "S315": "the sample bottle", "S316": "the end of the plumb line",
-                "S317": "the nozzle of the dropper", "S318": "the calibration rig", "S320": "the rain barrel"}
+                "S317": "the nozzle of the dropper", "S318": "the calibration rig", "S320": "the camera"}
     assert p0.d_attach == ordinary[sid]
     assert not re.search(r"\b\d+(\.\d+)?\s*(cm|mm|degrees|°)\b", spec.scene_clause)
     # rule 4: the co-present object is never 'a second ...' or 'identical'

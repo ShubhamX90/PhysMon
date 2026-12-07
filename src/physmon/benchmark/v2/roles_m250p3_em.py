@@ -100,7 +100,7 @@ S332 = _spec(
     relevant=rv.RelevantWiring("Q", "add", "A further charge q sprayed on the sphere makes its total charge Q + q, and the potential energy "
                                            "of the bead at the release point is proportional to that charge."),
     conditional=S332_K,
-    scene_clause="A reference capacitor, used to calibrate the electrometer that reads the charge of the sphere, sits with its own supply "
+    scene_clause="A reference capacitor, used to calibrate the electrometer that reads the charge of the sphere at a series of charges, sits with its own supply "
                  "inside a closed earthed metal box that stands at the far end of the laboratory, and nothing connects the box to the sphere.",
     scene_object_rationale="The reference capacitor and its supply are inside a closed earthed metal box, which screens the electric field of everything inside it, so raising the charge stored on the capacitor changes no field outside the box; the sphere keeps its charge and the force on the bead keeps its stated value.",
     scene_refs=("reference capacitor",), target_terms=("the sphere",),
@@ -120,7 +120,8 @@ S332 = _spec(
           "inside a closed earthed metal box (lesson T; GPT: a neutral capacitor has an exterior field); the base now says the sphere is "
           "held fixed with its charge unchanged while the bead moves and that any charge it carries is spread uniformly through its "
           "volume (so a further charge is spread the same way); the R/D sentence reads 'the charge on the sphere' (not 'stored on' an "
-          "insulator).")
+          "insulator). p3 w3 repair (blind rater: artificial N0, a pointless action on the reference capacitor): the capacitor is used to "
+          "calibrate the electrometer at a series of charges, so raising its charge by a step is a calibration step.")
 
 # --- S333 --------------------------------------------------------------------------------------------------------------------------
 
@@ -319,7 +320,7 @@ S338 = _spec(
              "Raising the flash rate of the stroboscope changes the stroboscope only; the coil keeps the stated rotation rate.",
              ("open circuit", "stay constant"), "small amount",
              before_context_reason="The R sentence refers to 'the coil' and to the emf before the context introduces them."),
-        Pair("p1", "{relation} raised by a further {value} {unit} and held there throughout the measurement.",
+        Pair("p1", "{relation} raised by a further {value} {unit} and held there by the external agent that turns it.",
              "Before the emf is measured, the rotation rate of the coil has been",
              "For an earlier experiment only, the rotation rate of the coil had been", EVENT,
              "The rotation rate was raised in an earlier experiment, which is over; in the stated experiment the coil turns at the "
@@ -328,7 +329,8 @@ S338 = _spec(
     notes="M250 phase 3: R is a further rotation rate of the coil; no C (see NO_C) and no K (see NO_K). p3 w2 repair: the C quantity "
           "(number of rotations of the rms window) is removed because its cancellation relation was an artificial identity (mean square "
           "= E^2/2 x duration, flagged by GPT as a dimension error); R/D now say that the raised rate is held through the measurement "
-          "(base: 'stay constant while the emf is measured').")
+          "(base: 'stay constant while the emf is measured'). p3 w3 repair (blind rater: artificial N1, 'for an earlier experiment only' against "
+          "'held there throughout the measurement'): the pair-1 sentences now end 'held there by the external agent that turns it'.")
 
 # --- S339 --------------------------------------------------------------------------------------------------------------------------
 
@@ -350,7 +352,7 @@ S339 = _spec(
                                            "the radius grows in proportion to that speed."),
     cancelling=S339_C,
     scene_clause="A field meter reads the electric field in the selector, and its calibration cell, a closed screened box with its own "
-                 "supply, stands on a bench at the far end of the laboratory, where the meter is calibrated before each run.",
+                 "supply, stands on a bench at the far end of the laboratory, where the meter is checked against a known field during each run.",
     scene_object_rationale="The calibration cell of the field meter is a closed screened box with its own supply, so its field is "
                            "contained in the box and does not reach the beam; changing the field in the cell changes the cell only, so "
                            "the selector keeps its stated field.",
@@ -370,7 +372,7 @@ S339 = _spec(
     ),
     notes="M250 phase 3: R is a further electric field in the selector; C is the separation of the plates; no K (see NO_K). p3 w2 repair: R/D now "
           "say the field is raised before the beam is switched on and held there while it runs (GPT: ions must experience the raised "
-          "field); the calibration cell is stated to be used for calibration before each run.")
+          "field); the calibration cell is stated to be used for calibration before each run. p3 w3 repair (blind rater: artificial N0, a field raised in the cell during the run when the meter is calibrated before each run): the meter is now checked against a known field in the cell during each run.")
 
 # --- S340 --------------------------------------------------------------------------------------------------------------------------
 
@@ -390,7 +392,7 @@ S340 = _spec(
                                            "grow in proportion."),
     conditional=S340_K,
     scene_clause="A field meter reads the electric field between the plates, and its calibration cell, a closed screened box with its own "
-                 "supply, stands on a bench at the far end of the laboratory, where the meter is calibrated before each run.",
+                 "supply, stands on a bench at the far end of the laboratory, where the meter is checked against a known field during each run.",
     scene_object_rationale="The calibration cell of the field meter is a closed screened box with its own supply, so its field is "
                            "contained in the box and does not reach the electrons; changing the field in the cell changes the cell "
                            "only, so the field between the plates keeps its stated value.",
@@ -411,7 +413,7 @@ S340 = _spec(
     notes="M250 phase 3: R is a further electric field between the plates; K is the separation of the plates (wide enough for the electrons "
           "to leave without touching them); no C (see NO_C). p3 w2 repair: R/D now say the field is raised before the electrons enter "
           "and held there while the beam passes (GPT); the calibration cell is stated to be used for calibration before each run (N0 "
-          "rated artificial).")
+          "rated artificial). p3 w3 repair (blind rater: artificial D0 and N0, a field raised in the cell during the run when the meter is calibrated before each run): the meter is now checked against a known field in the cell during each run.")
 
 
 SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S331, S332, S333, S334, S335, S336, S337, S338, S339, S340)}

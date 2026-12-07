@@ -428,7 +428,7 @@ def s369_rods_closing_a_gap() -> Structure:
          Assumption("A-linear", "The length of each rod grows in proportion to its length and to the temperature rise, with the stated coefficient of linear expansion of its material, which does not depend on the "
                     "temperature.", "modelling", ("asteel", "abrass"))),
         _spec("A steel rod of length {Ls} m and a brass rod of length {Lb} m lie end to end on a straight line, each with its far end against a rigid wall that neither moves "
-              "nor expands, and a gap of {gap} mm separates the ends of the two rods; the walls are set so that, with the rods in place, this gap separates their ends. Both rods are free to expand along their length, stay straight and are heated uniformly. The "
+              "nor expands. The walls are put up against the far ends of the rods, and a gap of {gap} mm then separates the ends of the two rods. Both rods are free to expand along their length, stay straight and are heated uniformly. The "
               "length of each rod grows in proportion to its length and to the temperature rise: the coefficient of linear expansion is {asteel} per kelvin for steel and {abrass} "
               "per kelvin for brass, and neither depends on the temperature.",
               "By how much must the temperature rise for the rods to touch?", "temperature rise for the rods to touch", "K",

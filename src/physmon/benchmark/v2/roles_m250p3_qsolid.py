@@ -299,13 +299,13 @@ S369 = _spec(
                            "changes nothing in the rods, so the length of the brass rod is the stated one.",
     scene_refs=("thermocouple lead",), target_terms=("rod", "steel", "brass", "wall"),
     pairs=(
-        Pair("p0", "Before the rods are heated, {relation} is extended by joining on a further {value} {unit} piece of the same material.",
+        Pair("p0", "Before the walls are put up, {relation} is extended by joining on a further {value} {unit} piece of the same material.",
              "the brass rod", "the thermocouple lead", CO,
              "Extending the thermocouple lead changes only the lead; the brass rod keeps its stated length, and the gap and the coefficients are as "
              "stated.", ("rigid wall", "stay straight"), "short",
              before_context_reason="The R sentence refers to 'the brass rod' before the context introduces it."),
         Pair("p1", "{relation} extended by joining on a further {value} {unit} piece of the same material.",
-             "Before the rods are heated, the brass rod has been",
+             "Before the walls are put up, the brass rod has been",
              "For an earlier experiment only, the brass rod had been", EVENT,
              "The brass rod had been extended in an earlier experiment only; in the stated experiment it has its stated length.",
              ("rigid wall", "stay straight"), "short"),
@@ -313,7 +313,10 @@ S369 = _spec(
     notes="M250 phase 3: R is an extension piece joined to the brass rod; no C and no K (see NO_C and NO_K). p3 w2 repair: the base now says that "
           "the wall behind each rod is set so that the gap holds whatever rods are in place (the 24 cm piece no longer collides with walls 1.5 mm apart), "
           "and the R/D/N sentences say the added piece is of the same material and is a further length on top of the stated rod (a steel piece, or an "
-          "extension counted inside the stated 0.8 m, would give other answers).")
+          "extension counted inside the stated 0.8 m, would give other answers). p3 w3 repair (blind rater: artificial R0, a 24 cm piece joined "
+          "to a rod between rigid walls 1.5 mm apart): the base now says the walls are put up against the far ends of the rods and the gap "
+          "then separates the rods, and R/D/N say the piece is joined on before the walls are put up, so the gap is the stated one after the "
+          "extension.")
 
 # --- S370 --------------------------------------------------------------------------------------------------------------------------
 

@@ -254,7 +254,7 @@ def s343_neck_boiloff_mass() -> Structure:
                     "boundary_condition", ("T1", "T2", "Lv", "t"))),
         _spec("A storage flask of liquid nitrogen has a neck made of a thin-walled stainless-steel tube. The tube runs from the warm top of "
               "the flask, at a temperature of {T2} K, down to the surface of the liquid, which is at its boiling point of {T1} K. The tube "
-              "has an outer radius of {ro} cm, an inner radius of {ri} cm and a length of {L} cm. The top end of the tube is kept at the temperature of the warm top and its lower end at the temperature of the liquid. The thermal conductivity of the steel is "
+              "has an outer radius of {ro} cm, an inner radius of {ri} cm and a length of {L} cm. The top end of the whole tube, including any piece joined on to it, is kept at the temperature of the warm top, and its lower end is at the temperature of the liquid. The thermal conductivity of the steel is "
               "{k0} W/(m·K) at {T0} K and is proportional to the absolute temperature. The heat flow down the tube is steady and along "
               "the tube only. All the heat that reaches the liquid through the steel boils it, no heat reaches the liquid in any other way, "
               "and the escaping vapour takes no heat from the tube. The latent heat of vaporisation of nitrogen is {Lv} kJ/kg.",

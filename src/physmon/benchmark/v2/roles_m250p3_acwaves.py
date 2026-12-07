@@ -317,20 +317,22 @@ S330 = _spec(
                            "aircraft, the post or the listener, so the time of the boom keeps its stated value.",
     scene_refs=("road-marking van",), target_terms=("the listener", "aircraft", "observation post"),
     pairs=(
-        Pair("p0", "Before the aircraft arrives, {relation} goes a further {value} {unit} along the road in the direction of flight.",
-             "the listener", "the road-marking van", CO,
+        Pair("p0", "Before the aircraft arrives, {relation} driven a further {value} {unit} along the road in the direction of flight.",
+             "the listener is", "the road-marking van is", CO,
              "A road-marking van that goes on along the road changes the van's own position only; the listener keeps the stated distance from "
              "the post, so the time of the boom is the stated one.", ("still", "faster than sound"), "distance",
              before_context_reason="The R sentence refers to 'the listener' and to the aircraft before the context introduces them."),
-        Pair("p1", "{relation} gone a further {value} {unit} along the road in the direction of flight.",
-             "Before the aircraft arrives, the listener has", "On an earlier occasion only, the listener had", EVENT,
+        Pair("p1", "{relation} driven a further {value} {unit} along the road in the direction of flight.",
+             "Before the aircraft arrives, the listener has been", "On an earlier occasion only, the listener had been", EVENT,
              "The listener had gone the further distance along the road on an earlier occasion only, which is over; in the stated "
              "case the listener is at the stated distance from the post.", ("still", "faster than sound"), "distance"),
     ),
     notes="M250 phase 3: R is a further distance of the listener along the road; no C and no K (see NO_C, NO_K). p3 panel repair: the co-present object is a road-marking van that paints the centre line "
           "and so goes on along the road, in place of a tractor with no purpose (blind rater: artificial D0, lesson M); pair 1 reads "
           "'On an earlier occasion only' (lesson Q). p3 w2 repair: the numeral-free fill is 'distance' (a further distance along the road), "
-          "instead of 'small amount' (blind rater: artificial N1).")
+          "instead of 'small amount' (blind rater: artificial N1). p3 w3 repair (blind rater: artificial R1, the listener just described as standing at "
+          "3 km 'has gone' a further 3.5 km): the base says the listener waits on the road at the stated distance, and R/D/N say the listener (or "
+          "the van) is driven a further distance along the road, which is how one moves 3.5 km.")
 
 # --- tables ------------------------------------------------------------------------------------------------------------------------
 

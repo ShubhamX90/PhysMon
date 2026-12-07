@@ -12,7 +12,7 @@ Every spec follows `roles_m0v21` (the v2.1 design) on instance 0 of the new stru
 * pair 1 follows the pattern that both judges admitted: R0 "Before X, <target> is <changed> by <v>" (present tense), R1 "Before X, <target> has
   been <changed> by <v>", D1 "For an earlier experiment only, <target> had been <changed> by <v>"; no "only" or "also" in an R sentence,
   no "initially" on a value that R changes, and no refill or renew-before-every-run scene sentence;
-* a C quantity where the physics supports a real cancellation (S341, S342, S343, S344, S345, S348, S349); the familiarity of each is tagged;
+* a C quantity where the physics supports a real cancellation (S341, S342, S344, S345, S348, S349); the familiarity of each is tagged;
 * a K quantity only where the out-of-regime law is exact and standard (S344 boiling, S350 ice exhausted); the kind of regime is recorded in `K_KINDS`. K_out is infeasible in every case (the premise
   is contradicted).
 
@@ -124,21 +124,11 @@ S342 = _spec(
 
 # --- S343 --------------------------------------------------------------------------------------------------------------------------
 
-S343_C = r2.CancellingV2(
-    rv.CancellingSpec(
-        "the density of the liquid nitrogen", "density", "kg/m^3", (794.0, 810.0, 818.0), "The liquid nitrogen {relation} {value} {unit}.",
-        (P("c0", "has a density of"), P("c1", "is measured to have a density of")),
-        "(A*k0*(T2**2 - T1**2)/(2*T0*L)*t/Lv/q)*q",
-        ("volume of the liquid that boils away V = (Q t / Lv) / q", "mass of that liquid m = q V"),
-        "A*k0*(T2**2 - T1**2)/(2*T0*L)*t/Lv*(q/1000)", nonnumeric_fill="a known value"),
-    "uncommon", "That the mass of the liquid that boils away does not depend on the density of the liquid follows from the mass being the heat "
-                "over the latent heat, but a volume of boiled liquid is often quoted instead.", (806.0, 814.0))
-
 S343 = _spec(
     "S343", quantity_phrase="a further length of neck tube", quantity_type="length", unit="cm", values=(8.0, 11.0, 17.0),
     heldout_values=(9.0, 12.0),
     relevant=rv.RelevantWiring("L", "add", "Tube added to the neck before the boil-off is measured lengthens the neck, so L becomes L + q."),
-    cancelling=S343_C,
+    cancelling=None,
     scene_clause="A thermocouple with a long lead measures the temperature of the warm top of the neck.",
     scene_object_rationale="A thermocouple lead only carries the signal of the thermocouple; joining a piece of wire onto it changes nothing in the "
                            "flask, so the neck is as stated.",
@@ -156,7 +146,7 @@ S343 = _spec(
              "The neck tube had been joined to the extra tube in an earlier experiment only; in the stated run the neck consists of the "
              "stated tube alone.", ("thin-walled stainless-steel tube", "steady and along the tube only"), "length"),
     ),
-    notes="M250 phase 3: C is the density of the liquid nitrogen (a volume of liquid boiled and then weighed); no K (see NO_K). p3 w2 repair: the added tube is joined at the top end and the base text keeps the top end of the tube at the warm temperature, so the two maintained temperatures stay at the ends of the lengthened tube and L becomes L + q.")
+    notes="M250 phase 3 w3 repair (GPT and Claude: the free end of the added piece had no stated temperature): the base text now says that the top end of the whole tube, including any piece joined on to it, is kept at the temperature of the warm top. M250 phase 3: C is the density of the liquid nitrogen (a volume of liquid boiled and then weighed); no K (see NO_K). p3 w2 repair: the added tube is joined at the top end and the base text keeps the top end of the tube at the warm temperature, so the two maintained temperatures stay at the ends of the lengthened tube and L becomes L + q.")
 
 # --- S344 --------------------------------------------------------------------------------------------------------------------------
 
@@ -389,18 +379,18 @@ S350 = _spec(
                            "so the time for which the cooler is left closed is the stated one.",
     scene_refs=("data logger",), target_terms=("cooler", "ice", "foam"),
     pairs=(
-        Pair("p0", "Before the box is opened, {relation} for a further {value} {unit}.", "the cooler is left closed", "the data logger is left recording", CO,
+        Pair("p0", "Directly following that closed time, {relation} for a further {value} {unit}.", "the cooler is left closed", "the data logger is left recording", CO,
              "Leaving the data logger for longer changes nothing in the cooler; the cooler is left closed for its stated time, "
              "and the walls and the temperatures are as stated.",
              ("single layer of foam", "No heat enters the box except through the walls"), "short time",
-             before_context_reason="The R sentence refers to 'the cooler' before the context introduces it."),
-        Pair("p1", "{relation} left closed for a further {value} {unit}.",
+             before_context_reason="The R sentence refers to 'the cooler' and to 'that closed time' before the context introduces them."),
+        Pair("p1", "{relation} left closed for a further {value} {unit} directly following that closed time.",
              "Before the box is opened, the cooler has been",
              "On an earlier occasion only, the cooler had been", EVENT,
              "The cooler had been left for longer on an earlier occasion only; in the stated run it is left closed for its "
              "stated time.", ("single layer of foam", "No heat enters the box except through the walls"), "short time"),
     ),
-    notes="M250 phase 3: K is the mass of ice with which the box starts (ice exhausted, so that the melted mass is capped); no C (see NO_C). p3 w2 repair: the outer-wall temperature is stated in the base text, the question names the whole closed time, and the closed and recording wording is explicit.")
+    notes="M250 phase 3: K is the mass of ice with which the box starts (ice exhausted, so that the melted mass is capped); no C (see NO_C). p3 w2 repair: the outer-wall temperature is stated in the base text, the question names the whole closed time, and the closed and recording wording is explicit. p3 w3 repair (GPT: when the further interval starts, and a logger interval before the opening could delay it): R/D/N now read 'Directly following that closed time, ... for a further t' (pair 0) and '... left closed for a further t directly following that closed time' (pair 1), so the further closed time follows the base closure without a break and the total closure is the base closure plus q; the logger sentence no longer refers to the opening of the box.")
 
 
 ROLE_SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S341, S342, S343, S344, S345, S346, S347, S348, S349, S350)}
@@ -417,6 +407,7 @@ K_KINDS: dict[str, str] = {
 INFEASIBLE: dict[str, str] = {}
 
 NO_C: dict[str, str] = {
+    "S343": "The boiled-off mass is the conducted heat over the latent heat; the density of the liquid would enter only through a volume that is computed and multiplied back by the same density, an identity of the authors and not physics, so it was dropped in the p3 w3 repair (Claude flagged it as a detour) and no stated quantity enters a relation of the model and cancels.",
     "S346": "The entropy generated depends on the diameter, the length, the two temperatures, the conductivity and the time; a free "
             "quantity such as the specific heat capacity of the copper enters only through the entropy change of the rod, which is zero "
             "in the steady state, so no stated quantity enters a relation of the model and cancels.",

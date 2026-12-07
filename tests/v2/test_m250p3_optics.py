@@ -419,7 +419,7 @@ def test_rule_1_and_5_a_pair_one_r_names_the_moment_of_the_question_and_is_not_b
     assert not re.search(r"\b(afterwards|just before that|later|earlier|previously)\b", r_sentence.lower())
     assert re.search(r"\bearlier\b", pair.d_attach)
     # the event is in the past and its sentence names the very object the question asks about
-    assert re.search(r"\bhas been (?:laid|poured|added|slid|raised|tuned|brushed|deposited|opened|turned|rotated)\b", pair.frame), pair.frame
+    assert re.search(r"\bhas been (?:laid|poured|added|slid|raised|tuned|brushed|deposited|thickened|opened|turned|rotated)\b", pair.frame), pair.frame
     assert re.search(r"\bhad been\b", pair.d_frame) and pair.d_attach == "For an earlier run only"
     assert pair.frame.startswith("{relation},")
 

@@ -523,7 +523,7 @@ def s330_boom_heard_after_a_supersonic_flypast() -> Structure:
                                 "ahead of the post.", "boundary_condition", ("h", "s", "v"))),
         _spec("An aircraft flies along a straight horizontal line at a constant {v} m/s and an altitude of {h} km, directly over a flat "
               "horizontal ground, in air that is still and in which the speed of sound is {c} m/s at every height, so that sound "
-              "travels in straight lines. A straight road lies on the ground under the flight line. A listener stands on the road at a "
+              "travels in straight lines. A straight road lies on the ground under the flight line. A listener waits on the road at a "
               "distance of {s} km from an observation post, ahead of it in the direction of flight. The aircraft passes directly over "
               "the post and is moving faster than sound.",
               "How long after the aircraft passes directly over the observation post does the listener hear its sonic boom?",
