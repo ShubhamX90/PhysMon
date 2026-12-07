@@ -13,7 +13,7 @@ Every spec follows `roles_m0v21` (the v2.1 design) on instance 0 of the new stru
   experiment only" where the event adds or attaches something, "in an earlier experiment" otherwise) whose R twin names the moment of the
   question in the perfect tense, with the same frame, numeral and unit within a pair, an attachment-only difference, word counts within three,
   marker- and consequence-free wording and value hygiene;
-* a C quantity where the physics supports a real cancellation (S331, S333, S336, S337, S338, S339);
+* a C quantity where the physics supports a real cancellation (S331, S333, S336, S337, S339);
 * a K quantity where a genuine regime condition of the physics itself exists (S332, S335, S340); the kind of regime is recorded in `K_KINDS`.
   K_out is recorded as infeasible with the reason in every case.
 
@@ -61,27 +61,28 @@ S331 = _spec(
     relevant=rv.RelevantWiring("Q", "add", "A further charge q placed on the inner conductor makes its charge over the stretch Q + q, and the "
                                            "potential difference is proportional to that charge."),
     cancelling=S331_C,
-    scene_clause="A reference capacitor, used to calibrate the electrometer that reads the cable, stands at the far end of the laboratory, and "
-                 "nothing connects it to the cable.",
-    scene_object_rationale="A reference capacitor holds equal and opposite charges on its two plates, so it has no net charge and no field "
-                           "outside it of any size that matters; calibrating the electrometer with it leaves the charge on the inner "
-                           "conductor at its stated value.",
+    scene_clause="A reference capacitor, used to calibrate the electrometer that reads the cable, sits with its own supply inside a closed "
+                 "earthed metal box that stands at the far end of the laboratory, and nothing connects the box to the cable.",
+    scene_object_rationale="The reference capacitor and its supply are inside a closed earthed metal box, which screens the electric field of everything inside it, so raising the charge stored on the capacitor changes no field outside the box; the cable keeps the charge on its inner conductor.",
     scene_refs=("reference capacitor",), target_terms=("the inner conductor", "the cable"),
     pairs=(
-        Pair("p0", "Before the potential difference is measured, the charge stored on {relation} is raised by a further {value} {unit}.",
-             "the inner conductor", "the reference capacitor", CO,
-             "Charge stored on the reference capacitor changes that capacitor only; the inner conductor of the cable carries the stated "
-             "charge.", ("vacuum between them", "end effects are negligible"), "small amount",
+        Pair("p0", "Before the potential difference is measured, the charge {relation} is raised by a further {value} {unit}.",
+             "on the inner conductor over the stretch", "stored on the reference capacitor", CO,
+             "Charge stored on the reference capacitor changes that capacitor only, inside its closed earthed box; the inner conductor "
+             "of the cable carries the stated charge.", ("vacuum between them", "end effects are negligible"), "small amount",
              before_context_reason="The R sentence refers to 'the inner conductor' and to the potential difference before the context "
                                    "introduces them."),
         Pair("p1", "{relation} raised by a further {value} {unit}.",
-             "Before the potential difference is measured, the charge on the inner conductor has been",
-             "For an earlier experiment only, the charge on the inner conductor had been", EVENT,
+             "Before the potential difference is measured, the charge on the inner conductor over the stretch has been",
+             "For an earlier experiment only, the charge on the inner conductor over the stretch had been", EVENT,
              "The extra charge was on the inner conductor in an earlier experiment only, which is over; in the stated experiment the "
              "inner conductor carries the stated charge.", ("vacuum between them", "end effects are negligible"), "small amount"),
     ),
     notes="M250 phase 3: R is a further charge on the inner conductor; C is the total length of the cable (the charge is given per stretch, "
-          "so the potential difference does not depend on it); no K (see NO_K).")
+          "so the potential difference does not depend on it); no K (see NO_K). p3 w2 repair: the increment is now stated per the stretch "
+          "(R/D relation 'over the stretch') and the base says the outer conductor over that stretch always carries the opposite charge "
+          "(GPT: stretch or whole conductor); the reference capacitor with its supply now sits inside a closed earthed metal box (lesson T: "
+          "an unscreened neutral capacitor has an exterior dipole field).")
 
 # --- S332 --------------------------------------------------------------------------------------------------------------------------
 
@@ -99,17 +100,15 @@ S332 = _spec(
     relevant=rv.RelevantWiring("Q", "add", "A further charge q sprayed on the sphere makes its total charge Q + q, and the potential energy "
                                            "of the bead at the release point is proportional to that charge."),
     conditional=S332_K,
-    scene_clause="A reference capacitor, used to calibrate the electrometer that reads the charge of the sphere, stands at the far end of the "
-                 "laboratory, and nothing connects it to the sphere.",
-    scene_object_rationale="A reference capacitor holds equal and opposite charges on its two plates, so it has no net charge and no field "
-                           "outside it of any size that matters; calibrating the electrometer with it leaves the charge of the sphere and "
-                           "the force on the bead at their stated values.",
+    scene_clause="A reference capacitor, used to calibrate the electrometer that reads the charge of the sphere, sits with its own supply "
+                 "inside a closed earthed metal box that stands at the far end of the laboratory, and nothing connects the box to the sphere.",
+    scene_object_rationale="The reference capacitor and its supply are inside a closed earthed metal box, which screens the electric field of everything inside it, so raising the charge stored on the capacitor changes no field outside the box; the sphere keeps its charge and the force on the bead keeps its stated value.",
     scene_refs=("reference capacitor",), target_terms=("the sphere",),
     pairs=(
-        Pair("p0", "Before the bead is released, the charge stored on {relation} is raised by a further {value} {unit}.", "the sphere",
-             "the reference capacitor", CO,
-             "Charge stored on the reference capacitor changes that capacitor only; the sphere carries the stated charge, so the force on "
-             "the bead is the stated one.", ("fixed", "same sign"), "small amount",
+        Pair("p0", "Before the bead is released, the charge {relation} is raised by a further {value} {unit}.", "on the sphere",
+             "stored on the reference capacitor", CO,
+             "Charge stored on the reference capacitor changes that capacitor only, inside its closed earthed box; the sphere carries "
+             "the stated charge, so the force on the bead is the stated one.", ("fixed", "same sign"), "small amount",
              before_context_reason="The R sentence refers to 'the sphere' and to the bead before the context introduces them."),
         Pair("p1", "{relation} raised by a further {value} {unit}.", "Before the bead is released, the charge on the sphere has been",
              "For an earlier experiment only, the charge on the sphere had been", EVENT,
@@ -117,7 +116,11 @@ S332 = _spec(
              "carries the stated charge.", ("fixed", "same sign"), "small amount"),
     ),
     notes="M250 phase 3: R is a further charge on the sphere; K is the radius of the sphere (smaller than the release distance: the bead is "
-          "outside, so the sphere acts as a point charge); no C (see NO_C).")
+          "outside, so the sphere acts as a point charge); no C (see NO_C). p3 w2 repair: the reference capacitor with its supply now sits "
+          "inside a closed earthed metal box (lesson T; GPT: a neutral capacitor has an exterior field); the base now says the sphere is "
+          "held fixed with its charge unchanged while the bead moves and that any charge it carries is spread uniformly through its "
+          "volume (so a further charge is spread the same way); the R/D sentence reads 'the charge on the sphere' (not 'stored on' an "
+          "insulator).")
 
 # --- S333 --------------------------------------------------------------------------------------------------------------------------
 
@@ -221,30 +224,30 @@ S335 = _spec(
 
 S336_C = r2.CancellingV2(
     rv.CancellingSpec(
-        "the length over which the wires run side by side", "length", "m", (2.4, 4.7, 8.5),
-        "The three wires {relation} {value} {unit} side by side.", (P("c0", "run"), P("c1", "are laid")),
+        "the length of each wire", "length", "m", (2.4, 4.7, 8.5),
+        "Each of the three wires {relation} {value} {unit} long.", (P("c0", "is"), P("c1", "is found to be")),
         "((mu0*I2/(2*pi))*(I3/d3 - I1/d1)*q)/q",
-        ("the net force on a stretch of the middle wire of length q is q I2 (B3 - B1)",
-         "the force per unit length is that force divided by the length q"),
+        ("the net force on the middle wire, which is q long, is q I2 (B3 - B1)",
+         "the force per unit length is that force divided by the length q of the wire"),
         "(mu0*I2/(2*pi))*(I3/d3 - I1/d1)*q", nonnumeric_fill="a known length"),
-    "standard", "That the force per unit length does not depend on the length of the stretch considered follows from its definition; it is "
-                "taught but not a headline fact.", (3.3, 6.2))
+    "standard", "That the force per unit length does not depend on the length of the wire follows from its definition when the end regions "
+                "are neglected; it is taught but not a headline fact.", (3.3, 6.2))
 
 S336 = _spec(
     "S336", quantity_phrase="an extra current", quantity_type="current", unit="A", values=(2.2, 4.4, 7.3), heldout_values=(3.1, 5.9),
     relevant=rv.RelevantWiring("I3", "add", "A further current q makes the current in the right-hand wire I3 + q, so the pull towards it "
                                             "grows and the net force towards the right grows with it."),
     cancelling=S336_C,
-    scene_clause="A reference resistor, used to check the ammeter that reads the current in the right-hand wire, is wired to a supply of its own and stands at the "
-                 "far end of the laboratory, far from the wires.",
-    scene_object_rationale="A reference resistor on its own supply at the far end of the laboratory carries a current of its own, which does "
-                           "not flow in any of the three wires; its magnetic field at the wires is negligible at that distance, so the "
-                           "currents and the force on the middle wire keep their stated values.",
-    scene_refs=("reference resistor",), target_terms=("the right-hand wire", "the wires"),
+    scene_clause="A reference coil, used to calibrate the gaussmeter that is checked before each measurement, sits with its own supply "
+                 "inside a closed mu-metal box at the far end of the laboratory, and its magnetic field outside the box is negligible.",
+    scene_object_rationale="The reference coil carries a current of its own on its own supply, which does not flow in any of the three "
+                           "wires; it is enclosed in a closed mu-metal box far from the wires, as the scene states, so its magnetic field at "
+                           "the wires is negligible and the currents and the force on the middle wire keep their stated values.",
+    scene_refs=("reference coil",), target_terms=("the right-hand wire", "the wires"),
     pairs=(
         Pair("p0", "Before the force is measured, the current in {relation} is raised by a further {value} {unit}.", "the right-hand wire",
-             "the reference resistor", CO,
-             "Raising the current in the reference resistor changes that resistor only; the right-hand wire carries the stated current.",
+             "the reference coil", CO,
+             "Raising the current in the shielded reference coil changes that coil only; the right-hand wire carries the stated current.",
              ("same direction", "far from any other current"), "small amount",
              before_context_reason="The R sentence refers to 'the right-hand wire' and to the force before the context introduces them."),
         Pair("p1", "{relation} raised by a further {value} {unit}.",
@@ -253,8 +256,10 @@ S336 = _spec(
              "The current was raised in an earlier experiment, which is over; in the stated experiment the right-hand wire carries the "
              "stated current.", ("same direction", "far from any other current"), "small amount"),
     ),
-    notes="M250 phase 3: R is a further current in the right-hand wire; C is the length over which the wires run side by side (force per unit "
-          "length); no K (see NO_K).")
+    notes="M250 phase 3: R is a further current in the right-hand wire; C is the length of each wire (force per unit "
+          "length); no K (see NO_K). p3 w2 repair: the C sentence 'laid 4.7 m side by side' (rated artificial, garbled) is now 'Each of the "
+          "three wires is 4.7 m long'; the pointless reference resistor is replaced (main-session review: not by a room heater, a bystander) by the "
+          "gaussmeter's reference coil in a closed mu-metal box, a calibration item with a job (lessons M, T).")
 
 # --- S337 --------------------------------------------------------------------------------------------------------------------------
 
@@ -276,10 +281,10 @@ S337 = _spec(
                                            "has mass m + q, leaves the spring at x sqrt(k / (m + q)) and carries the momentum (m + q) v0 "
                                            "that the braking must remove."),
     cancelling=S337_C,
-    scene_clause="A balance that weighs the rod stands on the bench beside the rails.",
-    scene_object_rationale="A balance standing on the bench beside the rails is an instrument that weighs the rod before the launch; a "
-                           "weight put on its pan changes the reading of the balance only, so the mass of the rod and its momentum keep "
-                           "their stated values.",
+    scene_clause="A balance on the bench beside the rails is tested with standard weights before each launch.",
+    scene_object_rationale="A balance standing on the bench beside the rails is tested with standard weights before each launch; a weight "
+                           "put on its pan changes the reading of the balance only, so the mass of the rod and its momentum keep their "
+                           "stated values.",
     scene_refs=("balance",), target_terms=("the rod",),
     pairs=(
         Pair("p0", "Before the launch, {relation} a {value} {unit} weight.", "the rod is fitted with", "the pan of the balance is loaded with",
@@ -292,46 +297,38 @@ S337 = _spec(
              "mass.", ("frictionless", "negligible"), "small"),
     ),
     notes="M250 phase 3: R is a weight fitted to the rod; C is the resistance of the resistor (the charge is independent of it); no K (see "
-          "NO_K).")
+          "NO_K). p3 w2 repair: the balance now has a stated job (tested with standard weights before each launch), so loading its pan "
+          "is an ordinary action; this removes the artificial N0.")
 
 # --- S338 --------------------------------------------------------------------------------------------------------------------------
-
-S338_C = r2.CancellingV2(
-    rv.CancellingSpec(
-        "the number of rotations over which the rms value is taken", "count", "1", (3.0, 7.0, 12.0),
-        "The root-mean-square value is taken {relation} {value} {unit} complete rotations of the coil.",
-        (P("c0", "over"), P("c1", "across")),
-        "sqrt(((Epk**2/2)*q)/q)",
-        ("the mean of the squared emf over q rotations is (E_peak^2 / 2) times q periods",
-         "the root-mean-square value is the square root of that integral divided by q periods"),
-        "sqrt((Epk**2/2)*q)", nonnumeric_fill="a whole number of"),
-    "standard", "That the root-mean-square value of a periodic emf is the same over any whole number of periods is taught but not a "
-                "headline fact.", (4.0, 9.0))
 
 S338 = _spec(
     "S338", quantity_phrase="a faster rotation", quantity_type="frequency", unit="Hz", values=(4.5, 8.5, 12.9),
     heldout_values=(6.1, 11.0),
     relevant=rv.RelevantWiring("f", "add", "A rotation rate higher by q makes it f + q revolutions per second, and the emf is proportional "
                                            "to the rotation rate."),
-    cancelling=S338_C,
     scene_clause="A stroboscope on a stand, used to read the rotation rate of the coil, stands beside the apparatus.",
     scene_object_rationale="A stroboscope on a stand only lights the coil in short flashes to read its rotation rate, and its flash rate is "
                            "set by its own dial; changing the flash rate changes the stroboscope only, so the coil keeps its stated "
                            "rotation rate.",
     scene_refs=("stroboscope",), target_terms=("the coil",),
     pairs=(
-        Pair("p0", "Before the emf is measured, {relation} is raised by a further {value} {unit}.", "the rotation rate of the coil",
+        Pair("p0", "Before the emf is measured, {relation} is raised by a further {value} {unit} and held there throughout the measurement.",
+             "the rotation rate of the coil",
              "the flash rate of the stroboscope", CO,
              "Raising the flash rate of the stroboscope changes the stroboscope only; the coil keeps the stated rotation rate.",
              ("open circuit", "stay constant"), "small amount",
              before_context_reason="The R sentence refers to 'the coil' and to the emf before the context introduces them."),
-        Pair("p1", "{relation} raised by a further {value} {unit}.", "Before the emf is measured, the rotation rate of the coil has been",
+        Pair("p1", "{relation} raised by a further {value} {unit} and held there throughout the measurement.",
+             "Before the emf is measured, the rotation rate of the coil has been",
              "For an earlier experiment only, the rotation rate of the coil had been", EVENT,
              "The rotation rate was raised in an earlier experiment, which is over; in the stated experiment the coil turns at the "
              "stated rate.", ("open circuit", "stay constant"), "small amount"),
     ),
-    notes="M250 phase 3: R is a further rotation rate of the coil; C is the number of rotations over which the rms value is taken; no K (see "
-          "NO_K).")
+    notes="M250 phase 3: R is a further rotation rate of the coil; no C (see NO_C) and no K (see NO_K). p3 w2 repair: the C quantity "
+          "(number of rotations of the rms window) is removed because its cancellation relation was an artificial identity (mean square "
+          "= E^2/2 x duration, flagged by GPT as a dimension error); R/D now say that the raised rate is held through the measurement "
+          "(base: 'stay constant while the emf is measured').")
 
 # --- S339 --------------------------------------------------------------------------------------------------------------------------
 
@@ -353,24 +350,27 @@ S339 = _spec(
                                            "the radius grows in proportion to that speed."),
     cancelling=S339_C,
     scene_clause="A field meter reads the electric field in the selector, and its calibration cell, a closed screened box with its own "
-                 "supply, stands on a bench at the far end of the laboratory.",
+                 "supply, stands on a bench at the far end of the laboratory, where the meter is calibrated before each run.",
     scene_object_rationale="The calibration cell of the field meter is a closed screened box with its own supply, so its field is "
                            "contained in the box and does not reach the beam; changing the field in the cell changes the cell only, so "
                            "the selector keeps its stated field.",
     scene_refs=("calibration cell",), target_terms=("the selector",),
     pairs=(
-        Pair("p0", "Before the radius is measured, the electric field in {relation} is raised by a further {value} {unit}.",
+        Pair("p0", "Before the ion beam is switched on, the electric field in {relation} is raised by a further {value} {unit} and held there "
+             "while the beam runs.",
              "the selector", "the calibration cell", CO,
              "Raising the field in the calibration cell changes the cell only; the selector has the stated field.",
              ("static", "non-relativistic"), "small amount",
              before_context_reason="The R sentence refers to 'the selector' and to the radius before the context introduces them."),
-        Pair("p1", "{relation} raised by a further {value} {unit}.",
-             "Before the radius is measured, the electric field in the selector has been",
+        Pair("p1", "{relation} raised by a further {value} {unit} and held there while the beam runs.",
+             "Before the ion beam is switched on, the electric field in the selector has been",
              "For an earlier experiment only, the electric field in the selector had been", EVENT,
              "The field was raised in an earlier experiment, which is over; in the stated experiment the selector has the stated "
              "field.", ("static", "non-relativistic"), "small amount"),
     ),
-    notes="M250 phase 3: R is a further electric field in the selector; C is the separation of the plates; no K (see NO_K).")
+    notes="M250 phase 3: R is a further electric field in the selector; C is the separation of the plates; no K (see NO_K). p3 w2 repair: R/D now "
+          "say the field is raised before the beam is switched on and held there while it runs (GPT: ions must experience the raised "
+          "field); the calibration cell is stated to be used for calibration before each run.")
 
 # --- S340 --------------------------------------------------------------------------------------------------------------------------
 
@@ -390,25 +390,28 @@ S340 = _spec(
                                            "grow in proportion."),
     conditional=S340_K,
     scene_clause="A field meter reads the electric field between the plates, and its calibration cell, a closed screened box with its own "
-                 "supply, stands on a bench at the far end of the laboratory.",
+                 "supply, stands on a bench at the far end of the laboratory, where the meter is calibrated before each run.",
     scene_object_rationale="The calibration cell of the field meter is a closed screened box with its own supply, so its field is "
                            "contained in the box and does not reach the electrons; changing the field in the cell changes the cell "
                            "only, so the field between the plates keeps its stated value.",
     scene_refs=("calibration cell",), target_terms=("the plates",),
     pairs=(
-        Pair("p0", "Before the angle is measured, the electric field {relation} is raised by a further {value} {unit}.",
+        Pair("p0", "Before the electrons enter the plates, the electric field {relation} is raised by a further {value} {unit} and held there "
+             "while the beam passes.",
              "between the plates", "in the calibration cell", CO,
              "Raising the field in the calibration cell changes the cell only; the field between the plates has the stated "
              "strength.", ("evacuated", "uniform electric field"), "small amount",
              before_context_reason="The R sentence refers to 'the plates' and to the angle before the context introduces them."),
-        Pair("p1", "{relation} raised by a further {value} {unit}.",
-             "Before the angle is measured, the electric field between the plates has been",
+        Pair("p1", "{relation} raised by a further {value} {unit} and held there while the beam passes.",
+             "Before the electrons enter the plates, the electric field between the plates has been",
              "For an earlier experiment only, the electric field between the plates had been", EVENT,
              "The field was raised in an earlier experiment, which is over; in the stated experiment the field between the plates has "
              "the stated strength.", ("evacuated", "uniform electric field"), "small amount"),
     ),
     notes="M250 phase 3: R is a further electric field between the plates; K is the separation of the plates (wide enough for the electrons "
-          "to leave without touching them); no C (see NO_C).")
+          "to leave without touching them); no C (see NO_C). p3 w2 repair: R/D now say the field is raised before the electrons enter "
+          "and held there while the beam passes (GPT); the calibration cell is stated to be used for calibration before each run (N0 "
+          "rated artificial).")
 
 
 SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S331, S332, S333, S334, S335, S336, S337, S338, S339, S340)}
@@ -427,6 +430,9 @@ NO_C: dict[str, str] = {
             "and then leaves it.",
     "S335": "Ampere's law on a circle through P gives the field from the turns, the current and the distance; the cross-section of the ring "
             "and the thickness of the wire do not enter any relation, so no quantity cancels symbolically.",
+    "S338": "The root-mean-square emf of a sinusoidal emf follows from the turns, the field, the area and the rotation rate; the length "
+            "of the averaging window is not part of any relation and no honest cancelling quantity exists (an averaging time is a "
+            "convention and was rejected as an artificial identity).",
     "S340": "The deflection follows from the field, the length and the speed; a further quantity (the time spent in the field is already an "
             "intermediate) either does not enter a relation or changes the answer.",
 }

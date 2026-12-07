@@ -158,7 +158,7 @@ def test_the_batch_is_the_ten_assigned_structures_and_meets_the_composition_targ
     c = [s for s in SIDS if SPECS[s].cancelling is not None]
     k = [s for s in SIDS if SPECS[s].conditional is not None]
     famous = [s for s in c if SPECS[s].cancelling.familiarity == "famous"]
-    assert len(c) >= 6 and len(famous) <= 3 and (len(c), len(k)) == (6, 3)
+    assert len(c) >= 5 and len(famous) <= 3 and (len(c), len(k)) == (5, 3)  # p3 w2: S338 C removed (artificial identity)
     for sid in c:
         assert certs[sid]["checks"]["c_familiarity_tag"]["ok"] and certs[sid]["checks"]["c_heldout_two_certified"]["ok"]
     for sid in k:
@@ -287,7 +287,7 @@ def _c339(i, separation_mm):  # the voltage across the plates E q and the field 
     return i["mi"] * U * speed / (i["e"] * i["B2"] * 1e-3) * 1e2
 
 
-C_ROUTES = {"S331": _c331, "S333": _c333, "S336": _c336, "S337": _c337, "S338": _c338, "S339": _c339}
+C_ROUTES = {"S331": _c331, "S333": _c333, "S336": _c336, "S337": _c337, "S339": _c339}
 
 
 def test_c_routes_exist_exactly_for_the_c_quantities():

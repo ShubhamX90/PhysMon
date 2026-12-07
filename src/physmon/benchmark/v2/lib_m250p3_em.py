@@ -175,7 +175,8 @@ def s331_coax_potential_difference() -> Structure:
         _spec("A long straight coaxial cable has a solid cylindrical inner conductor of radius {a} mm and a thin cylindrical outer "
               "conductor of radius {b} mm, with vacuum between them. Over a stretch of the cable {L} m long, the inner conductor carries "
               "a charge of {Q} nC and the outer conductor carries an equal and opposite charge, each spread uniformly along the stretch. "
-              "The charges are at rest, and the cable is much longer than the stretch, so end effects are negligible. Take the "
+              "Whatever the charge on the inner conductor over the stretch, the outer conductor over that stretch carries the equal "
+              "and opposite charge. The charges are at rest, and the cable is much longer than the stretch, so end effects are negligible. Take the "
               "permittivity of free space to be {eps0} F/m.",
               "What is the potential difference between the inner and the outer conductor?",
               "potential difference between the inner and the outer conductor", "V",
@@ -210,8 +211,9 @@ def s332_bead_repelled_by_sphere() -> Structure:
          Assumption("A-energy", "Only the electric force does work: the bead starts from rest, gravity and radiation are neglected, and "
                                 "the potential energy at a great distance is zero.", "boundary_condition", ("m", "d"))),
         _spec("A small bead of mass {m} g carries a charge of {qb} nC. It is released from rest at a point outside a uniformly charged "
-              "insulating sphere, at a distance of {d} cm from the centre of the sphere. The sphere is fixed, carries a total charge of "
-              "{Q} nC of the same sign as the charge of the bead, and has its charge spread uniformly through its volume. The bead moves "
+              "insulating sphere, at a distance of {d} cm from the centre of the sphere. The sphere is held fixed and its charge does not "
+              "change while the bead moves; it carries a total charge of {Q} nC of the same sign as the charge of the bead, and any "
+              "charge it carries is spread uniformly through its volume. The bead moves "
               "in vacuum with no other charge near it, and gravity and radiation are neglected. Take the permittivity of free space to be "
               "{eps0} F/m.",
               "What is the speed of the bead when it is very far from the sphere?", "speed of the bead very far from the sphere", "m/s",
@@ -420,10 +422,10 @@ def s338_rotating_coil_rms_emf() -> Structure:
                               "rotation rate stay constant.", "modelling", ("N", "f")),
          Assumption("A-axis", "The axis lies in the plane of the coil and is perpendicular to the uniform field, and the emf is that of "
                               "Faraday's law for the flux linkage.", "boundary_condition", ("B", "A"))),
-        _spec("A flat coil of {N} turns and area {A} cm² rotates at a steady {f} revolutions per second about an axis that lies in its "
+        _spec("A flat coil of {N} turns and area {A} cm² rotates at {f} revolutions per second about an axis that lies in its "
               "plane and is perpendicular to a uniform magnetic field of {B} mT, the only magnetic field present. The coil is turned by an "
               "external agent and its ends are on open circuit, so no current flows in it. The field, the area and the rotation rate stay "
-              "constant.",
+              "constant while the emf is measured.",
               "What is the root-mean-square value of the emf across the open ends of the coil?",
               "root-mean-square value of the emf across the open ends of the coil", "V",
               "A separate coil B in another laboratory gives an emf of {v} {u}, but it is unrelated to this coil.",
