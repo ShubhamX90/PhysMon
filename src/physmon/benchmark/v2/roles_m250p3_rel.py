@@ -25,6 +25,8 @@ K quantity, so that an absence is a judgement on record and not an omission.
 
 from __future__ import annotations
 
+import dataclasses
+
 from physmon.benchmark.v2 import graph as gr
 from physmon.benchmark.v2 import lib_m250p3_rel as lw
 from physmon.benchmark.v2 import rolevalue as rv
@@ -51,6 +53,12 @@ def _sheet_pairs(event: str, r_target: str, d_object: str, d_rationale: str, d1_
         Pair("p1", f"{{relation}} a further {{value}} {{unit}} sheet of the same material {placed} it.", f"{event}, {r_target} has",
              f"On an earlier run only, {r_target} had", EVENT, d1_rationale, conditions, "thin"),
     )
+
+
+def _p0(pairs: tuple, frame: str, r_attach: str, d_attach: str) -> tuple:
+    """The sheet pairs with a pair-0 frame that names the material in the attachment, so that the co-present action reads as an ordinary one."""
+
+    return (dataclasses.replace(pairs[0], frame=frame, r_attach=r_attach, d_attach=d_attach), pairs[1])
 
 
 # --- S381 --------------------------------------------------------------------------------------------------------------------------
@@ -149,13 +157,15 @@ S385 = _spec(
     scene_object_rationale="The cast-iron wall stands beside the beam line and shields the counting room only; a further sheet placed behind it is not in the "
                            "path of the photons, so they cross only the stated lead sheet.",
     scene_refs=("cast-iron wall",), target_terms=("lead sheet", "photons", "converts"),
-    pairs=_sheet_pairs(
+    pairs=_p0(_sheet_pairs(
         "Before the beam is sent", "the lead sheet", "the cast-iron wall",
         "A sheet of cast iron placed behind the cast-iron wall only thickens the shield of the counting room, which is beside the beam line; the photons "
         "cross only the lead sheet, so the fraction that converts is the stated one.",
         "The further sheet had been placed behind the lead sheet on an earlier run only, which is over; in the stated run the photons cross only the "
         "stated sheet.", ("Only conversion removes photons from the beam", "covers the whole beam"), "placed directly behind",
         "The R sentence refers to 'the lead sheet' and the beam before the context introduces them."),
+        "Before the beam is sent, a further {value} {unit} sheet {relation}.", "of lead is placed directly behind the lead sheet",
+        "of cast iron is placed directly behind the cast-iron wall"),
     notes="M250 phase 3: R is a further sheet of lead behind the lead sheet; no C and no K (see NO_C, NO_K). p3 w3 pre-panel pass: the C quantity (an identity by construction, lesson S) is dropped.")
 
 # --- S386 --------------------------------------------------------------------------------------------------------------------------
@@ -167,14 +177,16 @@ S386 = _spec(
     scene_clause="A photomultiplier tube that watches the plate from the side is wrapped in a foam light shield.",
     scene_object_rationale="The foam light shield wraps the photomultiplier tube, which watches the plate from the side; a further sheet of foam stacked against "
                            "it changes what the tube sees and not the plate, so the muon crosses only the stated plate.",
-    scene_refs=("foam light shield",), target_terms=("acrylic plate", "muon", "photons"),
-    pairs=_sheet_pairs(
+    scene_refs=("light shield",), target_terms=("acrylic plate", "muon", "photons"),
+    pairs=_p0(_sheet_pairs(
         "Before the muon is sent through", "the acrylic plate", "the foam light shield",
         "A sheet of foam stacked against the foam light shield only thickens the cover of the photomultiplier tube, which is beside the plate; the muon "
         "crosses only the acrylic plate, so the photons it emits in the acrylic are the stated number.",
         "The further sheet had been stacked against the acrylic plate on an earlier run only, which is over; in the stated run the muon crosses only "
         "the stated plate.", ("not slowed or deflected", "every wavelength"), "stacked against",
         "The R sentence refers to 'the acrylic plate' and the muon before the context introduces them."),
+        "Before the muon is sent through, a further {value} {unit} sheet {relation}.", "of acrylic is stacked against the acrylic plate",
+        "of foam is wrapped round the light shield of the tube"),
     notes="M250 phase 3: R is a further sheet of acrylic stacked against the plate; no C and no K (see NO_C, NO_K). p3 w3 pre-panel pass: the C quantity (an identity by construction, lesson S) is dropped.")
 
 # --- S387 --------------------------------------------------------------------------------------------------------------------------
@@ -183,13 +195,13 @@ S387 = _spec(
     "S387", quantity_phrase="a further mass of instruments", quantity_type="mass", unit="kg", values=(1.2, 6.1, 8.8), heldout_values=(3.7, 4.8),
     relevant=rv.RelevantWiring("m2", "add", "Instruments fixed to the target craft before the collision are part of the body that the probe hits, so the rest "
                                             "mass of the target becomes m2 + q."),
-    scene_clause="A laboratory balance in the workshop is used to weigh equipment.",
-    scene_object_rationale="The laboratory balance in the workshop stands apart from the collision; instruments placed on it change only its reading, so the "
-                           "target craft keeps its stated rest mass.",
-    scene_refs=("laboratory balance",), target_terms=("target craft", "probe", "collision"),
+    scene_clause="A distant relay platform carries a camera that films the collision.",
+    scene_object_rationale="The relay platform stands apart from the collision and only carries the camera that films it; instruments fixed to the platform add "
+                           "nothing to the probe or the target craft, so the target craft keeps its stated rest mass.",
+    scene_refs=("relay platform",), target_terms=("target craft", "probe", "collision"),
     pairs=(
-        Pair("p0", "Before the collision, a further {value} {unit} of instruments is {relation}.", "fixed to the target craft", "placed on the laboratory balance", CO,
-             "Instruments placed on the laboratory balance are only weighed; the target craft keeps its stated rest mass, so the speed after the collision is "
+        Pair("p0", "Before the collision, a further {value} {unit} of instruments is {relation}.", "fixed to the target craft", "fixed to the relay platform", CO,
+             "Instruments fixed to the relay platform stay on that platform; the target craft keeps its stated rest mass, so the speed after the collision is "
              "the stated one.", ("No other body acts on them", "nothing leaves the combined body"), "small amount",
              before_context_reason="The R sentence refers to 'the target craft' and the collision before the context introduces them."),
         Pair("p1", "{relation} a further {value} {unit} of instruments fixed to it.", "Before the collision, the target craft has",
@@ -210,13 +222,15 @@ S388 = _spec(
     scene_object_rationale="The steel shield wall stands beside the beam line and protects the control room only; a further sheet placed behind it is not in the "
                            "path of the electrons, so they cross only the stated plate.",
     scene_refs=("steel shield wall",), target_terms=("tungsten plate", "electrons", "Lorentz factor"),
-    pairs=_sheet_pairs(
+    pairs=_p0(_sheet_pairs(
         "Before the beam is sent", "the tungsten plate", "the steel shield wall",
         "A sheet of steel placed behind the steel shield wall only thickens the protection of the control room, which is beside the beam line; the "
         "electrons cross only the tungsten plate, so their Lorentz factor is the stated one.",
         "The further sheet had been placed behind the tungsten plate on an earlier run only, which is over; in the stated run the electrons cross only "
         "the stated plate.", ("only by radiating photons", "keep their direction"), "placed directly behind",
         "The R sentence refers to 'the tungsten plate' and the beam before the context introduces them."),
+        "Before the beam is sent, a further {value} {unit} sheet {relation}.", "of tungsten is placed directly behind the tungsten plate",
+        "of lead is placed directly behind the steel shield wall"),
     notes="M250 phase 3: R is a further sheet of tungsten behind the plate; no C and no K (see NO_C, NO_K). p3 w3 pre-panel pass: the C quantity (an identity by construction, lesson S) is dropped.")
 
 # --- S389 --------------------------------------------------------------------------------------------------------------------------
@@ -244,14 +258,14 @@ S390 = _spec(
     "S390", quantity_phrase="a further slab", quantity_type="length", unit="m", values=(0.6, 1.4, 2.3), heldout_values=(0.9, 1.1),
     relevant=rv.RelevantWiring("x", "add", "A further slab of the same concrete laid directly against the concrete slab adds its thickness to the path of "
                                            "the muon in concrete: x becomes x + q."),
-    scene_clause="A reference block of concrete, used to calibrate a density gauge, stands in the detector hall away from the slab and out of the path of the muon.",
-    scene_object_rationale="The reference block of concrete only calibrates the density gauge and stands out of the path of the muon; a further slab laid against it "
-                           "changes the block and not the slab, so the muon crosses only the stated slab.",
-    scene_refs=("reference block",), target_terms=("concrete slab", "muon", "clock"),
+    scene_clause="A concrete shield wall in the detector hall stands beside the path of the muon and protects the control room from stray radiation.",
+    scene_object_rationale="The concrete shield wall stands beside the path of the muon and protects the control room only; a further slab laid against it "
+                           "thickens the wall and not the slab, so the muon crosses only the stated slab.",
+    scene_refs=("shield wall",), target_terms=("concrete slab", "muon", "clock"),
     pairs=(
-        Pair("p0", "Before the muon is sent through, a further {value} {unit} slab of the same material is laid directly against {relation}.",
-             "the concrete slab", "the reference block", CO,
-             "A slab laid against the reference block only thickens the block used to calibrate the density gauge; the muon crosses only the concrete slab, so the "
+        Pair("p0", "Before the muon is sent through, a further {value} {unit} slab of concrete is laid directly against {relation}.",
+             "the concrete slab", "the shield wall", CO,
+             "A slab laid against the shield wall only thickens the protection of the control room, which is beside the path of the muon; the muon crosses only the concrete slab, so the "
              "time on its clock is the stated one.", ("keeps its direction", "decay of the muon plays no part"), "thin",
              before_context_reason="The R sentence refers to 'the concrete slab' and the muon before the context introduces them."),
         Pair("p1", "{relation} a further {value} {unit} slab of the same material laid directly against it.",

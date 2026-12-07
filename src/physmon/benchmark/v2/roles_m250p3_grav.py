@@ -87,14 +87,14 @@ S372 = _spec(
                            "nothing about the satellites, so the tether, the masses and the orbit are as stated.",
     scene_refs=("dish antenna",), target_terms=("tether", "satellites", "orbit", "planet"),
     pairs=(
-        Pair("p0", "Before the tension is measured, an extra {value} {unit} {relation}.", "of the same tether is spliced into the tether",
+        Pair("p0", "Before the satellites are launched, an extra {value} {unit} {relation}.", "of the same tether is spliced into the tether joining the satellites",
              "of cable is spliced into the feed line of the dish antenna", CO,
              "Splicing cable into the feed line of the dish antenna changes nothing about the satellites; the tether keeps its stated length, and "
              "the masses, the altitude and the planet are as stated.", ("kept taut along the line to the centre", "uniform sphere with no atmosphere"),
              "length",
-             before_context_reason="The R sentence refers to 'the tether' and to the tension before the context introduces them."),
+             before_context_reason="The R sentence refers to 'the tether' and to the satellites before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same tether.",
-             "Before the tension is measured, the tether has been spliced to",
+             "Before the satellites are launched, the tether has been spliced to",
              "On an earlier occasion only, the tether had been spliced to", EVENT,
              "The tether had been spliced to the extra length on an earlier occasion only; in the stated case the tether has its stated length.",
              ("kept taut along the line to the centre", "uniform sphere with no atmosphere"), "length"),
@@ -211,13 +211,13 @@ S376 = _spec(
                            "about the cable, the planet or the payload, so the length of the cable and the speeds are as stated.",
     scene_refs=("fibre-optic line",), target_terms=("cable", "payload", "planet", "elevator"),
     pairs=(
-        Pair("p0", "Before the payload is released, an extra {value} {unit} {relation}.", "of the same cable is added to the top of the cable",
+        Pair("p0", "Before the elevator is put into service, an extra {value} {unit} {relation}.", "of the same cable is built onto the top of the cable",
              "of fibre-optic line is laid between the control centre and the ground station", CO,
              "Laying more fibre-optic line between the control centre and the ground station changes nothing about the cable; the cable keeps its "
              "stated length, and the planet and its turning are as stated.", ("rigid cable", "no atmosphere"), "length",
-             before_context_reason="The R sentence refers to 'the cable' and to the payload before the context introduces them."),
+             before_context_reason="The R sentence refers to 'the cable' and to the elevator before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same cable.",
-             "Before the payload is released, the cable has been lengthened by",
+             "Before the elevator is put into service, the cable has been lengthened by",
              "On an earlier occasion only, the cable had been lengthened by", EVENT,
              "The cable had been lengthened by the extra length on an earlier occasion only; in the stated case the cable has its stated length.",
              ("rigid cable", "no atmosphere"), "length"),
@@ -278,20 +278,20 @@ S378 = _spec(
     heldout_values=(9.0, 13.0),
     relevant=rv.RelevantWiring("L", "add", "Truss of the same kind joined to the farther end of the truss lengthens it, so L becomes L + q."),
     cancelling=S378_C,
-    scene_clause="A tracking camera on a mast films the probe.",
-    scene_object_rationale="The mast of the tracking camera only holds the camera; adding a pole to the top of the mast changes nothing about the truss or "
+    scene_clause="A tracking camera films the probe and sends its pictures along a cable to a control craft.",
+    scene_object_rationale="The cable of the tracking camera only carries its pictures to the control craft; adding cable to it changes nothing about the truss or "
                            "the probe, so the length of the truss and the pull on the probe are as stated.",
     scene_refs=("tracking camera",), target_terms=("truss", "probe"),
     pairs=(
         Pair("p0", "Before the acceleration is measured, an extra {value} {unit} {relation}.", "of the same truss is joined to the farther end of the truss",
-             "of pole is added to the top of the mast of the tracking camera", CO,
-             "Adding a pole to the top of the mast of the tracking camera changes nothing about the truss; the truss keeps its stated length, and "
+             "of cable is added to the cable of the tracking camera", CO,
+             "Adding cable to the cable of the tracking camera changes nothing about the truss; the truss keeps its stated length, and "
              "the distance of the probe and the mass for each metre are as stated.", ("straight", "thin enough to be treated as a line of mass"),
              "length",
              before_context_reason="The R sentence refers to 'the truss' and to the acceleration before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same truss.",
-             "Before the acceleration is measured, the truss has been joined to",
-             "On an earlier occasion only, the truss had been joined to", EVENT,
+             "Before the acceleration is measured, the truss has been joined at its farther end to",
+             "On an earlier occasion only, the truss had been joined at its farther end to", EVENT,
              "The truss had been joined to the extra length on an earlier occasion only; in the stated case the truss has its stated length.",
              ("straight", "thin enough to be treated as a line of mass"), "length"),
     ),
@@ -329,14 +329,14 @@ S380 = _spec(
     "S380", quantity_phrase="a further length of cable", quantity_type="length", unit="km", values=(350.0, 470.0, 490.0),
     heldout_values=(200.0, 510.0),
     relevant=rv.RelevantWiring("L", "add", "Cable of the same kind joined to the lower end of the cable lengthens it, so L becomes L + q."),
-    scene_clause="A power line brings electricity to the ground station that tracks the platform.",
-    scene_object_rationale="The power line only supplies electricity to the ground station; laying more of it changes nothing about the cable, the platform or "
+    scene_clause="A ground station that tracks the platform sends its readings along a data line to an operations centre.",
+    scene_object_rationale="The data line only carries the readings of the ground station to the operations centre; laying more of it changes nothing about the cable, the platform or "
                            "the planet, so the length of the cable and the weight that it carries are as stated.",
-    scene_refs=("power line",), target_terms=("cable", "platform", "planet"),
+    scene_refs=("data line",), target_terms=("cable", "platform", "planet"),
     pairs=(
         Pair("p0", "Before the tension is measured, an extra {value} {unit} {relation}.", "of the same cable is joined on at the lower end",
-             "of power line is laid to the ground station", CO,
-             "Laying more power line to the ground station changes nothing about the cable; the cable keeps its stated length, and the platform "
+             "of data line is laid to the operations centre", CO,
+             "Laying more data line to the operations centre changes nothing about the cable; the cable keeps its stated length, and the platform "
              "and the planet are as stated.", ("thin uniform cable", "does not rotate and has no atmosphere"), "length",
              before_context_reason="The R sentence refers to 'the cable' and to the tension before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same cable.",

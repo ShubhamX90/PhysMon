@@ -147,12 +147,12 @@ def s391_ringdown_of_an_underdamped_circuit() -> Structure:
          _co("t", "time", "ms", "time between the two moments", "tau*n")),
         "t",
         (Assumption("A-ideal", "The coil has no winding resistance, the wires and the switch have no resistance, the capacitor has no loss, and the only "
-                               "loss is the heat in the resistor.", "modelling", ("L", "R")),
+                               "loss is the heat in the resistors of the loop.", "modelling", ("L", "R")),
          Assumption("A-underdamped", "The circuit is underdamped, so that the current is a sinusoid whose amplitude, the envelope of its trace, is multiplied by "
                                      "exp(-R t / 2L) in a time t, whatever the capacitance.", "boundary_condition", ("fr",))),
         _spec("A capacitor that has been charged is joined in series with a coil of inductance {L} mH and a resistor of resistance {R} Ω, and a switch in "
               "the loop is then closed. The coil has no winding resistance, the wires and the switch have no resistance, and the capacitor has no loss, so "
-              "that the heat in the resistor is the only loss. The circuit is underdamped: the current oscillates with an amplitude, the envelope of the "
+              "that the heat in the resistors of the loop is the only loss. The circuit is underdamped: the current oscillates with an amplitude, the envelope of the "
               "trace of the current, that falls smoothly with time. At a later moment after the switch is closed the amplitude is the fraction {fr} of its "
               "value at an earlier moment.",
               "How long after the earlier moment is the later moment?", "time between the earlier moment and the later moment", "ms",
@@ -368,11 +368,11 @@ def s398_voltmeter_reading_across_a_divider_resistor() -> Structure:
          _co("Vr", "voltage", "V", "reading of the voltmeter", "Ic*Rp")),
         "Vr",
         (Assumption("A-cell", "The cell is an ideal source of negligible internal resistance and the wires and contacts have no resistance.", "modelling", ("E",)),
-         Assumption("A-meter", "The voltmeter is a pure resistance of the stated value and its reading is the potential difference between the two points across which it is connected, including any resistor in series with it; the current is steady.",
+         Assumption("A-meter", "The voltmeter is a pure resistance of the stated value and its scale, with any resistor joined in series with it, shows the potential difference across the second resistor; the current is steady.",
                     "boundary_condition", ("Rv", "R2"))),
         _spec("A cell of emf {E} V and negligible internal resistance is joined in series with a resistor of resistance {R1} kΩ and a second resistor of resistance "
               "{R2} kΩ. A voltmeter of resistance {Rv} kΩ is connected across the second resistor. The wires and the contacts have no resistance, the current is steady, "
-              "and the voltmeter reads the potential difference between the two points across which it is connected.",
+              "and the scale of the voltmeter, with any resistor joined in series with the meter, shows the potential difference across the second resistor.",
               "What does the voltmeter read?", "reading of the voltmeter", "V",
               "A separate battery B in another laboratory has a terminal voltage of {v} {u}, but it is unrelated to this circuit.",
               "A reference cell B has a terminal voltage of {v} {u}.",

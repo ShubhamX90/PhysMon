@@ -184,7 +184,7 @@ def s371_cavendish_deflection() -> Structure:
         "theta",
         (Assumption("A-point", "Each uniform sphere acts as a point mass at its centre; only the pull of each large sphere on its nearer small sphere is counted, and the beam and the air exert no torque.",
                     "modelling", ("G", "M", "m", "d", "ell")),
-         Assumption("A-fibre", "The fibre is a uniform wire of circular cross-section that obeys Hooke's law in torsion with the stated shear modulus, the twist is the same turning at every point of its length measured from the fixed end, and the turning is small enough that each pull stays at right angles to the beam.",
+         Assumption("A-fibre", "The fibre is a uniform wire of circular cross-section that obeys Hooke's law in torsion with the stated shear modulus, it carries no twist before the large spheres are placed, its twist is the turning of its lower end relative to its fixed upper end, and the turning is small enough that each pull stays at right angles to the beam.",
                     "boundary_condition", ("L", "rf", "Gs")),
          Assumption("A-rest", "The beam has come to rest, so the torque of the pulls equals the torque of the fibre.", "boundary_condition", ("L",))),
         _spec("A Cavendish torsion balance has a light horizontal beam that hangs at its middle from the lower end of a vertical fibre of length "
@@ -194,7 +194,8 @@ def s371_cavendish_deflection() -> Structure:
               "that turns the beam the same way. The fibre is uniform and has a circular cross-section, of radius {rf} μm and shear modulus "
               "{Gs} GPa, and the torque it exerts is proportional to its twist. The spheres are uniform, so each acts as a point mass at its "
               "centre, the pull of each large sphere on the farther small sphere is ignored, the beam is light, the air does not move it, and "
-              "the turning is so small that each pull stays at right angles to the beam. Take G = {G} N·m²/kg².",
+              "the turning is so small that each pull stays at right angles to the beam. The fibre carries no twist before the large spheres are placed, so the "
+              "angle through which the beam turns is the twist of the fibre when the beam comes to rest. Take G = {G} N·m²/kg².",
               "Through what angle does the beam turn when it comes to rest?", "angle through which the beam turns", "mrad",
               "A separate balance B in another laboratory turns through {v} {u}, but it is unrelated to this balance.",
               "A reference balance B turns through {v} {u}.",
@@ -299,8 +300,8 @@ def s374_lowered_gravimeter() -> Structure:
         _spec("A platform hovers above a small asteroid, which is a uniform sphere of mass {M} kg that does not rotate, and holds itself at a "
               "fixed distance from the centre of the asteroid, at a place where the gravitational acceleration due to the asteroid is {gp} cm/s². "
               "A gravimeter hangs at the lower end of a cable of length {L} m that is let down from the platform straight towards the centre of "
-              "the asteroid. The cable has negligible mass, and the pull of the platform and of any other body is ignored. Take "
-              "G = {G} N·m²/kg².",
+              "the asteroid. The cable has negligible mass, the platform and the gravimeter are always outside the asteroid, and the pull of the platform and of any other "
+              "body is ignored. Take G = {G} N·m²/kg².",
               "What gravitational acceleration does the gravimeter measure?", "gravitational acceleration at the gravimeter", "cm/s^2",
               "A separate probe B near another asteroid measures {v} {u}, but it is unrelated to this gravimeter.",
               "A reference gravimeter B measures {v} {u}.",
@@ -405,8 +406,8 @@ def s377_satellite_angular_momentum() -> Structure:
          Assumption("A-satellite", "The satellite is small compared with the orbit and treated as a point mass; its own pull on the planet is negligible; all of its mass, including whatever it carries, moves on the orbit.",
                     "boundary_condition", ("m",))),
         _spec("A satellite whose bus has a mass of {m} kg moves in a circular orbit of radius {r} km about the centre of a planet of mass "
-              "{M} kg, which is a uniform sphere. The satellite is small compared with the orbit and treated as a point mass, its own pull on "
-              "the planet is negligible, and the pull of any other body and any drag are ignored. Take G = {G} N·m²/kg².",
+              "{M} kg, which is a uniform sphere, and the orbit lies entirely outside the planet. The satellite is small compared with the orbit and "
+              "treated as a point mass, its own pull on the planet is negligible, and the pull of any other body and any drag are ignored. Take G = {G} N·m²/kg².",
               "What is the angular momentum of the satellite about the centre of the planet?", "angular momentum of the satellite", "kg*m^2/s",
               "A separate satellite B around another planet has an angular momentum of {v} {u}, but it is unrelated to this satellite.",
               "A reference satellite B has an angular momentum of {v} {u}.",

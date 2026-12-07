@@ -11,7 +11,7 @@ given an ordinary action of the same unit; a same-object D (pair 1, `same_object
 * C quantity where the physics supports a real cancellation: only S394 (the connecting resistance drops out of the energy that the two capacitors keep, through
   the real integral of i^2 R); the C quantities of S391, S393, S396, S397 and S399 cancelled only by construction (a charge or energy as a rate times a time
   and then divided by the same time; lesson S) and are dropped (see NO_C);
-* K quantity where the physics itself switches law (S391 underdamped against overdamped, S395 fuse intact against blown, S399 solid wire against
+* K quantity where the physics itself switches law (S395 fuse intact against blown, S399 solid wire against
   molten wire, S400 Zener diode in breakdown against blocking); the kind is recorded in `K_KINDS`; K_out is recorded as infeasible in each case,
   with the reason, because the base text states the regime.
 """
@@ -54,19 +54,9 @@ def _pairs(before: str, r0: str, d0: str, r1: str, noun: str, d0_reason: str, pr
 
 # --- S391 --------------------------------------------------------------------------------------------------------------------------
 
-S391_K = r2.ConditionalV2(
-    rv.ConditionalSpec(
-        "the capacitance of the capacitor", "capacitance", "μF", (4.7, 15.0, 68.0), "The capacitor {relation} {value} {unit} of capacitance.",
-        (P("k0", "has"), P("k1", "is made to have")),
-        "q < 4*L/R**2", "log(1/fr)/(R/(2*L) - sqrt(sqrt((R**2/(4*L**2) - 1/(L*q))**2)))", 6800.0, nonnumeric_fill="a known amount"),
-    _ko("The problem states that the circuit is underdamped and asks for the fall of the amplitude of its oscillation; a capacitance above 4L/R^2 would make "
-        "the discharge overdamped, with no oscillation and no amplitude, so the stated question would not exist."),
-    (8.2, 33.0))
-
 S391 = _spec(
     "S391", quantity_phrase="a further resistance", quantity_type="resistance", unit="Ω", values=(3.3, 5.6, 9.1), heldout_values=(4.2, 7.5),
     relevant=rv.RelevantWiring("R", "add", "A further resistor joined in series with the loop adds its resistance to that of the resistor, so R becomes R + q."),
-    conditional=S391_K,
     scene_clause="A bench voltmeter is checked against a reference cell, with a rheostat in the loop of the cell.",
     scene_object_rationale="A voltmeter checked against a reference cell, with a rheostat in the loop of that cell, forms a loop of its own that holds no part of the "
                            "coil, resistor and capacitor loop; winding in the rheostat changes only the loop of the reference cell.",
@@ -90,7 +80,7 @@ S392 = _spec(
                  "the resistance box on the logger probe is turned up to add", ("a further resistor", "joined in series with the coil to add"), "resistance",
                  "Turning up the resistance box on the probe of the data logger changes only the check of the logger; the coil and the capacitor keep their values.",
                  ("no resistance", "do not depend")),
-    notes="M250 phase 3: R is a further resistor in series with the coil; no C and no K (see NO_C and NO_K).")
+    notes="M250 phase 3: R is a further resistor in series with the coil; no C and no K (see NO_C and NO_K; the K quantity was dropped after the w3 panel).")
 
 # --- S393 --------------------------------------------------------------------------------------------------------------------------
 
@@ -125,13 +115,13 @@ S394 = _spec(
     "S394", quantity_phrase="a further cell", quantity_type="voltage", unit="V", values=(1.5, 3.0, 4.5), heldout_values=(2.7, 3.7),
     relevant=rv.RelevantWiring("V0", "add", "A further cell in series with the battery adds its emf to that of the battery, so V0 becomes V0 + q."),
     cancelling=S394_C,
-    scene_clause="A bench voltmeter is checked against a reference cell.",
-    scene_object_rationale="A voltmeter is checked against a reference cell on the bench; putting a further cell in series with the reference cell changes only the check "
-                           "of the voltmeter and not the battery, the capacitors or the resistor.",
-    scene_refs=("reference cell",), target_terms=("battery", "capacitor", "resistor"),
+    scene_clause="A lamp that lights the bench is run from its own cells.",
+    scene_object_rationale="The lamp that lights the bench is run from its own cells; putting a further cell in series with them changes only the "
+                           "lamp and not the battery, the capacitors or the resistor.",
+    scene_refs=("lamp",), target_terms=("battery", "capacitor", "resistor"),
     pairs=_pairs("Before the first capacitor is charged", "a further cell is put in series with the battery to add",
-                 "a further cell is put in series with the reference cell to add", ("a further cell", "put in series with the battery to add"), "emf",
-                 "A further cell in series with the reference cell changes only the reference of the voltmeter; the battery, the capacitors and the resistor keep their values.",
+                 "a further cell is put in series with the cells of the lamp to add", ("a further cell", "put in series with the battery to add"), "emf",
+                 "A further cell in series with the cells of the lamp changes only the lamp; the battery, the capacitors and the resistor keep their values.",
                  ("until the current stops", "no leakage")),
     notes="M250 phase 3: R is a further cell in series with the battery; C is the resistance of the connecting resistor; no K (see NO_K).")
 
@@ -268,7 +258,6 @@ SPECS = ROLE_SPECS
 STRUCTURE_FACTORIES = {f().structure_id: f for f in lf.ALL}
 
 K_KINDS: dict[str, str] = {
-    "S391": "damping regime of the physics itself (underdamped: the current oscillates; overdamped: it does not)",
     "S395": "protective device threshold (a fuse that carries the current against one that has blown and opens the circuit)",
     "S399": "phase state (a solid wire that carries current against a wire that has melted and opened the circuit)",
     "S400": "conducting against blocking diode (a Zener diode held in breakdown against one below its breakdown voltage)",
@@ -296,6 +285,9 @@ NO_C: dict[str, str] = {
 }
 
 NO_K: dict[str, str] = {
+    "S391": "The regime quantity would be the capacitance (underdamped below 4L/R^2), but an overdamped circuit has no oscillation and no amplitude envelope, and its "
+            "current is the sum of two exponential modes, so no single quarter-amplitude time exists; the only expression in the stated quantities (the decay of the slow "
+            "mode alone) is not a general answer to the question, so there is no definite out-of-regime answer to certify.",
     "S392": "The in-phase frequency exists only when the winding resistance is below sqrt(L/C), but the winding resistance is a stated quantity of the answer and not "
             "a free regime quantity, and the problem states that the frequency exists.",
     "S393": "A cell that is charged by the other one still obeys the same two linear equations; the physics does not switch law at any value of the stated quantities.",

@@ -252,8 +252,8 @@ def test_composition_c_k_and_familiarity_and_the_recorded_absences(certs):
     c = [s for s in SIDS if SPECS[s].cancelling is not None]
     k = [s for s in SIDS if SPECS[s].conditional is not None]
     famous = [s for s in c if SPECS[s].cancelling.familiarity == "famous"]
-    assert len(c) >= 1 and len(famous) <= 3 and len(k) >= 4
-    assert (len(c), len(k), famous) == (1, 4, ["S394"])
+    assert len(c) >= 1 and len(famous) <= 3 and len(k) >= 3
+    assert (len(c), len(k), famous) == (1, 3, ["S394"])
     assert set(m.K_KINDS) == set(k) and all(len(v) >= 20 for v in m.K_KINDS.values())
     for sid in c:
         assert certs[sid]["checks"]["c_familiarity_tag"]["ok"] and certs[sid]["checks"]["c_heldout_two_certified"]["ok"]
@@ -265,8 +265,6 @@ def test_composition_c_k_and_familiarity_and_the_recorded_absences(certs):
 # --- K: the regime holds at every value of every instance and the other law is physically different --------------------------------------------
 
 def _k_regime(sid: str, q: float, inst: dict) -> bool:  # q in display unit
-    if sid == "S391":  # underdamped when R^2 < 4 L / C
-        return (inst["R"] ** 2 < 4 * inst["L"] * 1e-3 / (q * 1e-6))
     if sid == "S395":  # the fuse carries the rms primary current if its rating is above it
         k = inst["N2"] / inst["N1"]
         return q > inst["V1"] * k ** 2 / inst["Rh"]
@@ -277,7 +275,7 @@ def _k_regime(sid: str, q: float, inst: dict) -> bool:  # q in display unit
     raise KeyError(sid)
 
 
-@pytest.mark.parametrize("sid", ["S391", "S395", "S399", "S400"])
+@pytest.mark.parametrize("sid", ["S395", "S399", "S400"])
 def test_k_regime_holds_at_every_value_and_instance_and_fails_at_the_counter_value(sid):
     spec = SPECS[sid].conditional
     for inst in lf.STRUCTURES[sid].instances:
@@ -387,7 +385,7 @@ def test_the_panel_wording_rules(sid):
     ordinary = {"S391": "the rheostat in the loop of the reference cell is wound in to add",
                 "S392": "the resistance box on the logger probe is turned up to add",
                 "S393": "the rheostat in the calibration loop of the ammeter is wound in to add",
-                "S394": "a further cell is put in series with the reference cell to add",
+                "S394": "a further cell is put in series with the cells of the lamp to add",
                 "S395": "a further ballast is joined in series with the reference lamp to add",
                 "S396": "the decade box on the capacitance meter is switched up to add",
                 "S397": "the resistance box in series with the calibrator is turned up to add",

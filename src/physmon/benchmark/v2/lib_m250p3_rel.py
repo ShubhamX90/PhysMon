@@ -290,10 +290,10 @@ def s385_photon_conversion_fraction() -> Structure:
                     "modelling", ("X0",)),
          Assumption("A-beam", "Only conversion removes photons from the beam, the sheet has parallel faces and covers the whole beam, and the beam is perpendicular to the sheet.",
                     "boundary_condition", ("x",))),
-        _spec("A narrow beam of high-energy photons strikes a sheet of lead, {x} mm thick, perpendicular to its faces; the sheet covers the whole beam. The "
+        _spec("A narrow beam of high-energy photons strikes a sheet of lead, {x} mm thick, perpendicular to its faces; every sheet in the way of the beam covers the whole beam. The "
               "photon energy is high enough for a photon to convert into an electron-positron pair with a constant probability per unit path, equal to seven "
               "ninths of the inverse of the radiation length of lead, which is {X0} mm. Only conversion removes photons from the beam.",
-              "What fraction of the photons converts in the sheet?", "fraction of the photons that converts in the sheet", "1",
+              "What fraction of the photons converts in the lead that the beam crosses?", "fraction of the photons that converts in the lead that the beam crosses", "1",
               "A separate sheet B in another laboratory converts a fraction {v} of its photons, but it is unrelated to this sheet.",
               "A reference sheet B converts a fraction {v} of its photons.",
               "A separate lamp B is rated at {v} {u}, but it plays no part in the conversion.", "W", equivalent="1"),
@@ -392,11 +392,11 @@ def s388_radiative_loss_lorentz_factor() -> Structure:
                     "boundary_condition", ("x",)),
          Assumption("A-electron-mass", "The rest energy of the electron has the stated value.", "modelling", ("mc2",))),
         _spec("A beam of electrons with a total energy of {E0} MeV, rest energy included, passes through a tungsten plate {x} mm thick, perpendicular to "
-              "its faces. In the tungsten an electron loses energy only by radiating photons: the rate at which its energy falls with the distance it travels is "
+              "its faces; every sheet in the way of the beam covers the whole beam. In the tungsten an electron loses energy only by radiating photons: the rate at which its energy falls with the distance it travels is "
               "its energy divided by the radiation length of tungsten, which is {X0} mm. The electrons are so energetic that their loss of energy by "
               "collisions with atoms is negligible, and they keep their direction. The rest energy of the electron is {mc2} MeV.",
-              "What is the Lorentz factor of an electron that has the mean energy of the electrons on leaving the plate?",
-              "Lorentz factor of an electron that has the mean energy of the electrons on leaving the plate", "1",
+              "What is the Lorentz factor of an electron that has the mean energy of the electrons once they have crossed all the tungsten in the way of the beam?",
+              "Lorentz factor of an electron that has the mean energy of the electrons once they have crossed all the tungsten in the way of the beam", "1",
               "A separate beam B in another laboratory has electrons with a Lorentz factor of {v}, but it is unrelated to this beam.",
               "A reference beam B has electrons with a Lorentz factor of {v}.",
               "A separate lamp B is rated at {v} {u}, but it plays no part in the radiation.", "W", equivalent="1"),
