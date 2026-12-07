@@ -307,10 +307,11 @@ def s305_prism_deviation() -> Structure:
          Assumption("A-plane", "The ray lies in a plane perpendicular to the edge where the two refracting faces meet, strikes the first "
                                "face and leaves by the second face, on the same side of the normals as in the usual sign convention.",
                     "boundary_condition", ("theta",))),
-        _spec("A glass prism stands on a rotatable table, the prism table, whose axis is parallel to the edge of the prism. A ray of "
+        _spec("A glass prism stands on a rotatable table, the prism table, whose axis is parallel to the edge of the prism and which "
+              "stands at its zero mark. A ray of "
               "light in air strikes one refracting face of the prism at an angle of incidence of {theta} degrees, measured from the "
-              "normal to that face, when the prism table stands at its zero mark; turning the prism table through some angle raises "
-              "the angle of incidence by that angle. The prism has an apex angle of {A} degrees between its two refracting faces and a "
+              "normal to that face, with the prism table at its zero mark; turning the prism table from its zero mark through some "
+              "angle raises the angle of incidence by that angle. The prism has an apex angle of {A} degrees between its two refracting faces and a "
               "refractive index of {n}. The air has a refractive index of one, the glass does not disperse or absorb light, the ray "
               "lies in a plane perpendicular to the edge of the prism and leaves through the second refracting face.",
               "Through what angle is the ray turned by the prism, that is, what is the angle between the direction of the emergent ray "

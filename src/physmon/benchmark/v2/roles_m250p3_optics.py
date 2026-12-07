@@ -217,17 +217,20 @@ S305 = _spec(
     relevant=rv.RelevantWiring("theta", "add", "Turning the prism table through q raises the angle of incidence by q, making it "
                                                "theta + q, and the deviation follows from the two refractions at the new angle."),
     cancelling=S305_C,
-    scene_clause="A camera on a mount films the wall on which the ray that has crossed the prism falls.",
-    scene_object_rationale="A camera on its own mount films the wall and takes none of the ray, and its mount is not joined to the "
-                           "prism table, so the ray, the prism and its angle of incidence are those of the base problem.",
+    scene_clause="A camera on a mount films the prism table from a distance.",
+    scene_object_rationale="A camera on its own mount films the prism table from a distance and takes none of the ray, and its mount is "
+                           "not joined to the prism table, so the ray, the prism and its angle of incidence are those of the base "
+                           "problem.",
     scene_refs=("camera",), target_terms=("the prism table",),
     pairs=(
-        Pair("p0", "{relation} is rotated through {value} {unit}.", "The prism table", "The camera mount", CO,
+        Pair("p0", "{relation} through {value} {unit} and kept there while the ray crosses the prism.",
+             "The prism table is rotated from its zero mark", "The camera mount is rotated from its rest position", CO,
              "Rotating the mount of the camera changes where the camera points only; the prism table keeps its zero mark and the ray "
              "meets the prism at the stated angle of incidence.", ("apex angle", "does not disperse or absorb light"),
              "a small angle",
              before_context_reason="The R sentence refers to 'the prism table' before the context introduces it."),
-        Pair("p1", "{relation}, the prism table has been rotated through {value} {unit}.",
+        Pair("p1", "{relation}, the prism table has been rotated from its zero mark through {value} {unit} and kept there while the ray "
+                   "crosses the prism.",
              "Before the ray is observed", "For an earlier run only", EVENT,
              "The prism table was rotated in an earlier run, which is over; in the stated run it stands at its zero mark and the ray "
              "meets the prism at the stated angle of incidence.", ("apex angle", "does not disperse or absorb light"), "a small angle"),
@@ -238,7 +241,9 @@ S305 = _spec(
           "it by the turn, so R no longer rewrites a stated value (lesson N, 'before the ray enters' was incoherent); the screen "
           "distance is measured along the incident direction from the point where the ray leaves the prism, so the claimed sideways "
           "distance q tan(delta) is exact (GPT high flag); the co-present object is a camera that films the wall, in place of a plane "
-          "mirror with no job (lesson M).")
+          "mirror with no job (lesson M). p3 w2 repair: the base text now says that the prism table stands at its zero mark (GPT high: the "
+          "setting of the table was not stated), R rotates it from its zero mark and holds it there while the ray crosses the prism "
+          "(lesson R), and the camera films the prism table from a distance, so the screen of C does not compete with a filmed wall.")
 
 # --- S306 --------------------------------------------------------------------------------------------------------------------------
 
@@ -333,29 +338,31 @@ S308 = _spec(
     relevant=rv.RelevantWiring("t", "add", "A further thickness q of the same coating material added to the layer makes the layer "
                                            "t + q thick, which changes the phase thickness of the coating."),
     cancelling=S308_C, conditional=S308_K,
-    scene_clause="A witness slide, coated with the same material in a small coater of its own, lies beside the lens and serves to check "
-                 "the thickness of such layers.",
-    scene_object_rationale="A witness slide lying beside the lens receives no light of the beam and shares no surface with the lens, "
+    scene_clause="A trial slide, coated with the same material in a small coater of its own, lies beside the lens and is used to try out "
+                 "coating thicknesses.",
+    scene_object_rationale="A trial slide lying beside the lens receives no light of the beam and shares no surface with the lens, "
                            "so the layer on the lens and its thickness are those of the base problem.",
-    scene_refs=("witness slide",), target_terms=("the lens",),
+    scene_refs=("trial slide",), target_terms=("the lens",),
     pairs=(
         Pair("p0", "A further {value} {unit} of the same coating material is added to the layer on {relation}.", "the lens",
-             "the witness slide", CO,
-             "Coating material added to the layer on the witness slide thickens the layer of the slide only; the layer on the lens "
-             "has the stated thickness.", ("single uniform layer", "do not absorb light"), "amount",
+             "the trial slide", CO,
+             "Coating material added to the layer on the trial slide thickens the layer of the slide only; the layer on the lens "
+             "has the stated thickness.", ("single uniform layer", "do not absorb light"), "thickness",
              before_context_reason="The R sentence refers to 'the lens' and to its layer before the context introduces them."),
         Pair("p1", "{relation}, a further {value} {unit} of the same coating material has been added to the layer on the lens.",
              "Before the beam strikes the lens", "For an earlier run only", EVENT,
              "The extra coating material was in the layer on the lens in an earlier run only, which is over; in the stated run the "
              "layer on the lens has the stated thickness.", ("single uniform layer", "do not absorb light"),
-             "amount"),
+             "thickness"),
     ),
     notes="M250 phase 3: R is a further layer of the same coating material deposited on the lens; C is the cross-section area of the "
           "beam (power as intensity times area); K is the coherence length of the light (coherent regime of the thin-film "
           "interference). p3 panel repair: the base states a single uniform layer of coating 90 nm thick and R adds to that layer, so the "
           "further deposit is added to a layer whose stated thickness has one reading (the artificial R0 contradicted a 'single "
           "uniform coating of 90 nm', lesson N); the co-present object is a witness slide coated in a coater of its own to check "
-          "layer thickness, in place of a telescope mirror on a rack (lesson M).")
+          "layer thickness, in place of a telescope mirror on a rack (lesson M). p3 w2 repair: the slide is a trial slide on which coating "
+          "thicknesses are tried out, so that adding coating to it has a purpose (blind rater: adding to a witness slide defeated its "
+          "purpose); the numeral-free fill is 'thickness' (a further thickness of the same coating material), which reads naturally.")
 
 # --- S309 --------------------------------------------------------------------------------------------------------------------------
 

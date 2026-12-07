@@ -125,29 +125,30 @@ S324 = _spec(
     relevant=rv.RelevantWiring("m", "add", "A further mass q on the bead makes it m + q, which raises the impedance m omega of the bead and "
                                            "so lowers the power carried on."),
     cancelling=S324_C,
-    scene_clause="A laboratory balance on the bench beside the strings is used to check the masses of beads and is calibrated with small "
-                 "masses on its pan.",
-    scene_object_rationale="A laboratory balance on the bench is an instrument of its own, not touching the strings; a calibration mass "
-                           "on its pan changes the balance only, so the bead at the knot and the power carried on keep their stated "
+    scene_clause="A laboratory balance on the bench beside the strings is used to weigh out the solder for the beads.",
+    scene_object_rationale="A laboratory balance on the bench is an instrument of its own, not touching the strings; solder put on its "
+                           "pan changes the balance only, so the bead at the knot and the power carried on keep their stated "
                            "values.",
     scene_refs=("laboratory balance",), target_terms=("the bead", "knot", "strings", "wave"),
     pairs=(
-        Pair("p0", "Before the wave is sent, {relation} is loaded with a further {value} {unit}.", "the bead at the knot",
-             "the pan of the laboratory balance", CO,
-             "Mass placed on the pan of a laboratory balance changes the balance only; the bead at the knot keeps its stated mass, so the power "
-             "carried on is the stated one.", ("acts as a point mass", "nothing returns"), "small amount",
+        Pair("p0", "Before the wave is sent, a further {value} {unit} of solder is {relation}.", "stuck on the bead at the knot",
+             "put on the pan of the laboratory balance", CO,
+             "Solder placed on the pan of a laboratory balance changes the balance only; the bead at the knot keeps its stated mass, so the power "
+             "carried on is the stated one.", ("acts as a point mass", "nothing returns"), "amount",
              before_context_reason="The R sentence refers to 'the bead at the knot' and to the wave before the context introduces them."),
-        Pair("p1", "{relation} a further {value} {unit} of solder stuck on it.",
-             "Before the wave is sent, the bead has", "On an earlier run only, the bead had", EVENT,
+        Pair("p1", "{relation} given a further {value} {unit} of solder.",
+             "Before the wave is sent, the bead has been", "On an earlier run only, the bead had been", EVENT,
              "The bead had the further solder stuck on it on an earlier run only, which is over; in the stated run it has only its stated mass.",
-             ("acts as a point mass", "nothing returns"), "small amount"),
+             ("acts as a point mass", "nothing returns"), "amount"),
     ),
     notes="M250 phase 3: R is a further mass on the bead; C is the point on the thick string at which the power is read (a travelling "
           "wave carries the same power everywhere); no K (see NO_K). p3 panel repair: the co-present object is a laboratory balance "
           "that checks the masses of beads and is calibrated with small masses on its pan, in place of a kitchen scale with no job "
           "(blind rater: artificial D0 and N0, lesson M); R now reads 'is loaded with a further 0.7 g' and pair 1 'On an earlier run "
           "only, the bead had ...' instead of 'got ... stuck on it'; C reads 'is read at a point' against 'is measured at a point' "
-          "(slightly artificial 'at a position').")
+          "(slightly artificial 'at a position'). p3 w2 repair: the balance weighs out the solder for the beads, so putting a further "
+          "amount of solder on its pan has a purpose, and R, D and N all speak of solder (the added entity is named, lesson U; blind "
+          "rater: loading a balance pan was pointless D0 and N0); the numeral-free fill is 'amount' (a further amount of solder).")
 
 # --- S325 --------------------------------------------------------------------------------------------------------------------------
 
@@ -319,16 +320,17 @@ S330 = _spec(
         Pair("p0", "Before the aircraft arrives, {relation} goes a further {value} {unit} along the road in the direction of flight.",
              "the listener", "the road-marking van", CO,
              "A road-marking van that goes on along the road changes the van's own position only; the listener keeps the stated distance from "
-             "the post, so the time of the boom is the stated one.", ("still", "faster than sound"), "small amount",
+             "the post, so the time of the boom is the stated one.", ("still", "faster than sound"), "distance",
              before_context_reason="The R sentence refers to 'the listener' and to the aircraft before the context introduces them."),
         Pair("p1", "{relation} gone a further {value} {unit} along the road in the direction of flight.",
              "Before the aircraft arrives, the listener has", "On an earlier occasion only, the listener had", EVENT,
              "The listener had gone the further distance along the road on an earlier occasion only, which is over; in the stated "
-             "case the listener is at the stated distance from the post.", ("still", "faster than sound"), "small amount"),
+             "case the listener is at the stated distance from the post.", ("still", "faster than sound"), "distance"),
     ),
     notes="M250 phase 3: R is a further distance of the listener along the road; no C and no K (see NO_C, NO_K). p3 panel repair: the co-present object is a road-marking van that paints the centre line "
           "and so goes on along the road, in place of a tractor with no purpose (blind rater: artificial D0, lesson M); pair 1 reads "
-          "'On an earlier occasion only' (lesson Q).")
+          "'On an earlier occasion only' (lesson Q). p3 w2 repair: the numeral-free fill is 'distance' (a further distance along the road), "
+          "instead of 'small amount' (blind rater: artificial N1).")
 
 # --- tables ------------------------------------------------------------------------------------------------------------------------
 
