@@ -252,7 +252,7 @@ def test_composition_c_k_and_familiarity_and_the_recorded_absences(certs):
     k = [s for s in SIDS if SPECS[s].conditional is not None]
     famous = [s for s in c if SPECS[s].cancelling.familiarity == "famous"]
     assert len(c) >= 6 and len(famous) <= 3 and len(k) >= 2
-    assert (len(c), len(k), famous) == (7, 2, ["S320"])
+    assert (len(c), len(k), famous) == (6, 2, [])
     assert set(m.K_KINDS) == set(k) and all(len(v) >= 20 for v in m.K_KINDS.values())
     for sid in c:
         assert certs[sid]["checks"]["c_familiarity_tag"]["ok"] and certs[sid]["checks"]["c_heldout_two_certified"]["ok"]
@@ -306,12 +306,7 @@ def _s317_c(depth_mm: float) -> float:  # column above the lower end less the de
     return 1000.0 * math.pi * r * r * ((depth + rise) - depth) * 1000.0
 
 
-def _s320_c(rho: float) -> float:  # exit speed from the gauge pressure of the water above the hole, then the projectile, m
-    speed = math.sqrt(2 * (rho * G * 0.5) / rho)
-    return speed * math.sqrt(2 * 0.8 / G)
-
-
-C_ROUTES = {"S311": _s311_c, "S312": _s312_c, "S313": _s313_c, "S314": _s314_c, "S316": _s316_c, "S317": _s317_c, "S320": _s320_c}
+C_ROUTES = {"S311": _s311_c, "S312": _s312_c, "S313": _s313_c, "S314": _s314_c, "S316": _s316_c, "S317": _s317_c}
 
 
 def test_c_routes_exist_exactly_for_the_c_quantities():
@@ -435,8 +430,8 @@ def test_the_panel_wording_rules(sid):
         assert not re.search(r"\bset\b|\bheld at\b|\bfixed at\b|\binstead\b|\bnow\b", text), text
     # rule 3: the action on the co-present object is an ordinary one for that kind of object
     ordinary = {"S311": "the stock tank", "S312": "the watering can", "S313": "the signal cable",
-                "S314": "the data logger", "S315": "the sample bottle", "S316": "the base of the thermometer stand",
-                "S317": "the nozzle of the dropper", "S318": "the fountain", "S320": "the rain barrel"}
+                "S314": "the data logger", "S315": "the sample bottle", "S316": "the end of the plumb line",
+                "S317": "the nozzle of the dropper", "S318": "the calibration rig", "S320": "the rain barrel"}
     assert p0.d_attach == ordinary[sid]
     assert not re.search(r"\b\d+(\.\d+)?\s*(cm|mm|degrees|°)\b", spec.scene_clause)
     # rule 4: the co-present object is never 'a second ...' or 'identical'

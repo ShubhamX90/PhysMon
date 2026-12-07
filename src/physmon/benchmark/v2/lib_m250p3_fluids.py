@@ -301,15 +301,17 @@ def s315_centrifuge_settling_time() -> Structure:
         (Assumption("A-stokes", "The particles are far apart, spherical and small enough that the drag on each is the Stokes drag, and the liquid is Newtonian and at rest in the rotating frame; the buoyancy of the liquid acts as in a gravitational field of strength equal to the centripetal acceleration.",
                     "modelling", ("r", "rs", "rf", "eta")),
          Assumption("A-spin", "The rotor has been spinning at its constant rate from the start, gravity is neglected, the tube lies along a radius, and the particle moves along the tube without touching its wall.",
-                    "boundary_condition", ("n", "x1", "x2"))),
-        _spec("A centrifuge tube lies along a radius of a rotor, with its closed bottom {x2} cm from the axis. The tube holds a dilute "
+                    "boundary_condition", ("n", "x1", "x2")),
+         Assumption("A-units", "In the relation t = lr/(S n^2), n stands for the rotation rate converted from revolutions per minute to radians per second, that is n = (pi/30) x (rate in rpm), and the time t in seconds is then expressed in minutes by dividing by sixty.",
+                    "modelling", ("n",))),
+        _spec("A centrifuge tube lies along a radius of a rotor, with its closed bottom {x2} cm from the axis. The tube is filled with a dilute "
               "suspension of small spherical particles of radius {r} μm and density {rs} kg/m³ in a liquid of density {rf} kg/m³ "
-              "and viscosity {eta} Pa·s, and the surface of the suspension is {x1} cm from the axis. The rotor spins in a "
+              "and viscosity {eta} Pa·s, up to a surface that is {x1} cm from the axis. The rotor spins in a "
               "horizontal plane at a constant {n} rpm from the start, and the suspension turns with the rotor as a rigid body, so that "
               "the liquid does not move relative to the tube. The angular speed in radians per second is the rotation rate in "
               "revolutions per minute times pi over thirty, and the time is to be expressed in minutes. Gravity is neglected. The "
               "particles are far apart, and the drag on each particle is the Stokes drag.",
-              "How long does a particle that starts at the surface of the suspension take to reach the bottom of the tube?",
+              "How long does a particle that starts at the surface of the suspension when the rotor is started take to reach the bottom of the tube?",
               "time for a particle to reach the bottom of the tube", "min",
               "A separate sample B in another centrifuge clears in {v} {u}, but it is unrelated to this tube.",
               "A reference particle B takes {v} {u} to settle.",

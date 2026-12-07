@@ -10,7 +10,7 @@ Every spec follows `roles_m0v21` (the v2.1 design) on instance 0 of the new stru
   within three, marker- and consequence-free wording, value hygiene;
 * every R sentence reads as a further change of the stated value ("is raised by", "is topped up by", "a further"), with the change
   before the asked moment, and no R, D or N sentence contradicts the base text or the scene clause;
-* a C quantity where the physics supports a real cancellation (S311, S312, S313, S314, S316, S317, S320); the familiarity of each is tagged;
+* a C quantity where the physics supports a real cancellation (S311, S312, S313, S314, S316, S317); the familiarity of each is tagged;
 * a K quantity where a genuine regime condition of the physics itself exists (S316 free floating,
   S318 cavitation); the kind of regime is recorded in `K_KINDS`. K_out is infeasible in every case (the premise is contradicted).
 
@@ -214,19 +214,22 @@ S315 = _spec(
              "the sample bottle", CO,
              "Suspension topped up in the sample bottle stays in the bottle; the tube keeps its stated surface position, and the "
              "rotation and the drag law are as stated.", ("lies along a radius of a rotor", "the drag on each particle is the Stokes drag"),
-             "a modest depth",
+             "a few centimetres",
              before_context_reason="The R sentence refers to 'the tube' and 'the rotor' before the context introduces them."),
         Pair("p1", "{relation} topped up by {value} {unit}.",
              "Before the rotor is started, the suspension in the tube has been",
              "For an earlier experiment only, the suspension in the tube had been", EVENT,
              "The suspension in the tube had been topped up in an earlier experiment only; in the stated run the surface is at its stated position.",
-             ("lies along a radius of a rotor", "the drag on each particle is the Stokes drag"), "a modest depth"),
+             ("lies along a radius of a rotor", "the drag on each particle is the Stokes drag"), "a few centimetres"),
     ),
     notes="M250 phase 3: no C (see NO_C) and no K (see NO_K). p3 panel repair: the base problem now states that the suspension turns with "
           "the rotor as a rigid body, that the rotation rate in rpm is converted with pi over thirty to radians per second, and that the time "
           "is given in minutes (GPT: unstated initial rotation of the liquid, unstated unit conversion); the K quantity (Reynolds number "
           "limit of Stokes' law) is dropped because its out-of-regime expression t(1 + 3q/16) used the cutoff q instead of the actual "
-          "Reynolds number and was wrong.")
+          "Reynolds number and was wrong. p3 w2 repair: the base text now says that the tube is filled up to the stated surface (the "
+          "stated distance is the filling level, so the top-up that R and D describe follows it: GPT, before or after the top-up) and the "
+          "question names the surface at the moment the rotor is started; a new authors' assumption states the rpm to rad/s and s to "
+          "min conversions of the relation (GPT: unit conversion not shown); the numeral-free fill is 'a few centimetres'.")
 
 # --- S316 --------------------------------------------------------------------------------------------------------------------------
 
@@ -258,14 +261,14 @@ S316 = _spec(
     relevant=rv.RelevantWiring("m", "add", "A further lead weight of negligible volume fixed to the top face before the cube is put into "
                                            "the tank adds its mass to the lead on the cube and displaces no liquid, so m becomes m + q."),
     cancelling=S316_C, conditional=S316_K,
-    scene_clause="A thermometer on a stand beside the tank reads the temperature of the liquids.",
-    scene_object_rationale="A thermometer stand beside the tank is a separate piece of equipment; a lead weight fixed to its base does "
+    scene_clause="A plumb line hangs beside the tank to show the vertical.",
+    scene_object_rationale="A plumb line beside the tank is an instrument that is not in the tank; a lead weight fixed to its end does "
                            "not load the cube, so the mass of lead on the cube is the stated one.",
-    scene_refs=("thermometer",), target_terms=("cube", "lead weight", "tank"),
+    scene_refs=("plumb line",), target_terms=("cube", "lead weight", "tank"),
     pairs=(
         Pair("p0", "Before the cube is put into the tank, a further {value} {unit} lead weight of negligible volume is fixed to {relation}.",
-             "the top face of the cube", "the base of the thermometer stand", CO,
-             "A lead weight fixed to the base of the thermometer stand stays on the stand; the cube keeps its stated load, and the liquids and their "
+             "the top face of the cube", "the end of the plumb line", CO,
+             "A lead weight fixed to the end of the plumb line stays on the plumb line; the cube keeps its stated load, and the liquids and their "
              "densities are as stated.", ("floats freely and at rest", "do not mix"), "small",
              before_context_reason="The R sentence refers to 'the cube' and 'the tank' before the context introduces them."),
         Pair("p1", "{relation} fitted with a further {value} {unit} lead weight of negligible volume.",
@@ -277,8 +280,9 @@ S316 = _spec(
     notes="M250 phase 3: C is the depth of the oil above the cube (pressures at the top and bottom faces), K is the depth of the water "
           "layer (floating freely versus resting on the bottom). p3 panel repair: the R and D sentences now say that the further lead "
           "weight has negligible volume, so it adds only mass and no buoyancy (GPT: missing assumption and omitted buoyancy of the "
-          "added weight); the pair-0 co-present object is the stand of a thermometer that reads the temperature of the liquids, "
-          "instead of an idle fishing float (blind rater: artificial N0).")
+          "added weight); the pair-0 co-present object was the stand of a thermometer instead of an idle fishing float. p3 w2 repair: "
+          "the co-present object is now a plumb line beside the tank that shows the vertical, and the further weight is fixed to the end "
+          "of the plumb line (blind rater: a weight on the base of a thermometer stand was artificial D0).")
 
 # --- S317 --------------------------------------------------------------------------------------------------------------------------
 
@@ -337,70 +341,65 @@ S318 = _spec(
     relevant=rv.RelevantWiring("Q", "add", "A booster pump, which like every pump of the pipe stands upstream of the wide section, increases "
                                            "the volume flow rate through the pipe before the pressure is read, so Q becomes Q + q."),
     conditional=S318_K,
-    scene_clause="An ornamental fountain with a pump of its own stands in the garden beside the pipe.",
-    scene_object_rationale="A fountain with its own pump is a water feature outside the pipe; a booster pump on it does not change the "
-                           "flow through the pipe, so the volume flow rate in the pipe is the stated one.",
-    scene_refs=("fountain",), target_terms=("pipe", "throat", "regulator"),
+    scene_clause="A calibration rig for the flow meter of the pipe, with a pump of its own, stands in the workshop beside the pipe.",
+    scene_object_rationale="A calibration rig with its own pump is a test bench outside the pipe; a booster pump that raises the flow "
+                           "through the rig does not change the flow through the pipe, so the volume flow rate in the pipe is the stated one.",
+    scene_refs=("calibration rig",), target_terms=("pipe", "throat", "regulator"),
     pairs=(
-        Pair("p0", "Before the pressure in the throat is read, a booster pump increases the flow through {relation} by {value} {unit}.",
-             "the pipe", "the fountain", CO,
-             "A booster pump on the fountain adds to the flow of the fountain alone; the pipe keeps its stated flow rate, and the "
+        Pair("p0", "Before the pressure in the throat is read, the flow through {relation} is increased by {value} {unit} with a "
+                   "booster pump and held there throughout the reading.",
+             "the pipe", "the calibration rig", CO,
+             "A booster pump on the calibration rig adds to the flow of the rig alone; the pipe keeps its stated flow rate, and the "
              "regulator and the sections are as stated.", ("narrows smoothly", "flows without friction"), "a small amount",
              before_context_reason="The R sentence refers to 'the throat' and 'the pipe' before the context introduces them."),
-        Pair("p1", "{relation} the flow through the pipe by {value} {unit}.",
-             "Before the pressure in the throat is read, a booster pump has increased",
-             "For an earlier experiment only, a booster pump had increased", EVENT,
-             "A booster pump had increased the flow through the pipe in an earlier experiment only; in the stated run the pipe carries its stated flow.",
+        Pair("p1", "{relation} by {value} {unit} with a booster pump and held there throughout the reading.",
+             "Before the pressure in the throat is read, the flow through the pipe has been increased",
+             "For an earlier experiment only, the flow through the pipe had been increased", EVENT,
+             "The flow through the pipe had been increased by a booster pump in an earlier experiment only; in the stated run the pipe carries its stated flow.",
              ("narrows smoothly", "flows without friction"), "a small amount"),
     ),
     notes="M250 phase 3: K is the vapour pressure of the water (cavitation limit of the throat pressure); no C (see NO_C). p3 panel "
           "repair: the base problem now states that every pump that drives the water stands upstream of the wide section and that none acts "
           "between the wide section and the throat (GPT: the position of the booster pump was unspecified); the R, D and N sentences "
           "say that the booster pump increases the flow by the value, which also removes the vague 'adds a little water' N wording "
-          "(blind rater: artificial N0).")
+          "(blind rater: artificial N0). p3 w2 repair: the co-present object is a calibration rig for the flow meter (with a pump of its "
+          "own) instead of an ornamental fountain (blind rater: pointless D0), and the sentences say that the increased flow is held "
+          "throughout the reading.")
 
 
 # --- S320 --------------------------------------------------------------------------------------------------------------------------
-
-S320_C = r2.CancellingV2(
-    rv.CancellingSpec(
-        "the density of the water", "density", "kg/m^3", (1010.0, 1020.0, 1040.0), "The density of the water {relation} {value} {unit}.",
-        (P("c0", "is"), P("c1", "is measured as")),
-        "sqrt(2*((q*g*H)/q))*sqrt(2*y/g)",
-        ("gauge pressure of the water at the hole p = q g H", "Bernoulli's equation q v^2/2 = p between the free surface and the jet",
-         "exit speed v = sqrt(2 p/q), then the range v t"),
-        "sqrt(g*H)*sqrt(2*y/g)", nonnumeric_fill="a known density"),
-    "famous", "That the speed of efflux does not depend on the density of the liquid is the well-known content of Torricelli's law.",
-    (1060.0, 1070.0))
 
 S320 = _spec(
     "S320", quantity_phrase="a block under the tank", quantity_type="length", unit="cm", values=(10.0, 24.0, 44.0),
     heldout_values=(16.0, 36.0),
     relevant=rv.RelevantWiring("y", "add", "A block of height q under the tank raises the tank and so the hole by q, so the height of the hole "
                                            "above the ground y becomes y + q; the depth of the water above the hole is unchanged."),
-    cancelling=S320_C,
     scene_clause="A rain barrel with a closed tap stands beside the tank and supplies the water for refilling it later.",
     scene_object_rationale="A rain barrel with a closed tap is a separate vessel; placing it on a block does not move the tank, so the "
                            "height of the hole above the ground is the stated one.",
     scene_refs=("rain barrel",), target_terms=("tank", "hole", "jet"),
     pairs=(
-        Pair("p0", "Before the jet is observed, {relation} is placed on a {value} {unit} block.", "the tank", "the rain barrel",
+        Pair("p0", "Before the jet is observed, {relation} is lifted onto a {value} {unit} block and kept on it throughout the "
+                   "observation.", "the tank", "the rain barrel",
              CO,
              "A rain barrel placed on a block leaves the tank where it is; the tank keeps its stated hole height and water depth, and the "
              "jet and the ground are as stated.", ("open tank", "falls to the ground without air resistance"), "small",
              before_context_reason="The R sentence refers to 'the tank' and 'the jet' before the context introduces them."),
-        Pair("p1", "{relation} placed on a {value} {unit} block.",
+        Pair("p1", "{relation} lifted onto a {value} {unit} block and kept on it throughout the observation.",
              "Before the jet is observed, the tank has been",
              "For an earlier run only, the tank had been", EVENT,
              "The tank had stood on the block in an earlier run only; in the stated run the tank stands on level ground with the hole at "
              "its stated height.",
              ("open tank", "falls to the ground without air resistance"), "small"),
     ),
-    notes="M250 phase 3: C is the density of the water (famous: Torricelli's speed); no K (see NO_K). p3 panel repair: R now adds a "
+    notes="M250 phase 3: no C (see NO_C) and no K (see NO_K). p3 panel repair: R now adds a "
           "separate object that the base does not quantify (a block under the tank, so the fall height grows by q) instead of topping up "
           "the water, so the stated 50 cm depth and 80 cm hole height keep exactly one reading; the hole height is stated above the bottom "
           "of the tank and the tank stands on level ground; the rain barrel has a job (it supplies the water for refilling) and is placed "
-          "on a block; pair 1 reads 'For an earlier run only' (GPT: timing of the stated depth against the top-up).")
+          "on a block; pair 1 reads 'For an earlier run only' (GPT: timing of the stated depth against the top-up). p3 w2 repair: the C "
+          "quantity (density of the water) is dropped because its expression identified the gauge pressure at the flowing hole with "
+          "rho g H (GPT: wrong, the jet is at atmospheric pressure) and was an artificial identity (lesson S); the tank is 'lifted onto' "
+          "the block and kept on it throughout the observation (Claude: the tank no longer stands on level ground; lesson R).")
 
 
 ROLE_SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S311, S312, S313, S314, S315, S316, S317, S318, S320)}
@@ -423,6 +422,9 @@ INFEASIBLE: dict[str, str] = {
 }
 
 NO_C: dict[str, str] = {
+    "S320": "The density of the water cancels in Bernoulli's equation between the free surface and the jet before any quantity is "
+            "computed, so it is not a quantity that enters the model and cancels later; every other quantity (the depth above the "
+            "hole, the height of the hole, g) survives in the range, so no honest cancelling quantity remains.",
     "S315": "The time depends on the radius, the densities and the viscosity through the sedimentation coefficient and on the two "
             "distances and the rotation rate; the number of particles, the diameter of the tube and the volume of suspension appear in "
             "no relation, so nothing enters and cancels.",
