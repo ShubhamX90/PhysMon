@@ -51,3 +51,44 @@ checked in G2 step 3 on M250 as planned. The finding is recorded as a feasibilit
 **Data when written.** The three G2 pilot runs on M0 v2.5 (29,592 records, EXPLORATION, sampled), their `s197` report and audit
 sample, read by the main session. No G2 step-3 (M250 calibration) or G3 record exists. This amendment was written after seeing
 those pilot records and is labelled so.
+
+## A3 · 2026-12-07 · plan v2.2 dataset plan (milestones M250/M500 and their data roles): one 500-structure dataset, simple two-way split
+
+**Decision (the user's, 2026-12-07, on the main session's recommendation).** The final dataset is **500 structures, all of them used
+in the experiments**. Each structure carries one of two roles, fixed before any model output on it exists:
+
+* `FIRST_USE` (= EXPLORATION): used for calibration, discovery and every analysis choice (thresholds, layers, contrasts).
+* `CHECK_LATER` (= INTERNAL_CONFIRMATION): not run, inspected or scored by any model, script or agent until the G4 analysis is frozen;
+  then the frozen analysis is rerun on it unchanged. G4 opens as many as its power simulation requires; the rest stay unopened
+  for G6 (this replaces the separate 50-structure shadow set). ADVERSARIAL_CHALLENGE items, if built, are extra and not counted.
+
+**Rule.**
+1. *Fixed to FIRST_USE (lineage already has model outputs):* the 11 M0 structures (M0 pilot and G2 pilot runs) and the
+   `UPGRADED_V1` structures (their v1 parents were run in Stage 14 and in `s15_cal_*`; 57 in `m250_explore_v4`).
+2. *Every other admitted structure* (never run on any model: `NEW` in M250 rounds 1-3, phase 3 S301 onward, all later batches)
+   is randomized. Target totals are 250 / 250, so the never-run pool goes to CHECK_LATER with probability
+   p = 250 / (500 - n_fixed) (0.58 for n_fixed = 68).
+3. *Unit and strata:* the template cluster is the unit (all structures of one cluster share a role). Stratified by domain, then
+   by C/K availability, then by level (synonyms mapped: `upper-university` = `upper_university`, `introductory` = `intro_university`;
+   the committed data are not edited). Within each stratum, ceil/floor alternate so the totals track p.
+4. *Seed fixed now:* 20261207. Because the seed is fixed before the pools exist and admission never sees roles, no one can steer a
+   structure's role except by its admission, which is role-blind.
+5. *Two blocks:* block 1 = the final M250 build (`m250_explore_v5`), assigned once that build is final and before any model run on a
+   never-run structure; block 2 = the structures from there to 500, assigned the same way when M500 is final. Role files are
+   committed with the hash of the dataset they cover; counts are reported, never forced, and admission standards never relax
+   to reach a count (shortfalls are reported).
+6. *Enforcement:* the CHECK_LATER ids go into a seal list that run registration and `collect` refuse (the existing
+   `SEALED.json` mechanism); the admission panel and repairs work identically on both roles and never see them.
+
+**Anticipated reviewer objections and the answers built in.**
+* "The held-out half was chosen after seeing results": roles come from a seed fixed before the pools exist, at cluster level.
+* "The halves differ systematically (later-written, different style)": randomization spans old and new batches alike; the only
+  systematic difference is that UPGRADED_V1/M0 sit in FIRST_USE, which is disclosed, and FIRST_USE results are also reported on
+  NEW structures only as a sensitivity analysis.
+* "Near-duplicates leak across the split": cluster-level assignment; the overlap detectors run across roles before sealing.
+* "Thresholds tuned on the test set": every threshold is set on FIRST_USE and frozen before CHECK_LATER opens (the October
+  0.5-nat threshold criticism, C2b).
+
+**Data when written.** No model output exists on any `NEW` M250 structure or any phase-3 structure. Model runs so far:
+Stage 14 and `s15_cal_*` / `s15_canary_*` / `s15_parity_*` on dataset v1; `s15_m0pilot_*` and `s15_g2pilot_*` on M0. The plan's
+M250 row (130 EXPLORATION + 120 sealed) and M500 row are replaced by this rule; the plan text is updated at its next revision.
