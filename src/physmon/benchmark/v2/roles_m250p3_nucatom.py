@@ -11,8 +11,8 @@ Every spec follows `roles_m0v21` (the v2.1 design) on instance 0 of the new stru
 * the pair-1 R sentence is in the present perfect ("Before X, <target> has been <changed> by <v>"), the pair-1 D sentence is "For an earlier
   run only, <target> had been <changed> by <v>", no R sentence contains "only" or "also", and no base value that an R sentence changes
   is called "initial";
-* a C quantity where the physics supports a real cancellation (S352 counting time, S354 counting time, S355 burn time,
-  S356 mass of the core, S358 intensity of the beam, S359 activity of the source); the familiarity of each is tagged;
+* a C quantity where the physics supports a real cancellation (S352 counting time, S355 burn time, S358 intensity of the beam,
+  S359 intensity of the incident beam); the familiarity of each is tagged;
 * no K quantity in this batch (no regime condition that could be defended as a sharp threshold; the reasons are in `NO_K`).
 
 `INFEASIBLE` holds the structures that cannot honestly carry the design (none in this batch); `NO_C` and `NO_K` hold the reason a structure has no C or
@@ -50,13 +50,13 @@ S351 = _spec(
     relevant=rv.RelevantWiring("m", "add", "Radium metal put into the capsule before it is sealed adds to the mass of the radium in it, so m "
                                            "becomes m + q."),
     scene_clause="A balance on the bench, checked with calibration weights, is used to weigh out the metal.",
-    scene_object_rationale="A balance on the bench, checked with calibration weights, weighs out metal; a weight placed on its pan loads the balance only and puts no radium into the "
+    scene_object_rationale="A balance on the bench, checked with calibration weights, weighs out metal; a calibration weight placed on its pan to check it loads the balance only and puts no radium into the "
                            "capsule, so the mass of the radium in the capsule is the one stated.",
     scene_refs=("balance",), target_terms=("capsule", "radium", "radon"),
     pairs=(
         Pair("p0", "Before the capsule is sealed, {value} {unit} {relation}.", "more radium metal is put into the capsule",
-             "more weight is put on the pan of the balance", CO,
-             "A weight put on the pan of the balance is not metal in the capsule; the capsule keeps its stated radium and its sealing, and the "
+             "more calibration weight is put on the balance to check it", CO,
+             "A calibration weight put on the balance is not metal in the capsule; the capsule keeps its stated radium and its sealing, and the "
              "half-lives are as stated.", ("no radon escapes", "very long compared with the half-life of radon"), "a little",
              before_context_reason="The R sentence refers to 'the capsule' before the context introduces it."),
         Pair("p1", "{relation} loaded with {value} {unit} more radium metal.",
@@ -65,7 +65,8 @@ S351 = _spec(
              "The capsule had been loaded with more radium metal on an earlier run only; in the stated run it holds the stated piece of radium.",
              ("no radon escapes", "very long compared with the half-life of radon"), "a little"),
     ),
-    notes="M250 phase 3: no C and no K (see NO_C and NO_K).")
+    notes="M250 phase 3: no C and no K (see NO_C and NO_K). p3 w2 repair: the co-present action is now a calibration weight put on the balance to "
+          "check it (an ordinary reason for the action; the N sentence was rated artificial as a pointless extra weight; the 365.25-day year of the year-to-day conversion was left unstated, a low flag).")
 
 # --- S352 --------------------------------------------------------------------------------------------------------------------------
 
@@ -128,29 +129,18 @@ S353 = _spec(
 
 # --- S354 --------------------------------------------------------------------------------------------------------------------------
 
-S354_C = r2.CancellingV2(
-    rv.CancellingSpec(
-        "the counting time", "time", "min", (13.0, 26.0, 43.0), "The decays {relation} {value} {unit}.",
-        (P("c0", "are recorded for"), P("c1", "are counted over")),
-        "((lam*N0*exp(-lam*age))*q)/q",
-        ("number of decays in the counting time = activity times q", "activity = number of decays divided by q"),
-        "(lam*N0*exp(-lam*age))*q", nonnumeric_fill="a known time"),
-    "standard", "That an activity does not depend on how long the decays are recorded follows from dividing the counts by the time, but the counting "
-                "time is easily multiplied into the activity.", (19.0, 36.0))
-
 S354 = _spec(
     "S354", quantity_phrase="more charcoal", quantity_type="mass", unit="g", values=(7.0, 11.0, 17.0), heldout_values=(9.0, 14.0),
     relevant=rv.RelevantWiring("m", "add", "Charcoal from the same beam put into the dish before the counter is switched on adds to the mass of the "
                                            "charcoal in it, so m becomes m + q."),
-    cancelling=S354_C,
-    scene_clause="A balance on the bench is used to weigh the charcoal.",
-    scene_object_rationale="A balance on the bench weighs charcoal; a calibration weight placed on its pan loads the balance only and puts no "
+    scene_clause="A balance on the bench, checked with calibration weights, is used to weigh the charcoal.",
+    scene_object_rationale="A balance on the bench weighs charcoal; a calibration weight placed on its pan to check it loads the balance only and puts no "
                            "charcoal into the dish, so the mass of the charcoal in the dish is the one stated.",
     scene_refs=("balance",), target_terms=("dish", "radiocarbon", "counter"),
     pairs=(
         Pair("p0", "Before the counter is switched on, {value} {unit} {relation}.",
-             "more charcoal from the same beam is put into the dish", "more weight is put on the pan of the balance", CO,
-             "A weight put on the pan of the balance is not charcoal in the dish; the dish keeps its stated charcoal, and the age of the beam and "
+             "more charcoal from the same beam is put into the dish", "more calibration weight is put on the balance to check it", CO,
+             "A calibration weight put on the balance is not charcoal in the dish; the dish keeps its stated charcoal, and the age of the beam and "
              "the half-life are as stated.", ("pure carbon", "decayed freely"), "a little",
              before_context_reason="The R sentence refers to 'the dish' before the context introduces it."),
         Pair("p1", "{relation} given {value} {unit} more charcoal from the same beam.",
@@ -159,7 +149,9 @@ S354 = _spec(
              "The dish had been given more charcoal on an earlier run only; in the stated run it holds the stated charcoal.",
              ("pure carbon", "decayed freely"), "a little"),
     ),
-    notes="M250 phase 3: C is the counting time (an activity is a count over the time); no K (see NO_K).")
+    notes="M250 phase 3: no C and no K (see NO_C and NO_K). p3 w2 repair: the counting-time C quantity is dropped (the exact relation 'decays = "
+          "activity x counting time' is false for a decaying source); the co-present action is now a calibration weight put on the balance to "
+          "check it (the N sentence was rated artificial).")
 
 # --- S355 --------------------------------------------------------------------------------------------------------------------------
 
@@ -198,25 +190,14 @@ S355 = _spec(
 
 # --- S356 --------------------------------------------------------------------------------------------------------------------------
 
-S356_C = r2.CancellingV2(
-    rv.CancellingSpec(
-        "the mass of the fissile uranium in the core", "mass", "kg", (8.6, 15.0, 24.0), "The core {relation} {value} {unit} of the fissile uranium.",
-        (P("c0", "is loaded with"), P("c1", "holds")),
-        "((P*t/Ef*mA*mu)/q)*q",
-        ("fraction of the loaded uranium that fissions = mass that fissions divided by q", "mass that fissions = fraction times q"),
-        "(P*t/Ef*mA*mu)/q", nonnumeric_fill="a known mass"),
-    "standard", "That the mass that fissions does not depend on how much uranium is loaded follows from the heat that sets the number of fissions, "
-                "but the loading is easily mixed into the result as a fraction.", (11.0, 17.0))
-
 S356 = _spec(
     "S356", quantity_phrase="thermal power of a booster assembly", quantity_type="power", unit="kW", values=(110.0, 170.0, 260.0),
     heldout_values=(150.0, 210.0),
     relevant=rv.RelevantWiring("P", "add", "A booster assembly of the same fuel in the core adds its thermal power to that of the fuel assembly, so "
                                            "P becomes P + q."),
-    cancelling=S356_C,
-    scene_clause="An electrically heated test loop on the bench, with its own supply, is used to calibrate thermocouples.",
-    scene_object_rationale="An electrically heated test loop on the bench has its own supply and no link to the reactor; turning up its heater changes no heat produced in the "
-                           "core, so the thermal power of the fuel assembly is the one stated.",
+    scene_clause="In a hall of the site, an electrically heated test loop is used to calibrate the power instruments of the reactor.",
+    scene_object_rationale="The test loop is heated electrically from its own supply in a separate hall and has no link to the core; turning up "
+                           "its heater changes no heat produced in the core, so the thermal power of the fuel assembly is the one stated.",
     scene_refs=("test loop",), target_terms=("reactor", "fission", "uranium", "core"),
     pairs=(
         Pair("p0", "Before the run begins, {relation} {value} {unit} of thermal power.", "a booster assembly in the core is started and adds",
@@ -231,7 +212,9 @@ S356 = _spec(
              "The core had been fitted with a booster assembly on an earlier run only; in the stated run the core has the fuel assembly alone.",
              ("constant thermal power", "heat of the reactor comes from the fission"), "a modest amount"),
     ),
-    notes="M250 phase 3: C is the mass of uranium loaded into the core (only the fissioned mass is asked); no K (see NO_K).")
+    notes="M250 phase 3: no C and no K (see NO_C and NO_K). p3 w2 repair: the fuel-inventory C quantity is dropped (it rested on an artificial identity "
+          "fraction = m/q); the co-present object is a hall-scale electrically heated test loop used to calibrate the reactor power instruments (a 170 kW "
+          "heater on a bench was rated implausible; main-session review replaced the worker's office boiler, a bystander, lesson M).")
 
 # --- S357 --------------------------------------------------------------------------------------------------------------------------
 
@@ -275,14 +258,14 @@ S358 = _spec(
     relevant=rv.RelevantWiring("t", "add", "Aluminium laid on the foil in the beam before the beam is switched on adds to the thickness that the "
                                            "photons cross, so t becomes t + q."),
     cancelling=S358_C,
-    scene_clause="A copper reference plate for calibrating the energy scale of the X-ray counter lies on the bench, out of the beam.",
-    scene_object_rationale="A copper reference plate on the bench lies outside the beam and is used for calibrating a counter; copper laid on it "
-                           "does not lie in the path of the photons, so the thickness of aluminium in the beam is the stated one.",
-    scene_refs=("reference plate",), target_terms=("foil", "photons", "beam", "aluminium"),
+    scene_clause="An aluminium step wedge for calibrating the energy scale of the X-ray counter lies on the bench, out of the beam.",
+    scene_object_rationale="An aluminium step wedge on the bench lies outside the beam and is used for calibrating a counter; aluminium laid on it "
+                           "does not lie in the path of the photons, so the thickness of aluminium in the foil in the beam is the stated one.",
+    scene_refs=("step wedge",), target_terms=("foil", "photons", "beam"),
     pairs=(
         Pair("p0", "Before the beam is switched on, {value} {unit} {relation}.", "more aluminium is laid on the foil in the beam",
-             "more copper is laid on the reference plate", CO,
-             "Copper laid on the reference plate on the bench is outside the beam; the foil keeps its stated thickness, and the coefficient and the "
+             "more aluminium is laid on the step wedge", CO,
+             "Aluminium laid on the step wedge on the bench is outside the beam; the foil keeps its stated thickness, and the coefficient and the "
              "energy of the photons are as stated.", ("perpendicular to the foil", "inversely as the cube"), "a little",
              before_context_reason="The R sentence refers to 'the foil' and 'the beam' before the context introduces them."),
         Pair("p1", "{relation} covered with {value} {unit} more aluminium.",
@@ -291,33 +274,35 @@ S358 = _spec(
              "The foil had been covered with more aluminium on an earlier run only; in the stated run the foil has the stated thickness.",
              ("perpendicular to the foil", "inversely as the cube"), "a little"),
     ),
-    notes="M250 phase 3: C is the intensity of the beam (the transmitted fraction is a ratio); no K (see NO_K).")
+    notes="M250 phase 3: C is the intensity of the beam (the transmitted fraction is a ratio); no K (see NO_K). p3 w2 repair: the co-present object is "
+          "now an aluminium step wedge, so the D0 sentence names the same material as the quantity label ('more aluminium') and the R0/D0 pair "
+          "changes only the attachment (it said copper for an aluminium label).")
 
 # --- S359 --------------------------------------------------------------------------------------------------------------------------
 
 S359_C = r2.CancellingV2(
     rv.CancellingSpec(
-        "the activity of the source", "activity", "Bq", (2300.0, 5100.0, 8600.0), "The source of the gamma rays {relation} {value} {unit}.",
-        (P("c0", "has an activity of"), P("c1", "is rated at an activity of")),
+        "the intensity of the incident beam", "intensity", "W/m^2", (3.1, 5.8, 9.3), "The incident beam {relation} {value} {unit}.",
+        (P("c0", "has an intensity of"), P("c1", "carries an intensity of")),
         "(q*2**(-(x1/h1 + x2/h2)))/q",
         ("intensity behind the shield = q times the transmitted fraction", "transmitted fraction = intensity behind the shield divided by q"),
-        "q*2**(-(x1/h1 + x2/h2))", nonnumeric_fill="a known activity"),
-    "standard", "That the fraction that passes through a shield does not depend on how strong the source is follows from the intensity falling in "
-                "proportion, but an activity is easily multiplied into the fraction.", (3700.0, 7400.0))
+        "q*2**(-(x1/h1 + x2/h2))", nonnumeric_fill="a known intensity"),
+    "standard", "That the fraction that passes through a shield does not depend on the intensity of the incident beam follows from the intensity falling in "
+                "proportion, but an intensity is easily multiplied into the fraction.", (4.6, 7.7))
 
 S359 = _spec(
     "S359", quantity_phrase="more steel", quantity_type="length", unit="cm", values=(2.3, 3.7, 5.2), heldout_values=(2.9, 4.4),
     relevant=rv.RelevantWiring("x1", "add", "Steel bolted onto the steel plate before the source is uncovered adds to its thickness, so x1 becomes "
                                             "x1 + q."),
     cancelling=S359_C,
-    scene_clause="A calibration block for the survey meter lies on the bench, out of the beam.",
-    scene_object_rationale="A calibration block for the survey meter lies on the bench outside the beam; metal bolted onto it does not lie in the "
-                           "path of the gamma rays, so the thickness of the steel plate in the beam is the stated one.",
-    scene_refs=("calibration block",), target_terms=("steel", "concrete", "beam"),
+    scene_clause="A camera behind a steel shield of its own, standing clear of the beam, films the display of the survey meter.",
+    scene_object_rationale="The camera and its own shield stand clear of the beam; thickening the camera's shield protects the camera and puts no "
+                           "steel in the path of the gamma rays, so the thickness of the steel plate is the stated one.",
+    scene_refs=("camera",), target_terms=("plate", "concrete", "beam"),
     pairs=(
         Pair("p0", "Before the source is uncovered, {value} {unit} {relation}.", "more steel is bolted onto the steel plate",
-             "more metal is bolted onto the calibration block", CO,
-             "Metal bolted onto the calibration block on the bench is outside the beam; the steel plate keeps its stated thickness, and the "
+             "more steel is bolted onto the shield of the camera", CO,
+             "Steel bolted onto the shield of the camera is outside the beam; the steel plate keeps its stated thickness, and the "
              "half-value layers are as stated.", ("narrow beam", "no build-up"), "a little",
              before_context_reason="The R sentence refers to 'the steel plate' before the context introduces it."),
         Pair("p1", "{relation} fitted with {value} {unit} more steel.",
@@ -326,7 +311,10 @@ S359 = _spec(
              "The steel plate had been fitted with more steel on an earlier run only; in the stated run it has the stated thickness.",
              ("narrow beam", "no build-up"), "a little"),
     ),
-    notes="M250 phase 3: C is the activity of the source (a transmitted fraction is a ratio); no K (see NO_K).")
+    notes="M250 phase 3: C is the intensity of the incident beam (the transmitted fraction is a ratio); no K (see NO_K). p3 w2 repair: the C quantity "
+          "'activity of the source' is replaced by the intensity of the incident beam (source activity is not equal to beam intensity); the "
+          "co-present object is now the camera's own steel shield, thickened to protect it (main-session review: a 2.3 cm shim under a stand was implausible; the N sentence 'a little more metal bolted onto a calibration block' was "
+          "rated artificial), and the D0 sentence names the same material as the label.")
 
 # --- S360 --------------------------------------------------------------------------------------------------------------------------
 
@@ -340,18 +328,19 @@ S360 = _spec(
                            "changes no water that flows through the tank, so the flow is the one stated.",
     scene_refs=("calibration rig",), target_terms=("tank", "tracer", "inlet"),
     pairs=(
-        Pair("p0", "Before the start, {relation} {value} {unit} of flow.", "a second inlet pipe at the top of the tank adds",
+        Pair("p0", "Before the start, {relation} {value} {unit} of clean water for the whole run.", "a second inlet pipe at the top of the tank adds",
              "the pump of the calibration rig is turned up to deliver", CO,
              "Turning up the pump of the calibration rig changes nothing for the tank; the water that flows through the tank, its tracer and its mixing are as "
              "stated.", ("perfectly mixed", "carries no"), "a modest amount",
              before_context_reason="The R sentence refers to 'the inlet' before the context introduces a second one."),
-        Pair("p1", "{relation} fitted with a second inlet pipe that adds {value} {unit} of flow.",
+        Pair("p1", "{relation} fitted with a second inlet pipe that adds {value} {unit} of clean water for the whole run.",
              "Before the start, the tank has been",
              "For an earlier run only, the tank had been", EVENT,
              "The tank had been fitted with a second inlet pipe on an earlier run only; in the stated run the water enters through the inlet pipe alone.",
              ("perfectly mixed", "carries no"), "a modest amount"),
     ),
-    notes="M250 phase 3: no C and no K (see NO_C and NO_K).")
+    notes="M250 phase 3: no C and no K (see NO_C and NO_K). p3 w2 repair: every R/D/N sentence now says that the added inlet carries clean (tracer-free) "
+          "water for the whole run, so the boundary condition of the second inlet is fixed.")
 
 
 ROLE_SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S351, S352, S353, S354, S355, S356, S357, S358, S359, S360)}
@@ -371,6 +360,11 @@ NO_C: dict[str, str] = {
             "as the temperature of the capsule appears in no relation, so nothing enters and cancels.",
     "S357": "Q, the mass fraction and the beam energy all survive in the energy of the products; a free quantity such as the thickness of the target gas "
             "appears in no relation of the energy per reaction, so nothing enters and cancels.",
+    "S354": "The count of decays in a counting time q is the integral of the decaying activity over q, not activity times q, so no exact cancelling identity "
+            "with a counting time exists, and the asked activity is the activity at one moment, which no counting time enters; no other free quantity "
+            "enters and cancels.",
+    "S356": "The mass that fissions is set by the heat of the run alone; the loaded mass of uranium would matter only through a condition that it exceeds the "
+            "mass that fissions, so it is a regime condition and not a quantity that cancels from an exact relation.",
     "S360": "Activity at the start, half-life, volume, flow rate and time all survive in the activity; a free quantity such as the temperature of "
             "the water appears in no relation, so nothing enters and cancels.",
 }

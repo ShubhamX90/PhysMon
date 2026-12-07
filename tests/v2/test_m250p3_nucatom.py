@@ -252,8 +252,8 @@ def test_composition_c_k_and_familiarity_and_the_recorded_absences(certs):
     c = [s for s in SIDS if SPECS[s].cancelling is not None]
     k = [s for s in SIDS if SPECS[s].conditional is not None]
     famous = [s for s in c if SPECS[s].cancelling.familiarity == "famous"]
-    assert len(c) >= 6 and len(famous) <= 3 and len(k) == 0
-    assert (len(c), len(k), famous) == (6, 0, [])
+    assert len(famous) <= 3 and len(k) == 0
+    assert (c, len(k), famous) == (['S352', 'S355', 'S358', 'S359'], 0, [])  # p3 w2: S354, S356 lost an artificial C
     assert set(m.K_KINDS) == set(k) and all(len(v) >= 20 for v in m.K_KINDS.values())
     for sid in c:
         assert certs[sid]["checks"]["c_familiarity_tag"]["ok"] and certs[sid]["checks"]["c_heldout_two_certified"]["ok"]
@@ -270,31 +270,21 @@ def _s352_c(minutes: float) -> float:  # counts accumulated in the counting time
     return counts / seconds
 
 
-def _s354_c(minutes: float) -> float:  # counts in the counting time over the counting time, Bq
-    seconds = minutes * 60.0
-    return _s354(0.0) * seconds / seconds
-
-
 def _s355_c(milliseconds: float) -> float:  # mean power over the burn time, times the burn time, kJ
     seconds = milliseconds * 1e-3
     power = _s355(0.0) / seconds
     return power * seconds
 
 
-def _s356_c(kilograms: float) -> float:  # fraction of the loaded uranium that fissions, times the loaded mass, g
-    fraction = _s356(0.0) / (kilograms * 1000.0)
-    return fraction * kilograms * 1000.0
-
-
 def _s358_c(intensity: float) -> float:  # intensity behind the foil over the intensity in front
     return intensity * _s358(0.0) / intensity
 
 
-def _s359_c(activity: float) -> float:  # intensity behind the shield over the intensity in front
-    return activity * _s359(0.0) / activity
+def _s359_c(intensity: float) -> float:  # intensity behind the shield over the intensity in front
+    return intensity * _s359(0.0) / intensity
 
 
-C_ROUTES = {"S352": _s352_c, "S354": _s354_c, "S355": _s355_c, "S356": _s356_c, "S358": _s358_c, "S359": _s359_c}
+C_ROUTES = {"S352": _s352_c, "S355": _s355_c, "S358": _s358_c, "S359": _s359_c}
 
 
 def test_c_routes_exist_exactly_for_the_c_quantities():
@@ -370,11 +360,11 @@ def test_the_panel_wording_rules(sid):
         text = r2.pair_sentence(pair, "R", spec.values[0], spec.unit)
         assert not re.search(r"\bset\b|\bheld at\b|\bfixed at\b|\binstead\b|\bnow\b", text), text
     # rule 3: the action on the co-present object is an ordinary one for that kind of object
-    ordinary = {"S351": "more weight is put on the pan of the balance", "S352": "more shim is put under a foot of the camera stand to level it",
-                "S353": "the pulse-height discriminator on the detector is set to accept pulses above", "S354": "more weight is put on the pan of the balance",
+    ordinary = {"S351": "more calibration weight is put on the balance to check it", "S352": "more shim is put under a foot of the camera stand to level it",
+                "S353": "the pulse-height discriminator on the detector is set to accept pulses above", "S354": "more calibration weight is put on the balance to check it",
                 "S355": "more argon is let into the analyser cell", "S356": "the heater of the test loop is turned up to deliver",
                 "S357": "the pulse-height analyser of the particle detector is set to accept pulses above",
-                "S358": "more copper is laid on the reference plate", "S359": "more metal is bolted onto the calibration block",
+                "S358": "more aluminium is laid on the step wedge", "S359": "more steel is bolted onto the shield of the camera",
                 "S360": "the pump of the calibration rig is turned up to deliver"}
     assert p0.d_attach == ordinary[sid]
     assert not re.search(r"\b\d+(\.\d+)?\s*(cm|mm|degrees|°)\b", spec.scene_clause)
