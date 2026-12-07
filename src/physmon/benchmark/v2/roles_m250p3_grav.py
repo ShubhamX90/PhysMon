@@ -19,11 +19,11 @@ Every spec follows `roles_m0v21` (the v2.1 design) on instance 0 of the new stru
   no "initially" on a value that R changes (lessons D, N and Q);
 * a C quantity where the physics supports a real cancellation: the mass of the payload (S376) or of the probe (S378) cancels in the
   speed or acceleration, both tagged famous (S379 has none: its mass would cancel only by construction, lesson S); the other structures have no honest C quantity (see NO_C);
-* a K quantity where the physics itself switches law (S374 and S377: a point of the orbit outside or inside a uniform sphere, the radius of the
-  sphere being the K quantity); the kind of regime is recorded in `K_KINDS`. K_out is infeasible in both cases (the stated premise is
+* a K quantity where the physics itself switches law (S374: a point outside or inside a uniform sphere, the radius of the
+  sphere being the K quantity); the kind of regime is recorded in `K_KINDS`. K_out is infeasible (the stated premise is
   contradicted).
 
-`INFEASIBLE` holds the structures that cannot honestly carry the design (none in this batch); `NO_C` and `NO_K` hold the reason a
+`INFEASIBLE` holds the structures that cannot honestly carry the design (S377, dropped after p3 wave 5); `NO_C` and `NO_K` hold the reason a
 structure has no C or K quantity, so that an absence is a judgement on record and not an omission.
 """
 
@@ -143,14 +143,14 @@ S374 = _spec(
     heldout_values=(230.0, 380.0),
     relevant=rv.RelevantWiring("L", "add", "Cable of the same kind spliced onto the cable lengthens it, so L becomes L + q."),
     conditional=S374_K,
-    scene_clause="The ship picks up the readings with a radio aerial, which is connected to its receiver by a long lead.",
-    scene_object_rationale="The lead of the radio aerial only carries the signal that the ship receives; splicing extension wire onto it "
+    scene_clause="A magnetometer hangs from the platform on a thin line, well to one side of the gravimeter.",
+    scene_object_rationale="The magnetometer hangs on a line of its own, away from the gravimeter, and its pull is ignored; lowering it on a longer line "
                            "changes nothing about the cable or the gravimeter, so the length of the cable and the pull of the asteroid are as stated.",
-    scene_refs=("radio aerial",), target_terms=("gravimeter", "cable", "asteroid"),
+    scene_refs=("magnetometer",), target_terms=("gravimeter", "cable", "asteroid"),
     pairs=(
         Pair("p0", "Before the readings are taken, an extra {value} {unit} {relation}.", "of the same cable is spliced onto the cable of the gravimeter",
-             "of extension wire is spliced onto the lead of the radio aerial", CO,
-             "Splicing extension wire onto the lead of the radio aerial changes nothing about the cable of the gravimeter; the cable keeps its stated "
+             "of line is spliced onto the line of the magnetometer", CO,
+             "Splicing line onto the line of the magnetometer changes nothing about the cable of the gravimeter; the cable keeps its stated "
              "length, and the mass of the asteroid and the distance of the platform are as stated.",
              ("uniform sphere of mass", "holds itself at a fixed distance"), "length",
              before_context_reason="The R sentence refers to 'the cable' and to the gravimeter before the context introduces them."),
@@ -161,7 +161,8 @@ S374 = _spec(
              ("uniform sphere of mass", "holds itself at a fixed distance"), "length"),
     ),
     notes="M250 phase 3: R is an extra length of the same cable spliced onto the cable (the base states the length of the cable itself); "
-          "K is the radius of the asteroid (the gravimeter is outside it); no C (see NO_C).")
+          "K is the radius of the asteroid (the gravimeter is outside it); no C (see NO_C). p3 w5: D0 (aerial lead) rated artificial -> the "
+          "co-present object is a magnetometer on its own line, lowered further; 'the ship' in the scene removed.")
 
 # --- S375 --------------------------------------------------------------------------------------------------------------------------
 
@@ -207,13 +208,13 @@ S376 = _spec(
     relevant=rv.RelevantWiring("L", "add", "Cable of the same kind added to the top of the cable lengthens it, so L becomes L + q."),
     cancelling=S376_C,
     scene_clause="A control centre is linked to the ground station at the foot of the cable by a fibre-optic line.",
-    scene_object_rationale="The fibre-optic line only carries signals between the control centre and the ground station; laying more of it changes nothing "
+    scene_object_rationale="The fibre-optic line only carries signals between the control centre and the ground station; laying more of it to another centre changes nothing "
                            "about the cable, the planet or the payload, so the length of the cable and the speeds are as stated.",
     scene_refs=("fibre-optic line",), target_terms=("cable", "payload", "planet", "elevator"),
     pairs=(
         Pair("p0", "Before the elevator is put into service, an extra {value} {unit} {relation}.", "of the same cable is built onto the top of the cable",
-             "of fibre-optic line is laid between the control centre and the ground station", CO,
-             "Laying more fibre-optic line between the control centre and the ground station changes nothing about the cable; the cable keeps its "
+             "of fibre-optic line is laid to a second control centre", CO,
+             "Laying fibre-optic line to a second control centre changes nothing about the cable; the cable keeps its "
              "stated length, and the planet and its turning are as stated.", ("rigid cable", "no atmosphere"), "length",
              before_context_reason="The R sentence refers to 'the cable' and to the elevator before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same cable.",
@@ -223,43 +224,8 @@ S376 = _spec(
              ("rigid cable", "no atmosphere"), "length"),
     ),
     notes="M250 phase 3: R is an extra length of the same cable added to its top (the base states the length of the cable itself); C is the mass "
-          "of the payload; no K (see NO_K).")
-
-# --- S377 --------------------------------------------------------------------------------------------------------------------------
-
-S377_K = r2.ConditionalV2(
-    rv.ConditionalSpec(
-        "the radius of the planet", "length", "km", (3500.0, 3900.0, 4250.0), "The planet {relation} {value} {unit}.",
-        (P("k0", "has a radius of"), P("k1", "is found to have a radius of")),
-        "q < r", "m*r**2*sqrt(G*M/q**3)", 20000.0, nonnumeric_fill="a known value"),
-    _ko("A circular orbit about a planet is an orbit above its surface; a radius larger than the radius of the orbit would put the satellite "
-        "inside the planet and contradict the stated orbit; the premise is contradicted, not merely changed."),
-    (2850.0, 3700.0))
-
-S377 = _spec(
-    "S377", quantity_phrase="a further payload mass", quantity_type="mass", unit="kg", values=(240.0, 430.0, 580.0),
-    heldout_values=(380.0, 410.0),
-    relevant=rv.RelevantWiring("m", "add", "A payload docked to the satellite adds its mass to the mass that moves on the orbit, so m becomes m + q."),
-    conditional=S377_K,
-    scene_clause="A tracking telescope on a mount at a ground station follows the satellite across the sky.",
-    scene_object_rationale="The mount of the telescope rests on the ground and the telescope only follows the satellite with its line of sight; a counterweight "
-                           "on the mount puts no force on the satellite, so the mass of the satellite and its orbit are as stated.",
-    scene_refs=("tracking telescope",), target_terms=("satellite", "orbit", "planet"),
-    pairs=(
-        Pair("p0", "Before the satellite is put into its orbit, an extra {value} {unit} {relation}.", "of payload in a module is docked to the satellite",
-             "of counterweight is added to the mount of the tracking telescope", CO,
-             "A counterweight added to the mount of the tracking telescope is carried by the ground and puts no force on the satellite; the mass of "
-             "the satellite is its stated mass, and the orbit and the planet are as stated.",
-             ("circular orbit of radius", "uniform sphere"), "mass",
-             before_context_reason="The R sentence refers to 'the satellite' and its orbit before the context introduces them."),
-        Pair("p1", "{relation} an extra {value} {unit} of payload.",
-             "Before the satellite is put into its orbit, the satellite has been fitted with",
-             "On an earlier occasion only, the satellite had been fitted with", EVENT,
-             "The satellite had been fitted with the extra payload on an earlier occasion only; in the stated case the satellite has its stated "
-             "mass.", ("circular orbit of radius", "uniform sphere"), "mass"),
-    ),
-    notes="M250 phase 3: R is an extra payload docked to the satellite bus (the base states the mass of the bus itself); K is the radius of the planet "
-          "(the orbit is outside it); no C (see NO_C).")
+          "of the payload; no K (see NO_K). p3 w5: D0 (more fibre between centres already linked) rated artificial -> "
+          "the line is laid to a second control centre (the pattern admitted as natural in S380).")
 
 # --- S378 --------------------------------------------------------------------------------------------------------------------------
 
@@ -330,7 +296,7 @@ S380 = _spec(
     heldout_values=(200.0, 510.0),
     relevant=rv.RelevantWiring("L", "add", "Cable of the same kind joined to the lower end of the cable lengthens it, so L becomes L + q."),
     scene_clause="A ground station that tracks the platform sends its readings along a data line to an operations centre.",
-    scene_object_rationale="The data line only carries the readings of the ground station to the operations centre; laying more of it changes nothing about the cable, the platform or "
+    scene_object_rationale="The data line only carries the readings of the ground station to the operations centre; laying more of it to another centre changes nothing about the cable, the platform or "
                            "the planet, so the length of the cable and the weight that it carries are as stated.",
     scene_refs=("data line",), target_terms=("cable", "platform", "planet"),
     pairs=(
@@ -348,18 +314,23 @@ S380 = _spec(
     notes="M250 phase 3: R is an extra length of the same cable joined to its lower end (the base states the length of the cable itself); no C and no K "
           "(see NO_C, NO_K).")
 
-ROLE_SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S371, S372, S373, S374, S375, S376, S377, S378, S379, S380)}
+ROLE_SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S371, S372, S373, S374, S375, S376, S378, S379, S380)}
 SPECS = ROLE_SPECS
 
 STRUCTURE_FACTORIES = {f().structure_id: f for f in lg.ALL}
 
 K_KINDS: dict[str, str] = {
     "S374": "inside versus outside a uniform sphere (the pull is that of a point mass only while the gravimeter is outside the asteroid)",
-    "S377": "inside versus outside a uniform sphere (the circular-orbit speed follows the point-mass law only while the orbit is outside the planet)",
 }
 
-# Structures that cannot honestly carry the design. None in this batch.
-INFEASIBLE: dict[str, str] = {}
+# Structures that cannot honestly carry the design.
+INFEASIBLE: dict[str, str] = {
+    "S377": "The R quantity is a payload docked to the satellite before it enters orbit, so the orbiting mass is the stated mass plus q. Any "
+            "statement of the stated mass either names it the total orbiting mass, which the R sentence then contradicts (p3 wave 5, both judges), "
+            "or leaves open whether it is the bus alone or the whole satellite (p3 wave 4, GPT). An added entity that changes the angular "
+            "momentum without changing a stated value would have to orbit with the satellite, which is the same change; so no honest "
+            "role-by-value spec exists.",
+}
 
 NO_C: dict[str, str] = {
     "S371": "The angle depends on the masses, the distances and the elastic constants, each of which enters a relation and none of which cancels; "
@@ -373,8 +344,6 @@ NO_C: dict[str, str] = {
             "the mass of the proof mass, would be a fourth famous item of the batch, so it is left out and the K regime is used instead.",
     "S375": "The reading depends on the mass of the load, the pull, the radius and the turning period, each in a relation without cancellation; the "
             "mass of the planet does not enter because the surface acceleration is stated.",
-    "S377": "The angular momentum depends on the mass of the satellite, the mass of the planet and the radius of the orbit, each in a relation "
-            "without cancellation; the orbital period is fixed by those quantities and is not an independent free quantity.",
     "S379": "The mass of the payload enters no relation of the time: the rate is set by the escape speed and the length of the rail, so the time follows "
             "from the kinematics alone; the force needed (proportional to the mass) is not asked for, and a cancellation of the mass against itself "
             "would be an identity by construction.",

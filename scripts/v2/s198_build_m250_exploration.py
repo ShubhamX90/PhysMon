@@ -233,15 +233,21 @@ R3_SOURCES: tuple[tuple[str, str, str, str | None], ...] = tuple(
 # Phase 3 (J15.1-065): NEW structures S301 onward toward 250, batch modules `lib_m250p3_<batch>` + `roles_m250p3_<batch>`, added on top of
 # the round-3 sources. Their libraries join the overlap pool (1.1/1.2) and the plan pool only in this round, so that rebuilding an earlier
 # round reproduces it exactly.
-P3_BATCHES = ("optics", "fluids", "acwaves", "em", "thermostat", "nucatom", "qsolid", "grav", "rel", "circ", "mixed")
+P3_BATCHES = ("optics", "fluids", "acwaves", "em", "thermostat", "nucatom", "qsolid", "grav", "rel", "circ")  # "mixed" never written
 P3_LIBS = tuple(f"lib_m250p3_{b}" for b in P3_BATCHES)
 P3_SOURCES: tuple[tuple[str, str, str, str | None], ...] = R3_SOURCES + tuple(
     (f"m250p3_{b}", f"roles_m250p3_{b}", "NEW", f"lib_m250p3_{b}") for b in P3_BATCHES)
+# Phase 4 (J15.1-095, amendment A3): NEW structures S401 onward toward 500, batch modules `lib_m250p4_<batch>` + `roles_m250p4_<batch>`,
+# added on top of the phase-3 sources (same rules; libraries join the overlap and plan pools only in this round).
+P4_BATCHES = tuple(f"b{i:02d}" for i in range(1, 29))
+P4_LIBS = tuple(f"lib_m250p4_{b}" for b in P4_BATCHES)
+P4_SOURCES: tuple[tuple[str, str, str, str | None], ...] = P3_SOURCES + tuple(
+    (f"m250p4_{b}", f"roles_m250p4_{b}", "NEW", f"lib_m250p4_{b}") for b in P4_BATCHES)
 ROUNDS: dict[str, tuple[tuple[tuple[str, str, str, str | None], ...], str, str]] = {
     "v1": (SOURCES, "m250_explore_v1", "s198 v1"), "r1": (R1_SOURCES, "m250_explore_v2", "s198 v2"),
     "r2": (R2_SOURCES, "m250_explore_v3", "s198 v3"), "r3": (R3_SOURCES, "m250_explore_v4", "s198 v4"),
-    "p3": (P3_SOURCES, "m250_explore_v5", "s198 v5")}
-ROUND_EXTRA_LIBS = {"p3": P3_LIBS}
+    "p3": (P3_SOURCES, "m250_explore_v5", "s198 v5"), "p4": (P4_SOURCES, "m500_v1", "s198 m500 v1")}
+ROUND_EXTRA_LIBS = {"p3": P3_LIBS, "p4": P3_LIBS + P4_LIBS}
 
 
 def discover(sources: tuple[tuple[str, str, str, str | None], ...] = SOURCES) -> list[Source]:

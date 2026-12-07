@@ -28,6 +28,7 @@ from physmon.benchmark.v2 import trace as tr
 
 SPECS = m.SPECS
 SIDS = sorted(SPECS)
+ALL_IDS = [f"S{i}" for i in range(371, 381)]  # S377 is recorded as infeasible (p3 wave 5)
 
 
 def spec_cert(sid: str, spec: r2.RoleSpecV2) -> dict:
@@ -53,12 +54,13 @@ def cells():
 # --- (a) structures, certification, plans ---------------------------------------------------------------------------------------------
 
 def test_the_batch_is_ten_structures_with_the_required_composition():
-    assert SIDS == [f"S{i}" for i in range(371, 381)] == sorted(lf.STRUCTURES) == sorted(m.STRUCTURE_FACTORIES)
-    assert set(m.TARGET_TERMS) == set(SIDS) == set(lf.PLANS) == set(lf.LEVELS)
+    assert sorted([*SIDS, *m.INFEASIBLE]) == ALL_IDS == sorted(lf.STRUCTURES) == sorted(m.STRUCTURE_FACTORIES)
+    assert set(m.TARGET_TERMS) == set(ALL_IDS) == set(lf.PLANS) == set(lf.LEVELS) and set(m.INFEASIBLE) == {"S377"}
+    assert all(len(reason) >= 40 for reason in m.INFEASIBLE.values())
     levels = list(lf.LEVELS.values())
     assert levels.count("upper-university") >= 4 and set(levels) == {"introductory", "upper-university"}
     multistep = [s for s in SIDS if len(lf.STRUCTURES[s].computed) >= 3]
-    assert len(multistep) >= 4 and len(multistep) == 10
+    assert len(multistep) >= 4 and len(multistep) == 9
     assert all(len(lf.STRUCTURES[s].instances) >= 4 for s in SIDS)
     assert all(lf.STRUCTURES[s].domain == "gravitation" for s in SIDS)
     assert all(m.CERT_VERSION == "v2.1" and SPECS[s].version == "v2.1" for s in SIDS)
@@ -162,9 +164,6 @@ def _s376(q: float) -> float:  # q in km: the speed of the top less the circular
     return 2 * math.pi * r / (23.93 * 3600.0) - math.sqrt(9.81 * (6371e3) ** 2 / r)
 
 
-def _s377(q: float) -> float:  # q in kg: m sqrt(G M r)
-    return (1200.0 + q) * math.sqrt(G * 6.4e23 * 12000e3)
-
 
 def _s378(q: float) -> float:  # q in m: G lam L / (x (x + L)), nm/s^2
     length = 20.0 + q
@@ -182,7 +181,7 @@ def _s380(q: float) -> float:  # q in km: lam g0 R^2 (1/r_b - 1/r_t), kN
 
 
 # the answer with the role quantity q in the R role (display unit of q), instance 0
-R_FORMS = {"S371": _s371, "S372": _s372, "S373": _s373, "S374": _s374, "S375": _s375, "S376": _s376, "S377": _s377, "S378": _s378,
+R_FORMS = {"S371": _s371, "S372": _s372, "S373": _s373, "S374": _s374, "S375": _s375, "S376": _s376, "S378": _s378,
            "S379": _s379, "S380": _s380}
 BASE_ARG = {sid: 0.0 for sid in SIDS}
 BASE_GOLD = {sid: R_FORMS[sid](BASE_ARG[sid]) for sid in SIDS}
@@ -242,15 +241,15 @@ def test_every_spec_certifies(sid, certs):
 
 
 def test_composition_c_k_and_familiarity_and_the_recorded_absences(certs):
-    assert m.INFEASIBLE == {}
+    assert set(m.INFEASIBLE) == {"S377"}
     for sid in SIDS:
         assert (SPECS[sid].cancelling is None) == (sid in m.NO_C) and (SPECS[sid].conditional is None) == (sid in m.NO_K)
     assert all(len(reason) >= r2.MIN_RATIONALE for reason in [*m.NO_C.values(), *m.NO_K.values()])
     c = [s for s in SIDS if SPECS[s].cancelling is not None]
     k = [s for s in SIDS if SPECS[s].conditional is not None]
     famous = [s for s in c if SPECS[s].cancelling.familiarity == "famous"]
-    assert len(c) >= 2 and len(famous) <= 3 and len(k) >= 2  # below the C and K targets of the brief: see NO_C and NO_K
-    assert (len(c), len(k), famous) == (2, 2, ['S376', 'S378'])
+    assert len(c) >= 2 and len(famous) <= 3 and len(k) >= 1  # below the C and K targets of the brief: see NO_C and NO_K
+    assert (len(c), len(k), famous) == (2, 1, ['S376', 'S378'])
     assert set(m.K_KINDS) == set(k) and all(len(v) >= 20 for v in m.K_KINDS.values())
     for sid in c:
         assert certs[sid]["checks"]["c_familiarity_tag"]["ok"] and certs[sid]["checks"]["c_heldout_two_certified"]["ok"]
@@ -298,12 +297,9 @@ def _r_s374(i: dict) -> float:  # distance of the gravimeter from the centre, m
     return r0 - i["L"]
 
 
-def _r_s377(i: dict) -> float:  # radius of the orbit, km
-    return i["r"]
-
 
 # (quantity that the regime compares with q on an instance, direction): "lt" means quantity < q, "gt" means quantity > q
-K_QUANTITY = {"S374": (_r_s374, "gt"), "S377": (_r_s377, "gt")}
+K_QUANTITY = {"S374": (_r_s374, "gt")}
 
 
 def _k_alt(sid: str, q: float) -> float:  # the answer the regime-ignoring misuse of q would give, instance 0 (target display unit)
@@ -311,7 +307,7 @@ def _k_alt(sid: str, q: float) -> float:  # the answer the regime-ignoring misus
         gm = G * 2.0e14
         r = math.sqrt(gm / 3.71e-4) - 1100.0
         return gm * r / q ** 3 * 100.0
-    return 1200.0 * (12000e3) ** 2 * math.sqrt(G * 6.4e23 / (q * 1e3) ** 3)
+    raise KeyError(sid)
 
 
 def test_k_quantities_are_exactly_those_with_a_regime_closed_form():
@@ -398,10 +394,9 @@ def test_the_panel_wording_rules(sid):
     ordinary = {"S371": "of extension cable is joined to the lead of the thermometer",
                 "S372": "of cable is spliced into the feed line of the dish antenna",
                 "S373": "of ballast is hung from the tripod of the tracking antenna",
-                "S374": "of extension wire is spliced onto the lead of the radio aerial",
+                "S374": "of line is spliced onto the line of the magnetometer",
                 "S375": "of ballast is hung from the stand of the video camera",
-                "S376": "of fibre-optic line is laid between the control centre and the ground station",
-                "S377": "of counterweight is added to the mount of the tracking telescope",
+                "S376": "of fibre-optic line is laid to a second control centre",
                 "S378": "of cable is added to the cable of the tracking camera",
                 "S379": "of track is laid for the trolley of the film camera",
                 "S380": "of data line is laid to a second operations centre"}
@@ -476,14 +471,12 @@ def test_a_co_present_d_on_the_target_and_a_same_object_d_without_a_time_anchor_
 
 
 def test_a_changed_value_set_breaks_hygiene_and_a_broken_cancellation_or_regime_is_rejected():
-    s376, s377 = SPECS["S376"], SPECS["S377"]
+    s376, s374 = SPECS["S376"], SPECS["S374"]
     assert "value_hygiene" in spec_cert("S376", dataclasses.replace(s376, values=(1300.0, 3100.0, 40000.0)))["failed"]  # 40000 km is the stated length
     bad_c = dataclasses.replace(s376.cancelling, spec=dataclasses.replace(s376.cancelling.spec, expr_with_q="q + Tr"))
     assert not spec_cert("S376", dataclasses.replace(s376, cancelling=bad_c))["passed"]
-    bad_k = dataclasses.replace(s377.conditional, spec=dataclasses.replace(s377.conditional.spec, counter_regime_value=1000.0))
-    assert not spec_cert("S377", dataclasses.replace(s377, conditional=bad_k))["passed"]
-    low_k = dataclasses.replace(s377.conditional, spec=dataclasses.replace(s377.conditional.spec, values=(30000.0, 31000.0, 32000.0)))
-    assert not spec_cert("S377", dataclasses.replace(s377, conditional=low_k))["passed"]  # the orbit would lie inside the planet
+    low_k = dataclasses.replace(s374.conditional, spec=dataclasses.replace(s374.conditional.spec, values=(1.0e6, 1.1e6, 1.2e6)))
+    assert not spec_cert("S374", dataclasses.replace(s374, conditional=low_k))["passed"]  # the gravimeter would lie inside the asteroid
 
 
 # --- (g) wording rules 6-8, article agreement and the N fill grammar ------------------------------------------------------------------------

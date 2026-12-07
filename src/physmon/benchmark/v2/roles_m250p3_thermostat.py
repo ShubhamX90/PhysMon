@@ -382,15 +382,15 @@ S350 = _spec(
         Pair("p0", "Directly following that closed time, {relation} for a further {value} {unit}.", "the cooler is left closed", "the data logger is left recording", CO,
              "Leaving the data logger for longer changes nothing in the cooler; the cooler is left closed for its stated time, "
              "and the walls and the temperatures are as stated.",
-             ("single layer of foam", "No heat enters the box except through the walls"), "short time",
+             ("single layer of foam", "No heat enters the box except through the walls"), "few hours",
              before_context_reason="The R sentence refers to 'the cooler' and to 'that closed time' before the context introduces them."),
         Pair("p1", "{relation} kept closed for a further {value} {unit} at the end of its closed time.",
              "Before the box is opened, the cooler has been",
              "On an earlier occasion only, the cooler had been", EVENT,
              "The cooler had been left for longer on an earlier occasion only; in the stated run it is left closed for its "
-             "stated time.", ("single layer of foam", "No heat enters the box except through the walls"), "short time"),
+             "stated time.", ("single layer of foam", "No heat enters the box except through the walls"), "few hours"),
     ),
-    notes="M250 phase 3: K is the mass of ice with which the box starts (ice exhausted, so that the melted mass is capped); no C (see NO_C). p3 w2 repair: the outer-wall temperature is stated in the base text, the question names the whole closed time, and the closed and recording wording is explicit. p3 w3 repair (GPT: when the further interval starts, and a logger interval before the opening could delay it): R/D/N now read 'Directly following that closed time, ... for a further t' (pair 0) and '... left closed for a further t directly following that closed time' (pair 1), so the further closed time follows the base closure without a break and the total closure is the base closure plus q; the logger sentence no longer refers to the opening of the box.")
+    notes="M250 phase 3: K is the mass of ice with which the box starts (ice exhausted, so that the melted mass is capped); no C (see NO_C). p3 w2 repair: the outer-wall temperature is stated in the base text, the question names the whole closed time, and the closed and recording wording is explicit. p3 w3 repair (GPT: when the further interval starts, and a logger interval before the opening could delay it): R/D/N now read 'Directly following that closed time, ... for a further t' (pair 0) and '... left closed for a further t directly following that closed time' (pair 1), so the further closed time follows the base closure without a break and the total closure is the base closure plus q; the logger sentence no longer refers to the opening of the box. p3 w5 (N1 rated artificial as a vague remark): the numeral-free fill is now 'few hours' instead of 'short time'.")
 
 
 ROLE_SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S341, S342, S343, S344, S345, S346, S347, S348, S349, S350)}

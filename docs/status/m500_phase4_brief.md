@@ -1,0 +1,82 @@
+# M500 phase 4: new structures S401-S680 toward 500 (2026-12-07). This file is binding for every phase-4 worker.
+
+Goal (amendment A3): 500 structures in total, all used in the experiments. 236 are ready. Phase 4 drafts 280 structures in 28 batches
+of 10, expecting some to be dropped. Read these files in this order; where they conflict, the later file wins:
+1. `/scratch/pabitra/physmon/new_m250_p3/BRIEF_1_base.md`
+2. `/scratch/pabitra/physmon/new_m250_p3/BRIEF_2_updates.md`
+3. `/scratch/pabitra/physmon/new_m250_p3/RULES_1_5.md` and `RULES_6_8.md`
+4. `/scratch/pabitra/physmon/new_m250_p3/BRIEF_3_phase3.md` (lessons A-V)
+5. this file.
+
+## Files and gate (these replace the phase-3 names)
+* Create ONLY `src/physmon/benchmark/v2/lib_m250p4_<batch>.py`, `src/physmon/benchmark/v2/roles_m250p4_<batch>.py`, and
+  `tests/v2/test_m250p4_<batch>.py`. `<batch>` is `b01`..`b28`, as given in your task. The builder already lists them. Do not edit any
+  other file. Do not commit, push, or run git commands that change state.
+* The best models to copy are the phase-3 modules `lib_m250p3_*.py` / `roles_m250p3_*.py` / `tests/v2/test_m250p3_*.py`, which both
+  judges admitted after repair. Read `roles_m250p3_grav.py`, `roles_m250p3_thermostat.py` and one more before writing. Their `notes=`
+  fields record what the judges rejected and how it was fixed.
+* Gate: `PYTHONNOUSERSITE=1 PYTHONPATH=src ~/.conda/envs/physmon/bin/python scripts/v2/s198_build_m250_exploration.py --round p4 --only S4xx,...
+  --out /scratch/pabitra/physmon/new_m250_p4/checks/<batch>_<n>` (use a NEW `<n>` each time). Run it in the FOREGROUND with a long
+  timeout (about 30 s per structure). Do not leave background work running when you report. Exit status 1 caused by other batches'
+  modules not existing yet is expected. Every one of your structures must be MACHINE_ADMITTED in `admission/<sid>.json`.
+* Tests: `PYTHONNOUSERSITE=1 PYTHONPATH=src ~/.conda/envs/physmon/bin/python -m pytest -q tests/v2/test_m250p4_<batch>.py tests/v2/test_m250_n_fill_grammar.py`
+  and `~/.conda/envs/physmon/bin/ruff check` on your three files. Both must be clean.
+
+## Difficulty range (required per batch, the user's goal)
+In each batch of 10 structures:
+* 3 introductory: one or two computed relations, first-year textbook level.
+* 3 intermediate: introductory or upper-university, three computed relations.
+* 4 upper-university: four or more computed relations, or a closed form beyond first year.
+Record the level in `LEVELS`. Every structure has at least 4 instances.
+
+## Lessons from phase-3 panel waves 3-5 (binding, in addition to A-V)
+W. **The problem text must contain everything the gold needs, and the question must name exactly what the gold computes after the R
+   change.** If R adds a sheet, plate or length, the question asks about the whole thing (for example "the two sheets together", or
+   "the whole tube, including any piece joined on"), never "the sheet" alone (S385, S388). A condition that the gold uses but only an
+   `Assumption` states is a rejection (S398: the voltmeter-reading convention).
+X. **An R that adds to a quantity the base names as a total is a contradiction.** If the base says "a satellite of total mass 1200 kg", an R
+   that docks 430 kg more before orbit contradicts it. If the base says only "1200 kg", it is ambiguous whether that is the bus or the
+   total (S377, dropped after two repairs). The quantity that R increases must be one the base gives for a NAMED PART: "the bare frame",
+   "the cable as made, before any splice" (S372, admitted). Otherwise choose a different R.
+Y. **Scene-clause wording.** The marker list rejects "separate", "on its own", "only", "also", "left there", and similar words. An R
+   sentence never uses "after". A D sentence never uses a target term (S374: "extension cable" failed because "cable" names the target).
+   Fix such failures by rewording, never by weakening a check.
+Z. **The pair-0 D action must be purposeful and in proportion.** The blind rater rejected "splicing 490 m of wire onto an aerial lead" and
+   "laying 3100 km more fibre between two centres that are already linked". A D action that matches the size of the R value must be what
+   one does with that object: lower an instrument on a longer line, lay a line to a SECOND centre, or extend a survey traverse. If no
+   object of matching scale exists, choose a smaller R unit or a different structure.
+
+C quantities: only genuine physical cancellations (lesson S); at most 3 famous. K quantities: aim for at least 4 per batch, but only where
+the physics itself changes law (lesson I). Write the reason for every absence in `NO_C` / `NO_K`.
+
+## Batch assignments (ids, domain, topics). Stay inside your topics; check overlap against every `lib_*` module
+| batch | ids | domain label | topics |
+|---|---|---|---|
+| b01 | S401-S410 | mechanics | rigid-body rotation, rolling, gyroscopes, moments of inertia, angular impulse |
+| b02 | S411-S420 | electromagnetism | magnetostatics, forces on currents, induction, inductance, eddy-current braking |
+| b03 | S421-S430 | electromagnetism | electrostatics, conductors, dielectrics, capacitance of real geometries, energy |
+| b04 | S431-S440 | circuits | AC circuits, resonance, filters, transformers, power factor |
+| b05 | S441-S450 | circuits | transients, networks (Thevenin, bridges), ideal diodes and op-amps, measurement loading |
+| b06 | S451-S460 | optics | geometric optics: thick lenses, mirrors, instruments, prisms, fibres, aberration estimates |
+| b07 | S461-S470 | optics | wave optics: interference, thin films, diffraction, gratings, polarization, coherence |
+| b08 | S471-S480 | thermodynamics | conduction, convection laws, radiation, calorimetry, phase change |
+| b09 | S481-S490 | statistical physics | kinetic theory, Maxwell-Boltzmann, Boltzmann factors, mean free path, effusion, diffusion |
+| b10 | S491-S500 | statistical physics | entropy and information, two-level systems, blackbody, Bose and Fermi gases, specific heats |
+| b11 | S501-S510 | fluids | viscous flow, Poiseuille, Stokes drag, pipes and pumps, open channels |
+| b12 | S511-S520 | fluids | hydrostatics, buoyancy, surface tension, capillarity, manometers |
+| b13 | S521-S530 | waves | strings, standing waves, wave speed in media, dispersion, group velocity, energy transport |
+| b14 | S531-S540 | acoustics | intensity and decibels, Doppler, pipes and resonators, beats, absorption |
+| b15 | S541-S550 | quantum mechanics | wells, barriers and tunnelling, harmonic oscillator, uncertainty estimates |
+| b16 | S551-S560 | quantum mechanics | angular momentum, spin, hydrogen-like atoms, two-state systems, simple perturbation |
+| b17 | S561-S570 | nuclear physics | decay chains, binding energy, fission and fusion energetics, dosimetry, shielding |
+| b18 | S571-S580 | particle physics | relativistic kinematics, thresholds, decays, cross-sections and rates, detectors |
+| b19 | S581-S590 | atomic physics | spectra, fine structure, Zeeman effect, X-rays, Moseley's law |
+| b20 | S591-S600 | solid state | band gaps, semiconductors, carrier densities, Hall effect, conduction |
+| b21 | S601-S610 | solid state | elasticity, thermal expansion, lattices and diffraction, phonons, magnetism of materials |
+| b22 | S611-S620 | gravitation | orbits and transfers, tides, escape, Kepler's laws, Roche limit |
+| b23 | S621-S630 | astrophysics | stellar luminosity, radiation pressure, Eddington limit, hydrostatic stars, Doppler redshift |
+| b24 | S631-S640 | special relativity | time dilation, length contraction, relativistic Doppler, energy-momentum, collisions |
+| b25 | S641-S650 | mechanics | oscillations, damping, driven and coupled oscillators, pendulums of real shape |
+| b26 | S651-S660 | modern physics | photoelectric effect, Compton scattering, de Broglie, pair production, medical physics |
+| b27 | S661-S670 | atomic physics | lasers, optical pumping, atom traps, quantum optics at textbook level |
+| b28 | S671-S680 | thermodynamics | engines and refrigerators, real cycles, composite walls, humidity, heat exchangers |

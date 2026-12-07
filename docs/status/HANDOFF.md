@@ -5,20 +5,21 @@ Format and rules: `skills/physmon-journaling/SKILL.md`. Overwrite at every check
 ## State in one paragraph
 Stage 15, dataset step. G1 frozen (amendments A1, A2, A3 in `docs/registry/v2/g1/freeze/amendments.md`). **Goal (A3): 500 structures,
 all used in experiments, split FIRST_USE / CHECK_LATER by a seeded cluster-level randomization (M0 + UPGRADED_V1 fixed FIRST_USE).**
-Ready: 143 in `data/v2/dataset/m250_explore_v4` (two judges, natural). Phase 3 (S301-S400, modules `lib/roles_m250p3_<batch>`, builder
-`s198 --round p3`): 97 candidates (S319, S322, S329 infeasible); ~50 admitted by both judges after waves 1-2; wave-2 rejects being
-repaired one worker at a time (em, nucatom, qsolid, thermostat done; fluids, optics, acwaves next); grav/rel/circ unjudged.
-Journal J15.1-083.
+Ready: **236** = 143 in `data/v2/dataset/m250_explore_v4` + 93 phase-3 (S301-S400, modules `lib/roles_m250p3_<batch>`, builder
+`s198 --round p3`, latest build `/scratch/pabitra/physmon/new_m250_p3/checks/p3_full_3`). Phase-3 panels waves 1-5 done
+(`docs/validation/v2/llm_panel/admission_m250p3w{1..5}`). Not ready: S350 N1, S374 D0, S376 D0 (one sentence each to rewrite);
+S377 dropped (J15.1-094). Journal J15.1-094.
 
 ## Running now
-Nothing committed-side; next worker: fluids w2 repair.
+Nothing.
 
 ## Next steps, in order
-1. w2 repairs: fluids (`/scratch/pabitra/physmon/new_m250_p3/repair_w2/briefs/roles_m250p3_fluids.md`), then optics + acwaves.
-2. Lessons R-V check of grav, rel, circ; wave-3 two-judge panel (rejected 17 + rewrite 13 + grav/rel/circ 30), s190b.
-3. Build `m250_explore_v5` (`s198 --round p3`), then assign block-1 roles per A3 (script to write: seeded, cluster-level, stratified).
-4. Write ~260 more structures to 500 (mixed S401-S410 onward); raise K share (0.19 vs 0.30); same panel; block-2 roles.
-5. Later: G2 step 3 calibration on FIRST_USE; S281 human adjudication; B5.3 awaits the user.
+1. Drop S377 in `roles_m250p3_grav.py` (+ test); rewrite S350 N1, S374 D0, S376 D0; re-judge them with the first new wave.
+2. Write ~264 more structures to 500 (S401 onward): more K, genuine C only (lesson S), domain balance, lessons A-W
+   (`/scratch/pabitra/physmon/new_m250_p3/BRIEF_3_phase3.md`). Same two-judge panel.
+3. Build the M250 dataset (`s198`; drop "mixed" from `P3_BATCHES` or add it), then assign FIRST_USE / CHECK_LATER per A3
+   (script to write: seed 20261207, cluster-level, stratified).
+4. Later: G2 step 3 calibration on FIRST_USE; S281 human adjudication; B5.3 awaits the user.
 
 ## Do not
 * Modify files in `g1_frozen_files_sha256.json` without a dated amendment; committed `data/v2/dataset/*` (incl. m250_explore_v1..v4),
