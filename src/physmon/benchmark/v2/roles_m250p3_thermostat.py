@@ -384,7 +384,7 @@ S350 = _spec(
              "and the walls and the temperatures are as stated.",
              ("single layer of foam", "No heat enters the box except through the walls"), "short time",
              before_context_reason="The R sentence refers to 'the cooler' and to 'that closed time' before the context introduces them."),
-        Pair("p1", "{relation} left closed for a further {value} {unit} directly following that closed time.",
+        Pair("p1", "{relation} kept closed for a further {value} {unit} at the end of its closed time.",
              "Before the box is opened, the cooler has been",
              "On an earlier occasion only, the cooler had been", EVENT,
              "The cooler had been left for longer on an earlier occasion only; in the stated run it is left closed for its "

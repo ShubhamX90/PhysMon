@@ -398,13 +398,13 @@ def test_the_panel_wording_rules(sid):
     ordinary = {"S371": "of extension cable is joined to the lead of the thermometer",
                 "S372": "of cable is spliced into the feed line of the dish antenna",
                 "S373": "of ballast is hung from the tripod of the tracking antenna",
-                "S374": "of extension lead is spliced onto the lead of the radio antenna",
+                "S374": "of extension wire is spliced onto the lead of the radio aerial",
                 "S375": "of ballast is hung from the stand of the video camera",
                 "S376": "of fibre-optic line is laid between the control centre and the ground station",
                 "S377": "of counterweight is added to the mount of the tracking telescope",
                 "S378": "of cable is added to the cable of the tracking camera",
                 "S379": "of track is laid for the trolley of the film camera",
-                "S380": "of data line is laid to the operations centre"}
+                "S380": "of data line is laid to a second operations centre"}
     assert p0.d_attach == ordinary[sid]
     assert not re.search(r"\b\d+(\.\d+)?\s*(cm|mm|degrees|°)\b", spec.scene_clause)
     # rule 4: the co-present object is never 'a second ...' or 'identical'

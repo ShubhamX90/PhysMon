@@ -227,7 +227,7 @@ def s372_tether_tension() -> Structure:
                     "boundary_condition", ("m", "L")),
          Assumption("A-orbit", "The centre of the tether moves on a circle about the centre of the planet; no atmosphere, no other body and no force between the satellites other than the tether.",
                     "boundary_condition", ("h",))),
-        _spec("Two small satellites, each of mass {m} kg, are joined by a light tether of length {L} m. They move together in a circular orbit "
+        _spec("Two small satellites, each of mass {m} kg, are joined by a light tether that is {L} m long as made, before any splice. They move together in a circular orbit "
               "about a planet, at an altitude of {h} km above its surface, which is the altitude of the centre of the tether. The planet has a "
               "radius of {Rp} km and a gravitational acceleration of {g0} m/s² at its surface. The tether is kept taut along the line to the centre "
               "of the planet, so that the pair turns once about the planet in each orbit with the tether always pointing at it. The tether is "
@@ -405,7 +405,7 @@ def s377_satellite_angular_momentum() -> Structure:
                     "modelling", ("G", "M", "r")),
          Assumption("A-satellite", "The satellite is small compared with the orbit and treated as a point mass; its own pull on the planet is negligible; all of its mass, including whatever it carries, moves on the orbit.",
                     "boundary_condition", ("m",))),
-        _spec("A satellite whose bus has a mass of {m} kg moves in a circular orbit of radius {r} km about the centre of a planet of mass "
+        _spec("A satellite of total mass {m} kg moves in a circular orbit of radius {r} km about the centre of a planet of mass "
               "{M} kg, which is a uniform sphere, and the orbit lies entirely outside the planet. The satellite is small compared with the orbit and "
               "treated as a point mass, its own pull on the planet is negligible, and the pull of any other body and any drag are ignored. Take G = {G} N·m²/kg².",
               "What is the angular momentum of the satellite about the centre of the planet?", "angular momentum of the satellite", "kg*m^2/s",

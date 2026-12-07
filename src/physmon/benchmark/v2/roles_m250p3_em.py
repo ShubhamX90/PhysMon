@@ -359,12 +359,12 @@ S339 = _spec(
     scene_refs=("calibration cell",), target_terms=("the selector",),
     pairs=(
         Pair("p0", "Before the ion beam is switched on, the electric field in {relation} is raised by a further {value} {unit} and held there "
-             "while the beam runs.",
+             "throughout the run of the beam.",
              "the selector", "the calibration cell", CO,
              "Raising the field in the calibration cell changes the cell only; the selector has the stated field.",
              ("static", "non-relativistic"), "small amount",
              before_context_reason="The R sentence refers to 'the selector' and to the radius before the context introduces them."),
-        Pair("p1", "{relation} raised by a further {value} {unit} and held there while the beam runs.",
+        Pair("p1", "{relation} raised by a further {value} {unit} and held there throughout the run of the beam.",
              "Before the ion beam is switched on, the electric field in the selector has been",
              "For an earlier experiment only, the electric field in the selector had been", EVENT,
              "The field was raised in an earlier experiment, which is over; in the stated experiment the selector has the stated "

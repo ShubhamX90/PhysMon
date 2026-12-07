@@ -224,7 +224,7 @@ S388 = _spec(
     scene_refs=("steel shield wall",), target_terms=("tungsten plate", "electrons", "Lorentz factor"),
     pairs=_p0(_sheet_pairs(
         "Before the beam is sent", "the tungsten plate", "the steel shield wall",
-        "A sheet of steel placed behind the steel shield wall only thickens the protection of the control room, which is beside the beam line; the "
+        "A sheet of lead placed behind the steel shield wall only thickens the protection of the control room, which is beside the beam line; the "
         "electrons cross only the tungsten plate, so their Lorentz factor is the stated one.",
         "The further sheet had been placed behind the tungsten plate on an earlier run only, which is over; in the stated run the electrons cross only "
         "the stated plate.", ("only by radiating photons", "keep their direction"), "placed directly behind",

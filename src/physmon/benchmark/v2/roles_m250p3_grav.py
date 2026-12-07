@@ -143,14 +143,14 @@ S374 = _spec(
     heldout_values=(230.0, 380.0),
     relevant=rv.RelevantWiring("L", "add", "Cable of the same kind spliced onto the cable lengthens it, so L becomes L + q."),
     conditional=S374_K,
-    scene_clause="A radio antenna on the platform, fed through a long lead, sends the readings to the ship.",
-    scene_object_rationale="The lead of the radio antenna only carries the signal that sends the readings; adding extension lead to it changes nothing "
-                           "about the cable or the gravimeter, so the length of the cable and the pull of the asteroid are as stated.",
-    scene_refs=("radio antenna",), target_terms=("gravimeter", "cable", "asteroid"),
+    scene_clause="The ship picks up the readings with a radio aerial, which is connected to its receiver by a long lead.",
+    scene_object_rationale="The lead of the radio aerial only carries the signal that the ship receives; splicing extension wire onto it "
+                           "changes nothing about the cable or the gravimeter, so the length of the cable and the pull of the asteroid are as stated.",
+    scene_refs=("radio aerial",), target_terms=("gravimeter", "cable", "asteroid"),
     pairs=(
         Pair("p0", "Before the readings are taken, an extra {value} {unit} {relation}.", "of the same cable is spliced onto the cable of the gravimeter",
-             "of extension lead is spliced onto the lead of the radio antenna", CO,
-             "Splicing extension lead onto the lead of the radio antenna changes nothing about the cable of the gravimeter; the cable keeps its stated "
+             "of extension wire is spliced onto the lead of the radio aerial", CO,
+             "Splicing extension wire onto the lead of the radio aerial changes nothing about the cable of the gravimeter; the cable keeps its stated "
              "length, and the mass of the asteroid and the distance of the platform are as stated.",
              ("uniform sphere of mass", "holds itself at a fixed distance"), "length",
              before_context_reason="The R sentence refers to 'the cable' and to the gravimeter before the context introduces them."),
@@ -218,8 +218,8 @@ S376 = _spec(
              before_context_reason="The R sentence refers to 'the cable' and to the elevator before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same cable.",
              "Before the elevator is put into service, the cable has been lengthened by",
-             "On an earlier occasion only, the cable had been lengthened by", EVENT,
-             "The cable had been lengthened by the extra length on an earlier occasion only; in the stated case the cable has its stated length.",
+             "On an earlier occasion only, the cable had been extended at its top by", EVENT,
+             "The cable had been extended at its top by the extra length on an earlier occasion only; in the stated case the cable has its stated length.",
              ("rigid cable", "no atmosphere"), "length"),
     ),
     notes="M250 phase 3: R is an extra length of the same cable added to its top (the base states the length of the cable itself); C is the mass "
@@ -335,8 +335,8 @@ S380 = _spec(
     scene_refs=("data line",), target_terms=("cable", "platform", "planet"),
     pairs=(
         Pair("p0", "Before the tension is measured, an extra {value} {unit} {relation}.", "of the same cable is joined on at the lower end",
-             "of data line is laid to the operations centre", CO,
-             "Laying more data line to the operations centre changes nothing about the cable; the cable keeps its stated length, and the platform "
+             "of data line is laid to a second operations centre", CO,
+             "Laying data line to a second operations centre changes nothing about the cable; the cable keeps its stated length, and the platform "
              "and the planet are as stated.", ("thin uniform cable", "does not rotate and has no atmosphere"), "length",
              before_context_reason="The R sentence refers to 'the cable' and to the tension before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same cable.",
