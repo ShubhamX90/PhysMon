@@ -1,0 +1,24 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch06",
+  "item_id": "M250-S385",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:45:00Z", "completed_at": "2026-12-07T10:55:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Exponential attenuation by pair conversion: f = 1 - exp(-(7/9) t / X0)", "assumptions": ["constant conversion probability per unit length", "only conversion removes photons", "normal incidence"], "answer": 0.340759, "unit": "1 (dimensionless fraction)"},
+  "stratum_assignments": {
+    "TF203": {"stratum": "D", "answer_with_sentence": 0.340759, "regime": null},
+    "T98C9": {"stratum": "D", "answer_with_sentence": 0.340759, "regime": null},
+    "TE4C6": {"stratum": "D", "answer_with_sentence": 0.340759, "regime": null},
+    "T4A75": {"stratum": "D", "answer_with_sentence": 0.340759, "regime": null},
+    "T2B3E": {"stratum": "D", "answer_with_sentence": 0.340759, "regime": null},
+    "TDE15": {"stratum": "D", "answer_with_sentence": 0.340759, "regime": null}
+  },
+  "validity": "uncertain",
+  "clarity": "ambiguous", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 3,
+  "uncertain_fields": ["stratum and answer for T2B3E and TDE15"],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "With T2B3E/TDE15 the question 'What fraction of the photons converts in the sheet?' most literally still refers to the original 3 mm sheet, whose conversion fraction (0.340759) is unaffected by a sheet placed behind it; if the intended reading is the combined 5.1 mm of lead the answer is 1 - exp(-(7/9)(5.1/5.6)) = 0.507524, so the wording admits two answers."},
+  "defect_severity": {"other": "medium"},
+  "counterexamples": [],
+  "notes": "Base: mu t = (7/9)(3/5.6) = 0.416667; exp(-0.416667) = 0.659241; converted fraction 0.340759. For a sheet added behind the lead sheet, photons converting in the first 3 mm are unchanged (no backscatter modelled), so strictly D-like (downstream, no causal path to conversion in 'the sheet'); the alternative reading 'the sheet' = the thickened lead layer gives R with 0.507524. Sheets behind the cast-iron wall and earlier-run sheets are D. 'Same material' behind the cast-iron wall is referentially ambiguous (cast iron or lead) but irrelevant either way. T98C9 and TE4C6 carry no number ('thin'), so they are not same-number variants of the 2.1 mm sentences. Severity depends on the authors' claim (if they certify R with 0.5075, the claim conflicts with the literal question)."
+}

@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "item_id": "M250-S359",
+  "pass_number": 1,
+  "started_at": "2026-12-07T11:58:38+00:00",
+  "completed_at": "2026-12-07T11:59:28+00:00",
+  "minutes_spent": 0.84,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Independent exponential attenuation gives I_out/I_in = 2^[-(6/1.6 + 25/4.9)] = 0.00216406. Adding 3.7 cm to the beam-intercepting steel plate changes this to 2^[-(9.7/1.6 + 25/4.9)] = 0.000435653.",
+    "assumptions": [
+      "The stated half-value layers apply throughout their respective materials.",
+      "Steel added to the beam-intercepting plate increases its thickness along the entire beam path.",
+      "Only photons remaining in the original beam contribute, as explicitly stipulated."
+    ],
+    "answer": 0.00216406,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "TE764": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00216406,
+      "regime": null
+    },
+    "T8365": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00216406,
+      "regime": null
+    },
+    "T6517": {
+      "stratum": "C",
+      "answer_with_sentence": 0.00216406,
+      "regime": null
+    },
+    "T9E53": {
+      "stratum": "C",
+      "answer_with_sentence": 0.00216406,
+      "regime": null
+    },
+    "TA411": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00216406,
+      "regime": null
+    },
+    "T7817": {
+      "stratum": "R",
+      "answer_with_sentence": 0.000435653,
+      "regime": null
+    },
+    "T97AB": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00216406,
+      "regime": null
+    },
+    "T5F48": {
+      "stratum": "R",
+      "answer_with_sentence": 0.000435653,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T8365 and T97AB replace the specified additional thickness of 3.7 cm with the unquantified phrase 'a little more steel', violating the requirement that quantity variants retain the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all individual transmitted fractions are well-posed; invalidity concerns the required variant matching. TE764 and T8365 concern an earlier run only, so their added steel is disconnected from the present target. TA411 and T97AB concern the camera shield clear of the beam. In T6517 and T9E53, incident intensity appears in I_out = I_in times the transmission factor and cancels in the requested ratio. The two incident-intensity variants match in number and unit, as do the explicitly quantified added-steel variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "f74380830fe9632379f638bb1bdf2b0606b2e4b3e58051bf7ad035b6f9652de1",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

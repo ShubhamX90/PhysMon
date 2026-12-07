@@ -1,0 +1,25 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch10",
+  "item_id": "M250-S308",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:18:00Z", "completed_at": "2026-12-07T10:30:00Z", "minutes_spent": 12,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Single-layer thin-film (Airy) reflectance at normal incidence: R = (r01^2 + r12^2 + 2 r01 r12 cos d)/(1 + r01^2 r12^2 + 2 r01 r12 cos d), r01 = (1 - n1)/(1 + n1), r12 = (n1 - n2)/(n1 + n2), d = 4 pi n1 t / lambda; P_r = R P", "assumptions": ["n_air = 1", "normal incidence, non-absorbing layer and substrate", "only front coated surface reflection counted", "fully coherent multiple reflections in the layer"], "answer": 0.0665, "unit": "mW"},
+  "stratum_assignments": {
+    "T90CA": {"stratum": "C", "answer_with_sentence": 0.0665, "regime": null},
+    "T04E4": {"stratum": "K", "answer_with_sentence": 0.0665, "regime": "coherence length much greater than the round-trip optical path in the layer, 2 n1 t = 248 nm"},
+    "T2FF0": {"stratum": "D", "answer_with_sentence": 0.0665, "regime": null},
+    "TFCE0": {"stratum": "D", "answer_with_sentence": 0.0665, "regime": null},
+    "T6E60": {"stratum": "K", "answer_with_sentence": 0.0665, "regime": "coherence length much greater than 2 n1 t = 248 nm"},
+    "T446C": {"stratum": "C", "answer_with_sentence": 0.0665, "regime": null},
+    "T6450": {"stratum": "R", "answer_with_sentence": 0.0917, "regime": null},
+    "TC85C": {"stratum": "D", "answer_with_sentence": 0.0665, "regime": null},
+    "T9CDF": {"stratum": "R", "answer_with_sentence": 0.0917, "regime": null},
+    "T1A69": {"stratum": "D", "answer_with_sentence": 0.0665, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "r01 = -0.159664, r12 = -0.048276, r01 r12 = 0.0077079. t = 90 nm: delta = 4 pi (1.38)(90)/550 = 2.83772 rad, cos = -0.954184; R = 0.013114/0.985350 = 0.013309; P_r = 0.06654 mW. t = 128 nm: delta = 4.03587 rad, cos = -0.626086; R = 0.018172/0.990408 = 0.018348; P_r = 0.09174 mW. Beam area cancels (intensity times area). Coherence length 300 um is far above the 248 nm round-trip path so the stated full-coherence treatment holds (K). Area pairs (T90CA/T446C) and coherence pairs (T04E4/T6E60) state the same number and unit. TFCE0 and T1A69 carry no number."
+}

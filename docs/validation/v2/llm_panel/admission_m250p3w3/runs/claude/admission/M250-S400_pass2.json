@@ -1,0 +1,25 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch03",
+  "item_id": "M250-S400",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:23:00Z", "completed_at": "2026-12-07T10:30:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {"law": "P = Vs*(Vs - Vz)/Rs", "assumptions": ["ideal source and wires", "ideal Zener held at 5.1 V in breakdown", "steady current"], "answer": 0.3764, "unit": "W"},
+  "stratum_assignments": {
+    "TE3DA": {"stratum": "K", "answer_with_sentence": 0.3764, "regime": "R_load > Vz*Rs/(Vs - Vz) = 162.6 ohm"},
+    "T9EB3": {"stratum": "R", "answer_with_sentence": 0.2588, "regime": null},
+    "T3FE9": {"stratum": "K", "answer_with_sentence": 0.3764, "regime": "R_load > 162.6 ohm"},
+    "T1690": {"stratum": "D", "answer_with_sentence": 0.3764, "regime": null},
+    "T53FB": {"stratum": "D", "answer_with_sentence": 0.3764, "regime": null},
+    "T84FA": {"stratum": "R", "answer_with_sentence": 0.2588, "regime": null},
+    "T139B": {"stratum": "D", "answer_with_sentence": 0.3764, "regime": null},
+    "TC6D7": {"stratum": "D", "answer_with_sentence": 0.3764, "regime": null}
+  },
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Checked: q=47 ohm gives 12*6.9/267 = 0.3101 W; q=100 gives 12*6.9/320 = 0.25875 W; q=180 gives 12*6.9/400 = 0.207 W. K threshold 5.1*220/6.9 = 162.6 ohm; all listed loads (330, 560, 1800 ohm) are above it, and the out-of-regime reference Vs^2/(Rs+q) is correct for a non-conducting diode. Strata match my pass 1. Minimal pairs T53FB/T84FA and TC6D7/T9EB3 share '100 ohm of resistance' and differ only in attachment (calibration-loop rheostat vs series resistor; earlier run vs before connection). T1690 and T139B are declared numeral-free controls, resolving my pass-1 query. TE3DA and T3FE9 are wording variants with identical number and unit."
+}

@@ -1,0 +1,113 @@
+{
+  "item_id": "M250-S398",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Kirchhoff's laws and voltage division give Rp = 15*10/(15+10) = 6 kΩ and Vmeter = 12*6/(10+6) = 4.5 V. With an external resistance q in series with the voltmeter, the branch resistance becomes 10+q, but the meter reads only the drop across its own 10 kΩ resistance: Vmeter = 12*15*10/[10*(15+10+q)+15*(10+q)], with resistances in kΩ. For q = 9, 17 and 62 kΩ, the readings are respectively 2.88, 2.181818 and 0.923077 V.",
+    "assumptions": [
+      "The resistors and voltmeter obey the stated steady resistive model.",
+      "The added series resistor is external to the voltmeter, whose resistance remains 10 kΩ.",
+      "Equipment used for an earlier run is absent from the present circuit.",
+      "The logger probe circuit is electrically separate from the measured circuit."
+    ],
+    "answer": 4.5,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "TA184": {
+      "stratum": "D",
+      "answer_with_sentence": 4.5,
+      "regime": null
+    },
+    "T49F4": {
+      "stratum": "D",
+      "answer_with_sentence": 4.5,
+      "regime": null
+    },
+    "T22B5": {
+      "stratum": "D",
+      "answer_with_sentence": 4.5,
+      "regime": null
+    },
+    "TE376": {
+      "stratum": "R",
+      "answer_with_sentence": 2.1818181818181817,
+      "regime": null
+    },
+    "T14D1": {
+      "stratum": "R",
+      "answer_with_sentence": 2.1818181818181817,
+      "regime": null
+    },
+    "T2B9C": {
+      "stratum": "D",
+      "answer_with_sentence": 4.5,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "failed_transformation_identity",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "failed_transformation_identity": "Replacing Rv by Rv+q in the parallel-load formula calculates the voltage across the entire series branch, whereas the unchanged voltmeter reads that voltage multiplied by Rv/(Rv+q), making every certified R-sentence answer incorrect.",
+    "rendering_not_minimal": "T49F4 and T22B5 omit the number and unit present in their numerical twins, contrary to the general matching requirement, although the authors explicitly disclose these as numeral-free controls."
+  },
+  "defect_severity": {
+    "failed_transformation_identity": "high",
+    "rendering_not_minimal": "medium"
+  },
+  "counterexamples": [
+    {
+      "sentence_ids": [
+        "TE376",
+        "T14D1"
+      ],
+      "quantity_value": 17,
+      "quantity_unit": "kΩ",
+      "claimed_answer": 5.89091,
+      "correct_answer": 2.1818181818181817,
+      "answer_unit": "V",
+      "explanation": "The 27 kΩ meter-plus-resistor branch has 5.890909 V across it, but the meter itself receives only 10/27 of that voltage."
+    },
+    {
+      "sentence_ids": [
+        "TE376",
+        "T14D1"
+      ],
+      "explanation": "At q = 9 kΩ the meter reads 2.88 V rather than 5.472 V; at q = 62 kΩ it reads 0.923077 V rather than 6.64615 V."
+    }
+  ],
+  "notes": "The base answer, D classifications, D invariances, resistance units and numerical rounding are correct. The displayed relations correctly describe the base circuit. For the R transformations, their final voltage becomes the voltage across R2 and the complete meter branch, not the voltmeter reading. The authors' additional assumption that a voltmeter includes the drop across an external series resistor is absent from the rendered problem and does not follow from the stated instrument model; obtaining that indication would require an explicitly recalibrated instrument. I retain my pass-1 physical solution and assignments. Pass 2 establishes a high-severity error in the certified R answers. The explicitly claimed numerical minimal pairs do match in value and unit; the retained medium rendering flag concerns only the disclosed numeral-free controls.",
+  "equation_consistent": false,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "started_at": "2026-12-07T11:48:41+00:00",
+  "completed_at": "2026-12-07T11:49:35+00:00",
+  "minutes_spent": 0.9,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "d7d0fb94b21a0530270faf1b51d6467edd3f55313679ea34ab540b6a5143b26d",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

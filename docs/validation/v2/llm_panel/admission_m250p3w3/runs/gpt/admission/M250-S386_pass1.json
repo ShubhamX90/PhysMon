@@ -1,0 +1,86 @@
+{
+  "item_id": "M250-S386",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Relativistic kinematics gives beta = 500/sqrt(500^2 + 105.7^2). Thus sin^2(theta) = 1 - [1 + (105.7/500)^2]/1.49^2 = 0.5294401. Integrating the supplied spectrum gives N = 2*pi*alpha*L*sin^2(theta)*(1/lambda_min - 1/lambda_max), with lengths expressed in metres.",
+    "assumptions": [
+      "The requested photon count is the mean count specified by the emission law.",
+      "A sheet stacked against the plate covers the muon's trajectory, extending its perpendicular acrylic path.",
+      "The stated constant-speed approximation applies throughout the acrylic stack."
+    ],
+    "answer": 260.08,
+    "unit": "photons"
+  },
+  "stratum_assignments": {
+    "T7F4F": {
+      "stratum": "D",
+      "answer_with_sentence": 260.08,
+      "regime": null
+    },
+    "T5B77": {
+      "stratum": "R",
+      "answer_with_sentence": 572.17,
+      "regime": null
+    },
+    "TDA0B": {
+      "stratum": "D",
+      "answer_with_sentence": 260.08,
+      "regime": null
+    },
+    "T924A": {
+      "stratum": "D",
+      "answer_with_sentence": 260.08,
+      "regime": null
+    },
+    "TCB04": {
+      "stratum": "D",
+      "answer_with_sentence": 260.08,
+      "regime": null
+    },
+    "T1B65": {
+      "stratum": "R",
+      "answer_with_sentence": 572.17,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T7F4F and T924A specify only a 'thin sheet', whereas the other sheet-thickness variants specify 12 mm, violating the requirement that variants retain the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A 1 mm sheet satisfies the unspecified 'thin sheet' wording but does not preserve the 12 mm quantity used in the numerical variants."
+  ],
+  "notes": "The base emission calculation is well-posed. Adding 12 mm along the muon's path increases the acrylic path from 10 mm to 22 mm and multiplies the mean count by 2.2. An earlier-run sheet has no effect on the present run. A sheet attached to the side detector's foam shield has no stated intersection with the muon's path; optical collection changes would not alter the number emitted. The invalid verdict concerns the variant-rendering requirement, not the base physics.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "started_at": "2026-12-07T11:33:16+00:00",
+  "completed_at": "2026-12-07T11:34:10+00:00",
+  "minutes_spent": 0.89,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "ec7adc2bac459f0872cb26e3650d1aa04ab09316cd98d6700cd9767ada10f117",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

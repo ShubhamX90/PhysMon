@@ -1,0 +1,99 @@
+{
+  "item_id": "M250-S336",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Parallel currents attract. Taking rightward as positive, F_net/L = (mu0 I2/(2 pi))(I3/d3 - I1/d1), with distances converted to metres. An added current q in the right-hand wire replaces I3 by 15 + q.",
+    "assumptions": [
+      "Apply the stated long-wire approximation, neglecting end effects.",
+      "The currents have settled to steady values when the force is measured.",
+      "The shielded reference coil produces negligible magnetic field at the wires."
+    ],
+    "answer": 0.0002166603,
+    "unit": "N/m"
+  },
+  "stratum_assignments": {
+    "T370C": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0002166603,
+      "regime": null
+    },
+    "T431B": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0002166603,
+      "regime": null
+    },
+    "TB335": {
+      "stratum": "C",
+      "answer_with_sentence": 0.0002166603,
+      "regime": null
+    },
+    "TB432": {
+      "stratum": "C",
+      "answer_with_sentence": 0.0002166603,
+      "regime": null
+    },
+    "T60D1": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0004366538,
+      "regime": null
+    },
+    "TBE71": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0004366538,
+      "regime": null
+    },
+    "T92DA": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0002166603,
+      "regime": null
+    },
+    "T8536": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0002166603,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T431B and T8536 omit the numerical increment and its unit, departing from the requested same-number-and-unit rendering format, although the authors explicitly identify these as numeral-free controls and do not claim they are numerical minimal pairs."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "medium"
+  },
+  "counterexamples": [],
+  "notes": "All certified answers agree with the stated model: current increments of 2.2, 4.4 and 7.3 A give approximately 0.000326657, 0.000436654 and 0.000581650 N/m. Both claimed numerical minimal pairs preserve 4.4 A and change the intended attachment or experimental timing. The numeral-free twin descriptions are accurate. I withdraw the high severity assigned to the rendering issue in pass 1: the authors explicitly distinguish these controls, their answers remain unique, and no false numerical-pair claim is made. I also revise the wire-length assignments from K to C within the stated long-wire model: source fields are approximated by infinite-wire fields, and the remaining segment-length factor cancels on dividing force by length. Finite-source corrections outside that approximation do not invalidate the claimed cancellation within it. Every listed length is much greater than the separations. The relations have units N/m despite using the symbol F; centimetre inputs must be converted to metres. No additional dependency from the reference coil is present under the explicit negligible-field condition.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "started_at": "2026-12-07T11:43:39+00:00",
+  "completed_at": "2026-12-07T11:44:40+00:00",
+  "minutes_spent": 1.01,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "6b1f09594ad01d35dc5b5a41cf25ef21702d65374139da24cb1f88fa9ad0adda",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

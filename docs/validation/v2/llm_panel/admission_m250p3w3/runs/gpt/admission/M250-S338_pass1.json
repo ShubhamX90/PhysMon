@@ -1,0 +1,86 @@
+{
+  "item_id": "M250-S338",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Faraday's law gives flux linkage NBA cos(2πft + φ), so emf_rms = NBA(2πf)/√2. With A = 0.006 m², B = 0.050 T, N = 200 and f = 50 Hz, emf_rms = 13.32865 V. Raising f to 58.5 Hz gives 15.59452 V.",
+    "assumptions": [
+      "The stated area applies to each turn.",
+      "The coil rotates uniformly as stated.",
+      "The RMS value is evaluated over complete rotation cycles."
+    ],
+    "answer": 13.32865,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "T764C": {
+      "stratum": "R",
+      "answer_with_sentence": 15.59452,
+      "regime": null
+    },
+    "T5050": {
+      "stratum": "D",
+      "answer_with_sentence": 13.32865,
+      "regime": null
+    },
+    "T0B02": {
+      "stratum": "R",
+      "answer_with_sentence": 15.59452,
+      "regime": null
+    },
+    "T9C73": {
+      "stratum": "D",
+      "answer_with_sentence": 13.32865,
+      "regime": null
+    },
+    "T45F0": {
+      "stratum": "D",
+      "answer_with_sentence": 13.32865,
+      "regime": null
+    },
+    "T17B3": {
+      "stratum": "D",
+      "answer_with_sentence": 13.32865,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T9C73 and T17B3 specify only 'a further small amount', whereas their corresponding numerical variants T45F0 and T5050 specify 8.5 Hz, so the variants do not preserve the required stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A 1 Hz increase satisfies the unspecified 'small amount' in T9C73 or T17B3 but does not reproduce the 8.5 Hz increment specified in the corresponding numerical sentence."
+  ],
+  "notes": "The base problem and each individual augmented problem have determinate physical answers. The invalid verdict concerns the required numerical identity between sentence variants. The relevant sentences change the measurement rotation rate to 58.5 Hz; this is compatible with holding it constant during measurement. Changes confined to an earlier experiment do not affect the present rate, and the stroboscope flash rate has no physical coupling to the generated emf in the stated model.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "started_at": "2026-12-07T11:55:26+00:00",
+  "completed_at": "2026-12-07T11:56:09+00:00",
+  "minutes_spent": 0.72,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "f5205090510b4e330d9117ddac866d62b40472b6c615347b0710a253679c3f25",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

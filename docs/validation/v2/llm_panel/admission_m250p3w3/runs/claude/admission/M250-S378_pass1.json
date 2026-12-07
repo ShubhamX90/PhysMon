@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch01",
+  "item_id": "M250-S378",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:31:00Z", "completed_at": "2026-12-07T10:41:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Newtonian gravity of a uniform line mass on an axial point: a = G lambda integral_d^{d+L} dx/x^2 = G lambda [1/d - 1/(d+L)] = G lambda L/(d(d+L))",
+    "assumptions": ["truss is a uniform line mass (stated)", "probe a point, only force is the truss's pull (stated)", "probe on the axis 12 m beyond the nearer end (stated)"],
+    "answer": 2.7808e-9,
+    "unit": "m/s^2"
+  },
+  "stratum_assignments": {
+    "T5753": {"stratum": "D", "answer_with_sentence": 2.7808e-9, "regime": null},
+    "T1972": {"stratum": "D", "answer_with_sentence": 2.7808e-9, "regime": null},
+    "TE704": {"stratum": "D", "answer_with_sentence": 2.7808e-9, "regime": null},
+    "TAB36": {"stratum": "R", "answer_with_sentence": 3.2077e-9, "regime": null},
+    "T2700": {"stratum": "D", "answer_with_sentence": 2.7808e-9, "regime": null},
+    "T11F4": {"stratum": "C", "answer_with_sentence": 2.7808e-9, "regime": null},
+    "TC567": {"stratum": "C", "answer_with_sentence": 2.7808e-9, "regime": null},
+    "T8744": {"stratum": "R", "answer_with_sentence": 3.2077e-9, "regime": null}
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 3,
+  "uncertain_fields": [],
+  "defect_flags": ["insufficient_boundary_condition"],
+  "defect_reasons": {"insufficient_boundary_condition": "T8744 says the truss has been joined to an extra 11 m without saying at which end; if the extension is at the nearer end with the probe where stated, the probe is 1 m from the new end and a = G lambda (1/1 - 1/32) = 5.17e-8 m/s^2 instead of 3.21e-9 m/s^2 (unless the 12 m is read as applying to the extended truss)."},
+  "defect_severity": {"insufficient_boundary_condition": "high"},
+  "counterexamples": ["T8744 with the 11 m joined at the nearer end and the probe fixed in place: d = 1 m, L = 31 m, a = 6.674e-11*800*(1 - 1/32) = 5.172e-8 m/s^2."],
+  "notes": "Base: G lambda = 6.674e-11*800 = 5.3392e-8 m/s^2 per m^-1; 1/12 - 1/32 = 0.0520833 m^-1; a = 2.7808e-9 m/s^2. TAB36 (far end, L = 31 m): 1/12 - 1/43 = 0.0600775, a = 3.2077e-9 m/s^2. Probe mass cancels (F = G M_dm m/x^2, a = F/m), so T11F4/TC567 are C. Mast/pole sentences are D because the problem states that the truss's pull is the only force on the probe. T1972 and T5753 carry no number (numeral-free versions). All numbered variants state 11 m. The only issue is that T8744 omits the end that TAB36 specifies; under the far-end reading (or reading the 12 m as describing the extended truss) its answer is 3.2077e-9 m/s^2."
+}

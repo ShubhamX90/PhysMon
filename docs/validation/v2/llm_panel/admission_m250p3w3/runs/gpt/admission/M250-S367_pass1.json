@@ -1,0 +1,94 @@
+{
+  "item_id": "M250-S367",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "The carrier density is n = rho/m_atom = 8.491e28 m^-3. Force balance gives E_H = v_d B, while I = n e v_d w t. Thus the Hall-voltage magnitude is V_H = E_H w = IB/(n e t) = 6.175e-6 V.",
+    "assumptions": [
+      "The requested voltage is its magnitude.",
+      "The stated steady-state model applies when the voltage is measured.",
+      "Each copper atom contributes the specified single conduction electron."
+    ],
+    "answer": 6.175e-06,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "TEB5B": {
+      "stratum": "R",
+      "answer_with_sentence": 1.0145e-05,
+      "regime": null
+    },
+    "T2BA3": {
+      "stratum": "D",
+      "answer_with_sentence": 6.175e-06,
+      "regime": null
+    },
+    "T277A": {
+      "stratum": "D",
+      "answer_with_sentence": 6.175e-06,
+      "regime": null
+    },
+    "T3603": {
+      "stratum": "C",
+      "answer_with_sentence": 6.175e-06,
+      "regime": null
+    },
+    "T14C1": {
+      "stratum": "C",
+      "answer_with_sentence": 6.175e-06,
+      "regime": null
+    },
+    "TF8EF": {
+      "stratum": "D",
+      "answer_with_sentence": 6.175e-06,
+      "regime": null
+    },
+    "TD634": {
+      "stratum": "R",
+      "answer_with_sentence": 1.0145e-05,
+      "regime": null
+    },
+    "TCF72": {
+      "stratum": "D",
+      "answer_with_sentence": 6.175e-06,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "natural",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T277A replaces the explicit 0.9 T increment in TF8EF with an unspecified 'modest amount', and TCF72 similarly replaces the 0.9 T increment in T2BA3 with an unspecified 'small amount', violating the required preservation of number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics is well-posed. Raising the strip field gives B = 2.3 T and scales the Hall voltage by 2.3/1.4. The width enters both the current-density relation and the voltage calculation and cancels; both width sentences specify 4 mm. Reference-coil calibration does not change the physical voltage requested, and changes restricted to an earlier experiment do not change the present strip field. TEB5B and TD634 preserve the same increment. The invalid verdict concerns the quantitative variant requirement, not the Hall calculation.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "started_at": "2026-12-07T11:58:56+00:00",
+  "completed_at": "2026-12-07T11:59:42+00:00",
+  "minutes_spent": 0.77,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "0a26c8c37d3eb573b0c3a69d6158637e37df8d467ae3f5c42247d58a46efdf45",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

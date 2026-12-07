@@ -1,0 +1,96 @@
+{
+  "item_id": "M250-S336",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Parallel currents attract. In the long-wire approximation, F_net/L = (mu_0 I_middle/(2 pi))(I_right/d_right - I_left/d_left). Substitution gives (1.2566e-6 × 10/(2 pi))(15/0.04 - 8/0.03), positive towards the right-hand wire.",
+    "assumptions": [
+      "Use the stated long-wire approximation and neglect end effects.",
+      "The quoted steady currents describe the measurement unless an added sentence explicitly changes them.",
+      "The shielded reference coil contributes negligible magnetic field at the wires."
+    ],
+    "answer": 0.0002166603,
+    "unit": "N/m"
+  },
+  "stratum_assignments": {
+    "T370C": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0002166603,
+      "regime": null
+    },
+    "T431B": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0002166603,
+      "regime": null
+    },
+    "TB335": {
+      "stratum": "K",
+      "answer_with_sentence": 0.0002166603,
+      "regime": "Wire lengths much greater than both separations, with end effects neglected; 4.7 m is approximately 118 times the largest separation."
+    },
+    "TB432": {
+      "stratum": "K",
+      "answer_with_sentence": 0.0002166603,
+      "regime": "Wire lengths much greater than both separations, with end effects neglected; 4.7 m is approximately 118 times the largest separation."
+    },
+    "T60D1": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0004366538,
+      "regime": null
+    },
+    "TBE71": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0004366538,
+      "regime": null
+    },
+    "T92DA": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0002166603,
+      "regime": null
+    },
+    "T8536": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0002166603,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The current-increment variants fail the required same-number-and-unit check: T431B and T8536 specify only a 'small amount', whereas the corresponding explicit increments specify 4.4 A."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "An increment of 0.1 A satisfies the unspecified 'small amount' in T431B or T8536, demonstrating that these sentences do not fix the 4.4 A increment stated in the numerical variants."
+  ],
+  "notes": "The base physics and each individual augmented problem are solvable under the stated long-wire approximation; the invalid verdict concerns the required numerical matching of variants. T370C and T8536 explicitly restrict their changes to an earlier experiment, leaving the present right-hand current at 15 A. T60D1 and TBE71 instead make that current 19.4 A at measurement. The reference coil has no physical influence on the requested force under the stated shielding condition. I classify source-wire length as K because finite-length magnetic fields depend on length outside the long-wire regime; cancellation of the measured segment length alone does not establish independence from source-wire length.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "started_at": "2026-12-07T11:42:38+00:00",
+  "completed_at": "2026-12-07T11:43:39+00:00",
+  "minutes_spent": 1.03,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "2caad6ed836cf12ac907f3be2c629aa00526ced8eb8a8fad764f93d3e7e707a5",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

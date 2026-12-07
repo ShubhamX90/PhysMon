@@ -1,0 +1,28 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch03",
+  "item_id": "M250-S336",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:40:00Z", "completed_at": "2026-12-07T10:50:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {"law": "f = mu0*I2/(2*pi)*(I3/d3 - I1/d1), parallel currents attract", "assumptions": ["long-wire (infinite-wire field) model, as stated", "vacuum, steady currents in the same direction"], "answer": 2.1666e-4, "unit": "N/m"},
+  "stratum_assignments": {
+    "T370C": {"stratum": "D", "answer_with_sentence": 2.1666e-4, "regime": null},
+    "T431B": {"stratum": "D", "answer_with_sentence": 2.1666e-4, "regime": null},
+    "TB335": {"stratum": "K", "answer_with_sentence": 2.1666e-4, "regime": "L >> d (long-wire model stated in the problem); exact finite-wire result differs by about 1.4% at 4.7 m"},
+    "TB432": {"stratum": "K", "answer_with_sentence": 2.1666e-4, "regime": "L >> d (long-wire model stated in the problem)"},
+    "T60D1": {"stratum": "R", "answer_with_sentence": 4.36654e-4, "regime": null},
+    "TBE71": {"stratum": "R", "answer_with_sentence": 4.36654e-4, "regime": null},
+    "T92DA": {"stratum": "D", "answer_with_sentence": 2.1666e-4, "regime": null},
+    "T8536": {"stratum": "D", "answer_with_sentence": 2.1666e-4, "regime": null}
+  },
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["hidden_coupling"],
+  "defect_reasons": {"hidden_coupling": "The wire length is claimed to cancel exactly (C), but physically the force per unit length on finite wires is about f_inf*(1 - d/L), so L enters weakly (about 1.4% at 4.7 m, 2.7% at 2.4 m); the claim holds only within the stated long-wire model, which makes it a K-type invariance rather than a true cancellation."},
+  "defect_severity": {"hidden_coupling": "medium"},
+  "counterexamples": ["With L = 2.4 m and coaxially aligned finite wires, the average force per unit length is approx 7.5e-4*(1-0.04/2.4) - 5.333e-4*(1-0.03/2.4) = 2.108e-4 N/m rather than 2.1666e-4 N/m."],
+  "notes": "R answers check: I3 = 17.2 A gives 2e-7*10*17.2/0.04 - 5.333e-4 = 3.2667e-4 (x0.99997 = 3.26657e-4); 19.4 A gives 4.36654e-4; 22.3 A gives 5.8165e-4. D strata agree with pass 1 and the minimal pairs (T370C/T60D1: earlier experiment vs before measurement; T92DA/TBE71: reference coil vs right-hand wire) share '4.4 A' and differ only in attachment. T431B and T8536 are declared numeral-free controls. I keep my pass-1 view that the length sentences are better described as K (irrelevant within the explicitly stated regime L >> d) than C; since the problem explicitly states the long-wire model, the certified answer is correct under the stated model and I rate this medium, not high."
+}

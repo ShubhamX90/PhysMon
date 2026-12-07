@@ -1,0 +1,25 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch06",
+  "item_id": "M250-S391",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:23:00Z", "completed_at": "2026-12-07T10:30:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Underdamped series RLC: envelope proportional to exp(-R t/(2L)); t = (2L/R) ln(1/f)", "assumptions": ["R the only loss", "underdamped as stated"], "answer": 9.24196, "unit": "ms"},
+  "stratum_assignments": {
+    "T643C": {"stratum": "K", "answer_with_sentence": 9.24196, "regime": "C < 4L/R^2 = 1111 uF (underdamped)"},
+    "T8A41": {"stratum": "K", "answer_with_sentence": 9.24196, "regime": "C < 4L/R^2 = 1111 uF (underdamped)"},
+    "T35E0": {"stratum": "R", "answer_with_sentence": 6.30134, "regime": null},
+    "T1F66": {"stratum": "D", "answer_with_sentence": 9.24196, "regime": null},
+    "T5AD0": {"stratum": "D", "answer_with_sentence": 9.24196, "regime": null},
+    "T3961": {"stratum": "D", "answer_with_sentence": 9.24196, "regime": null},
+    "T59D1": {"stratum": "R", "answer_with_sentence": 6.30134, "regime": null},
+    "TDD62": {"stratum": "D", "answer_with_sentence": 9.24196, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Verified: t = (0.08/12) ln 4 = 9.24196 ms. R: 15.3 ohm -> 7.2486 ms; 17.6 -> 6.30134 ms; 21.1 -> 5.25609 ms; all match. K regime for capacitance: 4L/R^2 = 0.16/144 F = 1111 uF; listed 4.7, 15, 68 uF are inside, 6800 uF counter-example is outside; correct. In pass 1 I labelled the capacitance C (since underdamping is stated); the authors' K label with the underdamping regime is equally defensible because C does not enter the in-regime relations at all, and the answers agree. Minimal pairs T5AD0/T59D1 and TDD62/T35E0 share 5.6 ohm and differ only in attachment. T1F66 and T3961 are declared numeral-free controls, resolving my pass-1 remark. Note that the base assertion of underdamping implicitly constrains the unstated capacitance (with the 9.1 ohm R variant, C must be below about 359 uF); this is a stated condition, not a defect."
+}

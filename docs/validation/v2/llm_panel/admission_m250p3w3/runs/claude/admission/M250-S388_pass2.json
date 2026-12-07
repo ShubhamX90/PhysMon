@@ -1,0 +1,28 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch09",
+  "item_id": "M250-S388",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:55:30Z", "completed_at": "2026-12-07T11:02:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {"law": "E = E0 exp(-x/X0); gamma = E/(m c^2)", "assumptions": ["radiation-only loss", "straight path", "mean energy follows continuous exponential"], "answer": 132.6, "unit": "dimensionless"},
+  "stratum_assignments": {
+    "TB9BF": {"stratum": "D", "answer_with_sentence": 132.6, "regime": null},
+    "TA3EA": {"stratum": "R", "answer_with_sentence": 83.96, "regime": null},
+    "TC3A7": {"stratum": "D", "answer_with_sentence": 132.6, "regime": null},
+    "TED3F": {"stratum": "R", "answer_with_sentence": 83.96, "regime": null},
+    "TB8D2": {"stratum": "D", "answer_with_sentence": 132.6, "regime": null},
+    "T3761": {"stratum": "D", "answer_with_sentence": 132.6, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_VALID_LANGUAGE_AMBIGUOUS",
+  "validity": "valid",
+  "clarity": "ambiguous", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 3,
+  "uncertain_fields": [], "defect_flags": ["other"],
+  "defect_reasons": {"other": "With TA3EA/TED3F the question still asks for the mean energy 'on leaving the plate', so a literal reader may take the energy at the exit of the 2 mm plate (132.6) before the added sheet, rather than after the 3.6 mm stack (83.96) as certified."},
+  "defect_severity": {"other": "medium"},
+  "counterexamples": ["Literal reading of TA3EA: electrons leave the 2 mm plate with E = 67.77 MeV (gamma 132.6) and only then enter the added sheet."],
+  "notes": "Verified: base 132.615; R answers 108.576 (2.7 mm), 83.9571 (3.6 mm), 38.8177 (6.3 mm) match my computation. Minimal pairs TB9BF/TA3EA (behind shield wall vs behind plate) and T3761/TED3F (earlier run vs before beam) share 1.6 mm and differ only in attachment. In TB9BF 'the same material' could be read as steel or tungsten; the authors' rationale assumes steel, but D holds either way since the wall is beside the beam line. Numeral-free controls TC3A7 and TB8D2 are declared. Physics and certified answers hold; only the wording for the R sentences admits a second reading. Agrees with pass 1."
+}

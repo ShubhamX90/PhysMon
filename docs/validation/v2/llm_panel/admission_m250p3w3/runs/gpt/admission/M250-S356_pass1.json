@@ -1,0 +1,84 @@
+{
+  "item_id": "M250-S356",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "E = Pt; N = E / E_f; m = N m_atom. With t = 172800 s, E = 8.64e10 J and m_atom = 235.04 × 1.6605e-27 = 3.9028392e-25 kg, the fissioned mass is 0.001052451 kg.",
+    "assumptions": [
+      "The stated assembly supplies the reactor's baseline thermal power.",
+      "The stated thermal power remains constant throughout the two-day run.",
+      "An assembly that adds power supplies that additional power throughout the run, using the same specified fission energy and isotope."
+    ],
+    "answer": 0.001052451,
+    "unit": "kg"
+  },
+  "stratum_assignments": {
+    "T0E5F": {
+      "stratum": "R",
+      "answer_with_sentence": 0.001410284,
+      "regime": null
+    },
+    "T44D1": {
+      "stratum": "R",
+      "answer_with_sentence": 0.001410284,
+      "regime": null
+    },
+    "T2368": {
+      "stratum": "D",
+      "answer_with_sentence": 0.001052451,
+      "regime": null
+    },
+    "TB04F": {
+      "stratum": "D",
+      "answer_with_sentence": 0.001052451,
+      "regime": null
+    },
+    "TEFED": {
+      "stratum": "D",
+      "answer_with_sentence": 0.001052451,
+      "regime": null
+    },
+    "T5F1E": {
+      "stratum": "D",
+      "answer_with_sentence": 0.001052451,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T2368 and TEFED replace the specified 170 kW with 'a modest amount of thermal power', so the variants do not preserve the required number and unit or differ only in wording and attachment."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base calculation and all six physical classifications are determinate. Either current-core booster statement increases total reactor power to 670 kW. A booster confined to an earlier run has no effect on the current fixed-power calculation, and the electrically heated test loop contributes no reactor fissions. The qualitative sentences remain classifiable as D despite lacking numerical powers. The invalid verdict concerns the required numerical matching of variants.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "started_at": "2026-12-07T11:57:30+00:00",
+  "completed_at": "2026-12-07T11:58:14+00:00",
+  "minutes_spent": 0.73,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "fd0f55c03692094959e7f9e9df86db7fcca680d3fc696fba4edbe0149d3136cf",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

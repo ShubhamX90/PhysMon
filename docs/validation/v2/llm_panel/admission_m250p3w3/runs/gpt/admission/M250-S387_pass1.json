@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "item_id": "M250-S387",
+  "pass_number": 1,
+  "started_at": "2026-12-07T11:30:24+00:00",
+  "completed_at": "2026-12-07T11:31:00+00:00",
+  "minutes_spent": 0.6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Conservation of relativistic energy and momentum gives V/c = pc/E. The probe has Lorentz factor 5/3, so V/c = [(5/3)(2)(0.8)]/[(5/3)(2)+6] = 2/7.",
+    "assumptions": [
+      "The collision retains all energy and momentum in the combined body, including the collision heat.",
+      "Instruments fixed to the stationary target are stationary before impact and contribute additional rest mass."
+    ],
+    "answer": 0.2857142857142857,
+    "unit": "dimensionless (fraction of c)"
+  },
+  "stratum_assignments": {
+    "TDBE8": {
+      "stratum": "D",
+      "answer_with_sentence": 0.2857142857142857,
+      "regime": null
+    },
+    "TF8E2": {
+      "stratum": "R",
+      "answer_with_sentence": 0.17278617710583152,
+      "regime": null
+    },
+    "T6C80": {
+      "stratum": "D",
+      "answer_with_sentence": 0.2857142857142857,
+      "regime": null
+    },
+    "T38DB": {
+      "stratum": "R",
+      "answer_with_sentence": 0.17278617710583152,
+      "regime": null
+    },
+    "TA6AD": {
+      "stratum": "D",
+      "answer_with_sentence": 0.2857142857142857,
+      "regime": null
+    },
+    "T89E1": {
+      "stratum": "D",
+      "answer_with_sentence": 0.2857142857142857,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TA6AD and T89E1 replace the specified 6.1 kg with an unspecified 'small amount', so the sentence variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "An instrument mass of 0.1 kg satisfies 'a further small amount' but differs from 6.1 kg, demonstrating that these renderings do not specify the same quantity."
+  ],
+  "notes": "The base problem and each individual augmented problem have unique answers. Invalidity concerns the required consistency across variants. Adding 6.1 kg to the target gives V/c = [(5/3)(2)(0.8)]/[(5/3)(2)+6+6.1] = 80/463. Workshop equipment has no physical connection to the collision, and equipment present on an earlier run only does not alter the stated current masses.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "2c59162804e1424adc54dc48c9f6b9563542871d1bdbc50ad5c08906486d2d60",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

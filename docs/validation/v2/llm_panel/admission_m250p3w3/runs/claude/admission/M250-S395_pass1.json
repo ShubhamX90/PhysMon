@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch06",
+  "item_id": "M250-S395",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:00:00Z", "completed_at": "2026-12-07T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Ideal transformer: V2 = V1*N2/N1, I1 = I2*N2/N1 (power balance); Ohm's law I2 = V2/R", "assumptions": ["ideal transformer as stated", "rms values", "pure resistive load", "stiff supply"], "answer": 2.5043, "unit": "A"},
+  "stratum_assignments": {
+    "T9F6B": {"stratum": "D", "answer_with_sentence": 2.5043, "regime": null},
+    "T0A06": {"stratum": "K", "answer_with_sentence": 2.5043, "regime": "fuse matters only if primary rms current exceeds 7.5 A; actual 2.504 A is below"},
+    "TEFF5": {"stratum": "D", "answer_with_sentence": 2.5043, "regime": null},
+    "T40BB": {"stratum": "D", "answer_with_sentence": 2.5043, "regime": null},
+    "TD624": {"stratum": "D", "answer_with_sentence": 2.5043, "regime": null},
+    "T7966": {"stratum": "R", "answer_with_sentence": 1.0098, "regime": null},
+    "TEA4F": {"stratum": "K", "answer_with_sentence": 2.5043, "regime": "fuse matters only if primary rms current is above 7.5 A; actual 2.504 A is below"},
+    "T6BBB": {"stratum": "R", "answer_with_sentence": 1.0098, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["rendering_not_minimal"],
+  "defect_reasons": {"rendering_not_minimal": "T40BB and TD624 state 'a modest amount of resistance' with no number, whereas their apparent counterparts TEFF5/T9F6B/T7966 state 0.37 ohm; if claimed as variants they differ in more than attachment."},
+  "defect_severity": {"rendering_not_minimal": "medium"},
+  "counterexamples": [],
+  "notes": "Base: V2 = 230*60/1150 = 12.0 V; I2 = 12/0.25 = 48 A; I1 = 48*60/1150 = 2.5043 A. With extra 0.37 ohm in series with heater (current run): R = 0.62 ohm, I2 = 19.355 A, I1 = 1.0098 A. 'Earlier run only' sentences refer to a past configuration and do not affect the present answer (D). Lamp/ballast sentences concern a separate meter-check circuit (D). Fuse sentences are K (rating 7.5 A above the 2.504 A operating current). The reference-lamp sentence in the base problem is an artificial-looking hook. Severity of the vague-number issue to be settled in pass 2 depending on claimed pairing."
+}

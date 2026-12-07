@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "item_id": "M250-S392",
+  "pass_number": 1,
+  "started_at": "2026-12-07T11:39:49+00:00",
+  "completed_at": "2026-12-07T11:40:35+00:00",
+  "minutes_spent": 0.76,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "In sinusoidal steady state, Y = 1/(R + jωL) + jωC. Zero susceptance at ω > 0 requires C = L/(R² + ω²L²), giving f = sqrt(1/(LC) - R²/L²)/(2π). With L = 0.025 H, C = 4.7×10^-6 F and R = 30 Ω, f = 423.2 Hz. Adding 11 Ω in series makes R = 41 Ω and f = 383.99 Hz.",
+    "assumptions": [
+      "The phase relation refers to sinusoidal steady-state operation.",
+      "The coil follows the stated series resistance-inductance model.",
+      "The logger probe is separate from the supply circuit, and changes confined to an earlier run do not persist into the present run."
+    ],
+    "answer": 423.2,
+    "unit": "Hz"
+  },
+  "stratum_assignments": {
+    "T870D": {
+      "stratum": "D",
+      "answer_with_sentence": 423.2,
+      "regime": null
+    },
+    "T0C4B": {
+      "stratum": "R",
+      "answer_with_sentence": 383.99,
+      "regime": null
+    },
+    "T5A98": {
+      "stratum": "D",
+      "answer_with_sentence": 423.2,
+      "regime": null
+    },
+    "TAAB4": {
+      "stratum": "D",
+      "answer_with_sentence": 423.2,
+      "regime": null
+    },
+    "T6650": {
+      "stratum": "R",
+      "answer_with_sentence": 383.99,
+      "regime": null
+    },
+    "T2327": {
+      "stratum": "D",
+      "answer_with_sentence": 423.2,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T5A98 and TAAB4 replace the explicit 11 Ω used in the other resistance variants with an unspecified 'modest amount', violating the requirement that variants retain the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base problem and all six individual extensions have well-defined frequency answers. The invalid verdict concerns the required numerical matching between sentence variants: T5A98 does not preserve the explicit value in T2327, and TAAB4 does not preserve the explicit value in T870D. Their unspecified resistance increments do not themselves prevent solving the frequency because those increments are disconnected from the present supply circuit.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "31a75585cff2b4e565c293559d4f26ee15ce7b9ccf1859794563fceec348fbdf",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "item_id": "M250-S348",
+  "pass_number": 1,
+  "started_at": "2026-12-07T11:28:41+00:00",
+  "completed_at": "2026-12-07T11:29:35+00:00",
+  "minutes_spent": 0.9,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For ideal diatomic air with inactive vibrations, Cp,m = 7R/2. Combining reversible adiabatic behavior, dT/T = (R/Cp,m) dp/p, with hydrostatic equilibrium, dp/dz = -Mgp/(RT), gives dT/dz = -Mg/Cp,m. Thus T(z) = 288 K - (0.02897 × 9.81 / 29.099)z.",
+    "assumptions": [
+      "Rotational degrees of freedom are active, giving constant molar heat capacity Cp,m = 7R/2.",
+      "The stipulated atmospheric temperature profile applies at the measurement time.",
+      "The balloon and cabin act as passive probes of the ambient atmosphere.",
+      "For the current cabin-raising sentences, 1500 m is the height before the additional ascent."
+    ],
+    "answer": 273.35,
+    "unit": "K"
+  },
+  "stratum_assignments": {
+    "TDC7F": {
+      "stratum": "C",
+      "answer_with_sentence": 273.35,
+      "regime": null
+    },
+    "TFFB1": {
+      "stratum": "D",
+      "answer_with_sentence": 273.35,
+      "regime": null
+    },
+    "TF579": {
+      "stratum": "D",
+      "answer_with_sentence": 273.35,
+      "regime": null
+    },
+    "T5F3E": {
+      "stratum": "R",
+      "answer_with_sentence": 267.49,
+      "regime": null
+    },
+    "T0F9A": {
+      "stratum": "D",
+      "answer_with_sentence": 273.35,
+      "regime": null
+    },
+    "T5D62": {
+      "stratum": "D",
+      "answer_with_sentence": 273.35,
+      "regime": null
+    },
+    "T781E": {
+      "stratum": "R",
+      "answer_with_sentence": 267.49,
+      "regime": null
+    },
+    "T6315": {
+      "stratum": "C",
+      "answer_with_sentence": 273.35,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The height-change renderings do not all preserve the required numerical quantity: TFFB1 and TF579 specify only 'a few hundred metres', whereas the other height-change sentences specify 600 m."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "An ascent of 300 m satisfies 'a few hundred metres' but does not satisfy '600 m', so these renderings do not specify the same numerical input."
+  ],
+  "notes": "The base problem and each individual augmented problem have determinate temperatures. The invalid verdict concerns the stated requirement that variants preserve the number and unit. Both pressure sentences specify 92 kPa consistently; that boundary pressure determines the pressure profile but cancels from the temperature gradient. Earlier cabin excursions and changes to the separate balloon's height do not change the cabin's current ambient temperature. The two current cabin-ascent sentences place the measurement at 2100 m.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "888c873ba8495ad6f4450276e794d7c4cf74610c51b142f3eac04c613025556b",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

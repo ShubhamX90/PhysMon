@@ -1,0 +1,104 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "item_id": "M250-S316",
+  "pass_number": 1,
+  "started_at": "2026-12-07T11:51:59+00:00",
+  "completed_at": "2026-12-07T11:52:59+00:00",
+  "minutes_spent": 1.0,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Hydrostatic buoyancy and vertical force balance: g A [rho_water h + rho_oil (L-h)] = g (rho_cube L^3 + m_lead). Thus h = [rho_cube L^3 + m_lead - rho_oil L^3]/[(rho_water-rho_oil) A], where A=L^2.",
+    "assumptions": [
+      "The liquids are in hydrostatic equilibrium with the stated constant densities.",
+      "The cube's horizontal faces have area 0.01 m², and it remains fully submerged across the interface.",
+      "The freely floating cube has no contact or external support; the attached weights have negligible displaced volume."
+    ],
+    "answer": 0.055,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T77FB": {
+      "stratum": "D",
+      "answer_with_sentence": 0.055,
+      "regime": null
+    },
+    "T466C": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0645,
+      "regime": null
+    },
+    "T854E": {
+      "stratum": "K",
+      "answer_with_sentence": 0.055,
+      "regime": "The water depth exceeds the cube's penetration below the interface, so the cube does not contact the bottom: 0.19 m > 0.055 m."
+    },
+    "T70FA": {
+      "stratum": "D",
+      "answer_with_sentence": 0.055,
+      "regime": null
+    },
+    "T6D01": {
+      "stratum": "C",
+      "answer_with_sentence": 0.055,
+      "regime": null
+    },
+    "TFF55": {
+      "stratum": "D",
+      "answer_with_sentence": 0.055,
+      "regime": null
+    },
+    "T2CF1": {
+      "stratum": "D",
+      "answer_with_sentence": 0.055,
+      "regime": null
+    },
+    "T4CA3": {
+      "stratum": "C",
+      "answer_with_sentence": 0.055,
+      "regime": null
+    },
+    "T8028": {
+      "stratum": "K",
+      "answer_with_sentence": 0.055,
+      "regime": "The water depth exceeds the cube's penetration below the interface, so the cube does not contact the bottom: 0.19 m > 0.055 m."
+    },
+    "T337A": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0645,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T77FB and T2CF1 specify only a 'small' weight, omitting the 19 g stated in their corresponding variants TFF55 and T70FA, so these variants fail the required same-number-and-unit condition."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base problem and each individual added-sentence problem have determinate answers; the invalid verdict concerns the required numerical matching between variants. The cube plus its original weight has mass 0.910 kg; adding 19 g makes this 0.929 kg. The 17 cm oil head contributes equally to the pressures on the top and bottom faces and cancels from their difference. Weights on the separate plumb line have no physical connection to the cube, and weights used for an earlier experiment only are absent from its current force balance.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "4cf871bdd45cbdd0e632e572d99c3cc8c4cda509e38f5788818308922a343a3e",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

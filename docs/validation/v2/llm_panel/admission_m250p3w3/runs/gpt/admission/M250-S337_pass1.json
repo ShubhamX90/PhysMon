@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "item_id": "M250-S337",
+  "pass_number": 1,
+  "started_at": "2026-12-07T11:59:53+00:00",
+  "completed_at": "2026-12-07T12:00:50+00:00",
+  "minutes_spent": 0.94,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Spring energy gives Mv0^2/2 = kx^2/2. Magnetic braking gives M dv/dt = -BL I, so integration to rest yields BLQ = Mv0. Thus Q = x sqrt(kM)/(BL) = 0.70710678 C. Circuit resistance determines the braking timescale but cancels from the total charge.",
+    "assumptions": [
+      "The rod translates along the rails with effective conducting length 0.3 m perpendicular to the magnetic field.",
+      "An attached weight remains fixed to the rod and shares its translational motion; spring energy accelerates the combined mass.",
+      "Rest denotes the limiting state of resistive magnetic braking."
+    ],
+    "answer": 0.70710678,
+    "unit": "C"
+  },
+  "stratum_assignments": {
+    "T54C6": {
+      "stratum": "D",
+      "answer_with_sentence": 0.70710678,
+      "regime": null
+    },
+    "T74B1": {
+      "stratum": "R",
+      "answer_with_sentence": 0.94648472,
+      "regime": null
+    },
+    "T42C5": {
+      "stratum": "C",
+      "answer_with_sentence": 0.70710678,
+      "regime": null
+    },
+    "T7F9C": {
+      "stratum": "D",
+      "answer_with_sentence": 0.70710678,
+      "regime": null
+    },
+    "T5DE6": {
+      "stratum": "C",
+      "answer_with_sentence": 0.70710678,
+      "regime": null
+    },
+    "TD55B": {
+      "stratum": "D",
+      "answer_with_sentence": 0.70710678,
+      "regime": null
+    },
+    "T4FEB": {
+      "stratum": "R",
+      "answer_with_sentence": 0.94648472,
+      "regime": null
+    },
+    "T9EF4": {
+      "stratum": "D",
+      "answer_with_sentence": 0.70710678,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The weight variants do not consistently state the same number and unit: T54C6 and T7F9C say only 'a small weight', whereas the other weight sentences specify 95 g."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base problem and each individual added-sentence problem have a determinate charge. The defect concerns the required equal-value variant construction. No explicit pair mapping is supplied in pass 1. With a 95 g weight attached to the rod, the moving mass is 0.215 kg and Q = 0.04 sqrt(150 × 0.215)/(0.8 × 0.3) = 0.94648472 C. The earlier-experiment weights are absent during this launch, and balance-pan weights have no physical path to the target.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "fe942ce6c7fffa8e3e0cb4d6538d9be0f238e10f45cac84e09506f266f68d357",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

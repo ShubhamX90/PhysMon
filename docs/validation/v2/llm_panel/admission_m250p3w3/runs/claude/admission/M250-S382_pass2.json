@@ -1,0 +1,27 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch10",
+  "item_id": "M250-S382",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:08:00Z", "completed_at": "2026-12-07T10:18:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {"law": "pc = sqrt(T(T+2mc^2)); rho = p/(eB); sin(theta) = L/rho; y = rho(1 - cos theta) + D tan(theta)", "assumptions": ["hard-edge uniform field of length L along initial direction", "straight drift D to a perpendicular screen", "no space charge, no radiation"], "answer": 0.9432, "unit": "m"},
+  "stratum_assignments": {
+    "TD7B1": {"stratum": "R", "answer_with_sentence": 1.0595, "regime": null},
+    "TF5ED": {"stratum": "D", "answer_with_sentence": 0.9432, "regime": null},
+    "TB8BD": {"stratum": "R", "answer_with_sentence": 1.0595, "regime": null},
+    "T3B86": {"stratum": "D", "answer_with_sentence": 0.9432, "regime": null},
+    "TC9C9": {"stratum": "D", "answer_with_sentence": 0.9432, "regime": null},
+    "T80A1": {"stratum": "D", "answer_with_sentence": 0.9432, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["invalid_numerical_precision"],
+  "defect_reasons": {"invalid_numerical_precision": "My hand calculation gives 0.94321 m (base) and 1.05948 m (drift 3.4 m) versus certified 0.943101 and 1.05936, a difference of about 1e-4 m (0.01 %), which matches at the precision of the inputs but not at the six figures the certificate shows."},
+  "defect_severity": {"invalid_numerical_precision": "low"},
+  "counterexamples": [],
+  "notes": "Relations, units, strata and wiring (q adds to D) agree with my pass 1. Working: pc = sqrt(200*2076.6) = 644.453 MeV; B*rho = 644.453/299.8 = 2.14961 T m; rho = 1.79134 m; sqrt(rho^2 - L^2) = 1.72015 m; rho(1 - cos) = 0.07120 m; tan = 0.29067; y = 0.07120 + 3*0.29067 = 0.94321 m. The small residual against the certified 0.943101 is in the fourth significant figure and may be from a constant or rounding choice in the authors' code; it does not change the answer at three significant figures. For q = 0.25 and 0.9: 0.07120 + 3.25*0.29067 = 1.01588 and 0.07120 + 3.9*0.29067 = 1.20481, again about 1e-4 above the certified values; the R/D pattern holds. Minimal pairs TC9C9/TB8BD and TF5ED/TD7B1 carry the same 0.4 m and differ only in attachment (earlier run, chiller pipe). T3B86 and T80A1 are declared numeral-free controls, so their lack of a number is intended. TC9C9 and TB8BD use 'had ... joined' vs 'has ... joined' wording differences as part of the attachment change, acceptable."
+,
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED"
+}

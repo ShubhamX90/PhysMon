@@ -1,0 +1,33 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch02",
+  "item_id": "M250-S377",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:35:30Z", "completed_at": "2026-12-07T10:40:00Z", "minutes_spent": 5,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "L = m sqrt(G M r) for a circular orbit about a uniform sphere",
+    "assumptions": ["Point-mass satellite of mass 1200 kg, uniform spherical planet, no other forces (stated)"],
+    "answer": 2.7168e13,
+    "unit": "kg m^2/s"
+  },
+  "stratum_assignments": {
+    "T0812": {"stratum": "D", "answer_with_sentence": 2.7168e13, "regime": null},
+    "TBD73": {"stratum": "R", "answer_with_sentence": 3.6903e13, "regime": null},
+    "T66F5": {"stratum": "K", "answer_with_sentence": 2.7168e13, "regime": "planet radius < orbit radius 12000 km"},
+    "T7914": {"stratum": "R", "answer_with_sentence": 3.6903e13, "regime": null},
+    "T50C9": {"stratum": "D", "answer_with_sentence": 2.7168e13, "regime": null},
+    "T99F3": {"stratum": "K", "answer_with_sentence": 2.7168e13, "regime": "planet radius < orbit radius 12000 km"},
+    "TB52F": {"stratum": "D", "answer_with_sentence": 2.7168e13, "regime": null},
+    "T506F": {"stratum": "D", "answer_with_sentence": 2.7168e13, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Base 2.71678e13 matches pass 1. R answers: 1440, 1630, 1780 kg x 2.26399e10 m^2/s = 3.26014e13, 3.69030e13, 4.02990e13, all match. K regime q < r holds for 3500, 3900, 4250 km versus r = 12000 km; the out-of-regime reference expression m r^2 sqrt(GM/R^3) is correct for a path inside a uniform sphere. Minimal pair T50C9/TBD73 shares 430 kg; TBD73 adds 'in a module' and 'docked', a small wording difference in the attachment that I do not consider a defect, though the module's own mass is left implicit (I read 430 kg as the whole docked mass, consistent with the authors). Agrees with pass 1."
+}

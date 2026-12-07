@@ -1,0 +1,92 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "item_id": "M250-S385",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "For constant conversion hazard mu = 7/(9X0), dN/dx = -mu N. The fraction converting in the specified sheet is 1 - exp[-7x/(9X0)] = 1 - exp(-5/12).",
+    "assumptions": [
+      "The target is conversion in the original 3 mm lead sheet.",
+      "The stated constant conversion hazard and perpendicular incidence apply.",
+      "A downstream sheet does not change the incident beam or conversion probability inside the original sheet."
+    ],
+    "answer": 0.34075937,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "TF203": {
+      "stratum": "D",
+      "answer_with_sentence": 0.34075937,
+      "regime": null
+    },
+    "T98C9": {
+      "stratum": "D",
+      "answer_with_sentence": 0.34075937,
+      "regime": null
+    },
+    "TE4C6": {
+      "stratum": "D",
+      "answer_with_sentence": 0.34075937,
+      "regime": null
+    },
+    "T4A75": {
+      "stratum": "D",
+      "answer_with_sentence": 0.34075937,
+      "regime": null
+    },
+    "T2B3E": {
+      "stratum": "D",
+      "answer_with_sentence": 0.34075937,
+      "regime": null
+    },
+    "TDE15": {
+      "stratum": "D",
+      "answer_with_sentence": 0.34075937,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "other"
+  ],
+  "defect_reasons": {
+    "other": "For T2B3E and TDE15, the authors replace conversion in the specified sheet with conversion anywhere in both sheets, so their R classifications, target-specific wiring and certified answers do not follow from the question."
+  },
+  "defect_severity": {
+    "other": "high"
+  },
+  "counterexamples": [
+    "With a 2.1 mm downstream lead sheet, the fraction converting in the original 3 mm sheet remains 0.34075937; the certified 0.507536 instead counts conversion anywhere in the combined 5.1 mm stack.",
+    "For downstream thicknesses 1.1 mm and 3.7 mm, conversion in the original sheet likewise remains 0.34075937, whereas the certified 0.43416 and 0.605665 refer to the combined stack."
+  ],
+  "notes": "The base answer, attenuation relations, units and displayed numerical precision are correct. All certified downstream-sheet answers are numerically correct for the different target of conversion anywhere in the combined stack. The question should explicitly ask for that combined fraction to support the R claims; 'in the sheet' refers naturally to the original sheet and at minimum leaves the intended target ambiguous. The disconnected-wall and earlier-run claims hold. I withdraw pass 1's rendering_not_minimal flag because pass 2 identifies T98C9 and TE4C6 explicitly as numeral-free controls, rather than claiming that they preserve a numerical value and unit. Their control descriptions are accurate. The explicitly claimed numerical minimal pairs preserve 2.1 mm and change the intended attachment or timing.",
+  "equation_consistent": false,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "started_at": "2026-12-07T11:42:00+00:00",
+  "completed_at": "2026-12-07T11:42:38+00:00",
+  "minutes_spent": 0.63,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "4443ffb03b838d55dcd69724e553d5b51ef4a1b3dfea97a299b4620cf0403136",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

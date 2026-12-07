@@ -1,0 +1,91 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "item_id": "M250-S369",
+  "pass_number": 2,
+  "started_at": "2026-12-07T11:34:58+00:00",
+  "completed_at": "2026-12-07T11:35:47+00:00",
+  "minutes_spent": 0.82,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Contact occurs when the combined expansions close the initial gap: [alpha_steel L_steel + alpha_brass (L_brass + q)] delta_T = gap, with q included only for a current brass-rod extension. Convert all lengths to metres.",
+    "assumptions": [
+      "Both rods undergo the same temperature rise.",
+      "The fixed walls support the far ends while the rods expand toward the gap.",
+      "The specified initial gap applies with the final rod assemblies in place.",
+      "Extensions used only in an earlier experiment are absent from the current assembly.",
+      "The thermocouple lead imposes no mechanical constraint on the rods."
+    ],
+    "answer": 51.4403,
+    "unit": "K"
+  },
+  "stratum_assignments": {
+    "TD740": {
+      "stratum": "D",
+      "answer_with_sentence": 51.4403,
+      "regime": null
+    },
+    "T1824": {
+      "stratum": "R",
+      "answer_with_sentence": 44.5157,
+      "regime": null
+    },
+    "T60E8": {
+      "stratum": "D",
+      "answer_with_sentence": 51.4403,
+      "regime": null
+    },
+    "T6C77": {
+      "stratum": "D",
+      "answer_with_sentence": 51.4403,
+      "regime": null
+    },
+    "T17BD": {
+      "stratum": "D",
+      "answer_with_sentence": 51.4403,
+      "regime": null
+    },
+    "T9B3F": {
+      "stratum": "R",
+      "answer_with_sentence": 44.5157,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 1,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The numeral-free controls omit the number and unit retained by their numerical twins, departing from the review prompt's general same-number-and-unit requirement, although the authors explicitly disclose this difference."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "medium"
+  },
+  "counterexamples": [],
+  "notes": "The pass-1 high-severity judgement is reduced to medium: pass 2 explicitly identifies TD740 and T17BD as numeral-free controls, rather than falsely claiming they preserve their twins' numerical wording. Both explicitly claimed minimal pairs preserve 24 cm and change the intended attachment or experimental event. All certified answers check: current brass extensions of 21, 24 and 29 cm give 45.2776, 44.5157 and 43.3013 K respectively; every disconnected variant gives 51.4403 K. The displayed relations are dimensionally consistent and yield these answers when the gap in millimetres and rod lengths in metres are converted to compatible units. Their intermediate quantities ss, sb and sn have units K^-1. The wall-setting clause supports the stated gap for the completed assemblies. No files, tools, commands or external information were used.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "6576436f3df5ca9bed9ecd440d58a056f8f57333f851bcad11cf153d52e42983",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

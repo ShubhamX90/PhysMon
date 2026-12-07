@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch12",
+  "item_id": "M250-S343",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:56:00Z", "completed_at": "2026-12-07T11:08:00Z", "minutes_spent": 12,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Steady 1-D conduction with k = alpha T (alpha = 0.05 W/(m K^2)): P = (A/L) alpha (T1^2 - T2^2)/2 = (pi(0.015^2 - 0.014^2)/0.25) * 0.025 * (293^2 - 77^2) = 0.72812 W; m = P t / L_v = 0.72812 * 86400 / 199000",
+    "assumptions": ["steady axial conduction only", "ends held at 293 K and 77 K", "k strictly proportional to T", "all conducted heat boils nitrogen"],
+    "answer": 0.31613,
+    "unit": "kg"
+  },
+  "stratum_assignments": {
+    "TDB55": {"stratum": "D", "answer_with_sentence": 0.31613, "regime": null},
+    "T4C2F": {"stratum": "D", "answer_with_sentence": 0.31613, "regime": null},
+    "TA414": {"stratum": "R", "answer_with_sentence": 0.21953, "regime": null},
+    "T61E0": {"stratum": "D", "answer_with_sentence": 0.31613, "regime": null},
+    "TAD20": {"stratum": "R", "answer_with_sentence": 0.21953, "regime": null},
+    "TF181": {"stratum": "D", "answer_with_sentence": 0.31613, "regime": null},
+    "T92C2": {"stratum": "D", "answer_with_sentence": 0.31613, "regime": null},
+    "T7255": {"stratum": "D", "answer_with_sentence": 0.31613, "regime": null}
+  },
+  "validity": "uncertain",
+  "clarity": "ambiguous", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 3,
+  "uncertain_fields": ["stratum_assignments.TA414", "stratum_assignments.TAD20"],
+  "defect_flags": ["insufficient_boundary_condition"],
+  "defect_reasons": {"insufficient_boundary_condition": "For TA414/TAD20 the text does not say which end is now held at 293 K: if the free end of the 11 cm extension is at the warm top, L = 36 cm and m = 0.2195 kg, but the base text still says the top end of the (original) tube is kept at 293 K, in which case the extension carries no heat and m = 0.3161 kg."},
+  "defect_severity": {"insufficient_boundary_condition": "high"},
+  "counterexamples": ["Extension dangling above an original top end still held at 293 K: answer unchanged at 0.3161 kg rather than 0.2195 kg."],
+  "notes": "Base: A = pi*2.9e-5 = 9.1106e-5 m^2; integral of k dT = 0.025*79920 = 1998 W/m; P = 9.1106e-5*1998/0.25 = 0.72812 W; energy in 86400 s = 62910 J; m = 0.31613 kg. With the most natural reading of the extension (neck lengthened to 36 cm between 293 K and 77 K), m = 0.31613*25/36 = 0.21953 kg. The liquid density does not enter the boil-off mass (D). Thermocouple extension wire and 'earlier experiment only' sentences are D. Variant numbers (11 cm, 810 kg/m^3) match; TDB55 and T92C2 carry no number. My validity is 'uncertain' because the reading of the R sentences' boundary condition decides between two answers."
+}

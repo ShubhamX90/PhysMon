@@ -1,0 +1,83 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "item_id": "M250-S360",
+  "pass_number": 1,
+  "started_at": "2026-12-07T11:47:23+00:00",
+  "completed_at": "2026-12-07T11:48:01+00:00",
+  "minutes_spent": 0.64,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For activity A, dA/dt = -(lambda + Q/V)A, where lambda = ln(2)/21600 s. Thus A(21600 s) = 8000 exp[-ln(2) - (0.02/400)(21600)] = 1358.38 Bq.",
+    "assumptions": [
+      "The stated perfect mixing makes the tracer removal rate proportional to its concentration.",
+      "Constant tank volume requires the total outflow to equal the total inflow, including any additional inlet operating during the measurement run."
+    ],
+    "answer": 1358.38,
+    "unit": "Bq"
+  },
+  "stratum_assignments": {
+    "T919A": {
+      "stratum": "D",
+      "answer_with_sentence": 1358.38,
+      "regime": null
+    },
+    "T1238": {
+      "stratum": "D",
+      "answer_with_sentence": 1358.38,
+      "regime": null
+    },
+    "TE9E3": {
+      "stratum": "R",
+      "answer_with_sentence": 749.98,
+      "regime": null
+    },
+    "T2E37": {
+      "stratum": "D",
+      "answer_with_sentence": 1358.38,
+      "regime": null
+    },
+    "TA83E": {
+      "stratum": "R",
+      "answer_with_sentence": 749.98,
+      "regime": null
+    },
+    "T6732": {
+      "stratum": "D",
+      "answer_with_sentence": 1358.38,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T1238 and T6732 replace 0.011 L/s with 'a modest amount', so the variants do not preserve the required numerical value and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics is well-posed. With either current-run second inlet, total inflow and outflow become 0.031 L/s, giving A = 4000 exp(-1.674) Bq. The earlier-run inlet has no effect given the specified initial activity and current conditions. The calibration rig has its own pump and reservoir and no stated connection to the tank. The unspecified 'modest amount' does not prevent solving either disconnected rendering, but it violates the required matching of numbers and units between variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "6c14d332c3f09f8eccffe98db9a14e88da75eca9281878da3dd299b6c51f4961",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

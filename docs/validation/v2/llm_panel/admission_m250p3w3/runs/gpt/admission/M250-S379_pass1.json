@@ -1,0 +1,88 @@
+{
+  "item_id": "M250-S379",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Newtonian escape speed is v_e = sqrt(2GM/R) = sqrt(2gR). Constant acceleration from rest gives L = v_e t/2, hence t = 2L/sqrt(2gR). With R = 1737000 m and L = 10000 m, v_e = 2372.315 m/s and t = 8.43058 s.",
+    "assumptions": [
+      "Newtonian gravity applies.",
+      "The stated flat, horizontal approximation applies throughout the rail.",
+      "When extra launcher rail is installed, the acceleration is set for the resulting total length so that the payload still exits at the stated escape speed.",
+      "The camera trolley has no mechanical interaction with the payload."
+    ],
+    "answer": 8.43,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "TAC53": {
+      "stratum": "D",
+      "answer_with_sentence": 8.43,
+      "regime": null
+    },
+    "TF58D": {
+      "stratum": "R",
+      "answer_with_sentence": 11.97,
+      "regime": null
+    },
+    "T1167": {
+      "stratum": "D",
+      "answer_with_sentence": 8.43,
+      "regime": null
+    },
+    "T97A7": {
+      "stratum": "D",
+      "answer_with_sentence": 8.43,
+      "regime": null
+    },
+    "T35CC": {
+      "stratum": "D",
+      "answer_with_sentence": 8.43,
+      "regime": null
+    },
+    "TDFAC": {
+      "stratum": "R",
+      "answer_with_sentence": 11.97,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T1167 and T97A7 omit the numerical length and unit, whereas the other length variants specify 4.2 km, violating the required preservation of the number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "An earlier extension of 1 km satisfies T1167 but does not satisfy TAC53, so those renderings do not specify the same quantity value.",
+    "An extra trolley track length of 1 km satisfies T97A7 but does not satisfy T35CC."
+  ],
+  "notes": "The base physics is well-posed. For TF58D and TDFAC, the total launcher length becomes 14.2 km; maintaining the explicitly required escape speed at its end gives t = 28400/2372.315 = 11.9714 s. Historical launcher length and camera track length have no physical path to the target. The unspecified lengths in T1167 and T97A7 do not prevent computing the travel time, but they fail the packet's numerical matching requirement.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "started_at": "2026-12-07T11:44:12+00:00",
+  "completed_at": "2026-12-07T11:44:56+00:00",
+  "minutes_spent": 0.73,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "fad64d4824ce0434bf7f3823916667d307aeb0410fb13285bac034b80c5a5826",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

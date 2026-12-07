@@ -1,0 +1,36 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch01",
+  "item_id": "M250-S378",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:41:00Z", "completed_at": "2026-12-07T10:49:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "a = G lambda [1/d - 1/(d+L)] = G lambda L/(d(d+L))",
+    "assumptions": ["uniform line mass", "point probe on the axis", "only the truss's pull acts"],
+    "answer": 2.7808,
+    "unit": "nm/s^2"
+  },
+  "stratum_assignments": {
+    "T5753": {"stratum": "D", "answer_with_sentence": 2.7808, "regime": null},
+    "T1972": {"stratum": "D", "answer_with_sentence": 2.7808, "regime": null},
+    "TE704": {"stratum": "D", "answer_with_sentence": 2.7808, "regime": null},
+    "TAB36": {"stratum": "R", "answer_with_sentence": 3.2077, "regime": null},
+    "T2700": {"stratum": "D", "answer_with_sentence": 2.7808, "regime": null},
+    "T11F4": {"stratum": "C", "answer_with_sentence": 2.7808, "regime": null},
+    "TC567": {"stratum": "C", "answer_with_sentence": 2.7808, "regime": null},
+    "T8744": {"stratum": "R", "answer_with_sentence": 3.2077, "regime": null}
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["insufficient_boundary_condition"],
+  "defect_reasons": {"insufficient_boundary_condition": "The authors' wiring for T8744 says the extra truss is joined to the farther end, but the sentence text does not say which end; joined at the nearer end with the probe where stated, the probe would be 1 m from the new end and the answer would be 51.7 nm/s^2, not 3.21 nm/s^2."},
+  "defect_severity": {"insufficient_boundary_condition": "high"},
+  "counterexamples": ["T8744 read with the 11 m joined at the nearer end and the probe unmoved: d = 1 m, L = 31 m, a = 5.3392e-8*(1 - 1/32) = 5.172e-8 m/s^2 = 51.7 nm/s^2, versus the certified 3.20766 nm/s^2."],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "notes": "Certified answers verified: base 2.78083 nm/s^2; L = 27 m: 5.3392e-8*27/(12*39) = 3.0803 nm/s^2; L = 31 m: 3.20766 nm/s^2; L = 36 m: 5.3392e-8*0.0625 = 3.3370 nm/s^2. Probe-mass cancellation correct. Minimal pairs T2700/TAB36 (11 m pole on mast vs 11 m truss at farther end) and TE704/T8744 (earlier occasion vs now) carry the same number and unit. TAB36 is fully specified and correct; the defect is confined to T8744, whose wording omits 'to the farther end' that the authors' wiring assumes. Pass-1 view unchanged. answer_correct is true for the far-end reading the authors intend; the item is invalid because that reading is not stated for T8744."
+}

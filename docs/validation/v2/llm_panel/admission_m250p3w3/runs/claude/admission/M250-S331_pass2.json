@@ -1,0 +1,28 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch03",
+  "item_id": "M250-S331",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:58:00Z", "completed_at": "2026-12-07T11:06:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {"law": "V = Q/(2*pi*eps0*L)*ln(b/a)", "assumptions": ["electrostatics", "infinite-coax model (end effects negligible, stated)", "outer conductor carries the opposite charge (stated)"], "answer": 197.65, "unit": "V"},
+  "stratum_assignments": {
+    "TAA17": {"stratum": "D", "answer_with_sentence": 197.65, "regime": null},
+    "T9ED2": {"stratum": "R", "answer_with_sentence": 293.18, "regime": null},
+    "TCE49": {"stratum": "D", "answer_with_sentence": 197.65, "regime": null},
+    "TAD01": {"stratum": "R", "answer_with_sentence": 293.18, "regime": null},
+    "TB101": {"stratum": "K", "answer_with_sentence": 197.65, "regime": "cable length >> stretch and radii (stated); 28-70 m all inside"},
+    "T41A8": {"stratum": "K", "answer_with_sentence": 197.65, "regime": "cable length >> stretch and radii (stated)"},
+    "T2B9E": {"stratum": "D", "answer_with_sentence": 197.65, "regime": null},
+    "T0B26": {"stratum": "D", "answer_with_sentence": 197.65, "regime": null}
+  },
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The C cancellation for the cable length assumes the whole cable carries the same charge per length (Q/L)*q, which the problem does not state (it specifies charge only over the stretch); the invariance holds, but the length is better described as not entering the relations within the stated long-cable regime (K) than as cancelling."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Certified answers check: base 6e-9/(2*pi*8.854e-12)*ln 6.25 = 107.853*1.832581 = 197.65 V; Q+q = 15.5 nC gives 255.30 V, 17.8 nC gives 293.18 V, 21.1 nC gives 347.53 V. D strata agree with pass 1; the earthed closed box screens the reference capacitor. Minimal pairs: TCE49/TAD01 share '5.8 nC' on the inner conductor and differ only in the earlier-experiment vs before-measurement attachment; T2B9E/T9ED2 share '5.8 nC' and differ only in reference capacitor vs inner conductor. TAA17 and T0B26 are declared numeral-free controls. The length sentences: I keep K from pass 1 versus the authors' C; the stratum disagreement does not change any answer."
+}

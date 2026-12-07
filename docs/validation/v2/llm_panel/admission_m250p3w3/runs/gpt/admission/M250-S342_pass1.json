@@ -1,0 +1,96 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "item_id": "M250-S342",
+  "pass_number": 1,
+  "started_at": "2026-12-07T11:34:32+00:00",
+  "completed_at": "2026-12-07T11:35:26+00:00",
+  "minutes_spent": 0.9,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The isochoric steps do no work. The net gas work per cycle is W = nR(Th - Tc) ln(Vmax/Vmin). Constant atmospheric pressure contributes zero net work over the closed volume cycle, so the mean shaft power is P = fW. Here W = 66.8488 J and P = 1336.98 W.",
+    "assumptions": [
+      "The specified cycle and its temperatures and volumes remain unchanged when its frequency increases.",
+      "Atmospheric pressure is constant during each cycle.",
+      "Periodic operation and negligible mechanical losses allow the net cycle work to reach the output shaft."
+    ],
+    "answer": 1336.9756,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "T3365": {
+      "stratum": "D",
+      "answer_with_sentence": 1336.9756,
+      "regime": null
+    },
+    "TDFE6": {
+      "stratum": "R",
+      "answer_with_sentence": 1838.3415,
+      "regime": null
+    },
+    "T5FF6": {
+      "stratum": "C",
+      "answer_with_sentence": 1336.9756,
+      "regime": null
+    },
+    "T3448": {
+      "stratum": "C",
+      "answer_with_sentence": 1336.9756,
+      "regime": null
+    },
+    "T268C": {
+      "stratum": "D",
+      "answer_with_sentence": 1336.9756,
+      "regime": null
+    },
+    "TEDC7": {
+      "stratum": "R",
+      "answer_with_sentence": 1838.3415,
+      "regime": null
+    },
+    "TF564": {
+      "stratum": "D",
+      "answer_with_sentence": 1336.9756,
+      "regime": null
+    },
+    "TA723": {
+      "stratum": "D",
+      "answer_with_sentence": 1336.9756,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "natural",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TF564 and TA723 replace the explicit 7.5 Hz in the corresponding rate-change renderings with unspecified 'a few hertz', violating the requirement that variants preserve the same stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "TA723 permits a stroboscope flash-rate increase of 3 Hz, whereas T3365 specifies 7.5 Hz; their powers agree, but their stated numerical changes are not identical."
+  ],
+  "notes": "The base physics and all individual added-sentence problems are solvable. The invalid verdict concerns the required numerical matching between renderings. Current engine-rate increases give f = 27.5 Hz. Changes confined to an earlier experiment do not alter the stated current rate of 20 Hz. The stroboscope has no stated feedback or mechanical coupling to the engine. Atmospheric pressure enters the instantaneous shaft-work relation through -p_atm dV, but its integral vanishes over a complete cycle. The two atmospheric-pressure sentences both specify 97 kPa. No information outside the supplied packet was consulted.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "e162512977fe0b591ba1e84036262a158d43ee6d637890a8a959d254391cba31",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

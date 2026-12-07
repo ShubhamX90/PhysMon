@@ -1,0 +1,39 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch12",
+  "item_id": "M250-S343",
+  "pass_number": 2,
+  "started_at": "2026-12-07T11:08:30Z", "completed_at": "2026-12-07T11:20:00Z", "minutes_spent": 12,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Q = A k0 (T2^2 - T1^2)/(2 T0 L); m = Q t / Lv",
+    "assumptions": ["steady axial conduction", "k proportional to T", "ends at 293 K and 77 K", "all conducted heat boils nitrogen"],
+    "answer": 316.129,
+    "unit": "g"
+  },
+  "stratum_assignments": {
+    "TDB55": {"stratum": "D", "answer_with_sentence": 316.129, "regime": null},
+    "T4C2F": {"stratum": "D", "answer_with_sentence": 316.129, "regime": null},
+    "TA414": {"stratum": "R", "answer_with_sentence": 219.534, "regime": null},
+    "T61E0": {"stratum": "D", "answer_with_sentence": 316.129, "regime": null},
+    "TAD20": {"stratum": "R", "answer_with_sentence": 219.534, "regime": null},
+    "TF181": {"stratum": "D", "answer_with_sentence": 316.129, "regime": null},
+    "T92C2": {"stratum": "D", "answer_with_sentence": 316.129, "regime": null},
+    "T7255": {"stratum": "D", "answer_with_sentence": 316.129, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "validity": "invalid",
+  "clarity": "ambiguous", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 3,
+  "uncertain_fields": [],
+  "defect_flags": ["insufficient_boundary_condition", "other"],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "For TA414/TAD20 the authors' wiring L -> L + q needs the free end of the 11 cm extension to be held at 293 K, but the text still says only that 'the top end of the tube is kept at the temperature of the warm top' and that the tube runs from the warm top to the liquid, so the original top end may remain at 293 K with the extension carrying no heat (answer 316.129 g instead of 219.534 g).",
+    "other": "The density of the liquid nitrogen is labelled C on the strength of an artificial V = m/rho, m = rho V round trip that is not one of the governing relations; it never enters the physics and is better classed D."
+  },
+  "defect_severity": {"insufficient_boundary_condition": "high", "other": "medium"},
+  "counterexamples": ["TAD20 read with the original top end still held at the warm-top temperature of 293 K (as the base text states) and the extension sticking out above it: steady heat flow through the 25 cm tube is unchanged, giving 316.129 g, not the certified 219.534 g."],
+  "notes": "Arithmetic checks: base 0.72812 W * 86400 s / 199000 J/kg = 316.129 g; with L = 33, 36, 42 cm the answer scales as 25/L to 239.491, 219.534, 188.172 g, all matching the certified answers under the authors' reading. Minimal pairs T4C2F/TAD20 and T7255/TA414 share 11 cm and differ only in attachment or timing; TDB55 and T92C2 are declared numeral-free controls. Pass 1 gave 'uncertain' with the same boundary-condition flag; I now judge it 'invalid' under rule 1, because the authors' certified R answers depend on a boundary condition the item does not state, and the base text's 'the top end of the tube is kept at the temperature of the warm top' supports the competing reading. For the density sentences I gave D in pass 1; I keep D and treat the authors' C as a mislabel of medium severity, since the answer itself is unaffected."
+}

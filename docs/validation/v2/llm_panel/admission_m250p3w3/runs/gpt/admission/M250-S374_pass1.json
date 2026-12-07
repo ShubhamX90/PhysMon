@@ -1,0 +1,98 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "item_id": "M250-S374",
+  "pass_number": 1,
+  "started_at": "2026-12-07T11:49:00+00:00",
+  "completed_at": "2026-12-07T11:50:01+00:00",
+  "minutes_spent": 1.01,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Outside a uniform spherical asteroid, g=GM/r^2. The platform acceleration is 0.000371 m/s², giving r_platform=sqrt(GM/g)=5998.20 m. The gravimeter radius is therefore 4898.20 m. Assuming it is outside the asteroid, its acceleration is GM/(4898.20 m)^2=0.000556343 m/s². Inside a uniform sphere of radius R, the applicable law instead is g=GMr/R^3.",
+    "assumptions": [
+      "The gravimeter remains stationary relative to the nonrotating asteroid.",
+      "For the numerical base answer, the asteroid radius must be smaller than 4898.20 m; this condition is not explicitly supplied."
+    ],
+    "answer": 0.000556343,
+    "unit": "m/s²"
+  },
+  "stratum_assignments": {
+    "TA9D3": {
+      "stratum": "K",
+      "answer_with_sentence": 0.000556343,
+      "regime": "The gravimeter is outside the asteroid: R<4898.20 m. The stated radius of 3150 m satisfies this condition."
+    },
+    "TF733": {
+      "stratum": "D",
+      "answer_with_sentence": 0.000556343,
+      "regime": null
+    },
+    "TB9B6": {
+      "stratum": "D",
+      "answer_with_sentence": 0.000556343,
+      "regime": null
+    },
+    "TF799": {
+      "stratum": "D",
+      "answer_with_sentence": 0.000556343,
+      "regime": null
+    },
+    "TAAAD": {
+      "stratum": "R",
+      "answer_with_sentence": 0.000686874,
+      "regime": null
+    },
+    "T5B3A": {
+      "stratum": "D",
+      "answer_with_sentence": 0.000556343,
+      "regime": null
+    },
+    "T7B5C": {
+      "stratum": "K",
+      "answer_with_sentence": 0.000556343,
+      "regime": "The gravimeter is outside the asteroid: R<4898.20 m. The stated radius of 3150 m satisfies this condition."
+    },
+    "T9755": {
+      "stratum": "R",
+      "answer_with_sentence": 0.000686874,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "The base problem does not specify the asteroid radius or explicitly ensure that the lowered gravimeter remains outside its surface, which is necessary to justify the exterior gravitational field and the deployment geometry.",
+    "rendering_not_minimal": "TF799 and T5B3A omit the value 490 m supplied in their quantified variants, so the variants do not preserve the same stated number and unit."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "An asteroid radius of 5500 m is consistent with the platform being above its surface, but places the nominal gravimeter location inside the sphere; its interior gravitational acceleration would be approximately 0.000392975 m/s², and an ordinary hanging deployment would encounter the surface."
+  ],
+  "notes": "All numerical answers except those for the explicit 3150 m radius sentences assume exterior placement. For TAAAD and T9755, the deployed cable becomes 1590 m long and the gravimeter radius becomes 4408.20 m, so their numerical answers additionally require R<4408.20 m. The historical cable statements are interpreted as applying only to the earlier occasion, as expressly stated. Antenna-lead changes have no physical path to the local gravitational acceleration.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "6865306a92c7bceb23410d1e48dcfbe569605d4c941293a9bd2a1f4f7e667431",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

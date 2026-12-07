@@ -1,0 +1,102 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "item_id": "M250-S378",
+  "pass_number": 1,
+  "started_at": "2026-12-07T11:53:51+00:00",
+  "completed_at": "2026-12-07T11:54:31+00:00",
+  "minutes_spent": 0.67,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Newtonian gravitation: a = G lambda integral_12^32 r^(-2) dr = G lambda (1/12 - 1/32), with lambda = 800 kg/m.",
+    "assumptions": [
+      "The requested acceleration is instantaneous at the stated geometry.",
+      "The truss has the stated uniform linear mass density and is treated as a line.",
+      "Only the truss contributes to the probe's acceleration, as stipulated."
+    ],
+    "answer": 2.780833333333333e-09,
+    "unit": "m/s²"
+  },
+  "stratum_assignments": {
+    "T5753": {
+      "stratum": "D",
+      "answer_with_sentence": 2.780833333333333e-09,
+      "regime": null
+    },
+    "T1972": {
+      "stratum": "D",
+      "answer_with_sentence": 2.780833333333333e-09,
+      "regime": null
+    },
+    "TE704": {
+      "stratum": "D",
+      "answer_with_sentence": 2.780833333333333e-09,
+      "regime": null
+    },
+    "TAB36": {
+      "stratum": "R",
+      "answer_with_sentence": 3.207658914728682e-09,
+      "regime": null
+    },
+    "T2700": {
+      "stratum": "D",
+      "answer_with_sentence": 2.780833333333333e-09,
+      "regime": null
+    },
+    "T11F4": {
+      "stratum": "C",
+      "answer_with_sentence": 2.780833333333333e-09,
+      "regime": null
+    },
+    "TC567": {
+      "stratum": "C",
+      "answer_with_sentence": 2.780833333333333e-09,
+      "regime": null
+    },
+    "T8744": {
+      "stratum": "R",
+      "answer_with_sentence": null,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [
+    "T8744: location of the added truss segment and resulting measurement geometry"
+  ],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "T8744 does not specify which end receives the extra truss, allowing different distances from the probe and materially different accelerations.",
+    "rendering_not_minimal": "The length variants do not consistently state the same number and unit: T5753 and T1972 omit the 11 m specified in their quantified counterparts, while T8744 also omits the farther-end placement specified in TAB36."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "For T8744, holding the original truss and probe positions fixed, adding 11 m at the farther end gives a = G(800)(1/12 - 1/43) = 3.207658914728682e-9 m/s².",
+    "For T8744, adding the same 11 m at the nearer end instead leaves a 1 m gap and gives a = G(800)(1 - 1/32) = 5.17235e-8 m/s²."
+  ],
+  "notes": "The base problem is well-posed. Camera modifications are disconnected under the explicit restriction that only the truss pulls on the probe. Earlier-only attachments do not change the present mass distribution at the stated geometry. Probe mass cancels between gravitational force and inertial mass. 'Weighed at 6 kg' is understandable conventional wording for mass. T8744 is relevant, but its numerical answer cannot be uniquely assigned.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "895d625470cd094047e12a64141a2564ef636be117081bdc77873eb17800c3f0",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

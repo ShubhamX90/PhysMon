@@ -1,0 +1,83 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "item_id": "M250-S385",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Constant conversion probability per unit path gives dN/dx = -mu N, with mu = 7/(9X0). Thus the converted fraction in the specified sheet is 1 - exp[-7t/(9X0)] = 1 - exp(-5/12).",
+    "assumptions": [
+      "The target is conversion in the original 3 mm lead sheet.",
+      "The stated constant conversion hazard applies throughout the perpendicular photon path."
+    ],
+    "answer": 0.34075937,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "TF203": {
+      "stratum": "D",
+      "answer_with_sentence": 0.34075937,
+      "regime": null
+    },
+    "T98C9": {
+      "stratum": "D",
+      "answer_with_sentence": 0.34075937,
+      "regime": null
+    },
+    "TE4C6": {
+      "stratum": "D",
+      "answer_with_sentence": 0.34075937,
+      "regime": null
+    },
+    "T4A75": {
+      "stratum": "D",
+      "answer_with_sentence": 0.34075937,
+      "regime": null
+    },
+    "T2B3E": {
+      "stratum": "D",
+      "answer_with_sentence": 0.34075937,
+      "regime": null
+    },
+    "TDE15": {
+      "stratum": "D",
+      "answer_with_sentence": 0.34075937,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T98C9 and TE4C6 replace the numerical thickness 2.1 mm with the unspecified adjective 'thin', so the variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base problem is well-posed. Material behind the adjacent wall and material present only on an earlier run are disconnected from the target. Under the stated attenuation model, a downstream lead sheet also cannot change conversions in the original sheet. T2B3E and TDE15 could nevertheless invite a reading in which the question concerns both lead sheets together; that different target would give 1 - exp[-7(5.1)/(9(5.6))] = 0.50753571. Explicitly asking about the original sheet or the combined stack would resolve this wording issue.",
+  "started_at": "2026-12-07T11:41:24+00:00",
+  "completed_at": "2026-12-07T11:42:00+00:00",
+  "minutes_spent": 0.6,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "56d7abb0b9719aa09dee91650355cc083be7411e5397c3858d57fef83fe96e6d",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

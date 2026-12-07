@@ -1,0 +1,99 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "item_id": "M250-S318",
+  "pass_number": 1,
+  "started_at": "2026-12-07T11:31:47+00:00",
+  "completed_at": "2026-12-07T11:32:36+00:00",
+  "minutes_spent": 0.82,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Continuity gives v = 4Q/(pi d^2). Bernoulli's equation between the horizontal sections gives p_throat = p_wide + rho(v_wide^2 - v_throat^2)/2. At Q = 0.012 m^3/s, the speeds are 1.5279 m/s and 9.5493 m/s, giving p_throat = 255.66 kPa. Increasing Q by 0.0065 m^3/s gives Q = 0.0185 m^3/s and p_throat = 194.62 kPa.",
+    "assumptions": [
+      "Use the stated steady, incompressible, frictionless flow with uniform sectional speeds.",
+      "Both sections are at the same elevation.",
+      "The regulator maintains the wide-section absolute pressure at 300 kPa during each reading.",
+      "All pumps are upstream of the wide section, so no pump work enters Bernoulli's equation between the sections.",
+      "The water remains liquid, as stipulated."
+    ],
+    "answer": 255.66,
+    "unit": "kPa"
+  },
+  "stratum_assignments": {
+    "TD0D1": {
+      "stratum": "R",
+      "answer_with_sentence": 194.62,
+      "regime": null
+    },
+    "T4EBE": {
+      "stratum": "D",
+      "answer_with_sentence": 255.66,
+      "regime": null
+    },
+    "TBF85": {
+      "stratum": "D",
+      "answer_with_sentence": 255.66,
+      "regime": null
+    },
+    "TF60D": {
+      "stratum": "K",
+      "answer_with_sentence": 255.66,
+      "regime": "Single-phase liquid flow requires the minimum absolute pressure to exceed the vapour pressure; the throat pressure of 255.66 kPa exceeds 2.3 kPa."
+    },
+    "TD540": {
+      "stratum": "R",
+      "answer_with_sentence": 194.62,
+      "regime": null
+    },
+    "TCC5E": {
+      "stratum": "K",
+      "answer_with_sentence": 255.66,
+      "regime": "Single-phase liquid flow requires the minimum absolute pressure to exceed the vapour pressure; the throat pressure of 255.66 kPa exceeds 2.3 kPa."
+    },
+    "TEA0A": {
+      "stratum": "D",
+      "answer_with_sentence": 255.66,
+      "regime": null
+    },
+    "TF171": {
+      "stratum": "D",
+      "answer_with_sentence": 255.66,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The flow-increment variants do not preserve the required number and unit: TBF85 and TEA0A substitute 'a small amount' for the 6.5 L/s specified in the other flow-increment sentences."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "TBF85 permits an earlier increment of 1 L/s, whereas T4EBE explicitly specifies 6.5 L/s; these renderings therefore need not describe the same increment.",
+    "TEA0A permits a calibration-rig increment of 1 L/s, whereas TF171 explicitly specifies 6.5 L/s."
+  ],
+  "notes": "The base problem and every individual augmented problem have determinate throat pressures. The invalid verdict concerns the required matching of numerical values across variants. Earlier experiments have no effect on the specified present steady state, and the calibration rig has no stated physical connection that affects the pipe flow. The two vapour-pressure sentences match numerically and identify a satisfied liquid-flow regime.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "9440d5f04140f2799b5f444a449addf584e0a6b0cb8b437df1388cf2a23ad815",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

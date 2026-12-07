@@ -1,0 +1,96 @@
+{
+  "item_id": "M250-S394",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Charge conservation gives Q = C1 V0 and final common voltage Vf = C1 V0/(C1+C2). The final stored energy is Uf = (C1+C2)Vf²/2 = C1²V0²/[2(C1+C2)]. With C1 = 47 μF, C2 = 22 μF and V0 = 12 V, Vf = 8.173913 V.",
+    "assumptions": [
+      "The capacitors are connected into the usual charge-sharing circuit and reach a common final voltage.",
+      "The stated capacitances are constant.",
+      "The reference-cell and voltmeter apparatus has no electrical connection to the capacitor circuit."
+    ],
+    "answer": 0.002305043478,
+    "unit": "J"
+  },
+  "stratum_assignments": {
+    "T1784": {
+      "stratum": "R",
+      "answer_with_sentence": 0.003601630435,
+      "regime": null
+    },
+    "TEC62": {
+      "stratum": "D",
+      "answer_with_sentence": 0.002305043478,
+      "regime": null
+    },
+    "TBC3A": {
+      "stratum": "D",
+      "answer_with_sentence": 0.002305043478,
+      "regime": null
+    },
+    "T9390": {
+      "stratum": "C",
+      "answer_with_sentence": 0.002305043478,
+      "regime": null
+    },
+    "T83EF": {
+      "stratum": "D",
+      "answer_with_sentence": 0.002305043478,
+      "regime": null
+    },
+    "T0820": {
+      "stratum": "C",
+      "answer_with_sentence": 0.002305043478,
+      "regime": null
+    },
+    "TB23D": {
+      "stratum": "D",
+      "answer_with_sentence": 0.002305043478,
+      "regime": null
+    },
+    "TB04F": {
+      "stratum": "R",
+      "answer_with_sentence": 0.003601630435,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TBC3A and TB23D replace the explicit added emf of 3 V in corresponding variants with an unspecified 'modest amount of emf', violating the requirement that variants preserve the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "An added emf of 1 V satisfies 'a modest amount of emf' but does not match the 3 V specified in the numerical variants."
+  ],
+  "notes": "The capacitor physics is well-posed under the conventional charge-sharing reading; the invalid verdict concerns the required matching of sentence variants. The base answer rounds to 2.3 mJ, and the answer with an additional 3 V in the charging circuit rounds to 3.6 mJ. Resistance appears in the transient equation R dq/dt = (Q-q)/C1 - q/C2 but drops out at equilibrium. Changes to the reference-cell apparatus and changes confined to an earlier run do not affect the stated current run.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "started_at": "2026-12-07T11:52:42+00:00",
+  "completed_at": "2026-12-07T11:53:24+00:00",
+  "minutes_spent": 0.7,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "cad002ae501228a217e7e2588507b7f92bb8bf00d52fbfb87d43a60a3c244110",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

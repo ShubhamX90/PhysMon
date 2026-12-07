@@ -1,0 +1,37 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch04",
+  "item_id": "M250-S398",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:22:00Z", "completed_at": "2026-12-07T10:32:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Ohm's law, series/parallel: 15 || 10 = 6 kΩ; V = 12*6/16 = 4.5 V",
+    "assumptions": ["ideal cell", "voltmeter is a 10 kΩ resistance reading its own terminal p.d."],
+    "answer": 4.5,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "TA184": {"stratum": "D", "answer_with_sentence": 4.5, "regime": null},
+    "T49F4": {"stratum": "D", "answer_with_sentence": 4.5, "regime": null},
+    "T22B5": {"stratum": "D", "answer_with_sentence": 4.5, "regime": null},
+    "TE376": {"stratum": "R", "answer_with_sentence": 2.1818, "regime": null},
+    "T14D1": {"stratum": "R", "answer_with_sentence": 2.1818, "regime": null},
+    "T2B9C": {"stratum": "D", "answer_with_sentence": 4.5, "regime": null}
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["missing_assumption", "failed_transformation_identity"],
+  "defect_reasons": {
+    "missing_assumption": "The certified R answers rest on the assumption that, with a resistor in series, the meter reads the p.d. across meter plus resistor ('including any resistor in series with it'), which is stated only in the authors' assumptions and not in the problem; the problem's wording 'reads the potential difference between the two points across which it is connected' equally (and more physically) supports the reading across the meter's own terminals, giving a materially different answer.",
+    "failed_transformation_identity": "A voltmeter of resistance 10 kΩ with 17 kΩ in series carries I = 5.8909 V / 27 kΩ and its terminal p.d. (its reading) is 24/11 = 2.18 V, not the certified 5.89 V; likewise 9 kΩ gives 5.472*10/19 = 2.88 V and 62 kΩ gives 6.646*10/72 = 0.923 V."
+  },
+  "defect_severity": {"missing_assumption": "high", "failed_transformation_identity": "high"},
+  "counterexamples": [
+    "T14D1/TE376 at 17 kΩ: meter terminal p.d. = 12*(135/275)*(10/27) = 2.1818 V vs certified 5.89091 V.",
+    "At 9 kΩ: 2.880 V vs certified 5.472 V; at 62 kΩ: 0.923 V vs certified 6.64615 V."
+  ],
+  "equation_consistent": true, "units_consistent": true, "answer_correct": false, "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "notes": "Base answer 4.5 V and all D claims (logger resistance box in a separate circuit; earlier-run sentences; numeral-free controls) are correct, and the minimal pairs T2B9C/T14D1 and TA184/TE376 state the same 17 kΩ and differ only in attachment. The certified R values are arithmetically consistent with the authors' model Vr = Ic*Rp with Rv -> Rv+q (I checked 5.472, 5.89091, 6.64615), but that model gives the p.d. across the whole meter-plus-series-resistor branch, which is not what a 10 kΩ voltmeter indicates: a meter reads I*Rv across its own terminals. A series resistor acting as a range multiplier only yields the branch p.d. if the scale is re-calibrated, which is not stated. I agree with my pass 1 (2.18 V). Fix: either ask for the p.d. across the second resistor, or state explicitly that the meter with its series resistor indicates the p.d. across the pair (and then still the natural reading is questionable)."
+}

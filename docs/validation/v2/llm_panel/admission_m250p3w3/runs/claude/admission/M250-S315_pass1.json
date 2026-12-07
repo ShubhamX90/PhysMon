@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch01",
+  "item_id": "M250-S315",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:49:00Z", "completed_at": "2026-12-07T10:58:00Z", "minutes_spent": 9,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Stokes drag balances the centrifugal-minus-buoyancy force (quasi-steady terminal drift): dr/dt = s w^2 r with s = 2 a^2 (rho_p - rho_l)/(9 mu); t = ln(r_bottom/r_surface)/(s w^2)",
+    "assumptions": ["particle moves at its local terminal radial velocity (inertial relaxation time ~1e-7 s, negligible)", "Stokes drag, dilute, gravity neglected (stated)", "liquid in rigid rotation with the rotor (stated)", "constant 2000 rpm from t = 0 (stated)"],
+    "answer": 6.6446,
+    "unit": "min"
+  },
+  "stratum_assignments": {
+    "T2122": {"stratum": "D", "answer_with_sentence": 6.6446, "regime": null},
+    "T4365": {"stratum": "R", "answer_with_sentence": 11.3115, "regime": null},
+    "T81B5": {"stratum": "D", "answer_with_sentence": 6.6446, "regime": null},
+    "T8774": {"stratum": "R", "answer_with_sentence": 11.3115, "regime": null},
+    "T18A5": {"stratum": "D", "answer_with_sentence": 6.6446, "regime": null},
+    "T4F10": {"stratum": "D", "answer_with_sentence": 6.6446, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "s = 2*(0.4e-6)^2*900/(9*0.001) = 3.2e-8 s; w = 2000*pi/30 = 209.440 rad/s, w^2 = 43864.9 s^-2; s w^2 = 1.40368e-3 s^-1. Base: ln(14/8) = 0.559616, t = 398.68 s = 6.6446 min. Topped up by 2.6 cm in the tube: surface at 5.4 cm from the axis (topping up moves the surface toward the axis), ln(14/5.4) = 0.952659, t = 678.69 s = 11.3115 min. Particle Reynolds number and relaxation time are tiny, so the terminal-drift model is fine. Numbered variants all state 2.6 cm; T2122 and T18A5 say 'a few centimetres' (numeral-free versions). The particle density and other inputs give a unique answer."
+}

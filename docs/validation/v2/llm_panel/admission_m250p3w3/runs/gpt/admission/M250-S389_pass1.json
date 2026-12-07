@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "item_id": "M250-S389",
+  "pass_number": 1,
+  "started_at": "2026-12-07T11:44:40+00:00",
+  "completed_at": "2026-12-07T11:45:36+00:00",
+  "minutes_spent": 0.94,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Relativistically, pc = sqrt(T(T + 2mc^2)) = 644.453 MeV and beta = pc/(T + mc^2) = 0.566154. The Highland formula is theta_rms = [13.6 MeV/(beta pc)] sqrt(x/X0) [1 + 0.038 ln(x/X0)]. For x = 8 mm and X0 = 89 mm, theta_rms = 0.0101523 rad.",
+    "assumptions": [
+      "Energy loss is neglected throughout the traversed aluminium.",
+      "A sheet directly behind the aluminium plate intercepts the beam and increases the total aluminium thickness.",
+      "The copper shield wall beside the beam line and sheets behind that wall do not intercept the beam.",
+      "Material present only during an earlier run does not affect the current run."
+    ],
+    "answer": 0.0101523,
+    "unit": "rad"
+  },
+  "stratum_assignments": {
+    "T3677": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0137446,
+      "regime": null
+    },
+    "T7638": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0101523,
+      "regime": null
+    },
+    "T802A": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0101523,
+      "regime": null
+    },
+    "T79B7": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0101523,
+      "regime": null
+    },
+    "T1E42": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0137446,
+      "regime": null
+    },
+    "TFE13": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0101523,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T802A and T79B7 replace the explicit 6 mm thickness in their corresponding sheet variants TFE13 and T7638 with an unquantified 'thin', violating the required preservation of the number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all individual scattering answers are well posed. For T3677 and T1E42, apply the supplied Highland formula to the combined thickness of 14 mm. The unspecified thicknesses in T802A and T79B7 do not affect their individual answers because those sheets are disconnected from the current beam traversal, but they prevent the required numerical matching between variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "8995a007cfeccd771403be1a268b4f428fa09bf16d22cb1c5da0f5c4989cdf96",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

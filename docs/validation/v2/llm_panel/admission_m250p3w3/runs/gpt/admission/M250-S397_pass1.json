@@ -1,0 +1,83 @@
+{
+  "item_id": "M250-S397",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Use the Thevenin equivalent between the junctions: V_th = 6[150/(100+150) - 130/(120+130)] = 0.48 V; R_th = (100||150) + (120||130) = 122.4 Ω. Thus I_g = 0.48/(122.4+50), flowing from the first junction to the second.",
+    "assumptions": [
+      "The resistors obey Ohm's law.",
+      "The calibration apparatus is separate from the bridge; no electrical connection to the bridge is described."
+    ],
+    "answer": 0.002784222738,
+    "unit": "A"
+  },
+  "stratum_assignments": {
+    "T621E": {
+      "stratum": "R",
+      "answer_with_sentence": 0.002336903603,
+      "regime": null
+    },
+    "T8B30": {
+      "stratum": "D",
+      "answer_with_sentence": 0.002784222738,
+      "regime": null
+    },
+    "T6E2A": {
+      "stratum": "R",
+      "answer_with_sentence": 0.002336903603,
+      "regime": null
+    },
+    "TBDBF": {
+      "stratum": "D",
+      "answer_with_sentence": 0.002784222738,
+      "regime": null
+    },
+    "TD378": {
+      "stratum": "D",
+      "answer_with_sentence": 0.002784222738,
+      "regime": null
+    },
+    "T94EB": {
+      "stratum": "D",
+      "answer_with_sentence": 0.002784222738,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T8B30 and TD378 specify only a 'modest amount' of resistance, whereas the corresponding variants specify 33 Ω, violating the requirement that variants retain the same stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base circuit and all six individual augmented problems have determinate galvanometer currents. For T621E and T6E2A, the galvanometer branch resistance becomes 83 Ω, giving 0.48/(122.4+83) A. The earlier-run resistor is explicitly confined to a past configuration, and the calibration resistance belongs to a separate apparatus. The invalid verdict concerns the required numerical matching between sentence variants, not the circuit calculation.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "started_at": "2026-12-07T11:38:35+00:00",
+  "completed_at": "2026-12-07T11:39:10+00:00",
+  "minutes_spent": 0.58,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "d4c94c7a779dbedc24a3b78a9c7ba7c34c89a2da77d04323e7eaacc7f8828890",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

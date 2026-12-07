@@ -1,0 +1,23 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch03",
+  "item_id": "M250-S400",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:15:00Z", "completed_at": "2026-12-07T10:23:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {"law": "KVL with ideal Zener in breakdown: I = (E - Vz)/R; P = E*I = 12*6.9/220", "assumptions": ["ideal source", "diode stays in breakdown at fixed 5.1 V", "ideal wires", "steady state"], "answer": 0.3764, "unit": "W"},
+  "stratum_assignments": {
+    "TE3DA": {"stratum": "K", "answer_with_sentence": 0.3764, "regime": "The source current is unchanged only while the diode stays in breakdown, i.e. while the load draws less than the series current: R_load > Vz/I = 5.1/(6.9/220) = 162.6 ohm; 560 ohm is inside this regime (diode current 31.36 - 9.11 = 22.25 mA > 0)."},
+    "T9EB3": {"stratum": "R", "answer_with_sentence": 0.2588, "regime": null},
+    "T3FE9": {"stratum": "K", "answer_with_sentence": 0.3764, "regime": "R_load > 162.6 ohm so the diode remains in breakdown; 560 ohm satisfies it."},
+    "T1690": {"stratum": "D", "answer_with_sentence": 0.3764, "regime": null},
+    "T53FB": {"stratum": "D", "answer_with_sentence": 0.3764, "regime": null},
+    "T84FA": {"stratum": "R", "answer_with_sentence": 0.2588, "regime": null},
+    "T139B": {"stratum": "D", "answer_with_sentence": 0.3764, "regime": null},
+    "TC6D7": {"stratum": "D", "answer_with_sentence": 0.3764, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Base: I = 6.9/220 = 0.031364 A, P = 12*I = 0.37636 W. With an extra 100 ohm in series: I = 6.9/320 = 0.0215625 A, P = 0.25875 W; the diode remains in breakdown since 12 V > 5.1 V and there is no parallel path. The 560 ohm load across the diode draws 9.11 mA from the 31.36 mA series current, leaving the diode in breakdown, so the source power is unchanged (K). TE3DA and T3FE9 differ only in wording ('with a resistance of' vs 'whose resistance is'), same number and unit. T1690 and T139B carry no number ('a modest amount') while their apparent partners give 100 ohm; check in pass 2 whether these are intended numeral-free controls."
+}

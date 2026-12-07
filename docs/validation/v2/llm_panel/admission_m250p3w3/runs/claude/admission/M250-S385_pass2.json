@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch06",
+  "item_id": "M250-S385",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:55:00Z", "completed_at": "2026-12-07T11:05:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Exponential attenuation by pair conversion: f = 1 - exp(-(7/9) x / X0)", "assumptions": ["constant conversion probability per unit length", "only conversion removes photons", "normal incidence"], "answer": 0.340759, "unit": "1"},
+  "stratum_assignments": {
+    "TF203": {"stratum": "D", "answer_with_sentence": 0.340759, "regime": null},
+    "T98C9": {"stratum": "D", "answer_with_sentence": 0.340759, "regime": null},
+    "TE4C6": {"stratum": "D", "answer_with_sentence": 0.340759, "regime": null},
+    "T4A75": {"stratum": "D", "answer_with_sentence": 0.340759, "regime": null},
+    "T2B3E": {"stratum": "D", "answer_with_sentence": 0.340759, "regime": null},
+    "TDE15": {"stratum": "D", "answer_with_sentence": 0.340759, "regime": null}
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 3,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "For T2B3E and TDE15 the authors certify R (0.507536 at 2.1 mm) by treating the further sheet as part of 'the sheet', but the question asks for the fraction converting 'in the sheet', i.e. the stated 3 mm lead sheet, and a separate further sheet placed downstream cannot change how many photons convert in that sheet (0.340759), so the certified R answers rest on a reading the text does not fix and the item has no unique answer."},
+  "defect_severity": {"other": "high"},
+  "counterexamples": ["T2B3E at q = 2.1 mm: photons converting within the original 3 mm sheet are still 1 - exp(-0.416667) = 0.340759; only the fraction converting in the 5.1 mm of lead combined is 0.507536."],
+  "equation_consistent": true, "units_consistent": true, "answer_correct": false, "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "notes": "Arithmetic of the authors' claims checks: base (7/9)(3/5.6) = 0.416667 -> 0.340759; combined thickness 4.1, 5.1, 6.7 mm -> 0.43416, 0.507536, 0.605665 (all correct for the combined-slab reading). D claims for the cast-iron-wall and earlier-run sentences hold; minimal pairs T4A75/TDE15 and TF203/T2B3E share 2.1 mm and differ only in attachment. Numeral-free controls T98C9 and TE4C6 are declared as such. The defect is the target referent: the base question 'converts in the sheet' was written for one sheet; after a 'further ... sheet' is added, 'the sheet' most literally remains the original one, giving the D answer, whereas the authors' wiring x -> x + q requires reading 'the sheet' as all the lead. A fix would be to ask 'What fraction of the photons converts in the lead?' or to say the two sheets form a single thicker sheet. Minor: 'the same material' behind the cast-iron wall is referentially ambiguous (lead vs cast iron) but irrelevant to the answer. This is consistent with my pass-1 concern, which I now rate high because the certified R answers are not the unique answer to the stated question."
+}

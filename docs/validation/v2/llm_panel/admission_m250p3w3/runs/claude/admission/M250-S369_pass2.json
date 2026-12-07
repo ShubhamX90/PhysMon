@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch03",
+  "item_id": "M250-S369",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:08:00Z", "completed_at": "2026-12-07T10:15:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {"law": "dT = gap/(alpha_s*Ls + alpha_b*Lb)", "assumptions": ["walls rigid and set so the stated gap exists with the rods in place", "same temperature rise in both rods", "constant coefficients"], "answer": 51.44, "unit": "K"},
+  "stratum_assignments": {
+    "TD740": {"stratum": "D", "answer_with_sentence": 51.44, "regime": null},
+    "T1824": {"stratum": "R", "answer_with_sentence": 44.52, "regime": null},
+    "T60E8": {"stratum": "D", "answer_with_sentence": 51.44, "regime": null},
+    "T6C77": {"stratum": "D", "answer_with_sentence": 51.44, "regime": null},
+    "T17BD": {"stratum": "D", "answer_with_sentence": 51.44, "regime": null},
+    "T9B3F": {"stratum": "R", "answer_with_sentence": 44.52, "regime": null}
+  },
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["inconsistent_units"],
+  "defect_reasons": {"inconsistent_units": "The relations ss = asteel*Ls/gap list Ls in m and gap in mm without an explicit conversion; the certified numbers are right, so this is only a presentation issue."},
+  "defect_severity": {"inconsistent_units": "low"},
+  "counterexamples": [],
+  "notes": "All certified answers check: q=21 cm gives 0.0015/(1.404e-5+1.01*1.89e-5)=0.0015/3.3129e-5=45.28 K; q=24 cm gives 44.52 K; q=29 cm gives 0.0015/3.4641e-5=43.30 K; base 51.44 K. Strata agree with my pass 1. Minimal pairs hold: T60E8/T9B3F share '24 cm piece of the same material' and differ only in the temporal attachment (earlier experiment vs before heating); T6C77/T1824 differ only in thermocouple lead vs brass rod. TD740 and T17BD are declared numeral-free controls, so the absence of a number (which I queried in pass 1) is by design and not a minimal-pair defect. The R reading relies on the clause that the walls are set so the 1.5 mm gap exists with the rods in place; this clause is stated, so the condition is present."
+}

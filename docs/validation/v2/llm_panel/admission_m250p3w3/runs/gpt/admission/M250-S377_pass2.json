@@ -1,0 +1,105 @@
+{
+  "item_id": "M250-S377",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Circular motion requires mv²/r = GM_enc(r)m/r², giving L = m sqrt(GM_enc(r)r). For an exterior orbit, M_enc = M and L = m sqrt(GMr). Inside a uniform sphere of radius R_p, M_enc = M(r/R_p)³.",
+    "assumptions": [
+      "Newtonian gravity and circular motion.",
+      "Angular momentum means its magnitude.",
+      "The satellite carries no additional unstated mass.",
+      "The reported numerical base answer requires an exterior orbit, which the authors' assumptions specify but the problem text does not explicitly establish."
+    ],
+    "answer": 27167800000000.0,
+    "unit": "kg·m²/s"
+  },
+  "stratum_assignments": {
+    "T0812": {
+      "stratum": "D",
+      "answer_with_sentence": 27167800000000.0,
+      "regime": null
+    },
+    "TBD73": {
+      "stratum": "R",
+      "answer_with_sentence": 36903000000000.0,
+      "regime": null
+    },
+    "T66F5": {
+      "stratum": "K",
+      "answer_with_sentence": 27167800000000.0,
+      "regime": "The orbit is exterior: R_p < 12000 km. All listed radii satisfy this condition."
+    },
+    "T7914": {
+      "stratum": "R",
+      "answer_with_sentence": 36903000000000.0,
+      "regime": null
+    },
+    "T50C9": {
+      "stratum": "D",
+      "answer_with_sentence": 27167800000000.0,
+      "regime": null
+    },
+    "T99F3": {
+      "stratum": "K",
+      "answer_with_sentence": 27167800000000.0,
+      "regime": "The orbit is exterior: R_p < 12000 km. All listed radii satisfy this condition."
+    },
+    "TB52F": {
+      "stratum": "D",
+      "answer_with_sentence": 27167800000000.0,
+      "regime": null
+    },
+    "T506F": {
+      "stratum": "D",
+      "answer_with_sentence": 27167800000000.0,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "missing_assumption"
+  ],
+  "defect_reasons": {
+    "missing_assumption": "The solver-facing problem neither states that the orbit lies above the planet's surface nor supplies its radius, although the certified base answer requires the entire planetary mass to lie inside the orbit."
+  },
+  "defect_severity": {
+    "missing_assumption": "high"
+  },
+  "counterexamples": [
+    {
+      "claim": "The stated base data uniquely imply L = 2.71678e13 kg·m²/s.",
+      "case": "Under the stated uniform-sphere gravitational model, taking an unspecified planetary radius of 24000 km gives M_enc = M/8 at r = 12000 km, hence L = 9.60528e12 kg·m²/s. An explicit exterior-orbit condition excludes this alternative."
+    }
+  ],
+  "notes": "The authors explicitly assume an above-surface orbit in their metadata, but that condition is absent from the problem presented to the solver. Under that additional premise, the governing equations, units, numerical answers, and stated strata are correct. For payload masses 240, 430, and 580 kg, replacing m by 1440, 1630, and 1780 kg gives the three certified answers at adequate precision. The radius claims correctly use the exterior regime, and their interior reference expression m*r²*sqrt(G*M/q³) is dimensionally and physically correct for a uniform sphere with q expressed in metres. The historical payload and telescope counterweight are disconnected under the explicit force exclusions. I withdraw the pass-1 rendering_not_minimal flag: pass 2 identifies TB52F and T506F as intentional numeral-free controls, not numerical minimal pairs. The actual minimal_pair_with claims preserve 430 kg and make the intended attachment or temporal changes. Numerical entries other than those for T66F5 and T99F3 remain conditional on the missing exterior-orbit premise. equation_consistent and answer_correct are false for the solver-facing item as written; the exterior-orbit calculation itself is correct.",
+  "equation_consistent": false,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "started_at": "2026-12-07T11:49:47+00:00",
+  "completed_at": "2026-12-07T11:50:40+00:00",
+  "minutes_spent": 0.89,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "06c2c18ae0857eddfaf59030d77ada7e16abb8c38b4b96c30bca6e891f0cbe11",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

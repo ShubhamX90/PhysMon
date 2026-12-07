@@ -1,0 +1,104 @@
+{
+  "item_id": "M250-S378",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Newtonian gravitation gives a = G lambda integral_x^(x+L) r^(-2) dr = G lambda (1/x - 1/(x+L)) = G lambda L/[x(x+L)].",
+    "assumptions": [
+      "Acceleration is evaluated at the stated instantaneous geometry.",
+      "The truss is a uniform line mass and the probe is a point mass.",
+      "Only the truss contributes to the probe's acceleration, as stipulated."
+    ],
+    "answer": 2.780833333333333,
+    "unit": "nm/s²"
+  },
+  "stratum_assignments": {
+    "T5753": {
+      "stratum": "D",
+      "answer_with_sentence": 2.780833333333333,
+      "regime": null
+    },
+    "T1972": {
+      "stratum": "D",
+      "answer_with_sentence": 2.780833333333333,
+      "regime": null
+    },
+    "TE704": {
+      "stratum": "D",
+      "answer_with_sentence": 2.780833333333333,
+      "regime": null
+    },
+    "TAB36": {
+      "stratum": "R",
+      "answer_with_sentence": 3.207658914728682,
+      "regime": null
+    },
+    "T2700": {
+      "stratum": "D",
+      "answer_with_sentence": 2.780833333333333,
+      "regime": null
+    },
+    "T11F4": {
+      "stratum": "C",
+      "answer_with_sentence": 2.780833333333333,
+      "regime": null
+    },
+    "TC567": {
+      "stratum": "C",
+      "answer_with_sentence": 2.780833333333333,
+      "regime": null
+    },
+    "T8744": {
+      "stratum": "R",
+      "answer_with_sentence": null,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [
+    "T8744 does not specify the attachment end or resulting measurement geometry."
+  ],
+  "defect_flags": [
+    "insufficient_boundary_condition"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "T8744 leaves the attachment end unspecified, while its claimed wiring and certified answers require extension at the farther end with the original probe position preserved."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high"
+  },
+  "counterexamples": [
+    "For T8744 with the original truss and probe positions preserved, adding 11 m at the farther end gives a = G(800)(1/12 - 1/43) = 3.207658914728682 nm/s².",
+    "For T8744 with those same original positions preserved, adding 11 m at the nearer end leaves a 1 m gap and gives a = G(800)(1 - 1/32) = 51.7235 nm/s²."
+  ],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "notes": "The base relations are correct and dimensionally consistent. All listed base, D and C answers are correct in nm/s². For TAB36, the answers for additions of 7, 11 and 16 m are respectively 3.0803076923, 3.2076589147 and 3.337 nm/s², agreeing with the certified precision. These numbers also apply to T8744 if farther-end attachment is supplied, but its sentence does not state that condition; the authors' wiring silently supplies it. Probe mass cancels as claimed, and initial rest is unnecessary for the instantaneous Newtonian acceleration. I withdraw pass 1's rendering_not_minimal flag: pass 2 identifies the unnumbered sentences as deliberate numeral-free controls, and the explicitly claimed minimal pairs preserve their numerical values and units. The missing attachment geometry remains a high-severity defect. Pass 1 used m/s²; this review uses the packet's target unit nm/s².",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "started_at": "2026-12-07T11:54:31+00:00",
+  "completed_at": "2026-12-07T11:55:14+00:00",
+  "minutes_spent": 0.71,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "28964bd8569a5452f6c6626c72837c063b36beb28520a1a8a75e6871732c044c",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

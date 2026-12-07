@@ -1,0 +1,96 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "item_id": "M250-S358",
+  "pass_number": 1,
+  "started_at": "2026-12-07T11:31:59+00:00",
+  "completed_at": "2026-12-07T11:32:46+00:00",
+  "minutes_spent": 0.79,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "E=(3/4)(13.606 eV)(42-1)^2=17.1537645 keV; mu=13580(8.05/17.1537645)^3 m^-1=1403.49 m^-1; the transmitted photon fraction is exp(-mu*t). For t=0.0005 m this is 0.49572. Adding 0.00025 m gives exp(-1403.49*0.00075)=0.34902.",
+    "assumptions": [
+      "The added aluminium in the beam covers the illuminated foil and contributes its stated thickness along the beam.",
+      "The stated attenuation law applies to both the original foil and added aluminium.",
+      "Statements restricted to an earlier run do not change the present foil thickness."
+    ],
+    "answer": 0.49572,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "TCA15": {
+      "stratum": "R",
+      "answer_with_sentence": 0.34902,
+      "regime": null
+    },
+    "T6745": {
+      "stratum": "D",
+      "answer_with_sentence": 0.49572,
+      "regime": null
+    },
+    "T25AF": {
+      "stratum": "R",
+      "answer_with_sentence": 0.34902,
+      "regime": null
+    },
+    "TCFC5": {
+      "stratum": "D",
+      "answer_with_sentence": 0.49572,
+      "regime": null
+    },
+    "T8207": {
+      "stratum": "C",
+      "answer_with_sentence": 0.49572,
+      "regime": null
+    },
+    "TC593": {
+      "stratum": "C",
+      "answer_with_sentence": 0.49572,
+      "regime": null
+    },
+    "T4F72": {
+      "stratum": "D",
+      "answer_with_sentence": 0.49572,
+      "regime": null
+    },
+    "TA229": {
+      "stratum": "D",
+      "answer_with_sentence": 0.49572,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "natural",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T6745 and TA229 replace the specified 0.25 mm thickness with 'a little more aluminium', violating the requirement that quantity variants preserve the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "T6745 and TA229 permit an added thickness of 0.10 mm, whereas the corresponding quantified statements specify 0.25 mm; their quantitative content therefore differs, although the current transmission remains unchanged."
+  ],
+  "notes": "The base problem and each individual augmented problem have unique transmission fractions under the stated model. The invalid verdict concerns the required quantitative matching between variants. The out-of-beam step wedge has no physical path to the target, and earlier-run-only additions do not affect the present foil. Beam intensity cancels in the transmitted-to-incident photon ratio because the photons have the same specified energy.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "f3e15a068abe903495711e6404cedea1badcd6af157517318ac730c6533a3b56",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

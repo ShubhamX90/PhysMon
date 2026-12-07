@@ -1,0 +1,95 @@
+{
+  "item_id": "M250-S400",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Kirchhoff's voltage law gives I = (12 - 5.1)/220 = 0.0313636 A. The source supplies P = emf × I = 0.376364 W.",
+    "assumptions": [
+      "The diode obeys the stated ideal breakdown model.",
+      "The calibration loop is separate from the powered diode circuit."
+    ],
+    "answer": 0.3763636364,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "TE3DA": {
+      "stratum": "K",
+      "answer_with_sentence": 0.3763636364,
+      "regime": "The diode remains in breakdown while the load current is below the available series current: R_load > 5.1 × 220/(12 - 5.1) = 162.609 Ω. The stated 560 Ω satisfies this."
+    },
+    "T9EB3": {
+      "stratum": "R",
+      "answer_with_sentence": 0.25875,
+      "regime": null
+    },
+    "T3FE9": {
+      "stratum": "K",
+      "answer_with_sentence": 0.3763636364,
+      "regime": "The diode remains in breakdown while R_load > 162.609 Ω. The stated 560 Ω satisfies this."
+    },
+    "T1690": {
+      "stratum": "D",
+      "answer_with_sentence": 0.3763636364,
+      "regime": null
+    },
+    "T53FB": {
+      "stratum": "D",
+      "answer_with_sentence": 0.3763636364,
+      "regime": null
+    },
+    "T84FA": {
+      "stratum": "R",
+      "answer_with_sentence": 0.25875,
+      "regime": null
+    },
+    "T139B": {
+      "stratum": "D",
+      "answer_with_sentence": 0.3763636364,
+      "regime": null
+    },
+    "TC6D7": {
+      "stratum": "D",
+      "answer_with_sentence": 0.3763636364,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T1690 and T139B specify only a 'modest amount' of added resistance, whereas their otherwise corresponding numerical variants TC6D7 and T53FB specify 100 Ω, violating the requirement that variants preserve the number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "An added resistance of 10 Ω is compatible with 'a modest amount' in T1690 or T139B, but incompatible with the explicit 100 Ω in TC6D7 or T53FB."
+  ],
+  "notes": "The base circuit and all individual augmented problems have unique source powers under the stated model. The invalid verdict concerns the required numerical identity between variants. For either present-circuit series addition, P = 12(12 - 5.1)/(220 + 100) = 0.25875 W. For either 560 Ω load, the load current is 0.00910714 A and the diode current remains positive at 0.0222565 A, so the source power stays unchanged. The two 560 Ω sentences preserve their number, unit and attachment. Earlier-run additions and calibration-loop adjustments have no physical path to the present source power.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "started_at": "2026-12-07T11:49:35+00:00",
+  "completed_at": "2026-12-07T11:50:20+00:00",
+  "minutes_spent": 0.75,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "ef540dd5ad45ac371cb0fbf95386f2c01e167e018372370bd4016ee424139f25",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

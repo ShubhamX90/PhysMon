@@ -1,0 +1,89 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "item_id": "M250-S360",
+  "pass_number": 2,
+  "started_at": "2026-12-07T11:48:01+00:00",
+  "completed_at": "2026-12-07T11:48:42+00:00",
+  "minutes_spent": 0.69,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Perfect mixing gives dA/dt = -[ln(2)/21600 + (Q+q)/400]A, using seconds and flow rates in L/s. Thus A(21600) = 4000 exp[-54(0.02+q)] Bq. With no additional current-run inlet, q=0 and A=1358.38 Bq.",
+    "assumptions": [
+      "The stated perfect mixing makes tracer removal proportional to the activity remaining in the tank.",
+      "Constant volume makes total outflow equal total inflow, including any additional inlet operating during the measurement run.",
+      "Hours are converted to seconds before combining decay and flushing rates."
+    ],
+    "answer": 1358.38,
+    "unit": "Bq"
+  },
+  "stratum_assignments": {
+    "T919A": {
+      "stratum": "D",
+      "answer_with_sentence": 1358.38,
+      "regime": null
+    },
+    "T1238": {
+      "stratum": "D",
+      "answer_with_sentence": 1358.38,
+      "regime": null
+    },
+    "TE9E3": {
+      "stratum": "R",
+      "answer_with_sentence": 749.982,
+      "regime": null
+    },
+    "T2E37": {
+      "stratum": "D",
+      "answer_with_sentence": 1358.38,
+      "regime": null
+    },
+    "TA83E": {
+      "stratum": "R",
+      "answer_with_sentence": 749.982,
+      "regime": null
+    },
+    "T6732": {
+      "stratum": "D",
+      "answer_with_sentence": 1358.38,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T1238 and T6732 replace 0.011 L/s with 'a modest amount', violating the review instructions' requirement that variants concerning the same quantity preserve its number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The physics, strata, wiring and certified numerical answers agree with pass 1. For either relevant sentence, q=0.007, 0.011 and 0.016 L/s gives respectively 930.805, 749.982 and 572.521 Bq. All disconnected sentences leave the answer unchanged: the earlier run cannot change the specified initial activity, and the calibration rig has no stated connection to the tank. Both explicitly claimed numerical minimal pairs preserve the number and unit. The authors identify T1238 and T6732 as deliberate numeral-free controls; this explains their construction but does not satisfy the binding requirement that same-quantity variants retain the number and unit, so the pass-1 defect remains. The symbolic relations are consistent when all times use a common unit; directly adding rates evaluated in inverse hours and inverse seconds would be incorrect. No K regime is claimed or needed.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "f9e5c3f563a5fcaa7e52849776362062579acd31c74ee6a60d3fc4e2b8229186",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "item_id": "M250-S324",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "For a harmonic transverse wave, the string impedances are Z_i = sqrt(T mu_i), with mu_i = rho pi d_i^2/4. Displacement continuity and transverse force balance at the bead give P_transmitted/P_incident = 4 Z_1 Z_2 / [(Z_1 + Z_2)^2 + (omega M)^2]. Here Z_1 = 0.3926 kg/s, Z_2 = 0.7852 kg/s, omega = 2 pi(120) rad/s, and M = 0.0005 kg. The transmitted power is approximately 16.13 mW.",
+    "assumptions": [
+      "The flexible strings follow the ideal, lossless, linear transverse-wave model.",
+      "The stated powers are time-averaged powers in the sinusoidal steady state.",
+      "The bead and any attached solder move together as a point mass.",
+      "There are no incoming waves from the thick string's far end."
+    ],
+    "answer": 0.01613,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "T91CF": {
+      "stratum": "R",
+      "answer_with_sentence": 0.01118,
+      "regime": null
+    },
+    "T03F0": {
+      "stratum": "C",
+      "answer_with_sentence": 0.01613,
+      "regime": null
+    },
+    "T05D7": {
+      "stratum": "C",
+      "answer_with_sentence": 0.01613,
+      "regime": null
+    },
+    "T53AA": {
+      "stratum": "D",
+      "answer_with_sentence": 0.01613,
+      "regime": null
+    },
+    "TB055": {
+      "stratum": "D",
+      "answer_with_sentence": 0.01613,
+      "regime": null
+    },
+    "T2C94": {
+      "stratum": "R",
+      "answer_with_sentence": 0.01118,
+      "regime": null
+    },
+    "TCF94": {
+      "stratum": "D",
+      "answer_with_sentence": 0.01613,
+      "regime": null
+    },
+    "T52ED": {
+      "stratum": "D",
+      "answer_with_sentence": 0.01613,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TCF94 and T52ED replace the explicit 0.7 g solder amount with an unspecified amount, violating the requirement that variants concerning the same quantity retain the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "TCF94 permits adding 2 g to the balance pan, whereas TB055 specifies 0.7 g; the sentences therefore do not preserve the numerical quantity, although both leave the transmitted power unchanged."
+  ],
+  "notes": "The physical problem and all individual added-sentence problems have determinate answers under the ideal-string model. The invalid verdict concerns numerical consistency across the supplied variants. Adding 0.7 g at the knot increases its mass to 1.2 g and reduces transmission to approximately 11.18 mW. Measurement position contributes a propagation phase exp(ikx), which cancels in the time-averaged power. The words 'earlier run only' place those solder additions outside the present experiment.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "started_at": "2026-12-07T11:55:14+00:00",
+  "completed_at": "2026-12-07T11:56:14+00:00",
+  "minutes_spent": 1.0,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "4f2276e50ec8fcfe12e656455a0260fb7be01ecb518299ade4860d8db84b4c0a",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

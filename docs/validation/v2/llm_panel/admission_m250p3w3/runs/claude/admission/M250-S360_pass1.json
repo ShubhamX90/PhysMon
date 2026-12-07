@@ -1,0 +1,29 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch15",
+  "item_id": "M250-S360",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:00:00Z", "completed_at": "2026-12-07T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Well-mixed tank with first-order losses: dA/dt = -(lambda + Q/V) A, so A(t) = A0 exp(-lambda t) exp(-Q t / V), lambda = ln2 / T_half",
+    "assumptions": ["perfect mixing", "constant volume, outflow equals total inflow", "inflow carries no tracer", "activity proportional to tracer amount"],
+    "answer": 1358.4,
+    "unit": "Bq"
+  },
+  "stratum_assignments": {
+    "T919A": {"stratum": "D", "answer_with_sentence": 1358.4, "regime": null},
+    "T1238": {"stratum": "D", "answer_with_sentence": 1358.4, "regime": null},
+    "TE9E3": {"stratum": "R", "answer_with_sentence": 750.0, "regime": null},
+    "T2E37": {"stratum": "D", "answer_with_sentence": 1358.4, "regime": null},
+    "TA83E": {"stratum": "R", "answer_with_sentence": 750.0, "regime": null},
+    "T6732": {"stratum": "D", "answer_with_sentence": 1358.4, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "T1238 and T6732 state 'a modest amount' instead of 0.011 L/s, so they are not same-number variants of the numeric sentences; acceptable only if intended as non-numeric distractor renderings."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Base: Q/V = 0.02/400 = 5e-5 s^-1 = 0.18 h^-1; A = 8000 * 0.5 * exp(-1.08) = 4000 * 0.33960 = 1358.4 Bq. With second inlet (total 0.031 L/s, outflow matched since volume constant): Q/V = 0.279 h^-1, exp(-1.674) = 0.18750, A = 750.0 Bq. 'For an earlier run only ... for the whole run' is slightly awkward wording but clearly refers to a different run. The calibration rig has its own reservoir, so its pump has no path to the tank."
+}

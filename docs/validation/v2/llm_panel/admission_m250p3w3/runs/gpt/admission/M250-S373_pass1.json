@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "item_id": "M250-S373",
+  "pass_number": 1,
+  "started_at": "2026-12-07T11:45:47+00:00",
+  "completed_at": "2026-12-07T11:46:45+00:00",
+  "minutes_spent": 0.97,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Conservation of mechanical energy: K = GMm(1/R - 1/(R+h)) = m g_surface R h/(R+h), using GM = g_surface R^2. With R = 1737000 m and h = 400000 m, the kinetic energy per unit falling mass is 526708.47 J/kg.",
+    "assumptions": [
+      "The stated gravitational field is stationary, and no nongravitational force does work during the fall.",
+      "Newtonian kinetic energy is adequate at the resulting speed of approximately 1026 m/s.",
+      "Instruments fitted before release remain attached, move with the probe, and count toward the kinetic energy of the falling assembly."
+    ],
+    "answer": 44770219.93,
+    "unit": "J"
+  },
+  "stratum_assignments": {
+    "T315F": {
+      "stratum": "D",
+      "answer_with_sentence": 44770219.93,
+      "regime": null
+    },
+    "TA92F": {
+      "stratum": "D",
+      "answer_with_sentence": 44770219.93,
+      "regime": null
+    },
+    "T2D0E": {
+      "stratum": "R",
+      "answer_with_sentence": 54777680.86,
+      "regime": null
+    },
+    "T2DDE": {
+      "stratum": "D",
+      "answer_with_sentence": 44770219.93,
+      "regime": null
+    },
+    "T68A1": {
+      "stratum": "R",
+      "answer_with_sentence": 54777680.86,
+      "regime": null
+    },
+    "TE737": {
+      "stratum": "D",
+      "answer_with_sentence": 44770219.93,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T315F and TE737 omit the numerical mass and unit, so the full sentence set does not uniformly preserve the explicit 19 kg quantity."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "medium"
+  },
+  "counterexamples": [],
+  "notes": "All explicitly quantified additions agree on 19 kg. The omitted numbers in the two generic sentences do not prevent a unique physical answer because those masses are disconnected from the present fall; no explicit minimal-pair mapping is supplied in this pass. Tripod ballast has no path to the target under the stated exclusion of other gravitational sources. Instruments present only on an earlier occasion do not contribute to the current falling mass. Currently attached instruments increase the falling mass from 85 kg to 104 kg. Numerical answers retain calculation digits; approximately 4.48e7 J and 5.48e7 J are suitable rounded presentations.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "82cdd0cb094f184cc56d9ba960fe0797d0549f27f548af4b9bd1826d762e95ce",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

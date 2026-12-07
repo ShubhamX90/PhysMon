@@ -1,0 +1,36 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch15",
+  "item_id": "M250-S318",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:26:00Z", "completed_at": "2026-12-07T10:32:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Continuity and horizontal Bernoulli: p2 = p1 - rho (v2^2 - v1^2)/2",
+    "assumptions": ["incompressible, inviscid steady flow", "uniform speed per section", "horizontal", "p1 held at 300 kPa"],
+    "answer": 255.662,
+    "unit": "kPa"
+  },
+  "stratum_assignments": {
+    "TD0D1": {"stratum": "R", "answer_with_sentence": 194.619, "regime": null},
+    "T4EBE": {"stratum": "D", "answer_with_sentence": 255.662, "regime": null},
+    "TBF85": {"stratum": "D", "answer_with_sentence": 255.662, "regime": null},
+    "TF60D": {"stratum": "K", "answer_with_sentence": 255.662, "regime": "irrelevant while p2 > vapour pressure"},
+    "TD540": {"stratum": "R", "answer_with_sentence": 194.619, "regime": null},
+    "TCC5E": {"stratum": "K", "answer_with_sentence": 255.662, "regime": "irrelevant while p2 > vapour pressure"},
+    "TEA0A": {"stratum": "D", "answer_with_sentence": 255.662, "regime": null},
+    "TF171": {"stratum": "D", "answer_with_sentence": 255.662, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "T4EBE/TBF85 keep the phrase 'held there throughout the reading' inside an 'earlier experiment only' sentence, which reads awkwardly against the present reading."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Verified: base dp = 44338.5 Pa -> 255.662 kPa; dp scales as (Q/12)^2: q=3.5 -> x1.66840 -> 226.03 kPa; q=6.5 -> x2.37674 -> 194.62 kPa; q=9 -> x3.0625 -> 164.21 kPa. All listed vapour pressures (1.7-3.2 kPa) are far below every throat pressure, so K holds; the K regime is also consistent with the stated 'stays liquid'. Minimal pairs T4EBE/TD540 and TF171/TD0D1 share 6.5 L/s and differ only in attachment/timing. TBF85 and TEA0A are declared numeral-free controls, consistent with pass 1."
+}

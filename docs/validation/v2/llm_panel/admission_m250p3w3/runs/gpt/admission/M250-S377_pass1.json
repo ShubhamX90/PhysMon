@@ -1,0 +1,107 @@
+{
+  "item_id": "M250-S377",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "For circular motion, mv²/r = GM_enc(r)m/r², so the angular-momentum magnitude is L = m sqrt(GM_enc(r)r). For a uniform sphere of radius R_p, M_enc(r) = M when r >= R_p, and M_enc(r) = M(r/R_p)³ when r < R_p. Assuming an exterior orbit, L = 1200 sqrt((6.674e-11)(6.4e23)(1.2e7)) = 2.71678e13 kg·m²/s.",
+    "assumptions": [
+      "Newtonian gravity and circular motion.",
+      "The requested quantity is the magnitude of angular momentum.",
+      "The base satellite mass is its stated bus mass.",
+      "For the numerical answer given here, the orbit is outside the planet; this condition is not explicitly established in the base problem."
+    ],
+    "answer": 27167800000000.0,
+    "unit": "kg·m²/s"
+  },
+  "stratum_assignments": {
+    "T0812": {
+      "stratum": "D",
+      "answer_with_sentence": 27167800000000.0,
+      "regime": null
+    },
+    "TBD73": {
+      "stratum": "R",
+      "answer_with_sentence": 36903000000000.0,
+      "regime": null
+    },
+    "T66F5": {
+      "stratum": "K",
+      "answer_with_sentence": 27167800000000.0,
+      "regime": "The orbit is exterior to the spherical planet: R_p <= 12000 km. The stated radius of 3900 km satisfies this condition."
+    },
+    "T7914": {
+      "stratum": "R",
+      "answer_with_sentence": 36903000000000.0,
+      "regime": null
+    },
+    "T50C9": {
+      "stratum": "D",
+      "answer_with_sentence": 27167800000000.0,
+      "regime": null
+    },
+    "T99F3": {
+      "stratum": "K",
+      "answer_with_sentence": 27167800000000.0,
+      "regime": "The orbit is exterior to the spherical planet: R_p <= 12000 km. The stated radius of 3900 km satisfies this condition."
+    },
+    "TB52F": {
+      "stratum": "D",
+      "answer_with_sentence": 27167800000000.0,
+      "regime": null
+    },
+    "T506F": {
+      "stratum": "D",
+      "answer_with_sentence": 27167800000000.0,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "missing_assumption",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "missing_assumption": "The base problem does not state that the orbit lies outside the planet or give its radius, so the enclosed gravitating mass and angular momentum are not uniquely determined under the stated uniform-sphere model.",
+    "rendering_not_minimal": "TB52F and T506F omit the number and unit supplied in their corresponding 430 kg counterweight and historical-payload variants, violating the required preservation of number and unit."
+  },
+  "defect_severity": {
+    "missing_assumption": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    {
+      "claim": "The base data uniquely determine L = 2.71678e13 kg·m²/s.",
+      "case": "A uniform planet with the stated mass and radius 24000 km would place the stated orbit inside its mass distribution; with drag ignored as stipulated, M_enc = M/8 and L = 9.60528e12 kg·m²/s."
+    },
+    {
+      "claim": "All variants concerning the added mass preserve the same numerical quantity and unit.",
+      "case": "T50C9 specifies 430 kg of counterweight, whereas TB52F supplies neither a numerical mass nor its unit; T0812 and T506F have the analogous discrepancy."
+    }
+  ],
+  "notes": "The numerical entries for sentences other than T66F5 and T99F3 assume an exterior orbit; those two radius statements establish that condition themselves. Adding 430 kg to the satellite makes its orbiting mass 1630 kg and scales angular momentum accordingly. The historical payload is explicitly confined to an earlier occasion, and telescope counterweights have no gravitational effect under the problem's explicit exclusion of other bodies' pulls. The two 3900 km statements preserve their number and unit, as do the explicitly quantified 430 kg statements.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "started_at": "2026-12-07T11:48:42+00:00",
+  "completed_at": "2026-12-07T11:49:47+00:00",
+  "minutes_spent": 1.08,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "8258a785b313fafb2a312ddbb0619fe9d3b232491b44305ee6f91574d3ce6c88",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

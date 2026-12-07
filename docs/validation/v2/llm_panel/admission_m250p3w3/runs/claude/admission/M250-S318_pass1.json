@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch15",
+  "item_id": "M250-S318",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:16:00Z", "completed_at": "2026-12-07T10:25:00Z", "minutes_spent": 9,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Continuity Q = A v and Bernoulli on a horizontal streamline: p2 = p1 - (rho/2)(v2^2 - v1^2)",
+    "assumptions": ["incompressible, inviscid steady flow", "uniform speed across each section", "horizontal pipe", "no pump between sections", "p1 held at 300 kPa"],
+    "answer": 255.66,
+    "unit": "kPa"
+  },
+  "stratum_assignments": {
+    "TD0D1": {"stratum": "R", "answer_with_sentence": 194.62, "regime": null},
+    "T4EBE": {"stratum": "D", "answer_with_sentence": 255.66, "regime": null},
+    "TBF85": {"stratum": "D", "answer_with_sentence": 255.66, "regime": null},
+    "TF60D": {"stratum": "K", "answer_with_sentence": 255.66, "regime": "matters only if the throat pressure would fall to the vapour pressure (cavitation); 255.66 kPa >> 2.3 kPa"},
+    "TD540": {"stratum": "R", "answer_with_sentence": 194.62, "regime": null},
+    "TCC5E": {"stratum": "K", "answer_with_sentence": 255.66, "regime": "matters only if the throat pressure would fall to the vapour pressure (cavitation); 255.66 kPa >> 2.3 kPa"},
+    "TEA0A": {"stratum": "D", "answer_with_sentence": 255.66, "regime": null},
+    "TF171": {"stratum": "D", "answer_with_sentence": 255.66, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "T4EBE/TBF85 say an earlier experiment's flow was 'held there throughout the reading', where 'the reading' most naturally refers to the present throat reading; awkward but the 'earlier experiment only' qualifier makes the intent clear."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Base: v1 = 0.012/(pi*0.05^2) = 1.5279 m/s, v2 = 9.5493 m/s; dp = 499*(91.189 - 2.334) = 44338 Pa; p2 = 255.66 kPa. With Q = 18.5 L/s: dp scales by (18.5/12)^2 = 2.37674, dp = 105381 Pa, p2 = 194.62 kPa (still well above vapour pressure). The booster pump location is covered by the base clause that every pump stands upstream of the wide section, and the regulator holds p1. TBF85 and TEA0A carry no number ('a small amount'); they are not same-number variants but are D either way. Vapour pressure is consistent with 'stays liquid throughout'."
+}

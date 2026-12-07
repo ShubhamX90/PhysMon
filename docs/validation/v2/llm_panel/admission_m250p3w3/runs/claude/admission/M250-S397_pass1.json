@@ -1,0 +1,29 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch12",
+  "item_id": "M250-S397",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:00:00Z", "completed_at": "2026-12-07T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Kirchhoff's laws / Thevenin equivalent: V_th = E[R2/(R1+R2) - R4/(R3+R4)] = 6(150/250 - 130/250) = 0.48 V; R_th = R1||R2 + R3||R4 = 60 + 62.4 = 122.4 ohm; I_g = V_th/(R_th + R_g) = 0.48/172.4",
+    "assumptions": ["ideal cell with zero internal resistance", "ideal wires", "steady (DC) currents", "ohmic resistors"],
+    "answer": 0.0027842,
+    "unit": "A"
+  },
+  "stratum_assignments": {
+    "T621E": {"stratum": "R", "answer_with_sentence": 0.0023369, "regime": null},
+    "T8B30": {"stratum": "D", "answer_with_sentence": 0.0027842, "regime": null},
+    "T6E2A": {"stratum": "R", "answer_with_sentence": 0.0023369, "regime": null},
+    "TBDBF": {"stratum": "D", "answer_with_sentence": 0.0027842, "regime": null},
+    "TD378": {"stratum": "D", "answer_with_sentence": 0.0027842, "regime": null},
+    "T94EB": {"stratum": "D", "answer_with_sentence": 0.0027842, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["rendering_not_minimal"],
+  "defect_reasons": {"rendering_not_minimal": "T8B30 and TD378 give 'a modest amount of resistance' instead of the 33 ohm stated in the other variants about the same added resistance, so they do not state the same number and unit."},
+  "defect_severity": {"rendering_not_minimal": "low"},
+  "counterexamples": [],
+  "notes": "With 33 ohm added in series with the galvanometer, I_g = 0.48/(122.4+83) = 0.48/205.4 = 2.3369 mA (current flows from the first junction to the second). 'Earlier run only' sentences are temporally disconnected from the present measurement; the resistance box in series with the calibrator belongs to a separate voltmeter-calibration circuit with no electrical path to the bridge. The base text's sentence about the voltmeter/calibrator is a somewhat artificial insertion. Severity of the non-numeric variants is pending the authors' minimal-pair claims."
+}

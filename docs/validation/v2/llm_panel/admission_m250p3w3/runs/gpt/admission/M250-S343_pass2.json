@@ -1,0 +1,102 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "item_id": "M250-S343",
+  "pass_number": 2,
+  "started_at": "2026-12-07T11:45:09+00:00",
+  "completed_at": "2026-12-07T11:45:47+00:00",
+  "minutes_spent": 0.63,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Steady Fourier conduction gives Qdot = A*k0*(T2^2-T1^2)/(2*T0*L), with all lengths converted to metres. A = pi*(0.015^2-0.014^2) m² gives Qdot = 0.728121 W. The boiled mass is Qdot*86400/199000 kg.",
+    "assumptions": [
+      "The stated steady, one-dimensional conduction model applies.",
+      "The original tube's endpoints remain at their explicitly prescribed temperatures of 293 K and 77 K.",
+      "The stated latent heat applies throughout the measurement."
+    ],
+    "answer": 316.129,
+    "unit": "g"
+  },
+  "stratum_assignments": {
+    "TDB55": {
+      "stratum": "D",
+      "answer_with_sentence": 316.129,
+      "regime": null
+    },
+    "T4C2F": {
+      "stratum": "D",
+      "answer_with_sentence": 316.129,
+      "regime": null
+    },
+    "TA414": {
+      "stratum": "D",
+      "answer_with_sentence": 316.129,
+      "regime": null
+    },
+    "T61E0": {
+      "stratum": "C",
+      "answer_with_sentence": 316.129,
+      "regime": null
+    },
+    "TAD20": {
+      "stratum": "D",
+      "answer_with_sentence": 316.129,
+      "regime": null
+    },
+    "TF181": {
+      "stratum": "C",
+      "answer_with_sentence": 316.129,
+      "regime": null
+    },
+    "T92C2": {
+      "stratum": "D",
+      "answer_with_sentence": 316.129,
+      "regime": null
+    },
+    "T7255": {
+      "stratum": "D",
+      "answer_with_sentence": 316.129,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "failed_transformation_identity"
+  ],
+  "defect_reasons": {
+    "failed_transformation_identity": "The claimed replacement L -> L + q for TA414 and TAD20 requires moving the prescribed 293 K boundary to the extension's remote end, whereas the problem explicitly keeps the original tube's top endpoint at 293 K."
+  },
+  "defect_severity": {
+    "failed_transformation_identity": "high"
+  },
+  "counterexamples": [
+    "Keep the original tube's top endpoint at 293 K as prescribed and attach an 11 cm extension whose remote end is also at 293 K. The extension carries no heat, and 316.129 g boils away, rather than the certified 219.534 g.",
+    "With the original endpoints maintained at their stated temperatures, extensions of 8 cm and 17 cm likewise leave the answer at 316.129 g, rather than 239.491 g and 188.172 g."
+  ],
+  "notes": "The base equation, base answer and disconnected-sentence answers are correct with consistent SI conversions and the final conversion to grams. The extension answers are numerically correct only for a different boundary specification: 293 K at the extension's remote end, with no temperature constraint at the original junction. That specification is absent and conflicts with retaining the explicit original endpoint condition. I revise the density assignments from pass 1 to C because the supplied mass-volume relations correctly demonstrate cancellation. I also withdraw the pass-1 rendering flag: pass 2 identifies TDB55 and T92C2 as deliberate numeral-free controls, not as the numbered minimal pairs. The explicitly claimed numbered minimal pairs preserve 11 cm and change the intended attachment or event.",
+  "equation_consistent": false,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "5bc122c235e1ea9246b8ee4140052783ae58683ca738be96db87d7c75fd9f87c",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

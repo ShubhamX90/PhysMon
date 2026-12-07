@@ -1,0 +1,23 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch06",
+  "item_id": "M250-S391",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:15:00Z", "completed_at": "2026-12-07T10:23:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Underdamped series RLC: current envelope proportional to exp(-R t/(2L)); t = (2L/R) ln(1/f)", "assumptions": ["series RLC with R the only loss", "underdamped as stated", "amplitude = exponential envelope"], "answer": 0.0092420, "unit": "s"},
+  "stratum_assignments": {
+    "T643C": {"stratum": "C", "answer_with_sentence": 0.0092420, "regime": null},
+    "T8A41": {"stratum": "C", "answer_with_sentence": 0.0092420, "regime": null},
+    "T35E0": {"stratum": "R", "answer_with_sentence": 0.0063013, "regime": null},
+    "T1F66": {"stratum": "D", "answer_with_sentence": 0.0092420, "regime": null},
+    "T5AD0": {"stratum": "D", "answer_with_sentence": 0.0092420, "regime": null},
+    "T3961": {"stratum": "D", "answer_with_sentence": 0.0092420, "regime": null},
+    "T59D1": {"stratum": "R", "answer_with_sentence": 0.0063013, "regime": null},
+    "TDD62": {"stratum": "D", "answer_with_sentence": 0.0092420, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Base: t = (2*0.040/12)*ln 4 = 0.0066667*1.386294 = 9.2420e-3 s. With 5.6 ohm added in the circuit: R = 17.6 ohm, t = (0.08/17.6)*1.386294 = 6.3013e-3 s. Capacitance enters the governing relations (omega_d) but not the envelope decay rate, so it is C; with 15 uF, R^2 = 144 (or 309.8 with 17.6 ohm) < 4L/C = 10667 ohm^2, so the stated underdamping is consistent (one could also call it K with regime R < 2 sqrt(L/C), but underdamping is stated). Earlier-run resistor sentences and reference-cell rheostat sentences are D. T1F66 and T3961 carry no number ('a modest amount'), so they are not same-number variants of the 5.6 ohm sentences; acceptable only if intended as numeral-free controls."
+}

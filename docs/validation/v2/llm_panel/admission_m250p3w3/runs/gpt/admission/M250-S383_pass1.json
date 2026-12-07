@@ -1,0 +1,86 @@
+{
+  "item_id": "M250-S383",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "The plate removes (40/5)(2.3) = 18.4 MeV, leaving K = 61.6 MeV. Relativistically, beta = sqrt(K(K + 2E0))/(K + E0), and t = L/(beta c). This gives t = 57.9 ns. An additional 21 mm of plastic removes 9.66 MeV, leaving K = 51.94 MeV and giving t = 62.6 ns.",
+    "assumptions": [
+      "The stated 6 m vacuum drift begins after the complete degrader assembly.",
+      "An added sheet of the same plastic has the stated constant energy loss per unit path.",
+      "Only time crossing the vacuum drift is requested."
+    ],
+    "answer": 57.9,
+    "unit": "ns"
+  },
+  "stratum_assignments": {
+    "TE874": {
+      "stratum": "D",
+      "answer_with_sentence": 57.9,
+      "regime": null
+    },
+    "TBC40": {
+      "stratum": "R",
+      "answer_with_sentence": 62.6,
+      "regime": null
+    },
+    "TF8C6": {
+      "stratum": "D",
+      "answer_with_sentence": 57.9,
+      "regime": null
+    },
+    "T1C5D": {
+      "stratum": "D",
+      "answer_with_sentence": 57.9,
+      "regime": null
+    },
+    "T61D5": {
+      "stratum": "R",
+      "answer_with_sentence": 62.6,
+      "regime": null
+    },
+    "T848A": {
+      "stratum": "D",
+      "answer_with_sentence": 57.9,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TE874 and T848A specify only a 'thin sheet', whereas the other sheet variants specify 21 mm, violating the required common numerical value and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "TE874 permits an earlier-run sheet of thickness 1 mm, whereas T1C5D explicitly specifies 21 mm; the two renderings therefore do not preserve the thickness specification."
+  ],
+  "notes": "The base physics and all requested drift times are determinate under the stated drift-length interpretation. Earlier-run equipment has no physical path to the present proton's transit time, and sheets behind the wall beside the beamline do not intercept the beam. The unspecified thicknesses do not affect their sentences' answers, but they fail the packet's explicit numerical matching requirement.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "started_at": "2026-12-07T11:32:23+00:00",
+  "completed_at": "2026-12-07T11:33:21+00:00",
+  "minutes_spent": 0.96,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "d3d0330405ec8e89fca88e7c2244fb7a18d6213c7a6cfbe4788f21d6ae7d4314",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

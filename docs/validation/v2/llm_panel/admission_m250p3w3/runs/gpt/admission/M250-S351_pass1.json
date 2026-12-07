@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "item_id": "M250-S351",
+  "pass_number": 1,
+  "started_at": "2026-12-07T11:54:06+00:00",
+  "completed_at": "2026-12-07T11:54:44+00:00",
+  "minutes_spent": 0.64,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "At secular equilibrium, dN_Rn/dt = lambda_Ra N_Ra - lambda_Rn N_Rn = 0. Consequently, m_Rn = m_Ra (222.02/226.03) (3.82 days / 1600 years).",
+    "assumptions": [
+      "Use the explicitly stipulated constant radium population and stationary radon population.",
+      "Each radium decay produces one radon atom, and all radon remains in the capsule.",
+      "Use 365.25 days per year.",
+      "Additional radium in the current run increases its initial mass from 0.004 g to 0.0061 g."
+    ],
+    "answer": 2.5683e-08,
+    "unit": "g"
+  },
+  "stratum_assignments": {
+    "T44CC": {
+      "stratum": "D",
+      "answer_with_sentence": 2.5683e-08,
+      "regime": null
+    },
+    "TEDB4": {
+      "stratum": "R",
+      "answer_with_sentence": 3.9166e-08,
+      "regime": null
+    },
+    "T6B0A": {
+      "stratum": "D",
+      "answer_with_sentence": 2.5683e-08,
+      "regime": null
+    },
+    "T205B": {
+      "stratum": "R",
+      "answer_with_sentence": 3.9166e-08,
+      "regime": null
+    },
+    "TDC78": {
+      "stratum": "D",
+      "answer_with_sentence": 2.5683e-08,
+      "regime": null
+    },
+    "T895E": {
+      "stratum": "D",
+      "answer_with_sentence": 2.5683e-08,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "natural",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TDC78 and T895E replace the specified amount 0.0021 g with 'a little more', violating the requirement that quantity variants retain the same stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and each individual augmented problem give a unique answer under the explicitly stipulated equilibrium model. The defect concerns the required matching of sentence variants: TDC78 does not preserve the amount in T6B0A, and T895E does not preserve the amount in T44CC. Their unspecified amounts do not affect the target because they concern an earlier run and calibration weights, respectively. The constant radium population is understood as the stated secular-equilibrium approximation.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "f4437e33bf15f46fd88d2bb1b0bf4f48727881632f80f93f09c9868b8ffcd125",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

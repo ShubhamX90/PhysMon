@@ -1,0 +1,96 @@
+{
+  "item_id": "M250-S371",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Newtonian gravity gives F = GMm/d² and driving torque τ = 2Fℓ = 4.80528e-10 N·m. Circular-wire torsion gives J = πrf⁴/2, κ = GsJ/L = 1.96350e-7 N·m/rad, and equilibrium twist θ = τ/κ. Adding identical fibre in series replaces L by L + q.",
+    "assumptions": [
+      "The numerical answer denotes equilibrium twist relative to the fibre's untwisted orientation.",
+      "Identifying that twist with the angle through which the beam turns requires an initially untwisted suspension, which the problem does not state.",
+      "The added fibre has the same radius and shear modulus and introduces no pre-twist.",
+      "The stated force geometry and small-deflection approximation apply."
+    ],
+    "answer": 2.44731,
+    "unit": "mrad"
+  },
+  "stratum_assignments": {
+    "TB2AB": {
+      "stratum": "D",
+      "answer_with_sentence": 2.44731,
+      "regime": null
+    },
+    "TCFCD": {
+      "stratum": "D",
+      "answer_with_sentence": 2.44731,
+      "regime": null
+    },
+    "TCEE7": {
+      "stratum": "R",
+      "answer_with_sentence": 3.76886,
+      "regime": null
+    },
+    "T3AC6": {
+      "stratum": "D",
+      "answer_with_sentence": 2.44731,
+      "regime": null
+    },
+    "T8487": {
+      "stratum": "D",
+      "answer_with_sentence": 2.44731,
+      "regime": null
+    },
+    "T1E53": {
+      "stratum": "R",
+      "answer_with_sentence": 3.76886,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "other"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "The equilibrium twist is determined, but the angle through which the beam turns depends on its unspecified initial twist.",
+    "other": "The authors incorrectly assert that rotation measured from the fixed end is the same at every point along the fibre; under nonzero torque it varies linearly along a uniform fibre."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "other": "high"
+  },
+  "counterexamples": [
+    "An initially untwisted beam turns through 2.44731 mrad to equilibrium, whereas a beam initially held at 1 mrad and released turns through 1.44731 mrad to the same equilibrium.",
+    "For the original uniform fibre, rotation at distance z from its fixed upper end is θ(z) = τz/(GsJ): it is zero at the upper end, 1.22365 mrad halfway down, and 2.44731 mrad at the beam."
+  ],
+  "notes": "All certified numerical values are correct as equilibrium twists in mrad: added lengths of 14, 27 and 38 cm give 3.13256, 3.76886 and 4.30726 mrad respectively. The disconnected variants preserve 2.44731 mrad. The governing equations, dimensions and displayed precision are correct; answer_correct refers to these equilibrium-twist calculations, conditional on the missing initial reference. The authors' assertion of equal rotation along the fibre is false; the twist per unit length is uniform. I withdraw pass 1's rendering_not_minimal flag because pass 2 explicitly identifies TB2AB and T8487 as intentional numeral-free controls, rather than numerical minimal pairs. The two explicitly claimed minimal pairs preserve 27 cm and change the physical attachment as intended. The missing initial condition identified in pass 1 remains unresolved.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "started_at": "2026-12-07T11:40:24+00:00",
+  "completed_at": "2026-12-07T11:41:07+00:00",
+  "minutes_spent": 0.72,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "364243afd006586d23b28f349a72de4c5c5330264119d0717317646f25d0032a",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

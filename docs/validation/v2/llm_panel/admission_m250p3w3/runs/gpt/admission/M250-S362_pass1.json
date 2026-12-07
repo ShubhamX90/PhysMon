@@ -1,0 +1,96 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "item_id": "M250-S362",
+  "pass_number": 1,
+  "started_at": "2026-12-07T11:42:21+00:00",
+  "completed_at": "2026-12-07T11:43:08+00:00",
+  "minutes_spent": 0.78,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For a harmonic-oscillator energy eigenstate, equal mean kinetic and potential energies give (1/2)m*omega^2*<x^2> = (1/2)(n+1/2)*hbar*omega. Thus x_rms = sqrt((n+1/2)*hbar/(m*omega)). With m = 6.635358e-26 kg, n = 2 and omega = 2*pi*1.2e6 s^-1, x_rms = 2.2956e-8 m.",
+    "assumptions": [
+      "Displacement is measured relative to the current trap centre.",
+      "The requested RMS is the quantum expectation sqrt(<x^2>) in the stated vibrational eigenstate.",
+      "For sentences changing the trap frequency before measurement, preparation in level 2 refers to the changed trap, as specified in the problem."
+    ],
+    "answer": 2.2956e-08,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T8B3A": {
+      "stratum": "D",
+      "answer_with_sentence": 2.2956e-08,
+      "regime": null
+    },
+    "TA927": {
+      "stratum": "R",
+      "answer_with_sentence": 1.8244e-08,
+      "regime": null
+    },
+    "T2A68": {
+      "stratum": "C",
+      "answer_with_sentence": 2.2956e-08,
+      "regime": null
+    },
+    "TEC6A": {
+      "stratum": "D",
+      "answer_with_sentence": 2.2956e-08,
+      "regime": null
+    },
+    "T7AC6": {
+      "stratum": "D",
+      "answer_with_sentence": 2.2956e-08,
+      "regime": null
+    },
+    "T6610": {
+      "stratum": "R",
+      "answer_with_sentence": 1.8244e-08,
+      "regime": null
+    },
+    "TC1B1": {
+      "stratum": "D",
+      "answer_with_sentence": 2.2956e-08,
+      "regime": null
+    },
+    "T656A": {
+      "stratum": "C",
+      "answer_with_sentence": 2.2956e-08,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The frequency-change variants do not consistently preserve the stipulated number and unit: T8B3A and TC1B1 specify only a 'small amount', whereas the quantitative variants specify 0.7 MHz."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "T8B3A permits an earlier frequency increase of 0.1 MHz, whereas T7AC6 specifies 0.7 MHz; they therefore differ in quantitative content as well as wording."
+  ],
+  "notes": "The base physics and each individually augmented problem have unique RMS answers. Raising the current trap frequency gives 1.9 MHz and reduces the RMS by sqrt(1.2/1.9). An earlier experiment's frequency has no effect on the explicitly prepared current eigenstate. The analyzer centre frequency changes its readout setting without changing the trap. Recording duration cancels from the stationary-state position statistics: the time-dependent phase disappears from the probability density, so no long-duration regime is required. The qualitative frequency sentences can match each other qualitatively, but they do not state the common numerical value and unit required for the frequency variants. No explicit pair mapping is supplied in this pass. Numerical answers retain calculation digits; approximately 23 nm and 18 nm reflect the input precision.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "00c10eabaadca8953dc7113fa10cb8af16058ad58582bc1a95fb9e5e03b7b79e",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

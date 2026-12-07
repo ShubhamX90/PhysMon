@@ -1,0 +1,95 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "item_id": "M250-S376",
+  "pass_number": 1,
+  "started_at": "2026-12-07T11:45:24+00:00",
+  "completed_at": "2026-12-07T11:46:19+00:00",
+  "minutes_spent": 0.92,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "At release, r = R + L and v_release = 2πr/T. Spherical symmetry gives GM = gR², and circular force balance gives v_circular = sqrt(gR²/r). Therefore the requested excess is 2πr/T - sqrt(gR²/r). Using R = 6371000 m, L = 40000000 m and T = 86148 s gives v_release = 3382.06 m/s and v_circular = 2930.32 m/s.",
+    "assumptions": [
+      "Use Newtonian gravity and circular-orbit force balance.",
+      "Evaluate the payload's speed immediately upon release.",
+      "The cable rotates rigidly with the planet, and other bodies exert no gravitational force, as stated.",
+      "The stated 40000 km is the current cable length; an extension made on an earlier occasion only does not change this release configuration."
+    ],
+    "answer": 451.74,
+    "unit": "m/s"
+  },
+  "stratum_assignments": {
+    "T251C": {
+      "stratum": "R",
+      "answer_with_sentence": 771.11,
+      "regime": null
+    },
+    "T555E": {
+      "stratum": "D",
+      "answer_with_sentence": 451.74,
+      "regime": null
+    },
+    "T8176": {
+      "stratum": "D",
+      "answer_with_sentence": 451.74,
+      "regime": null
+    },
+    "T6369": {
+      "stratum": "C",
+      "answer_with_sentence": 451.74,
+      "regime": null
+    },
+    "TBFE1": {
+      "stratum": "D",
+      "answer_with_sentence": 451.74,
+      "regime": null
+    },
+    "T7D73": {
+      "stratum": "C",
+      "answer_with_sentence": 451.74,
+      "regime": null
+    },
+    "T6FF5": {
+      "stratum": "D",
+      "answer_with_sentence": 451.74,
+      "regime": null
+    },
+    "T17DD": {
+      "stratum": "R",
+      "answer_with_sentence": 771.11,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T8176 and T6FF5 omit the number and unit 3100 km present in the corresponding extension variants, so these sentences do not preserve the required common numerical quantity."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and each added problem are solvable. The invalid verdict concerns the stipulated numerical matching of variants. Both current cable extensions increase the orbital radius to 49471000 m, giving release speed 3608.16 m/s and circular speed 2837.05 m/s. The earlier-occasion statements describe historical configurations, leaving the stated current length unchanged. Payload mass cancels from circular force balance; 'weighed at 250 kg' is read as an ordinary mass measurement. The fibre-optic line has no physical connection to either speed.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "5608b25f9b101913d0ee3316de15da42b0dc891b07e5857fcd30b9b3e91c1d34",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

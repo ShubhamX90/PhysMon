@@ -1,0 +1,95 @@
+{
+  "item_id": "M250-S399",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "R(T)=L(8.7 Ω/m)[1+0.0004 K^-1(T−293 K)]; P=V²/R. At 900 K, the original coil has R=64.87416 Ω. Extending it to 8.8 m gives R=95.148768 Ω and P=555.9715 W.",
+    "assumptions": [
+      "The stated temperature coefficient is referenced to 293 K.",
+      "The stated uniform operating temperature applies to the entire coil, including any added series wire."
+    ],
+    "answer": 815.4248,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "T6E9D": {
+      "stratum": "K",
+      "answer_with_sentence": 815.4248,
+      "regime": "The operating temperature, 900 K, is below the melting temperature of 1650 K."
+    },
+    "T4063": {
+      "stratum": "D",
+      "answer_with_sentence": 815.4248,
+      "regime": null
+    },
+    "T43C1": {
+      "stratum": "D",
+      "answer_with_sentence": 815.4248,
+      "regime": null
+    },
+    "T8FF7": {
+      "stratum": "D",
+      "answer_with_sentence": 815.4248,
+      "regime": null
+    },
+    "T2525": {
+      "stratum": "D",
+      "answer_with_sentence": 815.4248,
+      "regime": null
+    },
+    "T08E6": {
+      "stratum": "K",
+      "answer_with_sentence": 815.4248,
+      "regime": "The operating temperature, 900 K, is below the melting temperature of 1650 K."
+    },
+    "T95AF": {
+      "stratum": "R",
+      "answer_with_sentence": 555.9715,
+      "regime": null
+    },
+    "TCF6F": {
+      "stratum": "R",
+      "answer_with_sentence": 555.9715,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T8FF7 and T43C1 omit the numerical length and unit given as 2.8 m in their corresponding variants T4063 and T2525, violating the required same-number, same-unit construction."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "T8FF7 permits an earlier extension of 1 m, whereas T4063 specifies 2.8 m; similarly, T43C1 permits a 1 m cable addition whereas T2525 specifies 2.8 m."
+  ],
+  "notes": "The electrical problem is well-posed and its physical answers are unaffected by the rendering defect. Earlier-run extensions do not change the present configuration, and the pyrometer display cable has no stated coupling to the supply or maintained coil temperature. Both melting-point variants state 1650 K, and every explicitly quantified added length is 2.8 m.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "started_at": "2026-12-07T11:33:12+00:00",
+  "completed_at": "2026-12-07T11:33:54+00:00",
+  "minutes_spent": 0.69,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "0793672447641279545c83eb554f0fa8c4f40ee5840c471807c827b01a3311b2",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

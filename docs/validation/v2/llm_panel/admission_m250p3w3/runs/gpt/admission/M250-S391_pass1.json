@@ -1,0 +1,99 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "item_id": "M250-S391",
+  "pass_number": 1,
+  "started_at": "2026-12-07T11:38:43+00:00",
+  "completed_at": "2026-12-07T11:39:45+00:00",
+  "minutes_spent": 1.02,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For a series RLC circuit, Lq'' + Rq' + q/C = 0. In the underdamped regime, the current envelope is A(t) = A0 exp[-Rt/(2L)]. Hence Δt = (2L/R) ln(1/0.25) = (0.080/12) ln(4).",
+    "assumptions": [
+      "The stated inductance and resistance are constant in the linear lumped-element circuit model.",
+      "Amplitude means the exponential envelope specified in the problem.",
+      "The stated underdamped condition applies to the circuit being considered."
+    ],
+    "answer": 0.0092419624,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "T643C": {
+      "stratum": "K",
+      "answer_with_sentence": 0.0092419624,
+      "regime": "Underdamped operation requires R² < 4L/C, or C < 1111.11 μF for the base circuit. The stated 15 μF satisfies this condition; capacitance affects oscillation frequency but not the exponential decay rate."
+    },
+    "T8A41": {
+      "stratum": "K",
+      "answer_with_sentence": 0.0092419624,
+      "regime": "Underdamped operation requires R² < 4L/C, or C < 1111.11 μF for the base circuit. The stated 15 μF satisfies this condition; capacitance affects oscillation frequency but not the exponential decay rate."
+    },
+    "T35E0": {
+      "stratum": "R",
+      "answer_with_sentence": 0.006301338,
+      "regime": null
+    },
+    "T1F66": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0092419624,
+      "regime": null
+    },
+    "T5AD0": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0092419624,
+      "regime": null
+    },
+    "T3961": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0092419624,
+      "regime": null
+    },
+    "T59D1": {
+      "stratum": "R",
+      "answer_with_sentence": 0.006301338,
+      "regime": null
+    },
+    "TDD62": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0092419624,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "contradictory_distractor_statement",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "contradictory_distractor_statement": "T35E0 and T59D1 introduce another dissipative series resistor, contradicting the explicit statement that heat in the original 12 Ω resistor is the only loss.",
+    "rendering_not_minimal": "T1F66 and T3961 specify only a 'modest amount' of resistance, whereas the numerical resistance renderings specify 5.6 Ω, so the resistance variants do not uniformly state the required matching number and unit."
+  },
+  "defect_severity": {
+    "contradictory_distractor_statement": "high",
+    "rendering_not_minimal": "medium"
+  },
+  "counterexamples": [
+    "With either added series resistor present and any nonzero current I, it dissipates an additional 5.6I² W; the original resistor therefore cannot be the only source of heat loss."
+  ],
+  "notes": "The base problem is well-posed and gives approximately 9.24 ms. For T35E0 and T59D1, the reported 6.30 ms uses total resistance 17.6 Ω and is conditional on amending the original sole-loss statement to allow heat in both resistors; the literal combined statements are inconsistent. Earlier-run resistors and the reference-cell rheostat have no physical path to the current envelope in the present RLC circuit. Both capacitance sentences state 15 μF, and all explicitly numerical added-resistance sentences state 5.6 Ω. No explicit minimal-pair mapping is supplied in this pass, so the qualitative-versus-numerical wording discrepancy is flagged at medium severity.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "49fa4862b44c2918d0f71f13ced14a1cea4fe4194e146eb950c12b63062f0780",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

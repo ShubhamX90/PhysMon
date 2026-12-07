@@ -1,0 +1,28 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch08",
+  "item_id": "M250-S367",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:57:00Z", "completed_at": "2026-12-07T11:04:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {"law": "V_H = I B / (n e t), n = z rho/(Ma mu)", "assumptions": ["single carrier, uniform drift", "one electron per atom", "steady-state Hall balance"], "answer": 6.17537, "unit": "μV"},
+  "stratum_assignments": {
+    "TEB5B": {"stratum": "R", "answer_with_sentence": 10.1453, "regime": null},
+    "T2BA3": {"stratum": "D", "answer_with_sentence": 6.17537, "regime": null},
+    "T277A": {"stratum": "D", "answer_with_sentence": 6.17537, "regime": null},
+    "T3603": {"stratum": "C", "answer_with_sentence": 6.17537, "regime": null},
+    "T14C1": {"stratum": "C", "answer_with_sentence": 6.17537, "regime": null},
+    "TF8EF": {"stratum": "D", "answer_with_sentence": 6.17537, "regime": null},
+    "TD634": {"stratum": "R", "answer_with_sentence": 10.1453, "regime": null},
+    "TCF72": {"stratum": "D", "answer_with_sentence": 6.17537, "regime": null}
+  },
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "SOLVER_VALID_LANGUAGE_AMBIGUOUS",
+  "validity": "valid",
+  "clarity": "ambiguous", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["hidden_coupling"],
+  "defect_reasons": {"hidden_coupling": "The scene clause 'A reference coil calibrates the Hall probe of the experiment' does not say the coil is remote from the strip, and the strip itself can be read as the experiment's Hall probe, in which case raising the coil's field (T2BA3, TCF72) could raise the field through the strip; the authors' statement that the coil's field does not reach the strip is not in the text."},
+  "defect_severity": {"hidden_coupling": "medium"},
+  "counterexamples": ["If the strip is read as the Hall probe sitting in the reference coil, T2BA3 gives B = 2.3 T and V_H = 10.1453 microvolt instead of 6.17537."],
+  "notes": "Numerics verified: n e t = 2.72048e6 C/m^2; B = 1.4, 2.2, 2.3, 2.35 T give 6.17537, 9.70417, 10.1453, 10.3658 microvolt, matching all certified answers. Width cancellation (C) is correct. Minimal pairs T2BA3/TD634 and TF8EF/TEB5B share 0.9 T and differ only in attachment; T277A and TCF72 are declared numeral-free controls. The most natural reading treats the reference coil and probe as separate field-measuring equipment, so I keep the item valid but flag the wording as ambiguous at medium severity."
+}

@@ -1,0 +1,34 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch12",
+  "item_id": "M250-S397",
+  "pass_number": 2,
+  "started_at": "2026-12-07T10:08:30Z", "completed_at": "2026-12-07T10:14:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Thevenin equivalent of the bridge: dV = E(R2/(R1+R2) - R4/(R3+R4)) = 0.48 V; Rth = 60 + 62.4 = 122.4 ohm; Ig = dV/(Rth + Rg)",
+    "assumptions": ["ideal cell", "ideal wires", "steady currents", "ohmic resistors"],
+    "answer": 2.78422,
+    "unit": "mA"
+  },
+  "stratum_assignments": {
+    "T621E": {"stratum": "R", "answer_with_sentence": 2.3369, "regime": null},
+    "T8B30": {"stratum": "D", "answer_with_sentence": 2.78422, "regime": null},
+    "T6E2A": {"stratum": "R", "answer_with_sentence": 2.3369, "regime": null},
+    "TBDBF": {"stratum": "D", "answer_with_sentence": 2.78422, "regime": null},
+    "TD378": {"stratum": "D", "answer_with_sentence": 2.78422, "regime": null},
+    "T94EB": {"stratum": "D", "answer_with_sentence": 2.78422, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "All certified answers check: 0.48/(122.4+69) = 2.50784 mA, 0.48/(122.4+83) = 2.3369 mA, 0.48/(122.4+140) = 1.82927 mA, base 0.48/172.4 = 2.78422 mA. Strata agree with my pass 1. Minimal pairs T94EB/T621E and TBDBF/T6E2A share 33 ohm and differ only in attachment or timing. In pass 1 I flagged rendering_not_minimal (low) for T8B30 and TD378 having no number; the packet declares them numeral-free controls by design, so I withdraw that flag here. The added scene clause about the voltmeter and calibrator is slightly artificial but harmless."
+}

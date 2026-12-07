@@ -1,0 +1,29 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch15",
+  "item_id": "M250-S356",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:49:00Z", "completed_at": "2026-12-07T10:56:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Energy bookkeeping: m = (P t / E_f) * m_atom",
+    "assumptions": ["constant power over the run", "all reactor heat from U-235 fission at 3.204e-11 J per fission", "1 day = 86400 s", "only fissioned mass counted"],
+    "answer": 1.05245e-3,
+    "unit": "kg"
+  },
+  "stratum_assignments": {
+    "T0E5F": {"stratum": "R", "answer_with_sentence": 1.41028e-3, "regime": null},
+    "T44D1": {"stratum": "R", "answer_with_sentence": 1.41028e-3, "regime": null},
+    "T2368": {"stratum": "D", "answer_with_sentence": 1.05245e-3, "regime": null},
+    "TB04F": {"stratum": "D", "answer_with_sentence": 1.05245e-3, "regime": null},
+    "TEFED": {"stratum": "D", "answer_with_sentence": 1.05245e-3, "regime": null},
+    "T5F1E": {"stratum": "D", "answer_with_sentence": 1.05245e-3, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "E = 500e3 W * 172800 s = 8.64e10 J; N = 8.64e10/3.204e-11 = 2.69663e21 fissions; m_atom = 235.04*1.6605e-27 = 3.90284e-25 kg; m = 1.05245e-3 kg (1.052 g). With the booster (670 kW, whose heat also comes from U-235 fission by the 'all of the heat of the reactor' clause): m = 1.34 * 1.05245e-3 = 1.41028e-3 kg. The test loop is electrically heated and separate, so D. T2368 and TEFED carry no number ('a modest amount'); not same-number variants but D regardless. Slight wording point: the base speaks of the assembly's power while the question asks about the reactor; with a single assembly these coincide."
+}

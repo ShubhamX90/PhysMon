@@ -1,0 +1,23 @@
+{
+  "reviewer_id": "claude-opus-5-5:m250p3w3_admission:batch03",
+  "item_id": "M250-S336",
+  "pass_number": 1,
+  "started_at": "2026-12-07T10:30:00Z", "completed_at": "2026-12-07T10:40:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Force per unit length between long parallel currents f = mu0*I1*I2/(2*pi*d), attractive for parallel currents; net = mu0*I/(2*pi)*(I_R/d_R - I_L/d_L)", "assumptions": ["infinitely long wire approximation (stated: wires much longer than separations)", "vacuum, no other fields", "steady currents, same direction"], "answer": 2.1666e-4, "unit": "N/m"},
+  "stratum_assignments": {
+    "T370C": {"stratum": "D", "answer_with_sentence": 2.1666e-4, "regime": null},
+    "T431B": {"stratum": "D", "answer_with_sentence": 2.1666e-4, "regime": null},
+    "TB335": {"stratum": "K", "answer_with_sentence": 2.1666e-4, "regime": "Long-wire regime L >> d (here L = 4.7 m vs d = 0.03-0.04 m, L/d > 100); only outside it would the finite length change the force per unit length appreciably."},
+    "TB432": {"stratum": "K", "answer_with_sentence": 2.1666e-4, "regime": "Long-wire regime L >> d; 4.7 m is inside it."},
+    "T60D1": {"stratum": "R", "answer_with_sentence": 4.3665e-4, "regime": null},
+    "TBE71": {"stratum": "R", "answer_with_sentence": 4.3665e-4, "regime": null},
+    "T92DA": {"stratum": "D", "answer_with_sentence": 2.1666e-4, "regime": null},
+    "T8536": {"stratum": "D", "answer_with_sentence": 2.1666e-4, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "mu0/(2*pi) = 1.2566e-6/6.283185 = 1.99994e-7. Right pair: 2e-7*10*15/0.04 = 7.500e-4 N/m towards right; left pair: 2e-7*10*8/0.03 = 5.333e-4 N/m towards left; net +2.1667e-4 (x0.99997 = 2.1666e-4) N/m. With I_R = 19.4 A: 9.700e-4 - 5.333e-4 = 4.3667e-4 (4.3665e-4 with the given mu0). For the 4.7 m length sentences: the exact average force per unit length on finite coaxially aligned parallel wires is f_inf*(sqrt(L^2+d^2)-d)/L ~ f_inf*(1 - d/L), giving roughly 0.6-0.9% reductions in the two pair forces and about 1.4% in the net (about 2.137e-4). Because the problem explicitly adopts the long-wire model ('much longer than their separations'), I treat the length as K inside that stated regime, but note that the finite-length correction is not negligible at 4 significant figures. TB335 and TB432 differ only in wording ('is found to be' vs 'is'). T431B/T8536 carry no number."
+}

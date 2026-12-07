@@ -1,0 +1,113 @@
+{
+  "item_id": "M250-S350",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Fourier conduction gives P = 6ka^2(To-Tm)/d = 33.6 W. The melted mass is P t/Lf = 33.6 × 21600/334000 = 2.172934132 kg. An additional q hours of closure gives m = 0.362155689(6+q) kg.",
+    "assumptions": [
+      "Use the explicitly stipulated flat-wall areas and steady temperature gradient.",
+      "All incoming heat melts ice, which remains throughout the closed interval.",
+      "The duration used in the energy balance is the entire actual closure duration."
+    ],
+    "answer": 2.172934132,
+    "unit": "kg"
+  },
+  "stratum_assignments": {
+    "TF7D9": {
+      "stratum": "K",
+      "answer_with_sentence": 2.172934132,
+      "regime": "Initial ice mass exceeds 2.172934132 kg; all listed masses satisfy this."
+    },
+    "T5DFA": {
+      "stratum": "R",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "TD6CC": {
+      "stratum": "R",
+      "answer_with_sentence": 3.042107784,
+      "regime": null
+    },
+    "T79B4": {
+      "stratum": "R",
+      "answer_with_sentence": 3.042107784,
+      "regime": null
+    },
+    "T92A8": {
+      "stratum": "D",
+      "answer_with_sentence": 2.172934132,
+      "regime": null
+    },
+    "T5649": {
+      "stratum": "K",
+      "answer_with_sentence": 2.172934132,
+      "regime": "Initial ice mass exceeds 2.172934132 kg; all listed masses satisfy this."
+    },
+    "T8499": {
+      "stratum": "D",
+      "answer_with_sentence": 2.172934132,
+      "regime": null
+    },
+    "T472A": {
+      "stratum": "R",
+      "answer_with_sentence": 3.042107784,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [
+    "Whether the further logger recording interval occurs within the original six hours or extends the interval before the cooler is opened."
+  ],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "hidden_coupling"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "T5DFA and TD6CC do not establish when the further recording interval begins relative to the six-hour closure, so the whole closure duration is ambiguous.",
+    "hidden_coupling": "The authors' unconditional D claims overlook the temporal coupling introduced by 'Before the box is opened' and 'a further', which permits the logger interval to delay opening and increase melting."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "hidden_coupling": "high"
+  },
+  "counterexamples": [
+    {
+      "sentence_id": "TD6CC",
+      "description": "Recording for 3.6 h followed by a further 2.4 h before opening gives a six-hour closure and 2.172934132 kg melted; recording throughout the initial six hours followed by a further 2.4 h before opening gives an 8.4-hour closure and 3.042107784 kg melted."
+    },
+    {
+      "sentence_id": "T5DFA",
+      "description": "If the further short recording interval delays opening by one minute, 2.178970060 kg melts; a ten-minute delay gives 2.233293413 kg."
+    }
+  ],
+  "notes": "My pass-1 assessment is unchanged. The logger R assignments and TD6CC numerical answer are conditional on the reading that the further recording extends closure; under the authors' intended within-six-hours reading, both logger sentences are D. The scene-clause note states that intention but does not remove the ambiguity from the rendered sentences. The base relations are dimensionally correct with inputs converted to SI. The explicit cooler extensions correctly give 2.71617, 3.04211 and 3.80263 kg for additions of 1.5, 2.4 and 4.5 h. Both K claims, their listed masses, and their strict mi < q regimes are correct. Both earlier-occasion sentences are disconnected under the stated initial conditions. The claimed minimal pairs preserve the numerical values and units while changing the attachment or occasion; the numeral-free twins correctly replace the duration with 'short time'. All certified numerical values are adequately rounded, but the logger answers are not uniquely established by the rendered wording.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m250p3w3_admission",
+  "started_at": "2026-12-07T11:42:08+00:00",
+  "completed_at": "2026-12-07T11:42:48+00:00",
+  "minutes_spent": 0.66,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "21114f4bdcaa88f4ddcbc5dd30d8b1bd35a7236884b3fc1c2bea81a5b142eb26",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}
