@@ -226,7 +226,7 @@ def s401_pipe_rolls_down_ramp() -> Structure:
          Assumption("A-ramp", "The ramp is straight and rough enough to prevent slipping; the pipe starts from rest at the top, its axis horizontal and at right "
                               "angles to the slope; rolling resistance and air resistance are neglected.", "boundary_condition", ("s",))),
         _spec("A thin-walled hollow cylinder, a pipe whose whole mass lies at its radius, is released from rest at the top of a straight ramp "
-              "that is {s} m long as built, before any extension, measured along its slope, and makes an angle of {theta} degrees with the horizontal. "
+              "that makes an angle of {theta} degrees with the horizontal. At the start of the run, the ramp is {s} m long, measured along its slope. "
               "The pipe is uniform, lies on the ramp with its axis horizontal and at right angles to the slope, and rolls without slipping, because "
               "the ramp is rough enough to prevent slipping. Rolling resistance and air resistance are ignored. Take g = {g} m/s².",
               "How long does the pipe take to reach the foot of the ramp?", "time the pipe takes to reach the foot of the ramp", "s",
@@ -245,7 +245,7 @@ def s401_pipe_rolls_down_ramp() -> Structure:
 def s402_flywheel_cord_pull() -> Structure:
     return Structure(
         "S402", "Angular speed of a rim flywheel after a cord wound on it is pulled", "mechanics", "rim_flywheel_constant_tangential_pull_spin_up_speed",
-        (_in("M", "mass", "kg", "mass of the bare rim of the flywheel", 3.2, (1.0, 10.0)),
+        (_in("M", "mass", "kg", "mass of the rim of the flywheel, with nothing else fixed to it", 3.2, (1.0, 10.0)),
          _in("R", "length", "cm", "radius of the rim", 25.0, (10.0, 60.0)),
          _in("F", "force", "N", "force with which the cord is pulled", 18.0, (5.0, 60.0)),
          _in("t", "time", "s", "time for which the cord is pulled", 2.5, (1.0, 8.0)),
@@ -257,7 +257,7 @@ def s402_flywheel_cord_pull() -> Structure:
          Assumption("A-pull", "The cord is light, wound on the rim without slipping and pulled at a tangent to the rim with a constant force, so the torque is F R "
                               "throughout the pull; the flywheel starts from rest and turns on a frictionless axle with no air resistance.",
                     "boundary_condition", ("F", "t"))),
-        _spec("A flywheel is a bare thin rim, of mass {M} kg and radius {R} cm, joined to its hub by spokes of negligible mass. The rim is uniform "
+        _spec("A flywheel is a thin rim, of mass {M} kg and radius {R} cm, joined to its hub by spokes of negligible mass; at the start of the run nothing else is fixed to the flywheel. The rim is uniform "
               "and thin enough that all of its mass lies at its radius. The flywheel turns on a fixed horizontal axle through its hub without friction "
               "and starts from rest. A light cord wound round the rim does not slip on it, and is pulled with a constant force of {F} N, directed "
               "along the cord at a tangent to the rim, for {t} s, the cord being long enough to stay on the rim throughout. Air resistance is ignored.",
@@ -288,8 +288,8 @@ def s403_hinged_bar_tip_speed() -> Structure:
                     "modelling", ("L",)),
          Assumption("A-swing", "The bar is released from rest in the horizontal position and swings in a vertical plane about a fixed frictionless horizontal pivot at one end; "
                                "air resistance is neglected.", "boundary_condition", ("L",))),
-        _spec("A uniform thin bar that is {L} m long as made, before any extension, is hinged at one end to a fixed horizontal pivot, about which "
-              "it turns without friction. The bar is rigid, and thin enough to be treated as a thin rod. It is held horizontal and released from rest, "
+        _spec("A uniform thin bar is hinged at one end to a fixed horizontal pivot, about which "
+              "it turns without friction. At the start of the run, the bar is {L} m long. The bar is rigid, and thin enough to be treated as a thin rod. It is held horizontal and released from rest, "
               "and it swings down in a vertical plane. Air resistance is ignored. Take g = {g} m/s².",
               "What is the speed of the free end of the bar as the bar passes through the vertical?",
               "speed of the free end of the bar as the bar passes through the vertical", "m/s",
@@ -326,7 +326,7 @@ def s404_gyroscope_precession_period() -> Structure:
                                     "relative to the axle; the weight of the wheel is the only torque about the pivot, and the angular momentum of the wheel along its "
                                     "axle changes only in direction.", "boundary_condition", ("n", "r"))),
         _spec("A gyroscope wheel is a thin hoop of mass {m} kg and radius {R} cm, with spokes and a hub of negligible mass. It is fixed at the outer "
-              "end of a light straight axle, which is {r} cm long from a fixed pivot to the wheel as made, before any extension. The inner end of the "
+              "end of a light straight axle. At the start of the run, the axle is {r} cm long from a fixed pivot to the wheel. The inner end of the "
               "axle rests on the pivot, which holds it without friction and lets it turn in any direction. The wheel turns about its axle at {n} rpm relative "
               "to the axle. The axle stays horizontal while it turns steadily about the vertical line through the pivot, and the weight of the wheel is the "
               "only torque about the pivot. Air resistance is ignored. Take g = {g} m/s².",
@@ -361,8 +361,8 @@ def s405_maxwell_wheel_descent() -> Structure:
                                  "fixed at the stated value, the axle stays horizontal, the wheel starts from rest and air resistance is neglected.",
                     "boundary_condition", ("ra", "s"))),
         _spec("A Maxwell wheel is a uniform solid disc of radius {Rw} cm fixed to a thin horizontal axle of radius {ra} mm, whose own mass and moment of "
-              "inertia are negligible. Two light inextensible strings, each {s} m long as made, before any extension, are fixed at their upper ends to a "
-              "horizontal bar and wound entirely onto the axle, one on each side of the disc. The wheel is released from rest with the strings fully "
+              "inertia are negligible. Two light inextensible strings are fixed at their upper ends to a "
+              "horizontal bar and wound entirely onto the axle, one on each side of the disc. At the start of the run, each string is {s} m long. The wheel is released from rest with the strings fully "
               "wound and descends as they unwind without slipping, with the strings hanging vertically and the axle staying horizontal. The thickness "
               "of the wound string is ignored, so the radius of the axle stays constant, and air resistance is ignored. Take g = {g} m/s².",
               "How long does the wheel take to descend until the strings are fully unwound?", "time the wheel takes to descend until the strings are fully unwound", "s",
@@ -396,7 +396,7 @@ def s406_struck_bar_pivot_impulse() -> Structure:
          Assumption("A-blow", "The bar hangs at rest from a smooth horizontal pivot at its upper end and is struck horizontally, in its vertical plane, below the pivot "
                               "(at less than two thirds of its length); the blow is so short that the bar does not move and the impulse of the weight is negligible, "
                               "and the pivot exerts an impulse along the line of the blow.", "boundary_condition", ("J", "y"))),
-        _spec("A uniform thin bar that is {L} m long as made, before any extension, and has a mass of {lam} kg for each metre of its length, hangs "
+        _spec("A uniform thin bar has a mass of {lam} kg for each metre of its length and, at the start of the run, is {L} m long. It hangs "
               "at rest from a smooth horizontal pivot at its upper end. A hammer strikes it horizontally, in the vertical plane of the bar, at a "
               "point {y} m below the pivot and delivers an impulse of {J} N·s to it. The bar is rigid and thin. The blow is so short that the bar "
               "does not move while it lasts and the impulse of its weight is negligible, and the pivot exerts an impulse on the bar along the line of "
@@ -419,7 +419,7 @@ def s407_stool_dumbbells_pulled_in() -> Structure:
     return Structure(
         "S407", "Rate of turning of a stool after a student pulls two dumbbells in", "mechanics", "free_stool_two_dumbbells_pulled_in_angular_momentum_conservation",
         (_in("I0", "moment_of_inertia", "kg*m^2", "moment of inertia of the student and the stool together", 2.0, (0.5, 6.0)),
-         _in("m", "mass", "kg", "mass of the bare bar of each dumbbell", 2.5, (0.5, 8.0)),
+         _in("m", "mass", "kg", "mass of each dumbbell with no plates on it", 2.5, (0.5, 8.0)),
          _in("r1", "length", "cm", "distance of each dumbbell from the axis with the arms outstretched", 65.0, (30.0, 90.0)),
          _in("r2", "length", "cm", "distance of each dumbbell from the axis when pulled in", 20.0, (5.0, 40.0)),
          _in("n1", "angular_frequency", "rpm", "rate of turning of the stool with the arms outstretched", 12.0, (4.0, 40.0)),
@@ -433,7 +433,8 @@ def s407_stool_dumbbells_pulled_in() -> Structure:
                               "the student, the stool and the dumbbells is conserved.", "boundary_condition", ("r1", "r2", "n1"))),
         _spec("A student sits on a stool that turns freely about a vertical axis through its centre, with negligible friction. The student and the "
               "stool together have a moment of inertia of {I0} kg·m² about this axis, and this value is the same whether the arms are stretched out or "
-              "pulled in. The student holds a bare dumbbell bar, of mass {m} kg, in each hand with the arms outstretched, so that each dumbbell is "
+              "pulled in. At the start of the run, each dumbbell has no plates on it and a mass of {m} kg. The student holds one in each hand with the arms "
+              "outstretched, so that each dumbbell is "
               "{r1} cm from the axis, and the stool is set turning at {n1} rpm. The student then pulls both dumbbells in to {r2} cm from the axis. Each dumbbell "
               "is small compared with its distance from the axis, so it is treated as a point mass, and no external torque acts about the axis.",
               "At what rate does the stool turn after the dumbbells are pulled in?", "rate of turning of the stool after the dumbbells are pulled in", "rpm",
@@ -468,7 +469,7 @@ def s408_hinged_rod_ball_release() -> Structure:
          Assumption("A-release", "The rod is held horizontal and released from rest, so at the instant of release its angular speed is zero; the pivot is fixed and frictionless and "
                                  "air resistance is neglected.",
                     "boundary_condition", ("L",))),
-        _spec("A thin uniform rod, with a mass of {lam} kg for each metre of its length, is {L} m long as made, before any extension, and is hinged at "
+        _spec("A thin uniform rod has a mass of {lam} kg for each metre of its length and, at the start of the run, is {L} m long. It is hinged at "
               "one end to a fixed horizontal pivot about which it turns without friction. A small ball of mass {mb} kg is fixed at the other end of the rod, "
               "and is treated as a point mass at that end. The rod is rigid. It is held horizontal and released from rest. Air resistance is ignored. "
               "Take g = {g} m/s².",
@@ -505,8 +506,8 @@ def s409_top_slow_precession() -> Structure:
          Assumption("A-steady", "The top precesses steadily about the vertical through the pivot with the stem at a constant angle to the vertical and a constant component n of the "
                                 "angular velocity along the stem; of the two steady precession rates that satisfy m g r = I3 n Omega - I1 Omega squared cos(theta), "
                                 "the slower is taken.", "boundary_condition", ("n", "theta"))),
-        _spec("A top is a thin uniform disc of radius {a} cm, fixed at right angles to a light straight stem at the upper end of the stem. The stem is "
-              "{r} cm long from its lower end to the centre of the disc as made, before any extension. The lower end of the stem rests on a fixed point "
+        _spec("A top is a thin uniform disc of radius {a} cm, fixed at right angles to a light straight stem at the upper end of the stem. At the start of the run, the stem is "
+              "{r} cm long from its lower end to the centre of the disc. The lower end of the stem rests on a fixed point "
               "pivot without friction, about which the top can turn in any direction. The top precesses steadily about the vertical line through the pivot with "
               "the stem at a constant angle of {theta} degrees to the upward vertical, and the component of the angular velocity of the disc along the stem "
               "is {n} rpm. Of the two steady precession rates that are possible for these conditions, the slower one occurs. Air resistance is ignored. "
@@ -544,7 +545,7 @@ def s410_cylinder_dragged_up_by_bucket() -> Structure:
         _spec("A uniform solid cylinder of mass {M} kg lies on a straight incline that makes an angle of {theta} degrees with the horizontal, with its axis "
               "horizontal. A light inextensible cord is fixed to the axle of the cylinder by a light yoke, runs up the incline parallel to it, passes "
               "over a light pulley that turns without friction at the top of the incline and carries a bucket that hangs freely from its other end. "
-              "The bucket's own mass is {mb} kg. The system is released from rest and the bucket moves down, so the cylinder rolls up the incline without slipping, "
+              "At the start of the run, the bucket is empty and its own mass is {mb} kg. The system is released from rest and the bucket moves down, so the cylinder rolls up the incline without slipping, "
               "because the incline is rough enough to prevent slipping. Rolling resistance and air resistance are ignored. Take g = {g} m/s².",
               "What is the tension in the cord while the cylinder rolls up the incline?", "tension in the cord while the cylinder rolls up the incline", "N",
               "A separate rope B on another machine carries a tension of {v} {u}, but it is unrelated to this cord.",

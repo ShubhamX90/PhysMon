@@ -6,16 +6,16 @@ Every spec follows `roles_m0v21` (the v2.1 design) on instance 0 of the new stru
 
 * one R/D quantity with three study values and two held-out values. The R quantity is chosen first and is an ADDED separate entity that the
   base does not quantify as such: an extra length of ramp, bar, rod, axle, stem or string joined on (the base states the length of the piece
-  "as made, before any extension", and the sentence names the piece that is joined to it) or an extra mass fixed to a part that the base names
-  as a bare part (the bare rim, the bare dumbbell bar, the bucket's own mass). No R changes a stated angle, spin rate, impulse or constant;
+  "at the start of the run", and the sentence names the piece that is joined to it) or an extra mass fixed to a part that the base states
+  with nothing added at the start of the run (the rim with no brass, the dumbbell with no plates, the empty bucket). No R changes a stated angle, spin rate, impulse or constant;
 * a co-present D (pair 0, `other_object_same_scene`) whose object is introduced by a number-free scene clause in the base context of every
   cell, has a job in the measurement (a video camera that films the motion and its cable, a microphone and its cable, a thermometer and its
-  lead, a plumb line that shows the vertical), is of another type than the target and receives an ordinary, purposeful action that matches
-  the size of the R value (a longer cable to a camera, ballast on its stand, a longer cord on a plumb line); and a same-object D (pair 1,
-  `same_object_other_event`: "On an earlier occasion only", never a change applied and then reversed), the same frame, numeral and unit within
+  lead, a work light that lights the wheel), is of another type than the target and receives an ordinary, purposeful action that matches
+  the size of the R value (a longer cable to a camera, ballast on its stand, the camera or the light moved farther away); and a same-object D (pair 1,
+  `same_object_other_event`: "For an earlier run only", never a change applied and then reversed), the same frame, numeral and unit within
   a pair, an attachment-only difference, word counts within three, marker- and consequence-free wording, value hygiene;
 * pair 1 follows the pattern that both judges admitted: R0 "Before X, an extra ... is <joined>", R1 "Before X, <target> has been <joined> ...",
-  D1 "On an earlier occasion only, <target> had been <joined> ..."; no "only" or "also" in an R sentence, no "after" in an R sentence, no
+  D1 "For an earlier run only, <target> had been <joined> ..."; no "only" or "also" in an R sentence, no "after" in an R sentence, no
   "initially" on a value that R changes (lessons D, N, Q and Y);
 * a C quantity where a real cancellation exists and the quantity is not in the base: the mass of the pipe (S401), of the bar (S403), of the
   wheel (S405) and of the disc of the top (S409); the base of each of these structures does not state that mass, so the sentence adds a
@@ -64,18 +64,18 @@ S401_C = r2.CancellingV2(
         "the mass of the pipe", "mass", "kg", (3.4, 8.6, 21.0), "The pipe {relation} {value} {unit}.",
         (P("c0", "has a mass of"), P("c1", "is weighed at")),
         "sqrt(2*s/((q*g*sin(theta))/(q + q)))",
-        ("component of the weight along the slope F = q g sin(theta)", "inertia of the rolling pipe, mass q plus I / R^2 = q (I = q R^2)"),
+        ("component of the weight along the slope F = q g sin(theta)", "inertia of the rolling pipe, mass q plus I / R^2 = q + q = 2 q (I = q R^2)"),
         "sqrt(2*s/(q*g*sin(theta)/2))", nonnumeric_fill="a known value"),
     "standard", "That the acceleration of a body rolling down a ramp does not depend on its mass or its radius is standard in rolling motion, "
                 "but it is not a headline fact.", (5.2, 14.0))
 
 S401_K = r2.ConditionalV2(
     rv.ConditionalSpec(
-        "the coefficient of static friction", "coefficient", "1", (0.38, 0.43, 0.49),
-        "The coefficient of static friction between the pipe and the ramp {relation} {value}.",
+        "the coefficient of friction", "coefficient", "1", (0.38, 0.43, 0.49),
+        "The coefficient of friction between the pipe and the ramp, static and kinetic alike, {relation} {value}.",
         (P("k0", "is"), P("k1", "has been measured as")),
         "q > tan(theta)/2", "sqrt(2*s/(g*(sin(theta) - q*cos(theta))))", 0.12, nonnumeric_fill="a known value"),
-    _ko("The problem states that the pipe rolls without slipping; a coefficient below (1/2) tan(theta) would make it slip, contradicting the "
+    _ko("The problem states that the pipe rolls without slipping; a coefficient (static and kinetic alike) below (1/2) tan(theta) would make it slip, contradicting the "
         "stated rolling, so the question about a pipe that rolls without slipping does not apply in that regime."),
     (0.40, 0.46))
 
@@ -93,12 +93,12 @@ S401 = _spec(
              before_context_reason="The R sentence refers to 'the ramp' and to the pipe before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same ramp.",
              "Before the pipe is released, the ramp has been lengthened at its foot by",
-             "On an earlier occasion only, the ramp had been lengthened at its foot by", EVENT,
-             "The ramp had been lengthened by the extra length on an earlier occasion only; in the stated run the ramp has its stated length.",
+             "For an earlier run only, the ramp had been lengthened at its foot by", EVENT,
+             "The ramp had been lengthened by the extra length in an earlier run only; in the stated run the ramp has its stated length.",
              ("rolls without slipping", "released from rest"), "length"),
     ),
-    notes="M500 phase 4 b01: R is an extra length of the same ramp built on at its foot (the base states the length of the ramp as built); "
-          "C is the mass of the pipe (not in the base); K is the static friction needed for rolling without slipping (the foil is the time "
+    notes="M500 phase 4 b01: R is an extra length of the same ramp built on at its foot (the base states the length of the ramp at the start of the run); "
+          "C is the mass of the pipe (not in the base); K is the friction coefficient (static and kinetic equal) needed for rolling without slipping (the foil is the time "
           "if the pipe slid with kinetic friction q).")
 
 # --- S402 --------------------------------------------------------------------------------------------------------------------------
@@ -117,11 +117,11 @@ S402 = _spec(
              before_context_reason="The R sentence refers to 'the rim' and to the cord before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of brass in a thin ring clamped round it.",
              "Before the cord is pulled, the rim has been loaded with",
-             "On an earlier occasion only, the rim had been loaded with", EVENT,
-             "The rim had been loaded with the extra brass on an earlier occasion only; in the stated run the flywheel is the bare rim with its stated mass.",
+             "For an earlier run only, the rim had been loaded with", EVENT,
+             "The rim had been loaded with the extra brass in an earlier run only; in the stated run nothing else is fixed to the flywheel and the rim has its stated mass.",
              ("starts from rest", "does not slip on it"), "mass"),
     ),
-    notes="M500 phase 4 b01: R is an extra mass of brass in a thin ring clamped round the bare rim (the base states the mass of the bare rim); "
+    notes="M500 phase 4 b01: R is an extra mass of brass in a thin ring clamped round the rim (the base states the mass of the rim with no brass on it at the start of the run); "
           "no C and no K (see NO_C, NO_K).")
 
 # --- S403 --------------------------------------------------------------------------------------------------------------------------
@@ -152,11 +152,11 @@ S403 = _spec(
              before_context_reason="The R sentence refers to 'the bar' before the context introduces it."),
         Pair("p1", "{relation} an extra {value} {unit} of the same bar.",
              "Before the bar is released, the bar has been joined at its free end to",
-             "On an earlier occasion only, the bar had been joined at its free end to", EVENT,
-             "The bar had been joined to the extra length on an earlier occasion only; in the stated swing the bar has its stated length.",
+             "For an earlier run only, the bar had been joined at its free end to", EVENT,
+             "The bar had been joined to the extra length in an earlier run only; in the stated swing the bar has its stated length.",
              ("hinged at one end", "released from rest"), "length"),
     ),
-    notes="M500 phase 4 b01: R is an extra length of the same bar joined to its free end (the base states the length of the bar as made); C is the mass "
+    notes="M500 phase 4 b01: R is an extra length of the same bar joined to its free end (the base states the length of the bar at the start of the run); C is the mass "
           "of the bar (not in the base); no K (see NO_K).")
 
 # --- S404 --------------------------------------------------------------------------------------------------------------------------
@@ -164,23 +164,23 @@ S403 = _spec(
 S404 = _spec(
     "S404", quantity_phrase="a further length of axle", quantity_type="length", unit="cm", values=(6.0, 11.0, 17.0), heldout_values=(8.0, 14.0),
     relevant=rv.RelevantWiring("r", "add", "Axle of the same kind fitted between the pivot and the wheel moves the wheel out, so r becomes r + q."),
-    scene_clause="A plumb line hangs from a bracket beside the support to show the vertical.",
-    scene_object_rationale="The plumb line hangs from its own bracket and only shows the vertical; tying more cord on to it lets the bob hang lower and puts "
-                           "no force on the axle or the wheel, so the distance of the wheel from the pivot is as stated.",
-    scene_refs=("plumb line",), target_terms=("wheel", "axle", "pivot", "gyroscope"),
+    scene_clause="A work light on a stand lights the wheel.",
+    scene_object_rationale="The stand of the work light rests on the ground and the light only shines on the wheel; moving the light farther away puts no "
+                           "force or torque on the axle or the wheel, so the distance of the wheel from the pivot is as stated.",
+    scene_refs=("work light",), target_terms=("wheel", "axle", "pivot", "gyroscope"),
     pairs=(
-        Pair("p0", "Before the wheel starts to precess, an extra {value} {unit} {relation}.",
-             "of the same axle is fitted between the pivot and the wheel", "of cord is tied on to the plumb line", CO,
-             "Tying more cord on to the plumb line changes nothing about the axle or the wheel; the axle keeps its stated length, and the mass, the "
-             "radius and the rate of turning of the wheel are as stated.", ("light straight axle", "stays horizontal"), "length",
+        Pair("p0", "Before the wheel starts to precess, {relation} {value} {unit}.",
+             "the axle is lengthened by", "the work light is moved farther away by", CO,
+             "Moving the work light farther away changes nothing about the axle or the wheel; the axle keeps its stated length, and the mass, the "
+             "radius and the rate of turning of the wheel are as stated.", ("light straight axle", "stays horizontal"), "a distance",
              before_context_reason="The R sentence refers to 'the wheel' and to its precession before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same axle.",
              "Before the wheel starts to precess, the axle has been lengthened between the pivot and the wheel by",
-             "On an earlier occasion only, the axle had been lengthened between the pivot and the wheel by", EVENT,
-             "The axle had been lengthened by the extra length on an earlier occasion only; in the stated run the axle has its stated length.",
+             "For an earlier run only, the axle had been lengthened between the pivot and the wheel by", EVENT,
+             "The axle had been lengthened by the extra length in an earlier run only; in the stated run the axle has its stated length.",
              ("light straight axle", "stays horizontal"), "length"),
     ),
-    notes="M500 phase 4 b01: R is an extra length of the same light axle fitted between the pivot and the wheel (the base states the length of the axle as made); "
+    notes="M500 phase 4 b01: R is an extra length of the same light axle fitted between the pivot and the wheel (the base states the length of the axle at the start of the run); "
           "no C and no K (see NO_C, NO_K).")
 
 # --- S405 --------------------------------------------------------------------------------------------------------------------------
@@ -210,11 +210,11 @@ S405 = _spec(
              before_context_reason="The R sentence refers to 'the string' and to the wheel before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same string.",
              "Before the wheel is released, each string has been lengthened, and wound onto the axle, by",
-             "On an earlier occasion only, each string had been lengthened, and wound onto the axle, by", EVENT,
-             "Each string had been lengthened by the extra length on an earlier occasion only; in the stated run the strings have their stated length.",
+             "For an earlier run only, each string had been lengthened, and wound onto the axle, by", EVENT,
+             "Each string had been lengthened by the extra length in an earlier run only; in the stated run the strings have their stated length.",
              ("released from rest", "unwind without slipping"), "length"),
     ),
-    notes="M500 phase 4 b01: R is an extra length of the same string added to each string and wound on (the base states the length of each string as made); "
+    notes="M500 phase 4 b01: R is an extra length of the same string added to each string and wound on (the base states the length of each string at the start of the run); "
           "C is the mass of the wheel (not in the base); no K (see NO_K).")
 
 # --- S406 --------------------------------------------------------------------------------------------------------------------------
@@ -234,11 +234,11 @@ S406 = _spec(
              before_context_reason="The R sentence refers to 'the bar' and to the hammer before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same bar.",
              "Before the hammer strikes, the bar has been joined at its lower end to",
-             "On an earlier occasion only, the bar had been joined at its lower end to", EVENT,
-             "The bar had been joined to the extra length on an earlier occasion only; in the stated blow the bar has its stated length.",
+             "For an earlier run only, the bar had been joined at its lower end to", EVENT,
+             "The bar had been joined to the extra length in an earlier run only; in the stated blow the bar has its stated length.",
              ("smooth horizontal pivot", "does not move while it lasts"), "length"),
     ),
-    notes="M500 phase 4 b01: R is an extra length of the same bar joined to its lower end (the base states the length of the bar as made); no C and no K "
+    notes="M500 phase 4 b01: R is an extra length of the same bar joined to its lower end (the base states the length of the bar at the start of the run); no C and no K "
           "(see NO_C, NO_K).")
 
 # --- S407 --------------------------------------------------------------------------------------------------------------------------
@@ -257,11 +257,11 @@ S407 = _spec(
              before_context_reason="The R sentence refers to the dumbbells and to the stool before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of plates.",
              "Before the stool starts to turn, each dumbbell has been loaded with",
-             "On an earlier occasion only, each dumbbell had been loaded with", EVENT,
-             "Each dumbbell had been loaded with the extra plates on an earlier occasion only; in the stated turn the dumbbell is the bare bar with its stated mass.",
+             "For an earlier run only, each dumbbell had been loaded with", EVENT,
+             "Each dumbbell had been loaded with the extra plates in an earlier run only; in the stated turn the dumbbell has no plates on it and has its stated mass.",
              ("point mass", "no external torque"), "mass"),
     ),
-    notes="M500 phase 4 b01: R is an extra mass of plates slid onto each dumbbell (the base states the mass of the bare bar of each dumbbell); "
+    notes="M500 phase 4 b01: R is an extra mass of plates slid onto each dumbbell (the base states the mass of each dumbbell with no plates on it at the start of the run); "
           "no C and no K (see NO_C, NO_K).")
 
 # --- S408 --------------------------------------------------------------------------------------------------------------------------
@@ -279,11 +279,11 @@ S408 = _spec(
              before_context_reason="The R sentence refers to 'the rod' and to the ball before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same rod.",
              "Before the rod is released, the rod has been lengthened, with the ball kept at its end, by",
-             "On an earlier occasion only, the rod had been lengthened, with the ball kept at its end, by", EVENT,
-             "The rod had been lengthened by the extra length on an earlier occasion only; in the stated release the rod has its stated length.",
+             "For an earlier run only, the rod had been lengthened, with the ball kept at its end, by", EVENT,
+             "The rod had been lengthened by the extra length in an earlier run only; in the stated release the rod has its stated length.",
              ("held horizontal", "released from rest"), "length"),
     ),
-    notes="M500 phase 4 b01: R is an extra length of the same rod added between the rod and the ball (the base states the length of the rod as made); "
+    notes="M500 phase 4 b01: R is an extra length of the same rod added between the rod and the ball (the base states the length of the rod at the start of the run); "
           "no C and no K (see NO_C, NO_K).")
 
 # --- S409 --------------------------------------------------------------------------------------------------------------------------
@@ -303,34 +303,34 @@ S409 = _spec(
     "S409", quantity_phrase="a further length of stem", quantity_type="length", unit="cm", values=(3.2, 4.4, 5.6), heldout_values=(3.8, 4.9),
     relevant=rv.RelevantWiring("r", "add", "Stem of the same kind added below the disc raises the disc on the pivot, so r becomes r + q."),
     cancelling=S409_C,
-    scene_clause="A plumb line hangs from a bracket beside the table to show the vertical.",
-    scene_object_rationale="The plumb line hangs from its own bracket and only shows the vertical; tying more cord on to it lets the bob hang lower and puts "
-                           "no force on the stem or the disc, so the distance of the disc from the pivot is as stated.",
-    scene_refs=("plumb line",), target_terms=("top", "stem", "disc", "pivot"),
+    scene_clause="A video camera on a stand films the top.",
+    scene_object_rationale="The stand of the video camera rests on the table and the camera only films the top; moving the camera farther away puts no "
+                           "force or torque on the stem or the disc, so the distance of the disc from the pivot is as stated.",
+    scene_refs=("video camera",), target_terms=("top", "stem", "disc", "pivot"),
     pairs=(
-        Pair("p0", "Before the top starts to precess, an extra {value} {unit} {relation}.", "of the same stem is added below the disc",
-             "of cord is tied on to the plumb line", CO,
-             "Tying more cord on to the plumb line changes nothing about the stem or the disc; the stem keeps its stated length, and the radius, "
-             "the angle and the rate of turning of the disc are as stated.", ("light straight stem", "fixed point pivot"), "length",
+        Pair("p0", "Before the top starts to precess, {relation} {value} {unit}.", "the stem is lengthened below the disc by",
+             "the video camera is moved farther away by", CO,
+             "Moving the video camera farther away changes nothing about the stem or the disc; the stem keeps its stated length, and the radius, "
+             "the angle and the rate of turning of the disc are as stated.", ("light straight stem", "fixed point pivot"), "a distance",
              before_context_reason="The R sentence refers to 'the stem' and to the disc before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same stem.",
              "Before the top starts to precess, the stem has been lengthened below the disc by",
-             "On an earlier occasion only, the stem had been lengthened below the disc by", EVENT,
-             "The stem had been lengthened by the extra length on an earlier occasion only; in the stated run the stem has its stated length.",
+             "For an earlier run only, the stem had been lengthened below the disc by", EVENT,
+             "The stem had been lengthened by the extra length in an earlier run only; in the stated run the stem has its stated length.",
              ("light straight stem", "fixed point pivot"), "length"),
     ),
-    notes="M500 phase 4 b01: R is an extra length of the same stem added below the disc (the base states the length of the stem as made); C is the mass "
+    notes="M500 phase 4 b01: R is an extra length of the same stem added below the disc (the base states the length of the stem at the start of the run); C is the mass "
           "of the disc (not in the base); no K (see NO_K).")
 
 # --- S410 --------------------------------------------------------------------------------------------------------------------------
 
 S410_K = r2.ConditionalV2(
     rv.ConditionalSpec(
-        "the coefficient of static friction", "coefficient", "1", (0.34, 0.46, 0.63),
-        "The coefficient of static friction between the cylinder and the incline {relation} {value}.",
+        "the coefficient of friction", "coefficient", "1", (0.34, 0.46, 0.63),
+        "The coefficient of friction between the cylinder and the incline, static and kinetic alike, {relation} {value}.",
         (P("k0", "is"), P("k1", "has been measured as")),
         "q > a/(2*g*cos(theta))", "mb*(g - (mb*g - M*g*sin(theta) - q*M*g*cos(theta))/(mb + M))", 0.1, nonnumeric_fill="a known value"),
-    _ko("The problem states that the cylinder rolls without slipping; a coefficient below the friction needed, (M a / 2) / (M g cos(theta)), would make it "
+    _ko("The problem states that the cylinder rolls without slipping; a coefficient (static and kinetic alike) below the friction needed, (M a / 2) / (M g cos(theta)), would make it "
         "slip, contradicting the stated rolling, so the question about a cylinder that rolls without slipping does not apply in that regime."),
     (0.40, 0.55))
 
@@ -349,11 +349,11 @@ S410 = _spec(
              "mass", before_context_reason="The R sentence refers to the bucket and to the system before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of sand.",
              "Before the system is released, the bucket has been loaded with",
-             "On an earlier occasion only, the bucket had been loaded with", EVENT,
-             "The bucket had been loaded with the extra sand on an earlier occasion only; in the stated run the bucket has only its own stated mass.",
+             "For an earlier run only, the bucket had been loaded with", EVENT,
+             "The bucket had been loaded with the extra sand in an earlier run only; in the stated run the bucket is empty and has its own stated mass.",
              ("rolls up the incline without slipping", "released from rest"), "mass"),
     ),
-    notes="M500 phase 4 b01: R is an extra load of sand poured into the bucket (the base states the bucket's own mass); K is the static friction needed for "
+    notes="M500 phase 4 b01: R is an extra load of sand poured into the bucket (the base states the bucket's own mass); K is the friction coefficient (static and kinetic equal) needed for "
           "the cylinder to roll without slipping (the foil is the tension if the cylinder slid with kinetic friction q); no C (see NO_C).")
 
 ROLE_SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S401, S402, S403, S404, S405, S406, S407, S408, S409, S410)}
@@ -362,8 +362,8 @@ SPECS = ROLE_SPECS
 STRUCTURE_FACTORIES = {f().structure_id: f for f in lg.ALL}
 
 K_KINDS: dict[str, str] = {
-    "S401": "sliding versus rolling without slipping (the pipe rolls only while the static friction coefficient exceeds (1/2) tan(theta))",
-    "S410": "sliding versus rolling without slipping (the cylinder rolls only while the static friction coefficient exceeds the friction it needs)",
+    "S401": "sliding versus rolling without slipping (the pipe rolls only while the friction coefficient, static and kinetic alike, exceeds (1/2) tan(theta))",
+    "S410": "sliding versus rolling without slipping (the cylinder rolls only while the friction coefficient, static and kinetic alike, exceeds the friction it needs)",
 }
 
 # Structures that cannot honestly carry the design.
