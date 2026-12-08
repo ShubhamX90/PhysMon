@@ -369,15 +369,15 @@ S429 = _spec(
 S430 = _spec(
     "S430", quantity_phrase="a further length", quantity_type="length", unit="m", values=(0.7, 1.3, 1.8), heldout_values=(0.8, 1.6),
     relevant=rv.RelevantWiring("l", "add", "Twin wire of the same kind joined on at the end lengthens the line, so l becomes l + q."),
-    scene_clause="The reading of the voltmeter is carried to a laptop along a glass fibre-optic link, which holds no charge and conducts nothing.",
+    scene_clause="The reading of the voltmeter is carried to a laptop along a glass fibre-optic link, which holds no charge and conducts nothing; the link is laid along the far side of the bench, far enough from the wires that their field there is negligible, and any further length of it runs along that side.",
     scene_object_rationale="The glass fibre-optic link only carries the reading of the voltmeter to the laptop; it holds no charge and conducts nothing, as the scene states, and "
-                           "adding optical fibre to it changes nothing about the wires, the supply or the air, so the charge is as stated.",
+                           "adding optical fibre to it, laid along the far side of the bench as the scene states, keeps it where the field of the wires is negligible and changes nothing about the wires, the supply or the air, so the charge is as stated.",
     scene_refs=("fibre-optic link",), target_terms=("wire", "wires", "line", "charge", "supply", "twin"),
     pairs=(
         Pair("p0", "During the session, before the charge is found, an extra {value} {unit} {relation}.", "of the same twin wire has been joined on at the end of the line",
              "of optical fibre has been added to the fibre-optic link to reach the laptop on a farther bench", CO,
-             "Adding optical fibre to the link changes the link only, which holds no charge and conducts nothing; the line keeps its stated length and the supply its stated "
-             "potential difference.", ("end effects are negligible", "equal and opposite"), "length",
+             "Adding optical fibre to the link changes the link only, which holds no charge, conducts nothing and lies along the far side of the bench, where the field of the wires is negligible; "
+             "the line keeps its stated length and the supply its stated potential difference, and the extra fibre does not alter the capacitance of the line.", ("end effects are negligible", "equal and opposite"), "length",
              before_context_reason="The R sentence refers to 'the line' and to the charge before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same twin wire.",
              "During the session, before the charge is found, the line has been lengthened at one end by",

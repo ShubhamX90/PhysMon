@@ -277,10 +277,11 @@ S438 = _spec(
              "Joining a further length of fibre on to the fibre link changes only that link, which carries light and no current; the line keeps its length, the transformer its ratio and the load its power.",
              ("no flux leakage", "no reactance"), "length",
              before_context_reason="The R sentence refers to the line and to the loss before the context introduces them."),
-        Pair("p1", "{relation} an extra {value} {unit} of the same cable.", "During the session, before the loss is found, the line has been lengthened by",
-             "On an earlier day, for one run, the line had been lengthened by", EVENT,
-             "The line had been lengthened by the extra cable on an earlier day, for one run, which is over; the length stated when today's session begins is not changed by it.",
-             ("no flux leakage", "no reactance"), "length"),
+        Pair("p1", "{relation} {value} {unit} of the same cable.", "During the session, before the loss is found, the line has been lengthened by",
+             "On an earlier day, for one run, part of the line had been renewed with", EVENT,
+             "Part of the line had been renewed with the cable on an earlier day, for one run; that day lies before today's session, and the length stated when today's session "
+             "begins already includes whatever that day left.",
+             ("no flux leakage", "no reactance"), "a length"),
     ),
     notes="M500 phase 4 b04 (repaired before its panel): R is a further length of the same cable joined on in series with the line (the base states the length of the line at the "
           "session start); the pair-0 D extends a glass-fibre link along the road to reach a farm, in place of the levelling traverse; no C and no K (see NO_C, NO_K).")

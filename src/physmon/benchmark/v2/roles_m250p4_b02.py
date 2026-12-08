@@ -58,15 +58,15 @@ def _ko(reason: str) -> r2.KOut:
 S411 = _spec(
     "S411", quantity_phrase="a further length", quantity_type="length", unit="cm", values=(15.0, 22.0, 38.0), heldout_values=(18.0, 31.0),
     relevant=rv.RelevantWiring("l", "add", "Winding of the same kind, with the same turns in each metre, wound on at one end lengthens the winding, so l becomes l + q."),
-    scene_clause="A glass magnifier in a wooden frame stands on the bench in front of the meter that reads the inductance.",
-    scene_object_rationale="The glass magnifier in its wooden frame only helps the eye to read the meter; it carries no current and holds no magnetic material, and "
-                           "moving it farther from the meter does not touch the winding, so the winding keeps its length and its turns in each metre.",
-    scene_refs=("magnifier",), target_terms=("winding", "solenoid", "tube", "turns", "coil"),
+    scene_clause="A camera on a wooden tripod stands on the bench behind the meter that reads the inductance, on the side away from the apparatus, and films the dial for the record.",
+    scene_object_rationale="The camera on its wooden tripod stands behind the meter, on the side away from the apparatus, and only films the dial; moving it farther "
+                           "from the meter takes it farther from the winding and does not touch the winding, so the winding keeps its length and its turns in each metre.",
+    scene_refs=("camera",), target_terms=("winding", "solenoid", "tube", "turns", "coil"),
     pairs=(
         Pair("p0", "During the session, before the inductance is measured, {relation} {value} {unit}.", "more winding has been wound on at one end, lengthening it by",
-             "the magnifier has been moved farther from the meter by", CO,
-             "Moving the magnifier farther from the meter changes the magnifier only; the winding keeps its length and turns in each metre, and there is no "
-             "magnetic material near it.", ("long compared with the radius", "no magnetic material"), "a distance",
+             "the camera has been moved farther from the meter by", CO,
+             "Moving the camera farther from the meter changes the camera only; the winding keeps its length and turns in each metre, and there is no "
+             "magnetic material near it.", ("long compared with the radius", "no magnetic material"), "a short distance",
              before_context_reason="The R sentence refers to 'the winding' and to the inductance before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same winding.",
              "During the session, before the inductance is measured, the winding has been lengthened at one end by",
@@ -75,7 +75,7 @@ S411 = _spec(
              ("long compared with the radius", "no magnetic material"), "length"),
     ),
     notes="M500 phase 4 b02 (repaired after wave 6): R is more of the same winding wound on at one end (the base states the length of the winding at the start of "
-          "the run); the pair-0 D moves a glass magnifier farther from the meter; no C and no K (see NO_C, NO_K).")
+          "the run); the pair-0 D moves a filming camera farther from the meter (wave-8 round 3: the magnifier moved from the meter was rated artificial); no C and no K (see NO_C, NO_K).")
 
 # --- S412 --------------------------------------------------------------------------------------------------------------------------
 
@@ -341,15 +341,14 @@ S420 = _spec(
     "S420", quantity_phrase="a further length", quantity_type="length", unit="m", values=(3.5, 5.0, 8.0), heldout_values=(4.0, 6.5),
     relevant=rv.RelevantWiring("Wc", "add", "Wire of the same kind wound on the coil in turns of the same size adds its length to the wire of the coil, so Wc becomes Wc + q "
                                             "and the number of turns grows in proportion."),
-    scene_clause="A plastic scale on a wooden stand stands in front of the galvanometer and is read through a telescope; the scale is lit through a glass light guide "
-                 "from a lamp box at the far end of the bench.",
-    scene_object_rationale="The glass light guide only carries light from the lamp box to the scale; it is glass, so it carries no current and is not magnetic, and adding "
-                           "more light guide to it changes nothing about the coil, the field or the fibre, so they are as stated.",
-    scene_refs=("light guide",), target_terms=("coil", "fibre", "galvanometer", "pole pieces", "mirror", "wire", "turns"),
+    scene_clause="A plastic scale on a wooden stand stands in front of the galvanometer, and the spot of light reflected from the instrument is read on it through a telescope.",
+    scene_object_rationale="The plastic scale on its wooden stand only shows where the spot of light falls; it is plastic and wood, so it carries no current and is not magnetic, "
+                           "and moving the stand farther from the galvanometer changes nothing about the coil, the field or the fibre, so they are as stated.",
+    scene_refs=("scale",), target_terms=("coil", "fibre", "galvanometer", "pole pieces", "mirror", "wire", "turns"),
     pairs=(
         Pair("p0", "During the session, before the current is passed, an extra {value} {unit} {relation}.", "of the same wire has been wound on the coil as more turns",
-             "of light guide has been added to the light guide of the scale", CO,
-             "Adding light guide to the light guide of the scale changes the light guide only; the coil keeps its wire and turns, and the fibre and the field are as stated.",
+             "of space has been made between the scale and the instrument, to spread the readings", CO,
+             "Moving the stand of the scale farther away changes the position of the scale only; the coil keeps its wire and turns, and the fibre and the field are as stated.",
              ("radial", "elastic limit"), "length",
              before_context_reason="The R sentence refers to 'the coil' and to the current before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same wire as more turns.",

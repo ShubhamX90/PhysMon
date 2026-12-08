@@ -406,12 +406,12 @@ def test_the_panel_wording_rules(sid):
         text = r2.pair_sentence(pair, "R", spec.values[0], spec.unit)
         assert not re.search(r"\bset\b|\bheld at\b|\bfixed at\b|\binstead\b|\bnow\b", text), text
     # rule 3: the action on the co-present object is an ordinary one for that kind of object
-    ordinary = {"S411": "the magnifier has been moved farther from the meter by", "S412": "the mirror stand has been moved farther from the dial by",
+    ordinary = {"S411": "the camera has been moved farther from the meter by", "S412": "the mirror stand has been moved farther from the dial by",
                 "S413": "the reference coil", "S414": "of optical fibre has been added to the fibre-optic link to the laptop",
                 "S415": "of clear tubing has been joined on to the water level, to span the bench", "S416": "of ballast has been hung from the wooden tripod",
                 "S417": "of optical fibre has been added to the fibre-optic link from the light gate",
                 "S418": "of clear plastic has been fitted to the side of the safety screen",
-                "S419": "of dry sand has been added to the base of the wooden board", "S420": "of light guide has been added to the light guide of the scale"}
+                "S419": "of dry sand has been added to the base of the wooden board", "S420": "of space has been made between the scale and the instrument, to spread the readings"}
     assert p0.d_attach == ordinary[sid]
     assert not re.search(r"\b\d+(\.\d+)?\s*(cm|mm|degrees|°)\b", spec.scene_clause)
     # rule 4: the co-present object is never 'a second ...' or 'identical'
