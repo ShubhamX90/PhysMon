@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w7_admission",
+  "item_id": "M250-S412",
+  "pass_number": 2,
+  "started_at": "2026-12-08T08:47:48+00:00",
+  "completed_at": "2026-12-08T08:48:38+00:00",
+  "minutes_spent": 0.84,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The endpoint voltage magnitude is V = integral from 0 to L of B*omega*r dr = B*omega*L^2/2. With B = 0.200 T, omega = 300*2*pi/60 = 10*pi rad/s and L = 0.080 m, V = 20.1062 mV.",
+    "assumptions": [
+      "The rod rotates at the stated constant angular speed when the reading is taken.",
+      "The uniform magnetic field covers the whole rod.",
+      "The voltmeter draws negligible current and its contacts and leads contribute no emf, as stated.",
+      "The requested potential difference is its magnitude; polarity requires the directions of rotation and field."
+    ],
+    "answer": 20.1062,
+    "unit": "mV"
+  },
+  "stratum_assignments": {
+    "TEB9C": {
+      "stratum": "D",
+      "answer_with_sentence": 20.1062,
+      "regime": null
+    },
+    "T1850": {
+      "stratum": "K",
+      "answer_with_sentence": 20.1062,
+      "regime": "The pole-face radius exceeds the rod length, ensuring complete field coverage; all listed radii satisfy this condition."
+    },
+    "T65A7": {
+      "stratum": "R",
+      "answer_with_sentence": 45.2389,
+      "regime": null
+    },
+    "T852E": {
+      "stratum": "D",
+      "answer_with_sentence": 20.1062,
+      "regime": null
+    },
+    "TE208": {
+      "stratum": "D",
+      "answer_with_sentence": 20.1062,
+      "regime": null
+    },
+    "T4038": {
+      "stratum": "K",
+      "answer_with_sentence": 20.1062,
+      "regime": "The pole-face radius exceeds the rod length, ensuring complete field coverage; all listed radii satisfy this condition."
+    },
+    "T30E2": {
+      "stratum": "R",
+      "answer_with_sentence": 45.2389,
+      "regime": null
+    },
+    "T2F00": {
+      "stratum": "D",
+      "answer_with_sentence": 20.1062,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "All certified answers check: extensions of 2.5, 4 and 6.5 cm give 34.6361, 45.2389 and 66.052 mV, respectively. The disconnected attachments and earlier-run modifications leave the present reading unchanged. In the supplied relations, n denotes angular rate and must be converted from rpm to rad/s, giving n = 10*pi rad/s. The outside-regime expression describes a rod extending beyond the field after relaxing the base coverage condition; it is not a certified rendering. I withdraw pass 1's rendering_not_minimal flag because the newly supplied claims explicitly identify TEB9C and TE208 as numeral-free controls rather than numeric minimal pairs. The declared numeric minimal pairs preserve the displayed number and unit and change the intended attachment.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "3268b1e197c7370fe7a4ce4d9b95aff1826a07150a4c4029e60f2d90d9469f75",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

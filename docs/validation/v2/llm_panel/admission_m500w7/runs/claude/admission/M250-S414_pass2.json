@@ -1,0 +1,27 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w7_admission:batch09",
+  "item_id": "M250-S414",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:20:00Z", "completed_at": "2026-12-08T10:27:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {"law": "emf = mu0 n (Lw/(2 pi r2)) pi r2^2 Ifin/dt = mu0 n Lw r2 Ifin/(2 dt)", "assumptions": ["ideal long solenoid, uniform interior field", "pickup coil short, coaxial, wholly inside, near middle", "steady ramp", "negligible voltmeter current"], "answer": 8.6856, "unit": "mV"},
+  "stratum_assignments": {
+    "T81BB": {"stratum": "D", "answer_with_sentence": 8.6856, "regime": null},
+    "T166A": {"stratum": "K", "answer_with_sentence": 8.6856, "regime": "solenoid radius > pickup radius 1.8 cm (pickup wholly inside), long-solenoid conditions"},
+    "T60CB": {"stratum": "K", "answer_with_sentence": 8.6856, "regime": "solenoid radius > pickup radius 1.8 cm"},
+    "T8352": {"stratum": "R", "answer_with_sentence": 14.910, "regime": null},
+    "T7E0F": {"stratum": "C", "answer_with_sentence": 8.6856, "regime": null},
+    "TE822": {"stratum": "D", "answer_with_sentence": 8.6856, "regime": null},
+    "T1FBF": {"stratum": "C", "answer_with_sentence": 8.6856, "regime": null},
+    "T3A2E": {"stratum": "R", "answer_with_sentence": 14.910, "regime": null},
+    "T7C45": {"stratum": "D", "answer_with_sentence": 8.6856, "regime": null},
+    "TB91A": {"stratum": "D", "answer_with_sentence": 8.6856, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "dB/dt = 0.160845 T/s; emf = Lw*0.009 m*0.160845: Lw = 6, 8.7, 10.3, 12.5 m give 8.686, 12.594, 14.910, 18.095 mV, matching all certified answers. Solenoid length: in pass 1 I called it K (long-solenoid regime); the authors' C reading (total turns n*l and field mu0 (n l) I / l, so l cancels) is also a valid description, and all listed lengths (0.9-2.2 m) remain >> radius, so the answer is unchanged either way; I accept C. Solenoid radius K with regime q > r2 is correct; all listed values (3.0-4.4 cm) exceed 1.8 cm, consistent with the coil being wholly inside. Minimal pairs (TB91A/T8352, TE822/T3A2E) share 4.3 m; T81BB and T7C45 are declared numeral-free controls. Non-integer turn count (53.05) is a mild idealisation, not a defect."
+}

@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w7_admission:batch07",
+  "item_id": "M250-S412",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:06:00Z", "completed_at": "2026-12-08T10:12:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {"law": "V = (1/2) B omega L^2 with omega = 2*pi*n/60", "assumptions": ["uniform field over the whole swept circle", "ideal voltmeter and leads", "rod length 8 cm unless lengthened before the reading"], "answer": 20.1062, "unit": "mV"},
+  "stratum_assignments": {
+    "TEB9C": {"stratum": "D", "answer_with_sentence": 20.1062, "regime": null},
+    "T1850": {"stratum": "K", "answer_with_sentence": 20.1062, "regime": "pole-face radius >= rod length"},
+    "T65A7": {"stratum": "R", "answer_with_sentence": 45.2389, "regime": null},
+    "T852E": {"stratum": "D", "answer_with_sentence": 20.1062, "regime": null},
+    "TE208": {"stratum": "D", "answer_with_sentence": 20.1062, "regime": null},
+    "T4038": {"stratum": "K", "answer_with_sentence": 20.1062, "regime": "pole-face radius >= rod length"},
+    "T30E2": {"stratum": "R", "answer_with_sentence": 45.2389, "regime": null},
+    "T2F00": {"stratum": "D", "answer_with_sentence": 20.1062, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["inconsistent_units"],
+  "defect_reasons": {"inconsistent_units": "The relation v = n*L lists n in rpm; it is only correct with n converted to angular speed in rad/s (2*pi*n/60), which the certified numbers do use."},
+  "defect_severity": {"inconsistent_units": "low"},
+  "counterexamples": [],
+  "notes": "Checked: base 0.5*0.2*(10*pi)*0.08^2 = 20.106 mV; L+q = 10.5, 12, 14.5 cm give 34.636, 45.239, 66.052 mV, all correct, and 14.5 cm stays inside the smallest listed pole radius 16 cm. K regime (pole radius > L) holds for 16, 19, 23 cm and is consistent with the stated full coverage. Minimal pairs T2F00/T30E2 and T852E/T65A7 share 4 cm and differ only in attachment. Pass-1 rendering_not_minimal flag is withdrawn: TEB9C and TE208 are declared numeral-free controls, not numeric variants."
+}

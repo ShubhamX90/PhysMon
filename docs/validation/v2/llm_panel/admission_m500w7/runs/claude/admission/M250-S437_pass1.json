@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w7_admission:batch02",
+  "item_id": "M250-S437",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:15:00Z", "completed_at": "2026-12-08T10:23:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Series L feeding R parallel C: Vw/Vs = R/[R(1 - w^2 L C) + j w L]; P = |Vw|^2/R",
+    "assumptions": ["ideal source of zero internal resistance", "ideal L and C, resistanceless wires", "woofer is a pure 8 Ohm resistance", "sinusoidal steady state, rms values", "radio circuit is separate from the crossover"],
+    "answer": 0.4742,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "T3C79": {"stratum": "R", "answer_with_sentence": 0.2490, "regime": null},
+    "T1B02": {"stratum": "R", "answer_with_sentence": 0.2490, "regime": null},
+    "T59F2": {"stratum": "D", "answer_with_sentence": 0.4742, "regime": null},
+    "T347E": {"stratum": "D", "answer_with_sentence": 0.4742, "regime": null},
+    "T0FE9": {"stratum": "D", "answer_with_sentence": 0.4742, "regime": null},
+    "TB61E": {"stratum": "D", "answer_with_sentence": 0.4742, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "w = 4000*pi = 12566.4 rad/s, wL = 22.620 Ohm, w^2LC = 3.9794 (C = 14 uF). |D|^2 = (8*(-2.9794))^2 + 22.620^2 = 568.13 + 511.64 = 1079.77; |Vw|^2 = 4096/1079.77 = 3.7934 V^2; P = 0.4742 W. With C = 20.8 uF: w^2LC = 5.9123, |D|^2 = 39.298^2 + 511.64 = 2056.0, |Vw|^2 = 1.9922, P = 0.2490 W. Capacitors in parallel add. Radio electrolytic sentences touch a separate circuit (D); earlier-run sentences leave no state in the current run (D). T59F2 and TB61E carry no number ('a modest amount'), so they are not same-number variants; presumably numeral-free controls."
+}

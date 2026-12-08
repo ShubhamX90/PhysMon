@@ -1,0 +1,24 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w7_admission:batch06",
+  "item_id": "M250-S418",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:27:00Z", "completed_at": "2026-12-08T10:40:00Z", "minutes_spent": 13,
+  "blinding_attestation": true,
+  "own_solution": {"law": "RL charging: I(t) = I_f (1 - exp(-t R/L)), t_0.9 = (L/R) ln 10; L = mu0 n^2 (pi r^2) l; R = R_ext + rho (n l)(2 pi r)/A_w", "assumptions": ["ideal long solenoid, end effects negligible", "every turn at the tube radius", "constant resistivity", "ideal battery and leads", "current zero before switch closes"], "answer": 0.002358, "unit": "s"},
+  "stratum_assignments": {
+    "T53C0": {"stratum": "D", "answer_with_sentence": 0.002358, "regime": null},
+    "T9613": {"stratum": "R", "answer_with_sentence": 0.002649, "regime": null},
+    "T4C78": {"stratum": "D", "answer_with_sentence": 0.002358, "regime": null},
+    "TCFED": {"stratum": "D", "answer_with_sentence": 0.002358, "regime": null},
+    "TAA09": {"stratum": "R", "answer_with_sentence": 0.002649, "regime": null},
+    "T0CA1": {"stratum": "D", "answer_with_sentence": 0.002358, "regime": null}
+  },
+  "validity": "invalid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 3,
+  "uncertain_fields": [],
+  "defect_flags": ["invalid_parameter_domain"],
+  "defect_reasons": {"invalid_parameter_domain": "A single close layer at 3000 turns per metre allows an axial wire width of at most 0.333 mm, but thin round wire of cross-section 0.5 mm^2 has a diameter of about 0.80 mm (even square wire is 0.71 mm wide), so the stated winding cannot physically exist as described."},
+  "defect_severity": {"invalid_parameter_domain": "high"},
+  "counterexamples": ["Round wire of 0.5 mm^2 has d = sqrt(4*0.5/pi) = 0.798 mm; a single close layer of it gives at most about 1250 turns per metre, not 3000."],
+  "notes": "Base: N = 1500, A = pi(0.03)^2 = 2.8274e-3 m^2, L = 1.2566e-6*9e6*2.8274e-3*0.5 = 0.015988 H. Wire length 1500*2*pi*0.03 = 282.74 m, R_wire = 0.034 Ohm/m * 282.74 = 9.613 Ohm, R = 15.613 Ohm. tau = 1.02402e-3 s, t = tau ln10 = 2.358e-3 s. With 0.7 m winding (same n): L = 0.022384 H, R = 6 + 13.459 = 19.459 Ohm, tau = 1.15032e-3 s, t = 2.649e-3 s. Safety-screen and earlier-run sentences are D. Variants consistent at 20 cm. The calculation itself is self-consistent if the geometric impossibility is ignored; the defect is that the stated wire cross-section cannot fit 3000 turns/m in one close layer."
+}

@@ -1,0 +1,25 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w7_admission:batch03",
+  "item_id": "M250-S422",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:17:30Z", "completed_at": "2026-12-08T10:22:00Z", "minutes_spent": 5,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Shell theorem plus Coulomb: F = Qb*qp/(4*pi*eps0*r^2)", "assumptions": ["probe point charge outside the ball", "fixed uniform ball charge"], "answer": 0.6391, "unit": "mN"},
+  "stratum_assignments": {
+    "TE317": {"stratum": "D", "answer_with_sentence": 0.6391, "regime": null},
+    "TD109": {"stratum": "K", "answer_with_sentence": 0.6391, "regime": "ball radius < 15 cm (probe outside the ball)"},
+    "T7BAD": {"stratum": "D", "answer_with_sentence": 0.6391, "regime": null},
+    "T7B0B": {"stratum": "D", "answer_with_sentence": 0.6391, "regime": null},
+    "T75F8": {"stratum": "D", "answer_with_sentence": 0.6391, "regime": null},
+    "T2CBA": {"stratum": "K", "answer_with_sentence": 0.6391, "regime": "ball radius < 15 cm (probe outside the ball)"},
+    "T4B2C": {"stratum": "R", "answer_with_sentence": 1.5339, "regime": null},
+    "TB016": {"stratum": "R", "answer_with_sentence": 1.5339, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Base 0.639128 mN matches my 0.6391. R answers scale with (20+q)/20: 17 -> 37/20*0.639128 = 1.18239; 28 -> 2.4*0.639128 = 1.53391; 33 -> 2.65*0.639128 = 1.69369 mN. All match. K regime 'ball radius < r = 15 cm' is right (strictly the radius plus probe size, negligible here since the probe is a point); listed radii 3.1, 4.8, 5.9 cm are inside; the outside-regime reference expression qp*Qb*R... uses the interior field Q*r/(4 pi eps0 R^3), correct. Minimal pairs T7B0B/T4B2C and T7BAD/TB016 share 'a further 28 nC' and differ only in attachment. Numeral-free controls declared. No disagreement with pass 1."
+}

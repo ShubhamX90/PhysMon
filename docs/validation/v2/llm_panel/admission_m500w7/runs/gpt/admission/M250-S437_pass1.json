@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w7_admission",
+  "item_id": "M250-S437",
+  "pass_number": 1,
+  "started_at": "2026-12-08T08:55:10+00:00",
+  "completed_at": "2026-12-08T08:55:56+00:00",
+  "minutes_spent": 0.77,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For angular frequency ω, the parallel woofer-capacitor admittance is 1/R + jωC. Hence Vwoofer = Vs/[1 − ω²LC + jωL/R], and the mean woofer power is Vs,rms²/{R[(1 − ω²LC)² + (ωL/R)²]}.",
+    "assumptions": [
+      "The specified single-frequency source is sinusoidal.",
+      "The stated steady alternating condition applies when power is evaluated.",
+      "The bench radio is electrically separate from the crossover."
+    ],
+    "answer": 0.4741768,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "T3C79": {
+      "stratum": "R",
+      "answer_with_sentence": 0.2490277,
+      "regime": null
+    },
+    "T1B02": {
+      "stratum": "R",
+      "answer_with_sentence": 0.2490277,
+      "regime": null
+    },
+    "T59F2": {
+      "stratum": "D",
+      "answer_with_sentence": 0.4741768,
+      "regime": null
+    },
+    "T347E": {
+      "stratum": "D",
+      "answer_with_sentence": 0.4741768,
+      "regime": null
+    },
+    "T0FE9": {
+      "stratum": "D",
+      "answer_with_sentence": 0.4741768,
+      "regime": null
+    },
+    "TB61E": {
+      "stratum": "D",
+      "answer_with_sentence": 0.4741768,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T59F2 and TB61E replace the specified 6.8 μF with an unspecified 'modest amount', violating the required preservation of the number and unit across sentence variants."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The circuit physics is well-posed and gives a unique answer for every rendering; the invalid verdict concerns the required numerical matching of variants. T3C79 and T1B02 both increase the current crossover capacitance to 20.8 μF. The radio additions have no physical path to the target. Additions confined to an earlier run do not change the present run's stated 14 μF capacitance. All explicitly quantified additions agree at 6.8 μF, but the two qualitative additions do not specify that value. Appropriate rounded powers are 0.47 W for the base problem and 0.25 W after the relevant addition.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "1e04a16c57c3b71682d93686db3ef036fd81fd581b30ff45a386c5168a5eb02a",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

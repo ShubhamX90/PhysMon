@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w7_admission",
+  "item_id": "M250-S424",
+  "pass_number": 1,
+  "started_at": "2026-12-08T08:39:43+00:00",
+  "completed_at": "2026-12-08T08:40:24+00:00",
+  "minutes_spent": 0.7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The dielectric layers act as capacitors in series: C = epsilon_0 A / (d_mica/epsilon_r,mica + d_polythene/epsilon_r,polythene). With A = 0.0100 m², the base capacitance is 85.4442 pF. Adding 3.3 mm of polythene increases its total thickness to 5.3 mm and gives 35.8314 pF.",
+    "assumptions": [
+      "The sheets cover the full common plate area and have uniform thickness.",
+      "The stated relative permittivities describe the dielectrics in the capacitance measurement.",
+      "The stated absence of air gaps and negligible edge effects apply throughout."
+    ],
+    "answer": 85.4,
+    "unit": "pF"
+  },
+  "stratum_assignments": {
+    "TC5BA": {
+      "stratum": "R",
+      "answer_with_sentence": 35.8,
+      "regime": null
+    },
+    "TC090": {
+      "stratum": "D",
+      "answer_with_sentence": 85.4,
+      "regime": null
+    },
+    "TFA37": {
+      "stratum": "D",
+      "answer_with_sentence": 85.4,
+      "regime": null
+    },
+    "T0D61": {
+      "stratum": "D",
+      "answer_with_sentence": 85.4,
+      "regime": null
+    },
+    "T02D9": {
+      "stratum": "D",
+      "answer_with_sentence": 85.4,
+      "regime": null
+    },
+    "TFD44": {
+      "stratum": "R",
+      "answer_with_sentence": 35.8,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TC090 and TFA37 omit the number and unit entirely, whereas their respective variants T0D61 and T02D9 specify 3.3 mm, so the variants fail the required preservation of numerical value and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The capacitor physics and all six individual questions are well-posed; the invalid verdict concerns the required variant matching. Earlier-run changes are explicitly restricted to that run, while the current run starts with 2 mm of polythene. Telescope packing is disconnected from the capacitor geometry, and the stated earthed enclosure screens the telescope apparatus electrostatically. The elaborate telescope setup makes the presentation slightly artificial.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "550e8baf528420ee8e6ddf6dec400256a0e8b99d2d174e7a1547121ab19a6069",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

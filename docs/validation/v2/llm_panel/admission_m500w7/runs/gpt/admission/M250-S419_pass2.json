@@ -1,0 +1,98 @@
+{
+  "item_id": "M250-S419",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "The magnetic impulse is J = B I l dt = 0.04608 N s. If the rod starts from rest with vertical wires, its speed after the pulse is v = J/M. Conservation of energy gives M v²/2 = M g Lw (1 − cos θ), so θ = acos[1 − J²/(2 M² g Lw)].",
+    "assumptions": [
+      "The rod is initially at rest with vertical wires immediately before the pulse; this necessary initial condition is missing from the problem and the supplied assumptions.",
+      "Displacement and gravitational impulse during the pulse are negligible.",
+      "Attached plastic moves with the rod, and the assembly follows the stated pendulum model.",
+      "The phrase 'exert no force' means that the wires experience no magnetic force; they still exert supporting tension."
+    ],
+    "answer": 24.3663,
+    "unit": "deg"
+  },
+  "stratum_assignments": {
+    "T4CE0": {
+      "stratum": "R",
+      "answer_with_sentence": 10.8988,
+      "regime": null
+    },
+    "T8D3D": {
+      "stratum": "R",
+      "answer_with_sentence": 10.8988,
+      "regime": null
+    },
+    "T850C": {
+      "stratum": "D",
+      "answer_with_sentence": 24.3663,
+      "regime": null
+    },
+    "TB336": {
+      "stratum": "D",
+      "answer_with_sentence": 24.3663,
+      "regime": null
+    },
+    "T61CD": {
+      "stratum": "D",
+      "answer_with_sentence": 24.3663,
+      "regime": null
+    },
+    "T4657": {
+      "stratum": "D",
+      "answer_with_sentence": 24.3663,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "other"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "Neither the problem nor the supplied assumptions states that the rod is initially at rest with vertical wires immediately before the pulse, so the initial state and maximum swing angle are not uniquely determined.",
+    "other": "The phrase that the supporting wires 'exert no force' is ambiguous because taut supporting wires exert tension; it should explicitly refer to magnetic force."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "other": "medium"
+  },
+  "counterexamples": [
+    {
+      "claim": "The stated conditions uniquely imply the base answer of 24.3663 degrees.",
+      "counterexample": "The rod can be passing through the vertical-wire position immediately before the pulse with horizontal speed 0.200 m/s in the magnetic-force direction. The same pulse then gives speed 1.224 m/s and a maximum angle of approximately 29.2 degrees."
+    }
+  ],
+  "equation_consistent": false,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "notes": "The numerical certificates are correct under the intended initial-rest condition: for attached masses of 30, 55 and 70 g, the angles are respectively 14.5489, 10.8988 and 9.47375 degrees. All disconnected-sentence certificates are likewise correct under that condition. The domains and unit conversions are consistent. Equation consistency and answer correctness are marked false because v0 = J/m and the certified answers require an unstated initial condition; at the vertical position the general impulse relation is v_after = v_before + J/M. The graph attachments and the two explicitly claimed minimal pairs are otherwise appropriate. I withdraw the pass-1 rendering_not_minimal flag: pass 2 explicitly identifies TB336 and T61CD as deliberately numeral-free controls, rather than claiming that they preserve the number and unit of their twins. The numbered sentences preserve 55 g across the claimed minimal pairs. Adding plastic after the start of the run and before the pulse need not contradict the initial bare-rod statement.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w7_admission",
+  "started_at": "2026-12-08T08:41:56+00:00",
+  "completed_at": "2026-12-08T08:43:39+00:00",
+  "minutes_spent": 1.71,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "6005630abdaab4fd3afae42f65de7b4a0c9c84752be1c0e0f853bb5cbb5af14a",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

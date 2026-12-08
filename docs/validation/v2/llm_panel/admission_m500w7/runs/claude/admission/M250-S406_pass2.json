@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w7_admission:batch08",
+  "item_id": "M250-S406",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:59:00Z", "completed_at": "2026-12-08T11:05:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Angular impulse about the pivot and linear impulse: |J_p| = |J (3y/(2L) - 1)|", "assumptions": ["bar at rest, does not move during blow", "weight impulse negligible", "smooth pivot", "uniform rigid thin bar"], "answer": 1.125, "unit": "N·s"},
+  "stratum_assignments": {
+    "TC352": {"stratum": "D", "answer_with_sentence": 1.125, "regime": null},
+    "TE81C": {"stratum": "D", "answer_with_sentence": 1.125, "regime": null},
+    "TDB43": {"stratum": "D", "answer_with_sentence": 1.125, "regime": null},
+    "TA99A": {"stratum": "R", "answer_with_sentence": 1.875, "regime": null},
+    "T1267": {"stratum": "R", "answer_with_sentence": 1.875, "regime": null},
+    "TADDF": {"stratum": "D", "answer_with_sentence": 1.125, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "validity": "invalid",
+  "clarity": "ambiguous", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["contradictory_distractor_statement"],
+  "defect_reasons": {
+    "contradictory_distractor_statement": "The base says that at the start of the run the bar is 1.2 m long, but the R sentences TA99A and T1267 join an extra 0.8 m of bar to it before the hammer strikes, so the problem with either R sentence contradicts itself about the bar's length."
+  },
+  "defect_severity": {"contradictory_distractor_statement": "high"},
+  "counterexamples": ["Base + TA99A: 'at the start of the run, is 1.2 m long' versus 'Before the hammer strikes, an extra 0.8 m of the same bar is joined to its lower end' (2.0 m when struck)."],
+  "notes": "Certified answers verified: L = 1.6 m -> 3|1.5/3.2 - 1| = 1.59375; L = 2.0 m -> 1.875; L = 2.5 m -> 2.1 N s; base 1.125 N s. Relations Jp = J - m vc give a signed value whose magnitude matches; lam cancels. Minimal pairs TC352/TA99A and TE81C/T1267 differ only in attachment; numeral-free controls are by design. Agreement with pass 1: only defect is the base 'start of the run' length clause contradicted by the R sentences."
+}

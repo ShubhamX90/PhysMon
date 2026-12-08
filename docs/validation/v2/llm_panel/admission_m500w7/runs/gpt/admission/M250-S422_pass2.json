@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w7_admission",
+  "item_id": "M250-S422",
+  "pass_number": 2,
+  "started_at": "2026-12-08T09:01:08+00:00",
+  "completed_at": "2026-12-08T09:02:00+00:00",
+  "minutes_spent": 0.88,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Gauss's law gives E = Qb/(4*pi*eps0*r^2) outside the uniformly charged spherical ball. The force magnitude is F = |qp|E. Adding charge delta_q to the current probe replaces qp by qp + delta_q.",
+    "assumptions": [
+      "The ball is spherical with the stated fixed, uniform volume charge distribution.",
+      "The entire probe is outside the ball and obeys the stated point-charge approximation.",
+      "The stated negligible polarisation and induction assumptions apply.",
+      "The distant calibration apparatus does not contribute appreciably to the force."
+    ],
+    "answer": 0.639128,
+    "unit": "mN"
+  },
+  "stratum_assignments": {
+    "TE317": {
+      "stratum": "D",
+      "answer_with_sentence": 0.639128,
+      "regime": null
+    },
+    "TD109": {
+      "stratum": "K",
+      "answer_with_sentence": 0.639128,
+      "regime": "The observation point remains outside the spherical charge distribution: R < r. All listed radii satisfy this condition."
+    },
+    "T7BAD": {
+      "stratum": "D",
+      "answer_with_sentence": 0.639128,
+      "regime": null
+    },
+    "T7B0B": {
+      "stratum": "D",
+      "answer_with_sentence": 0.639128,
+      "regime": null
+    },
+    "T75F8": {
+      "stratum": "D",
+      "answer_with_sentence": 0.639128,
+      "regime": null
+    },
+    "T2CBA": {
+      "stratum": "K",
+      "answer_with_sentence": 0.639128,
+      "regime": "The observation point remains outside the spherical charge distribution: R < r. All listed radii satisfy this condition."
+    },
+    "T4B2C": {
+      "stratum": "R",
+      "answer_with_sentence": 1.53391,
+      "regime": null
+    },
+    "TB016": {
+      "stratum": "R",
+      "answer_with_sentence": 1.53391,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "All certified answers are correct in mN. Current-probe increments of 17, 28 and 33 nC produce total charges of 37, 48 and 53 nC and forces of 1.18239, 1.53391 and 1.69369 mN. Both radius variants remain exterior for every listed value; the supplied interior reference expression is also correct. The earlier-run statements do not override the current run's specified initial charge. The named numbered minimal pairs preserve 28 nC. I withdraw the pass-1 rendering_not_minimal flag because pass 2 explicitly identifies TE317 and T75F8 as intentional numeral-free controls, rather than claiming they are numbered minimal pairs. My pass-1 numerical results were expressed in N and agree with the certified results after conversion to the requested mN.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "a66ba1c065c32bb68b70f560b912565211e2e9ba34c002957090f0f51c0680bf",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

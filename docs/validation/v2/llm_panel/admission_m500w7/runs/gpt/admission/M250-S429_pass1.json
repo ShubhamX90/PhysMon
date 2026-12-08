@@ -1,0 +1,101 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w7_admission",
+  "item_id": "M250-S429",
+  "pass_number": 1,
+  "started_at": "2026-12-08T08:36:39+00:00",
+  "completed_at": "2026-12-08T08:37:37+00:00",
+  "minutes_spent": 0.97,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "In the parallel-plate approximation, the uncharged conducting slab has zero internal field and opposite induced surface charges. The air gaps have E = Q/(epsilon_0 A), and their combined thickness is d-t. Thus U = Q^2(d-t)/(2 epsilon_0 A). With A = 0.015 m^2 and d-t = 0.009 m, U = 1.2198e-4 J.",
+    "assumptions": [
+      "Electrostatic equilibrium.",
+      "Neglect fringing fields, interpreting the stated small separation as the parallel-plate approximation.",
+      "Treat air permittivity as epsilon_0.",
+      "The isolated plates retain charges of magnitude 60 nC."
+    ],
+    "answer": 0.00012198,
+    "unit": "J"
+  },
+  "stratum_assignments": {
+    "TB7D1": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00012198,
+      "regime": null
+    },
+    "T74CE": {
+      "stratum": "C",
+      "answer_with_sentence": 0.00012198,
+      "regime": null
+    },
+    "TF010": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00012198,
+      "regime": null
+    },
+    "T9481": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00012198,
+      "regime": null
+    },
+    "TA131": {
+      "stratum": "C",
+      "answer_with_sentence": 0.00012198,
+      "regime": null
+    },
+    "TEDF1": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00028679,
+      "regime": null
+    },
+    "TA72A": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00012198,
+      "regime": null
+    },
+    "T9FD0": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00028679,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "contradictory_distractor_statement",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "contradictory_distractor_statement": "TEDF1 and T9FD0 add charge during the current run, contradicting the description that the plates begin with charges of magnitude 60 nC and those charges stay on them.",
+    "rendering_not_minimal": "TB7D1 and TA72A specify only 'a small amount', whereas their numerical counterparts specify 32 nC, so the variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "contradictory_distractor_statement": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "For TEDF1 or T9FD0, increasing each charge magnitude from 60 nC to 92 nC gives U = 2.8679e-4 J, whereas retaining the explicitly fixed 60 nC gives U = 1.2198e-4 J; both charge histories cannot satisfy the description.",
+    "The unspecified 'small amount' could be 1 nC rather than 32 nC, so the qualitative and numerical renderings do not state the same quantity value."
+  ],
+  "notes": "The base problem is solvable under its intended parallel-plate approximation. Slab position cancels because the two gap widths sum to 9 mm. Earlier-run charges do not determine the explicitly specified current-run charges, and the remote shielded test capacitor is disconnected from the target. The numerical answers for TEDF1 and T9FD0 are conditional on treating their additions as overriding the fixed-charge statement and interpreting 'charged up further' as increasing both charge magnitudes; the literal combined descriptions are inconsistent.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "05adfa1e3b9d6362fa37350c913bcadd8054845cc96957d7c2d97b519b7c6bd0",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

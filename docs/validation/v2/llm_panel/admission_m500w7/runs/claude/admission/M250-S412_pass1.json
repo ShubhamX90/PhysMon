@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w7_admission:batch07",
+  "item_id": "M250-S412",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:00:00Z", "completed_at": "2026-12-08T10:06:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Motional emf of a rod rotating about one end in a uniform axial field: V = (1/2) B omega L^2, omega = 2*pi*300/60 = 10*pi rad/s", "assumptions": ["field uniform over the whole swept circle", "voltmeter draws negligible current, leads add no emf", "rod length 8 cm at the time of reading"], "answer": 0.0201, "unit": "V"},
+  "stratum_assignments": {
+    "TEB9C": {"stratum": "D", "answer_with_sentence": 0.0201, "regime": null},
+    "T1850": {"stratum": "K", "answer_with_sentence": 0.0201, "regime": "pole-face radius >= rod length (8 cm), so the whole rod is in the field"},
+    "T65A7": {"stratum": "R", "answer_with_sentence": 0.0452, "regime": null},
+    "T852E": {"stratum": "D", "answer_with_sentence": 0.0201, "regime": null},
+    "TE208": {"stratum": "D", "answer_with_sentence": 0.0201, "regime": null},
+    "T4038": {"stratum": "K", "answer_with_sentence": 0.0201, "regime": "pole-face radius >= rod length (8 cm), so the whole rod is in the field"},
+    "T30E2": {"stratum": "R", "answer_with_sentence": 0.0452, "regime": null},
+    "T2F00": {"stratum": "D", "answer_with_sentence": 0.0201, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["rendering_not_minimal"],
+  "defect_reasons": {"rendering_not_minimal": "TEB9C and TE208 give no number ('a distance', 'an extra length') while their apparent partners T2F00 and T852E state 4 cm, so the variants do not all state the same number and unit."},
+  "defect_severity": {"rendering_not_minimal": "medium"},
+  "counterexamples": [],
+  "notes": "Base: V = 0.5*0.2 T*31.416 rad/s*(0.08 m)^2 = 0.02011 V. With rod lengthened to 12 cm (T65A7, T30E2): 0.5*0.2*31.416*0.0144 = 0.04524 V; 12 cm is still inside the 19 cm pole faces. Pole-radius sentences are consistent with the stated full coverage. Whether the unnumbered sentences are intended as variants of the numbered ones is unknown in pass 1; severity left medium pending the authors' pairing claims."
+}

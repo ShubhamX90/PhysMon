@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w7_admission",
+  "item_id": "M250-S417",
+  "pass_number": 2,
+  "started_at": "2026-12-08T08:57:27+00:00",
+  "completed_at": "2026-12-08T08:58:18+00:00",
+  "minutes_spent": 0.85,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The motional emf is Bωa²/2, giving current I = Bωa²/(2R) and braking torque BIa²/2. With J = Ma²/2, the angular speed decays exponentially and t = [2MR/(B²a²)] ln(1/f). The wire resistance is 0.0408 Ω, so t = 7.75868 s.",
+    "assumptions": [
+      "The disc undergoes classical rigid rotation.",
+      "The stated resistivity and wire cross-section remain constant.",
+      "The present-run wire additions increase the initial 1.2 m length before circuit closure.",
+      "The stated negligible circuit inductance and other resistances apply."
+    ],
+    "answer": 7.75868,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "TD71B": {
+      "stratum": "R",
+      "answer_with_sentence": 14.22425,
+      "regime": null
+    },
+    "T4CE8": {
+      "stratum": "D",
+      "answer_with_sentence": 7.75868,
+      "regime": null
+    },
+    "T2E2B": {
+      "stratum": "D",
+      "answer_with_sentence": 7.75868,
+      "regime": null
+    },
+    "TCD3A": {
+      "stratum": "K",
+      "answer_with_sentence": 7.75868,
+      "regime": "The pole-face radius is at least the disc radius, ensuring complete field coverage. Every listed radius exceeds 12 cm."
+    },
+    "T8FA7": {
+      "stratum": "K",
+      "answer_with_sentence": 7.75868,
+      "regime": "The pole-face radius is at least the disc radius, ensuring complete field coverage. Every listed radius exceeds 12 cm."
+    },
+    "T53DE": {
+      "stratum": "D",
+      "answer_with_sentence": 7.75868,
+      "regime": null
+    },
+    "T22D4": {
+      "stratum": "D",
+      "answer_with_sentence": 7.75868,
+      "regime": null
+    },
+    "T3D65": {
+      "stratum": "R",
+      "answer_with_sentence": 14.22425,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "All governing relations, dimensions and certified answers agree with the independent solution. Adding 0.6, 1 or 1.6 m of resistance wire gives respectively 11.63802, 14.22425 and 18.10359 s. Earlier-run modifications and optical-link extensions leave the present dynamics unchanged. The partial-field reference expression correctly uses braking proportional to q^4. The strict K predicate q > a is sufficient; equality also gives full coverage and affects no listed value. I withdraw the pass-1 rendering_not_minimal flag because pass 2 explicitly identifies T4CE8 and T53DE as numeral-free controls, rather than numerical minimal pairs. Both actual minimal_pair_with claims preserve 1 m and change only the intended attachment or event.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "f7a1fca9909d06439e0e3b53d772358d89b33092b54fe9f803609eb0b7afe79d",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

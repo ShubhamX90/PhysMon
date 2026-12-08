@@ -1,0 +1,102 @@
+{
+  "item_id": "M250-S429",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "In the parallel-plate approximation, E = Q/(epsilon_0 A) in both air gaps and E = 0 inside the conductor. Since the gap widths sum to d-t, U = Q^2(d-t)/(2 epsilon_0 A). With A = 0.015 m^2, d-t = 0.009 m and Q = 60 nC, U = 121.979 μJ.",
+    "assumptions": [
+      "Electrostatic equilibrium.",
+      "Neglect fringing fields under the stated parallel-plate approximation.",
+      "Treat air permittivity as epsilon_0.",
+      "The plate charges retain their stated magnitudes of 60 nC."
+    ],
+    "answer": 121.979,
+    "unit": "μJ"
+  },
+  "stratum_assignments": {
+    "TB7D1": {
+      "stratum": "D",
+      "answer_with_sentence": 121.979,
+      "regime": null
+    },
+    "T74CE": {
+      "stratum": "C",
+      "answer_with_sentence": 121.979,
+      "regime": null
+    },
+    "TF010": {
+      "stratum": "D",
+      "answer_with_sentence": 121.979,
+      "regime": null
+    },
+    "T9481": {
+      "stratum": "D",
+      "answer_with_sentence": 121.979,
+      "regime": null
+    },
+    "TA131": {
+      "stratum": "C",
+      "answer_with_sentence": 121.979,
+      "regime": null
+    },
+    "TEDF1": {
+      "stratum": "R",
+      "answer_with_sentence": 286.786,
+      "regime": null
+    },
+    "TA72A": {
+      "stratum": "D",
+      "answer_with_sentence": 121.979,
+      "regime": null
+    },
+    "T9FD0": {
+      "stratum": "R",
+      "answer_with_sentence": 286.786,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "contradictory_distractor_statement"
+  ],
+  "defect_reasons": {
+    "contradictory_distractor_statement": "TEDF1 and T9FD0 require additional charge to be transferred onto the plates during this run, contradicting the base description that they are joined to nothing and their stated charges stay on them."
+  },
+  "defect_severity": {
+    "contradictory_distractor_statement": "high"
+  },
+  "counterexamples": [
+    "With the explicitly retained charge magnitude of 60 nC, the energy is 121.979 μJ; with the additional 32 nC of each plate's own sign required by TEDF1 or T9FD0, the charge magnitude becomes 92 nC and the energy is 286.786 μJ. These cannot both describe the stated fixed-charge run."
+  ],
+  "notes": "All certified numerical values agree with the authors' intended equations after unit conversion: additions of 17, 32 and 47 nC give 200.892, 286.786 and 387.926 μJ. The relevant-sentence assignments and answers above are conditional on overriding the fixed-charge description; the combined statements are inconsistent. Both cancellation expressions are correct, and all listed slab positions leave positive gaps because 0 < q < 9 mm. The disconnected attachments and their invariance claims hold under the intended shielding approximation and the explicitly specified current-run initial charges. I withdraw pass 1's rendering_not_minimal flag: pass 2 identifies TB7D1 and TA72A as deliberately numeral-free controls, rather than numerical minimal pairs. The explicitly claimed minimal pairs preserve 32 nC and change its attachment as intended. The equation, units, numerical arithmetic and precision checks below pass; they do not resolve the contradictory charge conditions.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w7_admission",
+  "started_at": "2026-12-08T08:37:37+00:00",
+  "completed_at": "2026-12-08T08:38:28+00:00",
+  "minutes_spent": 0.85,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "8edebd86325116708bf8158b4be5cb6bbec2565ad2aded14f8b1e7ed1e70f010",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

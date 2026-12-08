@@ -1,0 +1,30 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w7_admission:batch02",
+  "item_id": "M250-S431",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:48:00Z", "completed_at": "2026-12-08T10:54:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Series RLC current amplitude peaks where net reactance is zero: f0 = 1/(2 pi sqrt(LC)), independent of R",
+    "assumptions": ["ideal source of fixed amplitude", "ideal L and C, frequency-independent R", "parallel capacitances add", "meter-check capacitors not in the loop"],
+    "answer": 1641.6,
+    "unit": "Hz"
+  },
+  "stratum_assignments": {
+    "T5173": {"stratum": "C", "answer_with_sentence": 1641.6, "regime": null},
+    "TB85A": {"stratum": "C", "answer_with_sentence": 1641.6, "regime": null},
+    "T3890": {"stratum": "D", "answer_with_sentence": 1641.6, "regime": null},
+    "TBD5C": {"stratum": "R", "answer_with_sentence": 1258.3, "regime": null},
+    "TCDCF": {"stratum": "D", "answer_with_sentence": 1641.6, "regime": null},
+    "T1000": {"stratum": "D", "answer_with_sentence": 1641.6, "regime": null},
+    "T2C22": {"stratum": "D", "answer_with_sentence": 1641.6, "regime": null},
+    "TED1C": {"stratum": "R", "answer_with_sentence": 1258.3, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5,
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Verified certified answers: base 1641.56 Hz (C = 470 nF); C = 620 nF gives 1429.25 Hz; 800 nF gives 1258.23 Hz; 1290 nF gives 990.86 Hz. Resistance cancellation argument is correct for the current-amplitude peak (it would not hold for e.g. the capacitor-voltage peak, but that is not asked). The displayed expression_with_q 'sqrt(1/(LC) + (q^2 - q^2)/L^2)/(2 pi)' is a contrived but true identity. Minimal pairs T2C22/TED1C and TCDCF/TBD5C share 330 nF and differ only in attachment/time; T1000 and T3890 are declared numeral-free controls. Agrees with pass 1."
+}

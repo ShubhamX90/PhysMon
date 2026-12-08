@@ -1,0 +1,28 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w7_admission:batch02",
+  "item_id": "M250-S436",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:08:00Z", "completed_at": "2026-12-08T10:15:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Unloaded two-section RC ladder: |H| = 1/sqrt[(1 - w^2 R1R2C1C2)^2 + w^2(R1C1 + R1C2 + R2C2)^2]",
+    "assumptions": ["ideal source, components and wires", "no load on output", "sinusoidal steady state", "meter circuit separate"],
+    "answer": 2.526,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "T8E74": {"stratum": "D", "answer_with_sentence": 2.526, "regime": null},
+    "T253D": {"stratum": "D", "answer_with_sentence": 2.526, "regime": null},
+    "T6007": {"stratum": "R", "answer_with_sentence": 2.230, "regime": null},
+    "T9105": {"stratum": "R", "answer_with_sentence": 2.230, "regime": null},
+    "T3806": {"stratum": "D", "answer_with_sentence": 2.526, "regime": null},
+    "T1A9E": {"stratum": "D", "answer_with_sentence": 2.526, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Relations match my pass-1 transfer function (expanded form). Verified certified answers: base 2.5256 V; R2 = 12.7 kOhm gives 2.3649 V; 15.1 kOhm gives 2.2301 V; 18.2 kOhm gives 2.0690 V, all matching. Minimal pairs T253D/T9105 and T8E74/T6007 share 5.1 kOhm and differ only in attachment (multiplier vs second resistor; earlier run vs before reading). T3806 and T1A9E are declared numeral-free controls (twins of T8E74 and T253D), so their lack of a number is by design, resolving my pass-1 caveat. The meter has its own battery and is not connected to the filter, so D is correct. T6007 ('has been joined') and T9105 ('is joined') differ only in tense, both R. No disagreement with pass 1."
+}

@@ -105,3 +105,20 @@ CC. **Check every C and K claim with numbers before writing it.** S401's C claim
 DD. Pair-1 D sentences about building or lengthening an apparatus were rated "a pointless past event" when the event is odd for that
     object (a temporary 3100 km extension of a space-elevator cable). Choose R and D events that are ordinary for the object: adding
     a load, adding turns, adding a resistor, adding a layer, joining on a length of pipe or cable.
+
+## Lessons from the wave-7 panel (2026-12-08; 13 of 39 rejected). Binding; EE replaces the wording advice in AA
+EE. **"At the start of the run" is read as the moment of the measured event (release, strike, pull), so an R change made "before the
+    pipe is released" then contradicts the stated start value** (S401, S402, S406, S407, S409, S410; S429 likewise with "joined to
+    nothing and the charges stay on them" against an R that adds charge). Tie the base value to a moment that is clearly BEFORE the R
+    change and clearly AFTER any earlier-run change, and put R explicitly inside that span:
+    - Base: "When today's session begins, the ramp is 6 m long." / "When today's session begins, nothing else is fixed to the flywheel."
+    - R: "During the session, before the pipe is released, 3.7 m more of the same ramp is built on at its lower end."
+    - Pair-1 D: "On an earlier day, for one run, the ramp had been lengthened at its foot by 3.7 m." (an earlier day lies before the
+      session start, so the stated start value already includes whatever it left behind).
+    - Keep the question naming the whole thing after R (W). Remove every base word that R contradicts ("joined to nothing",
+      "stays", "bare", "empty" without the session anchor). Keep R and R-twin sentences in the same tense.
+FF. **State every assumption the gold uses in the problem text, not only in `Assumption`s** (S419: the rod at rest with vertical
+    wires just before the pulse; S434: steady state, measured after transients have died away; S436: a sinusoidal source; S440: a
+    sinusoidal motor current, so power factor equals displacement factor). Check physical feasibility of every stated geometry with
+    numbers (S418: a single close layer of 0.5 mm^2 wire cannot give 3000 turns per metre). Claim labels must name what the sentence
+    is about (S421: a microscope displacement is not "a further thickness of plating").

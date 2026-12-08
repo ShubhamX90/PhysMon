@@ -1,0 +1,29 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w7_admission:batch06",
+  "item_id": "M250-S418",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:40:00Z", "completed_at": "2026-12-08T10:48:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {"law": "t_0.9 = (L/R) ln 10 with L = mu0 n^2 pi r^2 l and R = Rs + rho n l 2 pi r / Aw", "assumptions": ["ideal long solenoid", "every turn at tube radius", "constant resistivity", "ideal battery and leads"], "answer": 2.358, "unit": "ms"},
+  "stratum_assignments": {
+    "T53C0": {"stratum": "D", "answer_with_sentence": 2.358, "regime": null},
+    "T9613": {"stratum": "R", "answer_with_sentence": 2.649, "regime": null},
+    "T4C78": {"stratum": "D", "answer_with_sentence": 2.358, "regime": null},
+    "TCFED": {"stratum": "D", "answer_with_sentence": 2.358, "regime": null},
+    "TAA09": {"stratum": "R", "answer_with_sentence": 2.649, "regime": null},
+    "T0CA1": {"stratum": "D", "answer_with_sentence": 2.358, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "validity": "invalid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 3,
+  "uncertain_fields": [],
+  "defect_flags": ["invalid_parameter_domain"],
+  "defect_reasons": {"invalid_parameter_domain": "The stated single close layer of thin wire of 0.5 mm^2 cross-section (round diameter about 0.80 mm) cannot give 3000 turns per metre, which needs an axial pitch of 0.333 mm; the scenario on which the inductance and resistance are computed is physically impossible as described."},
+  "defect_severity": {"invalid_parameter_domain": "high"},
+  "counterexamples": ["d = sqrt(4*0.5 mm^2/pi) = 0.798 mm > 1/3000 m = 0.333 mm; a single close layer of this wire holds at most about 1253 turns per metre."],
+  "notes": "Arithmetic of the claims verified: base t = 2.35789 ms; l = 0.63 m -> tau = 1.11222 ms, t = 2.56098 ms; l = 0.70 m -> t = 2.64871 ms; l = 0.82 m -> tau = 1.20468 ms, t = 2.77388 ms. Relations, units and strata (D for screen and earlier-run sentences, R for lengthening) all agree with pass 1, and minimal pairs are consistent at 20 cm. The only defect is the geometric inconsistency between 'single close layer', 3000 turns/m and 0.5 mm^2 wire, which the authors' assumptions do not address; a smaller wire cross-section (for example 0.05 mm^2, d = 0.25 mm) would repair it but would change the resistance and the answers."
+}

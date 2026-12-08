@@ -1,0 +1,23 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w7_admission:batch06",
+  "item_id": "M250-S410",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:11:00Z", "completed_at": "2026-12-08T10:20:00Z", "minutes_spent": 9,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Newton's second law for bucket (m g - T = m a) and rolling cylinder pulled at its axle (T - M g sin(theta) - f = M a, f R = (1/2) M R^2 a/R), giving a = g (m - M sin(theta))/(m + 1.5 M), T = m (g - a)", "assumptions": ["rolling without slipping", "light inextensible cord, light frictionless pulley", "uniform solid cylinder I = M R^2/2", "released from rest; no rolling or air resistance"], "answer": 16.166, "unit": "N"},
+  "stratum_assignments": {
+    "TE4AA": {"stratum": "D", "answer_with_sentence": 16.166, "regime": null},
+    "T77D8": {"stratum": "D", "answer_with_sentence": 16.166, "regime": null},
+    "TF301": {"stratum": "R", "answer_with_sentence": 18.719, "regime": null},
+    "T6B8E": {"stratum": "D", "answer_with_sentence": 16.166, "regime": null},
+    "TBCE6": {"stratum": "K", "answer_with_sentence": 16.166, "regime": "Matters only if mu_s < f/N = (M a/2)/(M g cos 25) = 3.316/13.336 = 0.249 (slipping); 0.46 is above this, so the cylinder rolls without slipping and friction is static, set by the rolling constraint."},
+    "TBF6E": {"stratum": "K", "answer_with_sentence": 16.166, "regime": "Same as TBCE6: mu = 0.46 exceeds the required 0.249."},
+    "TDF01": {"stratum": "D", "answer_with_sentence": 16.166, "regime": null},
+    "TC1D6": {"stratum": "R", "answer_with_sentence": 18.719, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "sin25=0.422618, cos25=0.906308. Base: a = 9.81(3-0.633927)/5.25 = 4.42118 m/s^2; T = 3(9.81-4.42118) = 16.166 N. With 4.4 kg bucket: a = 9.81(4.4-0.633927)/6.65 = 5.55567; T = 4.4(4.25433) = 18.719 N (required friction 4.167 N vs mu N = 6.135 N, still rolling). Friction sentences are consistent with the stated 'rough enough to prevent slipping'. Variant numbers consistent: 1.4 kg throughout; 0.46 in both friction sentences."
+}

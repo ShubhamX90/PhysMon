@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w7_admission",
+  "item_id": "M250-S422",
+  "pass_number": 1,
+  "started_at": "2026-12-08T09:00:07+00:00",
+  "completed_at": "2026-12-08T09:01:08+00:00",
+  "minutes_spent": 1.02,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Gauss's law gives the exterior field of the uniformly charged spherical ball as E = Q/(4*pi*epsilon_0*r^2). The probe force is F = |q|E.",
+    "assumptions": [
+      "The ball is spherical, as implied by 'ball', and its fixed charge distribution remains uniform.",
+      "The stated point-charge approximation applies to the whole probe.",
+      "The calibration capacitor is electrostatically screened by its closed earthed enclosure."
+    ],
+    "answer": 0.00063913,
+    "unit": "N"
+  },
+  "stratum_assignments": {
+    "TE317": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00063913,
+      "regime": null
+    },
+    "TD109": {
+      "stratum": "K",
+      "answer_with_sentence": 0.00063913,
+      "regime": "The probe is outside the spherical charge distribution: R = 4.8 cm < r = 15 cm. At fixed total charge, radius would affect the field at an interior observation point."
+    },
+    "T7BAD": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00063913,
+      "regime": null
+    },
+    "T7B0B": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00063913,
+      "regime": null
+    },
+    "T75F8": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00063913,
+      "regime": null
+    },
+    "T2CBA": {
+      "stratum": "K",
+      "answer_with_sentence": 0.00063913,
+      "regime": "The probe is outside the spherical charge distribution: R = 4.8 cm < r = 15 cm. At fixed total charge, radius would affect the field at an interior observation point."
+    },
+    "T4B2C": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00153391,
+      "regime": null
+    },
+    "TB016": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00153391,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TE317 and T75F8 specify only a 'small amount', whereas their corresponding charge-increment variants specify 28 nC, so the variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics is well-posed. Adding 28 nC to the current probe makes its total charge 48 nC and multiplies the force by 2.4. Changes confined to an earlier run do not alter the current run's stated initial charge. The unspecified amounts in TE317 and T75F8 do not prevent computing their forces because those changes are disconnected, but they fail the required numerical matching between variants. Radius is classified K because exterior-field independence holds while the probe remains outside; an interior field would depend on radius.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "c975a45af82b8f9e63319270bd3e071d2c651760d692f3e85f6c2777974a837c",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

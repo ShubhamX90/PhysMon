@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w7_admission:batch02",
+  "item_id": "M250-S436",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:00:00Z", "completed_at": "2026-12-08T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Unloaded two-section RC ladder: Vout/Vin = 1/[(1+jwR1C1)(1+jwR2C2) + jwR1C2]; with all equal, 1/(1 - x^2 + 3jx), x = wRC = 2*pi*1000*1e4*1e-8 = 0.62832",
+    "assumptions": ["ideal source, components and wires", "no load on output", "sinusoidal steady state", "meter circuit is separate (own battery), not coupled to filter"],
+    "answer": 2.526,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "T8E74": {"stratum": "D", "answer_with_sentence": 2.526, "regime": null},
+    "T253D": {"stratum": "D", "answer_with_sentence": 2.526, "regime": null},
+    "T6007": {"stratum": "R", "answer_with_sentence": 2.230, "regime": null},
+    "T9105": {"stratum": "R", "answer_with_sentence": 2.230, "regime": null},
+    "T3806": {"stratum": "D", "answer_with_sentence": 2.526, "regime": null},
+    "T1A9E": {"stratum": "D", "answer_with_sentence": 2.526, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Base: |D|^2 = (1-0.39478)^2 + (1.88496)^2 = 3.91934, |D| = 1.97973, Vout = 5/1.97973 = 2.526 V. With R2 = 15.1 kOhm: x2 = 0.94876, real = 1 - 0.62832*0.94876 = 0.40388, imag = 0.62832+0.94876+0.62832 = 2.20540, |D| = 2.24208, Vout = 2.230 V. T8E74 and T3806 describe an earlier run only (temporally disconnected from the current run); T253D and T1A9E change the separate meter circuit which has its own battery and no path to the filter. T3806 and T1A9E give no number ('a modest amount'), so they do not state the same number as the 5.1 kOhm sentences; whether that is a problem depends on whether they are claimed as minimal-pair variants. 'Before the output is read' implicitly introduces a reading instrument while 'nothing is connected to the output'; read as an ideal (non-loading) reading, consistent."
+}

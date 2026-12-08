@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w7_admission:batch07",
+  "item_id": "M250-S435",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:34:00Z", "completed_at": "2026-12-08T10:39:00Z", "minutes_spent": 5,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Superposition of DC and AC across a resistor: mean of (E + sqrt(2)*Vrms*sin(wt+phi))^2/R over whole cycles = (E^2 + Vrms^2)/R; cross term averages to zero", "assumptions": ["ideal sources, no internal resistance", "constant resistance", "average over whole number of cycles"], "answer": 10.4, "unit": "W"},
+  "stratum_assignments": {
+    "TE22C": {"stratum": "D", "answer_with_sentence": 10.4, "regime": null},
+    "T59BE": {"stratum": "C", "answer_with_sentence": 10.4, "regime": null},
+    "T866D": {"stratum": "R", "answer_with_sentence": 19.4, "regime": null},
+    "T50FC": {"stratum": "D", "answer_with_sentence": 10.4, "regime": null},
+    "T830C": {"stratum": "D", "answer_with_sentence": 10.4, "regime": null},
+    "T79DD": {"stratum": "R", "answer_with_sentence": 19.4, "regime": null},
+    "TA55E": {"stratum": "D", "answer_with_sentence": 10.4, "regime": null},
+    "T849E": {"stratum": "C", "answer_with_sentence": 10.4, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["rendering_not_minimal"],
+  "defect_reasons": {"rendering_not_minimal": "T50FC and T830C say 'a modest amount of emf' while the matching sentences state 3 V."},
+  "defect_severity": {"rendering_not_minimal": "low"},
+  "counterexamples": [],
+  "notes": "Base (36+16)/5 = 10.4 W; with a further 3 V in series with the battery (9 V): (81+16)/5 = 19.4 W. The switch-on phase enters v(t) but the DC-AC cross term and the sin^2 term average independently of phase over whole cycles, so phase cancels (C). The stack of cells is wired to nothing else, so adding a cell to it is disconnected."
+}

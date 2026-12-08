@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w7_admission:batch04",
+  "item_id": "M250-S416",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:00:00Z", "completed_at": "2026-12-08T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Energy conservation on the frictionless ramp, v0 = sqrt(2 g h); magnetic braking of the leading side with only one side in the field: m dv/dt = -B^2 L^2 v / R, so m dv/dx = -B^2 L^2 / R and stopping distance d = m v0 R / (B^2 L^2).",
+    "assumptions": ["frame starts from rest, slides without friction and without rotation", "only the leading side is in the field throughout (frame long enough)", "negligible self-inductance", "non-relativistic, air resistance ignored", "frame lies flat with field perpendicular to its plane"],
+    "answer": 0.1248,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "TCCEA": {"stratum": "D", "answer_with_sentence": 0.1248, "regime": null},
+    "T2B91": {"stratum": "R", "answer_with_sentence": 0.1835, "regime": null},
+    "TECDD": {"stratum": "R", "answer_with_sentence": 0.1835, "regime": null},
+    "T66EB": {"stratum": "D", "answer_with_sentence": 0.1248, "regime": null},
+    "TB9B0": {"stratum": "D", "answer_with_sentence": 0.1248, "regime": null},
+    "T22F3": {"stratum": "K", "answer_with_sentence": 0.1248, "regime": "frame length in the direction of travel exceeds the stopping distance (12.5 cm, or 18.3 cm with 40 g added), so the trailing side never enters the field"},
+    "T9CD8": {"stratum": "K", "answer_with_sentence": 0.1248, "regime": "frame length exceeds the stopping distance so only the leading side cuts field lines"},
+    "T91F5": {"stratum": "D", "answer_with_sentence": 0.1248, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "TCCEA and TB9B0 state no number while their apparent variants (T91F5, T66EB) state 40 g; if they are meant as minimal pairs with the numbered sentences this would be rendering_not_minimal, to be checked in pass 2."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "v0 = sqrt(2*9.81*0.12) = 1.5344 m/s; d = 0.085*1.5344*0.003/(0.7^2*0.08^2) = 3.9128e-4/3.136e-3 = 0.1248 m. With 125 g total, d = 0.1835 m. The base's 'at the start of the run, nothing else is fixed to the frame' and 'before the frame is released, 40 g is glued' read consistently only if gluing happens after the start of the run and before release; slightly awkward but not contradictory."
+}

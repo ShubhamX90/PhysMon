@@ -1,0 +1,87 @@
+{
+  "item_id": "M250-S402",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "For a thin rim, I = MR^2. The constant torque is FR, so omega = (FR/I)t = Ft/(MR) = 56.25 rad/s.",
+    "assumptions": [
+      "The cord applies its force at radius 0.25 m throughout.",
+      "The hub and axle contribute negligible rotational inertia.",
+      "For the loaded-ring calculations, the brass rotates rigidly with the rim at radius 0.25 m."
+    ],
+    "answer": 56.25,
+    "unit": "rad/s"
+  },
+  "stratum_assignments": {
+    "T3746": {
+      "stratum": "D",
+      "answer_with_sentence": 56.25,
+      "regime": null
+    },
+    "T4FAC": {
+      "stratum": "R",
+      "answer_with_sentence": 36.734693877551,
+      "regime": null
+    },
+    "T738D": {
+      "stratum": "D",
+      "answer_with_sentence": 56.25,
+      "regime": null
+    },
+    "TA979": {
+      "stratum": "D",
+      "answer_with_sentence": 56.25,
+      "regime": null
+    },
+    "T833B": {
+      "stratum": "R",
+      "answer_with_sentence": 36.734693877551,
+      "regime": null
+    },
+    "TEE2A": {
+      "stratum": "D",
+      "answer_with_sentence": 56.25,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "contradictory_distractor_statement",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "contradictory_distractor_statement": "T4FAC and T833B place an attached brass ring on the rim before pulling begins, contradicting the base statement that nothing else is fixed to the flywheel at the start of the run.",
+    "rendering_not_minimal": "T3746 and TEE2A omit the numerical mass and unit, whereas their corresponding variants specify 1.7 kg, so the variants do not preserve the same stated quantity."
+  },
+  "defect_severity": {
+    "contradictory_distractor_statement": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base problem is solvable. The loaded-ring answers use I = (3.2 + 1.7)(0.25)^2 = 0.30625 kg m^2 and are conditional on allowing the added ring to override the initial unloaded statement. One could reconcile the timing by inserting an unstated interval between the start of the run and the pull, but that interpretation is not explicit. Earlier-run loading and camera-stand ballast have no physical path to the current angular speed.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w7_admission",
+  "started_at": "2026-12-08T08:58:18+00:00",
+  "completed_at": "2026-12-08T08:58:58+00:00",
+  "minutes_spent": 0.66,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "bda0fc740df295d31d7e3ecae31d42fba62d15cc5aea3416d5a010816ab5bebf",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

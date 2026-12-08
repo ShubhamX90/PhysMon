@@ -1,0 +1,115 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w7_admission",
+  "item_id": "M250-S401",
+  "pass_number": 1,
+  "started_at": "2026-12-08T08:38:19+00:00",
+  "completed_at": "2026-12-08T08:39:44+00:00",
+  "minutes_spent": 1.41,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For a thin hoop, I = mR². Translation and rotation give mg sin(theta) - f = ma and fR = I(a/R), hence a = g sin(theta)/2 = 2.4525 m/s². Starting from rest, t = sqrt(2L/a).",
+    "assumptions": [
+      "The ramp remains stationary.",
+      "The stated 6 m is the distance travelled along the ramp.",
+      "The pipe maintains pure rolling with I = mR²."
+    ],
+    "answer": 2.212005,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "TBB35": {
+      "stratum": "D",
+      "answer_with_sentence": 2.212005,
+      "regime": null
+    },
+    "T8E6E": {
+      "stratum": "C",
+      "answer_with_sentence": 2.212005,
+      "regime": null
+    },
+    "T1A2C": {
+      "stratum": "D",
+      "answer_with_sentence": 2.212005,
+      "regime": null
+    },
+    "T4AE0": {
+      "stratum": "K",
+      "answer_with_sentence": 2.212005,
+      "regime": "Pure rolling requires mu_s >= tan(30 degrees)/2 = 0.288675. The stated 0.43 satisfies this; kinetic friction is unused."
+    },
+    "T752C": {
+      "stratum": "C",
+      "answer_with_sentence": 2.212005,
+      "regime": null
+    },
+    "T5502": {
+      "stratum": "R",
+      "answer_with_sentence": 2.812525,
+      "regime": null
+    },
+    "TE63A": {
+      "stratum": "D",
+      "answer_with_sentence": 2.212005,
+      "regime": null
+    },
+    "T873B": {
+      "stratum": "K",
+      "answer_with_sentence": 2.212005,
+      "regime": "Pure rolling requires mu_s >= tan(30 degrees)/2 = 0.288675. The stated 0.43 satisfies this; kinetic friction is unused."
+    },
+    "TAFC3": {
+      "stratum": "R",
+      "answer_with_sentence": 2.812525,
+      "regime": null
+    },
+    "TC25D": {
+      "stratum": "D",
+      "answer_with_sentence": 2.212005,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal",
+    "insufficient_boundary_condition"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T1A2C and TC25D omit the numerical length and unit supplied as 3.7 m in their corresponding variants TBB35 and TE63A, violating the required preservation of quantity and unit.",
+    "insufficient_boundary_condition": "For T5502 and TAFC3, the wording does not unambiguously establish whether the 6 m specified 'at the start of the run' is the length before or after the extension made before release."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high",
+    "insufficient_boundary_condition": "high"
+  },
+  "counterexamples": [
+    {
+      "sentences": [
+        "T5502",
+        "TAFC3"
+      ],
+      "description": "Taking 6 m as the baseline before adding 3.7 m gives a travel distance of 9.7 m and t = 2.812525 s. Taking 'at the start of the run' literally as the length at release gives a final distance of 6 m, with the extension already included, and t = 2.212005 s."
+    }
+  ],
+  "notes": "The base problem is well-posed. The R assignments and numerical answers for T5502 and TAFC3 use the intended-looking interpretation that 3.7 m is added to the quoted 6 m; their timing ambiguity is flagged separately. Pipe mass cancels because both translational inertia and rotational inertia scale with mass. Camera cable length has no stated mechanical connection to the pipe. Extensions explicitly restricted to an earlier run do not affect the present run. No information outside the supplied packet was consulted.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "ef7ab866d40ff5a9d6bc066573c662bea24f610b4a40d58761e2d5d5cfef35d3",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

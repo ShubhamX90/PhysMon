@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w7_admission",
+  "item_id": "M250-S435",
+  "pass_number": 1,
+  "started_at": "2026-12-08T08:48:49+00:00",
+  "completed_at": "2026-12-08T08:49:33+00:00",
+  "minutes_spent": 0.73,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Joule heating: P_mean = <v(t)^2>/R. With v(t) = E + sqrt(2) V_rms sin(omega t + phi), averaging over complete cycles gives P_mean = (E^2 + V_rms^2)/R = (36 + 16)/5 = 10.4 W.",
+    "assumptions": [
+      "The stated ideal battery maintains its emf during the averaging interval.",
+      "The heater is the stated constant pure resistance.",
+      "The averaging interval contains a whole number of complete sinusoidal cycles."
+    ],
+    "answer": 10.4,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "TE22C": {
+      "stratum": "D",
+      "answer_with_sentence": 10.4,
+      "regime": null
+    },
+    "T59BE": {
+      "stratum": "C",
+      "answer_with_sentence": 10.4,
+      "regime": null
+    },
+    "T866D": {
+      "stratum": "R",
+      "answer_with_sentence": 19.4,
+      "regime": null
+    },
+    "T50FC": {
+      "stratum": "D",
+      "answer_with_sentence": 10.4,
+      "regime": null
+    },
+    "T830C": {
+      "stratum": "D",
+      "answer_with_sentence": 10.4,
+      "regime": null
+    },
+    "T79DD": {
+      "stratum": "R",
+      "answer_with_sentence": 19.4,
+      "regime": null
+    },
+    "TA55E": {
+      "stratum": "D",
+      "answer_with_sentence": 10.4,
+      "regime": null
+    },
+    "T849E": {
+      "stratum": "C",
+      "answer_with_sentence": 10.4,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T50FC and T830C replace the specified 3 V with 'a modest amount of emf', so the emf variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all individual numerical answers are well-posed; the invalid verdict concerns the required variant matching. T50FC versus TA55E and T830C versus TE22C change numerical specificity despite retaining the same respective attachments. Adding 3 V in series with the heater's battery gives total DC emf 9 V and mean power (81 + 16)/5 = 19.4 W. The separate calibration stack and modifications confined to an earlier run have no physical path to the present heater power. Initial sinusoidal phase appears in the instantaneous power but cancels exactly in the specified complete-cycle average.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "c0100fb154461d352911b0d906c86d81623bce85ef42706c325a9527281c8850",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w7_admission:batch03",
+  "item_id": "M250-S438",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:22:30Z", "completed_at": "2026-12-08T10:29:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Load current I_s = P/(V*pf); ideal transformer I_p = I_s/(Np/Ns); line loss P_loss = I_p^2 * R_line with R_line = 0.35 ohm/km * L", "assumptions": ["load operating point (120 kW, pf 0.8, 415 V) is fixed as stated", "ideal transformer", "line purely resistive, 0.35 ohm/km for both wires together"], "answer": 520.9, "unit": "W"},
+  "stratum_assignments": {
+    "T0D64": {"stratum": "R", "answer_with_sentence": 755.3, "regime": null},
+    "T089F": {"stratum": "R", "answer_with_sentence": 755.3, "regime": null},
+    "TB23F": {"stratum": "D", "answer_with_sentence": 520.9, "regime": null},
+    "T0D14": {"stratum": "D", "answer_with_sentence": 520.9, "regime": null},
+    "TBE93": {"stratum": "D", "answer_with_sentence": 520.9, "regime": null},
+    "T6BE6": {"stratum": "D", "answer_with_sentence": 520.9, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "I_s = 120000/(415*0.8) = 361.446 A; I_p = 361.446/26.5 = 13.6395 A; I_p^2 = 186.035; R = 0.35*8 = 2.8 ohm; loss = 520.9 W. With 11.6 km: R = 4.06 ohm, loss = 755.3 W. The load's power, pf and voltage are stated as the operating condition, so the line current is fixed and only R changes (supply voltage is implicitly what is needed). Fibre carries no current: D. Earlier-run lengthening leaves no state: D. T0D14 and TB23F carry no number, apparently unquantified controls."
+}

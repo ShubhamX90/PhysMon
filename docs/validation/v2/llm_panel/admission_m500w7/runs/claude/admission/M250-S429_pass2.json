@@ -1,0 +1,25 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w7_admission:batch03",
+  "item_id": "M250-S429",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:42:30Z", "completed_at": "2026-12-08T10:48:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {"law": "U = Q^2/(2C), C = eps0*w*l/(d - t) for an isolated capacitor with a floating conducting slab", "assumptions": ["isolated plates, fixed charge", "uniform field, no edge effects", "uncharged slab clear of both plates"], "answer": 121.98, "unit": "uJ"},
+  "stratum_assignments": {
+    "TB7D1": {"stratum": "D", "answer_with_sentence": 121.98, "regime": null},
+    "T74CE": {"stratum": "C", "answer_with_sentence": 121.98, "regime": null},
+    "TF010": {"stratum": "D", "answer_with_sentence": 121.98, "regime": null},
+    "T9481": {"stratum": "D", "answer_with_sentence": 121.98, "regime": null},
+    "TA131": {"stratum": "C", "answer_with_sentence": 121.98, "regime": null},
+    "TEDF1": {"stratum": "R", "answer_with_sentence": 286.79, "regime": null},
+    "TA72A": {"stratum": "D", "answer_with_sentence": 121.98, "regime": null},
+    "T9FD0": {"stratum": "R", "answer_with_sentence": 286.79, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": ["other"], "defect_reasons": {"other": "'each of the two plates has been charged up further by 32 nC' does not state 'of its own sign'; the authors' wiring (magnitude Q + q on each plate) is the natural reading, but a literal +32 nC on both plates would leave the gap energy unchanged."}, "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Base 121.979 uJ matches. R answers scale as ((60+q)/60)^2: 17 -> 1.64694*121.979 = 200.89; 32 -> 2.35111*121.979 = 286.79; 47 -> 3.18028*121.979 = 387.93 uJ. All match. C cancellation expression Q^2 (q + d - t - q)/(2 eps0 w l) is correct; slab distances 1.9, 3.2, 4.5 mm all keep the slab clear of both plates (0 < q < 9 mm). Minimal pairs T9481/T9FD0 and TF010/TEDF1 share 'charged up further by 32 nC' and differ only in attachment; numeral-free controls TB7D1/TA72A declared. The authors' wiring confirms my pass-1 reading of the R sentences; the low wording flag from pass 1 stands. No disagreement with pass 1."
+}

@@ -1,0 +1,97 @@
+{
+  "item_id": "M250-S416",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Energy conservation before entry gives v0 = sqrt(2gh). During entry, emf = Bwv, current = Bwv/R, and magnetic drag = B^2 w^2 v/R. Consequently m dv/dx = -B^2 w^2/R and the limiting penetration is x = mR sqrt(2gh)/(B^2 w^2).",
+    "assumptions": [
+      "The transverse leading side has length w = 0.08 m.",
+      "The frame reaches the magnetic boundary after descending through 0.12 m.",
+      "Coming to rest means the asymptotic limit of the magnetic braking motion.",
+      "Attached insulating plastic moves rigidly with the frame and does not change its electrical resistance or its vertical displacement."
+    ],
+    "answer": 0.1247683,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "TCCEA": {
+      "stratum": "D",
+      "answer_with_sentence": 0.1247683,
+      "regime": null
+    },
+    "T2B91": {
+      "stratum": "R",
+      "answer_with_sentence": 0.1834828,
+      "regime": null
+    },
+    "TECDD": {
+      "stratum": "R",
+      "answer_with_sentence": 0.1834828,
+      "regime": null
+    },
+    "T66EB": {
+      "stratum": "D",
+      "answer_with_sentence": 0.1247683,
+      "regime": null
+    },
+    "TB9B0": {
+      "stratum": "D",
+      "answer_with_sentence": 0.1247683,
+      "regime": null
+    },
+    "T22F3": {
+      "stratum": "K",
+      "answer_with_sentence": 0.1247683,
+      "regime": "The longitudinal length exceeds the limiting penetration, so the trailing side remains outside the field: L > 0.1247683 m. The stated 0.37 m satisfies this."
+    },
+    "T9CD8": {
+      "stratum": "K",
+      "answer_with_sentence": 0.1247683,
+      "regime": "The longitudinal length exceeds the limiting penetration, so the trailing side remains outside the field: L > 0.1247683 m. The stated 0.37 m satisfies this."
+    },
+    "T91F5": {
+      "stratum": "D",
+      "answer_with_sentence": 0.1247683,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The required preservation of numerical value and unit fails: TCCEA omits the 40 g specified in T91F5, and TB9B0 omits the 40 g specified in T66EB."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "TCCEA permits an earlier-run load of 10 g, whereas T91F5 specifies 40 g; likewise TB9B0 permits 10 g of tripod ballast while T66EB specifies 40 g."
+  ],
+  "notes": "The physics and numerical answers are consistent under the conventional interpretation of stopping distance as a limiting distance. Specifically, v(t) = v0 exp[-B^2 w^2 t/(mR)], so exact rest is approached asymptotically. The added plastic gives total moving mass 0.125 kg. The initial statement that nothing is attached can precede the later attachment before release, so it need not be contradictory. The invalid verdict concerns the stated numerical-preservation requirement for variants, rather than the braking calculation.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w7_admission",
+  "started_at": "2026-12-08T08:36:39+00:00",
+  "completed_at": "2026-12-08T08:37:55+00:00",
+  "minutes_spent": 1.27,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "cf0400e5ed93bbdf7bb636de3e814cb8d6dd410c23da37f19dc27e580883f52b",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w7_admission",
+  "item_id": "M250-S417",
+  "pass_number": 1,
+  "started_at": "2026-12-08T08:56:36+00:00",
+  "completed_at": "2026-12-08T08:57:27+00:00",
+  "minutes_spent": 0.85,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The motional emf is E = B r²ω/2, the current is I = E/R, and the braking torque is I B r²/2. With rotational inertia J = m r²/2, J dω/dt = -B²r⁴ω/(4R). Therefore t = [2mR/(B²r²)] ln(4). The wire resistance is R = ρL/A = 0.0408 Ω, giving t = 7.75868 s.",
+    "assumptions": [
+      "The disc undergoes classical rigid rotation.",
+      "The stated resistivity and wire cross-section remain constant during the slowing.",
+      "The added wire, where specified for the present run, increases the original 1.2 m length before circuit closure."
+    ],
+    "answer": 7.75868,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "TD71B": {
+      "stratum": "R",
+      "answer_with_sentence": 14.22425,
+      "regime": null
+    },
+    "T4CE8": {
+      "stratum": "D",
+      "answer_with_sentence": 7.75868,
+      "regime": null
+    },
+    "T2E2B": {
+      "stratum": "D",
+      "answer_with_sentence": 7.75868,
+      "regime": null
+    },
+    "TCD3A": {
+      "stratum": "K",
+      "answer_with_sentence": 7.75868,
+      "regime": "The pole-face radius is at least the disc radius, so the magnetic field covers the entire disc; 19 cm exceeds 12 cm."
+    },
+    "T8FA7": {
+      "stratum": "K",
+      "answer_with_sentence": 7.75868,
+      "regime": "The pole-face radius is at least the disc radius, so the magnetic field covers the entire disc; 19 cm exceeds 12 cm."
+    },
+    "T53DE": {
+      "stratum": "D",
+      "answer_with_sentence": 7.75868,
+      "regime": null
+    },
+    "T22D4": {
+      "stratum": "D",
+      "answer_with_sentence": 7.75868,
+      "regime": null
+    },
+    "T3D65": {
+      "stratum": "R",
+      "answer_with_sentence": 14.22425,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T4CE8 and T53DE omit the numerical length and unit, whereas their corresponding variants T22D4 and T2E2B specify 1 m, violating the required preservation of number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics is well-posed and the slowing time is independent of the initial nonzero angular speed. Adding 1 m of resistance wire raises the resistance to 0.0748 Ω and increases the time by 2.2/1.2. Optical-link length and modifications confined to an earlier run do not affect the present disc dynamics. The omitted lengths in T4CE8 and T53DE do not prevent solving those renderings, but they invalidate the required numerical matching between variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "896840fb2742bf0bf3551a1fac514d7d14597b548fc05706152b53a5ef089753",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

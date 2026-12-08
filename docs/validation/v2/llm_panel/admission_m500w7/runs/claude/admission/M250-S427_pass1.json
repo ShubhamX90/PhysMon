@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w7_admission:batch04",
+  "item_id": "M250-S427",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:15:00Z", "completed_at": "2026-12-08T10:24:00Z", "minutes_spent": 9,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Energy stored in a capacitor at fixed voltage U = (1/2) C V^2 with C = C_wall + C_bottom in parallel; C_wall = 2 pi eps0 epsr h / ln(b/a), b = a + t; C_bottom = eps0 epsr pi a^2 / t.",
+    "assumptions": ["coatings in parallel at the same 8 kV", "no end or corner effects", "linear dielectric, no breakdown", "inner radius a = 4 cm, outer radius 4.3 cm, coated wall height 12 cm"],
+    "answer": 0.02057,
+    "unit": "J"
+  },
+  "stratum_assignments": {
+    "T01E0": {"stratum": "D", "answer_with_sentence": 0.02057, "regime": null},
+    "T8032": {"stratum": "D", "answer_with_sentence": 0.02057, "regime": null},
+    "TE2A9": {"stratum": "D", "answer_with_sentence": 0.02057, "regime": null},
+    "TC4F0": {"stratum": "R", "answer_with_sentence": 0.03091, "regime": null},
+    "TCB38": {"stratum": "D", "answer_with_sentence": 0.02057, "regime": null},
+    "TDDF9": {"stratum": "R", "answer_with_sentence": 0.03091, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "ln(4.3/4) = 0.0723207; C_wall = 2*pi*8.854e-12*6*0.12/0.0723207 = 5.5385e-10 F; C_bottom = 8.854e-12*6*pi*0.04^2/0.003 = 8.901e-11 F; C = 6.4286e-10 F; U = 0.5*C*(8000)^2 = 0.020571 J. With coatings extended to 19 cm: C_wall = 8.7692e-10 F, C = 9.6593e-10 F, U = 0.030910 J. T8032/TE2A9 and T01E0/TCB38 are pairs of number/no-number wording; the magnifier and the earlier run have no path to the energy. The voltmeter is mentioned only via 'the dial of the voltmeter' and is not otherwise introduced; harmless."
+}

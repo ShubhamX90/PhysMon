@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w7_admission:batch07",
+  "item_id": "M250-S425",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:23:00Z", "completed_at": "2026-12-08T10:29:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Energy of an isolated charged conducting sphere U = Q^2/(2C), C = 4*pi*eps0*R, so U = Q^2/(8*pi*eps0*R)", "assumptions": ["isolated sphere", "charge stays on the sphere", "no breakdown"], "answer": 0.11984, "unit": "J"},
+  "stratum_assignments": {
+    "T138F": {"stratum": "D", "answer_with_sentence": 0.11984, "regime": null},
+    "T38E9": {"stratum": "D", "answer_with_sentence": 0.11984, "regime": null},
+    "TA4C3": {"stratum": "R", "answer_with_sentence": 0.32626, "regime": null},
+    "T8A4C": {"stratum": "D", "answer_with_sentence": 0.11984, "regime": null},
+    "T0FDF": {"stratum": "D", "answer_with_sentence": 0.11984, "regime": null},
+    "T29DA": {"stratum": "K", "answer_with_sentence": 0.11984, "regime": "breakdown field above the surface field Q/(4*pi*eps0*R^2) = 0.80 MV/m"},
+    "T9643": {"stratum": "R", "answer_with_sentence": 0.32626, "regime": null},
+    "T3F71": {"stratum": "K", "answer_with_sentence": 0.11984, "regime": "breakdown field above the surface field 0.80 MV/m"}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["rendering_not_minimal"],
+  "defect_reasons": {"rendering_not_minimal": "T38E9 and T0FDF say 'a further small amount' while the matching sentences state 1.3 uC."},
+  "defect_severity": {"rendering_not_minimal": "low"},
+  "counterexamples": [],
+  "notes": "8*pi*eps0*R = 8*pi*8.854e-12*0.15 = 3.3379e-11 F; U = (2e-6)^2/3.3379e-11 = 0.11984 J. With 3.3 uC: 1.089e-11/3.3379e-11 = 0.32626 J; surface field then 1.32 MV/m, still below 2.6 MV/m. Test ball is inside a closed earthed box far away, so it has no path to the sphere's field energy."
+}

@@ -1,0 +1,27 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w7_admission:batch08",
+  "item_id": "M250-S402",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:00:00Z", "completed_at": "2026-12-08T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Rotational Newton's second law tau = I alpha with I = M R^2 for a thin rim; omega = alpha t from rest", "assumptions": ["thin rim, all mass at R = 0.25 m", "spokes massless, frictionless axle", "constant tangential force, cord does not slip", "starts from rest"], "answer": 56.25, "unit": "rad/s"},
+  "stratum_assignments": {
+    "T3746": {"stratum": "D", "answer_with_sentence": 56.25, "regime": null},
+    "T4FAC": {"stratum": "R", "answer_with_sentence": 36.73, "regime": null},
+    "T738D": {"stratum": "D", "answer_with_sentence": 56.25, "regime": null},
+    "TA979": {"stratum": "D", "answer_with_sentence": 56.25, "regime": null},
+    "T833B": {"stratum": "R", "answer_with_sentence": 36.73, "regime": null},
+    "TEE2A": {"stratum": "D", "answer_with_sentence": 56.25, "regime": null}
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 3,
+  "uncertain_fields": [],
+  "defect_flags": ["contradictory_distractor_statement", "rendering_not_minimal"],
+  "defect_reasons": {
+    "contradictory_distractor_statement": "The base states that at the start of the run nothing else is fixed to the flywheel, while T4FAC and T833B say the brass ring is clamped to the rim before the cord is pulled (i.e. at the start of the run), so these added sentences contradict the base text.",
+    "rendering_not_minimal": "T3746 and TEE2A state no mass value, whereas their apparent variants (T738D, TA979) state 1.7 kg; if they are meant as variants they differ in more than the attachment."
+  },
+  "defect_severity": {"contradictory_distractor_statement": "high", "rendering_not_minimal": "low"},
+  "counterexamples": [],
+  "notes": "Base: I = 3.2*0.25^2 = 0.2 kg m^2, tau = 18*0.25 = 4.5 N m, alpha = 22.5 rad/s^2, omega = 22.5*2.5 = 56.25 rad/s. With 1.7 kg thin ring at ~0.25 m: I = 4.9*0.0625 = 0.30625 kg m^2, alpha = 14.694 rad/s^2, omega = 36.73 rad/s (ring radius taken equal to rim radius, thin). Earlier-run and camera-stand sentences have no path to the target."
+}

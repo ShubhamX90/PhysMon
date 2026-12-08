@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w7_admission:batch08",
+  "item_id": "M250-S402",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:08:00Z", "completed_at": "2026-12-08T10:15:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {"law": "tau = I alpha, I = M R^2, omega = F R t / I", "assumptions": ["thin rim, mass at R", "frictionless axle", "constant tangential pull, no slip", "starts from rest"], "answer": 56.25, "unit": "rad/s"},
+  "stratum_assignments": {
+    "T3746": {"stratum": "D", "answer_with_sentence": 56.25, "regime": null},
+    "T4FAC": {"stratum": "R", "answer_with_sentence": 36.7347, "regime": null},
+    "T738D": {"stratum": "D", "answer_with_sentence": 56.25, "regime": null},
+    "TA979": {"stratum": "D", "answer_with_sentence": 56.25, "regime": null},
+    "T833B": {"stratum": "R", "answer_with_sentence": 36.7347, "regime": null},
+    "TEE2A": {"stratum": "D", "answer_with_sentence": 56.25, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "validity": "invalid",
+  "clarity": "ambiguous", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 3,
+  "uncertain_fields": [],
+  "defect_flags": ["contradictory_distractor_statement"],
+  "defect_reasons": {
+    "contradictory_distractor_statement": "The base says that at the start of the run nothing else is fixed to the flywheel (and the input M is defined as the rim with nothing else fixed to it), but the R sentences T4FAC and T833B have brass clamped to the rim before the cord is pulled, i.e. at the start of the run, so the problem with either R sentence contradicts itself."
+  },
+  "defect_severity": {"contradictory_distractor_statement": "high"},
+  "counterexamples": ["Base + T833B: 'at the start of the run nothing else is fixed to the flywheel' and 'Before the cord is pulled, an extra 1.7 kg of brass is clamped round the rim' cannot both hold if the run starts with the pull."],
+  "notes": "All certified answers check: 0.9 kg -> 11.25/0.25625 = 43.90; 1.7 kg -> 11.25/0.30625 = 36.73; 2.4 kg -> 11.25/0.35 = 32.14 rad/s; D answers 56.25. Minimal pairs T738D/T4FAC and TA979/T833B differ only in attachment, and the numeral-free twins are declared controls by design, so I withdraw my pass-1 low rendering_not_minimal flag. The pass-1 contradiction stands: the clause added to the base to make the earlier-run sentences clearly D conflicts with the R sentences. A reader can resolve it by letting the added sentence override, so the answers are recoverable, but rule 2 makes the contradiction a defect even when the answer survives."
+}

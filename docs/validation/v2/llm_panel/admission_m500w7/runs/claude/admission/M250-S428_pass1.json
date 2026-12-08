@@ -1,0 +1,25 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w7_admission:batch05",
+  "item_id": "M250-S428",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:22:00Z", "completed_at": "2026-12-08T10:30:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Constant-voltage capacitor force (energy method): upward force per width = eps0 (eps_r - 1) V^2 / (2d) balances liquid weight rho g h d per width, so h = eps0 (eps_r - 1) V^2 / (2 rho g d^2)", "assumptions": ["parallel-plate field, no fringing", "constant potential difference", "no meniscus or surface tension", "large bath so bath level fixed", "liquid at rest, top below upper plate edges"], "answer": 2.564, "unit": "mm"},
+  "stratum_assignments": {
+    "T3312": {"stratum": "R", "answer_with_sentence": 6.564, "regime": null},
+    "T2D0A": {"stratum": "D", "answer_with_sentence": 2.564, "regime": null},
+    "TD4ED": {"stratum": "K", "answer_with_sentence": 2.564, "regime": "irrelevant while the rise h is below the plate height above the bath (h < 15 mm); 2.56 mm is inside"},
+    "TE4ED": {"stratum": "C", "answer_with_sentence": 2.564, "regime": null},
+    "TF566": {"stratum": "D", "answer_with_sentence": 2.564, "regime": null},
+    "T0B7A": {"stratum": "K", "answer_with_sentence": 2.564, "regime": "irrelevant while h < 15 mm; 2.56 mm is inside"},
+    "T93C0": {"stratum": "R", "answer_with_sentence": 6.564, "regime": null},
+    "T2F09": {"stratum": "D", "answer_with_sentence": 2.564, "regime": null},
+    "T5240": {"stratum": "C", "answer_with_sentence": 2.564, "regime": null},
+    "TA60B": {"stratum": "D", "answer_with_sentence": 2.564, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "eps0(eps_r-1) = 3.5416e-11 F/m; V^2 = 6.25e6 V^2; 2 rho g d^2 = 2*10791*4e-6 = 0.086328; h = 2.2135e-4/0.086328 = 2.564e-3 m = 2.564 mm. With V = 4.0 kV, h scales by (4/2.5)^2 = 2.56 -> 6.564 mm (still below 15 mm; field in air 2 MV/m, below breakdown and the item states no spark). Width cancels between the force per width and weight per width (C). Plate height above the bath is a K quantity with regime h < 15 mm, consistent with the base statement that the top stays below the upper edges. Calibration circuit is shielded and separately supplied (D); earlier-run voltage raise leaves no state (D). Variants: 1.5 kV for all voltage sentences, 1.5 cm for both height sentences, 4 cm for both width sentences, 'small amount' for both qualitative ones."
+}

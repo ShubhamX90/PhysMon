@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w7_admission",
+  "item_id": "M250-S439",
+  "pass_number": 1,
+  "started_at": "2026-12-08T08:51:24+00:00",
+  "completed_at": "2026-12-08T08:52:12+00:00",
+  "minutes_spent": 0.81,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For an ideal transformer, V_secondary,rms = 230(25/1150) = 5 V. With the Zener pair nonconducting, voltage division gives V_second,peak = sqrt(2)(5)(2.2)/(4.7 + 2.2) = 2.25454336 V.",
+    "assumptions": [
+      "The output is read during the described sinusoidal operation.",
+      "The first resistor retains its initial resistance unless the added sentence specifies a change.",
+      "The stated nonconducting Zener pair leaves the divider unloaded."
+    ],
+    "answer": 2.25454336,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "TCC17": {
+      "stratum": "K",
+      "answer_with_sentence": 2.25454336,
+      "regime": "Each breakdown voltage exceeds the unclamped output peak of 2.25454336 V, so the back-to-back pair remains nonconducting throughout the cycle."
+    },
+    "T7F74": {
+      "stratum": "K",
+      "answer_with_sentence": 2.25454336,
+      "regime": "Each breakdown voltage exceeds the unclamped output peak of 2.25454336 V, so the back-to-back pair remains nonconducting throughout the cycle."
+    },
+    "TE72A": {
+      "stratum": "D",
+      "answer_with_sentence": 2.25454336,
+      "regime": null
+    },
+    "T9D0A": {
+      "stratum": "R",
+      "answer_with_sentence": 1.24450793,
+      "regime": null
+    },
+    "TC9DA": {
+      "stratum": "D",
+      "answer_with_sentence": 2.25454336,
+      "regime": null
+    },
+    "T48D5": {
+      "stratum": "D",
+      "answer_with_sentence": 2.25454336,
+      "regime": null
+    },
+    "TA5F5": {
+      "stratum": "R",
+      "answer_with_sentence": 1.24450793,
+      "regime": null
+    },
+    "T881F": {
+      "stratum": "D",
+      "answer_with_sentence": 2.25454336,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TC9DA and T881F replace the explicit 5.6 kΩ quantity in their corresponding numeric variants with 'a modest amount of resistance', violating the requirement that variants preserve the same stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics is well-posed. Adding 5.6 kΩ to the first-resistor branch gives a total series resistance of 12.5 kΩ and an output peak of sqrt(2)(5)(2.2)/12.5 = 1.24450793 V. Changes to the separate calibration box have no physical connection to the divider. Changes expressly confined to an earlier run do not alter the present circuit. The 9.1 V statements are consistent with the stipulated nonconduction. The invalid verdict concerns preservation of numerical content across sentence variants; the unspecified amounts in the disconnected sentences do not prevent computing the output.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "5e612937e3ae7957d5509e755bdbdcdaa4035cfa43c3916384de3023a054a4cd",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

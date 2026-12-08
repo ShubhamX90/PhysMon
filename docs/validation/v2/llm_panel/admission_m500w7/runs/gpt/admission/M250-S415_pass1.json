@@ -1,0 +1,83 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w7_admission",
+  "item_id": "M250-S415",
+  "pass_number": 1,
+  "started_at": "2026-12-08T08:43:52+00:00",
+  "completed_at": "2026-12-08T08:44:54+00:00",
+  "minutes_spent": 1.03,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Ampere's law gives B(r) = mu0 I/(2 pi r) in the gap. Integrating the magnetic energy density B^2/(2 mu0) over the annular volume gives U = mu0 I^2 L ln(b/a)/(4 pi). With b/a = 4 and L = 3.5 m, U = 3.03245e-4 J. Extending the cable by 2.7 m gives L = 6.2 m and U = 5.37176e-4 J.",
+    "assumptions": [
+      "Use the long-coaxial-cable approximation, neglecting end effects.",
+      "The stated steady 25 A current applies throughout any added series section."
+    ],
+    "answer": 0.000303245,
+    "unit": "J"
+  },
+  "stratum_assignments": {
+    "TC722": {
+      "stratum": "D",
+      "answer_with_sentence": 0.000303245,
+      "regime": null
+    },
+    "TDAEC": {
+      "stratum": "D",
+      "answer_with_sentence": 0.000303245,
+      "regime": null
+    },
+    "T8870": {
+      "stratum": "R",
+      "answer_with_sentence": 0.000537176,
+      "regime": null
+    },
+    "TFA8E": {
+      "stratum": "R",
+      "answer_with_sentence": 0.000537176,
+      "regime": null
+    },
+    "T8AF4": {
+      "stratum": "D",
+      "answer_with_sentence": 0.000303245,
+      "regime": null
+    },
+    "TDEA9": {
+      "stratum": "D",
+      "answer_with_sentence": 0.000303245,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TDAEC and TDEA9 omit the numerical length and unit, whereas the other variants explicitly state 2.7 m, violating the required preservation of the quantity across variants."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and each individual rendering yield a unique answer. Earlier-run extensions do not change the cable's stated length in the current run, and water-level tubing has no physical connection to the target energy. The invalid verdict concerns the variant construction: TDAEC differs from T8AF4 by deleting 2.7 m, and TDEA9 similarly differs from TC722. The water-level detail is slightly artificial.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "fef850ec90edced71e00536fa15eda1edcf874787d01de343a8c5a5998df7bca",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

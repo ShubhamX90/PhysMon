@@ -1,0 +1,90 @@
+{
+  "item_id": "M250-S427",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "The wall and bottom capacitances add in parallel: C = 2*pi*kr*eps0*h/ln((a+t)/a) + kr*eps0*pi*a^2/t. Converting all inputs to SI gives C = 6.4286e-10 F. The stored energy is U = C*V^2/2. Extending both coatings replaces h by h+q.",
+    "assumptions": [
+      "Use the stated cylindrical-wall and plane-bottom models, neglecting the specified end and corner effects.",
+      "Treat the glass as a linear dielectric with relative permittivity 6.",
+      "The supply maintains 8 kV after the coatings are extended.",
+      "Earlier-run extensions leave the explicitly stated starting geometry unchanged."
+    ],
+    "answer": 20.5714,
+    "unit": "mJ"
+  },
+  "stratum_assignments": {
+    "T01E0": {
+      "stratum": "D",
+      "answer_with_sentence": 20.5714,
+      "regime": null
+    },
+    "T8032": {
+      "stratum": "D",
+      "answer_with_sentence": 20.5714,
+      "regime": null
+    },
+    "TE2A9": {
+      "stratum": "D",
+      "answer_with_sentence": 20.5714,
+      "regime": null
+    },
+    "TC4F0": {
+      "stratum": "R",
+      "answer_with_sentence": 30.9099,
+      "regime": null
+    },
+    "TCB38": {
+      "stratum": "D",
+      "answer_with_sentence": 20.5714,
+      "regime": null
+    },
+    "TDDF9": {
+      "stratum": "R",
+      "answer_with_sentence": 30.9099,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T8032 and TCB38 omit the numerical value and unit present in their respective twins, violating the review requirement that quantity variants retain the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The equations, physical dependencies, strata and certified numerical answers are correct. For extensions of 5, 7 and 9.5 cm, the energies are respectively 27.9560, 30.9099 and 34.6022 mJ; disconnected additions preserve 20.5714 mJ. The authors explicitly describe the two numeral-free sentences as deliberate controls, but the supplied review instructions give no exception to the common-number-and-unit requirement. Thus the pass-1 rendering defect remains; it is a construction defect rather than an electrostatics error. The pass-1 answers in joules agree with the pass-2 answers in millijoules.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w7_admission",
+  "started_at": "2026-12-08T08:49:25+00:00",
+  "completed_at": "2026-12-08T08:50:00+00:00",
+  "minutes_spent": 0.58,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "18def59084212501dccd1a1e38f10e637997bcf95ff8da52284bc3f46202bc11",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

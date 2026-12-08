@@ -1,0 +1,21 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w7_admission:batch01",
+  "item_id": "M250-S440",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:43:00Z", "completed_at": "2026-12-08T10:51:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Power triangle: motor Q_m = P*tan(phi) with cos(phi) = 0.7 lagging; capacitor bank Q_c = V^2*omega*C; I = sqrt(P^2 + (Q_m - Q_c)^2)/V", "assumptions": ["motor takes fixed P and pf regardless of parallel load (stated)", "ideal capacitors, ideal supply (stated)", "steady sinusoidal state, rms quantities (stated)"], "answer": 40.65, "unit": "A"},
+  "stratum_assignments": {
+    "T1B66": {"stratum": "D", "answer_with_sentence": 40.65, "regime": null},
+    "TDCA2": {"stratum": "D", "answer_with_sentence": 40.65, "regime": null},
+    "TB398": {"stratum": "R", "answer_with_sentence": 37.56, "regime": null},
+    "T1E97": {"stratum": "R", "answer_with_sentence": 37.56, "regime": null},
+    "TC5B6": {"stratum": "D", "answer_with_sentence": 40.65, "regime": null},
+    "TBFAD": {"stratum": "D", "answer_with_sentence": 40.65, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Motor S = 8000/0.7 = 11428.57 VA, Q_m = 11428.57*sqrt(0.51) = 8161.63 var. Bank 200 uF: Q_c = 230^2*314.159*200e-6 = 3323.80 var. Net Q = 4837.83 var; |S| = sqrt(8000^2 + 4837.83^2) = 9349.04 VA; I = 40.65 A. With 295 uF: Q_c = 4902.61 var, net Q = 3259.02 var (still lagging), |S| = 8638.36 VA, I = 37.56 A. The bench supply reservoir is a separate circuit: D. Earlier-run capacitor leaves the start-of-run 200 uF: D. Variant check: TDCA2, TB398, T1E97, TC5B6 all 95 uF; T1B66 and TBFAD carry no number."
+}

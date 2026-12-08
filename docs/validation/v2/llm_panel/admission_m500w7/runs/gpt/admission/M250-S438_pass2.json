@@ -1,0 +1,83 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w7_admission",
+  "item_id": "M250-S438",
+  "pass_number": 2,
+  "started_at": "2026-12-08T08:53:43+00:00",
+  "completed_at": "2026-12-08T08:54:46+00:00",
+  "minutes_spent": 1.04,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "P = V2 I2 pf; I1 = I2/n; Rline = r l; Ploss = I1^2 Rline. Converting 120 kW to 120000 W gives I1 = 13.6395 A and Rline = 2.8 ohm, hence Ploss = 520.898 W = 0.520898 kW. An electrical extension q gives Ploss(q) = 0.520898(8 + q)/8 kW.",
+    "assumptions": [
+      "The stated load power, power factor and terminal voltage specify the operating point for the requested loss.",
+      "The transformer is ideal and the line resistance includes both wires.",
+      "The extension described as applying only to an earlier run does not alter the stated present starting length."
+    ],
+    "answer": 0.520898,
+    "unit": "kW"
+  },
+  "stratum_assignments": {
+    "T0D64": {
+      "stratum": "R",
+      "answer_with_sentence": 0.755302,
+      "regime": null
+    },
+    "T089F": {
+      "stratum": "R",
+      "answer_with_sentence": 0.755302,
+      "regime": null
+    },
+    "TB23F": {
+      "stratum": "D",
+      "answer_with_sentence": 0.520898,
+      "regime": null
+    },
+    "T0D14": {
+      "stratum": "D",
+      "answer_with_sentence": 0.520898,
+      "regime": null
+    },
+    "TBE93": {
+      "stratum": "D",
+      "answer_with_sentence": 0.520898,
+      "regime": null
+    },
+    "T6BE6": {
+      "stratum": "D",
+      "answer_with_sentence": 0.520898,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "All certified answers agree with the governing relations after converting power units consistently. Electrical extensions of 1.7, 3.6 and 5.9 km yield 0.631589, 0.755302 and 0.905060 kW. Fibre extensions and changes confined to an earlier run leave the present loss unchanged. I withdraw the pass-1 rendering_not_minimal flag: the authors explicitly identify TB23F and T0D14 as numeral-free controls, rather than numerical minimal pairs. Both actual minimal_pair_with claims preserve the number and unit and change the intended attachment or event. The absence of numbers in the separately identified controls does not establish a false minimal-pair claim or a physics defect.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "9511dc3ddc8a1485d62379220c9f511bab4717d1b5facdf0a83c889c0372ea3f",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

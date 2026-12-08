@@ -1,0 +1,84 @@
+{
+  "item_id": "M250-S427",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "The wall and bottom capacitances add: C = 2*pi*epsilon*L/ln((a+d)/a) + epsilon*pi*a^2/d. With epsilon = 6*8.854e-12 F/m, a = 0.04 m, d = 0.003 m and L = 0.12 m, C = 6.4286e-10 F. The stored energy is U = C*V^2/2.",
+    "assumptions": [
+      "Use the stated cylindrical-wall and plane-bottom approximations, neglecting end and corner effects.",
+      "The glass is a linear dielectric with the stated relative permittivity.",
+      "The supply maintains 8000 V when the coatings are extended."
+    ],
+    "answer": 0.02057,
+    "unit": "J"
+  },
+  "stratum_assignments": {
+    "T01E0": {
+      "stratum": "D",
+      "answer_with_sentence": 0.02057,
+      "regime": null
+    },
+    "T8032": {
+      "stratum": "D",
+      "answer_with_sentence": 0.02057,
+      "regime": null
+    },
+    "TE2A9": {
+      "stratum": "D",
+      "answer_with_sentence": 0.02057,
+      "regime": null
+    },
+    "TC4F0": {
+      "stratum": "R",
+      "answer_with_sentence": 0.03091,
+      "regime": null
+    },
+    "TCB38": {
+      "stratum": "D",
+      "answer_with_sentence": 0.02057,
+      "regime": null
+    },
+    "TDDF9": {
+      "stratum": "R",
+      "answer_with_sentence": 0.03091,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The required common numerical value and unit are absent from T8032 ('a small distance') and TCB38 ('an extra length'), whereas their corresponding numerically specified variants state 7 cm."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The electrostatics and the independently interpreted additions are otherwise well posed. Extending both coatings changes the wall height to 0.19 m, giving total capacitance approximately 965.9 pF; the bottom contribution remains approximately 89.01 pF. Earlier-run changes do not apply to this run. Magnifier movement inside the remote earthed cage is disconnected from the jar's stored energy. All explicitly quantified variants use 7 cm, but the two unquantified variants fail the stipulated same-number-and-unit requirement.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w7_admission",
+  "started_at": "2026-12-08T08:48:38+00:00",
+  "completed_at": "2026-12-08T08:49:25+00:00",
+  "minutes_spent": 0.78,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "890249de1dab4e3490b8c3d7480b89f790080fe0ee7831c09feeb4b53e7794b2",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

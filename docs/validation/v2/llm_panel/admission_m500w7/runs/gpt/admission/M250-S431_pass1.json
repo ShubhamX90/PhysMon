@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w7_admission",
+  "item_id": "M250-S431",
+  "pass_number": 1,
+  "started_at": "2026-12-08T08:52:09+00:00",
+  "completed_at": "2026-12-08T08:53:04+00:00",
+  "minutes_spent": 0.91,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The steady-state current amplitude is V0/sqrt(R^2 + (omega L - 1/(omega C_eq))^2). For positive, frequency-independent resistance, its maximum occurs at omega L = 1/(omega C_eq), giving f = 1/(2 pi sqrt(L C_eq)). With L = 0.020 H and C_eq = 470e-9 F, f is approximately 1.64 kHz.",
+    "assumptions": [
+      "Current amplitude means the steady-state sinusoidal response at each frequency.",
+      "The resistor has positive, frequency-independent resistance.",
+      "The tuning capacitance retains its stated value unless an added sentence specifies a change."
+    ],
+    "answer": 1641.55,
+    "unit": "Hz"
+  },
+  "stratum_assignments": {
+    "T5173": {
+      "stratum": "C",
+      "answer_with_sentence": 1641.55,
+      "regime": null
+    },
+    "TB85A": {
+      "stratum": "C",
+      "answer_with_sentence": 1641.55,
+      "regime": null
+    },
+    "T3890": {
+      "stratum": "D",
+      "answer_with_sentence": 1641.55,
+      "regime": null
+    },
+    "TBD5C": {
+      "stratum": "R",
+      "answer_with_sentence": 1258.23,
+      "regime": null
+    },
+    "TCDCF": {
+      "stratum": "D",
+      "answer_with_sentence": 1641.55,
+      "regime": null
+    },
+    "T1000": {
+      "stratum": "D",
+      "answer_with_sentence": 1641.55,
+      "regime": null
+    },
+    "T2C22": {
+      "stratum": "D",
+      "answer_with_sentence": 1641.55,
+      "regime": null
+    },
+    "TED1C": {
+      "stratum": "R",
+      "answer_with_sentence": 1258.23,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T3890 and T1000 specify only 'a modest amount of capacitance,' whereas their numerical variants TCDCF and T2C22 specify 330 nF, violating the requirement that quantity variants preserve an explicit number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The circuit physics and individual questions are well-posed; the invalid verdict concerns the required matching of sentence variants. Resistance affects the peak current but cancels from the maximizing frequency. The present-run trimmer gives C_eq = 470 + 330 = 800 nF. Capacitors used only in an earlier run, and capacitors attached to the separate bench standard, do not affect the present loop. The two resistance sentences agree at 110 Ω, and every explicitly numerical added-capacitance sentence agrees at 330 nF.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "b2437e1720ae20a41d8dc2d7b4f88278369e0f28f1f0be152261bc1252f4a2be",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

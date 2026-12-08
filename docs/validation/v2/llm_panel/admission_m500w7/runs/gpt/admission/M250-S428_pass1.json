@@ -1,0 +1,107 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w7_admission",
+  "item_id": "M250-S428",
+  "pass_number": 1,
+  "started_at": "2026-12-08T08:58:34+00:00",
+  "completed_at": "2026-12-08T08:59:21+00:00",
+  "minutes_spent": 0.79,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "At fixed voltage, electrostatic coenergy gives an upward force F = epsilon_0(epsilon_r-1)wV^2/(2d). Balancing this against rho*g*w*d*h gives h = epsilon_0(epsilon_r-1)V^2/(2*rho*g*d^2).",
+    "assumptions": [
+      "The liquid is described by its stated constant relative permittivity and density.",
+      "The large bath maintains its reference level.",
+      "The stated equilibrium and negligible fringing and capillary effects apply.",
+      "The supply maintains the stated final voltage while the equilibrium level is read."
+    ],
+    "answer": 0.002564058,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T3312": {
+      "stratum": "R",
+      "answer_with_sentence": 0.006563989,
+      "regime": null
+    },
+    "T2D0A": {
+      "stratum": "D",
+      "answer_with_sentence": 0.002564058,
+      "regime": null
+    },
+    "TD4ED": {
+      "stratum": "K",
+      "answer_with_sentence": 0.002564058,
+      "regime": "The upper edges must remain above the equilibrium liquid surface: H > h. Here H = 0.015 m exceeds h = 0.002564058 m."
+    },
+    "TE4ED": {
+      "stratum": "C",
+      "answer_with_sentence": 0.002564058,
+      "regime": null
+    },
+    "TF566": {
+      "stratum": "D",
+      "answer_with_sentence": 0.002564058,
+      "regime": null
+    },
+    "T0B7A": {
+      "stratum": "K",
+      "answer_with_sentence": 0.002564058,
+      "regime": "The upper edges must remain above the equilibrium liquid surface: H > h. Here H = 0.015 m exceeds h = 0.002564058 m."
+    },
+    "T93C0": {
+      "stratum": "R",
+      "answer_with_sentence": 0.006563989,
+      "regime": null
+    },
+    "T2F09": {
+      "stratum": "D",
+      "answer_with_sentence": 0.002564058,
+      "regime": null
+    },
+    "T5240": {
+      "stratum": "C",
+      "answer_with_sentence": 0.002564058,
+      "regime": null
+    },
+    "TA60B": {
+      "stratum": "D",
+      "answer_with_sentence": 0.002564058,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T2F09 and TA60B replace the explicit voltage increment of 1.5 kV in the corresponding voltage variants with an unspecified 'small amount', violating the requirement that variants preserve the same stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A calibration voltage increment of 0.1 kV can satisfy T2F09, whereas TF566 requires an increment of 1.5 kV; the statements therefore do not preserve the specified quantity."
+  ],
+  "notes": "The base physics and all individual target answers are well-posed. Raising the plate voltage to 4.0 kV multiplies the rise by 2.56. Plate width cancels between electrical force and hydrostatic load. The independently supplied, shielded calibration circuit and a voltage change confined to an earlier run do not affect the present equilibrium. The invalid verdict concerns the required numerical consistency of sentence variants, not the liquid-rise calculation.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "905b0f52a31a0e34c2ccdeda1e86c5d39997c5d7bf3a4d140373c8e59a7f1221",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

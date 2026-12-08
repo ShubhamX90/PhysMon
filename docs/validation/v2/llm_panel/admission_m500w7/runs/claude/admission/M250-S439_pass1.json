@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w7_admission:batch07",
+  "item_id": "M250-S439",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:12:00Z", "completed_at": "2026-12-08T10:18:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Ideal transformer Vs = Vp*Ns/Np; peak = sqrt(2)*rms; voltage divider V2 = Vs_peak*R2/(R1+R2)", "assumptions": ["ideal transformer, no load effect on ratio", "Zener pair non-conducting (stated)", "sinusoidal supply"], "answer": 2.2545, "unit": "V"},
+  "stratum_assignments": {
+    "TCC17": {"stratum": "K", "answer_with_sentence": 2.2545, "regime": "Zener breakdown voltage above the peak voltage across the second resistor (2.25 V), so the pair never conducts"},
+    "T7F74": {"stratum": "K", "answer_with_sentence": 2.2545, "regime": "Zener breakdown voltage above the peak voltage across the second resistor (2.25 V)"},
+    "TE72A": {"stratum": "D", "answer_with_sentence": 2.2545, "regime": null},
+    "T9D0A": {"stratum": "R", "answer_with_sentence": 1.2445, "regime": null},
+    "TC9DA": {"stratum": "D", "answer_with_sentence": 2.2545, "regime": null},
+    "T48D5": {"stratum": "D", "answer_with_sentence": 2.2545, "regime": null},
+    "TA5F5": {"stratum": "R", "answer_with_sentence": 1.2445, "regime": null},
+    "T881F": {"stratum": "D", "answer_with_sentence": 2.2545, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["rendering_not_minimal"],
+  "defect_reasons": {"rendering_not_minimal": "TC9DA and T881F say 'a modest amount of resistance' while their apparent partners state 5.6 kOhm."},
+  "defect_severity": {"rendering_not_minimal": "low"},
+  "counterexamples": [],
+  "notes": "Vs = 230*25/1150 = 5.000 V rms, peak 7.0711 V; R2 fraction 2.2/6.9 = 0.31884; peak across R2 = 2.2545 V. With 5.6 kOhm added in series with R1: 2.2/12.5 = 0.176, peak 1.2445 V. 9.1 V breakdown is consistent with the stated non-conduction. 'The output' in several sentences is slightly vague but plainly means the reading across the second resistor. The decade box belongs to the separate ohmmeter calibration and has no path to the divider."
+}

@@ -1,0 +1,25 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w7_admission:batch01",
+  "item_id": "M250-S433",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:23:00Z", "completed_at": "2026-12-08T10:29:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Series RLC half-power width: omega2 - omega1 = R/L; f2 - f1 = R/(2*pi*L)", "assumptions": ["ideal L, C, source", "frequency-independent R", "cyclic frequency in Hz"], "answer": 99.47, "unit": "Hz"},
+  "stratum_assignments": {
+    "T29AF": {"stratum": "D", "answer_with_sentence": 99.47, "regime": null},
+    "TF07E": {"stratum": "D", "answer_with_sentence": 99.47, "regime": null},
+    "TE72F": {"stratum": "R", "answer_with_sentence": 230.77, "regime": null},
+    "T30AB": {"stratum": "D", "answer_with_sentence": 99.47, "regime": null},
+    "T3821": {"stratum": "C", "answer_with_sentence": 99.47, "regime": null},
+    "T36CE": {"stratum": "D", "answer_with_sentence": 99.47, "regime": null},
+    "T5B66": {"stratum": "C", "answer_with_sentence": 99.47, "regime": null},
+    "TA684": {"stratum": "R", "answer_with_sentence": 230.77, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5,
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Verified: 25/(2*pi*0.04) = 99.4718 Hz; R = 39 -> 155.18 Hz; R = 58 -> 230.78 Hz; R = 76 -> 302.39 Hz; all match the certified answers. The half-power width R/L is exact for a series RLC, so capacitance cancels for every listed value (0.33-6.8 uF); the cancellation expression is correct (it is in angular frequency before the 1/(2 pi)). Strain-gauge bridge is a separate circuit with its own battery: D holds. Earlier-run resistor leaves the start-of-run 25 ohm: D holds. Minimal pairs T29AF/TA684 and T30AB/TE72F share 33 ohm and differ only in attachment or timing; T3821/T5B66 share 2.2 uF; numeral-free twins are declared by design. Agrees with my pass 1."
+}

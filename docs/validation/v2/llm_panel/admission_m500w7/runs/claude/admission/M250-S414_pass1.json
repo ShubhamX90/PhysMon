@@ -1,0 +1,25 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w7_admission:batch09",
+  "item_id": "M250-S414",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:12:00Z", "completed_at": "2026-12-08T10:20:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Long-solenoid field B = mu0 n I; Faraday's law emf = N pi r^2 dB/dt with N = wire length/(2 pi r), so emf = (wire length) (r/2) mu0 n dI/dt", "assumptions": ["ideal long solenoid, uniform field near its middle", "pickup coil fully inside, coaxial", "uniform rate dI/dt = 4 A / 25 ms = 160 A/s", "negligible voltmeter current", "mu0 = 1.2566e-6 T m/A"], "answer": 8.6856e-3, "unit": "V"},
+  "stratum_assignments": {
+    "T81BB": {"stratum": "D", "answer_with_sentence": 8.6856e-3, "regime": null},
+    "T166A": {"stratum": "K", "answer_with_sentence": 8.6856e-3, "regime": "long-solenoid regime: solenoid length >> radius and pickup coil far from the ends, wholly inside (r_pickup 1.8 cm < 3.6 cm); field mu0 n I independent of solenoid radius"},
+    "T60CB": {"stratum": "K", "answer_with_sentence": 8.6856e-3, "regime": "long-solenoid regime: solenoid length >> radius, pickup inside; field independent of solenoid radius"},
+    "T8352": {"stratum": "R", "answer_with_sentence": 1.4910e-2, "regime": null},
+    "T7E0F": {"stratum": "K", "answer_with_sentence": 8.6856e-3, "regime": "long-solenoid regime: length 1.5 m >> radius, coil near middle; field mu0 n I independent of length"},
+    "TE822": {"stratum": "D", "answer_with_sentence": 8.6856e-3, "regime": null},
+    "T1FBF": {"stratum": "K", "answer_with_sentence": 8.6856e-3, "regime": "long-solenoid regime: length >> radius, coil near middle"},
+    "T3A2E": {"stratum": "R", "answer_with_sentence": 1.4910e-2, "regime": null},
+    "T7C45": {"stratum": "D", "answer_with_sentence": 8.6856e-3, "regime": null},
+    "TB91A": {"stratum": "D", "answer_with_sentence": 8.6856e-3, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "dB/dt = 1.2566e-6*800*160 = 0.160845 T/s. N = 6/(2pi*0.018) = 53.05 turns; flux-linkage area N pi r^2 = L_wire r/2 = 6*0.009 = 0.054 m^2; emf = 8.686 mV. With 10.3 m of wire: 0.0927*0.160845 = 14.91 mV. Non-integer turn count is a mild idealisation. Solenoid radius and length do not enter the long-solenoid field; they would matter only outside the long-solenoid regime (K), and both stated values (3.6 cm > 1.8 cm, 1.5 m >> 3.6 cm) are consistent with the problem. Paired sentences (T166A/T60CB, T7E0F/T1FBF, 4.3 m sentences) share number and unit; T81BB and T7C45 carry no number."
+}

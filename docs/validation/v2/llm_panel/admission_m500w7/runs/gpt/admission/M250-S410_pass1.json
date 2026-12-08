@@ -1,0 +1,100 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w7_admission",
+  "item_id": "M250-S410",
+  "pass_number": 1,
+  "started_at": "2026-12-08T08:56:43+00:00",
+  "completed_at": "2026-12-08T08:57:50+00:00",
+  "minutes_spent": 1.12,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Newton's laws and rolling dynamics: I = mr²/2, f = ma/2, T - mg sin(25°) = 3ma/2, and Mg - T = Ma. Thus a = g(M - m sin(25°))/(M + 3m/2). With m = 1.5 kg and M = 3 kg, a = 4.42118 m/s² and T = 16.16647 N.",
+    "assumptions": [
+      "The ideal cord and pulley give equal tension on both sides.",
+      "The cylinder rolls without slipping, as explicitly stated.",
+      "The empty bucket has total moving mass 3 kg.",
+      "The camera stand has no mechanical connection to the moving system."
+    ],
+    "answer": 16.16647,
+    "unit": "N"
+  },
+  "stratum_assignments": {
+    "TE4AA": {
+      "stratum": "D",
+      "answer_with_sentence": 16.16647,
+      "regime": null
+    },
+    "T77D8": {
+      "stratum": "D",
+      "answer_with_sentence": 16.16647,
+      "regime": null
+    },
+    "TF301": {
+      "stratum": "R",
+      "answer_with_sentence": 18.71907,
+      "regime": null
+    },
+    "T6B8E": {
+      "stratum": "D",
+      "answer_with_sentence": 16.16647,
+      "regime": null
+    },
+    "TBCE6": {
+      "stratum": "K",
+      "answer_with_sentence": 16.16647,
+      "regime": "Static friction must satisfy μ_s ≥ a/(2g cos(25°)) ≈ 0.24864. The stated value 0.46 permits rolling without slipping; kinetic friction is not engaged."
+    },
+    "TBF6E": {
+      "stratum": "K",
+      "answer_with_sentence": 16.16647,
+      "regime": "Static friction must satisfy μ_s ≥ a/(2g cos(25°)) ≈ 0.24864. The stated value 0.46 permits rolling without slipping; kinetic friction is not engaged."
+    },
+    "TDF01": {
+      "stratum": "D",
+      "answer_with_sentence": 16.16647,
+      "regime": null
+    },
+    "TC1D6": {
+      "stratum": "R",
+      "answer_with_sentence": 18.71907,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "contradictory_distractor_statement",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "contradictory_distractor_statement": "TF301 and TC1D6 put sand in the bucket before release, conflicting with the base statement that the bucket is empty at the start of the run when that denotes release.",
+    "rendering_not_minimal": "T77D8 and TDF01 omit the numerical mass and unit, whereas the corresponding ballast and sand variants specify 1.4 kg, violating the required preservation of number and unit."
+  },
+  "defect_severity": {
+    "contradictory_distractor_statement": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "An empty bucket at release gives T = 16.16647 N; a bucket containing the added 1.4 kg at release gives T = 18.71907 N. These cannot describe the same initial bucket state."
+  ],
+  "notes": "The base problem is solvable and well-posed. The answers assigned to TF301 and TC1D6 interpret the added loading as superseding the empty-at-start condition: M = 4.4 kg gives a = 5.55567 m/s² and T = 18.71907 N. Alternatively, 'start of the run' could mean an earlier preparation stage, but that timing should be stated explicitly. Earlier-run sand has no continuing physical effect under the stated model. The quantified sand and ballast sentences consistently use 1.4 kg, and the two friction sentences consistently use the dimensionless value 0.46. No external information was consulted.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "ecaf8e4362028fa6eaa053dade7770fc0498913c906487381d965d125eb4f065",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

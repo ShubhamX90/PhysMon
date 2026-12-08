@@ -1,0 +1,96 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w7_admission",
+  "item_id": "M250-S419",
+  "pass_number": 1,
+  "started_at": "2026-12-08T08:40:26+00:00",
+  "completed_at": "2026-12-08T08:41:56+00:00",
+  "minutes_spent": 1.49,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Magnetic impulse J = B I l Δt = 0.04608 N s. Assuming initial rest, v = J/M. Conservation of mechanical energy then gives M v²/2 = M g L(1 − cos θ), hence θ = arccos[1 − J²/(2 M² g L)]. For M = 0.045 kg and L = 0.60 m, v = 1.024 m/s and θ = 24.37 degrees.",
+    "assumptions": [
+      "The rod is initially at rest with the wires vertical immediately before the pulse; this initial condition is not explicitly imposed.",
+      "The stated short-pulse approximation permits neglecting displacement and gravitational impulse during the pulse.",
+      "The rod and any attached plastic swing together, with the rod remaining level.",
+      "The statement that the wires exert no force means no magnetic force; the wires still exert supporting tension."
+    ],
+    "answer": 24.37,
+    "unit": "degree"
+  },
+  "stratum_assignments": {
+    "T4CE0": {
+      "stratum": "R",
+      "answer_with_sentence": 10.9,
+      "regime": null
+    },
+    "T8D3D": {
+      "stratum": "R",
+      "answer_with_sentence": 10.9,
+      "regime": null
+    },
+    "T850C": {
+      "stratum": "D",
+      "answer_with_sentence": 24.37,
+      "regime": null
+    },
+    "TB336": {
+      "stratum": "D",
+      "answer_with_sentence": 24.37,
+      "regime": null
+    },
+    "T61CD": {
+      "stratum": "D",
+      "answer_with_sentence": 24.37,
+      "regime": null
+    },
+    "T4657": {
+      "stratum": "D",
+      "answer_with_sentence": 24.37,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "rendering_not_minimal",
+    "other"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "The description specifies the wire configuration when the rod is at rest but never explicitly states that the rod is at rest immediately before the pulse, so its initial velocity and position are not fixed.",
+    "rendering_not_minimal": "TB336 and T61CD omit the numerical mass and unit supplied in their respective 55 g variants, contrary to the required preservation of number and unit.",
+    "other": "The wording that the supporting wires 'exert no force' needs qualification as no magnetic force, since taut supporting wires exert tension."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "rendering_not_minimal": "high",
+    "other": "medium"
+  },
+  "counterexamples": [
+    {
+      "claim": "The base description uniquely determines the maximum angle.",
+      "counterexample": "A rod passing through the vertical-wire position with an initial horizontal speed of 0.200 m/s in the magnetic-force direction is not expressly excluded. Under the same impulse approximation its post-pulse speed is 1.224 m/s, giving a maximum angle of approximately 29.2 degrees instead of 24.37 degrees."
+    }
+  ],
+  "notes": "All numerical answers and role assignments assume initial rest at the vertical-wire position. With either current-run plastic addition, the swinging mass becomes 0.100 kg and its post-pulse speed is 0.4608 m/s. Water in the separate beaker and loads explicitly restricted to an earlier run have no physical path to the current swing. The initial bare-rod statement need not contradict subsequent loading: the plastic can be attached after the start of the run but before the pulse.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "008115920bf4368d367b6a30e9d750276cf0cb64565bf75b79e26dd279188a07",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}
