@@ -122,3 +122,17 @@ FF. **State every assumption the gold uses in the problem text, not only in `Ass
     sinusoidal motor current, so power factor equals displacement factor). Check physical feasibility of every stated geometry with
     numbers (S418: a single close layer of 0.5 mm^2 wire cannot give 3000 turns per metre). Claim labels must name what the sentence
     is about (S421: a microscope displacement is not "a further thickness of plating").
+
+## Lessons from the wave-9 panel (2026-12-08; 6 of 34 not ready)
+
+**GG. The hidden-assumption check is the main remaining cause of rejection.** All four wave-9 rejections were GPT high flags for an
+assumption the gold needs but the text does not state: the polarity of a source (so the sign of the answer was not fixed), the medium
+outside a fibre and the convention for the launch angle, whether adding a column section raises the part that matters (the head and
+lens) while the baseboard stays, and the medium beyond a cover glass. Before gating, read the base problem as a hostile examiner and
+list every quantity, medium, sign, reference direction, boundary and "stays put" fact the gold formula uses; each must be in the text.
+For an R that adds something, the scene must say how the addition enters (bonded in perfect contact, same material and temperature,
+raises which part, and so on).
+Pair-0 objects rated artificial in wave 9: painting a notice board mid-session, sewing elastic into a goggle strap mid-session, and
+slipping tracing paper into a pad "to add thickness". Use an action a technician would really do mid-session for a reason the scene
+shows at once, for example an extension lead to reach a socket, a telescopic stand drawn out so the run sheet can be read, or a further
+layer of cling film over a box against dust. Do not reuse an object already used in the same batch.
