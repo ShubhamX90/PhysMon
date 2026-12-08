@@ -1,0 +1,114 @@
+{
+  "item_id": "M250-S426",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "For fixed opposite charges in the parallel-plate approximation, A = w*l, E = Q/(eps0*A), and F = Q*E/2 = Q^2/(2*eps0*A). The base area is 0.060 m^2, giving F = 150.591 mN. Extending both plates by 7.5, 13, and 16 cm gives 120.473, 105.064, and 98.2116 mN, respectively.",
+    "assumptions": [
+      "The small gap permits the parallel-plate approximation with negligible edge effects.",
+      "Air is treated as having permittivity eps0.",
+      "Each plate retains its stated total charge when lengthened.",
+      "The extensions preserve the aligned, facing geometry.",
+      "The distant, screened camera has negligible electrical influence on the plates."
+    ],
+    "answer": 150.591,
+    "unit": "mN"
+  },
+  "stratum_assignments": {
+    "TE909": {
+      "stratum": "R",
+      "answer_with_sentence": 105.064,
+      "regime": null
+    },
+    "T462F": {
+      "stratum": "K",
+      "answer_with_sentence": 150.591,
+      "regime": "The operating field is approximately 0.753 MV/m, below every listed breakdown threshold: 2.3, 2.6, and 2.8 MV/m."
+    },
+    "T38B4": {
+      "stratum": "C",
+      "answer_with_sentence": 150.591,
+      "regime": null
+    },
+    "T1E23": {
+      "stratum": "D",
+      "answer_with_sentence": 150.591,
+      "regime": null
+    },
+    "TE5AB": {
+      "stratum": "D",
+      "answer_with_sentence": 150.591,
+      "regime": null
+    },
+    "T590B": {
+      "stratum": "K",
+      "answer_with_sentence": 150.591,
+      "regime": "The operating field is approximately 0.753 MV/m, below every listed breakdown threshold: 2.3, 2.6, and 2.8 MV/m."
+    },
+    "TA805": {
+      "stratum": "D",
+      "answer_with_sentence": 150.591,
+      "regime": null
+    },
+    "T4639": {
+      "stratum": "C",
+      "answer_with_sentence": 150.591,
+      "regime": null
+    },
+    "T6698": {
+      "stratum": "D",
+      "answer_with_sentence": 150.591,
+      "regime": null
+    },
+    "T147C": {
+      "stratum": "R",
+      "answer_with_sentence": 105.064,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TE5AB and TA805 omit the number and unit retained in their respective twins T1E23 and T6698, contrary to the review instructions' requirement that variants concerning the same quantity retain the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "T1E23 specifies an earlier extension of 13 cm, while TE5AB permits an earlier extension of 5 cm.",
+    "T6698 specifies a camera height increase of 13 cm, while TA805 permits a height increase of 5 cm."
+  ],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "notes": "All certified numerical answers and physical stratum assignments agree with my independent solution. The gap cancels because U = Q^2*d/(2*eps0*A) and the attractive force magnitude is dU/dd. All listed gaps satisfy the intended small-gap approximation. The stated numbered minimal pairs retain their numbers and units. Pass 2 explains that TE5AB and TA805 deliberately remove numerals; this establishes the authors' intention but does not satisfy the frozen review requirement that variants retain the same number and unit, so the pass-1 format objection remains. The invalid verdict concerns that requirement alone. The pass-1 force in N and the certified force in mN agree after conversion. No outside information was accessed.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w8_admission",
+  "started_at": "2026-12-08T10:12:53+00:00",
+  "completed_at": "2026-12-08T10:13:41+00:00",
+  "minutes_spent": 0.8,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "5238f1ec89b692f98549d52b95863919befd46ae6a78bac77d04a3b7426b4657",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

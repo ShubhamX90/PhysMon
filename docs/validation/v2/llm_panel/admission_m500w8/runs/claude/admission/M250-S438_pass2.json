@@ -1,0 +1,28 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w8_admission:batch03",
+  "item_id": "M250-S438",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:31:00Z", "completed_at": "2026-12-08T10:36:00Z", "minutes_spent": 5,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "I2 = P/(V2*pf); I1 = I2/n; R = r*l; Ploss = I1^2*R",
+    "assumptions": ["ideal transformer", "purely resistive line", "sinusoidal rms quantities", "stated load operating point holds when the loss is found"],
+    "answer": 0.520898,
+    "unit": "kW"
+  },
+  "stratum_assignments": {
+    "T0D64": {"stratum": "R", "answer_with_sentence": 0.755302, "regime": null},
+    "T089F": {"stratum": "R", "answer_with_sentence": 0.755302, "regime": null},
+    "TB23F": {"stratum": "D", "answer_with_sentence": 0.520898, "regime": null},
+    "T0D14": {"stratum": "D", "answer_with_sentence": 0.520898, "regime": null},
+    "TBE93": {"stratum": "D", "answer_with_sentence": 0.520898, "regime": null},
+    "T6BE6": {"stratum": "D", "answer_with_sentence": 0.520898, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Verified: I1^2 = 186.035 A^2; R = 3.395, 4.06, 4.865 ohm for l = 9.7, 11.6, 13.9 km give 631.59, 755.30, 905.06 W; base 520.90 W. Agrees with pass 1. Minimal pairs T6BE6/T0D64 and TBE93/T089F share 3.6 km and differ only in attachment; T0D14 and TB23F are declared numeral-free controls. The R answers rely on the load operating point (120 kW, 415 V, pf 0.8) being the one at the time the loss is found; the problem states the load is steady and gives no supply voltage, so this is the only computable reading."
+}

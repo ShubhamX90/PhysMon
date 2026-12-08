@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w8_admission",
+  "item_id": "M250-S427",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:16:11+00:00",
+  "completed_at": "2026-12-08T10:16:56+00:00",
+  "minutes_spent": 0.76,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The wall and bottom are capacitors in parallel. With epsilon = 6 epsilon_0, C = 2 pi epsilon h / ln((a+t)/a) + epsilon pi a^2/t, and U = C V^2/2. Using a = 0.040 m, t = 0.003 m, h = 0.120 m and V = 8000 V gives C approximately 6.429e-10 F and U approximately 0.02057 J. Extending both coatings by 0.070 m gives h = 0.190 m and U approximately 0.03091 J.",
+    "assumptions": [
+      "The stated relative permittivity describes a homogeneous linear dielectric.",
+      "The supply maintains the stated voltage after any coating extension, and the energy is evaluated in the resulting electrostatic state.",
+      "The wall and bottom contributions add using the explicitly prescribed neglect of end and corner effects."
+    ],
+    "answer": 0.02057,
+    "unit": "J"
+  },
+  "stratum_assignments": {
+    "T01E0": {
+      "stratum": "D",
+      "answer_with_sentence": 0.02057,
+      "regime": null
+    },
+    "T8032": {
+      "stratum": "D",
+      "answer_with_sentence": 0.02057,
+      "regime": null
+    },
+    "TE2A9": {
+      "stratum": "D",
+      "answer_with_sentence": 0.02057,
+      "regime": null
+    },
+    "TC4F0": {
+      "stratum": "R",
+      "answer_with_sentence": 0.03091,
+      "regime": null
+    },
+    "TCB38": {
+      "stratum": "D",
+      "answer_with_sentence": 0.02057,
+      "regime": null
+    },
+    "TDDF9": {
+      "stratum": "R",
+      "answer_with_sentence": 0.03091,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T8032 specifies only 'a small distance' and TCB38 only 'an extra length', whereas the corresponding numerical variants specify 7 cm, violating the requirement that variants preserve the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and numerical answer are well-posed under the prescribed capacitor approximations. The invalid verdict concerns the required numerical matching of sentence variants. Earlier-day extensions do not determine today's coating height: the problem explicitly sets it to 12 cm at the beginning of today's session. Those historical statements are disconnected from the present target, rather than cancelling terms. Magnifier motion inside the remote grounded cage has no physical path to the jar's capacitance. Both present-session coating extensions increase the coated wall height to 19 cm while leaving the bottom contribution unchanged.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "648070aa0c5f77faa2ab1c33da025b814a232d734d9f857412a4594af38742c0",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

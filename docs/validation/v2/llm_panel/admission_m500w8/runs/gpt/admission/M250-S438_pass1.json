@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w8_admission",
+  "item_id": "M250-S438",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:21:00+00:00",
+  "completed_at": "2026-12-08T10:21:39+00:00",
+  "minutes_spent": 0.66,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The load current is I_s=P/(V_s cos(phi))=361.446 A. For the ideal transformer, I_p=I_s/26.5=13.6395 A. The whole line resistance is R=(0.35 ohm/km)(8 km)=2.8 ohm, so its mean loss is I_p^2 R=520.898 W. Extending the electrical line to 11.6 km gives R=4.06 ohm and loss 755.302 W.",
+    "assumptions": [
+      "The stated steady load power, power factor and terminal voltage apply when the loss is evaluated.",
+      "The transformer is ideal and the line is purely resistive, as stated.",
+      "The resistance per kilometre already includes both wires."
+    ],
+    "answer": 520.9,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "T0D64": {
+      "stratum": "R",
+      "answer_with_sentence": 755.3,
+      "regime": null
+    },
+    "T089F": {
+      "stratum": "R",
+      "answer_with_sentence": 755.3,
+      "regime": null
+    },
+    "TB23F": {
+      "stratum": "D",
+      "answer_with_sentence": 520.9,
+      "regime": null
+    },
+    "T0D14": {
+      "stratum": "D",
+      "answer_with_sentence": 520.9,
+      "regime": null
+    },
+    "TBE93": {
+      "stratum": "D",
+      "answer_with_sentence": 520.9,
+      "regime": null
+    },
+    "T6BE6": {
+      "stratum": "D",
+      "answer_with_sentence": 520.9,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TB23F and T0D14 omit the numerical length and unit, whereas their corresponding explicit-length variants T6BE6 and TBE93 specify 3.6 km, violating the stated requirement that variants preserve the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The physics problems themselves have unique answers under the stated conditions; the invalid verdict concerns the required matching of sentence variants. The fibre has no physical path to the electrical loss. Extensions used only on an earlier day do not change today's explicitly stated initial line length. Today's electrical extension does not contradict the initial 8 km length because it occurs subsequently.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "01a29a9f52fe6d58c5743949be1a33cdc7557260601ae4ac31ba9e225d562535",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "item_id": "M250-S429",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "In the parallel-plate approximation, E = Q/(epsilon_0 A) in each air gap and E = 0 inside the conducting slab. The gap widths sum to d-t, so U = Q^2(d-t)/(2 epsilon_0 A). Using A = 0.015 m^2, d-t = 0.009 m and Q = 60 nC gives U = 1.21979e-4 J.",
+    "assumptions": [
+      "Use the usual parallel-plate approximation indicated by the stated small separation relative to the plate dimensions, neglecting fringing.",
+      "The brass slab and plates have reached electrostatic equilibrium.",
+      "Air has permittivity epsilon_0.",
+      "The earthed cage screens the test capacitor from the plate assembly."
+    ],
+    "answer": 0.000121979,
+    "unit": "J"
+  },
+  "stratum_assignments": {
+    "TB7D1": {
+      "stratum": "D",
+      "answer_with_sentence": 0.000121979,
+      "regime": null
+    },
+    "T74CE": {
+      "stratum": "C",
+      "answer_with_sentence": 0.000121979,
+      "regime": null
+    },
+    "TF010": {
+      "stratum": "D",
+      "answer_with_sentence": 0.000121979,
+      "regime": null
+    },
+    "T9481": {
+      "stratum": "D",
+      "answer_with_sentence": 0.000121979,
+      "regime": null
+    },
+    "TA131": {
+      "stratum": "C",
+      "answer_with_sentence": 0.000121979,
+      "regime": null
+    },
+    "TEDF1": {
+      "stratum": "R",
+      "answer_with_sentence": 0.000286786,
+      "regime": null
+    },
+    "TA72A": {
+      "stratum": "D",
+      "answer_with_sentence": 0.000121979,
+      "regime": null
+    },
+    "T9FD0": {
+      "stratum": "R",
+      "answer_with_sentence": 0.000286786,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TB7D1 and TA72A specify only a 'small amount', whereas the corresponding charge-increment variants specify 32 nC, violating the requirement that variants preserve the same stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The physics answers are well-defined under the indicated parallel-plate approximation; the invalid verdict concerns the required variant matching. For either slab-position sentence, the two gaps are 3.2 mm and 5.8 mm, whose energy contributions sum to the same total. Historical charging does not change the explicitly stipulated charges at the beginning of today's session. Either current plate-charging sentence increases each plate's charge magnitude to 92 nC. The unspecified increments in TB7D1 and TA72A do not prevent calculating their energies because those increments are disconnected from the current plate charges.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w8_admission",
+  "started_at": "2026-12-08T10:08:06+00:00",
+  "completed_at": "2026-12-08T10:09:25+00:00",
+  "minutes_spent": 1.32,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "2e1b8155ee9044140634d95ab19e5a7ee14c39509a866a67c46ecfe871ccf0ac",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

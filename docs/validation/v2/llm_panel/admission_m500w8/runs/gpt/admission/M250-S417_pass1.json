@@ -1,0 +1,95 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w8_admission",
+  "item_id": "M250-S417",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:24:07+00:00",
+  "completed_at": "2026-12-08T10:25:10+00:00",
+  "minutes_spent": 1.05,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The motional emf is E = B r² omega/2. With circuit resistance R = rho L/A, the current is E/R and the opposing electromagnetic torque is B r² I/2. For disc moment of inertia J = m r²/2, J d(omega)/dt = -B² r⁴ omega/(4R). Thus t = [2mR/(B²r²)] ln(4). The base resistance is 0.0408 ohm, giving t = 7.75868 s. Adding 1 m of wire makes R = 0.0748 ohm and t = 14.22425 s.",
+    "assumptions": [
+      "The stated resistivity and wire dimensions remain constant during the slowdown.",
+      "The disc undergoes rigid rotation in the classical regime.",
+      "There is no additional imposed driving or braking torque.",
+      "The stated negligible circuit resistance and self-inductance are neglected."
+    ],
+    "answer": 7.75868,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "TD71B": {
+      "stratum": "R",
+      "answer_with_sentence": 14.22425,
+      "regime": null
+    },
+    "T4CE8": {
+      "stratum": "D",
+      "answer_with_sentence": 7.75868,
+      "regime": null
+    },
+    "T2E2B": {
+      "stratum": "D",
+      "answer_with_sentence": 7.75868,
+      "regime": null
+    },
+    "TCD3A": {
+      "stratum": "K",
+      "answer_with_sentence": 7.75868,
+      "regime": "The pole-face radius is at least the disc radius, so the entire disc remains in the specified uniform field; 19 cm exceeds 12 cm."
+    },
+    "T8FA7": {
+      "stratum": "K",
+      "answer_with_sentence": 7.75868,
+      "regime": "The pole-face radius is at least the disc radius, so the entire disc remains in the specified uniform field; 19 cm exceeds 12 cm."
+    },
+    "T53DE": {
+      "stratum": "D",
+      "answer_with_sentence": 7.75868,
+      "regime": null
+    },
+    "T22D4": {
+      "stratum": "D",
+      "answer_with_sentence": 7.75868,
+      "regime": null
+    },
+    "T3D65": {
+      "stratum": "R",
+      "answer_with_sentence": 14.22425,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T4CE8 omits the numerical length and unit supplied as 1 m in T22D4, and T53DE likewise omits the 1 m supplied in T2E2B, so these variants do not preserve the stated quantity as required."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all individual added-sentence problems have determinate answers under the stated apparatus model. The rendering defect does not change those answers because the omitted lengths concern disconnected quantities. Earlier-day modifications do not change today's explicitly specified starting wire length. The initial angular speed cancels when solving for a fixed fractional reduction.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "6fb8bccf505410d1b5661705a235ab2153e6303801215f25446ef0390dd2ced3",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w8_admission:batch06",
+  "item_id": "M250-S410",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:12:00Z", "completed_at": "2026-12-08T10:22:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Newton's second law for bucket (M g - T = M a) and for cylinder translation (T - m g sin(theta) - f = m a) plus rotation about centre (f R = (1/2) m R^2 a/R), giving a = (M - m sin(theta)) g / (M + 3m/2) and T = M (g - a)", "assumptions": ["rolling without slipping", "light inextensible cord parallel to incline, pulling at the axle", "light frictionless pulley", "uniform solid cylinder I = m R^2/2", "released from rest; no rolling or air resistance", "g = 9.81 m/s^2"], "answer": 16.17, "unit": "N"},
+  "stratum_assignments": {
+    "TE4AA": {"stratum": "D", "answer_with_sentence": 16.17, "regime": null},
+    "T77D8": {"stratum": "D", "answer_with_sentence": 16.17, "regime": null},
+    "TF301": {"stratum": "R", "answer_with_sentence": 18.72, "regime": null},
+    "T6B8E": {"stratum": "D", "answer_with_sentence": 16.17, "regime": null},
+    "TBCE6": {"stratum": "K", "answer_with_sentence": 16.17, "regime": "Rolling without slipping holds while mu >= f/N = (m a/2)/(m g cos(theta)); required mu_min = 3.316/13.336 = 0.249, and 0.46 exceeds it."},
+    "TBF6E": {"stratum": "K", "answer_with_sentence": 16.17, "regime": "Rolling without slipping holds while mu >= 0.249 (required static friction 3.32 N vs available 0.46 x 13.34 = 6.13 N)."},
+    "TDF01": {"stratum": "D", "answer_with_sentence": 16.17, "regime": null},
+    "TC1D6": {"stratum": "R", "answer_with_sentence": 18.72, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "sin25=0.422618, cos25=0.906308. m g sin = 6.2188 N; a = (29.43 - 6.2188)/5.25 = 4.4212 m/s^2; T = 3(9.81 - 4.4212) = 16.166 N. With bucket mass 4.4 kg: a = (43.164 - 6.2188)/6.65 = 5.5557; T = 4.4 x 4.2543 = 18.719 N; required mu = 0.75 x 5.5557/13.336 = 0.312 < 0.46, still rolls. Friction sentences are K (the base already states the incline is rough enough). T77D8 and TDF01 carry no number while their apparent counterparts carry 1.4 kg; acceptable only if they are intended numeral-free controls."
+}

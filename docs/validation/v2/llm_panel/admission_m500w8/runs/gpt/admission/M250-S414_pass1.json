@@ -1,0 +1,106 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w8_admission",
+  "item_id": "M250-S414",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:21:41+00:00",
+  "completed_at": "2026-12-08T10:22:39+00:00",
+  "minutes_spent": 0.97,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For the long solenoid, B = mu0 n I. Faraday's law gives |emf| = N pi r^2 mu0 n dI/dt. With pickup-wire length ell, N = ell/(2 pi r), so |emf| = mu0 n ell r (dI/dt)/2. Here dI/dt = 160 A/s and N approximately 53.05, giving 0.0086856192 V, or approximately 8.7 mV.",
+    "assumptions": [
+      "Use the stated long-solenoid approximation, neglecting end effects.",
+      "The pickup turns retain radius 0.018 m when additional wire is wound on.",
+      "The quoted wire length is effectively the circumference summed over the turns; lead lengths, wire thickness and integer-turn rounding are negligible at the stated precision.",
+      "Additional winding is completed before the measured current ramp.",
+      "The requested emf is its magnitude."
+    ],
+    "answer": 0.0086856192,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "T81BB": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0086856192,
+      "regime": null
+    },
+    "T166A": {
+      "stratum": "K",
+      "answer_with_sentence": 0.0086856192,
+      "regime": "The pickup remains wholly inside the solenoid, whose length greatly exceeds its radius, with the pickup far from both ends; finite-length corrections are neglected."
+    },
+    "T60CB": {
+      "stratum": "K",
+      "answer_with_sentence": 0.0086856192,
+      "regime": "The pickup remains wholly inside the solenoid, whose length greatly exceeds its radius, with the pickup far from both ends; finite-length corrections are neglected."
+    },
+    "T8352": {
+      "stratum": "R",
+      "answer_with_sentence": 0.01491031296,
+      "regime": null
+    },
+    "T7E0F": {
+      "stratum": "C",
+      "answer_with_sentence": 0.0086856192,
+      "regime": null
+    },
+    "TE822": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0086856192,
+      "regime": null
+    },
+    "T1FBF": {
+      "stratum": "C",
+      "answer_with_sentence": 0.0086856192,
+      "regime": null
+    },
+    "T3A2E": {
+      "stratum": "R",
+      "answer_with_sentence": 0.01491031296,
+      "regime": null
+    },
+    "T7C45": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0086856192,
+      "regime": null
+    },
+    "TB91A": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0086856192,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T81BB omits the 4.3 m specified in the other extra-wire renderings, and T7C45 omits the 4.3 m specified in TE822, violating the required preservation of number and unit across variants."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The physics and numerical targets are otherwise well-posed. Adding 4.3 m makes the pickup-wire length 10.3 m and increases the emf to approximately 15 mV. Historical winding does not change today's explicitly specified initial coil, and optical-link length does not affect the induced emf. Solenoid length cancels because its total turns are n times its length: B = mu0 (n L) I/L. This cancellation uses the stated long-solenoid approximation. The invalid verdict concerns the required variant matching; the omitted historical-wire and optical-fibre amounts do not create ambiguity in the emf.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "98a58dc49756ce58cda15b15fb05437b03d059a12370dfd5523e38d7e0febb10",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

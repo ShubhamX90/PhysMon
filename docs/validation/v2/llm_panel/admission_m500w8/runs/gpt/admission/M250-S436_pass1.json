@@ -1,0 +1,83 @@
+{
+  "item_id": "M250-S436",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Kirchhoff's laws give H(jω)=1/[1−ω²R1R2C1C2+jω(R1C1+R1C2+R2C2)]. Thus Vout,rms=5|H|. With the original component values, the denominator is 0.605216+j1.884956.",
+    "assumptions": [
+      "The stated steady alternating state applies when the output is read, including after any added resistor.",
+      "The bench meter and its battery have no electrical connection to the filter."
+    ],
+    "answer": 2.526,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "T8E74": {
+      "stratum": "D",
+      "answer_with_sentence": 2.526,
+      "regime": null
+    },
+    "T253D": {
+      "stratum": "D",
+      "answer_with_sentence": 2.526,
+      "regime": null
+    },
+    "T6007": {
+      "stratum": "R",
+      "answer_with_sentence": 2.23,
+      "regime": null
+    },
+    "T9105": {
+      "stratum": "R",
+      "answer_with_sentence": 2.23,
+      "regime": null
+    },
+    "T3806": {
+      "stratum": "D",
+      "answer_with_sentence": 2.526,
+      "regime": null
+    },
+    "T1A9E": {
+      "stratum": "D",
+      "answer_with_sentence": 2.526,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T3806 and T1A9E replace the explicit 5.1 kΩ used in the other resistance variants with 'a modest amount', so the sentence set does not uniformly preserve the stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "medium"
+  },
+  "counterexamples": [],
+  "notes": "The numerical omission in the two qualitative sentences does not impair their individual answers because both concern disconnected circumstances; no explicit minimal-pair mapping is supplied in this pass. For T6007 and T9105, the effective second resistance becomes 15.1 kΩ, giving denominator 0.403876+j2.205398 and output 2.230 V rms. The historical modification does not specify today's circuit and has no effect on its stated steady-state response. The elaborate meter and session narrative makes the otherwise standard filter problem slightly artificial.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w8_admission",
+  "started_at": "2026-12-08T10:27:16+00:00",
+  "completed_at": "2026-12-08T10:28:05+00:00",
+  "minutes_spent": 0.81,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "c9f5bab7339abaa39aa3cc072079583707981f3fe43d4c8ec9c88562a2f80c42",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

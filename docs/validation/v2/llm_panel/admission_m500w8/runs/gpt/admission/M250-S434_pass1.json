@@ -1,0 +1,86 @@
+{
+  "item_id": "M250-S434",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "For a series RLC circuit, I_rms = V_rms/sqrt(R_total^2 + (omega L - 1/(omega C))^2). Current is greatest at omega = 1/sqrt(LC), so V_C,rms = (V_rms/R_total)sqrt(L/C). With R_total = 20 Ω, this gives 33.541 V; adding 27 Ω to the loop gives 14.273 V.",
+    "assumptions": [
+      "The source maintains its stated rms voltage while its frequency is adjusted.",
+      "The earlier-day modification applied only to that earlier run.",
+      "The separately powered indicator-lamp circuit has no coupling to the RLC loop."
+    ],
+    "answer": 33.5410196625,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "T7CC0": {
+      "stratum": "D",
+      "answer_with_sentence": 33.5410196625,
+      "regime": null
+    },
+    "T47D1": {
+      "stratum": "D",
+      "answer_with_sentence": 33.5410196625,
+      "regime": null
+    },
+    "T553E": {
+      "stratum": "D",
+      "answer_with_sentence": 33.5410196625,
+      "regime": null
+    },
+    "T835F": {
+      "stratum": "D",
+      "answer_with_sentence": 33.5410196625,
+      "regime": null
+    },
+    "TE268": {
+      "stratum": "R",
+      "answer_with_sentence": 14.2727743245,
+      "regime": null
+    },
+    "TAD92": {
+      "stratum": "R",
+      "answer_with_sentence": 14.2727743245,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T553E and T835F replace the specified 27 Ω with an unspecified 'modest amount', so the resistance variants do not preserve the same number and unit as required."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "An added resistance of 1 Ω could satisfy 'a modest amount of resistance', but it does not equal the 27 Ω specified in the corresponding numerical variants."
+  ],
+  "notes": "The base physics and all six individual augmented problems have unique capacitor-voltage answers. The invalid verdict concerns the required numerical identity between sentence variants. T7CC0/T47D1 and TE268/TAD92 preserve 27 Ω; T553E/T835F omit that value. Earlier-day changes are disconnected from the present measurement because they describe a previous run and the problem explicitly excludes residual transient effects.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w8_admission",
+  "started_at": "2026-12-08T10:14:52+00:00",
+  "completed_at": "2026-12-08T10:15:28+00:00",
+  "minutes_spent": 0.59,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "f0a07d6b2a48b5148a5ac48bc67a0ccf9961d750d242dc3fa0fe2051c015df83",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

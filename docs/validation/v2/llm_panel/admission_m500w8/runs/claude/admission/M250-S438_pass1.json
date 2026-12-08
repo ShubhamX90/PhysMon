@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w8_admission:batch03",
+  "item_id": "M250-S438",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:24:00Z", "completed_at": "2026-12-08T10:31:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "P = V*I*cos(phi) for the load; ideal transformer I_p = I_s/n; line loss = I_p^2 * R_line with R_line = r*L",
+    "assumptions": ["ideal transformer (stated)", "line purely resistive (stated)", "sinusoidal, rms values (stated)", "load operating point 120 kW, 0.8 pf, 415 V holds when the loss is found (load steady, stated)"],
+    "answer": 520.90,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "T0D64": {"stratum": "R", "answer_with_sentence": 755.30, "regime": null},
+    "T089F": {"stratum": "R", "answer_with_sentence": 755.30, "regime": null},
+    "TB23F": {"stratum": "D", "answer_with_sentence": 520.90, "regime": null},
+    "T0D14": {"stratum": "D", "answer_with_sentence": 520.90, "regime": null},
+    "TBE93": {"stratum": "D", "answer_with_sentence": 520.90, "regime": null},
+    "T6BE6": {"stratum": "D", "answer_with_sentence": 520.90, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "I_s = 120000/(415*0.8) = 361.446 A; I_p = 361.446/26.5 = 13.6395 A; I_p^2 = 186.035 A^2; R = 0.35*8 = 2.8 ohm; loss = 520.90 W. With 3.6 km more line: R = 0.35*11.6 = 4.06 ohm; loss = 755.30 W. This assumes the stated load operating point (120 kW, 415 V, pf 0.8) is the one when the loss is found, which is the natural reading since the load data are in the present tense and the load is stated to be steady and the supply voltage is not given; a reader who held the supply voltage fixed instead could not compute anything as no supply voltage is given, so there is no competing answer. Fibre carries no current (D); earlier-day lengthenings leave no state (D). T0D14 and TB23F carry no number (likely numeral-free controls)."
+}

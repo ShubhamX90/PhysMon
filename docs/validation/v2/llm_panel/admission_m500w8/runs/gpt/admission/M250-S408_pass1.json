@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w8_admission",
+  "item_id": "M250-S408",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:21:20+00:00",
+  "completed_at": "2026-12-08T10:21:59+00:00",
+  "minutes_spent": 0.65,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "At release, gravitational torque gives Iα = g(λL²/2 + mL), with I = λL³/3 + mL². Thus α = (g/L)(λL/2 + m)/(λL/3 + m). Using λ = 0.6 kg/m, L = 0.9 m and m = 0.25 kg gives α = 13.18139535 rad/s², directed toward lowering the ball.",
+    "assumptions": [
+      "The rod and attached ball rotate together about the hinge.",
+      "The hinge permits the rod to swing downward in a vertical plane.",
+      "An extension of the same rod preserves its uniform linear mass density and rigid attachment to the ball."
+    ],
+    "answer": 13.18139535,
+    "unit": "rad/s²"
+  },
+  "stratum_assignments": {
+    "T2A52": {
+      "stratum": "D",
+      "answer_with_sentence": 13.18139535,
+      "regime": null
+    },
+    "T8DCC": {
+      "stratum": "D",
+      "answer_with_sentence": 13.18139535,
+      "regime": null
+    },
+    "TAE8F": {
+      "stratum": "R",
+      "answer_with_sentence": 9.153205128,
+      "regime": null
+    },
+    "T43F8": {
+      "stratum": "D",
+      "answer_with_sentence": 13.18139535,
+      "regime": null
+    },
+    "T3313": {
+      "stratum": "R",
+      "answer_with_sentence": 9.153205128,
+      "regime": null
+    },
+    "T7D57": {
+      "stratum": "D",
+      "answer_with_sentence": 13.18139535,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T8DCC and T43F8 omit the numerical length and unit, whereas their corresponding cable and earlier-day rod variants T7D57 and T2A52 specify 0.45 m, violating the required matching of numbers and units."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics is well-posed. Each present-session rod extension makes the release length 1.35 m and the rod mass 0.81 kg; substituting these into the same torque and inertia relations gives 9.153205128 rad/s². Earlier-day modifications do not alter today's explicitly stated starting length. The camera cable has no stated mechanical connection to the rod. The unspecified lengths in T8DCC and T43F8 do not affect their disconnected roles, but they fail the packet's numerical matching requirement.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "8a1c8de211680febe08a6e840f8fd97f3b791adae21ed217db7db3e580a7b689",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

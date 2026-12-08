@@ -1,0 +1,29 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w8_admission:batch01",
+  "item_id": "M250-S420",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:00:00Z", "completed_at": "2026-12-08T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Equilibrium of magnetic torque N B I A (radial field) with fibre restoring torque c*theta, c = pi G r^4 / (2 L); N = wire length / turn perimeter",
+    "assumptions": ["radial uniform field 120 mT on vertical sides at all angles (stated)", "winding thickness negligible so every turn has area 3 cm x 2 cm (stated)", "fibre the only restoring torque, linear elastic (stated)", "coil settled (static equilibrium)"],
+    "answer": 0.4381,
+    "unit": "rad"
+  },
+  "stratum_assignments": {
+    "TD6BF": {"stratum": "D", "answer_with_sentence": 0.4381, "regime": null},
+    "TD33E": {"stratum": "R", "answer_with_sentence": 0.5841, "regime": null},
+    "TC8D8": {"stratum": "D", "answer_with_sentence": 0.4381, "regime": null},
+    "TD010": {"stratum": "D", "answer_with_sentence": 0.4381, "regime": null},
+    "T64EE": {"stratum": "R", "answer_with_sentence": 0.5841, "regime": null},
+    "TF38B": {"stratum": "D", "answer_with_sentence": 0.4381, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["rendering_not_minimal"],
+  "defect_reasons": {"rendering_not_minimal": "TD6BF and TD010 omit the 5 m value that their apparent counterparts (TC8D8, TF38B/T64EE/TD33E) state, so if they are meant as variants of those sentences they differ in more than wording and attachment."},
+  "defect_severity": {"rendering_not_minimal": "medium"},
+  "counterexamples": [],
+  "notes": "N = 15 m / 0.10 m = 150 turns, A = 6.0e-4 m^2, torque = 150*0.12*1e-6*6e-4 = 1.08e-8 N m. c = pi*31e9*(15e-6)^4/(2*0.10) = 2.465e-8 N m/rad. theta = 0.4381 rad (25.1 deg). With 5 m more wire: N = 200, theta = 0.5841 rad (33.5 deg). Light-guide length has no path to the coil torque. Earlier-day winding does not apply to today's coil (session-anchored base). Severity of the rendering issue left at medium pending the authors' pairing claims in pass 2."
+}

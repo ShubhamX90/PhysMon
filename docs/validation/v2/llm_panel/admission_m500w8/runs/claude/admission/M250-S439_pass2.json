@@ -1,0 +1,28 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w8_admission:batch07",
+  "item_id": "M250-S439",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:19:00Z", "completed_at": "2026-12-08T10:25:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Ideal transformer V_s = V_p N_s/N_p; resistive divider; peak = sqrt(2) * rms", "assumptions": ["ideal transformer", "Zener pair never conducts (stated)", "sinusoidal supply"], "answer": 2.25454, "unit": "V"},
+  "stratum_assignments": {
+    "TCC17": {"stratum": "K", "answer_with_sentence": 2.25454, "regime": "Vp (2.25 V) < breakdown voltage"},
+    "T7F74": {"stratum": "K", "answer_with_sentence": 2.25454, "regime": "Vp (2.25 V) < breakdown voltage"},
+    "TE72A": {"stratum": "D", "answer_with_sentence": 2.25454, "regime": null},
+    "T9D0A": {"stratum": "R", "answer_with_sentence": 1.24451, "regime": null},
+    "TC9DA": {"stratum": "D", "answer_with_sentence": 2.25454, "regime": null},
+    "T48D5": {"stratum": "D", "answer_with_sentence": 2.25454, "regime": null},
+    "TA5F5": {"stratum": "R", "answer_with_sentence": 1.24451, "regime": null},
+    "T881F": {"stratum": "D", "answer_with_sentence": 2.25454, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Verified: secondary 5 V rms; base peak 5*2.2/6.9*sqrt(2) = 2.25455 V; R sentences with q = 2.7, 5.6, 8.2 kOhm give 11/9.6, 11/12.5, 11/15.1 times sqrt(2) = 1.62046, 1.24451, 1.03023 V, matching certified values within rounding. All R values lower the peak, so the Zener pair stays off. K values 6.8, 9.1, 14 V all exceed 2.25 V, consistent with the stated non-conduction. Minimal pairs T48D5/T9D0A (earlier day vs this session) and TE72A/TA5F5 (decade box vs divider) share 5.6 kOhm and differ only in attachment. Agrees with pass 1."
+}

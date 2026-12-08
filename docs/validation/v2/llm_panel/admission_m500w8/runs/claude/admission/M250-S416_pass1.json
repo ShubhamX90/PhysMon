@@ -1,0 +1,23 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w8_admission:batch09",
+  "item_id": "M250-S416",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:36:00Z", "completed_at": "2026-12-08T10:44:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Energy conservation on the smooth ramp v0 = sqrt(2 g h); then magnetic braking with only the leading side in the field: m dv/dt = -B^2 w^2 v / R, so m dv = -(B^2 w^2/R) dx and stopping distance x = m v0 R/(B^2 w^2)", "assumptions": ["frictionless ramp and track, no air resistance", "negligible self-inductance", "trailing side stays outside the field", "starts from rest", "frame plane perpendicular to field"], "answer": 0.12477, "unit": "m"},
+  "stratum_assignments": {
+    "TCCEA": {"stratum": "D", "answer_with_sentence": 0.12477, "regime": null},
+    "T2B91": {"stratum": "R", "answer_with_sentence": 0.18348, "regime": null},
+    "TECDD": {"stratum": "R", "answer_with_sentence": 0.18348, "regime": null},
+    "T66EB": {"stratum": "D", "answer_with_sentence": 0.12477, "regime": null},
+    "TB9B0": {"stratum": "D", "answer_with_sentence": 0.12477, "regime": null},
+    "T22F3": {"stratum": "K", "answer_with_sentence": 0.12477, "regime": "frame length in direction of travel greater than the stopping distance (12.48 cm), so the trailing side never enters the field; 37 cm is inside"},
+    "T9CD8": {"stratum": "K", "answer_with_sentence": 0.12477, "regime": "as T22F3"},
+    "T91F5": {"stratum": "D", "answer_with_sentence": 0.12477, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": ["other"], "defect_reasons": {"other": "With 40 g of plastic glued on, the frame's centre-of-mass height when lying on the track may rise by the plastic's thickness, slightly reducing the drop below 12 cm; negligible at stated precision for thin plastic and the base phrasing fixes the release height."}, "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "v0 = sqrt(2*9.81*0.12) = 1.53441 m/s; B^2 w^2 = 0.49*0.0064 = 0.003136; x = 0.085*1.53441*0.003/0.003136 = 0.12477 m. With m = 0.125 kg: x = 0.18348 m, still < 37 cm. v0 is mass-independent, x proportional to m. Numbers consistent across variants: 40 g in T2B91/TECDD/T66EB/T91F5, 37 cm in length pair."
+}

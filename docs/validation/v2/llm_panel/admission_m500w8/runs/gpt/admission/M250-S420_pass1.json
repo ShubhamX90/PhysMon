@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w8_admission",
+  "item_id": "M250-S420",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:25:42+00:00",
+  "completed_at": "2026-12-08T10:26:33+00:00",
+  "minutes_spent": 0.85,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "At equilibrium, NIAB = (GJ/L)theta, where J = pi*r^4/2. Each turn uses 2(0.03 + 0.02) = 0.10 m of wire, so N = 150 and A = 0.0006 m^2. The magnetic torque is 1.08e-8 N m and the torsional stiffness is 2.46517e-8 N m/rad. Thus theta = 0.438104 rad.",
+    "assumptions": [
+      "The wire length specified for the winding is entirely in complete rectangular turns.",
+      "The fibre follows the standard linear elastic torsion law for a uniform circular cylinder.",
+      "Additional turns retain the stated dimensions and negligible winding thickness.",
+      "The stated steady current and magnetic field remain fixed when turns are added."
+    ],
+    "answer": 0.438104,
+    "unit": "rad"
+  },
+  "stratum_assignments": {
+    "TD6BF": {
+      "stratum": "D",
+      "answer_with_sentence": 0.438104,
+      "regime": null
+    },
+    "TD33E": {
+      "stratum": "R",
+      "answer_with_sentence": 0.584139,
+      "regime": null
+    },
+    "TC8D8": {
+      "stratum": "D",
+      "answer_with_sentence": 0.438104,
+      "regime": null
+    },
+    "TD010": {
+      "stratum": "D",
+      "answer_with_sentence": 0.438104,
+      "regime": null
+    },
+    "T64EE": {
+      "stratum": "R",
+      "answer_with_sentence": 0.584139,
+      "regime": null
+    },
+    "TF38B": {
+      "stratum": "D",
+      "answer_with_sentence": 0.438104,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TD6BF and TD010 omit the numerical length and unit, whereas their corresponding variants TC8D8 and TF38B specify 5 m, violating the requirement that variants preserve the same stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The physical problems have unique equilibrium answers; the invalid verdict concerns the required variant matching. Adding 5 m to today's coil increases its turn count from 150 to 200 and its deflection by a factor of 4/3. Light-guide length has no stated physical connection to coil torque. Earlier-day windings do not change today's explicitly specified initial winding. The unspecified lengths in TD6BF and TD010 do not prevent determining their answers because those lengths are disconnected from today's equilibrium.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "09c57710a276fdefb1e5a0aaf01ebbed9e2183b849fc5ea714613be065d099a0",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

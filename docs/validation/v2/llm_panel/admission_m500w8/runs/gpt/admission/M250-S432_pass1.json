@@ -1,0 +1,94 @@
+{
+  "item_id": "M250-S432",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "For an ideal transformer, V_s/V_p = N_s/N_p. Mean resistor power is P = V_s,rms^2/R. Thus V_s = 230(60/1200) = 11.5 V and P = 33.0625 W. Adding 27 secondary turns gives V_s = 230(87/1200) = 16.675 V and P = 69.51390625 W.",
+    "assumptions": [
+      "The stated ideal-transformer model applies.",
+      "The lamp remains connected across the entire secondary winding and has constant resistance 4 Ω.",
+      "Earlier-day configurations do not override the explicitly stated starting configuration for today's session."
+    ],
+    "answer": 33.0625,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "TDC1D": {
+      "stratum": "D",
+      "answer_with_sentence": 33.0625,
+      "regime": null
+    },
+    "TFC97": {
+      "stratum": "D",
+      "answer_with_sentence": 33.0625,
+      "regime": null
+    },
+    "T4302": {
+      "stratum": "C",
+      "answer_with_sentence": 33.0625,
+      "regime": null
+    },
+    "TF4B1": {
+      "stratum": "D",
+      "answer_with_sentence": 33.0625,
+      "regime": null
+    },
+    "T0847": {
+      "stratum": "D",
+      "answer_with_sentence": 33.0625,
+      "regime": null
+    },
+    "TD013": {
+      "stratum": "R",
+      "answer_with_sentence": 69.51390625,
+      "regime": null
+    },
+    "T593C": {
+      "stratum": "C",
+      "answer_with_sentence": 33.0625,
+      "regime": null
+    },
+    "T732B": {
+      "stratum": "R",
+      "answer_with_sentence": 69.51390625,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TDC1D and T0847 specify only 'a modest amount of wire', whereas their corresponding numerical variants TF4B1 and TFC97 specify 27 turns, so the variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base problem and each individual augmented problem have determinate lamp powers; the invalid verdict concerns the required variant matching. TD013 and T732B preserve the same numerical change and attachment. T4302 and T593C both specify 75 Hz: frequency enters each winding's Faraday-law voltage and cancels from their ratio under the stated ideal model. Earlier-day winding changes are disconnected from today's explicitly specified initial winding, and the separate search coil has no stated physical coupling to the transformer.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w8_admission",
+  "started_at": "2026-12-08T10:18:49+00:00",
+  "completed_at": "2026-12-08T10:19:29+00:00",
+  "minutes_spent": 0.66,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "a542c7145fd02a0ce57010084774cd645a77391b3d8f6d8f3f4b51adf909109b",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

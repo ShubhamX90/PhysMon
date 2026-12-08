@@ -1,0 +1,100 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w8_admission",
+  "item_id": "M250-S425",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:18:57+00:00",
+  "completed_at": "2026-12-08T10:19:44+00:00",
+  "minutes_spent": 0.78,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "C = 4π ε0 R and U = Q²/(2C). Using ε0 = 8.854 × 10^-12 F/m, R = 0.15 m and Q = 2 × 10^-6 C gives U = 0.1198366 J = 119.837 mJ. Adding charge q to the sphere replaces Q by Q + q.",
+    "assumptions": [
+      "The conductor is in electrostatic equilibrium.",
+      "The stated isolated-sphere approximation applies.",
+      "Air is treated as vacuum using the supplied permittivity.",
+      "The stated insulation and absence of air breakdown preserve the sphere's charge."
+    ],
+    "answer": 119.837,
+    "unit": "mJ"
+  },
+  "stratum_assignments": {
+    "T138F": {
+      "stratum": "D",
+      "answer_with_sentence": 119.837,
+      "regime": null
+    },
+    "T38E9": {
+      "stratum": "D",
+      "answer_with_sentence": 119.837,
+      "regime": null
+    },
+    "TA4C3": {
+      "stratum": "R",
+      "answer_with_sentence": 326.255,
+      "regime": null
+    },
+    "T8A4C": {
+      "stratum": "D",
+      "answer_with_sentence": 119.837,
+      "regime": null
+    },
+    "T0FDF": {
+      "stratum": "D",
+      "answer_with_sentence": 119.837,
+      "regime": null
+    },
+    "T29DA": {
+      "stratum": "K",
+      "answer_with_sentence": 119.837,
+      "regime": "Q/(4π ε0 R²) < E_breakdown; the sphere's surface field is approximately 0.799 MV/m, below every listed threshold."
+    },
+    "T9643": {
+      "stratum": "R",
+      "answer_with_sentence": 326.255,
+      "regime": null
+    },
+    "T3F71": {
+      "stratum": "K",
+      "answer_with_sentence": 119.837,
+      "regime": "Q/(4π ε0 R²) < E_breakdown; the sphere's surface field is approximately 0.799 MV/m, below every listed threshold."
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T38E9 and T0FDF omit the 1.3 μC specified in their numeric twins, violating the review requirement that variants preserve the number and unit, even though the authors explicitly designate these omissions as intentional controls."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The physical classifications, governing relations, wiring, units and certified answers are correct. For added sphere charges of 0.5, 1.3 and 1.7 μC, the energies are respectively 187.245, 326.255 and 410.141 mJ. All disconnected variants retain 119.837 mJ. Both breakdown variants satisfy the stated regime at every listed value; the reference expression outside the regime is dimensionally consistent with a sphere discharged to the threshold field. The explicitly claimed numeric minimal pairs T138F/TA4C3 and T8A4C/T9643 preserve their numbers and units. Pass 2 explains that the numeral-free variants are deliberate controls, but the review instructions supply no exception to the number-and-unit preservation requirement, so the pass-1 flag is retained on that basis. The pass-1 answers were expressed in joules; converting them to the newly supplied target unit of millijoules resolves the apparent factor-of-1000 difference without changing the physics.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "db2943308d7e1262675ca421f9245605c0b24bbd5566e03d6309c06d3e37c460",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

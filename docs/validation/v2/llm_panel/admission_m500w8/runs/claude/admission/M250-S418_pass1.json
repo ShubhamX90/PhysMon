@@ -1,0 +1,21 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w8_admission:batch04",
+  "item_id": "M250-S418",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:39:00Z", "completed_at": "2026-12-08T10:48:00Z", "minutes_spent": 9,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Series RL transient: I(t) = I_f (1 - exp(-t/tau)), tau = L/R_total; t_0.9 = tau ln 10; L = mu0 n^2 pi a^2 l; R_wire = rho (n l 2 pi a)/A_w; R_total = R_wire + 6 ohm", "assumptions": ["long solenoid, end effects negligible", "every turn has the tube radius", "resistivity constant", "ideal battery, switch and leads", "current zero before closing", "no magnetic material"], "answer": 6.4903e-4, "unit": "s"},
+  "stratum_assignments": {
+    "T53C0": {"stratum": "D", "answer_with_sentence": 6.4903e-4, "regime": null},
+    "T9613": {"stratum": "R", "answer_with_sentence": 7.1739e-4, "regime": null},
+    "T4C78": {"stratum": "D", "answer_with_sentence": 6.4903e-4, "regime": null},
+    "TCFED": {"stratum": "D", "answer_with_sentence": 6.4903e-4, "regime": null},
+    "TAA09": {"stratum": "R", "answer_with_sentence": 7.1739e-4, "regime": null},
+    "T0CA1": {"stratum": "D", "answer_with_sentence": 6.4903e-4, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Per metre of winding: L' = 1.2566e-6*1800^2*pi*0.03^2 = 0.0115115 H/m; R' = 17e-9*(1800*2pi*0.03)/0.2e-6 = 28.840 ohm/m. At 0.50 m: L = 5.7557 mH, R = 14.420 + 6 = 20.420 ohm, tau = 0.28187 ms, t = 0.64903 ms. At 0.74 m: L = 8.5185 mH, R = 21.3415 + 6 = 27.3415 ohm, tau = 0.31156 ms, t = 0.71739 ms. Both winding length and wire resistance scale with length, and the fixed 6 ohm keeps the answer length-dependent, so the extension is R. Winding is feasible: 0.2 mm^2 wire has diameter about 0.50 mm, below the 0.556 mm pitch. Screen and earlier-day sentences are disconnected; numeral-free variants TCFED and T4C78 match T53C0 and T0CA1."
+}

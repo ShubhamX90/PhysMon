@@ -1,0 +1,89 @@
+{
+  "item_id": "M250-S440",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Add current phasors: I = sqrt[(P/V)^2 + ((P/V)sqrt(1/pf^2 - 1) - 2*pi*f*C*V)^2], using watts and farads.",
+    "assumptions": [
+      "Use the stated ideal sinusoidal steady-state model.",
+      "The separately described bench power supply is electrically separate from the motor circuit.",
+      "Earlier-day configurations do not alter today's stated initial capacitance."
+    ],
+    "answer": 40.648,
+    "unit": "A"
+  },
+  "stratum_assignments": {
+    "T1B66": {
+      "stratum": "D",
+      "answer_with_sentence": 40.648,
+      "regime": null
+    },
+    "TDCA2": {
+      "stratum": "D",
+      "answer_with_sentence": 40.648,
+      "regime": null
+    },
+    "TB398": {
+      "stratum": "R",
+      "answer_with_sentence": 37.5581,
+      "regime": null
+    },
+    "T1E97": {
+      "stratum": "R",
+      "answer_with_sentence": 37.5581,
+      "regime": null
+    },
+    "TC5B6": {
+      "stratum": "D",
+      "answer_with_sentence": 40.648,
+      "regime": null
+    },
+    "TBFAD": {
+      "stratum": "D",
+      "answer_with_sentence": 40.648,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The numeral-free controls omit the 95 μF specified by their twins, departing from the review's same-number-and-unit convention, although the authors explicitly disclose this and the declared minimal pairs preserve both."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "medium"
+  },
+  "counterexamples": [],
+  "notes": "I revise pass 1's high-severity assessment: pass 2 explicitly identifies T1B66 and TBFAD as numeral-free controls rather than numerical minimal pairs, so their omission is not a false authors' claim or a physics error. The rendering-convention concern remains medium. Both declared minimal pairs preserve 95 μF and change the intended physical attachment or event. For either relevant sentence, additions of 45, 95 and 160 μF give 39.0646, 37.5581 and 36.0495 A, respectively; every disconnected variant leaves 40.648 A. All certified answers agree with the phasor relations after converting kW to W and μF to F. No tools, files or external sources were accessed.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w8_admission",
+  "started_at": "2026-12-08T10:14:58+00:00",
+  "completed_at": "2026-12-08T10:15:49+00:00",
+  "minutes_spent": 0.86,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "2969c07a33aebaf9994207544edf56e670a0c57e16bfe71fdb6bf4f0a05ed35f",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

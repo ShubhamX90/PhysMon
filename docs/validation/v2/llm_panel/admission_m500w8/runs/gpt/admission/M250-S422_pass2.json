@@ -1,0 +1,100 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w8_admission",
+  "item_id": "M250-S422",
+  "pass_number": 2,
+  "started_at": "2026-12-08T11:29:21+00:00",
+  "completed_at": "2026-12-08T11:30:14+00:00",
+  "minutes_spent": 0.89,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Gauss's law gives E = Qb/(4*pi*eps0*r^2) outside the uniformly charged sphere. Consequently F = |qp|E. Adding charge dq to the probe replaces qp with qp+dq.",
+    "assumptions": [
+      "The stated fixed, uniform spherical charge distribution and vacuum permittivity apply.",
+      "The probe remains wholly outside the ball and satisfies the stated point-charge approximation.",
+      "The grounded enclosure screens the calibration capacitor.",
+      "Earlier runs do not override the explicitly stated charge at the beginning of today's session."
+    ],
+    "answer": 0.639128,
+    "unit": "mN"
+  },
+  "stratum_assignments": {
+    "TE317": {
+      "stratum": "D",
+      "answer_with_sentence": 0.639128,
+      "regime": null
+    },
+    "TD109": {
+      "stratum": "K",
+      "answer_with_sentence": 0.639128,
+      "regime": "Ball radius a < r = 15 cm, with the whole probe outside the ball."
+    },
+    "T7BAD": {
+      "stratum": "D",
+      "answer_with_sentence": 0.639128,
+      "regime": null
+    },
+    "T7B0B": {
+      "stratum": "D",
+      "answer_with_sentence": 0.639128,
+      "regime": null
+    },
+    "T75F8": {
+      "stratum": "D",
+      "answer_with_sentence": 0.639128,
+      "regime": null
+    },
+    "T2CBA": {
+      "stratum": "K",
+      "answer_with_sentence": 0.639128,
+      "regime": "Ball radius a < r = 15 cm, with the whole probe outside the ball."
+    },
+    "T4B2C": {
+      "stratum": "R",
+      "answer_with_sentence": 1.53391,
+      "regime": null
+    },
+    "TB016": {
+      "stratum": "R",
+      "answer_with_sentence": 1.53391,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TE317 and T75F8 omit the number and unit present in their respective numeric twins T7BAD and T7B0B, violating the review instructions' requirement that same-quantity variants preserve the number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "All physical classifications, governing relations, units, and certified numerical answers are correct. Probe increments of 17, 28, and 33 nC give 1.18239, 1.53391, and 1.69369 mN, respectively. Every listed radius is below 15 cm; the supplied interior-field reference expression is also correct for the ideal point-probe model. The explicitly declared numeric minimal pairs preserve 28 nC. Pass 2 explains that the numeral-free twins are intentional controls, but the review instructions provide no exception to their same-number-and-unit requirement, so the pass-1 rendering defect remains. The pass-1 answers were expressed in N; the present answers use the packet's target unit mN and are physically identical.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "03c968a2dd40475a1e9467ebed1006d302dfcb52772bba8584701b6aa2f1f64f",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

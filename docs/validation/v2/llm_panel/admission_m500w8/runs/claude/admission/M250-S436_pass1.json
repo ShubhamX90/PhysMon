@@ -1,0 +1,21 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w8_admission:batch02",
+  "item_id": "M250-S436",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:00:00Z", "completed_at": "2026-12-08T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Unloaded two-section RC ladder, phasor analysis: Vout/Vin = 1/[(1+jwR1C1)(1+jwR2C2) + jwR1C2]; with a=wR1C1, b=wR2C2, c=wR1C2: |H| = 1/sqrt((1-ab)^2 + (a+b+c)^2)", "assumptions": ["ideal sinusoidal source with zero internal resistance", "ideal R and C", "no load on output", "steady state", "meter circuit is separate and unconnected"], "answer": 2.526, "unit": "V"},
+  "stratum_assignments": {
+    "T8E74": {"stratum": "D", "answer_with_sentence": 2.526, "regime": null},
+    "T253D": {"stratum": "D", "answer_with_sentence": 2.526, "regime": null},
+    "T6007": {"stratum": "R", "answer_with_sentence": 2.230, "regime": null},
+    "T9105": {"stratum": "R", "answer_with_sentence": 2.230, "regime": null},
+    "T3806": {"stratum": "D", "answer_with_sentence": 2.526, "regime": null},
+    "T1A9E": {"stratum": "D", "answer_with_sentence": 2.526, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "w = 2*pi*1000; a=b=c=0.62832. Base: real 1-ab=0.60522, imag 1.88496, |D|=1.97973, Vout=5/1.97973=2.526 V. With R2=15.1 kOhm: b=0.94876, real 0.40388, imag 2.20540, |D|=2.24208, Vout=2.230 V. T8E74 and T3806 describe a past configuration of the second resistor (temporally disconnected from the present state); T253D and T1A9E concern the meter's multiplier, a separate circuit. The 5.1 kOhm sentences state the same number and unit; T3806 and T1A9E use 'a modest amount' instead of a number, which is acceptable only because they are not relevant. The present-tense 'needle off the scale' meter description and the earlier-day runs do not contradict the base."
+}

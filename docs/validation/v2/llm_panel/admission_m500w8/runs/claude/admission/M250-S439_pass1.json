@@ -1,0 +1,23 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w8_admission:batch07",
+  "item_id": "M250-S439",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:12:00Z", "completed_at": "2026-12-08T10:19:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Ideal transformer V_s = V_p N_s/N_p; unloaded-by-Zener resistive divider V_2 = V_s R_2/(R_1+R_2); sinusoidal peak = sqrt(2) * rms", "assumptions": ["ideal transformer (stated)", "Zener pair never conducts (stated), so it draws no current", "sinusoidal supply so peak = sqrt(2) rms", "no other load (stated)"], "answer": 2.2546, "unit": "V"},
+  "stratum_assignments": {
+    "TCC17": {"stratum": "K", "answer_with_sentence": 2.2546, "regime": "Breakdown voltage irrelevant while it exceeds the peak voltage across the second resistor (2.25 V); 9.1 V is above this."},
+    "T7F74": {"stratum": "K", "answer_with_sentence": 2.2546, "regime": "Breakdown voltage irrelevant while it exceeds the peak voltage across the second resistor (2.25 V); 9.1 V is above this."},
+    "TE72A": {"stratum": "D", "answer_with_sentence": 2.2546, "regime": null},
+    "T9D0A": {"stratum": "R", "answer_with_sentence": 1.2445, "regime": null},
+    "TC9DA": {"stratum": "D", "answer_with_sentence": 2.2546, "regime": null},
+    "T48D5": {"stratum": "D", "answer_with_sentence": 2.2546, "regime": null},
+    "TA5F5": {"stratum": "R", "answer_with_sentence": 1.2445, "regime": null},
+    "T881F": {"stratum": "D", "answer_with_sentence": 2.2546, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Secondary rms = 230*25/1150 = 5.000 V. Base: 5*2.2/6.9 = 1.59420 V rms, peak 2.25455 V. With 5.6 kOhm added in series to the first resistor: 5*2.2/12.5 = 0.88 V rms, peak 1.24451 V. Zener sentences (9.1 V) agree with the stated non-conduction (9.1 V > 2.25 V). All numeric variants state 5.6 kOhm or 9.1 V consistently; TC9DA and T881F are unnumbered wordings. 'Before the output is read' is slightly loose (the reading is of the voltage across the second resistor) but unambiguous."
+}

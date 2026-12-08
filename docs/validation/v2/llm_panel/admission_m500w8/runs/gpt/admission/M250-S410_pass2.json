@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w8_admission",
+  "item_id": "M250-S410",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:25:10+00:00",
+  "completed_at": "2026-12-08T10:25:59+00:00",
+  "minutes_spent": 0.81,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Writing m for the cylinder mass and b for the total hanging mass, the equations are T - mg sin(theta) - f = ma, bg - T = ba, and fR = (mR²/2)(a/R). Thus a = g(b - m sin(theta))/(b + 3m/2) and T = b(g - a). With b = 3 kg, a = 4.42118 m/s² and T = 16.1665 N.",
+    "assumptions": [
+      "The stated light cord and frictionless light pulley transmit equal tension.",
+      "The axle yoke applies tension without torque about the cylinder axis.",
+      "The cylinder rolls without slipping, as stated.",
+      "The bucket and cylinder have equal acceleration magnitudes."
+    ],
+    "answer": 16.1665,
+    "unit": "N"
+  },
+  "stratum_assignments": {
+    "TE4AA": {
+      "stratum": "D",
+      "answer_with_sentence": 16.1665,
+      "regime": null
+    },
+    "T77D8": {
+      "stratum": "D",
+      "answer_with_sentence": 16.1665,
+      "regime": null
+    },
+    "TF301": {
+      "stratum": "R",
+      "answer_with_sentence": 18.7191,
+      "regime": null
+    },
+    "T6B8E": {
+      "stratum": "D",
+      "answer_with_sentence": 16.1665,
+      "regime": null
+    },
+    "TBCE6": {
+      "stratum": "K",
+      "answer_with_sentence": 16.1665,
+      "regime": "Rolling requires μ_s ≥ a/(2g cos(25°)) = 0.24864. Every listed coefficient exceeds this threshold."
+    },
+    "TBF6E": {
+      "stratum": "K",
+      "answer_with_sentence": 16.1665,
+      "regime": "Rolling requires μ_s ≥ a/(2g cos(25°)) = 0.24864. Every listed coefficient exceeds this threshold."
+    },
+    "TDF01": {
+      "stratum": "D",
+      "answer_with_sentence": 16.1665,
+      "regime": null
+    },
+    "TC1D6": {
+      "stratum": "R",
+      "answer_with_sentence": 18.7191,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "I revise the pass-1 rendering verdict because the packet explicitly identifies T77D8 and TDF01 as numeral-free controls, rather than claiming them as same-valued minimal pairs. The actual minimal_pair_with claims preserve 1.4 kg and change the physical or temporal attachment as intended. The governing relations, dependencies, dimensions and all certified answers agree with independent calculation: added bucket masses of 0.7, 1.4 and 2.6 kg give tensions of 17.5929, 18.7191 and 20.1823 N. The static-friction threshold is approximately 0.24864, so all listed friction values permit the stated rolling motion. The authors' strict regime inequality is sufficient; equality also permits limiting static friction, but no listed value reaches that boundary. The supplied sliding expression is consistent with kinetic friction opposing the cylinder's initial upward slipping outside the rolling regime.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "670589ec1b313683d60787aa0d7409dbb1dc247f9751ce67d0f47c05c4492684",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

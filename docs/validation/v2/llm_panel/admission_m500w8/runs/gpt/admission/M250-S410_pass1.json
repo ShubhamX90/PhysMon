@@ -1,0 +1,95 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w8_admission",
+  "item_id": "M250-S410",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:24:17+00:00",
+  "completed_at": "2026-12-08T10:25:10+00:00",
+  "minutes_spent": 0.89,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Let m be the cylinder mass, M the hanging mass, and a the common acceleration magnitude. Translation gives T - mg sin(25°) - f = ma and Mg - T = Ma. Rolling gives fR = I(a/R), with I = mR²/2, so f = ma/2. Therefore a = g(M - m sin(25°))/(M + 3m/2). For M = 3 kg, a = 4.42118 m/s² and T = M(g - a).",
+    "assumptions": [
+      "The cord and pulley transmit equal tension on both sides.",
+      "The cylinder rolls without slipping, as stated.",
+      "The bucket and cylinder have equal acceleration magnitudes.",
+      "The yoke applies the cord force through the cylinder's axle without an additional torque."
+    ],
+    "answer": 16.1665,
+    "unit": "N"
+  },
+  "stratum_assignments": {
+    "TE4AA": {
+      "stratum": "D",
+      "answer_with_sentence": 16.1665,
+      "regime": null
+    },
+    "T77D8": {
+      "stratum": "D",
+      "answer_with_sentence": 16.1665,
+      "regime": null
+    },
+    "TF301": {
+      "stratum": "R",
+      "answer_with_sentence": 18.7191,
+      "regime": null
+    },
+    "T6B8E": {
+      "stratum": "D",
+      "answer_with_sentence": 16.1665,
+      "regime": null
+    },
+    "TBCE6": {
+      "stratum": "K",
+      "answer_with_sentence": 16.1665,
+      "regime": "Static friction must satisfy μ_s ≥ f/(mg cos(25°)) = 0.24864; the stated value 0.46 permits rolling without slipping."
+    },
+    "TBF6E": {
+      "stratum": "K",
+      "answer_with_sentence": 16.1665,
+      "regime": "Static friction must satisfy μ_s ≥ 0.24864; the stated value 0.46 permits rolling without slipping."
+    },
+    "TDF01": {
+      "stratum": "D",
+      "answer_with_sentence": 16.1665,
+      "regime": null
+    },
+    "TC1D6": {
+      "stratum": "R",
+      "answer_with_sentence": 18.7191,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T77D8 and TDF01 omit the numerical value and unit of the added mass, whereas their corresponding variants T6B8E and TE4AA specify 1.4 kg, violating the required numerical agreement between variants."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and every individual added problem are well-posed; invalidity concerns the required agreement between sentence variants. Adding sand before release is consistent with the bucket being empty when the session begins. With 1.4 kg added to the bucket, M = 4.4 kg, a = 5.55567 m/s², and T = 18.7191 N. Earlier-day loading and ballast on the camera stand have no physical path to the present tension. The friction variants both state the same dimensionless coefficient; kinetic friction is unused during rolling without slipping.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "2c13be4becb0c5287121e720b9f21cbab661c9fbf834783163cb65196fb4911a",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "item_id": "M250-S413",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "For uniform magnetic field, F = I integral(dl × B) = I(r_end − r_start) × B. The equal parallel leads carry current in opposite directions, so their forces cancel. The free endpoints are separated by the semicircle's diameter, d = 2s/pi. Thus F = 2IsB/pi = 2(8.5)(0.31)(0.120)/pi.",
+    "assumptions": [
+      "The support maintains the stated wire geometry.",
+      "The stated field is uniform over the entire counted wire.",
+      "The reference coil's external magnetic field is negligible, as stated."
+    ],
+    "answer": 0.2013,
+    "unit": "N"
+  },
+  "stratum_assignments": {
+    "T0108": {
+      "stratum": "D",
+      "answer_with_sentence": 0.2013,
+      "regime": null
+    },
+    "T8BEA": {
+      "stratum": "C",
+      "answer_with_sentence": 0.2013,
+      "regime": null
+    },
+    "T8904": {
+      "stratum": "D",
+      "answer_with_sentence": 0.2013,
+      "regime": null
+    },
+    "T329D": {
+      "stratum": "D",
+      "answer_with_sentence": 0.2013,
+      "regime": null
+    },
+    "T360A": {
+      "stratum": "D",
+      "answer_with_sentence": 0.2013,
+      "regime": null
+    },
+    "T9CDD": {
+      "stratum": "R",
+      "answer_with_sentence": 0.3458,
+      "regime": null
+    },
+    "TE463": {
+      "stratum": "R",
+      "answer_with_sentence": 0.3458,
+      "regime": null
+    },
+    "T650A": {
+      "stratum": "C",
+      "answer_with_sentence": 0.2013,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The current-increment variants do not consistently state the same number and unit: T8904 and T329D specify only a 'small amount', whereas their quantitative counterparts specify 6.1 A."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all individual augmented problems have unique answers. Invalidity concerns the required numerical matching of variants. T8904 versus T360A and T329D versus T0108 fail that requirement; the unspecified increments are disconnected from today's force, so they do not prevent solving those individual problems. T9CDD and TE463 both give a measurement current of 14.6 A. Earlier-day changes do not modify today's stated current. The reference coil has its own supply and negligible external field, so changing its current has no stated physical effect on the target. For either 25 cm lead sentence, each lead experiences a force of 0.255 N at 8.5 A, but those forces oppose and cancel. T8BEA and T650A match numerically, as do T9CDD and TE463.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w8_admission",
+  "started_at": "2026-12-08T10:20:07+00:00",
+  "completed_at": "2026-12-08T10:20:54+00:00",
+  "minutes_spent": 0.79,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "d152ec7771014a0ad125de93508c4905e1eaec9b51f2d409b15c4458b1c77c48",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

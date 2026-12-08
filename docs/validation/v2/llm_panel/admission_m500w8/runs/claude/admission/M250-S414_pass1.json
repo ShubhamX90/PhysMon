@@ -1,0 +1,25 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w8_admission:batch09",
+  "item_id": "M250-S414",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:00:00Z", "completed_at": "2026-12-08T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Faraday's law with ideal long-solenoid field B = mu0 n I; emf = N A mu0 n dI/dt with N = L_wire/(2 pi r), so N A = L_wire r/2; emf = mu0 n (dI/dt) L_wire r/2", "assumptions": ["uniform axial field inside long solenoid near its middle", "steady (linear) current rise, dI/dt = 4/0.025 = 160 A/s", "all wire in circular turns of radius 1.8 cm", "no magnetic material, negligible current in pickup coil"], "answer": 0.0086856, "unit": "V"},
+  "stratum_assignments": {
+    "T81BB": {"stratum": "D", "answer_with_sentence": 0.0086856, "regime": null},
+    "T166A": {"stratum": "K", "answer_with_sentence": 0.0086856, "regime": "solenoid radius matters only if not << solenoid length (long-solenoid field) and must exceed the 1.8 cm pickup radius; 3.6 cm is in regime"},
+    "T60CB": {"stratum": "K", "answer_with_sentence": 0.0086856, "regime": "as T166A"},
+    "T8352": {"stratum": "R", "answer_with_sentence": 0.0149103, "regime": null},
+    "T7E0F": {"stratum": "K", "answer_with_sentence": 0.0086856, "regime": "solenoid length matters only if not >> radius; 1.5 m is in long-solenoid regime (end correction ~0.1% at centre for R = 3.6 cm)"},
+    "TE822": {"stratum": "D", "answer_with_sentence": 0.0086856, "regime": null},
+    "T1FBF": {"stratum": "K", "answer_with_sentence": 0.0086856, "regime": "as T7E0F"},
+    "T3A2E": {"stratum": "R", "answer_with_sentence": 0.0149103, "regime": null},
+    "T7C45": {"stratum": "D", "answer_with_sentence": 0.0086856, "regime": null},
+    "TB91A": {"stratum": "D", "answer_with_sentence": 0.0086856, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "N = 6/(2 pi 0.018) = 53.05 turns; mu0 n dI/dt = 1.2566e-6*800*160 = 0.160845 T/s; emf = 0.160845*6*0.009 = 8.686e-3 V. With 10.3 m wire: 0.160845*10.3*0.009 = 1.4910e-2 V. Solenoid radius/length could arguably be labelled C rather than K (they do not appear in the ideal-solenoid relation); I chose K because they matter outside the long-solenoid regime. Number/unit variants check: radius pair 3.6 cm, length pair 1.5 m, 4.3 m in T8352/T3A2E/TB91A/TE822; T81BB and T7C45 carry no number."
+}

@@ -1,0 +1,94 @@
+{
+  "item_id": "M250-S439",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "For the ideal transformer, V_secondary,rms = 230(25/1150) = 5 V. With the Zener pair nonconducting, the resistive divider gives V_second,peak = sqrt(2)(5)(2.2)/(4.7 + 2.2) = 2.25453 V. Adding 5.6 kΩ in series with the first resistor changes this to sqrt(2)(5)(2.2)/(4.7 + 5.6 + 2.2) = 1.24451 V.",
+    "assumptions": [
+      "The first resistor retains its stated resistance unless the added sentence specifies a subsequent change.",
+      "The disconnected calibration apparatus does not load the divider.",
+      "Earlier-day resistor configurations have no effect on today's purely resistive circuit."
+    ],
+    "answer": 2.25453,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "TCC17": {
+      "stratum": "K",
+      "answer_with_sentence": 2.25453,
+      "regime": "The unclipped peak voltage is below the pair's 9.1 V conduction threshold; the calculated peak is approximately 2.25 V."
+    },
+    "T7F74": {
+      "stratum": "K",
+      "answer_with_sentence": 2.25453,
+      "regime": "The unclipped peak voltage is below the pair's 9.1 V conduction threshold; the calculated peak is approximately 2.25 V."
+    },
+    "TE72A": {
+      "stratum": "D",
+      "answer_with_sentence": 2.25453,
+      "regime": null
+    },
+    "T9D0A": {
+      "stratum": "R",
+      "answer_with_sentence": 1.24451,
+      "regime": null
+    },
+    "TC9DA": {
+      "stratum": "D",
+      "answer_with_sentence": 2.25453,
+      "regime": null
+    },
+    "T48D5": {
+      "stratum": "D",
+      "answer_with_sentence": 2.25453,
+      "regime": null
+    },
+    "TA5F5": {
+      "stratum": "R",
+      "answer_with_sentence": 1.24451,
+      "regime": null
+    },
+    "T881F": {
+      "stratum": "D",
+      "answer_with_sentence": 2.25453,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TC9DA and T881F replace the resistance variants' explicit 5.6 kΩ with 'a modest amount of resistance', so the variants do not all preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all individual augmented problems have unique answers. The invalid verdict concerns the required matching of numerical quantities across sentence variants. The unspecified resistance in TC9DA and T881F does not obstruct their individual solutions because those changes are disconnected from today's measured divider voltage.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w8_admission",
+  "started_at": "2026-12-08T10:18:34+00:00",
+  "completed_at": "2026-12-08T10:19:19+00:00",
+  "minutes_spent": 0.75,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "1a74a31873920f1505852feea09aceecd4b46357f58b7dee3954572363ce1bb2",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

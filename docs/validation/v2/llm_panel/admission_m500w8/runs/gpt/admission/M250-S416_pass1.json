@@ -1,0 +1,95 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w8_admission",
+  "item_id": "M250-S416",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:08:06+00:00",
+  "completed_at": "2026-12-08T10:09:15+00:00",
+  "minutes_spent": 1.15,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Energy conservation gives v0 = sqrt(2gh). During entry, emf = Bwv, current = Bwv/R, and m dv/dt = -(B²w²/R)v. Integrating gives the limiting penetration x = mR sqrt(2gh)/(B²w²).",
+    "assumptions": [
+      "The frame translates without rotating, with constant resistance and negligible self-inductance as stated.",
+      "The stated release height determines the gravitational drop.",
+      "Any plastic loaded onto the frame travels with it.",
+      "Coming to rest means the asymptotic stopping position."
+    ],
+    "answer": 0.1247683,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "TCCEA": {
+      "stratum": "D",
+      "answer_with_sentence": 0.1247683,
+      "regime": null
+    },
+    "T2B91": {
+      "stratum": "R",
+      "answer_with_sentence": 0.1834828,
+      "regime": null
+    },
+    "TECDD": {
+      "stratum": "R",
+      "answer_with_sentence": 0.1834828,
+      "regime": null
+    },
+    "T66EB": {
+      "stratum": "D",
+      "answer_with_sentence": 0.1247683,
+      "regime": null
+    },
+    "TB9B0": {
+      "stratum": "D",
+      "answer_with_sentence": 0.1247683,
+      "regime": null
+    },
+    "T22F3": {
+      "stratum": "K",
+      "answer_with_sentence": 0.1247683,
+      "regime": "The longitudinal length exceeds the limiting penetration, so the trailing side remains outside the field; 0.37 m > 0.1247683 m."
+    },
+    "T9CD8": {
+      "stratum": "K",
+      "answer_with_sentence": 0.1247683,
+      "regime": "The longitudinal length exceeds the limiting penetration, so the trailing side remains outside the field; 0.37 m > 0.1247683 m."
+    },
+    "T91F5": {
+      "stratum": "D",
+      "answer_with_sentence": 0.1247683,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TCCEA omits the 40 g specified in T91F5, and TB9B0 omits the 40 g specified in T66EB, violating the requirement that quantity variants retain the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The physics gives a unique limiting stopping distance. Adding 40 g to the frame increases its moving mass from 85 g to 125 g while leaving its entry speed unchanged. Earlier-day loading and tripod ballast have no physical path to the target. T2B91 and TECDD preserve the same mass value and unit, as do T22F3 and T9CD8 for length. The invalid verdict concerns the failed variant requirement, not the calculated stopping distances.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "c26e954deacad7b62669af297f94ce1d078c313fdf5ddd712281b6f922db07e9",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

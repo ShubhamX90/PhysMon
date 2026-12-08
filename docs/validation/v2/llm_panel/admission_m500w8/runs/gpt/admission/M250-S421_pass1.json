@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w8_admission",
+  "item_id": "M250-S421",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:13:09+00:00",
+  "completed_at": "2026-12-08T10:14:13+00:00",
+  "minutes_spent": 1.05,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For concentric spherical conductors, V = Q(1/a - 1/b)/(4*pi*epsilon_0). With a = 0.020 m, b = 0.060 m and V = 12000 V, Q = 4*pi*epsilon_0*V*a*b/(b-a).",
+    "assumptions": [
+      "The maintained state is electrostatic, with equipotential metal conductors.",
+      "The wire and hole perturb the field negligibly, as stated.",
+      "A fitted 5.5 mm shell increases the inner conductor's spherical outer radius uniformly to 25.5 mm."
+    ],
+    "answer": 4.00553e-08,
+    "unit": "C"
+  },
+  "stratum_assignments": {
+    "T9368": {
+      "stratum": "D",
+      "answer_with_sentence": 4.00553e-08,
+      "regime": null
+    },
+    "T6B8C": {
+      "stratum": "C",
+      "answer_with_sentence": 4.00553e-08,
+      "regime": null
+    },
+    "T7F26": {
+      "stratum": "D",
+      "answer_with_sentence": 4.00553e-08,
+      "regime": null
+    },
+    "TA6D5": {
+      "stratum": "C",
+      "answer_with_sentence": 4.00553e-08,
+      "regime": null
+    },
+    "TBF17": {
+      "stratum": "R",
+      "answer_with_sentence": 5.92122e-08,
+      "regime": null
+    },
+    "T7D7E": {
+      "stratum": "D",
+      "answer_with_sentence": 4.00553e-08,
+      "regime": null
+    },
+    "TB00A": {
+      "stratum": "R",
+      "answer_with_sentence": 5.92122e-08,
+      "regime": null
+    },
+    "T16EC": {
+      "stratum": "D",
+      "answer_with_sentence": 4.00553e-08,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The variants do not preserve the required number and unit: T9368 replaces the microscope's 5.5 mm displacement with an unspecified small distance, and T16EC omits the earlier shell's 5.5 mm thickness."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The electrostatic problems themselves have unique answers under ordinary spherical-shell wording; the invalid verdict concerns the required variant matching. Outer-wall thickness contributes zero potential drop through the equipotential metal and drops out with the inner surface fixed at earth potential. Earlier-day shells do not affect today's explicitly bare initial sphere. The two numerical wall-thickness statements agree, and the numerical shell and microscope statements consistently use 5.5 mm.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "f9160e4e708c514457d4bbae26239d484c950fed91321ed8e0f8f3e593423389",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

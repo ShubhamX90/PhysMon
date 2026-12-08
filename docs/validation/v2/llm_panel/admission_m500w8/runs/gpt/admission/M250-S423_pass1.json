@@ -1,0 +1,87 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w8_admission",
+  "item_id": "M250-S423",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:11:31+00:00",
+  "completed_at": "2026-12-08T10:12:09+00:00",
+  "minutes_spent": 0.64,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For aligned parallel plates with negligible edge effects, C = epsilon_0 epsilon_r A/d and Q = CV. Initially A = 0.08 × 0.12 = 0.0096 m², giving C = 3.9099264e-10 F. The plates carry opposite charges of magnitude 3.9099264e-8 C.",
+    "assumptions": [
+      "The polythene fills the gap and has the stated relative permittivity.",
+      "Plate extensions remain aligned on opposite faces of the polythene and electrically continuous with their respective plates.",
+      "The stated negligible-edge-effect approximation applies after extension."
+    ],
+    "answer": 3.9099264e-08,
+    "unit": "C"
+  },
+  "stratum_assignments": {
+    "T0A89": {
+      "stratum": "D",
+      "answer_with_sentence": 3.9099264e-08,
+      "regime": null
+    },
+    "T0195": {
+      "stratum": "D",
+      "answer_with_sentence": 3.9099264e-08,
+      "regime": null
+    },
+    "T0894": {
+      "stratum": "R",
+      "answer_with_sentence": 6.0278032e-08,
+      "regime": null
+    },
+    "T8B67": {
+      "stratum": "D",
+      "answer_with_sentence": 3.9099264e-08,
+      "regime": null
+    },
+    "T83F1": {
+      "stratum": "D",
+      "answer_with_sentence": 3.9099264e-08,
+      "regime": null
+    },
+    "T4D7C": {
+      "stratum": "R",
+      "answer_with_sentence": 6.0278032e-08,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The required common number and unit are absent from T0A89 ('an extra length') and T8B67 ('a small distance'), whereas the corresponding quantified variants specify 6.5 cm, so these variants change magnitude specification as well as attachment."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "T0A89 permits an earlier extension of 2 cm, while T83F1 specifies 6.5 cm.",
+    "T8B67 permits a lamp displacement of 1 cm, while T0195 specifies 6.5 cm."
+  ],
+  "notes": "The physics problems themselves have unique answers under the stated approximations; invalidity concerns the required matching of sentence variants. A current extension makes the overlap area 0.08 × 0.185 = 0.0148 m², producing approximately 60 nC instead of 39 nC. Earlier extensions do not alter the explicitly stated dimensions at the start of today's session. Moving the shielded, distant lamp has no path to the target in the stated electrostatic model. Numerical answers are charge magnitudes; the two plates have opposite signs. No external information was accessed.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "7f33bcfcacf3de272387034324228cffef62049c6cf8acc9bd17c39e3e4451b0",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

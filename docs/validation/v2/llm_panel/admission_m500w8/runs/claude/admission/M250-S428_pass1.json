@@ -1,0 +1,30 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w8_admission:batch03",
+  "item_id": "M250-S428",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:36:00Z", "completed_at": "2026-12-08T10:44:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Electrostatic rise of a dielectric liquid between parallel plates at fixed V: upward force per unit width (kappa-1)*eps0*V^2/(2d) balances weight rho*g*h*d per unit width, so h = (kappa-1)*eps0*V^2/(2*rho*g*d^2)",
+    "assumptions": ["fringing, meniscus and surface tension neglected (stated)", "constant V (stated)", "liquid at rest (stated)", "large bath so its level does not change (stated)", "air treated as permittivity eps0", "liquid top stays below the plate tops (stated)"],
+    "answer": 2.5641e-3,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T3312": {"stratum": "R", "answer_with_sentence": 6.5640e-3, "regime": null},
+    "T2D0A": {"stratum": "D", "answer_with_sentence": 2.5641e-3, "regime": null},
+    "TD4ED": {"stratum": "K", "answer_with_sentence": 2.5641e-3, "regime": "plate height above the bath must exceed the equilibrium rise (h = 2.56 mm < 15 mm); otherwise the liquid would reach the top edge and the rise would be capped"},
+    "TE4ED": {"stratum": "C", "answer_with_sentence": 2.5641e-3, "regime": null},
+    "TF566": {"stratum": "D", "answer_with_sentence": 2.5641e-3, "regime": null},
+    "T0B7A": {"stratum": "K", "answer_with_sentence": 2.5641e-3, "regime": "plate height above the bath exceeds the rise (2.56 mm < 15 mm)"},
+    "T93C0": {"stratum": "R", "answer_with_sentence": 6.5640e-3, "regime": null},
+    "T2F09": {"stratum": "D", "answer_with_sentence": 2.5641e-3, "regime": null},
+    "T5240": {"stratum": "C", "answer_with_sentence": 2.5641e-3, "regime": null},
+    "TA60B": {"stratum": "D", "answer_with_sentence": 2.5641e-3, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "eps0*V^2 = 8.854e-12*6.25e6 = 5.5338e-5; times (kappa-1)=4 gives 2.2135e-4; 2*rho*g*d^2 = 2*1100*9.81*4e-6 = 0.086328; h = 2.564 mm. At 4.0 kV, h scales by (4/2.5)^2 = 2.56: 6.564 mm, still below 15 mm, so the plate-height sentences stay K under the R change too. Width cancels between the electric force and the weight of the raised column (C). Calibration circuit is in an earthed cage with its own supply (D). Earlier-day voltage rise leaves no state (D). Wording 'raised by a further 1.5 kV' and 'raised by 1.5 kV' carry the same number and meaning. T2F09 and TA60B carry no number (likely numeral-free controls)."
+}
