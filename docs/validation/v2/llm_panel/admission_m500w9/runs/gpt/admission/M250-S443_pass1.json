@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w9_admission",
+  "item_id": "M250-S443",
+  "pass_number": 1,
+  "started_at": "2026-12-08T14:17:19+00:00",
+  "completed_at": "2026-12-08T14:18:09+00:00",
+  "minutes_spent": 0.83,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Ohm's law gives I_meter = E/(R + r) and I_wire = E/R. The requested fraction is (I_wire - I_meter)/I_wire = r/(R + r) = 2.5/(18 + 2.5) = 5/41.",
+    "assumptions": [
+      "The resistors are ohmic, using the standard apparatus idealization permitted by the review instructions.",
+      "Replacing the ammeter preserves the other components and their resistances.",
+      "The motor's circuit is electrically separate from the measured loop."
+    ],
+    "answer": 0.1219512195,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "T84E4": {
+      "stratum": "C",
+      "answer_with_sentence": 0.1219512195,
+      "regime": null
+    },
+    "T3B93": {
+      "stratum": "D",
+      "answer_with_sentence": 0.1219512195,
+      "regime": null
+    },
+    "T3ADF": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0936329588,
+      "regime": null
+    },
+    "T5ACA": {
+      "stratum": "C",
+      "answer_with_sentence": 0.1219512195,
+      "regime": null
+    },
+    "T8F17": {
+      "stratum": "D",
+      "answer_with_sentence": 0.1219512195,
+      "regime": null
+    },
+    "T48E0": {
+      "stratum": "D",
+      "answer_with_sentence": 0.1219512195,
+      "regime": null
+    },
+    "T854B": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0936329588,
+      "regime": null
+    },
+    "T1180": {
+      "stratum": "D",
+      "answer_with_sentence": 0.1219512195,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T8F17 and T1180 replace the explicit 6.2 Ω in their numerical counterparts with 'a modest amount', so these renderings do not preserve the stated number-and-unit convention, although their standalone answers remain determinate."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "medium"
+  },
+  "counterexamples": [],
+  "notes": "The emf appears in both currents and cancels from their fractional difference. Adding 6.2 Ω to the measured loop gives total non-ammeter resistance 24.2 Ω and fraction 2.5/26.7. Historical additions stated to apply 'for one run' do not describe today's circuit; additions to the independently powered motor circuit have no path to the target. The explicit resistance values all agree at 6.2 Ω, and both emf statements specify 15 V. The qualitative resistance statements omit a numerical value rather than contradicting one. No item-specific minimal_pair_with claims are supplied in this pass; the rendering flag records the collection's departure from the general variant convention without asserting an unseen pairing claim.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "c9286276d705aed7a59b704bdc60071cb6ce11a63f6f0a93e578799cf3aa4bae",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

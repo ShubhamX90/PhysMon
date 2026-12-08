@@ -1,0 +1,28 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w9_admission:batch02",
+  "item_id": "M250-S442",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:16:00Z", "completed_at": "2026-12-08T10:22:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Ideal non-inverting amplifier: Vout = Vin*(1 + Rf/Rg).",
+    "assumptions": ["ideal op-amp (infinite gain, no input current, zero output resistance)", "linear range (output within rails)", "steady source, ideal wires"],
+    "answer": 1.995,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "T9240": {"stratum": "D", "answer_with_sentence": 1.995, "regime": null},
+    "T2DF2": {"stratum": "R", "answer_with_sentence": 1.2113, "regime": null},
+    "T0213": {"stratum": "R", "answer_with_sentence": 1.2113, "regime": null},
+    "T2825": {"stratum": "K", "answer_with_sentence": 1.995, "regime": "rail matters only if the ideal output 1.995 V would exceed the positive rail (saturation); 7.5 V > 1.995 V, so linear"},
+    "T46BC": {"stratum": "D", "answer_with_sentence": 1.995, "regime": null},
+    "T43EA": {"stratum": "D", "answer_with_sentence": 1.995, "regime": null},
+    "T2A57": {"stratum": "K", "answer_with_sentence": 1.995, "regime": "same as T2825: linear while output < 7.5 V"},
+    "TF71D": {"stratum": "D", "answer_with_sentence": 1.995, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Base: 0.350*(1+47/10)=0.350*5.7=1.995 V. With 9.1 kOhm in series: Rg=19.1 kOhm, 0.350*(1+47/19.1)=0.350*3.46073=1.2113 V. LED-board resistor sentences are disconnected; earlier-day sentences leave today's Rg at 10 kOhm. The rail sentences are K: the problem already states linear operation and 7.5 V exceeds the output in both base and R cases. T9240 and TF71D carry no number ('a modest amount'), so they are not number-matched with the 9.1 kOhm sentences; to check in pass 2."
+}

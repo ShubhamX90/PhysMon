@@ -1,0 +1,25 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w9_admission:batch07",
+  "item_id": "M250-S469",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:19:30Z", "completed_at": "2026-12-08T10:26:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {"law": "I2f = I2 exp(-alpha t); I_max = (sqrt(I1)+sqrt(I2f))^2", "assumptions": ["Napierian absorption coefficient", "fully coherent, same polarisation, uniform", "no reflection losses"], "answer": 207.072, "unit": "W/m^2"},
+  "stratum_assignments": {
+    "TD201": {"stratum": "R", "answer_with_sentence": 123.115, "regime": null},
+    "T8097": {"stratum": "D", "answer_with_sentence": 207.072, "regime": null},
+    "T21CF": {"stratum": "K", "answer_with_sentence": 207.072, "regime": "coherence length >> path difference (treated as fully coherent)"},
+    "TA02A": {"stratum": "D", "answer_with_sentence": 207.072, "regime": null},
+    "T1287": {"stratum": "D", "answer_with_sentence": 207.072, "regime": null},
+    "T260B": {"stratum": "K", "answer_with_sentence": 207.072, "regime": "coherence length >> path difference (treated as fully coherent)"},
+    "T39AA": {"stratum": "D", "answer_with_sentence": 207.072, "regime": null},
+    "T73CF": {"stratum": "R", "answer_with_sentence": 123.115, "regime": null}
+  },
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": ["other"], "defect_reasons": {"other": "The absorption coefficient convention (Napierian, exp(-alpha z)) is stated only in the authors' assumptions, not in the problem text, and the K threshold q > 100 is a conventional cut rather than a sharp physical boundary (the problem text's explicit 'treated as fully coherent' covers it)."}, "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Verified certified answers: t=11 mm: I2f = 160 e^{-1.65} = 30.728, I_max = 40 + 30.728 + 2 sqrt(1229.1) = 140.846; t=13 mm: 123.115; t=15 mm: I2f = 160 e^{-2.25} = 16.864, I_max = 40 + 16.864 + 2 sqrt(674.55) = 108.808; base 207.072. All match. Minimal pairs: T8097/TD201 (cork tile vs glass slab, both 7 mm) and T39AA/T73CF (earlier day vs today, both 7 mm) differ only in attachment/time. Numeral-free twins correct. K regime: with coherence length 180-750 times the path difference, any realistic partial-coherence visibility reduction is below ~0.6% of the cross term, and the problem explicitly says to treat the beams as fully coherent, so K holds. Agrees with my pass 1."
+}

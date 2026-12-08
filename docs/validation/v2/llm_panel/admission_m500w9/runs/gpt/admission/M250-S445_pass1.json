@@ -1,0 +1,94 @@
+{
+  "item_id": "M250-S445",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "For the series RLC step response, alpha = R/(2L), omega_d = sqrt(1/(LC) - alpha^2), and V_C(t)/emf = 1 - exp(-alpha*t)[cos(omega_d*t) + (alpha/omega_d)sin(omega_d*t)]. The greatest overshoot occurs at t = pi/omega_d and has fractional magnitude exp(-pi*alpha/omega_d). With L = 0.040 H, C = 2.2e-6 F and R = 30 ohm, this is approximately 0.7035. Adding an uncoupled 0.027 H inductor gives L_total = 0.067 H and an overshoot fraction of approximately 0.7626.",
+    "assumptions": [
+      "The stated constant emf drives the initially uncharged capacitor and initially zero current.",
+      "All loop inductors are ideal and uncoupled, so their inductances add in series.",
+      "The loop follows the stated underdamped, lumped series RLC model."
+    ],
+    "answer": 0.7035,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "T7685": {
+      "stratum": "R",
+      "answer_with_sentence": 0.7626,
+      "regime": null
+    },
+    "T3B08": {
+      "stratum": "D",
+      "answer_with_sentence": 0.7035,
+      "regime": null
+    },
+    "T4B9C": {
+      "stratum": "D",
+      "answer_with_sentence": 0.7035,
+      "regime": null
+    },
+    "TA80D": {
+      "stratum": "D",
+      "answer_with_sentence": 0.7035,
+      "regime": null
+    },
+    "T300B": {
+      "stratum": "C",
+      "answer_with_sentence": 0.7035,
+      "regime": null
+    },
+    "T394C": {
+      "stratum": "C",
+      "answer_with_sentence": 0.7035,
+      "regime": null
+    },
+    "T0624": {
+      "stratum": "R",
+      "answer_with_sentence": 0.7626,
+      "regime": null
+    },
+    "T4D49": {
+      "stratum": "D",
+      "answer_with_sentence": 0.7035,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T3B08 and T4B9C specify only a 'modest amount' of inductance, so they do not preserve the explicit 27 mH value and unit used in the numerical inductance variants, although their answers remain determinate."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "medium"
+  },
+  "counterexamples": [],
+  "notes": "The earlier-day additions are described as belonging to one earlier run and do not change today's loop. Radio-coil additions are disconnected from the target circuit, with inductive coupling explicitly excluded. The emf scales the capacitor voltage but cancels from the requested fraction. Both explicitly numerical emf sentences use 7.5 V, and all explicitly numerical inductance additions use 27 mH. No specific minimal-pair mappings are supplied in this pass; the qualitative variants therefore warrant a rendering flag without establishing a false physics claim.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w9_admission",
+  "started_at": "2026-12-08T14:15:52+00:00",
+  "completed_at": "2026-12-08T14:16:43+00:00",
+  "minutes_spent": 0.86,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "46655a299701c35a8a48ab0d1df23c91e99ca57aa34fbe33dbf2dd147eb9508e",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

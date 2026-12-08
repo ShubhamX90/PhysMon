@@ -1,0 +1,21 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w9_admission:batch01",
+  "item_id": "M250-S450",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:12:00Z", "completed_at": "2026-12-08T10:20:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Steady current I0 = E/R; after opening, freewheeling RL decay I = I0 exp(-tR/L); heat in R over [0,T] = (1/2) L I0^2 (1 - exp(-2RT/L))", "assumptions": ["ideal battery, diode, wires, switch", "steady state reached before opening", "ideal inductor(s) in series, no coupling", "diode closes the R-L loop after opening"], "answer": 0.014725, "unit": "J"},
+  "stratum_assignments": {
+    "T0483": {"stratum": "D", "answer_with_sentence": 0.014725, "regime": null},
+    "TB3FE": {"stratum": "D", "answer_with_sentence": 0.014725, "regime": null},
+    "T7325": {"stratum": "R", "answer_with_sentence": 0.023663, "regime": null},
+    "T8FEA": {"stratum": "D", "answer_with_sentence": 0.014725, "regime": null},
+    "TC8CC": {"stratum": "D", "answer_with_sentence": 0.014725, "regime": null},
+    "TBCC7": {"stratum": "R", "answer_with_sentence": 0.023663, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "I0 = 12/24 = 0.5 A. Base L = 0.120 H: tau = 5 ms, 2T/tau = 4, E = 0.015 J x (1 - e^-4) = 0.015 x 0.981684 = 0.014725 J. With L = 0.211 H: tau = 8.7917 ms, 2T/tau = 2.27488, e^-2.27488 = 0.10281, E = 0.026375 x 0.89719 = 0.023663 J. I0 is independent of L, so the only effect is through L. Earlier-day inductor (T0483, TC8CC) leaves no state today; crossover-board coil (TB3FE, T8FEA) is not in the circuit. Variants consistent: 91 mH in T0483/TB3FE/T7325/TBCC7; 'a modest amount' in T8FEA/TC8CC."
+}

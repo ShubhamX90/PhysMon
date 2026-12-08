@@ -1,0 +1,89 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w9_admission",
+  "item_id": "M250-S460",
+  "pass_number": 1,
+  "started_at": "2026-12-08T14:24:09+00:00",
+  "completed_at": "2026-12-08T14:25:12+00:00",
+  "minutes_spent": 1.04,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Snell's law gives sin(r)=sin(i)/n. If the rays emerge into air, a plate shifts an axial intersection by t[1-tan(r)/tan(i)]. Consequently, the marginal-minus-paraxial intersection distance is Δ=t[1/n-sqrt(1-NA²)/sqrt(n²-NA²)]. With n=1.52, NA=0.65 and t=170 μm, Δ=17.82 μm.",
+    "assumptions": [
+      "Geometrical optics applies.",
+      "The rays emerge from the cover glass into air; this necessary condition is not explicitly stated.",
+      "Additional cover glasses are parallel to the original plate and have the stated refractive index."
+    ],
+    "answer": 17.82,
+    "unit": "μm"
+  },
+  "stratum_assignments": {
+    "T531C": {
+      "stratum": "D",
+      "answer_with_sentence": 17.82,
+      "regime": null
+    },
+    "T500F": {
+      "stratum": "D",
+      "answer_with_sentence": 17.82,
+      "regime": null
+    },
+    "T9D4F": {
+      "stratum": "D",
+      "answer_with_sentence": 17.82,
+      "regime": null
+    },
+    "T16DB": {
+      "stratum": "D",
+      "answer_with_sentence": 17.82,
+      "regime": null
+    },
+    "T99E1": {
+      "stratum": "R",
+      "answer_with_sentence": 34.59,
+      "regime": null
+    },
+    "T4DC7": {
+      "stratum": "R",
+      "answer_with_sentence": 34.59,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "missing_assumption",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "missing_assumption": "The refractive index beyond the cover glass is unspecified, although refraction at its exit surface determines the axial intersection separation.",
+    "rendering_not_minimal": "T531C and T9D4F replace the explicit 160 μm quantity with 'a modest amount', so the variants do not all state the same number and unit as required."
+  },
+  "defect_severity": {
+    "missing_assumption": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "If the specimen-side region contains an immersion liquid rather than air, the outgoing angles obey n_out sin(e)=0.65; the stated air-to-air plate formula no longer determines the intersection separation."
+  ],
+  "notes": "All numerical answers and role assignments use the air-after-glass interpretation. The statement about convergence without glass specifies the incident cone but does not explicitly identify the medium beneath the installed glass. Earlier-day additions do not change today's stated initial thickness. Sketch-pad additions have no optical connection to the target. Today's additional cover glass increases the total glass thickness to 330 μm. T99E1 and T4DC7 preserve the same quantity and attachment while changing wording.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "903671dd9c52b9cff30d15c90dc4cb64e7874b5384375ad4715214c88d631b95",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

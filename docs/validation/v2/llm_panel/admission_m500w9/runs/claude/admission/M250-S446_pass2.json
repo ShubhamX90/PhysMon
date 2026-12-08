@@ -1,0 +1,25 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w9_admission:batch03",
+  "item_id": "M250-S446",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:06:00Z", "completed_at": "2026-12-08T10:12:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Series loop: I = Eb/(rb+RL), P = I^2 RL", "assumptions": ["ideal diodes", "second diode reverse biased", "negligible internal resistance", "steady state"], "answer": 3.52, "unit": "W"},
+  "stratum_assignments": {
+    "T2837": {"stratum": "R", "answer_with_sentence": 5.0688, "regime": null},
+    "TCDE6": {"stratum": "D", "answer_with_sentence": 3.52, "regime": null},
+    "T2CA4": {"stratum": "K", "answer_with_sentence": 3.52, "regime": "standby emf < VL = 8.8 V"},
+    "T1024": {"stratum": "D", "answer_with_sentence": 3.52, "regime": null},
+    "TB083": {"stratum": "K", "answer_with_sentence": 3.52, "regime": "standby emf < VL = 8.8 V"},
+    "T1E6E": {"stratum": "D", "answer_with_sentence": 3.52, "regime": null},
+    "TB559": {"stratum": "R", "answer_with_sentence": 5.0688, "regime": null},
+    "TC248": {"stratum": "D", "answer_with_sentence": 3.52, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Checked R answers: 13.8/30 = 0.46 A -> 4.6552 W; 14.4/30 = 0.48 A -> 5.0688 W; 15.6/30 = 0.52 A -> 5.9488 W. All correct. K values 2.4, 3.3, 3.9 V all below VL = 8.8 V; counter-regime reference q^2/RL is correct for q above VL (standby battery clamps the load, main diode blocks when q > 12 V). Minimal pairs T1024/TB559 and TC248/T2837 state the same 2.4 V and differ only in attachment/time; numeral-free twins TCDE6, T1E6E agree with my pass-1 D assignments. Agrees with pass 1 throughout."
+}

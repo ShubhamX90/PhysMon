@@ -1,0 +1,34 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w9_admission:batch02",
+  "item_id": "M250-S438",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:37:00Z", "completed_at": "2026-12-08T10:44:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "I2 = P/(V*pf); I1 = I2/N; Ploss = I1^2 * r * L.",
+    "assumptions": ["ideal transformer", "load P, pf, V fixed", "purely resistive line, r for both wires together", "rms sinusoidal quantities"],
+    "answer": 0.5209,
+    "unit": "kW"
+  },
+  "stratum_assignments": {
+    "T0D64": {"stratum": "R", "answer_with_sentence": 0.7553, "regime": null},
+    "T089F": {"stratum": "R", "answer_with_sentence": 0.7553, "regime": null},
+    "TB23F": {"stratum": "D", "answer_with_sentence": 0.5209, "regime": null},
+    "T0D14": {"stratum": "D", "answer_with_sentence": 0.5209, "regime": null},
+    "TBE93": {"stratum": "D", "answer_with_sentence": 0.5209, "regime": null},
+    "T6BE6": {"stratum": "D", "answer_with_sentence": 0.5209, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "TBE93's d_kind says the earlier event 'leaves no state behind', but a renewal with cable does leave the renewed cable in place; the invariance still holds because the stated 8 km already includes it and the cable is the same, as the d_rationale correctly says."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Checked: I1^2 = (120000/(415*0.8)/26.5)^2 = 186.035 A^2; losses at L = 8, 9.7, 11.6, 13.9 km: 0.520898, 0.631589, 0.755302, 0.905060 kW, all as certified. My pass-1 answers were in W (520.9, 755.3); identical in kW. Minimal pairs T6BE6/T0D64 and TBE93/T089F share 3.6 km and differ in attachment; TB23F and T0D14 are declared numeral-free controls, resolving my pass-1 query. Wording 'for one run' with 'renewed' is slightly unnatural but harmless."
+}

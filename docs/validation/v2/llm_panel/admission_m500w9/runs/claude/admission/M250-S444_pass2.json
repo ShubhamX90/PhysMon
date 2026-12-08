@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w9_admission:batch09",
+  "item_id": "M250-S444",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:09:00Z", "completed_at": "2026-12-08T10:15:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Voltage divider on each arm: Vo = E*R4/(R3+R4) - E*R2/(R1+R2)",
+    "assumptions": ["ideal battery, wires and voltmeter (stated)", "steady DC (stated)", "sensor in lower right position"],
+    "answer": 96.1538,
+    "unit": "mV"
+  },
+  "stratum_assignments": {
+    "TD58F": {"stratum": "R", "answer_with_sentence": 172.253, "regime": null},
+    "T4AF5": {"stratum": "D", "answer_with_sentence": 96.1538, "regime": null},
+    "T026E": {"stratum": "D", "answer_with_sentence": 96.1538, "regime": null},
+    "T012E": {"stratum": "R", "answer_with_sentence": 172.253, "regime": null},
+    "T9F0C": {"stratum": "D", "answer_with_sentence": 96.1538, "regime": null},
+    "TBB23": {"stratum": "D", "answer_with_sentence": 96.1538, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "All claims agree with my pass 1 (pass 1 in V, authors in mV; same values). Checked certified R answers: R4=113.6 -> 5*113.6/213.6 - 2.5 = 0.159176 V; R4=114.8 -> 0.172253 V; R4=132 -> 5*132/232 - 2.5 = 0.344828 V. All D answers equal the base 96.1538 mV. Minimal pairs: T026E vs T012E both 6.8 kOhm, differ only in attachment (dropper vs sensor); TBB23 vs TD58F both 6.8 kOhm, differ only in time (earlier day vs during session). Numeral-free twins T4AF5 (of TBB23) and T9F0C (of T026E) replace only the number with 'a modest amount'. Assumption that right point is higher holds for all listed values (R4 > 100 kOhm). No contradictions."
+}

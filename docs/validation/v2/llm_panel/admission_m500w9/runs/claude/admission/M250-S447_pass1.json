@@ -1,0 +1,23 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w9_admission:batch01",
+  "item_id": "M250-S447",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:41:00Z", "completed_at": "2026-12-08T10:48:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Ideal inverting summing integrator: virtual ground, i = V1/R1 + V2/R2 flows into the feedback capacitor; |Vout(t)| = (V1/R1 + V2/R2) t / C", "assumptions": ["ideal op-amp in linear range", "capacitor initially uncharged", "steady sources switched on together at t = 0", "parallel feedback capacitances add"], "answer": 2.0793, "unit": "V"},
+  "stratum_assignments": {
+    "TA124": {"stratum": "R", "answer_with_sentence": 0.70817, "regime": null},
+    "T111D": {"stratum": "R", "answer_with_sentence": 0.70817, "regime": null},
+    "T39CC": {"stratum": "K", "answer_with_sentence": 2.0793, "regime": "The negative rail matters only if the ideal output would go below it (|Vout| > 9 V, saturation); here |Vout| = 2.08 V (0.71 V with the added capacitor), inside the linear range."},
+    "T249F": {"stratum": "D", "answer_with_sentence": 2.0793, "regime": null},
+    "TA8FF": {"stratum": "D", "answer_with_sentence": 2.0793, "regime": null},
+    "TB579": {"stratum": "K", "answer_with_sentence": 2.0793, "regime": "Rail matters only for |Vout| > 9 V; stated output 2.08 V is inside the linear range."},
+    "T1747": {"stratum": "D", "answer_with_sentence": 2.0793, "regime": null},
+    "T06A7": {"stratum": "D", "answer_with_sentence": 2.0793, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": ["other"], "defect_reasons": {"other": "Several sentences say 'before the source is switched on' (singular) though the problem has two sources switched on together; the meaning is clear."}, "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "i = 1.5/100k + 1/220k = 15 + 4.54545 = 19.54545 uA; Q at 0.5 s = 9.77273 uC; base |Vout| = 9.77273/4.7 = 2.0793 V. With 4.7 + 9.1 = 13.8 uF: 0.70817 V. Earlier-day capacitor (T249F, T06A7) leaves no state (capacitor is uncharged at switch-on anyway); metronome electrolytic (TA8FF, T1747) is not in the circuit. Rail sentences T39CC/TB579 both state 9 V and are consistent with the base claim of linear operation. Variants consistent: 9.1 uF in TA124/T111D/T1747/T06A7; 'a modest amount' in T249F/TA8FF."
+}

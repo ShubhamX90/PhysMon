@@ -1,0 +1,95 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w9_admission",
+  "item_id": "M250-S466",
+  "pass_number": 1,
+  "started_at": "2026-12-08T14:28:57+00:00",
+  "completed_at": "2026-12-08T14:29:43+00:00",
+  "minutes_spent": 0.77,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For an ideal grating under the stated Rayleigh criterion, lambda/delta_lambda = |m|N. Initially N = (500 rulings/mm)(12 mm) = 6000, so delta_lambda = 589/(2*6000) nm = 0.0490833 nm. Widening the exposed strip by 16 mm gives N = 14000 and delta_lambda = 0.0210357 nm.",
+    "assumptions": [
+      "The illuminated rulings contribute coherently under the stated ideal-grating model.",
+      "Opening out the mask to add width widens the exposed strip across the rulings.",
+      "The beam continues to flood the uncovered strip as stipulated.",
+      "An earlier day's mask configuration does not change today's explicitly specified initial width."
+    ],
+    "answer": 0.0490833,
+    "unit": "nm"
+  },
+  "stratum_assignments": {
+    "T3C9A": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0210357,
+      "regime": null
+    },
+    "T709C": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0490833,
+      "regime": null
+    },
+    "TC4A6": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0490833,
+      "regime": null
+    },
+    "TE8F4": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0490833,
+      "regime": null
+    },
+    "T3086": {
+      "stratum": "K",
+      "answer_with_sentence": 0.0490833,
+      "regime": "The beam fully covers the exposed strip: its width across the rulings is at least 12 mm, with suitable alignment. Additional beam width illuminates no additional uncovered rulings."
+    },
+    "TF0E3": {
+      "stratum": "K",
+      "answer_with_sentence": 0.0490833,
+      "regime": "The beam fully covers the exposed strip: its width across the rulings is at least 12 mm, with suitable alignment. Additional beam width illuminates no additional uncovered rulings."
+    },
+    "T7FAC": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0490833,
+      "regime": null
+    },
+    "T2F8E": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0210357,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T709C versus TE8F4 and TC4A6 versus T7FAC replace the specified '16 mm' with an unspecified 'modest amount of width', violating the requirement that quantity variants retain the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all individually augmented problems have determinate answers under the ordinary interpretation of widening the exposed strip. The invalid verdict concerns the required numerical identity of the sentence variants. T3C9A and T2F8E are identical. Earlier-day mask changes are disconnected from today's explicitly established configuration; door-foam changes have no stated coupling to grating resolution.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "b76cfbab972933454fa37038dbbb017adb9683b531ce4818fdfdd78959fdf366",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

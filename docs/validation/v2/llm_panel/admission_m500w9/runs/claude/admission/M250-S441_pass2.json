@@ -1,0 +1,33 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w9_admission:batch08",
+  "item_id": "M250-S441",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:42:00Z", "completed_at": "2026-12-08T10:46:00Z", "minutes_spent": 4,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Heat in R when charging an uncharged C to completion: W = C E^2 / 2, independent of R.",
+    "assumptions": ["capacitors initially uncharged (stated)", "ideal battery, wires, capacitors (stated)"],
+    "answer": 33.84,
+    "unit": "mJ"
+  },
+  "stratum_assignments": {
+    "TC0C6": {"stratum": "R", "answer_with_sentence": 61.92, "regime": null},
+    "TCE1F": {"stratum": "R", "answer_with_sentence": 61.92, "regime": null},
+    "TCD61": {"stratum": "D", "answer_with_sentence": 33.84, "regime": null},
+    "T44A1": {"stratum": "D", "answer_with_sentence": 33.84, "regime": null},
+    "T8BBD": {"stratum": "C", "answer_with_sentence": 33.84, "regime": null},
+    "TEF75": {"stratum": "D", "answer_with_sentence": 33.84, "regime": null},
+    "T4889": {"stratum": "C", "answer_with_sentence": 33.84, "regime": null},
+    "TB62C": {"stratum": "D", "answer_with_sentence": 33.84, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Verified: C = 620, 860, 1290 uF give 44.64, 61.92, 92.88 mJ; base 33.84 mJ (= 0.03384 J in my pass 1, same value in J). The C cancellation for R is correct: integral of (E/R)^2 R exp(-2t/RC) dt = C E^2/2. Minimal pairs TEF75/TCE1F and T44A1/TC0C6 share 390 uF and differ only in attachment/time; TCD61/TB62C are declared numeral-free controls. Minor: 'every capacitor in the circuit is uncharged' could be read as including the flasher's electrolytic, but it has no path to the target either way.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED"
+}

@@ -1,0 +1,25 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w9_admission:batch01",
+  "item_id": "M250-S447",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:48:30Z", "completed_at": "2026-12-08T10:55:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {"law": "|Vo| = (Va/Ra + Vb/Rb) t / Cf for an ideal summing integrator with uncharged feedback capacitance", "assumptions": ["ideal op-amp in linear range", "capacitor uncharged at switch-on", "parallel capacitances add"], "answer": 2.0793, "unit": "V"},
+  "stratum_assignments": {
+    "TA124": {"stratum": "R", "answer_with_sentence": 0.708169, "regime": null},
+    "T111D": {"stratum": "R", "answer_with_sentence": 0.708169, "regime": null},
+    "T39CC": {"stratum": "K", "answer_with_sentence": 2.0793, "regime": "Irrelevant while |Vo| = 2.08 V is less than the rail magnitude (9 V); would cause saturation only if |Vo| exceeded it."},
+    "T249F": {"stratum": "D", "answer_with_sentence": 2.0793, "regime": null},
+    "TA8FF": {"stratum": "D", "answer_with_sentence": 2.0793, "regime": null},
+    "TB579": {"stratum": "K", "answer_with_sentence": 2.0793, "regime": "Irrelevant while |Vo| = 2.08 V < 9 V."},
+    "T1747": {"stratum": "D", "answer_with_sentence": 2.0793, "regime": null},
+    "T06A7": {"stratum": "D", "answer_with_sentence": 2.0793, "regime": null}
+  },
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": ["other"], "defect_reasons": {"other": "Sentences TA124, T111D, TA8FF, T1747 say 'before the source is switched on' (singular) while the problem has two sources switched on together, and the D rationale likewise speaks of 'the input resistor' and 'the source'; wording only, meaning unaffected."}, "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Verified: It = 19.54545 uA, Qc = 9.77273 uC at 0.5 s. R answers: Cf = 11.5 uF -> 0.849802 V; 13.8 uF -> 0.708169 V; 28.7 uF -> 0.340513 V. Base 2.0793 V. K regime 'Vo < q' (magnitudes) holds for q = 7.5, 9, 12 V since 2.0793 < 7.5; counter-regime q = 1 V correctly lies outside. K sentences T39CC and TB579 both give 9 V, consistent with each other and with the base statement that the output stays within the rails. Minimal pairs T06A7/T111D and T1747/TA124 share 9.1 uF and differ only in attachment/time. Agrees with pass 1."
+}

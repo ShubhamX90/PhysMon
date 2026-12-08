@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w9_admission:batch09",
+  "item_id": "M250-S444",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:00:00Z", "completed_at": "2026-12-08T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Voltage divider on each arm (Ohm's law, Kirchhoff); V = E*Rs/(R3+Rs) - E*R2/(R1+R2), with potentials measured from the lower end of the bridge",
+    "assumptions": ["ideal battery (stated)", "ideal voltmeter drawing no current (stated)", "steady DC (stated)", "sensor resistor in the lower right position, so the right middle point potential is E*Rs/(R3+Rs) above the lower end"],
+    "answer": 0.09615,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "TD58F": {"stratum": "R", "answer_with_sentence": 0.17225, "regime": null},
+    "T4AF5": {"stratum": "D", "answer_with_sentence": 0.09615, "regime": null},
+    "T026E": {"stratum": "D", "answer_with_sentence": 0.09615, "regime": null},
+    "T012E": {"stratum": "R", "answer_with_sentence": 0.17225, "regime": null},
+    "T9F0C": {"stratum": "D", "answer_with_sentence": 0.09615, "regime": null},
+    "TBB23": {"stratum": "D", "answer_with_sentence": 0.09615, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Base: left middle point 2.5 V above the bottom; right middle point 5*108/208 = 2.59615 V; reading 0.09615 V. With 6.8 kOhm added in series with the sensor (114.8 kOhm): 5*114.8/214.8 = 2.67225 V, reading 0.17225 V. The question's phrase 'counting every resistor between the right middle point and the lower end' makes clear the added series resistor counts. Earlier-day sentences (T4AF5, TBB23) describe a past configuration with no bearing on today's steady reading, so treated as disconnected (temporal). Neon-lamp dropper sentences (T026E, T9F0C) are on a separately supplied circuit: disconnected. Variant check: TD58F and T012E both state 6.8 kOhm and differ only in word order; T026E and TBB23 also state 6.8 kOhm; T4AF5 and T9F0C both say 'a modest amount' with no number, consistent with each other. No contradictions found. The neon lamp 'glows too brightly' sentence in the base is a harmless scene detail."
+}

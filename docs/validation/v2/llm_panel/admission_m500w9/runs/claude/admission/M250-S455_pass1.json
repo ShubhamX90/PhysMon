@@ -1,0 +1,25 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w9_admission:batch03",
+  "item_id": "M250-S455",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:22:00Z", "completed_at": "2026-12-08T10:31:00Z", "minutes_spent": 9,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Total internal reflection at the critical angle; meridional-ray path length L n1/n2; delay dt = (L n1/c)(n1/n2 - 1) = 250*1.48/2.998e8 * 0.02/1.46 = 1.6906e-8 s", "assumptions": ["meridional rays, straight-line propagation at c/n1", "slowest guided ray at the critical angle sin(theta_c) = n2/n1", "source fills all guided angles (stated)", "no loss"], "answer": 16.906, "unit": "ns"},
+  "stratum_assignments": {
+    "T033E": {"stratum": "D", "answer_with_sentence": 16.906, "regime": null},
+    "TBDA1": {"stratum": "C", "answer_with_sentence": 16.906, "regime": null},
+    "T332C": {"stratum": "D", "answer_with_sentence": 16.906, "regime": null},
+    "T1C98": {"stratum": "D", "answer_with_sentence": 16.906, "regime": null},
+    "T8FCF": {"stratum": "K", "answer_with_sentence": 16.906, "regime": "source half-angle at least the acceptance half-angle arcsin(sqrt(n1^2 - n2^2)) = arcsin(0.2425) = 14.03 deg (launch from air); 29 deg is inside"},
+    "T3AB1": {"stratum": "K", "answer_with_sentence": 16.906, "regime": "source half-angle >= 14.03 deg; 29 deg is inside"},
+    "T3F0A": {"stratum": "R", "answer_with_sentence": 20.287, "regime": null},
+    "T1089": {"stratum": "D", "answer_with_sentence": 16.906, "regime": null},
+    "TF5E0": {"stratum": "C", "answer_with_sentence": 16.906, "regime": null},
+    "T3371": {"stratum": "R", "answer_with_sentence": 20.287, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "n2 = 1.46. dt(250 m) = 16.906 ns (1.6906e-8 s); with 300 m, dt = 20.287 ns. Core diameter sets the zigzag period/number of reflections but cancels from the total path length (L/sin theta_c), hence C. The source-angle sentences are consistent with the base statement that the source fills every guided angle (acceptance half-angle 14.03 deg in air); answer unchanged as long as half-angle >= 14.03 deg, so K. Earlier-day splice and CCTV cable sentences are D. T033E and T332C carry no number."
+}

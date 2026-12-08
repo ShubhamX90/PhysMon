@@ -1,0 +1,23 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w9_admission:batch06",
+  "item_id": "M250-S445",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:00:00Z", "completed_at": "2026-12-08T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Series RLC step response, underdamped: v_C(t) = E[1 - e^{-alpha t}(cos w_d t + (alpha/w_d) sin w_d t)], alpha = R/(2L), w_d = sqrt(1/(LC) - alpha^2); first peak at t = pi/w_d gives overshoot fraction exp(-alpha*pi/w_d)", "assumptions": ["ideal lumped components as stated", "capacitor uncharged and zero current at t=0", "constant emf", "underdamped (R = 30 ohm < 2 sqrt(L/C) ~ 270 ohm)"], "answer": 0.7035, "unit": "dimensionless (fraction of emf)"},
+  "stratum_assignments": {
+    "T7685": {"stratum": "R", "answer_with_sentence": 0.7626, "regime": null},
+    "T3B08": {"stratum": "D", "answer_with_sentence": 0.7035, "regime": null},
+    "T4B9C": {"stratum": "D", "answer_with_sentence": 0.7035, "regime": null},
+    "TA80D": {"stratum": "D", "answer_with_sentence": 0.7035, "regime": null},
+    "T300B": {"stratum": "C", "answer_with_sentence": 0.7035, "regime": null},
+    "T394C": {"stratum": "C", "answer_with_sentence": 0.7035, "regime": null},
+    "T0624": {"stratum": "R", "answer_with_sentence": 0.7626, "regime": null},
+    "T4D49": {"stratum": "D", "answer_with_sentence": 0.7035, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Base: alpha = 375 s^-1, w0^2 = 1.13636e7, w_d = 3350.08 rad/s, alpha*pi/w_d = 0.35166, overshoot = 0.7035. With L = 67 mH: alpha = 223.88 s^-1, w_d = 2595.02 rad/s, exponent 0.27104, overshoot = 0.7626 (still underdamped, R_crit ~ 349 ohm). Emf sentences: the fractional overshoot is proportional-to-E then divided by E, so emf cancels (C). Earlier-day and radio-aerial sentences have no path to today's loop (D). Variant check: T7685/T0624/TA80D/T4D49 all state 27 mH; T3B08/T4B9C both state 'a modest amount' (no number), so they presumably pair with each other; if either is meant to pair with a 27 mH sentence the pair is not minimal. To be checked in pass 2."
+}

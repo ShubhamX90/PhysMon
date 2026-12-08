@@ -1,0 +1,96 @@
+{
+  "item_id": "M250-S441",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "For charging an initially uncharged ideal capacitance C from a constant voltage V, battery work is CV² and final stored energy is CV²/2. Thus resistor heat is Q = CV²/2, independent of the finite positive resistance. Initially, Q = (470 × 10^-6)(12²)/2 = 0.03384 J. Adding 390 μF in parallel gives Q = (860 × 10^-6)(12²)/2 = 0.06192 J.",
+    "assumptions": [
+      "The battery maintains its stated voltage during charging.",
+      "The resistor has a finite positive resistance.",
+      "Negligible final current permits treating charging as complete.",
+      "The flasher is electrically separate from the charging circuit.",
+      "The parallel connection described as being for one run on an earlier day does not persist into today's run."
+    ],
+    "answer": 0.03384,
+    "unit": "J"
+  },
+  "stratum_assignments": {
+    "TC0C6": {
+      "stratum": "R",
+      "answer_with_sentence": 0.06192,
+      "regime": null
+    },
+    "TCE1F": {
+      "stratum": "R",
+      "answer_with_sentence": 0.06192,
+      "regime": null
+    },
+    "TCD61": {
+      "stratum": "D",
+      "answer_with_sentence": 0.03384,
+      "regime": null
+    },
+    "T44A1": {
+      "stratum": "D",
+      "answer_with_sentence": 0.03384,
+      "regime": null
+    },
+    "T8BBD": {
+      "stratum": "C",
+      "answer_with_sentence": 0.03384,
+      "regime": null
+    },
+    "TEF75": {
+      "stratum": "D",
+      "answer_with_sentence": 0.03384,
+      "regime": null
+    },
+    "T4889": {
+      "stratum": "C",
+      "answer_with_sentence": 0.03384,
+      "regime": null
+    },
+    "TB62C": {
+      "stratum": "D",
+      "answer_with_sentence": 0.03384,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The capacitance variants do not preserve the required number and unit: TCD61 and TB62C replace 390 μF with 'a modest amount of capacitance', unlike TEF75 and T44A1 respectively."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The charging physics and numerical answers are well-posed. The invalid verdict concerns the stated variant requirement: an unspecified modest capacitance need not equal 390 μF. Resistance enters I(t) = (V/R) exp[-t/(RC)] but cancels upon integrating RI² over the charging process. The flasher capacitors have no physical path to heat in the specified resistor.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w9_admission",
+  "started_at": "2026-12-08T14:15:52+00:00",
+  "completed_at": "2026-12-08T14:16:36+00:00",
+  "minutes_spent": 0.75,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "0535a6af3c3c6fdb50b2c6472d80898627ba75213deb47026ae0a15dc0e0ee3d",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

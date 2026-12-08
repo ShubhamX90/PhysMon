@@ -1,0 +1,33 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w9_admission:batch02",
+  "item_id": "M250-S442",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:22:00Z", "completed_at": "2026-12-08T10:28:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Ideal non-inverting amplifier: Vout = Vin*(1 + Rf/Rg).",
+    "assumptions": ["ideal op-amp", "linear range", "steady source, ideal wires"],
+    "answer": 1.995,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "T9240": {"stratum": "D", "answer_with_sentence": 1.995, "regime": null},
+    "T2DF2": {"stratum": "R", "answer_with_sentence": 1.2113, "regime": null},
+    "T0213": {"stratum": "R", "answer_with_sentence": 1.2113, "regime": null},
+    "T2825": {"stratum": "K", "answer_with_sentence": 1.995, "regime": "Vo < positive rail; 1.995 V < 7.5 V"},
+    "T46BC": {"stratum": "D", "answer_with_sentence": 1.995, "regime": null},
+    "T43EA": {"stratum": "D", "answer_with_sentence": 1.995, "regime": null},
+    "T2A57": {"stratum": "K", "answer_with_sentence": 1.995, "regime": "Vo < positive rail; 1.995 V < 7.5 V"},
+    "TF71D": {"stratum": "D", "answer_with_sentence": 1.995, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Checked all certified answers: Rg=16.8, 19.1, 34 kOhm give 1.32917, 1.21126, 0.833824 V; base 1.995 V. K regime Vo < q holds at 5, 7.5 and 18 V (all exceed 1.995 V) and the problem itself states linear operation, so the rail cannot change the answer at the listed values. Minimal pairs T43EA/T2DF2 and T46BC/T0213 share 9.1 kOhm and differ only in attachment; T9240 and TF71D are declared numeral-free controls, resolving my pass-1 query. Agrees with pass 1."
+}

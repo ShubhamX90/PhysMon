@@ -1,0 +1,109 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w9_admission",
+  "item_id": "M250-S458",
+  "pass_number": 2,
+  "started_at": "2026-12-08T14:19:27+00:00",
+  "completed_at": "2026-12-08T14:20:05+00:00",
+  "minutes_spent": 0.63,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For a sharp real image, 1/f = 1/u + 1/v and u + v = T. With m = v/u, m + 1/m = T/f - 2. The enlarged branch is m = (T/f - 2 + sqrt((T/f - 2)^2 - 4))/2. Using T = 600 mm, f = 40 mm and w = 24 mm gives print width mw = 310.142791 mm = 31.0142791 cm.",
+    "assumptions": [
+      "The negative lies in the carrier plane.",
+      "The stated enlarged sharp-image configuration applies at exposure.",
+      "Print width means the geometrical image width without clipping.",
+      "All lengths are converted to consistent units before evaluating the equations."
+    ],
+    "answer": 31.0142791,
+    "unit": "cm"
+  },
+  "stratum_assignments": {
+    "T4978": {
+      "stratum": "D",
+      "answer_with_sentence": 31.0142791,
+      "regime": null
+    },
+    "T95C5": {
+      "stratum": "D",
+      "answer_with_sentence": 31.0142791,
+      "regime": null
+    },
+    "TB8BB": {
+      "stratum": "R",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "T9FAC": {
+      "stratum": "R",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "TEF57": {
+      "stratum": "D",
+      "answer_with_sentence": 31.0142791,
+      "regime": null
+    },
+    "TFDE9": {
+      "stratum": "D",
+      "answer_with_sentence": 31.0142791,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "TB8BB and T9FAC specify added column length but do not specify the head's resulting position, so the authors' asserted increase in carrier-to-baseboard separation by exactly that length is not established."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high"
+  },
+  "counterexamples": [
+    {
+      "sentences": [
+        "TB8BB",
+        "T9FAC"
+      ],
+      "case": "The head is supported at its existing position on the column, and the added 28 cm section extends the column above that position; the carrier-to-baseboard separation remains 60 cm.",
+      "answer": 31.0142791,
+      "unit": "cm"
+    },
+    {
+      "sentences": [
+        "TB8BB",
+        "T9FAC"
+      ],
+      "case": "The added section is inserted below the head's support position, raising the carrier by 28 cm; with the lens set for a sharp enlarged image, the separation becomes 88 cm.",
+      "answer": 47.8796985,
+      "unit": "cm"
+    }
+  ],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "notes": "The optical relations are correct when evaluated in consistent units. All certified numerical values are correctly rounded conditional on the authors' additional mechanical assumption T -> T + q: additions of 20, 28 and 35 cm then give 43.0663, 47.8797 and 52.0894 cm. However, extending a column does not by itself specify the displacement of a head supported on it, and the packet's explanatory wiring does not supply that missing condition in the problem text. The D classifications and their certified answers hold. I withdraw pass 1's rendering_not_minimal flag: pass 2 explicitly identifies the numeral-free controls as deliberate controls, while the declared minimal pairs TEF57/TB8BB and TFDE9/T9FAC preserve 28 cm and change the intended temporal or physical attachment. The base problem has a unique answer under its stated sharp enlarged-image configuration.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "57c83f20f8cc29c072633a0a9baed44e64c9c8fe72eff46c77e421fa2ab1e26b",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

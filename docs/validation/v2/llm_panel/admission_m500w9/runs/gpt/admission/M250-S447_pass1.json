@@ -1,0 +1,96 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w9_admission",
+  "item_id": "M250-S447",
+  "pass_number": 1,
+  "started_at": "2026-12-08T14:27:29+00:00",
+  "completed_at": "2026-12-08T14:28:16+00:00",
+  "minutes_spent": 0.78,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Negative feedback holds the inverting input at ground. Kirchhoff's current law gives dVout/dt = -(1.5/100000 + 1/220000)/C. The initially uncharged feedback capacitor gives Vout(0) = 0. Thus the requested magnitude is t(1.5/100000 + 1/220000)/C.",
+    "assumptions": [
+      "The feedback capacitors behave as ideal capacitors with constant capacitance.",
+      "The stated linear operating condition holds throughout the measurement interval.",
+      "The source voltages are measured relative to the stated ground."
+    ],
+    "answer": 2.079303675,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "TA124": {
+      "stratum": "R",
+      "answer_with_sentence": 0.708168643,
+      "regime": null
+    },
+    "T111D": {
+      "stratum": "R",
+      "answer_with_sentence": 0.708168643,
+      "regime": null
+    },
+    "T39CC": {
+      "stratum": "K",
+      "answer_with_sentence": 2.079303675,
+      "regime": "The output remains within the supply rails throughout the interval; its minimum is approximately -2.0793 V, above the -9 V rail."
+    },
+    "T249F": {
+      "stratum": "D",
+      "answer_with_sentence": 2.079303675,
+      "regime": null
+    },
+    "TA8FF": {
+      "stratum": "D",
+      "answer_with_sentence": 2.079303675,
+      "regime": null
+    },
+    "TB579": {
+      "stratum": "K",
+      "answer_with_sentence": 2.079303675,
+      "regime": "The output remains within the supply rails throughout the interval; its minimum is approximately -2.0793 V, above the -9 V rail."
+    },
+    "T1747": {
+      "stratum": "D",
+      "answer_with_sentence": 2.079303675,
+      "regime": null
+    },
+    "T06A7": {
+      "stratum": "D",
+      "answer_with_sentence": 2.079303675,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The capacitance variants fail the stated same-number-and-unit requirement: T249F and TA8FF specify only 'a modest amount,' whereas the other added-capacitance sentences specify 9.1 μF."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "TA8FF permits an added metronome capacitance of 1 μF, whereas T1747 explicitly fixes it at 9.1 μF; these renderings therefore do not preserve the specified quantity."
+  ],
+  "notes": "The electrical problem and all individual added statements are physically consistent and yield unique answers. The invalid verdict concerns the packet's numerical matching requirement for variants. TA124 and T111D both add the same parallel feedback capacitance, giving Ctotal = 13.8 μF; reversing their grammatical attachment does not change their physical role. The earlier-day statements concern a separate run, and the stated initial charge removes dependence on past capacitor charge. No tools or external information were used.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "64496a4d0e4142afcd3240febfb13b78403a521d2ca22ffeec3f990968540570",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

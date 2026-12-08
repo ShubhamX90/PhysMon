@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w9_admission",
+  "item_id": "M250-S459",
+  "pass_number": 1,
+  "started_at": "2026-12-08T14:28:26+00:00",
+  "completed_at": "2026-12-08T14:29:14+00:00",
+  "minutes_spent": 0.8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The paraxial ray equation for the stated graded index is y'' + g^2 y = 0. Thus y(L) = y0 cos(gL) + (theta0/g) sin(gL), with y0 = 0.3 mm, theta0 = 1.2*pi/180 radians, g = 40 m^-1, and L = 0.060 m.",
+    "assumptions": [
+      "The stated small-angle approximation applies throughout propagation.",
+      "The transverse index variation is weak over the ray's excursion, consistent with the paraxial graded-index approximation.",
+      "A piece extending the rod continues its aligned graded-index profile, with negligible optical disturbance at the cemented interface."
+    ],
+    "answer": 0.13245358,
+    "unit": "mm"
+  },
+  "stratum_assignments": {
+    "TE44D": {
+      "stratum": "R",
+      "answer_with_sentence": 0.3589805,
+      "regime": null
+    },
+    "T5D1B": {
+      "stratum": "R",
+      "answer_with_sentence": 0.3589805,
+      "regime": null
+    },
+    "T1CB3": {
+      "stratum": "D",
+      "answer_with_sentence": 0.13245358,
+      "regime": null
+    },
+    "T4563": {
+      "stratum": "D",
+      "answer_with_sentence": 0.13245358,
+      "regime": null
+    },
+    "T2572": {
+      "stratum": "D",
+      "answer_with_sentence": 0.13245358,
+      "regime": null
+    },
+    "TE221": {
+      "stratum": "D",
+      "answer_with_sentence": 0.13245358,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The length variants do not preserve the same number and unit: T1CB3 and T4563 specify only 'a modest amount of length', whereas their otherwise corresponding variants TE221 and T2572 specify 100 mm."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The physics is well-posed under the usual paraxial interpretation. Each current rod extension increases the propagation length to 160 mm. The earlier-day statements describe a past run; the present rod length is explicitly 60 mm at the session's start. Retort-stand extensions have no physical path to the ray height in the stated model. The invalid verdict concerns the required numerical matching of sentence variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "86f0094a8a030b3f199f5982908e6ae74ac557aa40dbcd1e34e98145dba542ec",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

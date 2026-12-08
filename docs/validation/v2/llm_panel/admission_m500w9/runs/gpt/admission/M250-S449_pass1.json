@@ -1,0 +1,98 @@
+{
+  "item_id": "M250-S449",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Zero input current gives V+ = V2 R4/(R3+R4). Ideal negative feedback in the stated linear range gives V- = V+. Kirchhoff's current law then gives Vout = (1+Rf/R1)V+ - (Rf/R1)V1. With V+ = 0.9(39/49) V and Rf = 47 kΩ, Vout = 2.673061224 V. Adding 22 kΩ in series in the present feedback path makes Rf = 69 kΩ and Vout = 3.588979592 V.",
+    "assumptions": [
+      "The stated source voltages are positive relative to the ground line.",
+      "The stated ideal, linear op-amp model applies when the output is read.",
+      "A modification explicitly limited to an earlier day's single run is absent from today's circuit.",
+      "The independently powered buzzer has no electrical connection to the amplifier."
+    ],
+    "answer": 2.673061224,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "T08EE": {
+      "stratum": "K",
+      "answer_with_sentence": 2.673061224,
+      "regime": "The output remains strictly between the supply rails. The stated +13 V upper rail exceeds the required output; the problem already guarantees linear operation."
+    },
+    "TD235": {
+      "stratum": "D",
+      "answer_with_sentence": 2.673061224,
+      "regime": null
+    },
+    "TE1CB": {
+      "stratum": "D",
+      "answer_with_sentence": 2.673061224,
+      "regime": null
+    },
+    "T056B": {
+      "stratum": "R",
+      "answer_with_sentence": 3.588979592,
+      "regime": null
+    },
+    "T47BA": {
+      "stratum": "R",
+      "answer_with_sentence": 3.588979592,
+      "regime": null
+    },
+    "T61CF": {
+      "stratum": "D",
+      "answer_with_sentence": 2.673061224,
+      "regime": null
+    },
+    "T241E": {
+      "stratum": "K",
+      "answer_with_sentence": 2.673061224,
+      "regime": "The output remains strictly between the supply rails. The stated +13 V upper rail exceeds the required output; the problem already guarantees linear operation."
+    },
+    "T0E79": {
+      "stratum": "D",
+      "answer_with_sentence": 2.673061224,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TE1CB and T61CF replace the explicit 22 kΩ used in their corresponding resistance-addition variants with 'a modest amount', so these variants do not preserve the required numerical value and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "TE1CB permits an added buzzer resistance of 1 kΩ, whereas T0E79 explicitly requires 22 kΩ; the sentences therefore do not specify the same quantitative modification.",
+    "T61CF leaves the earlier run's added resistance unspecified, whereas TD235 fixes it at 22 kΩ."
+  ],
+  "notes": "The base circuit and every individual augmented problem have a computable output under the usual interpretation of the stated source voltages. The invalid verdict concerns the explicit requirement that resistance variants retain the same number and unit. T056B and T47BA preserve 22 kΩ and give the same changed output; T08EE and T241E both preserve 13 V. The earlier-day additions are temporally disconnected from today's measurement.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w9_admission",
+  "started_at": "2026-12-08T14:28:06+00:00",
+  "completed_at": "2026-12-08T14:29:10+00:00",
+  "minutes_spent": 1.06,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "db540704b524deb7f3c5df745491db56c492552df94c2e2ce581230e8c2be756",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

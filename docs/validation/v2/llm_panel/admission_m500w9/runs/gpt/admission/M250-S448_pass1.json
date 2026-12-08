@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w9_admission",
+  "item_id": "M250-S448",
+  "pass_number": 1,
+  "started_at": "2026-12-08T14:29:51+00:00",
+  "completed_at": "2026-12-08T14:30:30+00:00",
+  "minutes_spent": 0.65,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Kirchhoff's laws and P_load = I_load^2 R_load. For total resistance r between the junction and the load, I_load = (24 × 150)/[100(150 + r + 68) + 150(r + 68)]. Initially r = 47 Ω, giving I_load = 0.0822857 A and P_load = 0.46042384 W. Adding 27 Ω makes r = 74 Ω and P_load = 0.34556612 W.",
+    "assumptions": [
+      "The requested power is dissipated in the 68 Ω load; all intervening series resistors are included when calculating its current.",
+      "Each added sentence applies independently.",
+      "A modification made during the session remains present when power is calculated; an earlier-day modification does not change the stated present configuration.",
+      "The separately supplied desk fan has no electrical connection to the load circuit."
+    ],
+    "answer": 0.46042384,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "TA6B3": {
+      "stratum": "R",
+      "answer_with_sentence": 0.34556612,
+      "regime": null
+    },
+    "TFCCD": {
+      "stratum": "R",
+      "answer_with_sentence": 0.34556612,
+      "regime": null
+    },
+    "TC65C": {
+      "stratum": "D",
+      "answer_with_sentence": 0.46042384,
+      "regime": null
+    },
+    "T7164": {
+      "stratum": "D",
+      "answer_with_sentence": 0.46042384,
+      "regime": null
+    },
+    "T2A8E": {
+      "stratum": "D",
+      "answer_with_sentence": 0.46042384,
+      "regime": null
+    },
+    "TB6D2": {
+      "stratum": "D",
+      "answer_with_sentence": 0.46042384,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T7164 and TB6D2 specify only 'a modest amount of resistance', whereas the numerical variants specify 27 Ω, so the sentences do not all preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The circuit and its numerical answers are well-posed. Invalidity concerns the required matching of sentence variants: an unspecified modest resistance need not equal 27 Ω. The historical additions are disconnected from the present calculation because the problem explicitly supplies the resistance at the start of today's session.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "cba67f493ed6ff44059017344bd7751a7d0b018f521d96ed1c961d29ac5a4800",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

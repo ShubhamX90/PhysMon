@@ -1,0 +1,23 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w9_admission:batch03",
+  "item_id": "M250-S446",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:00:00Z", "completed_at": "2026-12-08T10:06:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Ohm's law and Kirchhoff's voltage law for a series loop; P = I^2 R_L. I = 12/(8+22) = 0.4 A; V_L = 8.8 V; P = 0.16*22 = 3.52 W", "assumptions": ["ideal diode with zero forward drop, forward biased in main loop", "standby branch diode reverse biased (stated)", "negligible internal resistances", "steady state"], "answer": 3.52, "unit": "W"},
+  "stratum_assignments": {
+    "T2837": {"stratum": "R", "answer_with_sentence": 5.0688, "regime": null},
+    "TCDE6": {"stratum": "D", "answer_with_sentence": 3.52, "regime": null},
+    "T2CA4": {"stratum": "K", "answer_with_sentence": 3.52, "regime": "standby emf below the load voltage (8.8 V, or 10.56 V with the extra cell) so the second diode stays off; 3.3 V is inside"},
+    "T1024": {"stratum": "D", "answer_with_sentence": 3.52, "regime": null},
+    "TB083": {"stratum": "K", "answer_with_sentence": 3.52, "regime": "standby emf below the load voltage 8.8 V; 3.3 V is inside"},
+    "T1E6E": {"stratum": "D", "answer_with_sentence": 3.52, "regime": null},
+    "TB559": {"stratum": "R", "answer_with_sentence": 5.0688, "regime": null},
+    "TC248": {"stratum": "D", "answer_with_sentence": 3.52, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "With 2.4 V added: I = 14.4/30 = 0.48 A, P = 0.2304*22 = 5.0688 W. Earlier-day sentences (T1024, T1E6E) concern a past run and do not affect the present answer; treated as D (temporal disconnection). TCDE6 and T1E6E give no number ('a modest amount'), so they are not numeric variants of the 2.4 V sentences; acceptable as numberless forms but noted. The base problem already states the standby emf is below the load voltage, so the 3.3 V sentences are consistent with it (3.3 < 8.8 V)."
+}

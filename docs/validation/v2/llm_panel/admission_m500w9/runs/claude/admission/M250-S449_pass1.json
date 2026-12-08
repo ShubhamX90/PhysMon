@@ -1,0 +1,28 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w9_admission:batch08",
+  "item_id": "M250-S449",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:15:00Z", "completed_at": "2026-12-08T10:22:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Ideal op-amp (virtual short, no input current): V+ = V2 R4/(R3+R4); Vout = V+ (1 + Rf/R1) - V1 Rf/R1.",
+    "assumptions": ["ideal op-amp in linear range (stated)", "ideal sources and wires (stated)"],
+    "answer": 2.67306,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "T08EE": {"stratum": "K", "answer_with_sentence": 2.67306, "regime": "output below the positive rail (linear range); 13 V exceeds 2.67 V"},
+    "TD235": {"stratum": "D", "answer_with_sentence": 2.67306, "regime": null},
+    "TE1CB": {"stratum": "D", "answer_with_sentence": 2.67306, "regime": null},
+    "T056B": {"stratum": "R", "answer_with_sentence": 3.58898, "regime": null},
+    "T47BA": {"stratum": "R", "answer_with_sentence": 3.58898, "regime": null},
+    "T61CF": {"stratum": "D", "answer_with_sentence": 2.67306, "regime": null},
+    "T241E": {"stratum": "K", "answer_with_sentence": 2.67306, "regime": "output below the positive rail (linear range); 13 V exceeds 2.67 V"},
+    "T0E79": {"stratum": "D", "answer_with_sentence": 2.67306, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "V+ = 0.9*39/49 = 0.716327 V. Base Vout = 0.716327*5.7 - 0.3*4.7 = 2.67306 V. With Rf = 69 kOhm: 0.716327*7.9 - 0.3*6.9 = 3.58898 V, still well below 13 V. Buzzer circuit is a separate cell circuit with no path. Earlier-day changes leave no state. TE1CB and T61CF carry no number ('modest amount'), so they are not numeric variants of their 22 kOhm counterparts."
+}

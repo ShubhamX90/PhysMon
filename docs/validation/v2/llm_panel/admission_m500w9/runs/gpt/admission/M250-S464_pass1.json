@@ -1,0 +1,86 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w9_admission",
+  "item_id": "M250-S464",
+  "pass_number": 1,
+  "started_at": "2026-12-08T14:19:57+00:00",
+  "completed_at": "2026-12-08T14:20:41+00:00",
+  "minutes_spent": 0.74,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Each half produces angular deviation delta=(n-1)A. The two virtual slit images have separation d=2a delta, and their distance from the screen is a+b. Thus the bright-fringe spacing is beta=lambda(a+b)/[2a(n-1)A]. With A=pi/360 radians, a=0.20 m and b=0.80 m, beta=0.00032449 m.",
+    "assumptions": [
+      "The stated small-angle approximation applies.",
+      "The two beams originate from the same slit and interfere coherently in their overlap.",
+      "Adding rail between the slit and biprism increases their separation by the stated length, while the screen remains 0.80 m behind the biprism."
+    ],
+    "answer": 0.00032449,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T1E89": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00017306,
+      "regime": null
+    },
+    "TB8D2": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00017306,
+      "regime": null
+    },
+    "T3806": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00032449,
+      "regime": null
+    },
+    "T07B6": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00032449,
+      "regime": null
+    },
+    "T65AC": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00032449,
+      "regime": null
+    },
+    "TBA4D": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00032449,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T3806 and T65AC replace the specified 28 cm with 'a modest amount of length', so they fail the required numerical and unit matching with their otherwise corresponding variants TBA4D and T07B6."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "An extension of 5 cm satisfies 'a modest amount of length' but does not match the 28 cm specified in the corresponding quantified sentences."
+  ],
+  "notes": "The physics and numerical answers are well-posed under the stated rail-length interpretation; the invalid verdict concerns the required variant matching. For either present-session rail extension, a=0.48 m and a+b=1.28 m. The earlier-day extensions concern a separate run; today's initial separation is explicitly 20 cm. Extending the monitor cable has no physical path to the optical fringe spacing.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "0174c026c18f448760ba53cc990e1fc88ff34a9c98f377319a293ba933504dbf",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

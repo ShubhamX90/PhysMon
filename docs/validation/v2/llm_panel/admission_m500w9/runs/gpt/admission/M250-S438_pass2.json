@@ -1,0 +1,89 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w9_admission",
+  "item_id": "M250-S438",
+  "pass_number": 2,
+  "started_at": "2026-12-08T14:27:46+00:00",
+  "completed_at": "2026-12-08T14:28:26+00:00",
+  "minutes_spent": 0.68,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "I2 = P_load/(V2 pf), I1 = I2/n, R_line = r L, and P_loss = I1^2 R_line. Converting 120 kW to watts gives I2 = 361.4458 A and I1 = 13.63946 A. At L = 8 km, R_line = 2.8 ohm and P_loss = 520.8979 W.",
+    "assumptions": [
+      "The stated load power, terminal voltage and power factor describe the operating point at which loss is evaluated.",
+      "The transformer and line obey the explicitly stated idealizations.",
+      "The resistance per kilometre includes both wires."
+    ],
+    "answer": 0.520898,
+    "unit": "kW"
+  },
+  "stratum_assignments": {
+    "T0D64": {
+      "stratum": "R",
+      "answer_with_sentence": 0.755302,
+      "regime": null
+    },
+    "T089F": {
+      "stratum": "R",
+      "answer_with_sentence": 0.755302,
+      "regime": null
+    },
+    "TB23F": {
+      "stratum": "D",
+      "answer_with_sentence": 0.520898,
+      "regime": null
+    },
+    "T0D14": {
+      "stratum": "D",
+      "answer_with_sentence": 0.520898,
+      "regime": null
+    },
+    "TBE93": {
+      "stratum": "D",
+      "answer_with_sentence": 0.520898,
+      "regime": null
+    },
+    "T6BE6": {
+      "stratum": "D",
+      "answer_with_sentence": 0.520898,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TB23F and T0D14 omit the number and unit present in their quantified twins, violating the review instructions' matching-number-and-unit requirement even though the authors explicitly designate them as numeral-free controls."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "All certified numerical answers are correct: extending the electrical line by 1.7, 3.6 or 5.9 km gives respectively 0.631589, 0.755302 or 0.905060 kW. Fibre extensions leave the electrical loss unchanged. I revise the pass-1 C assignments for T0D14 and TBE93 to D: the earlier renewal is historical, while today's initial line length and resistance per kilometre independently specify the present resistance; its length need not enter today's governing relations and cancel. The stated minimal_pair_with links match number and unit. The separate numeral-free controls nevertheless fail the global variant requirement supplied in the review instructions. The relations are dimensionally consistent as physical-quantity equations; numerical evaluation requires ordinary conversion between kW and W. The invalid verdict concerns the variant requirement, not the electrical physics.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "eb984fd253f0e136251c6ac92a92e4050706417f3f0da7b053070b9cb79ca8be",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

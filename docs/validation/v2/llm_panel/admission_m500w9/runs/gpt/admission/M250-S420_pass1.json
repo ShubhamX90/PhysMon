@@ -1,0 +1,85 @@
+{
+  "item_id": "M250-S420",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "At equilibrium, magnetic torque NIAB equals the fibre's torsional restoring torque (Gπr^4/(2L))θ. Each turn uses 2(0.03 + 0.02) = 0.10 m of wire, so N = 150 and A = 6.0×10^-4 m². Thus θ = 2LNIAB/(Gπr^4) = 0.438104 rad. Adding 5 m as turns gives N = 200 and θ = 0.584139 rad.",
+    "assumptions": [
+      "The stated wire length forms the rectangular turns, with negligible winding thickness.",
+      "Additional turns retain the stated dimensions.",
+      "The uniform cylindrical fibre follows linear elastic torsion.",
+      "The specified current and radial magnetic field remain fixed."
+    ],
+    "answer": 0.438104,
+    "unit": "rad"
+  },
+  "stratum_assignments": {
+    "TD6BF": {
+      "stratum": "D",
+      "answer_with_sentence": 0.438104,
+      "regime": null
+    },
+    "TD33E": {
+      "stratum": "R",
+      "answer_with_sentence": 0.584139,
+      "regime": null
+    },
+    "TC8D8": {
+      "stratum": "D",
+      "answer_with_sentence": 0.438104,
+      "regime": null
+    },
+    "TD010": {
+      "stratum": "D",
+      "answer_with_sentence": 0.438104,
+      "regime": null
+    },
+    "T64EE": {
+      "stratum": "R",
+      "answer_with_sentence": 0.584139,
+      "regime": null
+    },
+    "TF38B": {
+      "stratum": "D",
+      "answer_with_sentence": 0.438104,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TD6BF and TD010 specify only an unspecified extra length, whereas their corresponding numerical variants TC8D8 and TF38B specify 5 m, violating the requirement that variants preserve the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The physics problem itself is well-posed. Scale distance changes the optical readout but not the coil's equilibrium angle. Earlier-day winding does not alter today's explicitly specified initial winding. Today's added turns increase the wire length from 15 m to 20 m without contradiction because the statements establish their chronological order. All four numerical sentences use the same quantity, 5 m; the two unspecified-length sentences fail the required numerical matching.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w9_admission",
+  "started_at": "2026-12-08T14:30:16+00:00",
+  "completed_at": "2026-12-08T14:31:01+00:00",
+  "minutes_spent": 0.76,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "5ad804faf59eb5584761d4ed70bbc8772f42e8e424c48f189e72c3298bbe4f36",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

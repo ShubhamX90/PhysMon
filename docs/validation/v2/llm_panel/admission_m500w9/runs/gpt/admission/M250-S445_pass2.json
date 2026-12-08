@@ -1,0 +1,93 @@
+{
+  "item_id": "M250-S445",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "The series loop obeys L_total*C*V_C'' + R*C*V_C' + V_C = E. With zero initial voltage and current, V_C/E = 1 - exp(-alpha*t)[cos(omega_d*t) + (alpha/omega_d)sin(omega_d*t)], where alpha = R/(2*L_total) and omega_d = sqrt(1/(L_total*C) - alpha^2). The first peak, at t = pi/omega_d, is the greatest peak; its fractional excess is exp(-pi*alpha/omega_d).",
+    "assumptions": [
+      "The stated ideal, uncoupled inductors have additive series inductance.",
+      "The capacitor starts uncharged, the current starts at zero, and the battery supplies constant emf.",
+      "Component values are converted to SI units when evaluating the relations."
+    ],
+    "answer": 0.703517,
+    "unit": "1"
+  },
+  "stratum_assignments": {
+    "T7685": {
+      "stratum": "R",
+      "answer_with_sentence": 0.76259,
+      "regime": null
+    },
+    "T3B08": {
+      "stratum": "D",
+      "answer_with_sentence": 0.703517,
+      "regime": null
+    },
+    "T4B9C": {
+      "stratum": "D",
+      "answer_with_sentence": 0.703517,
+      "regime": null
+    },
+    "TA80D": {
+      "stratum": "D",
+      "answer_with_sentence": 0.703517,
+      "regime": null
+    },
+    "T300B": {
+      "stratum": "C",
+      "answer_with_sentence": 0.703517,
+      "regime": null
+    },
+    "T394C": {
+      "stratum": "C",
+      "answer_with_sentence": 0.703517,
+      "regime": null
+    },
+    "T0624": {
+      "stratum": "R",
+      "answer_with_sentence": 0.76259,
+      "regime": null
+    },
+    "T4D49": {
+      "stratum": "D",
+      "answer_with_sentence": 0.703517,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "All certified answers agree with the step-response solution at the displayed precision. Adding 13, 27 or 36 mH gives total inductances of 53, 67 or 76 mH and fractional overshoots of 0.737096, 0.762590 or 0.775405, respectively; all remain underdamped. Both emf sentences give the same fractional overshoot at 1.2, 7.5 and 15 V because emf cancels. The earlier run leaves no state under the explicit initial conditions, and the radio inductance has no coupling to the loop. The declared numerical minimal pairs preserve 27 mH and change the attachment to another circuit or an earlier event as intended. I withdraw the pass-1 medium rendering flag: the claims explicitly identify T3B08 and T4B9C as numeral-free controls, accurately describe their differences from their twins, and do not claim numerical minimality for them. The governing relations are dimensionally correct with SI conversion; the requested fraction is dimensionless.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w9_admission",
+  "started_at": "2026-12-08T14:16:43+00:00",
+  "completed_at": "2026-12-08T14:17:19+00:00",
+  "minutes_spent": 0.59,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "6be3f88ed21f2231a07a98a1328fafae72a0a6cbd038026cb5a925d38281cdce",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

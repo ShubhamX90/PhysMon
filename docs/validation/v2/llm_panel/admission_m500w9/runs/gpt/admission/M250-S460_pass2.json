@@ -1,0 +1,91 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w9_admission",
+  "item_id": "M250-S460",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "For a parallel plate surrounded by air, Snell's law gives the marginal-minus-paraxial axial intersection separation Δ = t[1/n - sqrt(1-NA²)/sqrt(n²-NA²)]. With t = 170 μm, n = 1.52 and NA = 0.65, Δ = 17.8188 μm.",
+    "assumptions": [
+      "Geometrical optics applies.",
+      "The medium beyond the cover glass is air with refractive index one; this necessary modelling condition is unstated.",
+      "Added cover glasses are parallel to the original plate and have its refractive index."
+    ],
+    "answer": 17.8188,
+    "unit": "μm"
+  },
+  "stratum_assignments": {
+    "T531C": {
+      "stratum": "D",
+      "answer_with_sentence": 17.8188,
+      "regime": null
+    },
+    "T500F": {
+      "stratum": "D",
+      "answer_with_sentence": 17.8188,
+      "regime": null
+    },
+    "T9D4F": {
+      "stratum": "D",
+      "answer_with_sentence": 17.8188,
+      "regime": null
+    },
+    "T16DB": {
+      "stratum": "D",
+      "answer_with_sentence": 17.8188,
+      "regime": null
+    },
+    "T99E1": {
+      "stratum": "R",
+      "answer_with_sentence": 34.5895,
+      "regime": null
+    },
+    "T4DC7": {
+      "stratum": "R",
+      "answer_with_sentence": 34.5895,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "missing_assumption"
+  ],
+  "defect_reasons": {
+    "missing_assumption": "Neither the problem nor the supplied assumptions specifies the refractive index beyond the cover glass, although the claimed equations and unique certified answers require that region to be air."
+  },
+  "defect_severity": {
+    "missing_assumption": "high"
+  },
+  "counterexamples": [
+    "Let the region below the plate contain an index-matching liquid of refractive index 1.52, and let the incident cone's hypothetical air focus be 1000 μm beyond the entrance surface. All rays cross the 170 μm plate. There is no refraction at its exit, so the marginal-minus-paraxial intersection separation is 1000[sqrt(1.52²-0.65²)/sqrt(1-0.65²)-1.52] μm, approximately 288.06 μm rather than 17.8188 μm. Adding further parallel glass of the same index does not change this separation."
+  ],
+  "notes": "All tabulated numerical answers and sentence assignments above are conditional on air beyond the glass. Under that assumption, the relations, additive-thickness wiring, and all certified answers at q = 100, 160 and 240 μm are correct to the displayed precision. The D attachments have no causal path to the target. Without the missing assumption, the added glass need not have the claimed R effect, as the counterexample shows. The equation_consistent and answer_correct fields are false because the claims are not justified unconditionally by the stated setup. I withdraw pass 1's rendering_not_minimal flag: pass 2 explicitly identifies T531C and T9D4F as numeral-free controls, whose wording correctly matches their designated twins after replacing the numerical thickness. Both explicitly claimed minimal pairs preserve 160 μm and change the intended temporal or object attachment.",
+  "equation_consistent": false,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "started_at": "2026-12-08T14:25:12+00:00",
+  "completed_at": "2026-12-08T14:26:03+00:00",
+  "minutes_spent": 0.85,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "03fa708044c8432cfbde1f7e87cd919bcab2abd9922eeece8617c09cf7e41f59",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

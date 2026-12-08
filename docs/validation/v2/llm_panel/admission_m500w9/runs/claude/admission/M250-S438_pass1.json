@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w9_admission:batch02",
+  "item_id": "M250-S438",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:29:00Z", "completed_at": "2026-12-08T10:37:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "I2 = P/(V*pf); ideal transformer I1 = I2/N; line loss = I1^2 * R_line with R_line = r*L.",
+    "assumptions": ["ideal transformer", "load conditions (P, pf, V) fixed at the load", "line purely resistive, r = 0.35 Ohm/km for both wires together", "rms sinusoidal quantities"],
+    "answer": 520.9,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "T0D64": {"stratum": "R", "answer_with_sentence": 755.3, "regime": null},
+    "T089F": {"stratum": "R", "answer_with_sentence": 755.3, "regime": null},
+    "TB23F": {"stratum": "D", "answer_with_sentence": 520.9, "regime": null},
+    "T0D14": {"stratum": "D", "answer_with_sentence": 520.9, "regime": null},
+    "TBE93": {"stratum": "D", "answer_with_sentence": 520.9, "regime": null},
+    "T6BE6": {"stratum": "D", "answer_with_sentence": 520.9, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "I2 = 120000/(415*0.8) = 361.446 A; I1 = 361.446/26.5 = 13.6395 A; I1^2 = 186.035 A^2. Base R = 0.35*8 = 2.8 Ohm, loss = 520.9 W. With 3.6 km added: R = 0.35*11.6 = 4.06 Ohm, loss = 755.3 W (the load's P, pf and V are stated as given, so I1 is fixed). Fibre sentences are disconnected (carries no current). Earlier-day renewal with the same cable changes neither length nor resistance per km, so no effect today; 'for one run' sits a little oddly with a renewal, which is normally permanent, but either way the answer is unchanged. T0D14 and TB23F carry no number, unlike the 3.6 km sentences; to check in pass 2."
+}

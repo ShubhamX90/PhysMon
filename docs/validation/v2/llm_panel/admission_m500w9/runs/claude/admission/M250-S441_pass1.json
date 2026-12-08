@@ -1,0 +1,28 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w9_admission:batch08",
+  "item_id": "M250-S441",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:37:00Z", "completed_at": "2026-12-08T10:42:00Z", "minutes_spent": 5,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Energy balance for RC charging from uncharged: battery work C E^2, stored energy C E^2/2, heat in R = C E^2/2 (independent of R).",
+    "assumptions": ["capacitors initially uncharged (stated)", "ideal battery, wires, capacitors (stated)", "charging runs to completion (stated)"],
+    "answer": 0.03384,
+    "unit": "J"
+  },
+  "stratum_assignments": {
+    "TC0C6": {"stratum": "R", "answer_with_sentence": 0.06192, "regime": null},
+    "TCE1F": {"stratum": "R", "answer_with_sentence": 0.06192, "regime": null},
+    "TCD61": {"stratum": "D", "answer_with_sentence": 0.03384, "regime": null},
+    "T44A1": {"stratum": "D", "answer_with_sentence": 0.03384, "regime": null},
+    "T8BBD": {"stratum": "C", "answer_with_sentence": 0.03384, "regime": null},
+    "TEF75": {"stratum": "D", "answer_with_sentence": 0.03384, "regime": null},
+    "T4889": {"stratum": "C", "answer_with_sentence": 0.03384, "regime": null},
+    "TB62C": {"stratum": "D", "answer_with_sentence": 0.03384, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Base heat = 0.5*470e-6*144 = 0.03384 J. With 390 uF added in parallel (860 uF total, also uncharged per 'every capacitor'): 0.06192 J. R sets the time constant and current (I^2 R integrated) but cancels from the total heat. Flasher electrolytic is in a separate circuit; earlier-day additions leave no state. TCD61/TB62C carry no number."
+}

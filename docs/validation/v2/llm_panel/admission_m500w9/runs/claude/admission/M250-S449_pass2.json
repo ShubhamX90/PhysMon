@@ -1,0 +1,33 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w9_admission:batch08",
+  "item_id": "M250-S449",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:22:00Z", "completed_at": "2026-12-08T10:28:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Ideal op-amp difference amplifier: Vo = (1 + R2/R1) V2 R4/(R3+R4) - (R2/R1) V1.",
+    "assumptions": ["ideal op-amp, linear range (stated)", "ideal sources and wires (stated)"],
+    "answer": 2.67306,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "T08EE": {"stratum": "K", "answer_with_sentence": 2.67306, "regime": "Vo below the positive rail"},
+    "TD235": {"stratum": "D", "answer_with_sentence": 2.67306, "regime": null},
+    "TE1CB": {"stratum": "D", "answer_with_sentence": 2.67306, "regime": null},
+    "T056B": {"stratum": "R", "answer_with_sentence": 3.58898, "regime": null},
+    "T47BA": {"stratum": "R", "answer_with_sentence": 3.58898, "regime": null},
+    "T61CF": {"stratum": "D", "answer_with_sentence": 2.67306, "regime": null},
+    "T241E": {"stratum": "K", "answer_with_sentence": 2.67306, "regime": "Vo below the positive rail"},
+    "T0E79": {"stratum": "D", "answer_with_sentence": 2.67306, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Verified certified answers: Rf = 52.6, 69, 74 kOhm give 2.90620, 3.58898, 3.79714 V; base 2.67306 V, matching pass 1. K regime Vo < q holds for 6, 13, 18 V (Vo = 2.67 V). Outside it the output would clip near the rail, consistent with the reference expression q. Minimal pairs T0E79/T056B and TD235/T47BA share 22 kOhm and differ only in attachment or time; TE1CB/T61CF are declared numeral-free controls. Relations and units are consistent.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED"
+}

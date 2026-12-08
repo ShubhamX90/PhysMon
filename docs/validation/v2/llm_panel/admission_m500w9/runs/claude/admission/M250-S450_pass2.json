@@ -1,0 +1,23 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w9_admission:batch01",
+  "item_id": "M250-S450",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:20:30Z", "completed_at": "2026-12-08T10:27:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {"law": "W = (1/2) L (E/R)^2 (1 - exp(-2RT/L))", "assumptions": ["ideal components", "steady current before opening", "diode freewheels the R-L loop after opening"], "answer": 14.7253, "unit": "mJ"},
+  "stratum_assignments": {
+    "T0483": {"stratum": "D", "answer_with_sentence": 14.7253, "regime": null},
+    "TB3FE": {"stratum": "D", "answer_with_sentence": 14.7253, "regime": null},
+    "T7325": {"stratum": "R", "answer_with_sentence": 23.6634, "regime": null},
+    "T8FEA": {"stratum": "D", "answer_with_sentence": 14.7253, "regime": null},
+    "TC8CC": {"stratum": "D", "answer_with_sentence": 14.7253, "regime": null},
+    "TBCC7": {"stratum": "R", "answer_with_sentence": 23.6634, "regime": null}
+  },
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Verified R answers: q = 56 mH -> L = 0.176 H, 2T/tau = 2.72727, W = 22.0 mJ x 0.93460 = 20.561 mJ; q = 91 -> 23.663 mJ; q = 220 -> L = 0.34 H, 2T/tau = 1.41176, W = 42.5 mJ x 0.75629 = 32.142 mJ. Base 14.7253 mJ matches pass 1 (0.014725 J). Diode polarity checked: reverse biased while driven, forward for freewheeling current after opening. Minimal pairs T0483/T7325 and TB3FE/TBCC7 share 91 mH and differ only in attachment/time. Agrees with pass 1 (pass 1 gave J; target unit is mJ)."
+}

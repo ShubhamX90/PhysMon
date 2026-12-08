@@ -1,0 +1,107 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w9_admission",
+  "item_id": "M250-S455",
+  "pass_number": 1,
+  "started_at": "2026-12-08T14:21:23+00:00",
+  "completed_at": "2026-12-08T14:22:23+00:00",
+  "minutes_spent": 1.01,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Total internal reflection gives cos(theta_max) = n_cladding/n_core. A ray at axial angle theta travels distance L/cos(theta), so Delta t = (n_core L/c)(n_core/n_cladding - 1). With n_core = 1.48, n_cladding = 1.46, L = 250 m and c = 2.998e8 m/s, Delta t = 16.90625 ns.",
+    "assumptions": [
+      "Use the stipulated geometrical-ray model with core propagation speed c/n_core.",
+      "All guided meridional launch angles are populated, as stated.",
+      "The stated 250 m is the complete current fibre length unless an added sentence explicitly extends it before launch.",
+      "A splice of the same fibre preserves the ideal guided-ray propagation model."
+    ],
+    "answer": 16.90625,
+    "unit": "ns"
+  },
+  "stratum_assignments": {
+    "T033E": {
+      "stratum": "D",
+      "answer_with_sentence": 16.90625,
+      "regime": null
+    },
+    "TBDA1": {
+      "stratum": "C",
+      "answer_with_sentence": 16.90625,
+      "regime": null
+    },
+    "T332C": {
+      "stratum": "D",
+      "answer_with_sentence": 16.90625,
+      "regime": null
+    },
+    "T1C98": {
+      "stratum": "D",
+      "answer_with_sentence": 16.90625,
+      "regime": null
+    },
+    "T8FCF": {
+      "stratum": "K",
+      "answer_with_sentence": 16.90625,
+      "regime": "The source angular spread covers the full guided acceptance cone, as already stipulated. For incidence from air, the acceptance half-angle is approximately 14.03 degrees; if the stated angle is internal, the maximum guided axial angle is approximately 9.43 degrees. A 29-degree half-angle covers either."
+    },
+    "T3AB1": {
+      "stratum": "K",
+      "answer_with_sentence": 16.90625,
+      "regime": "The source angular spread covers the full guided acceptance cone, as already stipulated. For incidence from air, the acceptance half-angle is approximately 14.03 degrees; if the stated angle is internal, the maximum guided axial angle is approximately 9.43 degrees. A 29-degree half-angle covers either."
+    },
+    "T3F0A": {
+      "stratum": "R",
+      "answer_with_sentence": 20.2875,
+      "regime": null
+    },
+    "T1089": {
+      "stratum": "D",
+      "answer_with_sentence": 16.90625,
+      "regime": null
+    },
+    "TF5E0": {
+      "stratum": "C",
+      "answer_with_sentence": 16.90625,
+      "regime": null
+    },
+    "T3371": {
+      "stratum": "R",
+      "answer_with_sentence": 20.2875,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The stated same-number-and-unit requirement fails: T033E and T332C give only a 'modest amount' of added length, whereas the corresponding numerical renderings T1089 and T1C98 specify 50 m."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "T332C permits a 10 m camera-cable extension, whereas T1C98 requires a 50 m extension; the two statements therefore do not specify the same quantity value."
+  ],
+  "notes": "The individual physical problems are solvable; invalidity concerns the packet's numerical minimal-pair requirement. Historical extensions do not change the explicitly stated current 250 m length. For the diameter sentences, diameter controls the axial distance per reflection, but cancels when the number of reflections and segment travel times are combined. The two 29-degree sentences match, the two diameter sentences match, and the explicit 50 m extension sentences preserve the number and unit across their different attachments. No files, tools, web sources, or outside item information were accessed.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "a0e564346e47891229f6c06bc601940cd750eb1fdb241dad1041fbe998ed936b",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w9_admission:batch05",
+  "item_id": "M250-S459",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:39:00Z", "completed_at": "2026-12-08T10:49:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Paraxial ray equation in a parabolic GRIN medium: r'' = -g^2 r, so r(z) = r0 cos(gz) + (theta0/g) sin(gz)",
+    "assumptions": ["paraxial ray, slope = angle in radians (stated)", "angle 1.2 deg is measured inside the glass (ray starts inside)", "index profile continuous across any cemented joint of the same glass (index-matched cement, negligible thickness)"],
+    "answer": 0.13245,
+    "unit": "mm"
+  },
+  "stratum_assignments": {
+    "TE44D": {"stratum": "R", "answer_with_sentence": 0.35898, "regime": null},
+    "T5D1B": {"stratum": "R", "answer_with_sentence": 0.35898, "regime": null},
+    "T1CB3": {"stratum": "D", "answer_with_sentence": 0.13245, "regime": null},
+    "T4563": {"stratum": "D", "answer_with_sentence": 0.13245, "regime": null},
+    "T2572": {"stratum": "D", "answer_with_sentence": 0.13245, "regime": null},
+    "TE221": {"stratum": "D", "answer_with_sentence": 0.13245, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "TE44D does not say at which end the further piece is cemented; reading 'the rod' after cementing as the combined rod still gives a 160 mm path, but the wording is less explicit than T5D1B."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "theta0 = 1.2 deg = 0.020944 rad; theta0/g = 0.5236 mm. L = 60 mm: gL = 2.4 rad, cos = -0.73739, sin = 0.67546; r = 0.3(-0.73739) + 0.5236(0.67546) = -0.22122 + 0.35367 = 0.13245 mm. L = 160 mm: gL = 6.4 rad = 2 pi + 0.11681; cos = 0.99319, sin = 0.11655; r = 0.29796 + 0.06102 = 0.35898 mm. Peak height sqrt(0.3^2 + 0.5236^2) = 0.60 mm, well within the graded region and paraxial. Retort-stand extension has no optical path to the ray; earlier-day extension of the rod is not in effect today. The cemented joint is assumed index-matched (same glass), standard."
+}

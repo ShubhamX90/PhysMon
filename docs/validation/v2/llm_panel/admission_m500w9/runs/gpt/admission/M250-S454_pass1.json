@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w9_admission",
+  "item_id": "M250-S454",
+  "pass_number": 1,
+  "started_at": "2026-12-08T14:17:22+00:00",
+  "completed_at": "2026-12-08T14:18:04+00:00",
+  "minutes_spent": 0.69,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For a relaxed eye, the objective's intermediate image lies in the eyepiece's front focal plane. With focal-point separation L, the thin-lens equation gives objective magnification -L/f_o. The eyepiece angular magnification is D/f_e, so the total magnitude is LD/(f_o f_e) = 160*250/(4*25) = 400.",
+    "assumptions": [
+      "The stated final-image-at-infinity condition holds for the configuration being viewed.",
+      "An added draw-tube section increases the axial focal-point separation by its stated length.",
+      "Angular magnification is reported as a positive magnitude; the microscope image is inverted."
+    ],
+    "answer": 400.0,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "TA1D9": {
+      "stratum": "D",
+      "answer_with_sentence": 400.0,
+      "regime": null
+    },
+    "TC531": {
+      "stratum": "R",
+      "answer_with_sentence": 562.5,
+      "regime": null
+    },
+    "TACDA": {
+      "stratum": "D",
+      "answer_with_sentence": 400.0,
+      "regime": null
+    },
+    "T0C4C": {
+      "stratum": "D",
+      "answer_with_sentence": 400.0,
+      "regime": null
+    },
+    "TE97D": {
+      "stratum": "R",
+      "answer_with_sentence": 562.5,
+      "regime": null
+    },
+    "TBB39": {
+      "stratum": "D",
+      "answer_with_sentence": 400.0,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T0C4C and TBB39 replace the explicit 65 mm quantity in their corresponding variants with an unspecified 'modest amount,' violating the requirement that variants retain the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base optics is well-posed. Either current-session tube extension changes L to 225 mm, giving 562.5. Monitor elevation has no physical connection to microscope magnification. The earlier-day extensions describe past configurations and do not alter today's explicitly specified starting separation. Signed magnifications would be -400 and -562.5. The invalid verdict concerns the variant requirement, not the optical calculation.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "d88bca9d9fc4977797879c99ef84ed49d4294d1eaaf197a1c0c3f69de9764948",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}
