@@ -31,8 +31,8 @@ SIDS = sorted(SPECS)
 ALL_IDS = [f"S{i}" for i in range(371, 381)]  # S377 is recorded as infeasible (p3 wave 5)
 
 
-def spec_cert(sid: str, spec: r2.RoleSpecV2) -> dict:
-    return r2.certify_v2(m.structure(sid), spec)
+def spec_cert(sid: str, spec: r2.RoleSpecV2) -> dict:  # the spec's own scene clause, so that dropped specs (S376) can still be exercised
+    return r2.certify_v2(r2.with_scene(m.STRUCTURE_FACTORIES[sid](), spec.scene_clause), spec)
 
 
 def with_pair(spec: r2.RoleSpecV2, index: int, **changes) -> r2.RoleSpecV2:
@@ -55,12 +55,12 @@ def cells():
 
 def test_the_batch_is_ten_structures_with_the_required_composition():
     assert sorted([*SIDS, *m.INFEASIBLE]) == ALL_IDS == sorted(lf.STRUCTURES) == sorted(m.STRUCTURE_FACTORIES)
-    assert set(m.TARGET_TERMS) == set(ALL_IDS) == set(lf.PLANS) == set(lf.LEVELS) and set(m.INFEASIBLE) == {"S377"}
+    assert set(m.TARGET_TERMS) == set(ALL_IDS) == set(lf.PLANS) == set(lf.LEVELS) and set(m.INFEASIBLE) == {"S376", "S377"}
     assert all(len(reason) >= 40 for reason in m.INFEASIBLE.values())
     levels = list(lf.LEVELS.values())
     assert levels.count("upper-university") >= 4 and set(levels) == {"introductory", "upper-university"}
     multistep = [s for s in SIDS if len(lf.STRUCTURES[s].computed) >= 3]
-    assert len(multistep) >= 4 and len(multistep) == 9
+    assert len(multistep) >= 4 and len(multistep) == 8
     assert all(len(lf.STRUCTURES[s].instances) >= 4 for s in SIDS)
     assert all(lf.STRUCTURES[s].domain == "gravitation" for s in SIDS)
     assert all(m.CERT_VERSION == "v2.1" and SPECS[s].version == "v2.1" for s in SIDS)
@@ -241,15 +241,15 @@ def test_every_spec_certifies(sid, certs):
 
 
 def test_composition_c_k_and_familiarity_and_the_recorded_absences(certs):
-    assert set(m.INFEASIBLE) == {"S377"}
+    assert set(m.INFEASIBLE) == {"S376", "S377"}
     for sid in SIDS:
         assert (SPECS[sid].cancelling is None) == (sid in m.NO_C) and (SPECS[sid].conditional is None) == (sid in m.NO_K)
     assert all(len(reason) >= r2.MIN_RATIONALE for reason in [*m.NO_C.values(), *m.NO_K.values()])
     c = [s for s in SIDS if SPECS[s].cancelling is not None]
     k = [s for s in SIDS if SPECS[s].conditional is not None]
     famous = [s for s in c if SPECS[s].cancelling.familiarity == "famous"]
-    assert len(c) >= 2 and len(famous) <= 3 and len(k) >= 1  # below the C and K targets of the brief: see NO_C and NO_K
-    assert (len(c), len(k), famous) == (2, 1, ['S376', 'S378'])
+    assert len(c) >= 1 and len(famous) <= 3 and len(k) >= 1  # below the C and K targets of the brief: see NO_C and NO_K
+    assert (len(c), len(k), famous) == (1, 1, ['S378'])
     assert set(m.K_KINDS) == set(k) and all(len(v) >= 20 for v in m.K_KINDS.values())
     for sid in c:
         assert certs[sid]["checks"]["c_familiarity_tag"]["ok"] and certs[sid]["checks"]["c_heldout_two_certified"]["ok"]
@@ -271,7 +271,7 @@ def _s378_c(mass: float) -> float:  # the pull on the probe and the acceleration
     return pull / mass * 1e9
 
 
-C_ROUTES = {"S376": _s376_c, "S378": _s378_c}
+C_ROUTES = {"S378": _s378_c}
 
 
 def test_c_routes_exist_exactly_for_the_c_quantities():
@@ -456,7 +456,7 @@ def test_scene_clause_is_the_only_change_to_the_base_problem_and_the_gold_is_unc
 # --- mutation tests: the certificate still rejects planted defects ---------------------------------------------------------------------------
 
 def test_a_reversal_a_consequence_clause_a_marker_and_a_remote_d_are_rejected():
-    spec = SPECS["S376"]
+    spec = m.S376
     assert "reversal_free" in spec_cert("S376", with_pair(spec, 1, d_attach="On an earlier occasion only, the cable had been taken off"))["failed"]
     assert "consequence_free" in spec_cert("S376", with_pair(spec, 0, r_attach="of the same cable is added, so that the speed grows"))["failed"]
     assert "marker_free" in spec_cert("S376", with_pair(spec, 0, d_attach="of fibre-optic line that is idle"))["failed"]
@@ -471,7 +471,7 @@ def test_a_co_present_d_on_the_target_and_a_same_object_d_without_a_time_anchor_
 
 
 def test_a_changed_value_set_breaks_hygiene_and_a_broken_cancellation_or_regime_is_rejected():
-    s376, s374 = SPECS["S376"], SPECS["S374"]
+    s376, s374 = m.S376, SPECS["S374"]
     assert "value_hygiene" in spec_cert("S376", dataclasses.replace(s376, values=(1300.0, 3100.0, 40000.0)))["failed"]  # 40000 km is the stated length
     bad_c = dataclasses.replace(s376.cancelling, spec=dataclasses.replace(s376.cancelling.spec, expr_with_q="q + Tr"))
     assert not spec_cert("S376", dataclasses.replace(s376, cancelling=bad_c))["passed"]

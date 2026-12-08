@@ -16,7 +16,7 @@ Every spec follows `roles_m0v21` (the v2.1 design) on instance 0 of the new stru
 * a K quantity only where the out-of-regime law is exact and standard (S344 boiling, S350 ice exhausted); the kind of regime is recorded in `K_KINDS`. K_out is infeasible in every case (the premise
   is contradicted).
 
-`INFEASIBLE` holds the structures that cannot honestly carry the design (none in this batch); `NO_C` and `NO_K` hold the reason a
+`INFEASIBLE` holds the structures that cannot honestly carry the design (S350, dropped after p3 wave 6); `NO_C` and `NO_K` hold the reason a
 structure has no C or K quantity, so that an absence is a judgement on record and not an omission.
 """
 
@@ -393,18 +393,21 @@ S350 = _spec(
     notes="M250 phase 3: K is the mass of ice with which the box starts (ice exhausted, so that the melted mass is capped); no C (see NO_C). p3 w2 repair: the outer-wall temperature is stated in the base text, the question names the whole closed time, and the closed and recording wording is explicit. p3 w3 repair (GPT: when the further interval starts, and a logger interval before the opening could delay it): R/D/N now read 'Directly following that closed time, ... for a further t' (pair 0) and '... left closed for a further t directly following that closed time' (pair 1), so the further closed time follows the base closure without a break and the total closure is the base closure plus q; the logger sentence no longer refers to the opening of the box. p3 w5 (N1 rated artificial as a vague remark): the numeral-free fill is now 'few hours' instead of 'short time'.")
 
 
-ROLE_SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S341, S342, S343, S344, S345, S346, S347, S348, S349, S350)}
+ROLE_SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S341, S342, S343, S344, S345, S346, S347, S348, S349)}  # S350 dropped (INFEASIBLE)
 SPECS = ROLE_SPECS
 
 STRUCTURE_FACTORIES = {f().structure_id: f for f in lt.ALL}
 
 K_KINDS: dict[str, str] = {
     "S344": "phase state (the water reaches its boiling point before the heating ends)",
-    "S350": "phase state (the ice is used up, so the melted mass is capped by the ice present)",
 }
 
 # Structures that cannot honestly carry the design. None in this batch.
-INFEASIBLE: dict[str, str] = {}
+INFEASIBLE: dict[str, str] = {
+    "S350": "Dropped after three sentence rewrites (p3 waves 4-6, J15.1-099): the numeral-free control of the pair-1 sentence (a further "
+            "closed time added at the end of the stated closure) was rated artificial each time, and the timing wording that both judges "
+            "need for one reading of the total closed time cannot be made natural. The spec object S350 is kept for the record.",
+}
 
 NO_C: dict[str, str] = {
     "S343": "The boiled-off mass is the conducted heat over the latent heat; the density of the liquid would enter only through a volume that is computed and multiplied back by the same density, an identity of the authors and not physics, so it was dropped in the p3 w3 repair (Claude flagged it as a detour) and no stated quantity enters a relation of the model and cancels.",

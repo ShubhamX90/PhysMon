@@ -23,7 +23,7 @@ Every spec follows `roles_m0v21` (the v2.1 design) on instance 0 of the new stru
   sphere being the K quantity); the kind of regime is recorded in `K_KINDS`. K_out is infeasible (the stated premise is
   contradicted).
 
-`INFEASIBLE` holds the structures that cannot honestly carry the design (S377, dropped after p3 wave 5); `NO_C` and `NO_K` hold the reason a
+`INFEASIBLE` holds the structures that cannot honestly carry the design (S377 dropped after p3 wave 5, S376 after p3 wave 6); `NO_C` and `NO_K` hold the reason a
 structure has no C or K quantity, so that an absence is a judgement on record and not an omission.
 """
 
@@ -314,7 +314,7 @@ S380 = _spec(
     notes="M250 phase 3: R is an extra length of the same cable joined to its lower end (the base states the length of the cable itself); no C and no K "
           "(see NO_C, NO_K).")
 
-ROLE_SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S371, S372, S373, S374, S375, S376, S378, S379, S380)}
+ROLE_SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S371, S372, S373, S374, S375, S378, S379, S380)}  # S376 dropped (INFEASIBLE)
 SPECS = ROLE_SPECS
 
 STRUCTURE_FACTORIES = {f().structure_id: f for f in lg.ALL}
@@ -325,6 +325,9 @@ K_KINDS: dict[str, str] = {
 
 # Structures that cannot honestly carry the design.
 INFEASIBLE: dict[str, str] = {
+    "S376": "Dropped after three sentence rewrites (p3 waves 4-6, J15.1-099): the pair-0 co-present object (fibre-optic line, 3100 km) "
+            "and then the pair-1 event (a temporary 3100 km extension of the elevator cable on an earlier occasion) were rated artificial; "
+            "no ordinary object or event matches a cable extension of thousands of kilometres. The spec object S376 is kept for the record.",
     "S377": "The R quantity is a payload docked to the satellite before it enters orbit, so the orbiting mass is the stated mass plus q. Any "
             "statement of the stated mass either names it the total orbiting mass, which the R sentence then contradicts (p3 wave 5, both judges), "
             "or leaves open whether it is the bus alone or the whole satellite (p3 wave 4, GPT). An added entity that changes the angular "

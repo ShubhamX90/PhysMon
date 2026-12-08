@@ -56,12 +56,13 @@ def cells():
 # --- (a) structures, certification, plans ---------------------------------------------------------------------------------------------
 
 def test_the_batch_is_ten_structures_with_the_required_composition():
-    assert SIDS == [f"S{i}" for i in range(341, 351)] == sorted(lf.STRUCTURES) == sorted(m.STRUCTURE_FACTORIES)
-    assert set(m.TARGET_TERMS) == set(SIDS) == set(lf.PLANS) == set(lf.LEVELS)
+    assert sorted([*SIDS, *m.INFEASIBLE]) == [f"S{i}" for i in range(341, 351)] == sorted(lf.STRUCTURES) == sorted(m.STRUCTURE_FACTORIES)
+    assert set(m.INFEASIBLE) == {"S350"}
+    assert set(m.TARGET_TERMS) == set(SIDS) | set(m.INFEASIBLE) == set(lf.PLANS) == set(lf.LEVELS)
     levels = list(lf.LEVELS.values())
     assert levels.count("upper-university") >= 4 and set(levels) == {"introductory", "upper-university"}
     multistep = [s for s in SIDS if len(lf.STRUCTURES[s].computed) >= 3]
-    assert len(multistep) >= 4 and len(multistep) == 10
+    assert len(multistep) >= 4 and len(multistep) == 9
     assert all(len(lf.STRUCTURES[s].instances) >= 4 for s in SIDS)
     assert all(lf.STRUCTURES[s].domain in ("thermodynamics", "statistical_physics") for s in SIDS)
     assert all(m.CERT_VERSION == "v2.1" and SPECS[s].version == "v2.1" for s in SIDS)
@@ -241,15 +242,15 @@ def test_every_spec_certifies(sid, certs):
 
 
 def test_composition_c_k_and_familiarity_and_the_recorded_absences(certs):
-    assert m.INFEASIBLE == {}
+    assert set(m.INFEASIBLE) == {"S350"}
     for sid in SIDS:
         assert (SPECS[sid].cancelling is None) == (sid in m.NO_C) and (SPECS[sid].conditional is None) == (sid in m.NO_K)
     assert all(len(reason) >= r2.MIN_RATIONALE for reason in [*m.NO_C.values(), *m.NO_K.values()])
     c = [s for s in SIDS if SPECS[s].cancelling is not None]
     k = [s for s in SIDS if SPECS[s].conditional is not None]
     famous = [s for s in c if SPECS[s].cancelling.familiarity == "famous"]
-    assert len(c) >= 6 and len(famous) <= 3 and len(k) >= 2
-    assert (len(c), len(k), famous) == (6, 2, [])
+    assert len(c) >= 6 and len(famous) <= 3 and len(k) >= 1
+    assert (len(c), len(k), famous) == (6, 1, [])
     assert set(m.K_KINDS) == set(k) and all(len(v) >= 20 for v in m.K_KINDS.values())
     for sid in c:
         assert certs[sid]["checks"]["c_familiarity_tag"]["ok"] and certs[sid]["checks"]["c_heldout_two_certified"]["ok"]
@@ -336,7 +337,7 @@ def _melted_s350(i: dict) -> float:  # kg
 
 
 # (quantity that the regime compares with q on an instance, direction): "lt" means quantity < q, "gt" means quantity > q
-K_QUANTITY = {"S344": (_final_s344, "lt"), "S350": (_melted_s350, "lt")}
+K_QUANTITY = {"S344": (_final_s344, "lt")}
 
 
 def _k_alt(sid: str, q: float) -> float:  # the answer the regime-ignoring misuse of q would give, instance 0 (target display unit)
@@ -495,10 +496,10 @@ def test_a_reversal_a_consequence_clause_a_marker_and_a_remote_d_are_rejected():
 
 
 def test_a_co_present_d_on_the_target_and_a_same_object_d_without_a_time_anchor_are_rejected():
-    spec = SPECS["S350"]
-    assert "d_not_on_target" in spec_cert("S350", with_pair(spec, 0, d_attach="the cooler"))["failed"]
-    assert "d_not_on_target" in spec_cert("S350", with_pair(spec, 1, d_attach="Before the box is opened, the cooler had been"))["failed"]
-    assert "d0_refers_to_scene_object" in spec_cert("S350", dataclasses.replace(spec, scene_refs=("bench",)))["failed"]
+    spec = SPECS["S344"]  # S350 (the earlier example) is dropped
+    assert "d_not_on_target" in spec_cert("S344", with_pair(spec, 0, d_attach="the heater in the beaker"))["failed"]
+    assert "d_not_on_target" in spec_cert("S344", with_pair(spec, 1, d_attach="Before the temperature is read, the heater in the beaker had been"))["failed"]
+    assert "d0_refers_to_scene_object" in spec_cert("S344", dataclasses.replace(spec, scene_refs=("bench",)))["failed"]
 
 
 def test_a_changed_value_set_breaks_hygiene_and_a_broken_cancellation_or_regime_is_rejected():

@@ -80,3 +80,28 @@ the physics itself changes law (lesson I). Write the reason for every absence in
 | b26 | S651-S660 | modern physics | photoelectric effect, Compton scattering, de Broglie, pair production, medical physics |
 | b27 | S661-S670 | atomic physics | lasers, optical pumping, atom traps, quantum optics at textbook level |
 | b28 | S671-S680 | thermodynamics | engines and refrigerators, real cycles, composite walls, humidity, heat exchangers |
+
+## Lessons from the wave-6 panel (2026-12-08; 11 of 33 rejected). Binding
+AA. **Never write "as made, before any extension" (or "as fitted, before any further resistor", "as wound, before any extra turns",
+    "before any further charge", and so on).** It caused 8 rejections. If the base gives a length "as made, before any extension" and
+    the pair-1 D says the object "had been lengthened on an earlier occasion only", nothing fixes whether that earlier extension is
+    still there, so the D is not provably irrelevant. GPT flags `insufficient_boundary_condition` and `hidden_coupling`.
+    Instead, state the value AS IT IS AT THE START OF THE PRESENT RUN: "At the start of the run, the winding is 60 cm long." or "When
+    the experiment begins, the probe carries a charge of 20 nC." The R sentence is then a change made during the run, before the asked
+    moment, and has one reading. The D sentence describes an earlier run, which cannot change the value stated for the start of this
+    run. Pair-1 D: "For an earlier run only, <object> had been <changed> by <v>." Re-read every base against every R and D sentence.
+BB. **The pair-0 action must be part of the routine of the measurement, at the bench, and done for a reason a reader sees at once.**
+    The rater rejected actions on instruments that are boxed away or far off (charging a boxed electrometer, Faraday pail or
+    electroscope; raising a boxed photomultiplier's voltage), and idle fiddling (pulling tape out of a tape measure, unfolding a
+    folding rule, lowering a barometer or thermometer on a cord, tying cord onto a plumb line, winding out a microscope's travel).
+    Good examples: a camera that films the run is moved back by v; a reference sample on the same bench gets the same treatment by v;
+    a separate calibration circuit, explicitly not connected, gets the same component change by v. Keep lesson T (screened or
+    non-conducting near fields).
+CC. **Check every C and K claim with numbers before writing it.** S401's C claimed "q + I/R^2 = q" when I = qR^2 gives 2q. Friction
+    K quantities must say that the static and kinetic coefficients are equal, or must not use a kinetic law at all. A word in the
+    base that R contradicts ("bare" dumbbell, then plates added) is a rejection. Say "with no plates on it at the start of the run".
+    Suspension geometry must be stated: vertical, parallel wires. A point-like probe must be stated as small and its own polarisation
+    negligible. Claim labels must name the material of the sentence they describe.
+DD. Pair-1 D sentences about building or lengthening an apparatus were rated "a pointless past event" when the event is odd for that
+    object (a temporary 3100 km extension of a space-elevator cable). Choose R and D events that are ordinary for the object: adding
+    a load, adding turns, adding a resistor, adding a layer, joining on a length of pipe or cable.
