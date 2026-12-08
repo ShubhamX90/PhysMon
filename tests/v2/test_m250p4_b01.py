@@ -409,18 +409,18 @@ def test_the_panel_wording_rules(sid):
     p0, p1 = spec.pairs
     # rules 1 and 5: the pair-1 R sentence ties the event to the asked moment (before it, present tense); the D sentence is anchored in
     # an earlier experiment and is in the past tense
-    assert p1.r_attach.startswith("Before "), p1.r_attach
+    assert p1.r_attach.startswith("During the session, before "), p1.r_attach
     assert re.search(r"\bhas (been|added|grown)\b", p1.r_attach) and not re.search(r"\b(was|were|had|also)\b", p1.r_attach)
-    assert p1.d_attach.startswith(("For an earlier experiment only, ", "On an earlier occasion only, ", "For an earlier run only, ")) and re.search(r"\bhad (been|added|grown)\b", p1.d_attach)
+    assert p1.d_attach.startswith("On an earlier day, for one run, ") and re.search(r"\bhad (been|added|grown)\b", p1.d_attach)
     assert not re.search(r"\bafter\b|\bwas set\b|\bhad been set\b|\bset to\b", r2.pair_sentence(p1, "R", spec.values[0], spec.unit))
     # rule 2: no R sentence contradicts a stated condition or value
     for pair in spec.pairs:
         text = r2.pair_sentence(pair, "R", spec.values[0], spec.unit)
         assert not re.search(r"\bset\b|\bheld at\b|\bfixed at\b|\binstead\b|\bnow\b", text), text
     # rule 3: the action on the co-present object is an ordinary one for that kind of object
-    ordinary = {"S401": m.CAMERA_D0, "S402": m.BALLAST_D0, "S403": "of cable is added to the cable of the microphone",
-                "S404": "the work light is moved farther away by", "S405": m.CAMERA_D0, "S406": "of extension cable is joined to the lead of the thermometer",
-                "S407": m.BALLAST_D0, "S408": m.CAMERA_D0, "S409": "the video camera is moved farther away by", "S410": m.BALLAST_D0}
+    ordinary = {"S401": m.CAMERA_D0, "S402": m.BALLAST_D0, "S403": "of cable has been added to the cable of the microphone",
+                "S404": "the work light has been moved farther away by", "S405": m.CAMERA_D0, "S406": "of extension cable has been joined to the lead of the thermometer",
+                "S407": m.BALLAST_D0, "S408": m.CAMERA_D0, "S409": "the video camera has been raised on its stand by", "S410": m.BALLAST_D0}
     assert p0.d_attach == ordinary[sid]
     assert not re.search(r"\b\d+(\.\d+)?\s*(cm|mm|degrees|°)\b", spec.scene_clause)
     # rule 4: the co-present object is never 'a second ...' or 'identical'
@@ -584,9 +584,9 @@ def test_rule_7_pair_1_d_opens_with_for_an_earlier_experiment_only_and_r_has_no_
     n_sentence = r2.pair_sentence(p1, "D", None, spec.unit)
     r_sentence = r2.pair_sentence(p1, "R", spec.values[0], spec.unit)
     for text in (d_sentence, n_sentence):
-        assert text.startswith(("For an earlier experiment only, ", "On an earlier occasion only, ", "For an earlier run only, ")) and text.lower().count("only") == 1, text
+        assert text.startswith("On an earlier day, for one run, ") and "only" not in text.lower(), text
         assert "also" not in text.lower()
-    assert "only" not in r_sentence.lower() and "also" not in r_sentence.lower() and r_sentence.startswith("Before ")
+    assert "only" not in r_sentence.lower() and "also" not in r_sentence.lower() and r_sentence.startswith("During the session, before ")
     assert " has " in r_sentence and " had " in d_sentence  # the perfect tense of R against the past perfect of D
 
 
