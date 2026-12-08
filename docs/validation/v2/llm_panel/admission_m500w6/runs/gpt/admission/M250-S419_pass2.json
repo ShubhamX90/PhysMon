@@ -1,0 +1,99 @@
+{
+  "item_id": "M250-S419",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "The magnetic impulse is J = B I l dt = 0.04608 N s. For initially vertical, parallel supporting wires and translating moving mass M, v0 = J/M and M g Lw (1 - cos(theta_max)) = J^2/(2M). Thus theta_max = acos(1 - J^2/(2 M^2 g Lw)). The numerical answer below is conditional on that support geometry.",
+    "assumptions": [
+      "The supporting wires initially hang vertically and parallel; the problem does not state this.",
+      "The rod and attached plastic translate together without rotation.",
+      "The wires are inextensible and remain taut.",
+      "The wires exert no magnetic force but do exert supporting tension.",
+      "Displacement during the pulse and subsequent air resistance are negligible."
+    ],
+    "answer": 24.3663,
+    "unit": "deg"
+  },
+  "stratum_assignments": {
+    "T4CE0": {
+      "stratum": "R",
+      "answer_with_sentence": 10.8988,
+      "regime": null
+    },
+    "T8D3D": {
+      "stratum": "R",
+      "answer_with_sentence": 10.8988,
+      "regime": null
+    },
+    "T850C": {
+      "stratum": "D",
+      "answer_with_sentence": 24.3663,
+      "regime": null
+    },
+    "TB336": {
+      "stratum": "D",
+      "answer_with_sentence": 24.3663,
+      "regime": null
+    },
+    "T61CD": {
+      "stratum": "D",
+      "answer_with_sentence": 24.3663,
+      "regime": null
+    },
+    "T4657": {
+      "stratum": "D",
+      "answer_with_sentence": 24.3663,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "other"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "The problem does not specify initially vertical, parallel wires or equivalent support geometry, so a level rod suspended from symmetrically splayed wires gives a different maximum wire angle.",
+    "other": "The authors label the quantity in T850C and TB336 as a further mass of plastic, whereas both sentences explicitly describe added water."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "other": "high"
+  },
+  "counterexamples": [
+    {
+      "case": "The two 0.60 m supporting wires initially have opposite horizontal components of 0.30 m along the rod, supporting it level; the magnetic impulse drives transverse motion.",
+      "result": "The initial vertical drop is a = sqrt(0.60^2 - 0.30^2) = 0.519615 m. The rod can translate in a vertical plane while retaining these opposite axial offsets. Energy conservation gives cos(theta_max) = (a - J^2/(2 M^2 g))/0.60, producing approximately 39.0 degrees for the bare rod instead of 24.3663 degrees."
+    }
+  ],
+  "equation_consistent": false,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "notes": "All certified numerical answers agree with the authors' additional simple-pendulum model: adding 30, 55 and 70 g gives 14.5489, 10.8988 and 9.47375 degrees, respectively; the disconnected sentences retain 24.3663 degrees. However, the problem's statement of vertical-plane motion does not itself establish a pendulum radius equal to the wire length. Accordingly, equation_consistent and answer_correct are false for the problem as posed, despite the conditional arithmetic being correct. The authors' assumptions section supplies a simple-pendulum model that the actual problem does not state. I withdraw the pass-1 rendering_not_minimal flag concerning TB336 and T61CD: pass 2 explicitly identifies these as deliberate numeral-free controls, not numerical minimal pairs. The numerical pairs preserve their mass values and units. The wording that the supporting wires 'exert no force' remains ambiguous and should specify magnetic force, since supporting tension is necessary. No external information was accessed.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w6_admission",
+  "started_at": "2026-12-08T06:19:53+00:00",
+  "completed_at": "2026-12-08T06:21:04+00:00",
+  "minutes_spent": 1.17,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "d1338f4691113c603088dfca6ea4f736f07eef9ac88a31fc5f63830a32601478",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w6_admission:batch06",
+  "item_id": "M250-S428",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:10:00Z", "completed_at": "2026-12-08T10:17:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Energy/force balance for a dielectric liquid rising between parallel plates at fixed potential: (kappa-1) eps0 V^2 w /(2 d) = rho g h w d, so h = (kappa-1) eps0 V^2 / (2 rho g d^2)",
+    "assumptions": ["plate separation << width (uniform field, fringing neglected)", "fixed potential difference", "liquid at rest, surface tension and meniscus neglected", "liquid top below upper plate edges", "no breakdown"],
+    "answer": 0.002564,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T3312": {"stratum": "R", "answer_with_sentence": 0.006564, "regime": null},
+    "T2D0A": {"stratum": "D", "answer_with_sentence": 0.002564, "regime": null},
+    "TD4ED": {"stratum": "K", "answer_with_sentence": 0.002564, "regime": "Plate height above the bath matters only if the liquid would reach the upper edges (h >= plate height); 2.56 mm (or 6.56 mm at 4 kV) is below 15 mm"},
+    "TE4ED": {"stratum": "C", "answer_with_sentence": 0.002564, "regime": null},
+    "TF566": {"stratum": "D", "answer_with_sentence": 0.002564, "regime": null},
+    "T0B7A": {"stratum": "K", "answer_with_sentence": 0.002564, "regime": "Plate height above the bath matters only if the liquid would reach the upper edges; 2.56 mm < 15 mm"},
+    "T93C0": {"stratum": "R", "answer_with_sentence": 0.006564, "regime": null},
+    "T2F09": {"stratum": "D", "answer_with_sentence": 0.002564, "regime": null},
+    "T5240": {"stratum": "C", "answer_with_sentence": 0.002564, "regime": null},
+    "TA60B": {"stratum": "D", "answer_with_sentence": 0.002564, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "(kappa-1)eps0 = 3.5416e-11 F/m; V^2/d^2 = 1.5625e12 V^2/m^2; product 55.34 N/m^2; 2 rho g = 21582 N/m^3; h = 2.564 mm. At 4.0 kV, h scales by (4/2.5)^2 = 2.56 -> 6.564 mm. Field at 4 kV over 2 mm is 2 MV/m, below typical air breakdown (~3 MV/m), and the problem states no spark anyway. Width 4 cm is consistent with 'much closer than width' (2 mm) and cancels. Plate-height sentences: K, regime h < 15 mm; they are also consistent with the stated 'top stays below upper edges'. Variants: numbered sentences share 1.5 kV, 1.5 cm, 4 cm consistently; T2F09 and TA60B are numeral-free. Minor wording: 'set at 2.5 kV at first' presumably means still 2.5 kV at reading in the base problem."
+}

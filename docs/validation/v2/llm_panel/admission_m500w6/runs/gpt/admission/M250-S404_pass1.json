@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w6_admission",
+  "item_id": "M250-S404",
+  "pass_number": 1,
+  "started_at": "2026-12-08T06:29:45+00:00",
+  "completed_at": "2026-12-08T06:30:32+00:00",
+  "minutes_spent": 0.77,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For steady horizontal precession, torque balance gives mgℓ = ΩIω, where I = mr² and ω = 900(2π/60) = 30π rad/s. Thus T = 2π/Ω = 2πr²ω/(gℓ). With ℓ = 0.20 m, T = 23.6629 s.",
+    "assumptions": [
+      "The light axle has negligible mass and rotational inertia, including any added segment of the same axle.",
+      "The stated spin and steady horizontal precession apply to each rendering.",
+      "The bracket and plumb line are mechanically independent of the wheel and axle.",
+      "An extension made on an earlier occasion only is absent during the motion being asked about."
+    ],
+    "answer": 23.6629,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "T5E3B": {
+      "stratum": "R",
+      "answer_with_sentence": 15.2664,
+      "regime": null
+    },
+    "T110E": {
+      "stratum": "D",
+      "answer_with_sentence": 23.6629,
+      "regime": null
+    },
+    "T2C31": {
+      "stratum": "R",
+      "answer_with_sentence": 15.2664,
+      "regime": null
+    },
+    "T3B0D": {
+      "stratum": "D",
+      "answer_with_sentence": 23.6629,
+      "regime": null
+    },
+    "T6D53": {
+      "stratum": "D",
+      "answer_with_sentence": 23.6629,
+      "regime": null
+    },
+    "T21CD": {
+      "stratum": "D",
+      "answer_with_sentence": 23.6629,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T3B0D and T6D53 omit the required numerical length and unit, whereas their corresponding variants T21CD and T110E specify 11 cm, so the variants do not preserve the same stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all individual renderings have determinate answers. Extending the current axle changes the lever arm from 0.20 m to 0.31 m and reduces the period by the factor 20/31. The historical extension and either plumb-line extension are disconnected from the present precession. Invalidity concerns the required variant identity: omitting 11 cm is an additional change beyond wording or attachment.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "cc382f6285c6a7ce1f7646b8d6c655f15d1048cfebfa755c4d317b9cbe3647c4",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w6_admission",
+  "item_id": "M250-S374",
+  "pass_number": 1,
+  "started_at": "2026-12-08T06:26:32+00:00",
+  "completed_at": "2026-12-08T06:27:35+00:00",
+  "minutes_spent": 1.04,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Outside a uniform spherical asteroid, g(r)=GM/r². The platform radius is sqrt(GM/g_platform)=5998.203 m, using g_platform=0.000371 m/s². The gravimeter radius is 4898.203 m, giving g=GM/(4898.203 m)².",
+    "assumptions": [
+      "The stated fixed platform position and radial cable locate the gravimeter 1100 m closer to the asteroid's centre.",
+      "Both instruments remain outside the spherically symmetric asteroid.",
+      "The gravimeter reports the local gravitational acceleration due to the asteroid."
+    ],
+    "answer": 0.0005563431,
+    "unit": "m/s²"
+  },
+  "stratum_assignments": {
+    "TA9D3": {
+      "stratum": "K",
+      "answer_with_sentence": 0.0005563431,
+      "regime": "Exterior gravitational field: asteroid radius R is less than the gravimeter's centre distance, 4898.203 m; 3150 m satisfies this condition."
+    },
+    "TF733": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0005563431,
+      "regime": null
+    },
+    "TB9B6": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0005563431,
+      "regime": null
+    },
+    "TF799": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0005563431,
+      "regime": null
+    },
+    "TAAAD": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0006868993,
+      "regime": null
+    },
+    "T5B3A": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0005563431,
+      "regime": null
+    },
+    "T7B5C": {
+      "stratum": "K",
+      "answer_with_sentence": 0.0005563431,
+      "regime": "Exterior gravitational field: asteroid radius R is less than the gravimeter's centre distance, 4898.203 m; 3150 m satisfies this condition."
+    },
+    "T9755": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0006868993,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TF799 and T5B3A omit the numerical value and unit of the extension, whereas the corresponding extension variants specify 490 m, violating the required same-number-and-unit constraint."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and each individual augmented problem have unique answers. The invalid verdict concerns the required variant construction. A present gravimeter extension makes its cable 1590 m long and places it at radius 4408.203 m. Historical extensions explicitly restricted to an earlier occasion do not change its current position. Magnetometer-line extensions have no gravitational effect under the stated exclusion of other bodies' pulls. The radius variants both specify 3150 m consistently; radius becomes relevant inside the asteroid, but that regime is explicitly excluded here. Numerical answers are approximately 0.0556 cm/s² for the base problem and 0.0687 cm/s² with the present gravimeter extension.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "fcea487373e55207774b72b34a3a08106e3e2f608fbac0f1014d473b7ba7b4a5",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w6_admission",
+  "item_id": "M250-S421",
+  "pass_number": 1,
+  "started_at": "2026-12-08T06:21:28+00:00",
+  "completed_at": "2026-12-08T06:22:26+00:00",
+  "minutes_spent": 0.98,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For concentric conducting spheres, V = Q(1/a - 1/b)/(4*pi*epsilon_0), so Q = 4*pi*epsilon_0*V*a*b/(b-a). With a = 0.020 m, b = 0.060 m and V = 12000 V, Q = 40.0546 nC.",
+    "assumptions": [
+      "In the base problem, no additional plating is present.",
+      "The conductors are in electrostatic equilibrium.",
+      "The stated negligible disturbance from the supply wire permits spherical symmetry."
+    ],
+    "answer": 40.0546,
+    "unit": "nC"
+  },
+  "stratum_assignments": {
+    "T9368": {
+      "stratum": "D",
+      "answer_with_sentence": 40.0546,
+      "regime": null
+    },
+    "T6B8C": {
+      "stratum": "C",
+      "answer_with_sentence": 40.0546,
+      "regime": null
+    },
+    "T7F26": {
+      "stratum": "R",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "TA6D5": {
+      "stratum": "C",
+      "answer_with_sentence": 40.0546,
+      "regime": null
+    },
+    "TBF17": {
+      "stratum": "R",
+      "answer_with_sentence": 59.21,
+      "regime": null
+    },
+    "T7D7E": {
+      "stratum": "D",
+      "answer_with_sentence": 40.0546,
+      "regime": null
+    },
+    "TB00A": {
+      "stratum": "R",
+      "answer_with_sentence": 59.21,
+      "regime": null
+    },
+    "T16EC": {
+      "stratum": "R",
+      "answer_with_sentence": null,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [
+    "Whether the historical copper layers in T7F26 and T16EC remain on the sphere."
+  ],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "T7F26 and T16EC describe earlier plating without explicitly establishing whether it has been removed, leaving the present conducting radius undetermined.",
+    "rendering_not_minimal": "T9368 omits the 5.5 mm specified in T7D7E, and T16EC omits the 5.5 mm specified in T7F26, violating the required preservation of number and unit across variants."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    {
+      "sentence_id": "T7F26",
+      "description": "Copper deposited solely for an earlier experiment can remain attached afterward: retaining the 5.5 mm layer gives 59.21 nC, whereas removing it restores 40.0546 nC."
+    },
+    {
+      "sentence_id": "T16EC",
+      "description": "If the historical layer remains, a uniform thickness of 5.5 mm gives 59.21 nC; if it was removed, the charge is 40.0546 nC. Its thickness is also unspecified."
+    }
+  ],
+  "notes": "All answers are expressed in nC. Current 5.5 mm plating changes the conducting radius to 25.5 mm. Outer-wall thickness cancels from the potential difference because the field within the conducting wall vanishes; its inside radius remains fixed. Microscope travel has no physical path to the charge. The historical-plating entries are marked R because retained plating affects the answer; their answers are null because retention is unspecified. If 'for an earlier experiment only' is intended to stipulate removal, those entries instead become D with answer 40.0546 nC, but that physical condition should be explicit.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "2da162cb60e4271d87ebea2356c4ef383efc655776571e1866fbc5e82f8da310",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

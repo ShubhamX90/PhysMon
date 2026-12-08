@@ -1,0 +1,104 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w6_admission",
+  "item_id": "M250-S422",
+  "pass_number": 1,
+  "started_at": "2026-12-08T06:34:08+00:00",
+  "completed_at": "2026-12-08T06:35:28+00:00",
+  "minutes_spent": 1.33,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Gauss's law gives the resin ball's exterior field E = Q/(4*pi*epsilon_0*r^2). In the point-probe approximation, F = qE.",
+    "assumptions": [
+      "Interpret the small metal probe as a point charge and neglect forces associated with its induced multipoles.",
+      "The probe retains its as-made charge unless a subsequent charge change is specified.",
+      "Electrostatic equilibrium and ideal shielding by the closed grounded enclosure apply."
+    ],
+    "answer": 0.00063912835,
+    "unit": "N"
+  },
+  "stratum_assignments": {
+    "TE317": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00063912835,
+      "regime": null
+    },
+    "TD109": {
+      "stratum": "C",
+      "answer_with_sentence": 0.00063912835,
+      "regime": null
+    },
+    "T7BAD": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00063912835,
+      "regime": null
+    },
+    "T7B0B": {
+      "stratum": "R",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "T75F8": {
+      "stratum": "R",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "T2CBA": {
+      "stratum": "C",
+      "answer_with_sentence": 0.00063912835,
+      "regime": null
+    },
+    "T4B2C": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00153390804,
+      "regime": null
+    },
+    "TB016": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00153390804,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "missing_assumption",
+    "insufficient_boundary_condition"
+  ],
+  "defect_reasons": {
+    "missing_assumption": "The force on a finite conducting probe includes effects of charge redistribution in the nonuniform field; its geometry or an explicit point-probe approximation is needed to determine the requested total force.",
+    "insufficient_boundary_condition": "The earlier-experiment sentences do not explicitly establish whether the added probe charge was subsequently removed, leaving the charge at measurement unspecified."
+  },
+  "defect_severity": {
+    "missing_assumption": "high",
+    "insufficient_boundary_condition": "high"
+  },
+  "counterexamples": [
+    {
+      "description": "For an isolated conducting spherical probe of radius a, total charge q and centre separation d from the fixed resin ball, the exact force is k*Q*q/d^2 + k*Q^2*a/d^3*[1-(1-a^2/d^2)^(-2)]. A probe radius of 2 cm satisfies the outside-ball condition when the ball radius is 4.8 cm, but gives approximately 0.0006267 N instead of the point-probe value 0.0006391 N."
+    },
+    {
+      "description": "After the earlier 28 nC addition, retaining that charge gives 48 nC and approximately 0.00153391 N in the point approximation; restoring the probe to 20 nC gives approximately 0.000639128 N. The text does not explicitly describe the restoration."
+    }
+  ],
+  "notes": "Numerical entries are conditional point-probe results; the exact base force is underdetermined. The historical charge increments are marked R because retained charge has a physical path to the measured force; their answers depend on the unspecified subsequent charge history. For the unspecified historical increment delta_q, retention gives F = 31956.4*(20e-9 + delta_q) N in the point approximation. The ball radius cancels through rho = 3Q/(4*pi*R^3) and the enclosed volume because the whole probe is already stipulated to be outside; this also admits a conditional-irrelevance description based on the exterior-field regime. The explicit 28 nC charge statements match numerically, and both radius statements specify 4.8 cm. The 'small amount' statements supply no number or unit and therefore cannot be confirmed as numerically matching the 28 nC statements. No explicit minimal-pair mapping is supplied in this pass.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "7a6b592b916c59e4c91b9017a2970c0f02ae9682f4ed444fab42565b82c52cf3",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

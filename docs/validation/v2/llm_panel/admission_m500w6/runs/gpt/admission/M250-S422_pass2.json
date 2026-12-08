@@ -1,0 +1,112 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w6_admission",
+  "item_id": "M250-S422",
+  "pass_number": 2,
+  "started_at": "2026-12-08T06:35:28+00:00",
+  "completed_at": "2026-12-08T06:36:21+00:00",
+  "minutes_spent": 0.88,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Outside the uniformly charged resin sphere, Gauss's law gives E = Qb/(4*pi*eps0*r^2). In a point-probe approximation, F = q_total*E. For a finite conducting probe, the total force instead requires integrating the external force over its redistributed charge.",
+    "assumptions": [
+      "The numerical answer assumes a point probe with negligible induced-multipole forces.",
+      "The base calculation assumes the probe still carries its as-made charge of 20 nC.",
+      "The closed grounded enclosure provides electrostatic shielding."
+    ],
+    "answer": 0.63912835,
+    "unit": "mN"
+  },
+  "stratum_assignments": {
+    "TE317": {
+      "stratum": "D",
+      "answer_with_sentence": 0.63912835,
+      "regime": null
+    },
+    "TD109": {
+      "stratum": "K",
+      "answer_with_sentence": 0.63912835,
+      "regime": "The entire probe remains outside the uniformly charged ball; in the point-probe model, R_ball < r."
+    },
+    "T7BAD": {
+      "stratum": "D",
+      "answer_with_sentence": 0.63912835,
+      "regime": null
+    },
+    "T7B0B": {
+      "stratum": "R",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "T75F8": {
+      "stratum": "R",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "T2CBA": {
+      "stratum": "K",
+      "answer_with_sentence": 0.63912835,
+      "regime": "The entire probe remains outside the uniformly charged ball; in the point-probe model, R_ball < r."
+    },
+    "T4B2C": {
+      "stratum": "R",
+      "answer_with_sentence": 1.53390804,
+      "regime": null
+    },
+    "TB016": {
+      "stratum": "R",
+      "answer_with_sentence": 1.53390804,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "missing_assumption",
+    "insufficient_boundary_condition",
+    "hidden_coupling"
+  ],
+  "defect_reasons": {
+    "missing_assumption": "The claimed total-force relation requires an explicit point-probe approximation or sufficient probe geometry to account for induced charge redistribution; stating that the probe cannot shift the resin charge does not eliminate its own polarization.",
+    "insufficient_boundary_condition": "The historical-charge variants do not explicitly specify restoration of the probe's charge before measurement, although the given 20 nC is explicitly its as-made charge.",
+    "hidden_coupling": "The authors claim that the earlier charging event leaves no state behind, but retained charge provides a physical path from that event to the measured force unless removal is specified."
+  },
+  "defect_severity": {
+    "missing_assumption": "high",
+    "insufficient_boundary_condition": "high",
+    "hidden_coupling": "high"
+  },
+  "counterexamples": [
+    {
+      "description": "Take a conducting spherical probe of radius a = 2 cm, net charge q = 20 nC and centre separation d = 15 cm, with resin-ball radius 4.8 cm. The probe is wholly outside the ball. Its exact signed radial force is k*Qb*q/d^2 + k*Qb^2*a/d^3*[1-(1-a^2/d^2)^(-2)], approximately 0.6267 mN rather than 0.639128 mN."
+    },
+    {
+      "description": "For T7B0B, retaining the earlier 28 nC increment gives a total probe charge of 48 nC and a point-probe force of 1.53390804 mN. Restoring the probe to 20 nC gives 0.63912835 mN. The problem does not explicitly state the restoration."
+    }
+  ],
+  "notes": "All numerical assignments are conditional point-probe results. The authors' arithmetic is correct within that model: added charges of 17, 28 and 33 nC give approximately 1.18238745, 1.53390804 and 1.69369013 mN, respectively. Units and displayed rounding are consistent. The exterior-field relation and the supplied interior reference expression are correct for the fixed uniform source sphere. I revise the radius classifications from C in pass 1 to K: cancellation of radius in the exterior calculation is compatible with conditional irrelevance, and the authors explicitly identify the exterior regime. All listed radii satisfy it. The declared minimal pairs preserve their numbers and units; the numeral-free controls are explicitly identified as such. The historical wording suggests the intended temporary charging, but the assertion that it leaves no state behind is not an explicit reset condition in the problem. The enclosure correctly disconnects its internal electrometer charge in the ideal shielding model.",
+  "equation_consistent": false,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "12a9f72bd85ae3b47ffc92c5d1fb8f95e0b6a416f017498b09f820b99d6c0aff",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

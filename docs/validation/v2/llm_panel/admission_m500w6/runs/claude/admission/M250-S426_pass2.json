@@ -1,0 +1,29 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w6_admission:batch05",
+  "item_id": "M250-S426",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:08:00Z", "completed_at": "2026-12-08T10:15:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {"law": "F = Q^2/(2 eps0 w l) for fixed charge on a small-gap parallel-plate pair", "assumptions": ["small gap, uniform field", "fixed charge", "air as vacuum"], "answer": 150.591, "unit": "mN"},
+  "stratum_assignments": {
+    "TE909": {"stratum": "R", "answer_with_sentence": 105.064, "regime": null},
+    "T462F": {"stratum": "K", "answer_with_sentence": 150.591, "regime": "Q/(eps0 w l) = 0.753 MV/m below breakdown field"},
+    "T38B4": {"stratum": "C", "answer_with_sentence": 150.591, "regime": null},
+    "T1E23": {"stratum": "D", "answer_with_sentence": 150.591, "regime": null},
+    "TE5AB": {"stratum": "D", "answer_with_sentence": 150.591, "regime": null},
+    "T590B": {"stratum": "K", "answer_with_sentence": 150.591, "regime": "Q/(eps0 w l) = 0.753 MV/m below breakdown field"},
+    "TA805": {"stratum": "D", "answer_with_sentence": 150.591, "regime": null},
+    "T4639": {"stratum": "C", "answer_with_sentence": 150.591, "regime": null},
+    "T6698": {"stratum": "D", "answer_with_sentence": 150.591, "regime": null},
+    "T147C": {"stratum": "R", "answer_with_sentence": 105.064, "regime": null}
+  },
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": ["other"],
+  "defect_reasons": {"other": "Claim metadata for T6698 labels its quantity 'a further length of metal' although the sentence is about camera height; a label slip that does not affect any answer or the item text."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Pass 1 contained an arithmetic error: I squared 4e-7 C as 1.6e-11 instead of 1.6e-13, giving 15.06 N; the correct base force is 1.6e-13/(2*8.854e-12*0.060) = 0.150591 N = 150.591 mN, matching the authors. Strata in pass 1 were right. Checked certified R answers: A = 0.075, 0.086, 0.092 m^2 give 120.473, 105.064, 98.212 mN. K regime: gap field 0.753 MV/m < 2.3 MV/m (lowest listed) holds. C cancellation (energy proportional to d at fixed Q) correct; 4.2 mm still small vs 20 cm. Minimal pairs T1E23/TE909 and T6698/T147C share 13 cm and differ only in attachment. TE5AB and TA805 are declared numeral-free controls, so my pass-1 rendering_not_minimal flag is withdrawn."
+}

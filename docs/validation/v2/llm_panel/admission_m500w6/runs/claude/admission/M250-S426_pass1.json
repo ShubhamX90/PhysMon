@@ -1,0 +1,27 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w6_admission:batch05",
+  "item_id": "M250-S426",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:00:00Z", "completed_at": "2026-12-08T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Parallel-plate capacitor with fixed charge: field of one plate sigma/(2 eps0), F = Q^2/(2 eps0 A), A = 0.20 m x 0.30 m = 0.060 m^2", "assumptions": ["small gap, edge effects negligible", "charge fixed (isolated plates)", "air permittivity taken as eps0 as instructed", "uniform charge on the facing surfaces"], "answer": 15.06, "unit": "N"},
+  "stratum_assignments": {
+    "TE909": {"stratum": "R", "answer_with_sentence": 10.51, "regime": null},
+    "T462F": {"stratum": "K", "answer_with_sentence": 15.06, "regime": "No breakdown while gap field Q/(eps0 A) = 0.753 MV/m is below the 2.6 MV/m breakdown field"},
+    "T38B4": {"stratum": "C", "answer_with_sentence": 15.06, "regime": null},
+    "T1E23": {"stratum": "D", "answer_with_sentence": 15.06, "regime": null},
+    "TE5AB": {"stratum": "D", "answer_with_sentence": 15.06, "regime": null},
+    "T590B": {"stratum": "K", "answer_with_sentence": 15.06, "regime": "No breakdown while gap field 0.753 MV/m < 2.6 MV/m"},
+    "TA805": {"stratum": "D", "answer_with_sentence": 15.06, "regime": null},
+    "T4639": {"stratum": "C", "answer_with_sentence": 15.06, "regime": null},
+    "T6698": {"stratum": "D", "answer_with_sentence": 15.06, "regime": null},
+    "T147C": {"stratum": "R", "answer_with_sentence": 10.51, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": ["rendering_not_minimal"],
+  "defect_reasons": {"rendering_not_minimal": "TE5AB and TA805 omit the 13 cm value that their apparent counterparts (T1E23, T6698) state, so they are not same-number variants; this may be an intended valueless rendering."},
+  "defect_severity": {"rendering_not_minimal": "low"},
+  "counterexamples": [],
+  "notes": "Base: F = (4e-7)^2/(2*8.854e-12*0.060) = 1.6e-11/1.06248e-12 = 15.06 N. Lengthened plates (0.20 x 0.43 m, A = 0.086 m^2): F = 1.6e-11/1.52289e-12 = 10.51 N. Gap d cancels from the fixed-charge force (C); 1.7 mm is small vs 20 cm, consistent with the stated small-gap condition. Breakdown field sentences are consistent with the stated no-breakdown condition (field 0.753 MV/m). Earlier-occasion lengthening has no path to the present force. Camera tripod height is disconnected (inside earthed cage)."
+}

@@ -1,0 +1,105 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w6_admission",
+  "item_id": "M250-S414",
+  "pass_number": 1,
+  "started_at": "2026-12-08T06:29:22+00:00",
+  "completed_at": "2026-12-08T06:30:18+00:00",
+  "minutes_spent": 0.93,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Faraday's law with B = mu0*n*I and N_pickup = L_wire/(2*pi*r): |emf| = N_pickup*pi*r^2*mu0*n*(dI/dt) = mu0*n*L_wire*r*(dI/dt)/2.",
+    "assumptions": [
+      "Use the stated long-solenoid approximation, neglecting end effects.",
+      "Treat the thin-wire pickup turns as having the stated common radius and negligible helical pitch.",
+      "Additional pickup turns retain the stated radius and remain wholly inside the uniform-field region.",
+      "Report the magnitude of the induced emf."
+    ],
+    "answer": 0.0086856192,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "T81BB": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0086856192,
+      "regime": null
+    },
+    "T166A": {
+      "stratum": "K",
+      "answer_with_sentence": 0.0086856192,
+      "regime": "Long-solenoid approximation with the pickup wholly inside and far from the ends; solenoid radius affects finite-size corrections outside this approximation."
+    },
+    "T60CB": {
+      "stratum": "K",
+      "answer_with_sentence": 0.0086856192,
+      "regime": "Long-solenoid approximation with the pickup wholly inside and far from the ends; solenoid radius affects finite-size corrections outside this approximation."
+    },
+    "T8352": {
+      "stratum": "R",
+      "answer_with_sentence": 0.01491031296,
+      "regime": null
+    },
+    "T7E0F": {
+      "stratum": "C",
+      "answer_with_sentence": 0.0086856192,
+      "regime": null
+    },
+    "TE822": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0086856192,
+      "regime": null
+    },
+    "T1FBF": {
+      "stratum": "C",
+      "answer_with_sentence": 0.0086856192,
+      "regime": null
+    },
+    "T3A2E": {
+      "stratum": "R",
+      "answer_with_sentence": 0.01491031296,
+      "regime": null
+    },
+    "T7C45": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0086856192,
+      "regime": null
+    },
+    "TB91A": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0086856192,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The required numerical matching fails because T81BB and T7C45 omit the 4.3 m value given in their corresponding variants TB91A and TE822."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics is well-posed under the stated long-solenoid approximation: the emf is approximately 8.7 mV, increasing to 14.9 mV when the pickup wire length becomes 10.3 m. Solenoid length cancels through N_solenoid/length = 800 per metre; this classification uses the stipulated neglect of end effects. Earlier winding configurations do not change the present turn count under the wording 'on an earlier occasion only.' The invalid verdict concerns the explicit requirement that quantity variants state the same number and unit, rather than the calculated emfs.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "0bec5695c811cb16fd0edb35fa30e2788a72352ab028086d175aea94d8d2f29f",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

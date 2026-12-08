@@ -1,0 +1,92 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w6_admission",
+  "item_id": "M250-S411",
+  "pass_number": 1,
+  "started_at": "2026-12-08T06:24:47+00:00",
+  "completed_at": "2026-12-08T06:25:36+00:00",
+  "minutes_spent": 0.81,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For a long air-core solenoid, L = mu0*N^2*A/ell = mu0*n^2*pi*r^2*ell. With n = 1200 m^-1, r = 0.025 m, ell = 0.60 m and N = 720, L = 0.00213177 H. Adding 0.22 m at the same winding density gives ell = 0.82 m, N = 984 and L = 0.00291342 H.",
+    "assumptions": [
+      "Use the stated negligible-end-effects approximation.",
+      "Additional winding has the original radius and turns per metre.",
+      "The base winding has its stated unextended length when measured."
+    ],
+    "answer": 0.00213177,
+    "unit": "H"
+  },
+  "stratum_assignments": {
+    "TBD57": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00213177,
+      "regime": null
+    },
+    "TE177": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00291342,
+      "regime": null
+    },
+    "T4BAF": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00213177,
+      "regime": null
+    },
+    "TEFCC": {
+      "stratum": "R",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "T5CBF": {
+      "stratum": "R",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "T43F3": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00291342,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [
+    "Present winding configuration in TEFCC and T5CBF"
+  ],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "TEFCC and T5CBF describe an earlier extension without specifying whether it remains at measurement; an earlier modification can affect the present inductance.",
+    "rendering_not_minimal": "TBD57 and TEFCC omit the extension magnitude, whereas their corresponding numerical renderings T4BAF and T5CBF specify 22 cm, so these variants do not preserve the same number and unit."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "For T5CBF, an earlier 22 cm extension that remains gives L = 0.00291342 H; removing that extension before measurement gives L = 0.00213177 H. The sentence does not explicitly specify restoration.",
+    "For TEFCC, if an earlier extension of length x metres remains, L = 0.00355295*(0.60 + x) H, and x is unspecified."
+  ],
+  "notes": "The base problem is well-posed. Unfolding the wooden and plastic rule has no physical path to the inductance. R assignments for TEFCC and T5CBF identify the potentially relevant physical modification; their historical wording prevents a unique present answer. If 'on an earlier occasion only' is intended to imply complete restoration, that condition should be explicit, and the resulting answer would be the base value.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "53225ce6e1e8960caaad4220d4a3155e8902c701ad9c3dc8fae48a92e0145267",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

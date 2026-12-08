@@ -1,0 +1,41 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w6_admission:batch01",
+  "item_id": "M250-S414",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:08:00Z", "completed_at": "2026-12-08T10:15:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "B = mu0 n I inside a long solenoid; emf = N2 pi r2^2 mu0 n dI/dt with N2 = Lw/(2 pi r2)",
+    "assumptions": ["ideal long solenoid, pickup coil far from ends and wholly inside", "steady current ramp 160 A/s", "voltmeter draws negligible current"],
+    "answer": 8.6856,
+    "unit": "mV"
+  },
+  "stratum_assignments": {
+    "T81BB": {"stratum": "D", "answer_with_sentence": 8.6856, "regime": null},
+    "T166A": {"stratum": "K", "answer_with_sentence": 8.6856, "regime": "solenoid radius > pickup radius 1.8 cm"},
+    "T60CB": {"stratum": "K", "answer_with_sentence": 8.6856, "regime": "solenoid radius > pickup radius 1.8 cm"},
+    "T8352": {"stratum": "R", "answer_with_sentence": 14.910, "regime": null},
+    "T7E0F": {"stratum": "C", "answer_with_sentence": 8.6856, "regime": null},
+    "TE822": {"stratum": "D", "answer_with_sentence": 8.6856, "regime": null},
+    "T1FBF": {"stratum": "C", "answer_with_sentence": 8.6856, "regime": null},
+    "T3A2E": {"stratum": "R", "answer_with_sentence": 14.910, "regime": null},
+    "T7C45": {"stratum": "D", "answer_with_sentence": 8.6856, "regime": null},
+    "TB91A": {"stratum": "D", "answer_with_sentence": 8.6856, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Verified: dB/dt = 1.2566e-6*800*160 = 0.160845 T/s; emf = (Lw r2/2) dB/dt: base 0.054*0.160845 = 8.6856 mV; Lw+2.7 = 8.7 m -> 12.594 mV; +4.3 -> 14.910 mV; +6.5 -> 18.095 mV; all match. Solenoid radius K regime q > r2 = 1.8 cm holds for 3, 3.6, 4.4 cm; the reference outside-regime expression (flux limited to pi q^2) is correct. Solenoid length: in pass 1 I labelled it K (matters only via end effects if the solenoid were not long); the authors' C (n q turns over length q, cancels in n) is equally defensible since n is given per metre and every listed length (0.9-2.2 m) stays far above the few-cm radius; I accept C. Minimal pairs hold: TB91A/T8352 and TE822/T3A2E share 4.3 m and differ only in attachment/time; T81BB and T7C45 are declared numeral-free controls, consistent with my pass-1 observation. Thermometer scene clause and the 'as wound, before any extra wire is added' clause are somewhat artificial but not defects."
+}

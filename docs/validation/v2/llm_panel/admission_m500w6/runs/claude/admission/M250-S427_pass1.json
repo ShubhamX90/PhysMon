@@ -1,0 +1,23 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w6_admission:batch05",
+  "item_id": "M250-S427",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:15:00Z", "completed_at": "2026-12-08T10:24:00Z", "minutes_spent": 9,
+  "blinding_attestation": true,
+  "own_solution": {"law": "U = (1/2)(C_wall + C_bottom) V^2 with C_wall = 2 pi eps0 er h / ln(b/a), C_bottom = eps0 er pi a^2 / t; a = 4.0 cm, b = 4.3 cm, h = 12 cm, t = 3 mm", "assumptions": ["parallel combination of wall and bottom capacitors at the same 8 kV", "no end or corner effects as instructed", "bottom area = pi a^2 (inside bottom)", "linear dielectric, no breakdown"], "answer": 20.57, "unit": "mJ"},
+  "stratum_assignments": {
+    "T01E0": {"stratum": "D", "answer_with_sentence": 20.57, "regime": null},
+    "T8032": {"stratum": "D", "answer_with_sentence": 20.57, "regime": null},
+    "TE2A9": {"stratum": "D", "answer_with_sentence": 20.57, "regime": null},
+    "TC4F0": {"stratum": "R", "answer_with_sentence": 30.91, "regime": null},
+    "TCB38": {"stratum": "D", "answer_with_sentence": 20.57, "regime": null},
+    "TDDF9": {"stratum": "R", "answer_with_sentence": 30.91, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": ["rendering_not_minimal"],
+  "defect_reasons": {"rendering_not_minimal": "T8032 and TCB38 carry no number while their apparent counterparts state 7 cm; possibly intended numeral-free controls."},
+  "defect_severity": {"rendering_not_minimal": "low"},
+  "counterexamples": [],
+  "notes": "eps0*er = 5.3124e-11 F/m. ln(4.3/4.0) = 0.0723207. C_wall(12 cm) = 2 pi*5.3124e-11*0.12/0.0723207 = 5.5385e-10 F. C_bottom = 5.3124e-11*5.02655e-3/0.003 = 8.9010e-11 F. C = 6.4286e-10 F; U = 0.5*6.4286e-10*(8000)^2 = 0.020571 J. With 19 cm: C_wall = 8.7692e-10 F, C = 9.6593e-10 F, U = 0.030910 J. Minor: the problem says the barometer hangs from a hook while TE2A9/T8032 speak of letting out chain; compatible (chain from the hook), not a contradiction. Wall coating height taken as the 12 cm cylindrical length as the problem instructs."
+}

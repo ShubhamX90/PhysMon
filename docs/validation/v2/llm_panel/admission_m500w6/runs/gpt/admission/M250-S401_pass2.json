@@ -1,0 +1,119 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w6_admission",
+  "item_id": "M250-S401",
+  "pass_number": 2,
+  "started_at": "2026-12-08T06:17:34+00:00",
+  "completed_at": "2026-12-08T06:18:24+00:00",
+  "minutes_spent": 0.84,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For the pipe, I = mR². The equations mg sinθ − f = ma and fR = I a/R give a = g sinθ/2. From rest, t = sqrt(4s/(g sinθ)). The base length s = 6 m gives t = 2.212004 s. A present extension q changes s to 6 + q.",
+    "assumptions": [
+      "The pipe has the stated thin-walled mass distribution and rolls without slipping.",
+      "Rolling resistance and air resistance are neglected as stated.",
+      "A present extension continues the straight ramp at the same inclination.",
+      "The earlier-occasion-only extension is absent during the described run."
+    ],
+    "answer": 2.212004,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "TBB35": {
+      "stratum": "D",
+      "answer_with_sentence": 2.212004,
+      "regime": null
+    },
+    "T8E6E": {
+      "stratum": "C",
+      "answer_with_sentence": 2.212004,
+      "regime": null
+    },
+    "T1A2C": {
+      "stratum": "D",
+      "answer_with_sentence": 2.212004,
+      "regime": null
+    },
+    "T4AE0": {
+      "stratum": "K",
+      "answer_with_sentence": 2.212004,
+      "regime": "No slipping requires μ_s ≥ tan(30°)/2 ≈ 0.288675; all listed values satisfy this."
+    },
+    "T752C": {
+      "stratum": "C",
+      "answer_with_sentence": 2.212004,
+      "regime": null
+    },
+    "T5502": {
+      "stratum": "R",
+      "answer_with_sentence": 2.812525,
+      "regime": null
+    },
+    "TE63A": {
+      "stratum": "D",
+      "answer_with_sentence": 2.212004,
+      "regime": null
+    },
+    "T873B": {
+      "stratum": "K",
+      "answer_with_sentence": 2.212004,
+      "regime": "No slipping requires μ_s ≥ tan(30°)/2 ≈ 0.288675; all listed values satisfy this."
+    },
+    "TAFC3": {
+      "stratum": "R",
+      "answer_with_sentence": 2.812525,
+      "regime": null
+    },
+    "TC25D": {
+      "stratum": "D",
+      "answer_with_sentence": 2.212004,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal",
+    "other",
+    "missing_assumption"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T1A2C and TC25D deliberately omit the number and unit retained in their numerical twins, contrary to the review requirement that variants preserve the same number and unit.",
+    "other": "Both cancellation claims state that mass q plus I/R² equals q, whereas I = qR² makes the total effective inertia 2q.",
+    "missing_assumption": "The outside-regime reference expression substitutes the coefficient of static friction for the sliding-friction coefficient without specifying a kinetic-friction model or assuming those coefficients equal."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high",
+    "other": "high",
+    "missing_assumption": "high"
+  },
+  "counterexamples": [
+    "For mass q = 8.6 kg, q + I/R² = 17.2 kg, contradicting the supporting relation that gives q = 8.6 kg.",
+    "Outside the rolling regime, μ_s = 0.12 and μ_k = 0.05 are compatible coefficients. Sliding then gives t = sqrt(12/[9.81(0.5 − 0.05 cos30°)]) ≈ 1.637 s, whereas the authors' reference expression using q = 0.12 gives approximately 1.757 s."
+  ],
+  "notes": "All sentence classifications agree with pass 1. The certified in-regime answers, ramp-extension wiring, mass-cancellation expression and main governing equations are correct to adequate numerical precision. The strict K predicate excludes the threshold unnecessarily, but no listed value reaches it, so this does not invalidate the certified regime. Pass 2 explains that the numeral-free sentences are intentional controls; this explains their construction but does not satisfy the frozen review instruction requiring matching numbers and units. The incorrect effective-inertia relation and unsupported outside-regime expression are additional defects in the authors' claims, even though the certified answers survive them.",
+  "equation_consistent": false,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "fbb5366503fae787e0e37051542794896e4e6b9de5091f39d4816b6abd945b3e",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

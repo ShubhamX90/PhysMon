@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w6_admission:batch02",
+  "item_id": "M250-S422",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:53:00Z", "completed_at": "2026-12-08T11:00:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Shell theorem plus Coulomb: F = Qb qp/(4 pi eps0 r^2)", "assumptions": ["spherically symmetric fixed ball charge", "small probe wholly outside the ball", "no other charges or conductors near"], "answer": 0.639128, "unit": "mN"},
+  "stratum_assignments": {
+    "TE317": {"stratum": "D", "answer_with_sentence": 0.639128, "regime": null},
+    "TD109": {"stratum": "K", "answer_with_sentence": 0.639128, "regime": "ball radius < 15 cm (probe outside the ball)"},
+    "T7BAD": {"stratum": "D", "answer_with_sentence": 0.639128, "regime": null},
+    "T7B0B": {"stratum": "D", "answer_with_sentence": 0.639128, "regime": null},
+    "T75F8": {"stratum": "D", "answer_with_sentence": 0.639128, "regime": null},
+    "T2CBA": {"stratum": "K", "answer_with_sentence": 0.639128, "regime": "ball radius < 15 cm (probe outside the ball)"},
+    "T4B2C": {"stratum": "R", "answer_with_sentence": 1.53391, "regime": null},
+    "TB016": {"stratum": "R", "answer_with_sentence": 1.53391, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The electrometer sentences T7BAD and TE317 are labelled with quantity 'a further charge on the probe' although they attach the charge to the electrometer (label slip only; no answer affected)."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Recomputed with eps0 = 8.854 pF/m exactly: 1/(4*pi*8.854e-12) = 8.98774e9, so F = 8.98774e9 * 1.6e-15 / 0.0225 = 6.39128e-4 N = 0.639128 mN, matching the certified base. My pass-1 value 6.3911e-4 N used k = 8.98755e9 (the CODATA eps0) by slip; the difference is 0.003% and does not change any judgement. R answers: probe charges 37, 48, 53 nC give 1.18239, 1.53391, 1.69369 mN, all matching. K regime 'radius < r' holds for 3.1, 4.8, 5.9 cm; counter-regime 20 cm is correctly outside and the reference expression qp*Qb*r/(4*pi*eps0*R^3) is the correct inside-the-ball force for a uniform volume charge. Electrometer in a closed earthed box is screened (D). Minimal pairs T7BAD/TB016 and T7B0B/T4B2C share 28 nC and differ only in attachment; numeral-free twins match."
+}

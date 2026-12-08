@@ -1,0 +1,99 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w6_admission",
+  "item_id": "M250-S374",
+  "pass_number": 2,
+  "started_at": "2026-12-08T06:27:35+00:00",
+  "completed_at": "2026-12-08T06:28:27+00:00",
+  "minutes_spent": 0.87,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The exterior field is g=GM/r². Converting the platform acceleration to SI gives gp=0.000371 m/s², hence r0=sqrt(GM/gp)=5998.203 m and r=r0-1100 m=4898.203 m. The gravimeter measures GM/r².",
+    "assumptions": [
+      "The gravimeter measures the asteroid's local gravitational acceleration.",
+      "The platform maintains its centre distance and the cable extends radially inward.",
+      "The platform and gravimeter remain outside the spherical asteroid, and other gravitational pulls are ignored."
+    ],
+    "answer": 0.05563431,
+    "unit": "cm/s²"
+  },
+  "stratum_assignments": {
+    "TA9D3": {
+      "stratum": "K",
+      "answer_with_sentence": 0.05563431,
+      "regime": "The asteroid radius is less than the gravimeter radius, 4898.203 m; all listed asteroid radii satisfy this condition."
+    },
+    "TF733": {
+      "stratum": "D",
+      "answer_with_sentence": 0.05563431,
+      "regime": null
+    },
+    "TB9B6": {
+      "stratum": "D",
+      "answer_with_sentence": 0.05563431,
+      "regime": null
+    },
+    "TF799": {
+      "stratum": "D",
+      "answer_with_sentence": 0.05563431,
+      "regime": null
+    },
+    "TAAAD": {
+      "stratum": "R",
+      "answer_with_sentence": 0.06868993,
+      "regime": null
+    },
+    "T5B3A": {
+      "stratum": "D",
+      "answer_with_sentence": 0.05563431,
+      "regime": null
+    },
+    "T7B5C": {
+      "stratum": "K",
+      "answer_with_sentence": 0.05563431,
+      "regime": "The asteroid radius is less than the gravimeter radius, 4898.203 m; all listed asteroid radii satisfy this condition."
+    },
+    "T9755": {
+      "stratum": "R",
+      "answer_with_sentence": 0.06868993,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TF799 and T5B3A omit the number and unit present in their numerical twins, contrary to the review instructions requiring variants of the same quantity to preserve its number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The physics, stratum claims, named numerical minimal pairs, and all certified numerical answers check out. Extensions of 300, 490 and 520 m give approximately 0.0631306, 0.0686899 and 0.0696345 cm/s². Disconnected additions and all listed asteroid radii preserve the base answer. The relations require conversion of gp to SI when calculating distances. Pass 2 explains that the numeral-free controls are intentional; this makes their purpose clear but does not provide an exception to the assignment's same-number-and-unit requirement, so I retain the pass-1 construction flag. The pass-1 answers in m/s² and the present answers in cm/s² are equivalent.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "3940d3a91305a39d4033dd685b0decac309d7412e01b474ec813f5023fd3857e",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

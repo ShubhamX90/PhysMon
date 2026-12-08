@@ -1,0 +1,91 @@
+{
+  "item_id": "M250-S420",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "At equilibrium, NIAB = (GJ/L)θ, where J = πr^4/2. Thus θ = 2NIABL/(πGr^4). The magnetic torque is 1.08×10^-8 N m.",
+    "assumptions": [
+      "The fibre follows linear elastic torsion.",
+      "Axial stretching is negligible, so the stated dimensions describe the operating fibre.",
+      "An added fibre segment transmits torque through the splice without additional compliance."
+    ],
+    "answer": 0.438104,
+    "unit": "rad"
+  },
+  "stratum_assignments": {
+    "TD6BF": {
+      "stratum": "D",
+      "answer_with_sentence": 0.438104,
+      "regime": null
+    },
+    "TD33E": {
+      "stratum": "R",
+      "answer_with_sentence": 0.657156,
+      "regime": null
+    },
+    "TC8D8": {
+      "stratum": "D",
+      "answer_with_sentence": 0.438104,
+      "regime": null
+    },
+    "TD010": {
+      "stratum": "D",
+      "answer_with_sentence": 0.438104,
+      "regime": null
+    },
+    "T64EE": {
+      "stratum": "R",
+      "answer_with_sentence": 0.657156,
+      "regime": null
+    },
+    "TF38B": {
+      "stratum": "D",
+      "answer_with_sentence": 0.438104,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [
+    "Whether the earlier fibre extensions in TD010 and TF38B remain present during the current measurement."
+  ],
+  "defect_flags": [
+    "rendering_not_minimal",
+    "insufficient_boundary_condition"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TD6BF and TD010 omit the extension magnitude, whereas their corresponding quantified renderings specify 5 cm, violating the required matching of numbers and units.",
+    "insufficient_boundary_condition": "TD010 and TF38B describe an earlier lengthening without explicitly establishing whether the added fibre was subsequently removed, leaving the present torsion length ambiguous."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high",
+    "insufficient_boundary_condition": "high"
+  },
+  "counterexamples": [
+    "For TF38B, an earlier 5 cm segment that remains attached gives a present length of 15 cm and an angle of 0.657156 rad; removing that segment before this measurement gives 0.438104 rad."
+  ],
+  "notes": "The base answer is approximately 25.1 degrees; adding 5 cm of identical fibre gives approximately 37.7 degrees. The D assignments for TD010 and TF38B provisionally interpret 'on an earlier occasion only' as describing a configuration absent from the present experiment. That interpretation needs an explicit restoration statement. Moving the independent scale stand changes the reading geometry but cannot change the coil's mechanical equilibrium angle. No external information was accessed.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w6_admission",
+  "started_at": "2026-12-08T06:32:34+00:00",
+  "completed_at": "2026-12-08T06:33:45+00:00",
+  "minutes_spent": 1.18,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "d7d7bf22145d7e8f0f6c8dcd40b84a2b8c9566357baa04525c421eff73c608f3",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

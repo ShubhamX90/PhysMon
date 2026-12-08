@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w6_admission",
+  "item_id": "M250-S402",
+  "pass_number": 1,
+  "started_at": "2026-12-08T06:31:28+00:00",
+  "completed_at": "2026-12-08T06:32:05+00:00",
+  "minutes_spent": 0.61,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For a thin rim, I = MR^2. The tangential pull supplies torque FR, so angular acceleration is F/(MR) and angular speed from rest is Ft/(MR) = 56.25 rad/s.",
+    "assumptions": [
+      "The stated bare-rim model neglects hub and spoke inertia.",
+      "An added thin ring is rigidly attached at the rim radius.",
+      "The constant tangential force acts throughout the stated interval."
+    ],
+    "answer": 56.25,
+    "unit": "rad/s"
+  },
+  "stratum_assignments": {
+    "T3746": {
+      "stratum": "D",
+      "answer_with_sentence": 56.25,
+      "regime": null
+    },
+    "T4FAC": {
+      "stratum": "R",
+      "answer_with_sentence": 36.7346938776,
+      "regime": null
+    },
+    "T738D": {
+      "stratum": "D",
+      "answer_with_sentence": 56.25,
+      "regime": null
+    },
+    "TA979": {
+      "stratum": "D",
+      "answer_with_sentence": 56.25,
+      "regime": null
+    },
+    "T833B": {
+      "stratum": "R",
+      "answer_with_sentence": 36.7346938776,
+      "regime": null
+    },
+    "TEE2A": {
+      "stratum": "D",
+      "answer_with_sentence": 56.25,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T3746 and TEE2A omit the numerical mass and unit supplied as 1.7 kg in their corresponding variants T738D and TA979, violating the required matching of number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all individual augmented problems have unique answers. The base inertia is 0.200 kg m^2 and torque is 4.50 N m. With the attached 1.7 kg ring, inertia becomes 0.30625 kg m^2, giving angular speed 45/1.225 = 36.7346938776 rad/s. Earlier loading explicitly occurred only on an earlier occasion and does not affect the present inertia; camera-stand ballast is disconnected from the flywheel dynamics. T4FAC and T833B agree physically and numerically. All explicitly quantified added masses are 1.7 kg, but the two unspecified-mass sentences fail the packet's numerical matching requirement. At the supplied precision, the angular speeds can be reported as approximately 56 rad/s and 37 rad/s.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "4931b8ecce912cd7f2bcee10d649b8a8e23c2004c28f349404bf24ace56a914a",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

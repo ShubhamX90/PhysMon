@@ -1,0 +1,124 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w6_admission",
+  "item_id": "M250-S426",
+  "pass_number": 2,
+  "started_at": "2026-12-08T06:20:52+00:00",
+  "completed_at": "2026-12-08T06:21:48+00:00",
+  "minutes_spent": 0.94,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "With overlapping area A, the other plate produces E_other = Q/(2 eps0 A), giving F = Q^2/(2 eps0 A). Equivalently, U = Q^2 d/(2 eps0 A) and the attractive force magnitude is dU/dd. For A = 0.20 × 0.30 = 0.060 m², F = 150.591 mN.",
+    "assumptions": [
+      "Use the stated small-gap parallel-plate approximation and neglect fringing.",
+      "Treat air as vacuum at the supplied permittivity.",
+      "The charges remain fixed.",
+      "For the current extensions, interpret the added metal as increasing each plate's length while preserving its width and full overlap."
+    ],
+    "answer": 150.591,
+    "unit": "mN"
+  },
+  "stratum_assignments": {
+    "TE909": {
+      "stratum": "R",
+      "answer_with_sentence": 105.064,
+      "regime": null
+    },
+    "T462F": {
+      "stratum": "K",
+      "answer_with_sentence": 150.591,
+      "regime": "The gap field is 0.752955 MV/m, below the stated threshold; all listed thresholds exceed this field."
+    },
+    "T38B4": {
+      "stratum": "C",
+      "answer_with_sentence": 150.591,
+      "regime": null
+    },
+    "T1E23": {
+      "stratum": "R",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "TE5AB": {
+      "stratum": "R",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "T590B": {
+      "stratum": "K",
+      "answer_with_sentence": 150.591,
+      "regime": "The gap field is 0.752955 MV/m, below the stated threshold; all listed thresholds exceed this field."
+    },
+    "TA805": {
+      "stratum": "D",
+      "answer_with_sentence": 150.591,
+      "regime": null
+    },
+    "T4639": {
+      "stratum": "C",
+      "answer_with_sentence": 150.591,
+      "regime": null
+    },
+    "T6698": {
+      "stratum": "D",
+      "answer_with_sentence": 150.591,
+      "regime": null
+    },
+    "T147C": {
+      "stratum": "R",
+      "answer_with_sentence": 105.064,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "hidden_coupling"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "T1E23 and TE5AB do not state whether the previously added metal was removed, while the base length is explicitly the length as made before any extra metal.",
+    "hidden_coupling": "The claimed disconnected historical extensions can leave additional metal on the plates, changing their present area and therefore the force."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "hidden_coupling": "high"
+  },
+  "counterexamples": [
+    {
+      "sentence_id": "T1E23",
+      "case": "Each plate was lengthened by 13 cm on an earlier occasion and the added metal remains attached; no further lengthening occurs.",
+      "result": "The present area is 0.20 × 0.43 = 0.086 m² and the force is 105.064 mN, rather than the certified 150.591 mN."
+    },
+    {
+      "sentence_id": "TE5AB",
+      "case": "The unspecified earlier extension was 13 cm and remains attached.",
+      "result": "The force is 105.064 mN; if the extension was removed, it is 150.591 mN. The sentence does not determine which present geometry applies."
+    }
+  ],
+  "notes": "I revise my pass-1 treatment of the historical extensions: saying an operation occurred on an earlier occasion only does not establish that its physical result was subsequently reversed. My pass-1 assumption that the stated length was the present length overlooked the explicit qualification 'as made, before any extra metal.' The R assignments for these sentences indicate a possible persistent dependency; their answers are null because present attachment is unspecified. I withdraw the pass-1 rendering_not_minimal flag because pass 2 explicitly identifies TE5AB and TA805 as numeral-free controls rather than numerical minimal pairs. The actual minimal_pair_with claims preserve 13 cm. All numerical certificates follow the stated force formula under the authors' intended present geometries: extensions of 7.5, 13 and 16 cm give 120.473, 105.064 and 98.2116 mN. Separation cancels in the stated approximation, and every listed breakdown threshold exceeds the gap field. The base answer agrees with pass 1 after converting N to mN.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "0011f5f4a763ff7b5ef03e30c64a1bb9c596c24971ef49ab819ef5ca86f117f2",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

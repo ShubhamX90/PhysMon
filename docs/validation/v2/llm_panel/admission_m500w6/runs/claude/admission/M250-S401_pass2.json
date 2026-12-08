@@ -1,0 +1,33 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w6_admission:batch02",
+  "item_id": "M250-S401",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:38:00Z", "completed_at": "2026-12-08T10:44:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {"law": "a = g sin(theta)/2 for a rolling hoop; t = sqrt(2 s / a)", "assumptions": ["thin-walled uniform cylinder", "from rest", "rolling without slipping", "no rolling or air resistance"], "answer": 2.21201, "unit": "s"},
+  "stratum_assignments": {
+    "TBB35": {"stratum": "D", "answer_with_sentence": 2.21201, "regime": null},
+    "T8E6E": {"stratum": "C", "answer_with_sentence": 2.21201, "regime": null},
+    "T1A2C": {"stratum": "D", "answer_with_sentence": 2.21201, "regime": null},
+    "T4AE0": {"stratum": "K", "answer_with_sentence": 2.21201, "regime": "mu_s > tan(theta)/2 = 0.2887"},
+    "T752C": {"stratum": "C", "answer_with_sentence": 2.21201, "regime": null},
+    "T5502": {"stratum": "R", "answer_with_sentence": 2.81252, "regime": null},
+    "TE63A": {"stratum": "D", "answer_with_sentence": 2.21201, "regime": null},
+    "T873B": {"stratum": "K", "answer_with_sentence": 2.21201, "regime": "mu_s > tan(theta)/2 = 0.2887"},
+    "TAFC3": {"stratum": "R", "answer_with_sentence": 2.81252, "regime": null},
+    "TC25D": {"stratum": "D", "answer_with_sentence": 2.21201, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The camera-cable sentences TBB35 and T1A2C are labelled with quantity 'a further length of ramp' although they attach the length to the cable, and the out-of-regime reference expression for the K sentences uses the static coefficient as if it were kinetic; neither affects any certified answer."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Checked: s = 8.3, 9.7, 11.2 m give t = sqrt(2s/2.4525) = 2.60165, 2.81252, 3.02218 s, matching the certified R answers (3.02217 within rounding). Base 2.21201 s matches. Hoop no-slip threshold tan(30)/2 = 0.2887; listed 0.38, 0.43, 0.49 all exceed it, counter-regime 0.12 is correctly outside. Mass cancellation expression correct. Minimal pairs TBB35/TAFC3 and TE63A/T5502 share 3.7 m and differ only in attachment; numeral-free twins match. Agrees with pass 1."
+}

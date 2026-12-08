@@ -1,0 +1,36 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w6_admission:batch03",
+  "item_id": "M250-S416",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:40:00Z", "completed_at": "2026-12-08T10:47:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Energy conservation on the ramp, v0 = sqrt(2 g h); eddy-current braking of the leading side, m dv/dt = -B^2 w^2 v / R, giving stopping distance x = m v0 R / (B^2 w^2)",
+    "assumptions": ["released from rest, frictionless ramp and track, no air resistance (stated)", "negligible self-inductance (stated)", "trailing side stays outside the field (stated)", "frame does not turn (stated)"],
+    "answer": 12.48,
+    "unit": "cm"
+  },
+  "stratum_assignments": {
+    "TCCEA": {"stratum": "D", "answer_with_sentence": 12.48, "regime": null},
+    "T2B91": {"stratum": "R", "answer_with_sentence": 18.35, "regime": null},
+    "TECDD": {"stratum": "R", "answer_with_sentence": 18.35, "regime": null},
+    "T66EB": {"stratum": "D", "answer_with_sentence": 12.48, "regime": null},
+    "TB9B0": {"stratum": "D", "answer_with_sentence": 12.48, "regime": null},
+    "T22F3": {"stratum": "K", "answer_with_sentence": 12.48, "regime": "frame length irrelevant while it exceeds the stopping distance x; 37 cm > 12.48 cm"},
+    "T9CD8": {"stratum": "K", "answer_with_sentence": 12.48, "regime": "frame length irrelevant while it exceeds x; 37 cm > 12.48 cm"},
+    "T91F5": {"stratum": "D", "answer_with_sentence": 12.48, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The numeral-free and D claims for tripod ballast carry the quantity label 'a further mass of plastic', a labelling slip that does not affect any answer."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Verified: v0 = 1.5344 m/s; B^2 w^2 / R = 0.003136/0.003 = 1.04533 kg/s... x = m v0 / kd. m=85 g -> 12.477 cm; m=110 g -> 16.146 cm; m=125 g -> 18.348 cm; m=145 g -> 21.284 cm. K values 32, 37, 45 cm all exceed the base x = 12.48 cm, consistent with the stated trailing-side condition. Minimal pairs T66EB/T2B91 and T91F5/TECDD share 40 g and differ only in attachment. TB9B0 and TCCEA are declared numeral-free controls. Agree with pass 1."
+}

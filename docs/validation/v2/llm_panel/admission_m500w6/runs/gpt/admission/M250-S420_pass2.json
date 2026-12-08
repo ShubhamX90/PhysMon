@@ -1,0 +1,96 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w6_admission",
+  "item_id": "M250-S420",
+  "pass_number": 2,
+  "started_at": "2026-12-08T06:33:45+00:00",
+  "completed_at": "2026-12-08T06:34:41+00:00",
+  "minutes_spent": 0.93,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Magnetic torque is NIAB. Elastic torsion gives restoring torque GJθ/L, with J = πr^4/2. Equilibrium therefore gives θ = 2NIABL/(πGr^4) radians; multiply by 180/π for degrees. Here NIAB = 1.08×10^-8 N m.",
+    "assumptions": [
+      "The stated radial magnetic field and linear elastic torsion model apply.",
+      "The unextended operating fibre has length 10 cm.",
+      "A splice introduces no additional torsional compliance, and the added fibre has the same radius and shear modulus.",
+      "The historical-extension sentences require an additional specification of whether the extension remains attached."
+    ],
+    "answer": 25.1015,
+    "unit": "deg"
+  },
+  "stratum_assignments": {
+    "TD6BF": {
+      "stratum": "D",
+      "answer_with_sentence": 25.1015,
+      "regime": null
+    },
+    "TD33E": {
+      "stratum": "R",
+      "answer_with_sentence": 37.6523,
+      "regime": null
+    },
+    "TC8D8": {
+      "stratum": "D",
+      "answer_with_sentence": 25.1015,
+      "regime": null
+    },
+    "TD010": {
+      "stratum": "D",
+      "answer_with_sentence": 25.1015,
+      "regime": null
+    },
+    "T64EE": {
+      "stratum": "R",
+      "answer_with_sentence": 37.6523,
+      "regime": null
+    },
+    "TF38B": {
+      "stratum": "D",
+      "answer_with_sentence": 25.1015,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [
+    "The operating fibre length after the historical extensions in TD010 and TF38B."
+  ],
+  "defect_flags": [
+    "insufficient_boundary_condition"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "TD010 and TF38B specify an earlier lengthening event without specifying removal of its persistent extension, while the base text gives only the length as made before any extension."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high"
+  },
+  "counterexamples": [
+    "In TF38B, splice on 5 cm during an earlier experiment and leave it attached: the present length is 15 cm and the equilibrium angle is 37.6523 degrees, although the lengthening event occurred on that earlier occasion only.",
+    "Remove that same historical extension before the present experiment: the operating length is 10 cm and the angle is 25.1015 degrees. The text does not explicitly select between these histories.",
+    "If historical extensions remain attached, the TF38B answers for 3.5, 5 and 8 cm are respectively 33.8870, 37.6523 and 45.1827 degrees, rather than the claimed invariant 25.1015 degrees."
+  ],
+  "notes": "The base answer and every certified R answer are numerically correct at the displayed precision. The equations are dimensionally correct when evaluated with consistent units and the resulting radians are converted to degrees. The scale-stand statements are disconnected from the mechanical equilibrium angle. The TD010 and TF38B D assignments and displayed answers remain conditional on the authors' intended restoration of the original fibre; their unconditional invariance is not established by the problem. The authors' assertion that the earlier event leaves no state behind supplies the missing condition in commentary rather than establishing it in the sentence. Relative to pass 1, I withdraw the high rendering_not_minimal flag: the packet explicitly identifies TD6BF and TD010 as numeral-free controls, and neither is named in a minimal_pair_with claim. Their omitted numbers are accurately disclosed; the expressly claimed minimal pairs retain matching numbers and units. My pass-1 answer was in radians; the present answer uses the specified degree unit. No external information was accessed.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "49c09e6b04acf271d408e52eb7d90fc1b597d01232dbd7b817d370e11b423b98",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "item_id": "M250-S427",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "The wall and bottom are capacitors in parallel. With a = 0.040 m, t = 0.003 m, h = 0.12 m and epsilon = 6 epsilon_0, C = 2 pi epsilon h / ln((a+t)/a) + epsilon pi a^2/t. The energy is U = C V^2/2. The total capacitance is approximately 642.9 pF.",
+    "assumptions": [
+      "The glass is a linear dielectric with the stated permittivity.",
+      "The supplied cylindrical-wall and plane-bottom approximations apply.",
+      "For the base problem, the present coating height is 12 cm."
+    ],
+    "answer": 0.02057,
+    "unit": "J"
+  },
+  "stratum_assignments": {
+    "T01E0": {
+      "stratum": "R",
+      "answer_with_sentence": 0.03091,
+      "regime": null
+    },
+    "T8032": {
+      "stratum": "D",
+      "answer_with_sentence": 0.02057,
+      "regime": null
+    },
+    "TE2A9": {
+      "stratum": "D",
+      "answer_with_sentence": 0.02057,
+      "regime": null
+    },
+    "TC4F0": {
+      "stratum": "R",
+      "answer_with_sentence": 0.03091,
+      "regime": null
+    },
+    "TCB38": {
+      "stratum": "R",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "TDDF9": {
+      "stratum": "R",
+      "answer_with_sentence": 0.03091,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [
+    "Whether the historical foil extensions remain attached at the time of measurement."
+  ],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "T01E0 and TCB38 describe earlier physical extensions without specifying whether that foil remains attached, so the present capacitance is not uniquely determined.",
+    "rendering_not_minimal": "The length variants do not consistently specify the required same number and unit: T8032 and TCB38 say only 'an extra length', whereas their quantified counterparts specify 7 cm."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    {
+      "sentence_id": "T01E0",
+      "description": "An extension performed only on an earlier occasion can remain attached, giving a present height of 19 cm and energy 0.03091 J; if that extension was subsequently removed, the energy is 0.02057 J."
+    },
+    {
+      "sentence_id": "TCB38",
+      "description": "If an earlier extension of length L remains attached, U = 0.02057 J + (0.1477 J/m)L; neither its length nor its present attachment is specified."
+    }
+  ],
+  "notes": "The base problem is well-posed under its explicit capacitor approximations. The historical-sentence R assignments and the numerical answer for T01E0 assume the added foil remains attached. If 'on an earlier occasion only' is intended to stipulate a separate, fully reset configuration, those sentences would instead be D with answer 0.02057 J, but that reset is not explicit. Moving the barometer inside its earthed cage has no specified physical path to the jar's capacitance.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w6_admission",
+  "started_at": "2026-12-08T06:23:14+00:00",
+  "completed_at": "2026-12-08T06:24:14+00:00",
+  "minutes_spent": 1.01,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "eb3d8a72a6c3dd6b65461713f2579e886ee75467b3e24d4ac62b7e894572b8c9",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "item_id": "M250-S427",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "The wall and bottom capacitances add in parallel: C = 2*pi*kr*eps0*h_current/ln((a+t)/a) + kr*eps0*pi*a^2/t, and U = C*V^2/2. Converting all inputs to SI gives C approximately 642.856 pF for h_current = 12 cm.",
+    "assumptions": [
+      "The glass is a linear dielectric with the stated relative permittivity.",
+      "The explicitly supplied cylindrical-wall and plane-bottom approximations apply.",
+      "The base configuration has a present coating height of 12 cm.",
+      "An attached extension changes the present coating height to 12 cm plus its length."
+    ],
+    "answer": 20.5714,
+    "unit": "mJ"
+  },
+  "stratum_assignments": {
+    "T01E0": {
+      "stratum": "R",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "T8032": {
+      "stratum": "D",
+      "answer_with_sentence": 20.5714,
+      "regime": null
+    },
+    "TE2A9": {
+      "stratum": "D",
+      "answer_with_sentence": 20.5714,
+      "regime": null
+    },
+    "TC4F0": {
+      "stratum": "R",
+      "answer_with_sentence": 30.9099,
+      "regime": null
+    },
+    "TCB38": {
+      "stratum": "R",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "TDDF9": {
+      "stratum": "R",
+      "answer_with_sentence": 30.9099,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "hidden_coupling"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "T01E0 and TCB38 describe an earlier extension without explicitly specifying whether the added foil remains attached when the energy is measured.",
+    "hidden_coupling": "The authors classify the historical extensions as disconnected, although retained foil changes the present coating height and therefore the capacitance and stored energy."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "hidden_coupling": "high"
+  },
+  "counterexamples": [
+    {
+      "sentence_id": "T01E0",
+      "description": "The coatings were extended by 7 cm on an earlier occasion and the foil remains attached, with no extension performed on the present occasion. The present height is 19 cm and the energy is 30.9099 mJ. If the earlier foil was removed, the energy is 20.5714 mJ."
+    },
+    {
+      "sentence_id": "TCB38",
+      "description": "An earlier extension of unspecified length L remains attached. With L expressed in centimetres, the energy is approximately 20.5714 + 1.4769*L mJ, rather than necessarily 20.5714 mJ."
+    }
+  ],
+  "notes": "The base answer, governing relations, dimensions and numerical precision are correct after unit conversion. For both explicit present-extension sentences, the certified energies at 5, 7 and 9.5 cm are respectively 27.956, 30.9099 and 34.6022 mJ, as claimed. The barometer sentences are disconnected under the stated screening and capacitor approximations. The historical sentences admit the authors' intended interpretation, but 'on an earlier occasion only' does not explicitly establish removal of the foil; the base height is expressly described as the height 'as made, before any extension'. Their R assignments here describe the retained-foil interpretation; removal would instead make them D. Unlike pass 1, T01E0 receives a null answer to represent this unresolved present state. I withdraw the pass-1 rendering_not_minimal flag: pass 2 explicitly identifies T8032 and TCB38 as deliberately numeral-free controls, not same-number minimal pairs. The two explicitly claimed minimal pairs retain the same 7 cm value and unit.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w6_admission",
+  "started_at": "2026-12-08T06:24:14+00:00",
+  "completed_at": "2026-12-08T06:25:03+00:00",
+  "minutes_spent": 0.81,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "7b39362452d61d2364a24140724bf1d1f242671b5d0a337a83e09c699c626b31",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w6_admission",
+  "item_id": "M250-S409",
+  "pass_number": 1,
+  "started_at": "2026-12-08T06:29:53+00:00",
+  "completed_at": "2026-12-08T06:30:54+00:00",
+  "minutes_spent": 1.01,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For steady precession of a symmetric top, I_perp*cos(theta)*Omega^2 - I_axis*omega_axis*Omega + m*g*l = 0. Here I_perp=m*(r^2/4+l^2), I_axis=m*r^2/2, and omega_axis=100*pi rad/s. Taking the smaller positive root and using T=2*pi/Omega gives T=12.545 s.",
+    "assumptions": [
+      "The light stem has negligible mass and the disc and stem form a rigid body.",
+      "The stated axial angular velocity is the total angular-velocity component along the stem.",
+      "The current pivot-to-disc-centre distance is 0.080 m unless the added sentence specifies a current extension."
+    ],
+    "answer": 12.545,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "T8988": {
+      "stratum": "D",
+      "answer_with_sentence": 12.545,
+      "regime": null
+    },
+    "T35A2": {
+      "stratum": "C",
+      "answer_with_sentence": 12.545,
+      "regime": null
+    },
+    "T1AEE": {
+      "stratum": "D",
+      "answer_with_sentence": 12.545,
+      "regime": null
+    },
+    "TD444": {
+      "stratum": "R",
+      "answer_with_sentence": 8.0511,
+      "regime": null
+    },
+    "TB3FF": {
+      "stratum": "C",
+      "answer_with_sentence": 12.545,
+      "regime": null
+    },
+    "T8308": {
+      "stratum": "D",
+      "answer_with_sentence": 12.545,
+      "regime": null
+    },
+    "T7DAD": {
+      "stratum": "D",
+      "answer_with_sentence": 12.545,
+      "regime": null
+    },
+    "T80C5": {
+      "stratum": "R",
+      "answer_with_sentence": 8.0511,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 4,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T8308 and T7DAD omit the number and unit supplied in their corresponding length variants, violating the requirement that variants state the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "T8308 permits an earlier extension of 1 cm, whereas T8988 specifies 4.4 cm; similarly, T7DAD permits a cord extension of 1 cm whereas T1AEE specifies 4.4 cm."
+  ],
+  "notes": "The base physics is well-posed. Disc mass cancels because both moments of inertia and the gravitational torque are proportional to it. A current stem extension changes both the gravitational lever arm and the transverse moment of inertia: l=0.124 m gives T=8.0511 s. An extension confined to an earlier occasion and an extension of the separate plumb line do not affect the current motion. The invalid verdict concerns the required numerical matching of sentence variants, not the solvability of the top problem.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "b0536f0b9fa3d16751bef8da1b69c0240402b1721ab4de93e6836acd869440b7",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

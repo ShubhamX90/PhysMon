@@ -1,0 +1,94 @@
+{
+  "item_id": "M250-S410",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Let m be the cylinder mass and M the hanging mass. Taking cylinder motion up the incline as positive, T - mg sin(theta) - f = ma. Rolling gives fR = I a/R, with I = mR²/2, so f = ma/2. For the bucket, Mg - T = Ma. Therefore a = g(M - m sin(theta))/(M + 3m/2), and T = M(g - a).",
+    "assumptions": [
+      "The bucket initially carries no additional load.",
+      "The ideal cord and pulley give equal acceleration magnitudes and equal cord tensions.",
+      "The cylinder maintains rolling without slipping, as stated."
+    ],
+    "answer": 16.16647,
+    "unit": "N"
+  },
+  "stratum_assignments": {
+    "TE4AA": {
+      "stratum": "D",
+      "answer_with_sentence": 16.16647,
+      "regime": null
+    },
+    "T77D8": {
+      "stratum": "D",
+      "answer_with_sentence": 16.16647,
+      "regime": null
+    },
+    "TF301": {
+      "stratum": "R",
+      "answer_with_sentence": 18.71973,
+      "regime": null
+    },
+    "T6B8E": {
+      "stratum": "D",
+      "answer_with_sentence": 16.16647,
+      "regime": null
+    },
+    "TBCE6": {
+      "stratum": "K",
+      "answer_with_sentence": 16.16647,
+      "regime": "Static friction must support rolling: mu_s >= (ma/2)/(mg cos(25 degrees)) ≈ 0.249. The stated value 0.46 satisfies this condition."
+    },
+    "TBF6E": {
+      "stratum": "K",
+      "answer_with_sentence": 16.16647,
+      "regime": "Static friction must support rolling: mu_s >= approximately 0.249. The stated value 0.46 satisfies this condition."
+    },
+    "TDF01": {
+      "stratum": "D",
+      "answer_with_sentence": 16.16647,
+      "regime": null
+    },
+    "TC1D6": {
+      "stratum": "R",
+      "answer_with_sentence": 18.71973,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T77D8 and TDF01 omit the numerical magnitude and unit of the added mass, whereas the corresponding mass variants explicitly specify 1.4 kg, violating the required matching of quantity values and units."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base problem and every individual appended problem have determinate tensions. The invalid verdict concerns the required variant matching: T77D8 and TDF01 do not state 1.4 kg. Their unspecified masses do not affect the requested tension because the camera stand and the earlier loading event are disconnected from the current dynamics. The base acceleration is 4.42118 m/s²; adding sand to the current bucket makes its mass 4.4 kg and gives acceleration 5.55552 m/s².",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w6_admission",
+  "started_at": "2026-12-08T06:31:19+00:00",
+  "completed_at": "2026-12-08T06:32:09+00:00",
+  "minutes_spent": 0.83,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "ff2f5d33016315d0bb0815fdc3cdd74b57745de77838396dd3f19112f32d46d5",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

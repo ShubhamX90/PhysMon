@@ -1,0 +1,37 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w6_admission:batch08",
+  "item_id": "M250-S423",
+  "pass_number": 2,
+  "started_at": "2026-12-08T10:09:00Z", "completed_at": "2026-12-08T10:15:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Parallel-plate capacitor with dielectric: C = eps0*epsr*w*l/d, Q = C*V",
+    "assumptions": ["edge effects negligible (stated)", "plates fully overlapping, extensions at the same end", "foil thickness negligible"],
+    "answer": 39.0993,
+    "unit": "nC"
+  },
+  "stratum_assignments": {
+    "T0A89": {"stratum": "D", "answer_with_sentence": 39.0993, "regime": null},
+    "T0195": {"stratum": "D", "answer_with_sentence": 39.0993, "regime": null},
+    "T0894": {"stratum": "R", "answer_with_sentence": 60.278, "regime": null},
+    "T8B67": {"stratum": "D", "answer_with_sentence": 39.0993, "regime": null},
+    "T83F1": {"stratum": "D", "answer_with_sentence": 39.0993, "regime": null},
+    "T4D7C": {"stratum": "R", "answer_with_sentence": 60.278, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_VALID_LANGUAGE_AMBIGUOUS",
+  "validity": "valid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The R sentences (T0894, T4D7C) do not say that both plates are lengthened at the same end so the extensions still face each other, nor that the polythene still projects beyond the lengthened foil; the certified wiring l -> l + q assumes both."},
+  "defect_severity": {"other": "medium"},
+  "counterexamples": ["If one plate were extended at one end and the other at the opposite end, the overlap would stay 12 cm and the charge would remain about 39.1 nC (plus small fringe charge), not 60.3 nC."],
+  "notes": "Checked certified answers: q=3.5 cm -> A=0.08*0.155=1.24e-2 m^2, Q=8.854e-12*2.3*1.24e-2/5e-4*100 = 50.503 nC; q=6.5 -> 60.278 nC; q=7.5 -> 63.536 nC; base 39.0993 nC. All match. Minimal pairs T83F1/T0894 and T0195/T4D7C carry the same 6.5 cm and differ only in attachment/time; numeral-free twins T0A89/T8B67 match their D twins. The thermometer in an earthed closed cage has no path to the plates. 'As made, before any extra foil' defines l cleanly, so the 'earlier occasion only' sentences are disconnected. Agreement with pass 1."
+}

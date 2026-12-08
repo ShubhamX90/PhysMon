@@ -1,0 +1,95 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w6_admission",
+  "item_id": "M250-S376",
+  "pass_number": 1,
+  "started_at": "2026-12-08T06:26:22+00:00",
+  "completed_at": "2026-12-08T06:27:24+00:00",
+  "minutes_spent": 1.03,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For a uniform spherical planet, GM = gR². At release, r = R + L, the payload speed is 2πr/T, and the circular-orbit speed is sqrt(GM/r). Thus the requested excess is 2πr/T − sqrt(gR²/r). With r = 46371000 m and T = 86148 s, these speeds are approximately 3382.059 m/s and 2930.346 m/s.",
+    "assumptions": [
+      "The requested speed is evaluated at release.",
+      "The stated rotation period and surface gravitational acceleration remain fixed when a sentence is added.",
+      "An added cable extension increases the original 40000 km cable length and moves the release point to its new top.",
+      "An extension made on an earlier occasion only is absent in the present configuration."
+    ],
+    "answer": 451.713,
+    "unit": "m/s"
+  },
+  "stratum_assignments": {
+    "T251C": {
+      "stratum": "R",
+      "answer_with_sentence": 771.112,
+      "regime": null
+    },
+    "T555E": {
+      "stratum": "D",
+      "answer_with_sentence": 451.713,
+      "regime": null
+    },
+    "T8176": {
+      "stratum": "D",
+      "answer_with_sentence": 451.713,
+      "regime": null
+    },
+    "T6369": {
+      "stratum": "C",
+      "answer_with_sentence": 451.713,
+      "regime": null
+    },
+    "TBFE1": {
+      "stratum": "D",
+      "answer_with_sentence": 451.713,
+      "regime": null
+    },
+    "T7D73": {
+      "stratum": "C",
+      "answer_with_sentence": 451.713,
+      "regime": null
+    },
+    "T6FF5": {
+      "stratum": "D",
+      "answer_with_sentence": 451.713,
+      "regime": null
+    },
+    "T17DD": {
+      "stratum": "R",
+      "answer_with_sentence": 771.112,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T8176 and T6FF5 omit the 3100 km quantity present in their corresponding quantified variants, violating the stated requirement that variants retain the same number and unit and differ only in wording and attachment."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and individual augmented problems are solvable; the invalid verdict concerns the stated variant requirement. T8176 differs from T555E by deleting the numerical length, and T6FF5 similarly differs from TBFE1. Neither deletion changes its disconnected role. The 3100 km current cable extensions give r = 49471000 m, payload speed approximately 3608.160 m/s, and circular speed approximately 2837.049 m/s. Payload mass cancels from m v_c²/r = GMm/r² and does not affect its prescribed release speed. 'Weighed at 250 kg' is conventional mass wording.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "47420e2f97e855e251eac8262cb4ef3ee83c0df200e001ca8479dca4a05a0425",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

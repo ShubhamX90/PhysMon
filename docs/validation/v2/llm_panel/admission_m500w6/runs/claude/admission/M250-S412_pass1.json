@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w6_admission:batch03",
+  "item_id": "M250-S412",
+  "pass_number": 1,
+  "started_at": "2026-12-08T10:15:00Z", "completed_at": "2026-12-08T10:23:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Motional emf of a rod rotating about one end in a uniform axial field: V = (1/2) B omega L^2",
+    "assumptions": ["field uniform over the whole swept circle (stated)", "voltmeter draws negligible current, leads add no emf (stated)", "omega = 300 rpm = 10 pi rad/s"],
+    "answer": 20.11,
+    "unit": "mV"
+  },
+  "stratum_assignments": {
+    "TEB9C": {"stratum": "D", "answer_with_sentence": 20.11, "regime": null},
+    "T1850": {"stratum": "K", "answer_with_sentence": 20.11, "regime": "pole-face radius matters only if it is smaller than the rod length (R < L); 19 cm > 8 cm (and > 12 cm)"},
+    "T65A7": {"stratum": "R", "answer_with_sentence": 45.24, "regime": null},
+    "T852E": {"stratum": "D", "answer_with_sentence": 20.11, "regime": null},
+    "TE208": {"stratum": "D", "answer_with_sentence": 20.11, "regime": null},
+    "T4038": {"stratum": "K", "answer_with_sentence": 20.11, "regime": "pole-face radius matters only if R < L; 19 cm > 8 cm"},
+    "T30E2": {"stratum": "R", "answer_with_sentence": 45.24, "regime": null},
+    "T2F00": {"stratum": "D", "answer_with_sentence": 20.11, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "TEB9C and TE208 carry no number while their apparent variants (T2F00, T852E) state 4 cm; harmless for disconnected quantities."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "omega = 300 x 2pi/60 = 31.416 rad/s. Base: V = 0.5 x 0.200 x 31.416 x 0.08^2 = 0.020106 V = 20.11 mV. With L = 12 cm: V = 0.5 x 0.200 x 31.416 x 0.0144 = 0.045239 V = 45.24 mV (gap still covers the swept circle per the problem). Plumb-line cord is non-conducting, not in the circuit and not on the rod (D). The pole-face radius 19 cm exceeds the rod length, consistent with the stated 'gap covers the whole circle', so K."
+}
