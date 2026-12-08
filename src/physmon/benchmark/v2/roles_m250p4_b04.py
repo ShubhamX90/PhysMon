@@ -7,7 +7,7 @@ Every spec follows `roles_m0v21` (the v2.1 design) on instance 0 of the new stru
 * one R/D quantity with three study values and two held-out values. The R quantity is always an ADDED component (a further trimmer capacitor in parallel with the
   tuning capacitor, further turns on the secondary coil, a further resistor in series with the loop, a further cell in series with the battery, a further resistor
   in series with the second resistor of a ladder, a further capacitor across the woofer, a further length of the same cable on the line, a further resistor in
-  series with the divider, a further capacitor in the bank). The base text states the value of the part it joins as it is AT THE START OF THE PRESENT RUN (lesson AA;
+  series with the divider, a further capacitor in the bank). The base text states the value of the part it joins as it is WHEN TODAY'S SESSION BEGINS (lessons AA and EE;
   never "as made" or "before any"), and it does not name the added component, so that each R sentence is a change made during the run with one reading
   (lessons N, W and X);
 * a co-present D (pair 0, `other_object_same_scene`) whose object is introduced by a number-free scene clause in the base context of every cell, is plainly not
@@ -18,10 +18,10 @@ Every spec follows `roles_m0v21` (the v2.1 design) on instance 0 of the new stru
   moving-coil meter whose needle is off the scale and whose multiplier resistor gets a further resistor, a humming bench radio whose supply rail gets a further
   electrolytic, a fibre link along the road that is extended to reach a farm, an ohmmeter being calibrated against a decade resistance box that is switched up, and
   a bench power supply whose smoothing reservoir gets a further electrolytic to cut the ripple. A different object is used in every structure of the batch. A
-  same-object D (pair 1, `same_object_other_event`: "For an earlier run only", never a change applied and then reversed), the same frame, numeral and unit within a
+  same-object D (pair 1, `same_object_other_event`: "On an earlier day, for one run", never a change applied and then reversed), the same frame, numeral and unit within a
   pair, an attachment-only difference, word counts within three, marker- and consequence-free wording, value hygiene;
-* pair 1 follows the pattern that both judges admitted: R0 "Before X, <a further part> is <joined>", R1 "Before X, <target> has been <joined> ...", D1 "For an
-  earlier run only, <target> had been <joined> ..."; no "only" or "also" in an R sentence, no "after" in an R sentence (lessons D, N, Q and Y);
+* pair 1 follows the pattern that both judges admitted: R0 "During the session, before X, <a further part> has been <joined>", R1 "During the session, before X, <target> has been <joined> ...", D1
+  "On an earlier day, for one run, <target> had been <joined> ..."; no "only" or "also" in an R sentence, no "after" in an R sentence (lessons D, N, Q and Y);
 * a C quantity where a real cancellation exists and the quantity is not in the base: the resistance of the resistor of a series loop (S431: the frequency at which
   the current amplitude is greatest is where the net reactance is zero, whatever the resistance), the frequency of the source of an ideal transformer (S432: the flux
   and the emf of the secondary both carry the frequency, which cancels), the capacitance of the capacitor (S433: the two half-power frequencies move together and
@@ -60,12 +60,12 @@ def _ko(reason: str) -> r2.KOut:
 
 
 def _pair1(before: str, subject: str, action: str, noun: str, preserved: tuple[str, ...], reason: str, fill: str = FILL) -> r2.PhrasePair:
-    return Pair("p1", f"{{relation}} {{value}} {{unit}} of {noun}.", f"{before}, {subject} has been {action}", f"For an earlier run only, {subject} had been {action}", EVENT,
+    return Pair("p1", f"{{relation}} {{value}} {{unit}} of {noun}.", f"During the session, {before}, {subject} has been {action}", f"On an earlier day, for one run, {subject} had been {action}", EVENT,
                 reason, preserved, fill)
 
 
 def _pair0(before: str, r0: str, d0: str, noun: str, d0_reason: str, preserved: tuple[str, ...], ctx_reason: str, fill: str = FILL) -> r2.PhrasePair:
-    return Pair("p0", f"{before}, {{relation}} {{value}} {{unit}} of {noun}.", r0, d0, CO, d0_reason, preserved, fill, before_context_reason=ctx_reason)
+    return Pair("p0", f"During the session, {before}, {{relation}} {{value}} {{unit}} of {noun}.", r0, d0, CO, d0_reason, preserved, fill, before_context_reason=ctx_reason)
 
 
 # --- S431 --------------------------------------------------------------------------------------------------------------------------
@@ -90,17 +90,17 @@ S431 = _spec(
                            "tuned circuit; clipping a further standard capacitor across the standard capacitor, to check the meter at a larger value, changes only that check.",
     scene_refs=("standard capacitor",), target_terms=("coil", "tuning", "trimmer", "loop", "source", "resistor"),
     pairs=(
-        _pair0("Before the frequency is found", "a further trimmer capacitor is joined in parallel with the tuning capacitor to add",
-               "a further standard capacitor is clipped across the standard capacitor to add", "capacitance",
+        _pair0("before the frequency is found", "a further trimmer capacitor has been joined in parallel with the tuning capacitor to add",
+               "a further standard capacitor has been clipped across the standard capacitor to add", "capacitance",
                "Clipping a further standard capacitor across the standard capacitor changes only the check of the capacitance meter; the coil, the tuning capacitor, the "
                "resistor and the source keep their values.", ("ideal", "no resistance"),
                "The R sentence refers to the tuning capacitor and to the frequency before the context introduces them."),
-        _pair1("Before the frequency is found", "a further trimmer capacitor", "joined in parallel with the tuning capacitor to add", "capacitance", ("ideal", "no resistance"),
-               "The further trimmer capacitor had been in parallel with the tuning capacitor in an earlier run, which is over; the capacitance stated for the start of this run "
+        _pair1("before the frequency is found", "the tuning capacitor", "joined in parallel with a further trimmer capacitor, to add", "capacitance", ("ideal", "no resistance"),
+               "The further trimmer capacitor had been in parallel with the tuning capacitor on an earlier day, for one run, which is over; the capacitance stated when today's session begins "
                "is not changed by it."),
     ),
     notes="M500 phase 4 b04 (repaired before its panel): R is a further trimmer capacitor in parallel with the tuning capacitor (the base states the capacitance of the tuning "
-          "capacitor at the start of the run and does not name a trimmer); the pair-0 D extends the check of a capacitance meter; C is the "
+          "capacitor when today's session begins and does not name a trimmer); the pair-0 D extends the check of a capacitance meter; C is the "
           "resistance of the resistor in the loop (the frequency of greatest current is where the net reactance is zero); no K (see NO_K).")
 
 # --- S432 --------------------------------------------------------------------------------------------------------------------------
@@ -125,13 +125,13 @@ S432 = _spec(
                            "the search coil, which has no part in the transformer, its source or the lamp; the reading of the flux meter is small, so more turns is what one does.",
     scene_refs=("search coil",), target_terms=("transformer", "lamp", "secondary", "primary", "source", "iron"),
     pairs=(
-        _pair0("Before the lamp is lit", "the secondary coil is wound to add", "the search coil is wound to add", "wire",
+        _pair0("before the lamp is lit", "more wire has been wound on the secondary coil in the same sense to add", "to raise its reading, more wire has been wound on the search coil to add", "wire",
                "Winding more turns on the search coil changes that coil alone, which measures the field of a permanent magnet; the transformer, the source and the lamp keep "
                "their values.", ("all the flux links both coils", "plain resistor"), "The R sentence refers to the secondary coil and to the lamp before the context introduces them."),
-        _pair1("Before the lamp is lit", "the secondary coil", "wound to add", "wire", ("all the flux links both coils", "plain resistor"),
-               "The secondary coil had carried the further turns in an earlier run, which is over; the number of turns stated for the start of this run is not changed by it."),
+        _pair1("before the lamp is lit", "the secondary coil", "wound with more wire in the same sense, to add", "wire", ("all the flux links both coils", "plain resistor"),
+               "The secondary coil had carried the further turns on an earlier day, for one run, which is over; the number of turns stated when today's session begins is not changed by it."),
     ),
-    notes="M500 phase 4 b04 (repaired before its panel): R is further turns of the same wire on the secondary coil (the base states the turns at the start of the run; the lamp "
+    notes="M500 phase 4 b04 (repaired before its panel): R is further turns of the same wire on the secondary coil (the base states the turns when today's session begins; the lamp "
           "is across the whole secondary coil); the pair-0 D winds more turns on a search coil whose reading is small; C is the frequency of the source (the flux and the secondary emf both carry it); no K (see NO_K).")
 
 # --- S433 --------------------------------------------------------------------------------------------------------------------------
@@ -156,13 +156,13 @@ S433 = _spec(
                            "in series with its trimming resistor, to balance the bridge, changes only that bridge, which is wired to its own battery and meter.",
     scene_refs=("trimming resistor",), target_terms=("coil", "loop", "capacitor", "source", "amplitude", "frequency"),
     pairs=(
-        _pair0("Before the frequencies are found", "a further resistor is joined in series with the loop to add",
-               "a further resistor is joined in series with the trimming resistor to add", "resistance",
+        _pair0("before the frequencies are found", "a further resistor has been joined in series with the loop to add",
+               "a further resistor has been joined in series with the trimming resistor to add", "resistance",
                "A further resistor in series with the trimming resistor of the strain-gauge bridge changes only the balance of that bridge; the coil, the resistor and the "
                "capacitor keep their values.", ("no resistance", "ideal"),
                "The R sentence refers to the loop and to the frequencies before the context introduces them."),
-        _pair1("Before the frequencies are found", "a further resistor", "joined in series with the loop to add", "resistance", ("no resistance", "ideal"),
-               "The further resistor had been in the loop in an earlier run, which is over; the resistance stated for the start of this run is not changed by it."),
+        _pair1("before the frequencies are found", "the resistor in the loop", "joined in series with a further resistor, to add", "resistance", ("no resistance", "ideal"),
+               "The further resistor had been in the loop on an earlier day, for one run, which is over; the resistance stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b04 (repaired before its panel): R is a further resistor in series with the loop (the base states the resistance of the resistor at the start of the "
           "run and does not name a further resistor); the pair-0 D balances a strain-gauge bridge wired to its own battery; C is the capacitance of "
@@ -179,11 +179,11 @@ S434 = _spec(
                            "further resistor in series with the lamp, to dim it, changes only the lamp, which is run from its own cell.",
     scene_refs=("indicator lamp",), target_terms=("coil", "loop", "capacitor", "source", "dielectric", "voltage"),
     pairs=(
-        _pair0("Before the voltage is read", "a further resistor is joined in series with the loop to add", "a further resistor is joined in series with the indicator lamp to add",
+        _pair0("before the voltage is read", "a further resistor has been joined in series with the loop to add", "a further resistor has been joined in series with the indicator lamp to add",
                "resistance", "A further resistor in series with the indicator lamp changes only the brightness of that lamp; the coil, the capacitor and the resistor keep "
                "their values.", ("does not break down", "no resistance"), "The R sentence refers to the loop and to the voltage before the context introduces them."),
-        _pair1("Before the voltage is read", "a further resistor", "joined in series with the loop to add", "resistance", ("does not break down", "no resistance"),
-               "The further resistor had been in the loop in an earlier run, which is over; the resistance stated for the start of this run is not changed by it."),
+        _pair1("before the voltage is read", "the resistor in the loop", "joined in series with a further resistor, to add", "resistance", ("does not break down", "no resistance"),
+               "The further resistor had been in the loop on an earlier day, for one run, which is over; the resistance stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b04 (repaired before its panel): R is a further resistor in series with the loop (the base states the resistance of the resistor at the start of the "
           "run); the pair-0 D dims an indicator lamp that burns too brightly; the K on the breakdown voltage of the dielectric was dropped because no single law "
@@ -211,13 +211,13 @@ S435 = _spec(
                            "stack, to check the voltmeter at the next step, changes only that check.",
     scene_refs=("stack of cells",), target_terms=("heater", "battery", "source", "sinusoidal", "emf"),
     pairs=(
-        _pair0("Before the heater is switched on", "a further cell is put in series with the battery to add", "a further cell is put in series with the stack of cells to add",
+        _pair0("before the heater is switched on", "a further cell has been put in series with the battery to add", "a further cell has been put in series with the stack of cells to add",
                "emf", "A further cell in series with the stack of cells changes only the check of the voltmeter; the heater, the battery and the sinusoidal source keep "
                "their values.", ("no internal resistance", "pure resistance"), "The R sentence refers to the battery and to the heater before the context introduces them."),
-        _pair1("Before the heater is switched on", "a further cell", "put in series with the battery to add", "emf", ("no internal resistance", "pure resistance"),
-               "The further cell had been in series with the battery in an earlier run, which is over; the emf stated for the start of this run is not changed by it."),
+        _pair1("before the heater is switched on", "the battery", "put in series with a further cell, to add", "emf", ("no internal resistance", "pure resistance"),
+               "The further cell had been in series with the battery on an earlier day, for one run, which is over; the emf stated when today's session begins is not changed by it."),
     ),
-    notes="M500 phase 4 b04 (repaired before its panel): R is a further cell in series with the battery (the base states the emf of the battery at the start of the run); the pair-0 D "
+    notes="M500 phase 4 b04 (repaired before its panel): R is a further cell in series with the battery (the base states the emf of the battery when today's session begins); the pair-0 D "
           "adds a cell to the stack against which a voltmeter is being checked, in place of the model locomotive; C is the phase of the sinusoidal source "
           "at switching on (the mean of the cross term over whole cycles is zero); no K (see NO_K).")
 
@@ -231,15 +231,15 @@ S436 = _spec(
                            "resistor in series with the multiplier, to extend the range of the meter, changes only that meter.",
     scene_refs=("multiplier resistor",), target_terms=("filter", "capacitor", "junction", "output", "source"),
     pairs=(
-        _pair0("Before the output is read", "a further resistor is joined in series with the second resistor to add",
-               "a further resistor is joined in series with the multiplier resistor to add", "resistance",
+        _pair0("before the output is read", "a further resistor has been joined in series with the second resistor to add",
+               "a further resistor has been joined in series with the multiplier resistor to add", "resistance",
                "A further resistor in series with the multiplier resistor changes only the range of the moving-coil meter; the filter and its source keep their values.",
                ("nothing is connected to the output", "steady alternating state"), "The R sentence refers to the second resistor and to the output before the context introduces them."),
-        _pair1("Before the output is read", "a further resistor", "joined in series with the second resistor to add", "resistance",
+        _pair1("before the output is read", "the second resistor", "joined in series with a further resistor, to add", "resistance",
                ("nothing is connected to the output", "steady alternating state"),
-               "The further resistor had been in series with the second resistor in an earlier run, which is over; the resistance stated for the start of this run is not changed by it."),
+               "The further resistor had been in series with the second resistor on an earlier day, for one run, which is over; the resistance stated when today's session begins is not changed by it."),
     ),
-    notes="M500 phase 4 b04 (repaired before its panel): R is a further resistor in series with the second resistor of the ladder (the base states its resistance at the start of the run); "
+    notes="M500 phase 4 b04 (repaired before its panel): R is a further resistor in series with the second resistor of the ladder (the base states its resistance when today's session begins); "
           "the pair-0 D extends the range of a moving-coil meter whose needle is off the scale; "
           "no C and no K (see NO_C, NO_K).")
 
@@ -253,14 +253,14 @@ S437 = _spec(
                            "changes only the radio.",
     scene_refs=("radio",), target_terms=("woofer", "inductor", "amplifier", "crossover", "capacitor"),
     pairs=(
-        _pair0("Before the power is found", "a further capacitor is joined across the woofer to add", "a further electrolytic is wired across the radio's supply rail to add", "capacitance",
+        _pair0("before the power is found", "a further capacitor has been joined across the woofer to add", "a further electrolytic has been wired across the radio's supply rail to add", "capacitance",
                "A further electrolytic across the supply rail of the radio changes only the hum of the radio; the amplifier, the inductor, the capacitor and the woofer keep their values.",
                ("pure resistance", "ideal"), "The R sentence refers to the woofer and to the power before the context introduces them."),
-        _pair1("Before the power is found", "a further capacitor", "joined across the woofer to add", "capacitance", ("pure resistance", "ideal"),
-               "The further capacitor had been across the woofer in an earlier run, which is over; the capacitance stated for the start of this run is not changed by it."),
+        _pair1("before the power is found", "the capacitor across the woofer", "joined in parallel with a further capacitor, to add", "capacitance", ("pure resistance", "ideal"),
+               "The further capacitor had been across the woofer on an earlier day, for one run, which is over; the capacitance stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b04 (repaired before its panel): R is a further capacitor across the woofer (the base states the capacitance of the capacitor across the woofer at the "
-          "start of the run); the pair-0 D wires a further electrolytic across the supply rail of a humming bench radio, in place of the kitchen timer; no C and no K (see NO_C, NO_K).")
+          "session start); the pair-0 D wires a further electrolytic across the supply rail of a humming bench radio, in place of the kitchen timer; no C and no K (see NO_C, NO_K).")
 
 # --- S438 --------------------------------------------------------------------------------------------------------------------------
 
@@ -272,18 +272,18 @@ S438 = _spec(
                            "length of glass fibre, to reach the farm, changes only the fibre link.",
     scene_refs=("fibre link",), target_terms=("line", "cable", "load", "transformer", "loss", "wire"),
     pairs=(
-        Pair("p0", "Before the loss is found, an extra {value} {unit} {relation}.", "of the same cable is joined on in series with the line",
-             "of fibre is joined on to the fibre link to reach the farm", CO,
+        Pair("p0", "During the session, before the loss is found, an extra {value} {unit} {relation}.", "of the same cable has been joined on in series with the line",
+             "of fibre has been joined on to the fibre link to reach the farm", CO,
              "Joining a further length of fibre on to the fibre link changes only that link, which carries light and no current; the line keeps its length, the transformer its ratio and the load its power.",
              ("no flux leakage", "no reactance"), "length",
              before_context_reason="The R sentence refers to the line and to the loss before the context introduces them."),
-        Pair("p1", "{relation} an extra {value} {unit} of the same cable.", "Before the loss is found, the line has been lengthened by",
-             "For an earlier run only, the line had been lengthened by", EVENT,
-             "The line had been lengthened by the extra cable in an earlier run, which is over; the length stated for the start of this run is not changed by it.",
+        Pair("p1", "{relation} an extra {value} {unit} of the same cable.", "During the session, before the loss is found, the line has been lengthened by",
+             "On an earlier day, for one run, the line had been lengthened by", EVENT,
+             "The line had been lengthened by the extra cable on an earlier day, for one run, which is over; the length stated when today's session begins is not changed by it.",
              ("no flux leakage", "no reactance"), "length"),
     ),
     notes="M500 phase 4 b04 (repaired before its panel): R is a further length of the same cable joined on in series with the line (the base states the length of the line at the "
-          "start of the run); the pair-0 D extends a glass-fibre link along the road to reach a farm, in place of the levelling traverse; no C and no K (see NO_C, NO_K).")
+          "session start); the pair-0 D extends a glass-fibre link along the road to reach a farm, in place of the levelling traverse; no C and no K (see NO_C, NO_K).")
 
 # --- S439 --------------------------------------------------------------------------------------------------------------------------
 
@@ -305,13 +305,13 @@ S439 = _spec(
                            "calibrate at a higher reading, changes only the calibration.",
     scene_refs=("decade resistance box",), target_terms=("transformer", "divider", "Zener", "output", "winding", "supply"),
     pairs=(
-        _pair0("Before the output is read", "a further resistor is joined in series with the first resistor to add", "the dial of the decade resistance box is switched up to add", "resistance",
+        _pair0("before the output is read", "a further resistor has been joined in series with the first resistor to add", "the dial of the decade resistance box has been switched up to add", "resistance",
                "Switching up the dial of the decade resistance box changes only the calibration of the ohmmeter; the transformer, the supply and the divider keep their values.",
                ("no flux leakage", "pure resistances"), "The R sentence refers to the first resistor and to the output before the context introduces them."),
-        _pair1("Before the output is read", "a further resistor", "joined in series with the first resistor to add", "resistance", ("no flux leakage", "pure resistances"),
-               "The further resistor had been in series with the first resistor in an earlier run, which is over; the resistance stated for the start of this run is not changed by it."),
+        _pair1("before the output is read", "the first resistor", "joined in series with a further resistor, to add", "resistance", ("no flux leakage", "pure resistances"),
+               "The further resistor had been in series with the first resistor on an earlier day, for one run, which is over; the resistance stated when today's session begins is not changed by it."),
     ),
-    notes="M500 phase 4 b04 (repaired before its panel): R is a further resistor in series with the first resistor of the divider (the base states its resistance at the start of the run); K is "
+    notes="M500 phase 4 b04 (repaired before its panel): R is a further resistor in series with the first resistor of the divider (the base states its resistance when today's session begins); K is "
           "the breakdown voltage of the Zener pair (the peak output stays below it; the foil is the largest voltage when the output is held at that voltage); no C (see NO_C).")
 
 # --- S440 --------------------------------------------------------------------------------------------------------------------------
@@ -324,11 +324,11 @@ S440 = _spec(
                            "further electrolytic wired across the smoothing reservoir, to reduce the ripple that shows on its oscilloscope, changes only that power supply.",
     scene_refs=("smoothing reservoir",), target_terms=("motor", "bank", "supply current", "mains"),
     pairs=(
-        _pair0("Before the current is read", "a further capacitor is wired in parallel with the bank to add", "a further electrolytic is wired across the smoothing reservoir to add",
+        _pair0("before the current is read", "a further capacitor has been wired in parallel with the bank to add", "a further electrolytic has been wired across the smoothing reservoir to add",
                "capacitance", "A further electrolytic across the smoothing reservoir changes only the ripple of the bench power supply; the motor, the bank and the supply keep "
                "their values.", ("no resistance", "ideal"), "The R sentence refers to the bank and to the current before the context introduces them."),
-        _pair1("Before the current is read", "a further capacitor", "wired in parallel with the bank to add", "capacitance", ("no resistance", "ideal"),
-               "The further capacitor had been across the supply with the bank in an earlier run, which is over; the capacitance stated for the start of this run is not changed by it."),
+        _pair1("before the current is read", "the bank", "wired in parallel with a further capacitor, to add", "capacitance", ("no resistance", "ideal"),
+               "The further capacitor had been across the supply with the bank on an earlier day, for one run, which is over; the capacitance stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b04 (repaired before its panel): R is a further capacitor in parallel with the bank (the base states the total capacitance of the bank at the start of the "
           "run); the pair-0 D wires a further electrolytic across the smoothing reservoir of a bench power supply to cut the ripple shown on its oscilloscope; no C and no K (see NO_C, NO_K).")

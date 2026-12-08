@@ -408,21 +408,21 @@ def test_the_panel_wording_rules(sid):
     p0, p1 = spec.pairs
     # rules 1 and 5: the pair-1 R sentence ties the event to the asked moment (before it, present tense); the D sentence is anchored in
     # an earlier experiment and is in the past tense
-    assert p1.r_attach.startswith("Before "), p1.r_attach
+    assert p1.r_attach.startswith("During the session, before "), p1.r_attach
     assert re.search(r"\bhas (been|added|grown)\b", p1.r_attach) and not re.search(r"\b(was|were|had|also)\b", p1.r_attach)
-    assert p1.d_attach.startswith("For an earlier run only, ") and re.search(r"\bhad (been|added|grown)\b", p1.d_attach)
+    assert p1.d_attach.startswith("On an earlier day, for one run, ") and re.search(r"\bhad (been|added|grown)\b", p1.d_attach)
     assert not re.search(r"\bafter\b|\bwas set\b|\bhad been set\b|\bset to\b", r2.pair_sentence(p1, "R", spec.values[0], spec.unit))
     # rule 2: no R sentence contradicts a stated condition or value
     for pair in spec.pairs:
         text = r2.pair_sentence(pair, "R", spec.values[0], spec.unit)
         assert not re.search(r"\bset\b|\bheld at\b|\bfixed at\b|\binstead\b|\bnow\b", text), text
     # rule 3: the action on the co-present object is an ordinary one for that kind of object
-    ordinary = {"S431": "a further standard capacitor is clipped across the standard capacitor to add", "S432": "the search coil is wound to add",
-                "S433": "a further resistor is joined in series with the trimming resistor to add",
-                "S434": "a further resistor is joined in series with the indicator lamp to add", "S435": "a further cell is put in series with the stack of cells to add",
-                "S436": "a further resistor is joined in series with the multiplier resistor to add", "S437": "a further electrolytic is wired across the radio's supply rail to add",
-                "S438": "of fibre is joined on to the fibre link to reach the farm", "S439": "the dial of the decade resistance box is switched up to add",
-                "S440": "a further electrolytic is wired across the smoothing reservoir to add"}
+    ordinary = {"S431": "a further standard capacitor has been clipped across the standard capacitor to add", "S432": "to raise its reading, more wire has been wound on the search coil to add",
+                "S433": "a further resistor has been joined in series with the trimming resistor to add",
+                "S434": "a further resistor has been joined in series with the indicator lamp to add", "S435": "a further cell has been put in series with the stack of cells to add",
+                "S436": "a further resistor has been joined in series with the multiplier resistor to add", "S437": "a further electrolytic has been wired across the radio's supply rail to add",
+                "S438": "of fibre has been joined on to the fibre link to reach the farm", "S439": "the dial of the decade resistance box has been switched up to add",
+                "S440": "a further electrolytic has been wired across the smoothing reservoir to add"}
     assert p0.d_attach == ordinary[sid]
     assert not re.search(r"\b\d+(\.\d+)?\s*(cm|mm|degrees|°)\b", spec.scene_clause)
     # rule 4: the co-present object is never 'a second ...' or 'identical'
@@ -586,9 +586,9 @@ def test_rule_7_pair_1_d_opens_with_for_an_earlier_experiment_only_and_r_has_no_
     n_sentence = r2.pair_sentence(p1, "D", None, spec.unit)
     r_sentence = r2.pair_sentence(p1, "R", spec.values[0], spec.unit)
     for text in (d_sentence, n_sentence):
-        assert text.startswith("For an earlier run only, ") and text.lower().count("only") == 1, text
+        assert text.startswith("On an earlier day, for one run, ") and "only" not in text.lower(), text
         assert "also" not in text.lower()
-    assert "only" not in r_sentence.lower() and "also" not in r_sentence.lower() and r_sentence.startswith("Before ")
+    assert "only" not in r_sentence.lower() and "also" not in r_sentence.lower() and r_sentence.startswith("During the session, before ")
     assert " has " in r_sentence and " had " in d_sentence  # the perfect tense of R against the past perfect of D
 
 
@@ -635,13 +635,13 @@ def test_no_meta_wording_in_the_base_text(sid):
 
 @pytest.mark.parametrize("sid", SIDS)
 def test_no_base_value_is_stated_as_made_or_before_any_change(sid):
-    # lesson AA: every base value is stated as it is at the start of the present run, never "as made, before any ..."
+    # lesson AA: every base value is stated as it is when today's session begins, never "as made, before any ..."
     text = lf.STRUCTURES[sid].render.context.lower()
     assert not re.search(r"\bas (made|wound|built|fitted|first wound|laid)\b|\bbefore (any|anything)\b", text), text
-    assert "start of the run" in text, text
+    assert "when today's session begins" in text, text
     spec = SPECS[sid]
     assert not re.search(r"before any|as made|as wound|as fitted|as laid", " ".join(p.d_rationale for p in spec.pairs).lower())
-    assert spec.pairs[1].d_attach.startswith("For an earlier run only, ")
+    assert spec.pairs[1].d_attach.startswith("On an earlier day, for one run, ")
     for node in lf.STRUCTURES[sid].inputs:
         assert not re.search(r"as (made|fitted|laid|first wound)|before any", node.description.lower()), node.description
 
