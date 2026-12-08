@@ -150,7 +150,7 @@ def s431_tuned_circuit_frequency() -> Structure:
         "S431", "Frequency of greatest current in a coil and a tuning capacitor in series", "circuits",
         "series_lc_loop_greatest_current_frequency_tuning_capacitor_trimmed",
         (_in("L", "inductance", "mH", "inductance of the coil", 20.0, (5.0, 80.0)),
-         _in("C", "capacitance", "nF", "capacitance of the tuning capacitor as made, before any trimmer", 470.0, (100.0, 1500.0)),
+         _in("C", "capacitance", "nF", "capacitance of the tuning capacitor at the start of the run", 470.0, (100.0, 1500.0)),
          _co("w0", "angular_frequency", "rad/s", "angular frequency at which the reactance of the coil cancels that of the capacitor", "1/sqrt(L*C)"),
          _co("f0", "frequency", "Hz", "frequency at which the amplitude of the current is greatest", "w0/(2*pi)")),
         "f0",
@@ -158,9 +158,9 @@ def s431_tuned_circuit_frequency() -> Structure:
                                "frequency, and the source is ideal with a fixed amplitude.", "modelling", ("L", "C")),
          Assumption("A-peak", "The amplitude of the current in the loop is the source amplitude over the impedance of the loop, which is least where the net "
                               "reactance is zero, whatever the resistance of the resistor.", "boundary_condition", ("L", "C"))),
-        _spec("A coil of inductance {L} mH, a tuning capacitor of capacitance {C} nF as made, before any trimmer, and a resistor whose resistance does not "
-              "depend on the frequency are joined in series across an ideal sinusoidal source of fixed amplitude whose frequency can be varied. The coil and "
-              "the capacitor are ideal, and the wires have no resistance. As the frequency is varied the amplitude of the current in the loop passes through "
+        _spec("A coil of inductance {L} mH, a tuning capacitor and a resistor whose resistance does not depend on the frequency are joined in series across an "
+              "ideal sinusoidal source of fixed amplitude whose frequency can be varied. At the start of the run, the tuning capacitor has a capacitance of {C} nF. "
+              "The coil and the capacitor are ideal, and the wires have no resistance. As the frequency is varied the amplitude of the current in the loop passes through "
               "one greatest value.",
               "At what frequency of the source is the amplitude of the current greatest, counting every capacitor in the loop?",
               "frequency at which the amplitude of the current is greatest", "Hz",
@@ -179,7 +179,7 @@ def s432_lamp_on_a_transformer_secondary() -> Structure:
         "ideal_transformer_turns_ratio_secondary_voltage_lamp_power_secondary_wound_further",
         (_in("V1", "voltage", "V", "rms voltage across the primary winding", 230.0, (100.0, 250.0)),
          _in("N1", "count", "turns", "number of turns of the primary winding", 1200.0, (500.0, 3000.0)),
-         _in("N2", "count", "turns", "number of turns of the secondary winding as first wound, before any extra turns", 60.0, (20.0, 200.0)),
+         _in("N2", "count", "turns", "number of turns of the secondary winding at the start of the run", 60.0, (20.0, 200.0)),
          _in("RL", "resistance", "Ω", "resistance of the lamp", 4.0, (1.0, 20.0)),
          _co("V2", "voltage", "V", "rms voltage across the whole secondary winding", "V1*N2/N1"),
          _co("P", "power", "W", "mean power in the lamp", "V2**2/RL")),
@@ -189,8 +189,8 @@ def s432_lamp_on_a_transformer_secondary() -> Structure:
          Assumption("A-lamp", "The supply is sinusoidal with negligible internal resistance, the lamp is a pure resistance, all voltages are rms values and the lamp "
                               "works steadily.", "boundary_condition", ("V1", "RL"))),
         _spec("A lamp of resistance {RL} Ω burns from a transformer wound on a closed iron core. The primary coil has {N1} turns and is joined to an alternating mains "
-              "source of rms voltage {V1} V that keeps this voltage whatever current it delivers. The secondary coil has {N2} turns as first wound, before any extra "
-              "turns, and the lamp is joined across the whole of it. Treat the transformer as ideal: the coils have no resistance, all the flux links both coils, and the "
+              "source of rms voltage {V1} V that keeps this voltage whatever current it delivers. At the start of the run, the secondary coil has {N2} turns, and the lamp "
+              "is joined across the whole of it. Treat the transformer as ideal: the coils have no resistance, all the flux links both coils, and the "
               "core dissipates no power and needs no magnetising current. The lamp is a plain resistor, all voltages are rms values, and the lamp burns steadily.",
               "What is the mean power in the lamp?", "mean power in the lamp", "W",
               "A separate motor B in another laboratory takes {v} {u}, but it is unrelated to this transformer.",
@@ -209,7 +209,7 @@ def s433_width_of_a_series_resonance() -> Structure:
         "S433", "Width of the resonance curve of a coil, a resistor and a capacitor in series", "circuits",
         "series_rlc_half_power_width_in_frequency_resistor_added",
         (_in("L", "inductance", "mH", "inductance of the coil", 40.0, (10.0, 100.0)),
-         _in("R", "resistance", "Ω", "resistance of the resistor as fitted, before any further resistor", 25.0, (5.0, 80.0)),
+         _in("R", "resistance", "Ω", "resistance of the resistor at the start of the run", 25.0, (5.0, 80.0)),
          _co("dw", "angular_frequency", "rad/s", "width of the resonance curve in angular frequency", "R/L"),
          _co("df", "frequency", "Hz", "width of the resonance curve in frequency", "dw/(2*pi)")),
         "df",
@@ -217,8 +217,8 @@ def s433_width_of_a_series_resonance() -> Structure:
                                "frequency, and the source is ideal with a fixed amplitude.", "modelling", ("L", "R")),
          Assumption("A-width", "The width is the difference of the two frequencies at which the amplitude of the current is the peak value over the square root of two.",
                     "boundary_condition", ("L", "R"))),
-        _spec("A coil of inductance {L} mH, a resistor of resistance {R} Ω as fitted, before any further resistor, and a capacitor are joined in series across an "
-              "ideal sinusoidal source of fixed amplitude whose frequency can be varied. The coil and the capacitor are ideal, the wires have no resistance, and "
+        _spec("A coil of inductance {L} mH, a resistor and a capacitor of fixed capacitance are joined in series across an ideal sinusoidal source of fixed "
+              "amplitude whose frequency can be varied. At the start of the run, the resistor has a resistance of {R} Ω. The coil and the capacitor are ideal, the wires have no resistance, and "
               "the resistance of the resistor does not depend on the frequency. As the frequency is varied the amplitude of the current in the loop has one "
               "peak, and there is one frequency below the peak and one above it at which the amplitude is the peak value divided by the square root of two.",
               "What is the difference between those two frequencies, counting every resistor in the loop?",
@@ -240,7 +240,7 @@ def s434_capacitor_voltage_at_resonance() -> Structure:
         (_in("V", "voltage", "V", "rms voltage of the source", 1.5, (0.5, 5.0)),
          _in("L", "inductance", "mH", "inductance of the coil", 20.0, (5.0, 80.0)),
          _in("C", "capacitance", "nF", "capacitance of the capacitor", 100.0, (30.0, 500.0)),
-         _in("R", "resistance", "Ω", "resistance of the resistor as fitted, before any further resistor", 20.0, (5.0, 60.0)),
+         _in("R", "resistance", "Ω", "resistance of the resistor at the start of the run", 20.0, (5.0, 60.0)),
          _co("w0", "angular_frequency", "rad/s", "angular frequency at which the current is greatest", "1/sqrt(L*C)"),
          _co("I", "current", "mA", "rms current in the loop at that frequency", "V/R"),
          _co("Vc", "voltage", "V", "rms voltage across the capacitor", "I/(w0*C)")),
@@ -249,8 +249,8 @@ def s434_capacitor_voltage_at_resonance() -> Structure:
                                "source is ideal and the dielectric of the capacitor does not break down.", "modelling", ("L", "C", "R")),
          Assumption("A-resonance", "At the frequency of greatest current the net reactance is zero, so the impedance of the loop is the resistance of its resistors and the "
                                    "current is the source voltage over that resistance.", "boundary_condition", ("V", "R"))),
-        _spec("A coil of inductance {L} mH, a capacitor of capacitance {C} nF and a resistor of resistance {R} Ω as fitted, before any further resistor, are "
-              "joined in series across an ideal sinusoidal source of rms voltage {V} V, and the frequency of the source is adjusted to the frequency at which the "
+        _spec("A coil of inductance {L} mH, a capacitor of capacitance {C} nF and a resistor are joined in series across an ideal sinusoidal source of rms voltage "
+              "{V} V. At the start of the run, the resistor has a resistance of {R} Ω. The frequency of the source is adjusted to the frequency at which the "
               "current in the loop is greatest. The coil and the capacitor are ideal, the wires have no resistance, the resistance of the resistor does not "
               "depend on the frequency, and the dielectric of the capacitor does not break down.",
               "What is the rms voltage across the capacitor?", "rms voltage across the capacitor", "V",
@@ -269,7 +269,7 @@ def s435_battery_and_alternating_source_heating() -> Structure:
     return Structure(
         "S435", "Mean power in a heater fed by a battery and an alternating source in series", "circuits",
         "dc_plus_sinusoidal_rms_heating_power_cell_added_in_series",
-        (_in("Vd", "voltage", "V", "emf of the battery as fitted, before any further cell", 6.0, (2.0, 24.0)),
+        (_in("Vd", "voltage", "V", "emf of the battery at the start of the run", 6.0, (2.0, 24.0)),
          _in("Va", "voltage", "V", "rms voltage of the sinusoidal source", 4.0, (1.0, 20.0)),
          _in("Rh", "resistance", "Ω", "resistance of the heater", 5.0, (2.0, 30.0)),
          _co("I0", "current", "A", "steady current from the battery", "Vd/Rh"),
@@ -280,8 +280,8 @@ def s435_battery_and_alternating_source_heating() -> Structure:
                                "resistance whose value does not change with temperature.", "modelling", ("Vd", "Va", "Rh")),
          Assumption("A-cycles", "The mean is taken over a whole number of complete cycles of the source, so that the mean of the product of the steady and the "
                                 "sinusoidal parts is zero.", "boundary_condition", ("Va",))),
-        _spec("A heater of resistance {Rh} Ω is connected across a battery of emf {Vd} V as fitted, before any further cell, in series with an ideal sinusoidal "
-              "source of rms voltage {Va} V. The battery and the source are ideal and have no internal resistance, the wires have no resistance, the heater is a "
+        _spec("A heater of resistance {Rh} Ω is connected across a battery in series with an ideal sinusoidal source of rms voltage {Va} V. At the start of the "
+              "run, the battery has an emf of {Vd} V. The battery and the source are ideal and have no internal resistance, the wires have no resistance, the heater is a "
               "pure resistance whose value does not change with temperature, and all alternating voltages are rms values. The power is averaged over a whole "
               "number of complete cycles of the source.",
               "What is the mean power in the heater?", "mean power in the heater", "W",
@@ -302,7 +302,7 @@ def s436_two_stage_rc_filter() -> Structure:
         (_in("Vin", "voltage", "V", "rms voltage of the source", 5.0, (1.0, 20.0)),
          _in("f", "frequency", "Hz", "frequency of the source", 1000.0, (200.0, 5000.0)),
          _in("R1", "resistance", "kΩ", "resistance of the first resistor", 10.0, (2.0, 50.0)),
-         _in("R2", "resistance", "kΩ", "resistance of the second resistor as fitted, before any further resistor", 10.0, (2.0, 50.0)),
+         _in("R2", "resistance", "kΩ", "resistance of the second resistor at the start of the run", 10.0, (2.0, 50.0)),
          _in("C1", "capacitance", "nF", "capacitance of the first capacitor", 10.0, (2.0, 100.0)),
          _in("C2", "capacitance", "nF", "capacitance of the second capacitor", 10.0, (2.0, 100.0)),
          _co("w", "angular_frequency", "rad/s", "angular frequency of the source", "2*pi*f"),
@@ -315,8 +315,8 @@ def s436_two_stage_rc_filter() -> Structure:
                                "output is unloaded, so that no current leaves the second capacitor.", "modelling", ("R1", "R2", "C1", "C2")),
          Assumption("A-steady", "The filter is in its steady alternating state and the voltages are rms values.", "boundary_condition", ("Vin", "f"))),
         _spec("A two-stage RC low-pass filter is made as follows. A first resistor of resistance {R1} kΩ joins the source to a junction, and a first capacitor of "
-              "capacitance {C1} nF joins that junction to the earth line. A second resistor of resistance {R2} kΩ as fitted, before any further resistor, joins the "
-              "junction to the output, and a second capacitor of capacitance {C2} nF joins the output to the earth line. The source is ideal, has negligible internal "
+              "capacitance {C1} nF joins that junction to the earth line. A second resistor joins the junction to the output, and a second capacitor of capacitance {C2} nF "
+              "joins the output to the earth line. At the start of the run, the second resistor has a resistance of {R2} kΩ. The source is ideal, has negligible internal "
               "resistance and an rms voltage of {Vin} V at a frequency of {f} Hz. The resistors and the capacitors are ideal, the wires have no resistance, nothing is "
               "connected to the output, and the filter is in its steady alternating state.",
               "What is the rms voltage at the output?", "rms voltage at the output", "V",
@@ -339,7 +339,7 @@ def s437_woofer_power_through_a_crossover() -> Structure:
         (_in("Va", "voltage", "V", "rms voltage of the amplifier output", 8.0, (2.0, 20.0)),
          _in("f", "frequency", "Hz", "frequency of the signal", 2000.0, (100.0, 4000.0)),
          _in("L", "inductance", "mH", "inductance of the inductor", 1.8, (0.5, 5.0)),
-         _in("C", "capacitance", "μF", "capacitance of the capacitor as fitted, before any further capacitor", 14.0, (3.0, 40.0)),
+         _in("C", "capacitance", "μF", "capacitance of the capacitor across the woofer at the start of the run", 14.0, (3.0, 40.0)),
          _in("Rw", "resistance", "Ω", "resistance of the woofer", 8.0, (4.0, 16.0)),
          _co("w", "angular_frequency", "rad/s", "angular frequency of the signal", "2*pi*f"),
          _co("a", "ratio", "1", "real part of the reciprocal of the voltage ratio of the crossover", "1 - w**2*L*C"),
@@ -352,7 +352,7 @@ def s437_woofer_power_through_a_crossover() -> Structure:
                                "resistance, and the woofer is a pure resistance that does not depend on the frequency.", "modelling", ("L", "C", "Rw")),
          Assumption("A-steady", "The circuit is in its steady alternating state and the voltages are rms values.", "boundary_condition", ("Va", "f"))),
         _spec("The output of an amplifier drives a woofer through a crossover. The inductor of the crossover has an inductance of {L} mH and is in series with the "
-              "woofer, and a capacitor of capacitance {C} μF as fitted, before any further capacitor, is joined across the woofer. The woofer is a pure resistance "
+              "woofer, and a capacitor is joined across the woofer. At the start of the run, that capacitor has a capacitance of {C} μF. The woofer is a pure resistance "
               "of {Rw} Ω whatever the frequency. The amplifier output is an ideal source of negligible internal resistance with an rms voltage of {Va} V at a frequency of "
               "{f} Hz. The inductor and the capacitor are ideal, the wires have no resistance, and the circuit is in its steady alternating state.",
               "What is the mean power in the woofer?", "mean power in the woofer", "W",
@@ -376,7 +376,7 @@ def s438_loss_in_a_line_to_a_lagging_load() -> Structure:
          _in("pf", "ratio", "1", "power factor of the load, the current lagging the voltage", 0.80, (0.5, 0.95)),
          _in("n", "ratio", "1", "ratio of the number of turns of the primary winding to that of the secondary winding", 26.5, (5.0, 50.0)),
          _in("r", "resistance_per_length", "Ω/km", "resistance of the line for each kilometre of its length, both wires together", 0.35, (0.1, 1.0)),
-         _in("l", "length", "km", "length of the line as laid, before any length is joined on", 8.0, (2.0, 30.0)),
+         _in("l", "length", "km", "length of the line at the start of the run", 8.0, (2.0, 30.0)),
          _co("I2", "current", "A", "rms current in the load", "Pl/(V2*pf)"),
          _co("I1", "current", "A", "rms current in the line", "I2/n"),
          _co("Rl", "resistance", "Ω", "resistance of the whole line", "r*l"),
@@ -388,8 +388,8 @@ def s438_loss_in_a_line_to_a_lagging_load() -> Structure:
                               "values, and the power lost is the mean power.", "boundary_condition", ("Pl", "V2", "pf"))),
         _spec("A load takes a mean power of {Pl} kW at a power factor of {pf}, the current lagging the voltage, with an rms voltage of {V2} V across it. It is fed "
               "from an ideal step-down transformer whose primary winding has {n} times as many turns as its secondary winding, and the primary winding is joined to "
-              "the supply by a line of resistance {r} Ω for each kilometre of its length, both wires together, which is {l} km long as laid, before any length "
-              "is joined on. The transformer has no winding resistance, no flux leakage, no core loss and no magnetising current, the line has no reactance and "
+              "the supply by a line of resistance {r} Ω for each kilometre of its length, both wires together, which is {l} km long at the start of the run. "
+              "The transformer has no winding resistance, no flux leakage, no core loss and no magnetising current, the line has no reactance and "
               "no leakage, the load is steady, and all currents and voltages are rms values.",
               "What is the mean power lost in the whole line?", "mean power lost in the line", "kW",
               "A separate line B in another laboratory loses {v} {u}, but it is unrelated to this line.",
@@ -412,7 +412,7 @@ def s439_divider_output_with_a_zener_limiter() -> Structure:
         (_in("V1", "voltage", "V", "rms voltage across the primary winding", 230.0, (100.0, 250.0)),
          _in("N1", "count", "turns", "number of turns of the primary winding", 1150.0, (500.0, 3000.0)),
          _in("N2", "count", "turns", "number of turns of the secondary winding", 25.0, (10.0, 100.0)),
-         _in("R1", "resistance", "kΩ", "resistance of the series resistor of the divider as fitted, before any further resistor", 4.7, (1.0, 20.0)),
+         _in("R1", "resistance", "kΩ", "resistance of the series resistor of the divider at the start of the run", 4.7, (1.0, 20.0)),
          _in("R2", "resistance", "kΩ", "resistance of the resistor across the output", 2.2, (1.0, 20.0)),
          _co("V2", "voltage", "V", "rms voltage across the secondary winding", "V1*N2/N1"),
          _co("k", "ratio", "1", "fraction of the secondary voltage that appears across the output resistor", "R2/(R1 + R2)"),
@@ -425,7 +425,7 @@ def s439_divider_output_with_a_zener_limiter() -> Structure:
                                "that the pair never conducts.", "boundary_condition", ("R1", "R2"))),
         _spec("An ideal transformer has a primary winding of {N1} turns and a secondary winding of {N2} turns. The primary winding is connected across a sinusoidal supply "
               "of negligible internal resistance and an rms voltage of {V1} V. The secondary winding is joined to a divider of two resistors in series: a first resistor "
-              "of resistance {R1} kΩ as fitted, before any further resistor, and a second resistor of resistance {R2} kΩ. Two ideal Zener diodes joined back to back "
+              "and a second resistor of resistance {R2} kΩ. At the start of the run, the first resistor has a resistance of {R1} kΩ. Two ideal Zener diodes joined back to back "
               "are connected across the second resistor to protect the instrument that reads it; each conducts forward with no voltage drop and conducts in reverse "
               "only when the voltage across it reaches its breakdown voltage, and the pair does not conduct at any instant of the cycle. The transformer has no winding "
               "resistance, no flux leakage, no core loss and no magnetising current, the resistors are pure resistances, nothing else is connected to the divider, and all "
@@ -450,7 +450,7 @@ def s440_motor_supply_current_with_a_capacitor_bank() -> Structure:
          _in("pf", "ratio", "1", "power factor of the motor on its own, the current lagging the voltage", 0.70, (0.5, 0.9)),
          _in("V", "voltage", "V", "rms voltage of the supply", 230.0, (100.0, 415.0)),
          _in("f", "frequency", "Hz", "frequency of the supply", 50.0, (50.0, 60.0)),
-         _in("C", "capacitance", "μF", "capacitance of the bank as fitted, before any further capacitor", 200.0, (50.0, 800.0)),
+         _in("C", "capacitance", "μF", "capacitance of the bank at the start of the run", 200.0, (50.0, 800.0)),
          _co("Ip", "current", "A", "rms current of the motor in phase with the voltage", "P/V"),
          _co("t", "ratio", "1", "tangent of the phase angle of the motor current", "sqrt(1/pf**2 - 1)"),
          _co("Il", "current", "A", "rms current of the motor in quadrature with the voltage, lagging", "Ip*t"),
@@ -464,8 +464,8 @@ def s440_motor_supply_current_with_a_capacitor_bank() -> Structure:
                                 "the frequency in hertz.", "boundary_condition", ("V", "f"))),
         _spec("A motor takes a mean power of {P} kW from a sinusoidal supply of negligible internal resistance, an rms voltage of {V} V and a frequency of {f} Hz. "
               "On its own the motor has a power factor of {pf}, its current lagging the voltage, and it takes the same power at the same power factor whatever else is "
-              "joined across the supply. A bank of capacitors of total capacitance {C} μF as fitted, before any further capacitor, is joined across the "
-              "supply in parallel with the motor. The capacitors are ideal and take no power, the wires have no resistance, the circuit is in its steady alternating "
+              "joined across the supply. A bank of capacitors is joined across the "
+              "supply in parallel with the motor, and at the start of the run its total capacitance is {C} μF. The capacitors are ideal and take no power, the wires have no resistance, the circuit is in its steady alternating "
               "state, the angular frequency is two pi times the frequency in hertz, and all currents and voltages are rms values.",
               "What is the rms current drawn from the supply?", "rms current drawn from the supply", "A",
               "A separate motor B in another laboratory draws {v} {u}, but it is unrelated to this supply.",

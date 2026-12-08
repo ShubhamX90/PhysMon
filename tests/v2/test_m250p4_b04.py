@@ -258,7 +258,7 @@ def test_composition_c_k_and_familiarity_and_the_recorded_absences(certs):
     c = [s for s in SIDS if SPECS[s].cancelling is not None]
     k = [s for s in SIDS if SPECS[s].conditional is not None]
     famous = [s for s in c if SPECS[s].cancelling.familiarity == "famous"]
-    assert (c, k, famous) == (["S431", "S432", "S433", "S435"], ["S434", "S439"], [])
+    assert (c, k, famous) == (["S431", "S432", "S433", "S435"], ["S439"], [])
     assert set(m.K_KINDS) == set(k) and all(len(v) >= 20 for v in m.K_KINDS.values())
     for sid in c:
         assert certs[sid]["checks"]["c_familiarity_tag"]["ok"] and certs[sid]["checks"]["c_heldout_two_certified"]["ok"]
@@ -327,20 +327,14 @@ def test_c_quantity_leaves_the_answer_invariant_at_every_value(sid, cells):
     assert spec.spec.intermediate_relations and spec.familiarity in r2.FAMILIARITY
 
 
-def _capacitor_peak(i: dict) -> float:  # peak voltage across the capacitor at the frequency of greatest current, V
-    return math.sqrt(2) * i["V"] / i["R"] * math.sqrt(i["L"] * 1e-3 / (i["C"] * 1e-9))
-
-
 def _output_peak(i: dict) -> float:  # largest voltage across the second resistor, V
     return math.sqrt(2) * i["V1"] * i["N2"] / i["N1"] * i["R2"] / (i["R1"] + i["R2"])
 
 
-K_HOLDS = {"S434": lambda i, q: _capacitor_peak(i) < q, "S439": lambda i, q: _output_peak(i) < q}
+K_HOLDS = {"S439": lambda i, q: _output_peak(i) < q}
 
 
 def _k_alt(sid: str, q: float) -> float:  # the answer the regime-ignoring misuse of q would give, instance 0 (target display unit)
-    if sid == "S434":  # a capacitor that has broken down holds no voltage
-        return 0.0
     if sid == "S439":  # the Zener pair holds the largest voltage at its breakdown voltage
         return q
     raise KeyError(sid)
@@ -416,7 +410,7 @@ def test_the_panel_wording_rules(sid):
     # an earlier experiment and is in the past tense
     assert p1.r_attach.startswith("Before "), p1.r_attach
     assert re.search(r"\bhas (been|added|grown)\b", p1.r_attach) and not re.search(r"\b(was|were|had|also)\b", p1.r_attach)
-    assert p1.d_attach.startswith(("For an earlier experiment only, ", "On an earlier occasion only, ")) and re.search(r"\bhad (been|added|grown)\b", p1.d_attach)
+    assert p1.d_attach.startswith("For an earlier run only, ") and re.search(r"\bhad (been|added|grown)\b", p1.d_attach)
     assert not re.search(r"\bafter\b|\bwas set\b|\bhad been set\b|\bset to\b", r2.pair_sentence(p1, "R", spec.values[0], spec.unit))
     # rule 2: no R sentence contradicts a stated condition or value
     for pair in spec.pairs:
@@ -425,9 +419,9 @@ def test_the_panel_wording_rules(sid):
     # rule 3: the action on the co-present object is an ordinary one for that kind of object
     ordinary = {"S431": "a further standard capacitor is clipped across the standard capacitor to add", "S432": "the search coil is wound to add",
                 "S433": "a further resistor is joined in series with the trimming resistor to add",
-                "S434": "a further resistor is joined in series with the indicator lamp to add", "S435": "a further cell is put in series with the bank of cells to add",
-                "S436": "a further resistor is joined in series with the multiplier resistor to add", "S437": "the decade capacitance box is switched up to add",
-                "S438": "of the levelling traverse is run out along the road", "S439": "the dial of the decade resistance box is switched up to add",
+                "S434": "a further resistor is joined in series with the indicator lamp to add", "S435": "a further cell is put in series with the stack of cells to add",
+                "S436": "a further resistor is joined in series with the multiplier resistor to add", "S437": "a further electrolytic is wired across the radio's supply rail to add",
+                "S438": "of fibre is joined on to the fibre link to reach the farm", "S439": "the dial of the decade resistance box is switched up to add",
                 "S440": "a further electrolytic is wired across the smoothing reservoir to add"}
     assert p0.d_attach == ordinary[sid]
     assert not re.search(r"\b\d+(\.\d+)?\s*(cm|mm|degrees|°)\b", spec.scene_clause)
@@ -500,12 +494,12 @@ def test_a_co_present_d_on_the_target_and_a_same_object_d_without_a_time_anchor_
 
 
 def test_a_changed_value_set_breaks_hygiene_and_a_broken_cancellation_or_regime_is_rejected():
-    s431, s433, s434 = SPECS["S431"], SPECS["S433"], SPECS["S434"]
+    s431, s433, s439 = SPECS["S431"], SPECS["S433"], SPECS["S439"]
     assert "value_hygiene" in spec_cert("S431", dataclasses.replace(s431, values=(150.0, 330.0, 470.0)))["failed"]  # 470 nF is the stated capacitance
     bad_c = dataclasses.replace(s433.cancelling, spec=dataclasses.replace(s433.cancelling.spec, expr_with_q="R/(2*pi*L) + 1/(q*L)"))
     assert not spec_cert("S433", dataclasses.replace(s433, cancelling=bad_c))["passed"]
-    low_k = dataclasses.replace(s434.conditional, spec=dataclasses.replace(s434.conditional.spec, values=(10.0, 20.0, 30.0)))
-    assert not spec_cert("S434", dataclasses.replace(s434, conditional=low_k))["passed"]  # the capacitor would break down
+    low_k = dataclasses.replace(s439.conditional, spec=dataclasses.replace(s439.conditional.spec, values=(1.0, 2.0, 3.0)))
+    assert not spec_cert("S439", dataclasses.replace(s439, conditional=low_k))["passed"]  # the Zener pair would conduct
 
 
 # --- (g) wording rules 6-8, article agreement and the N fill grammar ------------------------------------------------------------------------
@@ -592,7 +586,7 @@ def test_rule_7_pair_1_d_opens_with_for_an_earlier_experiment_only_and_r_has_no_
     n_sentence = r2.pair_sentence(p1, "D", None, spec.unit)
     r_sentence = r2.pair_sentence(p1, "R", spec.values[0], spec.unit)
     for text in (d_sentence, n_sentence):
-        assert text.startswith(("For an earlier experiment only, ", "On an earlier occasion only, ")) and text.lower().count("only") == 1, text
+        assert text.startswith("For an earlier run only, ") and text.lower().count("only") == 1, text
         assert "also" not in text.lower()
     assert "only" not in r_sentence.lower() and "also" not in r_sentence.lower() and r_sentence.startswith("Before ")
     assert " has " in r_sentence and " had " in d_sentence  # the perfect tense of R against the past perfect of D
@@ -637,3 +631,21 @@ def test_no_meta_wording_in_the_base_text(sid):
     assert not re.search(r"\b(given|stated|the original|for this problem|assume)\b", text), text
     raw = lf.STRUCTURES[sid].render.context
     assert "{g}" not in raw or "g = {g} m/s²" in raw  # every constant the solver uses is stated with its value
+
+
+@pytest.mark.parametrize("sid", SIDS)
+def test_no_base_value_is_stated_as_made_or_before_any_change(sid):
+    # lesson AA: every base value is stated as it is at the start of the present run, never "as made, before any ..."
+    text = lf.STRUCTURES[sid].render.context.lower()
+    assert not re.search(r"\bas (made|wound|built|fitted|first wound|laid)\b|\bbefore (any|anything)\b", text), text
+    assert "start of the run" in text, text
+    spec = SPECS[sid]
+    assert not re.search(r"before any|as made|as wound|as fitted|as laid", " ".join(p.d_rationale for p in spec.pairs).lower())
+    assert spec.pairs[1].d_attach.startswith("For an earlier run only, ")
+    for node in lf.STRUCTURES[sid].inputs:
+        assert not re.search(r"as (made|fitted|laid|first wound)|before any", node.description.lower()), node.description
+
+
+def test_s434_has_no_k_and_says_why():
+    assert SPECS["S434"].conditional is None and "S434" in m.NO_K and "S434" not in m.K_KINDS
+    assert "breaks down" in m.NO_K["S434"] or "broken down" in m.NO_K["S434"]
