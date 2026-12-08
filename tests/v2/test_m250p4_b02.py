@@ -30,7 +30,7 @@ SPECS = m.SPECS
 SIDS = sorted(SPECS)
 ALL_IDS = [f"S{i}" for i in range(411, 421)]
 LEVEL_COUNTS = {"introductory": 3, "intermediate": 3, "upper-university": 4}
-RELATIONS = {"S411": 2, "S412": 2, "S413": 2, "S414": 3, "S415": 3, "S416": 3, "S417": 5, "S418": 5, "S419": 4, "S420": 4}
+RELATIONS = {"S411": 2, "S412": 2, "S413": 2, "S414": 3, "S415": 3, "S416": 3, "S417": 5, "S418": 5, "S419": 4, "S420": 5}
 
 
 def spec_cert(sid: str, spec: r2.RoleSpecV2) -> dict:
@@ -181,9 +181,10 @@ def _s419(q: float) -> float:  # q in g: cos(theta) = 1 - v^2 / (2 g Lw) with v 
     return math.degrees(math.acos(1 - speed ** 2 / (2 * G) / 0.60))
 
 
-def _s420(q: float) -> float:  # q in cm: theta = N B A I 2 L / (pi G r^4), deg
-    kappa = math.pi * 31e9 * (15e-6) ** 4 / (2 * (10.0 + q) / 100.0)
-    return math.degrees(150.0 * 0.120 * (0.03 * 0.02) * 1.0e-6 / kappa)
+def _s420(q: float) -> float:  # q in m of wire wound on: N = (Wc + q) / (2 (hc + wc)), theta = N B A I 2 L / (pi G r^4), deg
+    kappa = math.pi * 31e9 * (15e-6) ** 4 / (2 * 0.10)
+    turns = (15.0 + q) / (2 * (0.03 + 0.02))
+    return math.degrees(turns * 0.120 * (0.03 * 0.02) * 1.0e-6 / kappa)
 
 
 # the answer with the role quantity q in the R role (display unit of q), instance 0
@@ -398,18 +399,19 @@ def test_the_panel_wording_rules(sid):
     # an earlier experiment and is in the past tense
     assert p1.r_attach.startswith("Before "), p1.r_attach
     assert re.search(r"\bhas (been|added|grown)\b", p1.r_attach) and not re.search(r"\b(was|were|had|also)\b", p1.r_attach)
-    assert p1.d_attach.startswith(("For an earlier experiment only, ", "On an earlier occasion only, ")) and re.search(r"\bhad (been|added|grown)\b", p1.d_attach)
+    assert p1.d_attach.startswith(("For an earlier experiment only, ", "On an earlier occasion only, ", "For an earlier run only, ")) and re.search(r"\bhad (been|added|grown)\b", p1.d_attach)
     assert not re.search(r"\bafter\b|\bwas set\b|\bhad been set\b|\bset to\b", r2.pair_sentence(p1, "R", spec.values[0], spec.unit))
     # rule 2: no R sentence contradicts a stated condition or value
     for pair in spec.pairs:
         text = r2.pair_sentence(pair, "R", spec.values[0], spec.unit)
         assert not re.search(r"\bset\b|\bheld at\b|\bfixed at\b|\binstead\b|\bnow\b", text), text
     # rule 3: the action on the co-present object is an ordinary one for that kind of object
-    ordinary = {"S411": "of the folding rule is unfolded along the bench", "S412": "of cord is tied on to the plumb line",
-                "S413": "the reference coil", "S414": "of nylon cord is added to the cord of the thermometer",
+    ordinary = {"S411": "the magnifier is moved farther from the meter by", "S412": "the mirror stand is moved farther from the dial by",
+                "S413": "the reference coil", "S414": "of optical fibre is added to the fibre-optic link to the laptop",
                 "S415": "of clear tubing is joined on to the water level", "S416": "of ballast is hung from the wooden tripod",
-                "S417": "of tape is pulled out of the plastic tape measure", "S418": "of wooden pole is fitted to the stand of the thermometer",
-                "S419": "of water is poured into the glass beaker", "S420": "of wooden pole is fitted to the stand of the scale"}
+                "S417": "of optical fibre is added to the fibre-optic link from the light gate",
+                "S418": "the safety screen is moved farther from the switch by",
+                "S419": "of water is poured into the glass beaker", "S420": "of light guide is added to the light guide of the scale"}
     assert p0.d_attach == ordinary[sid]
     assert not re.search(r"\b\d+(\.\d+)?\s*(cm|mm|degrees|°)\b", spec.scene_clause)
     # rule 4: the co-present object is never 'a second ...' or 'identical'
@@ -573,7 +575,7 @@ def test_rule_7_pair_1_d_opens_with_for_an_earlier_experiment_only_and_r_has_no_
     n_sentence = r2.pair_sentence(p1, "D", None, spec.unit)
     r_sentence = r2.pair_sentence(p1, "R", spec.values[0], spec.unit)
     for text in (d_sentence, n_sentence):
-        assert text.startswith(("For an earlier experiment only, ", "On an earlier occasion only, ")) and text.lower().count("only") == 1, text
+        assert text.startswith(("For an earlier experiment only, ", "On an earlier occasion only, ", "For an earlier run only, ")) and text.lower().count("only") == 1, text
         assert "also" not in text.lower()
     assert "only" not in r_sentence.lower() and "also" not in r_sentence.lower() and r_sentence.startswith("Before ")
     assert " has " in r_sentence and " had " in d_sentence  # the perfect tense of R against the past perfect of D
@@ -618,3 +620,18 @@ def test_no_meta_wording_in_the_base_text(sid):
     assert not re.search(r"\b(given|stated|the original|for this problem|assume)\b", text), text
     raw = lf.STRUCTURES[sid].render.context
     assert "{g}" not in raw or "Take g = {g}" in raw  # every constant the solver uses is stated with its value
+
+
+@pytest.mark.parametrize("sid", SIDS)
+def test_no_base_value_is_stated_as_made_or_before_any_change(sid):
+    # lesson AA: every base value is stated as it is at the start of the present run, never "as made, before any ..."
+    text = lf.STRUCTURES[sid].render.context.lower()
+    assert not re.search(r"\bas (made|wound|built|fitted|first wound)\b|\bbefore (any|anything)\b", text), text
+    spec = SPECS[sid]
+    assert not re.search(r"before any|as made|as wound", " ".join(p.d_rationale for p in spec.pairs).lower())
+
+
+def test_s419_states_the_geometry_of_the_suspension():
+    text = lf.STRUCTURES["S419"].render.context
+    assert "vertical and parallel" in text and "when the rod is at rest" in text
+    assert SPECS["S419"].quantity_phrase == "a further mass"
