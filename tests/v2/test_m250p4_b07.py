@@ -393,7 +393,7 @@ def test_the_panel_wording_rules(sid):
         assert not re.search(r"\bset\b|\bheld at\b|\bfixed at\b|\binstead\b|\bnow\b", text), text
     # rule 3: the action on the co-present object is an ordinary one for that kind of object
     ordinary = {"S461": "a further length of extension lead has been plugged into the laptop's power lead to add",
-                "S462": "a further coat of paint has been brushed over the label on the notice board to add",
+                "S462": "a further layer of cling film has been stretched over the box of lens tissues to add",
                 "S463": "a further length of rubber hose has been pushed onto the sink's tap hose to add",
                 "S464": "a further length of video cable has been plugged into the monitor's video cable to add",
                 "S465": "a further sheet of paper has been slipped under the low corner of the drawing board to add",
@@ -401,7 +401,7 @@ def test_the_panel_wording_rules(sid):
                 "S467": "a further layer of gold has been sputtered onto the specimen to add",
                 "S468": "a further slip of card has been slid under the balance's low foot to add",
                 "S469": "a further layer of cork tile has been glued onto the cork board to add",
-                "S470": "a further length of elastic has been sewn into the goggles' strap to add"}
+                "S470": "a further section has been drawn out of the post of the telescopic stand to add"}
     assert p0.d_attach == ordinary[sid]
     assert not re.search(r"\b\d+(\.\d+)?\s*(cm|mm|degrees|°)\b", spec.scene_clause)
     # rule 4: the co-present object is never 'a second ...' or 'identical'

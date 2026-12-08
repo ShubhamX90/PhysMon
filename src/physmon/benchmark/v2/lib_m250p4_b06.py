@@ -286,7 +286,7 @@ def s455_fibre_pulse_spreading() -> Structure:
          Assumption("A-cone", "The source sends light into the end face at every angle that the fibre can guide, so that the slowest guided ray is the one that just meets the "
                               "condition for total reflection at the boundary with the cladding.", "boundary_condition", ("n1", "dn", "c"))),
         _spec("A straight step-index optical fibre has a core of refractive index {n1} surrounded by a cladding whose refractive index is lower than that of the core by {dn}. When today's session begins, the fibre "
-              "is {L} m long. The end face of the fibre is lit by a light source that is wide enough to send light into the core at every angle that the fibre can guide, and a "
+              "is {L} m long. The end face of the fibre is in air, of refractive index one, and any angle of light outside the fibre is measured from the axis of the fibre. The end face of the fibre is lit by a light source that is wide enough to send light into the core at every angle that the fibre can guide, and a "
               "short pulse is sent in. The rays considered lie in a plane through the axis of the fibre and travel in straight lines in the core at the speed of light in the "
               "core, the fibre has no loss, and the speed of light in vacuum is {c} km/s.",
               "How much later does the pulse in the slowest guided ray, the ray that just stays totally reflected at the boundary with the cladding, reach the far end than "
@@ -383,7 +383,7 @@ def s458_enlarger_print_width() -> Structure:
                               "the lens, and the air has a refractive index of one.", "modelling", ("f", "T")),
          Assumption("A-enlarge", "The lens is set at the one of its two sharp positions that gives a print larger than the negative.", "boundary_condition", ("f", "T"))),
         _spec("A darkroom enlarger projects an image of a negative on the flat baseboard below it. The head of the enlarger, which holds the negative carrier and the lens, is "
-              "carried by a vertical column above the baseboard. The lens has a focal length of {f} mm and is thin. The negative and the baseboard are parallel to each other "
+              "carried by a vertical column above the baseboard, and sits at the top of the column, so that a section added to the column raises the head, and with it the carrier and the lens, by exactly the length of the section, while the baseboard stays where it is. The lens has a focal length of {f} mm and is thin. The negative and the baseboard are parallel to each other "
               "and perpendicular to the axis of the lens, and when today's session begins the distance from the negative carrier to the baseboard is {T} cm. The picture area "
               "of the negative is {w} mm wide. The rays are paraxial, and the lens is set between the carrier and the baseboard at the one of its two sharp positions that gives "
               "a print larger than the negative.",
@@ -450,14 +450,14 @@ def s460_cover_glass_spherical_aberration() -> Structure:
          _co("la", "length", "μm", "distance by which the focus of the marginal rays lies behind the focus of the rays close to the axis", "zm - z0")),
         "la",
         (Assumption("A-cone", "The beam is a cone about the axis that is focused by the objective through the cover glass, all rays pass through the whole thickness of the "
-                              "cover glass, and the air between the objective and the cover glass has a refractive index of one.", "modelling", ("NA", "n")),
+                              "cover glass, and the air between the objective and the cover glass and the region beyond the cover glass, where the rays meet, have a refractive index of one.", "modelling", ("NA", "n")),
          Assumption("A-flat", "The cover glass is a parallel-sided plate perpendicular to the axis, of one glass, and without the glass all rays of the cone would meet at "
                               "a single point on the axis.", "boundary_condition", ("t",))),
-        _spec("A microscope objective focuses a beam of light to a spot on a specimen that lies under a flat cover glass of refractive index {n}. The beam is a cone about the "
+        _spec("A microscope objective focuses a beam of light to a spot on a dry specimen that lies a little below a flat cover glass of refractive index {n}. The beam is a cone about the "
               "axis of the objective, and the sine of its half-angle in the air above the glass, the numerical aperture of the objective, is {NA}. The cover glass is a "
               "parallel-sided plate perpendicular to the axis, and all the rays of the cone cross its whole thickness. When today's session begins, the cover glass over the "
-              "specimen is {t} μm thick. The air between the objective and the cover glass has a refractive index of one, and without the glass all the rays of the cone would "
-              "meet at one point on the axis.",
+              "specimen is {t} μm thick. The air between the objective and the cover glass has a refractive index of one, the region beyond the cover glass, where the rays meet, is air "
+              "of refractive index one as well, and without the glass all the rays of the cone would meet at one point on the axis.",
               "By how much does the point where the marginal rays of the cone meet the axis lie farther behind the glass than the point where the rays close to the axis meet "
               "it, counting every layer of cover glass that the cone crosses?",
               "distance by which the focus of the marginal rays lies behind the focus of the rays close to the axis", "μm",

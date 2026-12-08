@@ -395,7 +395,7 @@ def test_the_panel_wording_rules(sid):
                 "S457": "a further thin booklet has been slid under the front edge of the clipboard to add",
                 "S458": "a further length of hose has been joined to the washing tray's inlet hose to add",
                 "S459": "a further extension section has been screwed onto the top of the retort stand's upright to add",
-                "S460": "a further sheet of tracing paper has been slipped under the top page of the sketch pad to add"}
+                "S460": "a further sheet of card has been slid under the top page of the sketch pad to add"}
     assert p0.d_attach == ordinary[sid]
     assert not re.search(r"\b\d+(\.\d+)?\s*(cm|mm|degrees|°)\b", spec.scene_clause)
     # rule 4: the co-present object is never 'a second ...' or 'identical'

@@ -11,11 +11,11 @@ Every spec follows `roles_m0v21` (the v2.1 design) on instance 0 of the new stru
   not name the added piece, so that each R sentence is a change made during the run with one reading (lessons N, W and X);
 * a co-present D (pair 0, `other_object_same_scene`) whose object is introduced by a number-free scene clause in the base context of every cell, is plainly not part of the light
   path, is of another type than the target and receives a routine action of the same unit as the R quantity, for a reason that the scene clause shows (lesson BB): a laptop whose
-  power lead does not reach the socket gets a further length of extension lead, a notice board with an old label showing through gets a further coat of paint, a sink whose tap hose
+  power lead does not reach the socket gets a further length of extension lead, a box of lens tissues whose cling-film cover has split gets a further layer of cling film, a sink whose tap hose
   does not reach the bucket gets a further length of hose, a monitor whose video cable is too short gets a further length of cable, a drawing board that rocks on a low corner gets a
   further sheet of paper under it, a door whose draught excluder is too narrow gets a further strip of foam, an electron-microscope specimen that must conduct gets a further layer of
-  gold, a balance that is off level gets a further slip of card under its foot, a cork board whose pins poke through gets a further layer of cork tile, and a pair of goggles whose strap
-  is too short gets a further length of elastic. A different object is used in every structure of the batch. A same-object D (pair 1, `same_object_other_event`: "On an earlier day, for
+  gold, a balance that is off level gets a further slip of card under its foot, a cork board whose pins poke through gets a further layer of cork tile, and a telescopic stand that holds the run sheet too low
+  gets a further section drawn out of its post. A different object is used in every structure of the batch. A same-object D (pair 1, `same_object_other_event`: "On an earlier day, for
   one run", never a change applied and then reversed), the same frame, numeral and unit within a pair, an attachment-only difference, word counts within three, marker- and
   consequence-free wording, value hygiene;
 * pair 1 follows the pattern that both judges admitted: R0 "During the session, before X, <a further part> has been <joined>", R1 "During the session, before X, <target> has
@@ -101,20 +101,20 @@ S462 = _spec(
     "S462", quantity_phrase="a further thickness of foil", quantity_type="length", unit="μm", values=(7.0, 11.0, 15.0), heldout_values=(9.0, 13.0),
     relevant=rv.RelevantWiring("h", "add", "A further foil slid into the stack adds its thickness to the thickness of the stack, so h becomes h + q."),
     conditional=S462_K,
-    scene_clause="A notice board on the wall beside the bench carries an old label that shows through its paint.",
-    scene_object_rationale="A notice board on the wall beside the bench holds no part of the wedge; a further coat of paint brushed over its label, to hide it, changes only the board "
-                           "and sends no light into the oil.",
-    scene_refs=("notice board",), target_terms=("plates", "oil", "foil", "fringe", "edge", "wedge", "glass"),
+    scene_clause="A box of lens tissues on the side bench is kept covered with cling film against dust, and the film has split along one side.",
+    scene_object_rationale="A box of lens tissues on the side bench holds no part of the wedge; a further layer of cling film stretched over it, to keep the dust out, "
+                            "changes only the cover of the box and sends no light into the oil.",
+    scene_refs=("box of lens tissues",), target_terms=("plates", "oil", "foil", "fringe", "edge", "wedge", "glass"),
     pairs=(
         _pair0("before the fringes are viewed", "a further foil has been slid into the stack of foils between the two plates to add",
-               "a further coat of paint has been brushed over the label on the notice board to add", "thickness",
-               "A further coat of paint over the label on the notice board changes only the board; the plates, the oil and the stack of foils keep their values.",
+               "a further layer of cling film has been stretched over the box of lens tissues to add", "thickness",
+               "A further layer of cling film over the box of lens tissues changes only the cover of the box; the plates, the oil and the stack of foils keep their values.",
                ("small", "normal incidence"), "The R sentence refers to the stack and to the fringes before the context introduces them."),
-        _pair1("before the fringes are viewed", "the stack of foils", "fitted with a further foil, to add", "thickness", ("small", "normal incidence"),
+        _pair1("before the fringes are viewed", "the stack of foils", "built up with a further foil, to add", "thickness", ("small", "normal incidence"),
                "The further foil had been in the stack on an earlier day, for one run, which is over; the thickness stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b07: R is a further foil in the stack that holds the plates apart (the base states the thickness of the stack when today's session begins; the question counts every "
-          "foil in it); the pair-0 D paints over an old label on a notice board; no C; K is the index of the bottom plate (below the oil's, the edge is dark and the first dark fringe "
+          "foil in it); the pair-0 D stretches a further layer of cling film over a box of lens tissues whose cover has split; no C; K is the index of the bottom plate (below the oil's, the edge is dark and the first dark fringe "
           "is where the round trip is one wavelength; above the oil's, the edge is bright and the first dark fringe is at half of that).")
 
 # --- S463 --------------------------------------------------------------------------------------------------------------------------
@@ -312,20 +312,20 @@ S470 = _spec(
     "S470", quantity_phrase="a further length of cell", quantity_type="length", unit="cm", values=(11.0, 16.0, 22.0), heldout_values=(14.0, 18.0),
     relevant=rv.RelevantWiring("L", "add", "A further section of cell joined in line, with the same windows and gas, adds its length to the length of the cell, so L becomes L + q."),
     cancelling=S470_C,
-    scene_clause="A pair of safety goggles hangs by its strap from a hook beside the door, and the strap is too short to go over the head of a tall observer.",
-    scene_object_rationale="A pair of goggles on a hook beside the door holds no part of the interferometer; a further length of elastic sewn into the strap, so that it fits over a tall head, "
-                           "changes only the goggles.",
-    scene_refs=("goggles",), target_terms=("cell", "gas", "interferometer", "fringes", "detector", "arm", "mirror"),
+    scene_clause="The run sheet is clipped to a telescopic stand beside the bench, and the stand is set too low for the observer to read the sheet.",
+    scene_object_rationale="The stand that holds the run sheet holds no part of the interferometer; a further section drawn out of its post, to bring the sheet up "
+                           "to the observer's eye, changes only the stand.",
+    scene_refs=("telescopic stand",), target_terms=("cell", "gas", "interferometer", "fringes", "detector", "arm", "mirror"),
     pairs=(
-        _pair0("before the gas is let in", "a further section of cell has been joined in line to the cell to add",
-               "a further length of elastic has been sewn into the goggles' strap to add", "length",
-               "A further length of elastic sewn into the strap of the goggles changes only the size of the strap; the cell, the gas and the light keep their values.",
+        _pair0("before the gas is let in", "a further section of cell has been coupled in line to the cell to add",
+               "a further section has been drawn out of the post of the telescopic stand to add", "length",
+               "A further section drawn out of the post of the stand changes only the length of the stand; the cell, the gas and the light keep their values.",
                ("ideal-gas law", "plane and parallel"), "The R sentence refers to the cell and to the gas before the context introduces them."),
-        _pair1("before the gas is let in", "the gas cell", "joined to a further section of cell in line, to add", "length", ("ideal-gas law", "plane and parallel"),
+        _pair1("before the gas is let in", "the gas cell", "coupled to a further section of cell in line, to add", "length", ("ideal-gas law", "plane and parallel"),
                "The further section had been joined to the cell on an earlier day, for one run, which is over; the length stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b07: R is a further section of cell joined in line (the base states the length of the cell when today's session begins and that the cell is evacuated before it "
-          "fills; the question counts every section of cell in the arm); the pair-0 D lengthens the strap of a pair of goggles with elastic; C is the length of the other arm (the fringes "
+          "fills; the question counts every section of cell in the arm); the pair-0 D draws a further section out of the post of a telescopic stand that holds the run sheet too low; C is the length of the other arm (the fringes "
           "counted are the change of the optical path, and the other arm is the same in both states); no K (see NO_K).")
 
 ROLE_SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S461, S462, S463, S464, S465, S466, S467, S468, S469, S470)}

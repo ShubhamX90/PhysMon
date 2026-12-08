@@ -189,7 +189,7 @@ def s442_non_inverting_amplifier_output() -> Structure:
                     ("Rf", "Rg")),
          Assumption("A-linear", "The output stays between the supply rails of the op-amp, so that the op-amp works in its linear range and the two inputs are at the same "
                                 "voltage.", "boundary_condition", ("Vin",))),
-        _spec("A signal source of emf {Vin} mV is joined between the non-inverting input of an op-amp and the ground line. A feedback resistor of resistance {Rf} kΩ joins "
+        _spec("A signal source of emf {Vin} mV is joined between the non-inverting input of an op-amp and the ground line, with its positive terminal on the non-inverting input and its negative terminal on the ground line, so that the input is above the ground line. A feedback resistor of resistance {Rf} kΩ joins "
               "the output to the inverting input, and a grounded resistor joins the inverting input to the ground line. When today's session begins, the grounded resistor "
               "has a resistance of {Rg} kΩ. The op-amp is ideal: its open-loop gain is infinite, it draws no current at either input, and its output resistance is zero. "
               "The output stays between the supply rails of the op-amp, so that the op-amp works in its linear range, the signal source is steady, and the wires have no resistance.",

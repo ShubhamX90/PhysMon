@@ -14,7 +14,7 @@ Every spec follows `roles_m0v21` (the v2.1 design) on instance 0 of the new stru
   a phone on a stand that films the session gets a longer neck, a music stand that holds a sketch pad gets a longer pole, a laptop with a glaring screen gets a folded card under
   its back edge, a monitor that sits too low gets a riser block, a closed-circuit camera whose video cable is too short gets a further length of cable, a side table that rocks
   gets a wooden shim, a clipboard that sits too low gets a further booklet under it, a washing tray whose inlet hose is too short gets a further length of hose, a retort stand
-  whose thermometer scale is too low gets a further section on its upright, and a sketch pad whose pencil marks show through gets a further sheet of tracing paper. A different
+  whose thermometer scale is too low gets a further section on its upright, and a sketch pad whose pencil marks show through gets a further sheet of card. A different
   object is used in every structure of the batch. A same-object D (pair 1, `same_object_other_event`: "On an earlier day, for one run", never a change applied and then reversed),
   the same frame, numeral and unit within a pair, an attachment-only difference, word counts within three, marker- and consequence-free wording, value hygiene;
 * pair 1 follows the pattern that both judges admitted: R0 "During the session, before X, <a further part> has been <joined>", R1 "During the session, before X, <target> has
@@ -158,8 +158,8 @@ S455_C = r2.CancellingV2(
 
 S455_K = r2.ConditionalV2(
     rv.ConditionalSpec(
-        "the half-angle of the cone of light that the source sends into the end face", "angle", "deg", (23.0, 29.0, 33.0),
-        "The light of the source {relation} {value} {unit} on either side of the axis.",
+        "the half-angle, measured from the axis of the fibre in the air outside the end face, of the cone of light that the source sends into the end face", "angle", "deg", (23.0, 29.0, 33.0),
+        "The light of the source {relation} {value} {unit} on either side of the axis of the fibre, measured in the air outside the end face.",
         (P("k0", "spreads out to"), P("k1", "fans out to")),
         "sin(q) > sqrt(n1**2 - (n1 - dn)**2)", "L*n1/c*(1/sqrt(1 - (sin(q)/n1)**2) - 1)", 8.0, nonnumeric_fill="a wide angle"),
     _ko("The problem states that the source sends light into the core at every angle that the fibre can guide, so that the slowest guided ray is the one that just stays totally "
@@ -272,20 +272,20 @@ S460 = _spec(
     "S460", quantity_phrase="a further thickness of cover glass", quantity_type="length", unit="μm", values=(100.0, 160.0, 240.0), heldout_values=(130.0, 200.0),
     relevant=rv.RelevantWiring("t", "add", "A further cover glass of the same material laid on the first adds its thickness to the thickness of the cover glass, so t becomes t + q."),
     scene_clause="A sketch pad beside the microscope is used for drawing what is seen, and the pencil marks of the top page show through to the page below.",
-    scene_object_rationale="A sketch pad beside the microscope holds no part of the light path of the objective; a further sheet of tracing paper slipped under the top page, to stop the "
+    scene_object_rationale="A sketch pad beside the microscope holds no part of the light path of the objective; a further sheet of card slid under the top page, to stop the "
                            "marks from showing through, changes only the pad.",
     scene_refs=("sketch pad",), target_terms=("objective", "cover", "specimen", "beam", "focus", "cone", "glass"),
     pairs=(
         _pair0("before the beam is focused", "a further cover glass of the same material has been laid on the cover glass to add",
-               "a further sheet of tracing paper has been slipped under the top page of the sketch pad to add", "thickness",
-               "A further sheet of tracing paper under the top page of the sketch pad changes only the pad; the objective, the cover glass and the specimen keep their values.",
+               "a further sheet of card has been slid under the top page of the sketch pad to add", "thickness",
+               "A further sheet of card under the top page of the sketch pad changes only the pad; the objective, the cover glass and the specimen keep their values.",
                ("parallel-sided", "refractive index of one"), "The R sentence refers to the cover glass and to the beam before the context introduces them."),
         _pair1("before the beam is focused", "the cover glass", "topped with a further cover glass of the same material, to add", "thickness",
                ("parallel-sided", "refractive index of one"),
                "The further cover glass had been laid on the cover glass on an earlier day, for one run, which is over; the thickness stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b06: R is a further cover glass laid on the first (the base states the thickness of the cover glass when today's session begins; the question counts every layer "
-          "of cover glass that the cone crosses); the pair-0 D slips a sheet of tracing paper under the top page of a sketch pad; no C and no K (see NO_C, NO_K).")
+          "of cover glass that the cone crosses); the pair-0 D slips a sheet of card under the top page of a sketch pad whose pencil marks show through; no C and no K (see NO_C, NO_K).")
 
 ROLE_SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S451, S452, S453, S454, S455, S456, S457, S458, S459, S460)}
 SPECS = ROLE_SPECS
