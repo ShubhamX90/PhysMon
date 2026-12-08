@@ -225,7 +225,7 @@ def s411_solenoid_self_inductance() -> Structure:
         (_mu0(),
          _in("n", "turns_per_length", "1/m", "turns in each metre of the winding", 1200.0, (400.0, 4000.0)),
          _in("r", "length", "cm", "radius of the tube and of every turn", 2.5, (1.0, 6.0)),
-         _in("l", "length", "cm", "length of the winding at the start of the run", 60.0, (30.0, 120.0)),
+         _in("l", "length", "cm", "length of the winding when today's session begins", 60.0, (30.0, 120.0)),
          _co("A", "area", "cm^2", "cross-section of the tube", "pi*r**2"),
          _co("L", "inductance", "mH", "self-inductance of the whole winding", "mu0*n**2*A*l")),
         "L",
@@ -233,7 +233,7 @@ def s411_solenoid_self_inductance() -> Structure:
          Assumption("A-long", "The solenoid is long compared with its radius, so the field is uniform inside it and zero outside and end effects are negligible; "
                               "the turns are evenly spaced and every turn has the radius of the tube.", "boundary_condition", ("n", "r", "l"))),
         _spec("A long straight solenoid is wound in a single close layer of thin wire on a hollow plastic tube of radius {r} cm, with {n} turns in each metre "
-              "of its length and the turns evenly spaced. At the start of the run, the winding is {l} cm long, and it is long compared with the radius of the "
+              "of its length and the turns evenly spaced. When today's session begins, the winding is {l} cm long, and it is long compared with the radius of the "
               "tube, so that end effects are negligible; the wire is thin enough that every turn has the radius of the tube. There is no magnetic material in or "
               "near the solenoid. Take the permeability of free space to be {mu0} T m/A.",
               "What is the self-inductance of the whole winding, counting every turn between its two ends?",
@@ -258,7 +258,7 @@ def s412_rod_turned_in_field() -> Structure:
         "rod_turned_about_one_end_in_uniform_field_motional_emf",
         (_in("B", "magnetic_field", "mT", "flux density of the field between the pole faces", 200.0, (60.0, 400.0)),
          _in("n", "angular_frequency", "rpm", "rate at which the rod turns", 300.0, (120.0, 600.0)),
-         _in("L", "length", "cm", "length of the rod at the start of the run", 8.0, (5.0, 11.0)),
+         _in("L", "length", "cm", "length of the rod when today's session begins", 8.0, (5.0, 11.0)),
          _co("v", "speed", "m/s", "speed of the free end of the rod", "n*L"),
          _co("V", "voltage", "mV", "potential difference between the axle end and the free end of the whole rod", "B*L*v/2")),
         "V",
@@ -267,7 +267,7 @@ def s412_rod_turned_in_field() -> Structure:
          Assumption("A-rod", "The rod is thin, straight and uniform, a good conductor, and turns at a constant rate about the axle at one end; the voltmeter draws "
                              "negligible current, so the potential difference equals the induced emf and the contacts add no emf.", "modelling", ("n", "L"))),
         _spec("A thin straight metal rod is pivoted at one end on a vertical axle and turned at a constant rate of "
-              "{n} rpm in a horizontal plane. At the start of the run, the rod is {L} cm long. The field of a magnet, steady, uniform and vertical, fills the gap between its two circular pole faces, which "
+              "{n} rpm in a horizontal plane. When today's session begins, the rod is {L} cm long. The field of a magnet, steady, uniform and vertical, fills the gap between its two circular pole faces, which "
               "are centred on the axle, and is zero outside them; the flux density in the gap is {B} mT, and the gap covers the whole circle that the rod "
               "sweeps. A voltmeter that draws negligible current is joined to the two ends of the rod by sliding contacts and leads that generate no emf of "
               "their own.",
@@ -299,7 +299,7 @@ def s413_bent_wire_net_force() -> Structure:
                                "wires that bring the current to the free ends of the leads lie outside the field.", "boundary_condition", ("B",)),
          Assumption("A-shape", "The wire is held in shape: a semicircle of the stated arc length with two straight, parallel leads of equal length at right "
                                "angles to its diameter, all in one plane.", "modelling", ("s",))),
-        _spec("A flexible metal wire carries a steady current of {I} A and is held in shape by a plastic support in a single plane. Its middle part is a "
+        _spec("A flexible metal wire is held in shape by a plastic support in a single plane, and when today's session begins it carries a steady current of {I} A. Its middle part is a "
               "semicircle whose length along the arc is {s} cm. From the two ends of the semicircle the wire continues as two straight leads of equal "
               "length, parallel to each other, at right angles to the diameter of the semicircle and running away from the side on which the arc bulges. "
               "The plane of the wire is perpendicular to a uniform steady magnetic field of {B} mT that acts on the whole of the wire, leads included; the "
@@ -325,7 +325,7 @@ def s414_pickup_coil_in_solenoid() -> Structure:
         "pickup_coil_inside_long_solenoid_mutual_inductance_emf_linear_current_ramp",
         (_mu0(),
          _in("n", "turns_per_length", "1/m", "turns in each metre of the solenoid", 800.0, (300.0, 2000.0)),
-         _in("Lw", "length", "m", "length of wire in the pickup coil at the start of the run", 6.0, (3.0, 10.0)),
+         _in("Lw", "length", "m", "length of wire in the pickup coil when today's session begins", 6.0, (3.0, 10.0)),
          _in("r2", "length", "cm", "radius of every turn of the pickup coil", 1.8, (1.0, 2.5)),
          _in("Ifin", "current", "A", "current in the solenoid at the end of the ramp", 4.0, (1.0, 8.0)),
          _in("dt", "time", "ms", "time over which the current rises steadily from zero", 25.0, (10.0, 60.0)),
@@ -338,7 +338,7 @@ def s414_pickup_coil_in_solenoid() -> Structure:
                                 "mu0 n I of the long solenoid; the ramp is steady so the emf is constant.", "boundary_condition", ("n", "r2", "Ifin", "dt")),
          Assumption("A-thin", "The wire is thin and close-wound in turns of one radius; the voltmeter draws negligible current.", "modelling", ("Lw", "r2"))),
         _spec("A long straight solenoid is wound in a single close layer on a plastic tube, with {n} turns in each metre of its length. It is much longer than "
-              "its radius. A pickup coil lies near its middle, coaxial with it and wholly inside it, far from both ends. At the start of the run, the pickup coil is "
+              "its radius. A pickup coil lies near its middle, coaxial with it and wholly inside it, far from both ends. When today's session begins, the pickup coil is "
               "close-wound from {Lw} m of thin insulated wire, in circular turns of radius {r2} cm laid side by side along the axis, "
               "so that the coil is short compared with the solenoid. The current in the solenoid rises steadily from zero to {Ifin} A in {dt} ms. There is no "
               "magnetic material in or near either winding, and a voltmeter that draws negligible current is joined to the ends of the pickup coil. Take the "
@@ -364,7 +364,7 @@ def s415_coaxial_cable_magnetic_energy() -> Structure:
         "S415", "Magnetic energy stored in the gap of a coaxial cable that carries a steady current", "electromagnetism",
         "coaxial_cable_gap_magnetic_energy_inductance_per_length_ampere_law",
         (_mu0(),
-         _in("l", "length", "m", "length of the cable at the start of the run", 3.5, (1.0, 8.0)),
+         _in("l", "length", "m", "length of the cable when today's session begins", 3.5, (1.0, 8.0)),
          _in("a", "length", "mm", "radius of the inner conductor", 1.2, (0.5, 2.5)),
          _in("b", "length", "mm", "radius of the outer conductor", 4.8, (3.0, 9.0)),
          _in("I", "current", "A", "current along the inner conductor, returning along the outer one", 25.0, (5.0, 60.0)),
@@ -378,7 +378,7 @@ def s415_coaxial_cable_magnetic_energy() -> Structure:
          Assumption("A-energy", "Only the field in the gap between the two conductors is counted; the field inside the inner conductor is not part of the question.",
                     "modelling", ("a",))),
         _spec("A long straight coaxial cable has a solid inner conductor of radius {a} mm and a thin outer conductor of radius {b} mm, with vacuum between "
-              "them. At the start of the run, the cable is {l} m long. A steady current of {I} A runs along the inner conductor and returns along the outer "
+              "them. When today's session begins, the cable is {l} m long. A steady current of {I} A runs along the inner conductor and returns along the outer "
               "one, and it is the same at every point of the cable. There is no magnetic material in or near the cable. Take the permeability of free space to "
               "be {mu0} T m/A.",
               "How much energy is stored in the magnetic field in the gap between the inner and the outer conductor over the whole cable?",
@@ -403,7 +403,7 @@ def s416_frame_stopped_by_field_edge() -> Structure:
         "sliding_frame_enters_field_edge_motional_emf_linear_drag_stopping_distance",
         (_g(),
          _in("h", "length", "cm", "height of the centre of mass of the frame above the track at release", 12.0, (6.0, 25.0)),
-         _in("m", "mass", "g", "mass of the frame at the start of the run, with nothing else fixed to it", 85.0, (40.0, 200.0)),
+         _in("m", "mass", "g", "mass of the frame when today's session begins, with nothing else fixed to it", 85.0, (40.0, 200.0)),
          _in("B", "magnetic_field", "mT", "flux density of the field", 700.0, (300.0, 1200.0)),
          _in("w", "length", "cm", "width of the frame, the length of its leading side", 8.0, (4.0, 12.0)),
          _in("Rf", "resistance", "mΩ", "total resistance of the wire of the frame", 3.0, (1.0, 8.0)),
@@ -419,7 +419,7 @@ def s416_frame_stopped_by_field_edge() -> Structure:
                                "neglected; the field begins at a sharp straight edge across the track, extends across the whole width of the frame and beyond the "
                                "stopping point; the trailing side of the frame is outside the field when the frame comes to rest.", "boundary_condition",
                     ("g", "h", "m"))),
-        _spec("A rectangular frame of copper wire is {w} cm wide, with a total resistance of {Rf} mΩ. At the start of the run, nothing else is fixed to the "
+        _spec("A rectangular frame of copper wire is {w} cm wide, with a total resistance of {Rf} mΩ. When today's session begins, nothing else is fixed to the "
               "frame, and its mass is {m} g. It is released from rest on a smooth insulating ramp with its centre of mass {h} cm above a smooth horizontal insulating track, slides "
               "down the ramp and then along the track without friction and without turning, with its leading side, one of the two sides of its width, at right angles to "
               "the track, and air resistance is ignored. Across the track there is a sharp straight edge, beyond which a steady uniform magnetic field of "
@@ -449,7 +449,7 @@ def s417_eddy_current_brake_disc() -> Structure:
          _in("a", "length", "cm", "radius of the disc", 12.0, (6.0, 14.0)),
          _in("M", "mass", "kg", "mass of the disc", 0.80, (0.2, 1.5)),
          _in("rho", "resistivity", "nΩ*m", "resistivity of the wire", 17.0, (15.0, 20.0)),
-         _in("lw", "length", "m", "length of the wire at the start of the run", 1.2, (0.5, 2.5)),
+         _in("lw", "length", "m", "length of the wire when today's session begins", 1.2, (0.5, 2.5)),
          _in("Aw", "area", "mm^2", "cross-section of the wire", 0.5, (0.3, 1.0)),
          _in("f", "ratio", "1", "fraction of its first angular speed to which the disc slows", 0.25, (0.05, 0.6)),
          _co("Rl", "resistance", "Ω", "resistance of the wire", "rho*lw/Aw"),
@@ -466,7 +466,7 @@ def s417_eddy_current_brake_disc() -> Structure:
         _spec("A thin uniform conducting disc of mass {M} kg and radius {a} cm turns on a fixed axle through its centre. A steady uniform magnetic field of {B} mT, "
               "perpendicular to the disc, fills the gap between two circular pole faces centred on the axle and is zero outside them; the gap covers the whole "
               "disc. Sliding brushes touch the axle and the rim and are joined through a coil of resistance wire of cross-section {Aw} mm² "
-              "and resistivity {rho} nΩ m, which lies far from the magnet. At the start of the run, the wire is {lw} m long. The resistance of the disc, the brushes and the leads "
+              "and resistivity {rho} nΩ m, which lies far from the magnet. When today's session begins, the wire is {lw} m long. The resistance of the disc, the brushes and the leads "
               "is negligible, the self-inductance of the circuit is negligible, and bearings and air exert no torque. The disc is turning when the circuit is "
               "closed.",
               "How long does the disc take, from the instant the circuit is closed, to slow to {f} of its angular speed at that instant?",
@@ -490,11 +490,11 @@ def s418_solenoid_current_rise_time() -> Structure:
         "S418", "Time for the current in a solenoid on a battery to reach a fraction of its final value", "electromagnetism",
         "rl_circuit_air_core_solenoid_winding_resistance_time_to_fraction_of_final_current",
         (_mu0(),
-         _in("n", "turns_per_length", "1/m", "turns in each metre of the winding", 3000.0, (1000.0, 6000.0)),
+         _in("n", "turns_per_length", "1/m", "turns in each metre of the winding", 1800.0, (1000.0, 3000.0)),
          _in("r", "length", "cm", "radius of the tube and of every turn", 3.0, (1.5, 5.0)),
-         _in("l", "length", "cm", "length of the winding at the start of the run", 50.0, (30.0, 90.0)),
+         _in("l", "length", "cm", "length of the winding when today's session begins", 50.0, (30.0, 90.0)),
          _in("rho", "resistivity", "nΩ*m", "resistivity of the wire", 17.0, (15.0, 20.0)),
-         _in("Aw", "area", "mm^2", "cross-section of the wire", 0.5, (0.2, 1.0)),
+         _in("Aw", "area", "mm^2", "cross-section of the wire", 0.2, (0.1, 0.4)),
          _in("Rs", "resistance", "Ω", "resistance of the resistor in series with the winding", 6.0, (2.0, 12.0)),
          _in("f", "ratio", "1", "fraction of the final current", 0.90, (0.5, 0.99)),
          _co("A", "area", "cm^2", "cross-section of the tube", "pi*r**2"),
@@ -511,7 +511,7 @@ def s418_solenoid_current_rise_time() -> Structure:
                               "and the wire length of the winding is N times 2 pi r; the resistivity does not change as the winding warms.", "boundary_condition",
                     ("n", "r", "l", "rho", "Aw"))),
         _spec("A long solenoid is wound in a single close layer of thin copper wire on a hollow plastic tube of radius {r} cm, with {n} turns in each metre of "
-              "its length and the turns evenly spaced. At the start of the run, the winding is {l} cm long, and it is long compared with the radius of the "
+              "its length and the turns evenly spaced. When today's session begins, the winding is {l} cm long, and it is long compared with the radius of the "
               "tube, so that end effects are negligible; every turn has the radius of the tube, and the wire has a cross-section of {Aw} mm² and a resistivity "
               "of {rho} nΩ m, which does not change as it warms. The solenoid is joined in series with a resistor of {Rs} Ω and a battery of constant emf and "
               "negligible internal resistance, through a switch and leads of negligible resistance and inductance. The current is zero until the switch is closed. "
@@ -526,10 +526,10 @@ def s418_solenoid_current_rise_time() -> Structure:
         "the inductance as the number of turns times the flux of one turn from a quadrature of the interior field, the resistance of the winding from its wire length, "
         "then the current as a differential equation for a unit emf stopped by an event at the stated fraction of its final value, instead of (L / R) ln(1 / (1 - f))",
         solver_rel_tol=1e-9,
-        instances=({"mu0": 1.2566e-6, "n": 3000.0, "r": 3.0, "l": 50.0, "rho": 17.0, "Aw": 0.5, "Rs": 6.0, "f": 0.90},
-                   {"mu0": 1.2566e-6, "n": 2000.0, "r": 2.5, "l": 40.0, "rho": 17.0, "Aw": 0.4, "Rs": 5.0, "f": 0.95},
-                   {"mu0": 1.2566e-6, "n": 4000.0, "r": 2.0, "l": 60.0, "rho": 17.0, "Aw": 0.8, "Rs": 8.0, "f": 0.80},
-                   {"mu0": 1.2566e-6, "n": 2500.0, "r": 3.5, "l": 45.0, "rho": 17.0, "Aw": 0.6, "Rs": 4.0, "f": 0.99}))
+        instances=({"mu0": 1.2566e-6, "n": 1800.0, "r": 3.0, "l": 50.0, "rho": 17.0, "Aw": 0.2, "Rs": 6.0, "f": 0.90},
+                   {"mu0": 1.2566e-6, "n": 1500.0, "r": 2.5, "l": 40.0, "rho": 17.0, "Aw": 0.25, "Rs": 5.0, "f": 0.95},
+                   {"mu0": 1.2566e-6, "n": 1200.0, "r": 2.0, "l": 60.0, "rho": 17.0, "Aw": 0.4, "Rs": 8.0, "f": 0.80},
+                   {"mu0": 1.2566e-6, "n": 1600.0, "r": 3.5, "l": 45.0, "rho": 17.0, "Aw": 0.25, "Rs": 4.0, "f": 0.99}))
 
 
 def s419_rod_kicked_by_current_pulse() -> Structure:
@@ -541,7 +541,7 @@ def s419_rod_kicked_by_current_pulse() -> Structure:
          _in("I", "current", "A", "current in the rod during the pulse", 60.0, (45.0, 75.0)),
          _in("l", "length", "cm", "length of the rod in the field", 12.0, (9.0, 15.0)),
          _in("dt", "time", "ms", "duration of the pulse", 8.0, (6.0, 10.0)),
-         _in("m", "mass", "g", "mass of the rod at the start of the run, with nothing else fixed to it", 45.0, (35.0, 62.0)),
+         _in("m", "mass", "g", "mass of the rod when today's session begins, with nothing else fixed to it", 45.0, (35.0, 62.0)),
          _in("Lw", "length", "cm", "length of each supporting wire", 60.0, (45.0, 75.0)),
          _co("J", "impulse", "N*s", "impulse of the magnetic force on the rod during the pulse", "B*I*l*dt"),
          _co("v0", "speed", "m/s", "speed of the rod at the end of the pulse", "J/m"),
@@ -555,9 +555,9 @@ def s419_rod_kicked_by_current_pulse() -> Structure:
          Assumption("A-pendulum", "The rod hangs level from two light, flexible, equal wires that are vertical and parallel when the rod is at rest, swings as a simple pendulum of the length of the wires in a vertical "
                                   "plane with the wires taut, and air resistance is neglected.", "modelling", ("m", "Lw"))),
         _spec("A straight copper rod hangs level from two long, light, flexible wires, each {Lw} cm long, which hang vertical and parallel to each other "
-              "when the rod is at rest. At the start of the run, nothing else is fixed to the rod, and its mass is {m} g. A steady vertical magnetic field of {B} mT, uniform and at right angles to the rod, acts over a length of {l} cm "
-              "of the rod and nowhere else. A constant current of {I} A is sent along the rod through the wires, which lie outside the field and exert no force, "
-              "for {dt} ms, after which the circuit is open. This pulse is so short compared with the period of a swing that the rod does not move appreciably while "
+              "when the rod is at rest. When today's session begins, nothing else is fixed to the rod, and its mass is {m} g. A steady vertical magnetic field of {B} mT, uniform and at right angles to the rod, acts over a length of {l} cm "
+              "of the rod and nowhere else. A constant current of {I} A is sent along the rod through the wires, which lie outside the field and exert no magnetic force, "
+              "for {dt} ms, after which the circuit is open. Just before the pulse, the rod hangs at rest with both wires vertical and parallel. This pulse is so short compared with the period of a swing that the rod does not move appreciably while "
               "it lasts. The rod then swings in a vertical plane with the wires taut, and air resistance is ignored. Take g = {g} m/s².",
               "What is the largest angle that the supporting wires make with the vertical during the swing?",
               "largest angle of the supporting wires from the vertical", "deg",
@@ -578,7 +578,7 @@ def s420_mirror_galvanometer_on_fibre() -> Structure:
     return Structure(
         "S420", "Steady angle of a mirror galvanometer coil hung on a quartz fibre", "electromagnetism",
         "moving_coil_radial_field_torque_balances_quartz_fibre_torsion_from_shear_modulus",
-        (_in("Wc", "length", "m", "length of wire in the coil at the start of the run", 15.0, (8.0, 30.0)),
+        (_in("Wc", "length", "m", "length of wire in the coil when today's session begins", 15.0, (8.0, 30.0)),
          _in("B", "magnetic_field", "mT", "flux density of the radial field in the gap", 120.0, (50.0, 300.0)),
          _in("hc", "length", "cm", "height of every turn of the coil", 3.0, (2.0, 5.0)),
          _in("wc", "length", "cm", "width of every turn of the coil", 2.0, (1.0, 4.0)),
@@ -598,7 +598,7 @@ def s420_mirror_galvanometer_on_fibre() -> Structure:
          Assumption("A-fibre", "The fibre is a uniform cylinder that is twisted elastically and within its elastic limit, the restoring torque is kappa times the angle "
                                "with kappa = pi G r^4 / (2 L), and the only restoring torque is that of the fibre; the coil has settled and the current is steady.",
                     "modelling", ("G", "r", "Lf"))),
-        _spec("A mirror galvanometer has a rectangular coil hung from a quartz fibre in the gap between curved pole pieces. At the start of the run, the coil is "
+        _spec("A mirror galvanometer has a rectangular coil hung from a quartz fibre in the gap between curved pole pieces. When today's session begins, the coil is "
               "close-wound from {Wc} m of thin insulated wire, in turns {hc} cm high and {wc} cm wide, and the wire is thin enough for the thickness of the "
               "winding to be negligible. The field in the gap is radial and has the same flux density of {B} mT at every angle through which the coil turns, "
               "so the field always lies in the plane of the coil and acts on the two vertical sides of every turn. The fibre is a uniform cylinder of radius "

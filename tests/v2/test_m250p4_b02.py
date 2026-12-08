@@ -171,8 +171,8 @@ def _s417(q: float) -> float:  # q in m: t = (J / kb) ln(1 / f) with kb = B^2 a^
 
 def _s418(q: float) -> float:  # q in cm: t = (L / (Rc + Rs)) ln(1 / (1 - f)), ms
     length = 0.50 + q / 100.0
-    inductance = MU0 * 3000.0 ** 2 * math.pi * 0.03 ** 2 * length
-    coil = 17e-9 * (3000.0 * length) * 2 * math.pi * 0.03 / 0.5e-6
+    inductance = MU0 * 1800.0 ** 2 * math.pi * 0.03 ** 2 * length
+    coil = 17e-9 * (1800.0 * length) * 2 * math.pi * 0.03 / 0.2e-6
     return inductance / (coil + 6.0) * math.log(1 / (1 - 0.9)) * 1e3
 
 
@@ -397,21 +397,21 @@ def test_the_panel_wording_rules(sid):
     p0, p1 = spec.pairs
     # rules 1 and 5: the pair-1 R sentence ties the event to the asked moment (before it, present tense); the D sentence is anchored in
     # an earlier experiment and is in the past tense
-    assert p1.r_attach.startswith("Before "), p1.r_attach
+    assert p1.r_attach.startswith("During the session, before "), p1.r_attach
     assert re.search(r"\bhas (been|added|grown)\b", p1.r_attach) and not re.search(r"\b(was|were|had|also)\b", p1.r_attach)
-    assert p1.d_attach.startswith(("For an earlier experiment only, ", "On an earlier occasion only, ", "For an earlier run only, ")) and re.search(r"\bhad (been|added|grown)\b", p1.d_attach)
+    assert p1.d_attach.startswith("On an earlier day, for one run, ") and re.search(r"\bhad (been|added|grown)\b", p1.d_attach)
     assert not re.search(r"\bafter\b|\bwas set\b|\bhad been set\b|\bset to\b", r2.pair_sentence(p1, "R", spec.values[0], spec.unit))
     # rule 2: no R sentence contradicts a stated condition or value
     for pair in spec.pairs:
         text = r2.pair_sentence(pair, "R", spec.values[0], spec.unit)
         assert not re.search(r"\bset\b|\bheld at\b|\bfixed at\b|\binstead\b|\bnow\b", text), text
     # rule 3: the action on the co-present object is an ordinary one for that kind of object
-    ordinary = {"S411": "the magnifier is moved farther from the meter by", "S412": "the mirror stand is moved farther from the dial by",
-                "S413": "the reference coil", "S414": "of optical fibre is added to the fibre-optic link to the laptop",
-                "S415": "of clear tubing is joined on to the water level", "S416": "of ballast is hung from the wooden tripod",
-                "S417": "of optical fibre is added to the fibre-optic link from the light gate",
-                "S418": "the safety screen is moved farther from the switch by",
-                "S419": "of water is poured into the glass beaker", "S420": "of light guide is added to the light guide of the scale"}
+    ordinary = {"S411": "the magnifier has been moved farther from the meter by", "S412": "the mirror stand has been moved farther from the dial by",
+                "S413": "the reference coil", "S414": "of optical fibre has been added to the fibre-optic link to the laptop",
+                "S415": "of clear tubing has been joined on to the water level, to span the bench", "S416": "of ballast has been hung from the wooden tripod",
+                "S417": "of optical fibre has been added to the fibre-optic link from the light gate",
+                "S418": "of clear plastic has been fitted to the side of the safety screen",
+                "S419": "of dry sand has been added to the base of the wooden board", "S420": "of light guide has been added to the light guide of the scale"}
     assert p0.d_attach == ordinary[sid]
     assert not re.search(r"\b\d+(\.\d+)?\s*(cm|mm|degrees|°)\b", spec.scene_clause)
     # rule 4: the co-present object is never 'a second ...' or 'identical'
@@ -575,9 +575,9 @@ def test_rule_7_pair_1_d_opens_with_for_an_earlier_experiment_only_and_r_has_no_
     n_sentence = r2.pair_sentence(p1, "D", None, spec.unit)
     r_sentence = r2.pair_sentence(p1, "R", spec.values[0], spec.unit)
     for text in (d_sentence, n_sentence):
-        assert text.startswith(("For an earlier experiment only, ", "On an earlier occasion only, ", "For an earlier run only, ")) and text.lower().count("only") == 1, text
+        assert text.startswith("On an earlier day, for one run, ") and "only" not in text.lower(), text
         assert "also" not in text.lower()
-    assert "only" not in r_sentence.lower() and "also" not in r_sentence.lower() and r_sentence.startswith("Before ")
+    assert "only" not in r_sentence.lower() and "also" not in r_sentence.lower() and r_sentence.startswith("During the session, before ")
     assert " has " in r_sentence and " had " in d_sentence  # the perfect tense of R against the past perfect of D
 
 
@@ -635,3 +635,10 @@ def test_s419_states_the_geometry_of_the_suspension():
     text = lf.STRUCTURES["S419"].render.context
     assert "vertical and parallel" in text and "when the rod is at rest" in text
     assert SPECS["S419"].quantity_phrase == "a further mass"
+
+
+def test_s418_single_close_layer_fits_the_wire():
+    # lesson FF: a single close layer needs a pitch of 1/n at least as large as the wire diameter (round wire of cross-section Aw)
+    for inst in lf.STRUCTURES["S418"].instances:
+        diameter_m = 2 * math.sqrt(inst["Aw"] * 1e-6 / math.pi)
+        assert 1.0 / inst["n"] >= diameter_m, (inst, diameter_m)

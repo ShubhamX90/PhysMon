@@ -5,19 +5,19 @@ review; admission standard 3.2, 6.1, 6.2, 6.3).
 Every spec follows `roles_m0v21` (the v2.1 design) on instance 0 of the new structure:
 
 * one R/D quantity with three study values and two held-out values. The R quantity is chosen first and is an ADDED separate entity that the base names
-  as a part stated "at the start of the run" (a further length of winding, rod, cable, wire or fibre joined on; an extra mass of insulating plastic on
+  as a part stated "when today's session begins" (a further length of winding, rod, cable, wire or fibre joined on; an extra mass of insulating plastic on
   the bare frame or the bare rod) or, for S413 only, the current of a wire raised by a further amount in the pattern that both judges admitted for S336
-  ("Before the force is measured, the current in the wire is raised by a further ...", with the steady current stated in the base);
+  ("During the session, before the force is measured, the current in the wire has been raised by a further ...", with the steady current stated in the base);
 * a co-present D (pair 0, `other_object_same_scene`) whose object is introduced by a number-free scene clause in the base context of every cell, has a
   job in the measurement, is of another type than the target and cannot carry charge or current and is not magnetic (lesson T: a wooden folding rule
   with plastic hinges, a nylon plumb line with a glass bob, a glass thermometer on a nylon cord, a clear plastic water level, a wooden tripod with a
   plastic screen, a plastic tape measure, a glass thermometer on a wooden stand, a glass beaker of water on a wooden shelf, a plastic scale on a wooden
   stand; for the one current R of S413 a reference coil in a closed mu-metal box far away). Each receives an ordinary, purposeful action of the size of
   the R value, and a different object is used in every structure of the batch. A same-object D (pair 1, `same_object_other_event`: "On an earlier
-  occasion only", never a change applied and then reversed), the same frame, numeral and unit within a pair, an attachment-only difference, word counts
+  day, for one run", never a change applied and then reversed), the same frame, numeral and unit within a pair, an attachment-only difference, word counts
   within three, marker- and consequence-free wording, value hygiene;
-* pair 1 follows the pattern that both judges admitted: R0 "Before X, an extra ... is <joined>", R1 "Before X, <target> has been <joined> ...",
-  D1 "For an earlier run only, <target> had been <joined> ..."; no "only" or "also" in an R sentence, no "after" in an R sentence, no "initially" on a
+* pair 1 follows the pattern that both judges admitted: R0 "During the session, before X, an extra ... has been <joined>", R1 "During the session, before X, <target> has been <joined> ...",
+  D1 "On an earlier day, for one run, <target> had been <joined> ..."; no "only" or "also" in an R sentence, no "after" in an R sentence, no "initially" on a
   value that R changes (lessons D, N, Q and Y);
 * a C quantity where a real cancellation exists and the quantity is not in the base: the length of the two straight leads of the bent wire (S413: their
   forces are equal and opposite) and the length of the solenoid (S414: the field is mu0 N I over the length with N = n times the length);
@@ -63,15 +63,15 @@ S411 = _spec(
                            "moving it farther from the meter does not touch the winding, so the winding keeps its length and its turns in each metre.",
     scene_refs=("magnifier",), target_terms=("winding", "solenoid", "tube", "turns", "coil"),
     pairs=(
-        Pair("p0", "Before the inductance is measured, {relation} {value} {unit}.", "more winding is wound on at one end, lengthening it by",
-             "the magnifier is moved farther from the meter by", CO,
+        Pair("p0", "During the session, before the inductance is measured, {relation} {value} {unit}.", "more winding has been wound on at one end, lengthening it by",
+             "the magnifier has been moved farther from the meter by", CO,
              "Moving the magnifier farther from the meter changes the magnifier only; the winding keeps its length and turns in each metre, and there is no "
              "magnetic material near it.", ("long compared with the radius", "no magnetic material"), "a distance",
              before_context_reason="The R sentence refers to 'the winding' and to the inductance before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same winding.",
-             "Before the inductance is measured, the winding has been lengthened at one end by",
-             "For an earlier run only, the winding had been lengthened at one end by", EVENT,
-             "The winding had been lengthened by the extra length in an earlier run only; in this run the winding is as described for the start of the run.",
+             "During the session, before the inductance is measured, the winding has been lengthened at one end by",
+             "On an earlier day, for one run, the winding had been lengthened at one end by", EVENT,
+             "The winding had been lengthened by the extra length on an earlier day, for one run; when today's session begins the winding is as described for the start of today's session.",
              ("long compared with the radius", "no magnetic material"), "length"),
     ),
     notes="M500 phase 4 b02 (repaired after wave 6): R is more of the same winding wound on at one end (the base states the length of the winding at the start of "
@@ -97,19 +97,19 @@ S412 = _spec(
                            "force or emf on the rod, so the length of the rod and the field are as stated.",
     scene_refs=("mirror",), target_terms=("rod", "axle", "voltmeter", "pole faces", "magnet"),
     pairs=(
-        Pair("p0", "Before the voltmeter is read, {relation} {value} {unit}.", "a piece of the same rod is screwed on, lengthening it by",
-             "the mirror stand is moved farther from the dial by", CO,
+        Pair("p0", "During the session, before the voltmeter is read, {relation} {value} {unit}.", "a piece of the same rod has been screwed on, lengthening it by",
+             "the mirror stand has been moved farther from the dial by", CO,
              "Moving the mirror stand farther from the dial changes the mirror only; the rod keeps its length, and the rate of turning and the field are as stated.",
-             ("constant rate", "negligible current"), "a distance",
+             ("constant rate", "negligible current"), "a short distance",
              before_context_reason="The R sentence refers to 'the rod' and to the voltmeter before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same rod.",
-             "Before the voltmeter is read, the rod has been lengthened by screwing on",
-             "For an earlier run only, the rod had been lengthened by screwing on", EVENT,
-             "The rod had been lengthened by the extra piece in an earlier run only; in this run the rod has the length it has at the start of the run.",
+             "During the session, before the voltmeter is read, the rod has been lengthened by screwing on",
+             "On an earlier day, for one run, the rod had been lengthened by screwing on", EVENT,
+             "The rod had been lengthened by the extra piece on an earlier day, for one run; when today's session begins the rod has the length it has when today's session begins.",
              ("constant rate", "negligible current"), "length"),
     ),
     notes="M500 phase 4 b02 (repaired after wave 6): R is an extra piece of the same rod screwed on at its free end (the base states the length of the rod at the "
-          "start of the run); K is the radius of the pole faces (larger than the rod: the rod sweeps only the uniform field; the foil is the emf if the field covered "
+          "start of today's session); K is the radius of the pole faces (larger than the rod: the rod sweeps only the uniform field; the foil is the emf if the field covered "
           "only the radius q); no C (see NO_C).")
 
 # --- S413 --------------------------------------------------------------------------------------------------------------------------
@@ -136,13 +136,13 @@ S413 = _spec(
                            "stated values.",
     scene_refs=("reference coil",), target_terms=("the wire", "leads", "semicircle"),
     pairs=(
-        Pair("p0", "Before the force is measured, the current in {relation} is raised by a further {value} {unit}.", "the wire", "the reference coil", CO,
+        Pair("p0", "During the session, before the force is measured, the current in {relation} has been increased by a further {value} {unit}.", "the wire", "the reference coil", CO,
              "Raising the current in the shielded reference coil changes that coil only; the wire carries the stated current.",
              ("steady current", "uniform steady magnetic field"), "small amount",
              before_context_reason="The R sentence refers to 'the wire' and to the force before the context introduces them."),
-        Pair("p1", "{relation} raised by a further {value} {unit}.", "Before the force is measured, the current in the wire has been",
-             "For an earlier experiment only, the current in the wire had been", EVENT,
-             "The current was raised in an earlier experiment, which is over; in the stated measurement the wire carries the stated current.",
+        Pair("p1", "{relation} raised by a further {value} {unit}.", "During the session, before the force is measured, the current in the wire has been",
+             "On an earlier day, for one run, the current in the wire had been", EVENT,
+             "The current was raised on an earlier day, for one run, which is over; when today's session begins, the wire carries the stated current.",
              ("steady current", "uniform steady magnetic field"), "small amount"),
     ),
     notes="M500 phase 4 b02: R is a further current in the wire (the pattern admitted for S336, with the current stated as steady); C is the length of the two equal "
@@ -178,19 +178,19 @@ S414 = _spec(
                            "and adding optical fibre to it changes nothing about the coils, the current or the field, so they are as stated.",
     scene_refs=("fibre-optic link",), target_terms=("pickup coil", "coil", "wire", "solenoid", "voltmeter"),
     pairs=(
-        Pair("p0", "Before the emf is read, an extra {value} {unit} {relation}.", "of the same wire is wound on as more turns of the coil",
-             "of optical fibre is added to the fibre-optic link to the laptop", CO,
+        Pair("p0", "During the session, before the emf is read, an extra {value} {unit} {relation}.", "of the same wire has been wound on as more turns of the coil",
+             "of optical fibre has been added to the fibre-optic link to the laptop", CO,
              "Adding optical fibre to the fibre-optic link changes the link only; the pickup coil keeps its wire and radius, and the solenoid and its current are as stated.",
              ("much longer than its radius", "no magnetic material"), "length",
              before_context_reason="The R sentence refers to 'the coil' and to the emf before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same wire as more turns.",
-             "Before the emf is read, the pickup coil has been wound with",
-             "For an earlier run only, the pickup coil had been wound with", EVENT,
-             "The pickup coil had been wound with the extra wire in an earlier run only; in this run it has the wire it has at the start of the run.",
+             "During the session, before the emf is read, the pickup coil has been wound with",
+             "On an earlier day, for one run, the pickup coil had been wound with", EVENT,
+             "The pickup coil had been wound with the extra wire on an earlier day, for one run; when today's session begins it has the wire it has when today's session begins.",
              ("much longer than its radius", "no magnetic material"), "length"),
     ),
     notes="M500 phase 4 b02 (repaired after wave 6): R is an extra length of the same wire wound on to the pickup coil as more turns (the base states the wire of the "
-          "coil at the start of the run); C is the length of the solenoid (not in the base); K is the radius of the solenoid (larger than the turns of the pickup coil; "
+          "coil when today's session begins); C is the length of the solenoid (not in the base); K is the radius of the solenoid (larger than the turns of the pickup coil; "
           "the foil is the emf if the coil were wider than the solenoid, when only the flux of the solenoid links it).")
 
 # --- S415 --------------------------------------------------------------------------------------------------------------------------
@@ -204,18 +204,18 @@ S415 = _spec(
                            "and its field are as stated.",
     scene_refs=("water level",), target_terms=("cable", "conductor", "gap", "current"),
     pairs=(
-        Pair("p0", "Before the stored energy is found, an extra {value} {unit} {relation}.", "of the same cable is joined on in series at its far end",
-             "of clear tubing is joined on to the water level", CO,
+        Pair("p0", "During the session, before the stored energy is found, an extra {value} {unit} {relation}.", "of the same cable has been joined on in series at its far end",
+             "of clear tubing has been joined on to the water level, to span the bench", CO,
              "Joining more tube to the water level changes the water level only; the cable keeps its stated length, and the field in its gap is as stated.",
              ("steady current", "no magnetic material"), "length",
              before_context_reason="The R sentence refers to 'the cable' and to the stored energy before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same cable.",
-             "Before the stored energy is found, the cable has been extended in series by",
-             "For an earlier run only, the cable had been extended in series by", EVENT,
-             "The cable had been lengthened by the extra length in an earlier run only; in this run the cable has the length it has at the start of the run.",
+             "During the session, before the stored energy is found, the cable has been extended in series by",
+             "On an earlier day, for one run, the cable had been extended in series by", EVENT,
+             "The cable had been lengthened by the extra length on an earlier day, for one run; when today's session begins the cable has the length it has when today's session begins.",
              ("steady current", "no magnetic material"), "length"),
     ),
-    notes="M500 phase 4 b02: R is an extra length of the same cable joined on in series (the base states the length of the cable at the start of the run); "
+    notes="M500 phase 4 b02: R is an extra length of the same cable joined on in series (the base states the length of the cable when today's session begins); "
           "no C and no K (see NO_C, NO_K).")
 
 # --- S416 --------------------------------------------------------------------------------------------------------------------------
@@ -238,18 +238,18 @@ S416 = _spec(
                            "floor and puts no force on the frame, so the mass of the frame and the field are as stated.",
     scene_refs=("tripod",), target_terms=("frame", "track", "ramp", "field", "leading side"),
     pairs=(
-        Pair("p0", "Before the frame is released, an extra {value} {unit} {relation}.", "of insulating plastic is glued to the frame",
-             "of ballast is hung from the wooden tripod", CO,
+        Pair("p0", "During the session, before the frame is released, an extra {value} {unit} {relation}.", "of insulating plastic has been glued to the frame",
+             "of ballast has been hung from the wooden tripod", CO,
              "Ballast hung from the wooden tripod is carried by the floor and puts no force on the frame; the frame has its stated mass, and the ramp, the track and the "
              "field are as stated.", ("smooth horizontal insulating track", "self-inductance of the frame is negligible"), "mass",
              before_context_reason="The R sentence refers to 'the frame' before the context introduces it."),
         Pair("p1", "{relation} an extra {value} {unit} of insulating plastic.",
-             "Before the frame is released, the frame has been loaded with",
-             "For an earlier run only, the frame had been loaded with", EVENT,
-             "The frame had been loaded with the extra plastic in an earlier run only; in this run nothing else is fixed to the frame and it has its stated mass.",
+             "During the session, before the frame is released, the frame has been loaded with",
+             "On an earlier day, for one run, the frame had been loaded with", EVENT,
+             "The frame had been loaded with the extra plastic on an earlier day, for one run; when today's session begins nothing else is fixed to the frame and it has its stated mass.",
              ("smooth horizontal insulating track", "self-inductance of the frame is negligible"), "mass"),
     ),
-    notes="M500 phase 4 b02: R is an extra mass of insulating plastic glued to the frame (the base states the mass of the frame at the start of the run, with nothing else fixed to it); K "
+    notes="M500 phase 4 b02: R is an extra mass of insulating plastic glued to the frame (the base states the mass of the frame when today's session begins, with nothing else fixed to it); K "
           "is the length of the frame in the direction of travel (longer than the stopping distance; the foil is the distance at which the braking would end, the "
           "length of the frame, if it were shorter); no C (see NO_C).")
 
@@ -272,39 +272,39 @@ S417 = _spec(
                            "and adding optical fibre to it changes nothing about the disc, the field or the wire, so they are as stated.",
     scene_refs=("fibre-optic link",), target_terms=("disc", "wire", "circuit", "brushes", "axle", "magnet"),
     pairs=(
-        Pair("p0", "Before the circuit is closed, an extra {value} {unit} {relation}.", "of the same resistance wire is added in series to the coil",
-             "of optical fibre is added to the fibre-optic link from the light gate", CO,
+        Pair("p0", "During the session, before the circuit is closed, an extra {value} {unit} {relation}.", "of the same resistance wire has been added in series to the coil",
+             "of optical fibre has been added to the fibre-optic link from the light gate", CO,
              "Adding optical fibre to the fibre-optic link changes the link only; the coil of wire keeps its length, and the disc and the field are as stated.",
              ("self-inductance of the circuit is negligible", "bearings and air exert no torque"), "length",
              before_context_reason="The R sentence refers to 'the coil' and to the circuit before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same resistance wire.",
-             "Before the circuit is closed, the coil has been lengthened in series by",
-             "For an earlier run only, the coil had been lengthened in series by", EVENT,
-             "The coil had been lengthened by the extra wire in an earlier run only; in this run the coil has the length of wire it has at the start of the run.",
+             "During the session, before the circuit is closed, the coil has been lengthened in series by",
+             "On an earlier day, for one run, the coil had been lengthened in series by", EVENT,
+             "The coil had been lengthened by the extra wire on an earlier day, for one run; when today's session begins the coil has the length of wire it has when today's session begins.",
              ("self-inductance of the circuit is negligible", "bearings and air exert no torque"), "length"),
     ),
     notes="M500 phase 4 b02 (repaired after wave 6): R is an extra length of the same resistance wire added in series (the base states the length of the wire at the "
-          "start of the run); K is the radius of the pole faces (larger than the disc; the foil is the time if the field covered only the radius q); no C (see NO_C).")
+          "start of today's session); K is the radius of the pole faces (larger than the disc; the foil is the time if the field covered only the radius q); no C (see NO_C).")
 
 # --- S418 --------------------------------------------------------------------------------------------------------------------------
 
 S418 = _spec(
-    "S418", quantity_phrase="a further length", quantity_type="length", unit="cm", values=(13.0, 20.0, 32.0), heldout_values=(16.0, 29.0),
+    "S418", quantity_phrase="a further length", quantity_type="length", unit="cm", values=(13.0, 24.0, 32.0), heldout_values=(16.0, 29.0),
     relevant=rv.RelevantWiring("l", "add", "Winding of the same kind, with the same turns in each metre, wound on at one end lengthens the winding, so l becomes l + q."),
     scene_clause="A clear plastic safety screen on a wooden stand stands in front of the switch.",
-    scene_object_rationale="The clear plastic safety screen and its wooden stand carry no current and are not magnetic; moving the screen farther from the switch changes "
+    scene_object_rationale="The clear plastic safety screen and its wooden stand carry no current and are not magnetic; fitting more plastic to the side of the screen changes "
                            "the screen only, so the solenoid, the resistor and the battery are as stated.",
     scene_refs=("safety screen",), target_terms=("winding", "solenoid", "tube", "turns", "battery", "resistor", "circuit"),
     pairs=(
-        Pair("p0", "Before the switch is closed, {relation} {value} {unit}.", "more winding is wound on at one end, lengthening it by",
-             "the safety screen is moved farther from the switch by", CO,
-             "Moving the safety screen farther from the switch changes the screen only; the winding keeps its length and turns in each metre, and the resistor "
-             "and the battery are as stated.", ("long compared with the radius", "no magnetic material"), "a distance",
+        Pair("p0", "During the session, before the switch is closed, an extra {value} {unit} {relation}.", "of the same winding has been wound on at one end",
+             "of clear plastic has been fitted to the side of the safety screen", CO,
+             "Fitting more plastic to the side of the safety screen changes the screen only; the winding keeps its length and turns in each metre, and the resistor "
+             "and the battery are as stated.", ("long compared with the radius", "no magnetic material"), "length",
              before_context_reason="The R sentence refers to 'the winding' and to the switch before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same winding.",
-             "Before the switch is closed, the winding has been lengthened at one end by",
-             "For an earlier run only, the winding had been lengthened at one end by", EVENT,
-             "The winding had been lengthened by the extra length in an earlier run only; in this run the winding is as described for the start of the run.",
+             "During the session, before the switch is closed, the winding has been lengthened at one end by",
+             "On an earlier day, for one run, the winding had been lengthened at one end by", EVENT,
+             "The winding had been lengthened by the extra length on an earlier day, for one run; when today's session begins the winding is as described for the start of today's session.",
              ("long compared with the radius", "no magnetic material"), "length"),
     ),
     notes="M500 phase 4 b02 (repaired after wave 6): R is more of the same winding wound on at one end (the base states the length of the winding at the start of the "
@@ -315,25 +315,25 @@ S418 = _spec(
 S419 = _spec(
     "S419", quantity_phrase="a further mass", quantity_type="mass", unit="g", values=(30.0, 55.0, 70.0), heldout_values=(40.0, 65.0),
     relevant=rv.RelevantWiring("m", "add", "Insulating plastic strapped to the middle of the rod adds its mass to the rod, so m becomes m + q."),
-    scene_clause="A glass beaker of water, with a thermometer in it, stands on a wooden shelf beside the apparatus to show the temperature of the room.",
-    scene_object_rationale="The glass beaker, the water and the thermometer carry no current and are not magnetic, and the beaker stands on a wooden shelf; pouring more water "
-                           "into it changes the beaker only, so the rod, its wires and the field are as stated.",
-    scene_refs=("beaker",), target_terms=("rod", "wires", "swing", "pulse", "field"),
+    scene_clause="A wooden board carrying a plastic protractor stands on a wooden base behind the rod to show the angle of the swing.",
+    scene_object_rationale="The wooden board, its plastic protractor and its wooden base carry no current and are not magnetic; adding dry sand to the base to steady it "
+                           "changes the board only, so the rod, its wires and the field are as stated.",
+    scene_refs=("board",), target_terms=("rod", "wires", "swing", "pulse", "field"),
     pairs=(
-        Pair("p0", "Before the pulse is sent, an extra {value} {unit} {relation}.", "of insulating plastic is strapped to the middle of the rod",
-             "of water is poured into the glass beaker", CO,
-             "Pouring more water into the glass beaker changes the beaker only, which stands on the shelf; the rod has the mass it has at the start of the run, and the "
+        Pair("p0", "During the session, before the pulse is sent, an extra {value} {unit} {relation}.", "of insulating plastic has been strapped to the middle of the rod",
+             "of dry sand has been added to the base of the wooden board", CO,
+             "Adding dry sand to the base of the wooden board changes the board only, which stands apart from the rod; the rod has the mass it has when today's session begins, and the "
              "wires and the field are as stated.", ("hangs level", "does not move appreciably while it lasts"), "mass",
              before_context_reason="The R sentence refers to 'the rod' and to the pulse before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of insulating plastic.",
-             "Before the pulse is sent, the rod has been loaded at its middle with",
-             "For an earlier run only, the rod had been loaded at its middle with", EVENT,
-             "The rod had been loaded with the extra plastic in an earlier run only; in this run nothing else is fixed to the rod and it has its stated mass.",
+             "During the session, before the pulse is sent, the rod has been loaded at its middle with",
+             "On an earlier day, for one run, the rod had been loaded at its middle with", EVENT,
+             "The rod had been loaded with the extra plastic on an earlier day, for one run; when today's session begins nothing else is fixed to the rod and it has its stated mass.",
              ("hangs level", "does not move appreciably while it lasts"), "mass"),
     ),
     notes="M500 phase 4 b02 (repaired after wave 6): R is an extra mass of insulating plastic strapped to the middle of the rod (the base states the mass of the rod at "
-          "the start of the run, with nothing else fixed to it, and that the wires hang vertical and parallel at rest); the claim label is the generic 'a further mass', "
-          "which names the plastic of R and the water of D alike; no C and no K (see NO_C, NO_K).")
+          "the start of today's session, with nothing else fixed to it, and that the wires hang vertical and parallel at rest, and that the rod hangs at rest with both wires vertical just before the pulse); the claim label is the generic 'a further mass', "
+          "which names the plastic of R and the sand of D alike; no C and no K (see NO_C, NO_K).")
 
 # --- S420 --------------------------------------------------------------------------------------------------------------------------
 
@@ -347,20 +347,20 @@ S420 = _spec(
                            "more light guide to it changes nothing about the coil, the field or the fibre, so they are as stated.",
     scene_refs=("light guide",), target_terms=("coil", "fibre", "galvanometer", "pole pieces", "mirror", "wire", "turns"),
     pairs=(
-        Pair("p0", "Before the current is passed, an extra {value} {unit} {relation}.", "of the same wire is wound on the coil as more turns",
-             "of light guide is added to the light guide of the scale", CO,
+        Pair("p0", "During the session, before the current is passed, an extra {value} {unit} {relation}.", "of the same wire has been wound on the coil as more turns",
+             "of light guide has been added to the light guide of the scale", CO,
              "Adding light guide to the light guide of the scale changes the light guide only; the coil keeps its wire and turns, and the fibre and the field are as stated.",
              ("radial", "elastic limit"), "length",
              before_context_reason="The R sentence refers to 'the coil' and to the current before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same wire as more turns.",
-             "Before the current is passed, the coil has been wound with",
-             "For an earlier run only, the coil had been wound with", EVENT,
-             "The coil had been wound with the extra wire in an earlier run only; in this run the coil has the wire it has at the start of the run.",
+             "During the session, before the current is passed, the coil has been wound with",
+             "On an earlier day, for one run, the coil had been wound with", EVENT,
+             "The coil had been wound with the extra wire on an earlier day, for one run; when today's session begins the coil has the wire it has when today's session begins.",
              ("radial", "elastic limit"), "length"),
     ),
     notes="M500 phase 4 b02 (repaired after wave 6): R is an extra length of the same wire wound on the coil as more turns, an ordinary change for a galvanometer coil "
           "(the first draft spliced extra length onto a 15-micrometre quartz fibre, which both judges found implausible); the base states the wire of the coil at the "
-          "start of the run; no C and no K (see NO_C, NO_K).")
+          "start of today's session; no C and no K (see NO_C, NO_K).")
 
 ROLE_SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S411, S412, S413, S414, S415, S416, S417, S418, S419, S420)}
 SPECS = ROLE_SPECS
