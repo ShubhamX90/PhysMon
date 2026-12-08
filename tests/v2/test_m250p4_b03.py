@@ -406,18 +406,23 @@ def test_the_panel_wording_rules(sid):
     # an earlier experiment and is in the past tense
     assert p1.r_attach.startswith("Before "), p1.r_attach
     assert re.search(r"\bhas (been|added|grown)\b", p1.r_attach) and not re.search(r"\b(was|were|had|also)\b", p1.r_attach)
-    assert p1.d_attach.startswith(("For an earlier experiment only, ", "On an earlier occasion only, ")) and re.search(r"\bhad (been|added|grown)\b", p1.d_attach)
+    assert p1.d_attach.startswith(("For an earlier experiment only, ", "On an earlier occasion only, ", "For an earlier run only, ")) and re.search(r"\bhad (been|added|grown)\b", p1.d_attach)
     assert not re.search(r"\bafter\b|\bwas set\b|\bhad been set\b|\bset to\b", r2.pair_sentence(p1, "R", spec.values[0], spec.unit))
     # rule 2: no R sentence contradicts a stated condition or value
     for pair in spec.pairs:
         text = r2.pair_sentence(pair, "R", spec.values[0], spec.unit)
         assert not re.search(r"\bset\b|\bheld at\b|\bfixed at\b|\binstead\b|\bnow\b", text), text
     # rule 3: the action on the co-present object is an ordinary one for that kind of object
-    ordinary = {"S421": "of travel is wound out on the microscope", "S422": "the reference electrometer",
-                "S423": "of cord is let out to lower the thermometer in its cage", "S424": "of height is given to the stand of the reading telescope",
-                "S425": "the Faraday pail", "S426": "of height is given to the camera by extending its tripod legs",
-                "S427": "of chain is let out to lower the barometer in its cage", "S428": "the photomultiplier tube",
-                "S429": "the gold-leaf electroscope", "S430": "of cord is let out to lower the hygrometer in its cage"}
+    ordinary = {"S421": "to focus it on the dial, the microscope is moved closer to the dial by",
+                    "S422": "to check the charge meter, the calibration capacitor is given a further",
+                    "S423": "to cut the glare on the dial, the lamp is moved farther from the dial by",
+                    "S424": "of packing is put under the telescope stand to level the telescope",
+                    "S425": "to check the charge meter, the test ball is given a further",
+                    "S426": "of height is given to the camera by extending its tripod legs to see the dial",
+                    "S427": "to take in the whole dial, the magnifier is moved farther from the dial by",
+                    "S428": "to check the voltmeter, the calibration circuit voltage is raised by a further",
+                    "S429": "to check the meter, the test capacitor is charged up further by",
+                    "S430": "of optical fibre is added to the fibre-optic link to reach the laptop on a farther bench"}
     assert p0.d_attach == ordinary[sid]
     assert not re.search(r"\b\d+(\.\d+)?\s*(cm|mm|degrees|°)\b", spec.scene_clause)
     # rule 4: the co-present object is never 'a second ...' or 'identical'
@@ -581,7 +586,7 @@ def test_rule_7_pair_1_d_opens_with_for_an_earlier_experiment_only_and_r_has_no_
     n_sentence = r2.pair_sentence(p1, "D", None, spec.unit)
     r_sentence = r2.pair_sentence(p1, "R", spec.values[0], spec.unit)
     for text in (d_sentence, n_sentence):
-        assert text.startswith(("For an earlier experiment only, ", "On an earlier occasion only, ")) and text.lower().count("only") == 1, text
+        assert text.startswith(("For an earlier experiment only, ", "On an earlier occasion only, ", "For an earlier run only, ")) and text.lower().count("only") == 1, text
         assert "also" not in text.lower()
     assert "only" not in r_sentence.lower() and "also" not in r_sentence.lower() and r_sentence.startswith("Before ")
     assert " has " in r_sentence and " had " in d_sentence  # the perfect tense of R against the past perfect of D
@@ -626,3 +631,19 @@ def test_no_meta_wording_in_the_base_text(sid):
     assert not re.search(r"\b(given|stated|the original|for this problem|assume)\b", text), text
     raw = lf.STRUCTURES[sid].render.context
     assert "{g}" not in raw or "g = {g} m/s²" in raw  # every constant the solver uses is stated with its value
+
+
+@pytest.mark.parametrize("sid", SIDS)
+def test_no_base_value_is_stated_as_made_or_before_any_change(sid):
+    # lesson AA: every base value is stated as it is at the start of the present run, never "as made, before any ..."
+    text = lf.STRUCTURES[sid].render.context.lower()
+    assert not re.search(r"\bas (made|wound|built|fitted|first wound)\b|\bbefore (any|anything)\b|first charging|\bat first\b", text), text
+    assert "start of the run" in text or "run begins" in text, text
+    spec = SPECS[sid]
+    assert not re.search(r"before any|as made|as wound", " ".join(p.d_rationale for p in spec.pairs).lower())
+    assert spec.pairs[1].d_attach.startswith("For an earlier run only, ")
+
+
+def test_s422_states_the_probe_is_a_point_charge_with_negligible_polarisation():
+    text = lf.STRUCTURES["S422"].render.context
+    assert "treated as a point charge" in text and "polarisation" in text and "induces" in text

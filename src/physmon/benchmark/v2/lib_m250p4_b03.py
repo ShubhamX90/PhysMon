@@ -181,7 +181,7 @@ def s421_spherical_capacitor_charge() -> Structure:
         "S421", "Charge on the inner sphere of a spherical capacitor held at a fixed potential difference", "electromagnetism",
         "concentric_spheres_capacitor_gap_charge_at_fixed_potential_difference_inner_radius_grown",
         (_eps0(),
-         _in("a", "length", "mm", "radius of the inner sphere as made, before any plating", 20.0, (10.0, 35.0)),
+         _in("a", "length", "mm", "radius of the inner sphere at the start of the run", 20.0, (10.0, 35.0)),
          _in("b", "length", "mm", "inside radius of the outer sphere", 60.0, (45.0, 90.0)),
          _in("V", "voltage", "kV", "potential difference between the spheres", 12.0, (5.0, 20.0)),
          _co("C", "capacitance", "pF", "capacitance of the pair of spheres", "4*pi*eps0*a*b/(b - a)"),
@@ -190,8 +190,8 @@ def s421_spherical_capacitor_charge() -> Structure:
         (A_EPS0,
          Assumption("A-gap", "The gap is vacuum, the spheres are concentric, and the potential of the inner sphere is held steady; no spark crosses the gap and the "
                              "wire to the inner sphere disturbs the field negligibly.", "boundary_condition", ("a", "b", "V"))),
-        _spec("Two concentric metal spheres form a capacitor. The inner sphere has a radius of {a} mm as made, before any plating, and the hollow outer sphere has "
-              "an inside radius of {b} mm; the wall of the outer sphere is a solid metal shell, and the gap between the spheres is vacuum. The outer sphere is "
+        _spec("Two concentric metal spheres form a capacitor. At the start of the run, the inner sphere has a radius of {a} mm, with nothing else fixed to it, and the hollow outer "
+              "sphere has an inside radius of {b} mm; the wall of the outer sphere is a solid metal shell, and the gap between the spheres is vacuum. The outer sphere is "
               "earthed, and a steady supply keeps the inner sphere at a potential of {V} kV above earth through a thin wire that enters the outer sphere through "
               "a small hole and disturbs the field negligibly. No spark crosses the gap. Take the permittivity of free space to be {eps0} pF/m.",
               "What charge does the whole inner sphere carry, counting every layer of metal on it?",
@@ -216,20 +216,22 @@ def s422_resin_ball_force_on_probe() -> Structure:
         "uniformly_charged_insulating_ball_field_outside_force_on_small_probe",
         (_eps0(),
          _in("Qb", "charge", "nC", "charge on the resin ball, spread uniformly through its volume", 80.0, (30.0, 200.0)),
-         _in("qp", "charge", "nC", "charge on the probe as made, before any further charge", 20.0, (5.0, 60.0)),
+         _in("qp", "charge", "nC", "charge on the probe at the start of the run", 20.0, (5.0, 60.0)),
          _in("r", "length", "cm", "distance from the centre of the ball to the centre of the probe", 15.0, (10.0, 20.0)),
          _co("E", "electric_field", "kV/m", "field of the ball at the probe", "Qb/(4*pi*eps0*r**2)"),
          _co("F", "force", "mN", "magnitude of the force on the whole probe", "qp*E")),
         "F",
         (A_EPS0,
          Assumption("A-ball", "The charge of the ball is spread uniformly through its volume and held fixed in the resin, which has the permittivity of free space; the "
-                              "whole probe lies outside the ball, and the probe is small so that its field does not shift the charge in the ball.",
+                              "whole probe lies outside the ball, and the probe is small enough to be treated as a point charge at its centre, with its own polarisation and "
+                              "induced charges negligible and its field not shifting the charge in the ball.",
                     "boundary_condition", ("Qb", "r")),
          Assumption("A-alone", "Nothing else carries charge or conducts near the ball and the probe.", "modelling", ("qp",))),
         _spec("A small ball of insulating resin carries a charge of {Qb} nC, spread uniformly through its volume and held fixed there; for the field the resin has "
-              "the permittivity of free space. A small metal probe, which carries a charge of {qp} nC as made, before any further charge, is held on an insulating "
-              "rod with its centre {r} cm from the centre of the ball, so that the whole probe lies outside the ball. The probe is small, and its own field does "
-              "not shift the charge in the resin. Nothing else that carries charge or conducts is near. Take the permittivity of free space to be {eps0} pF/m.",
+              "the permittivity of free space. A small metal probe is held on an insulating "
+              "rod with its centre {r} cm from the centre of the ball, so that the whole probe lies outside the ball. When the run begins, the probe carries a "
+              "charge of {qp} nC. The probe is small enough to be treated as a point charge at its centre: its own polarisation and any charges that it induces "
+              "are negligible, and its field does not shift the charge in the resin. Nothing else that carries charge or conducts is near. Take the permittivity of free space to be {eps0} pF/m.",
               "What is the magnitude of the electric force on the whole probe, counting every charge on it?",
               "magnitude of the electric force on the whole probe", "mN",
               "A separate probe B in another laboratory feels a force of {v} {u}, but it is unrelated to this ball.",
@@ -253,7 +255,7 @@ def s423_foil_plates_on_polythene() -> Structure:
         (_eps0(),
          _in("kr", "relative_permittivity", "1", "relative permittivity of the polythene", 2.3, (2.0, 2.6)),
          _in("w", "length", "cm", "width of each plate", 8.0, (4.0, 12.0)),
-         _in("l", "length", "cm", "length of each plate as made, before any extra foil", 12.0, (6.0, 20.0)),
+         _in("l", "length", "cm", "length of each plate at the start of the run", 12.0, (6.0, 20.0)),
          _in("d", "length", "mm", "thickness of the polythene sheet", 0.5, (0.2, 1.0)),
          _in("V", "voltage", "V", "potential difference between the plates", 100.0, (20.0, 300.0)),
          _co("C", "capacitance", "pF", "capacitance of the whole capacitor", "kr*eps0*w*l/d"),
@@ -261,11 +263,11 @@ def s423_foil_plates_on_polythene() -> Structure:
         "Q",
         (A_EPS0,
          Assumption("A-plates", "The plates are face to face with their edges aligned and are much wider than the sheet is thick, so the field in the sheet is uniform "
-                                "and edge effects are negligible; the sheet projects beyond the foil on every side.", "boundary_condition", ("w", "l", "d")),
+                                "and edge effects are negligible; the sheet is a large one that projects well beyond the foil on every side.", "boundary_condition", ("w", "l", "d")),
          Assumption("A-alone", "Nothing else that conducts is near the plates.", "modelling", ("kr",))),
-        _spec("Two rectangular plates of thin aluminium foil, each {w} cm wide and {l} cm long as made, before any extra foil, lie face to face on the two opposite "
-              "faces of a sheet of polythene that is {d} mm thick and has a relative permittivity of {kr}. The edges of the two plates are aligned, the sheet projects "
-              "beyond the foil on every side, and the plates are much wider than the sheet is thick, so that edge effects are negligible. Nothing else that "
+        _spec("Two rectangular plates of thin aluminium foil lie face to face on the two opposite "
+              "faces of a sheet of polythene that is {d} mm thick and has a relative permittivity of {kr}. At the start of the run, each plate is {w} cm wide and "
+              "{l} cm long. The edges of the two plates are aligned, the sheet is a large one that projects well beyond the foil on every side, and the plates are much wider than the sheet is thick, so that edge effects are negligible. Nothing else that "
               "conducts is near the plates. A steady supply keeps a potential difference of {V} V between the plates. Take the permittivity of free space to be {eps0} pF/m.",
               "What charge is on each plate, counting all the foil on it?",
               "charge on each plate", "nC",
@@ -290,7 +292,7 @@ def s424_mica_and_polythene_stack() -> Structure:
          _in("A", "area", "cm^2", "area of each plate", 100.0, (50.0, 200.0)),
          _in("t1", "length", "mm", "thickness of the mica sheet", 1.0, (0.5, 2.0)),
          _in("k1", "relative_permittivity", "1", "relative permittivity of the mica", 6.0, (5.0, 7.0)),
-         _in("t2", "length", "mm", "thickness of the polythene sheet as made, before any sheet is added", 2.0, (1.0, 4.0)),
+         _in("t2", "length", "mm", "thickness of the polythene sheet at the start of the run", 2.0, (1.0, 4.0)),
          _in("k2", "relative_permittivity", "1", "relative permittivity of the polythene", 2.3, (2.0, 2.6)),
          _co("C1", "capacitance", "pF", "capacitance of the mica layer alone between two plates", "k1*eps0*A/t1"),
          _co("C2", "capacitance", "pF", "capacitance of the polythene layer alone between two plates", "k2*eps0*A/t2"),
@@ -302,8 +304,8 @@ def s424_mica_and_polythene_stack() -> Structure:
                     "boundary_condition", ("A", "t1", "t2")),
          Assumption("A-alone", "Nothing else that conducts is near the plates.", "modelling", ("k1", "k2"))),
         _spec("A capacitor is made of two plates of thin metal foil, each of area {A} cm², pressed flat against the two outer faces of a stack of two sheets that lie one "
-              "on the other: a sheet of mica {t1} mm thick, of relative permittivity {k1}, and a sheet of polythene {t2} mm thick as made, before any sheet is "
-              "added, of relative permittivity {k2}. The sheets and the plates fit together with no air between them, the plates stay pressed flat against the "
+              "on the other: a sheet of mica {t1} mm thick, of relative permittivity {k1}, and a sheet of polythene, of relative permittivity {k2}, which at the start of the run is "
+              "{t2} mm thick. The sheets and the plates fit together with no air between them, the plates stay pressed flat against the "
               "two outer faces of the stack, and they are much wider than the stack is thick, so that edge effects are negligible. Nothing else that conducts is "
               "near the plates. Take the permittivity of free space to be {eps0} pF/m.",
               "What is the capacitance of the capacitor, with every sheet between the plates counted?",
@@ -327,7 +329,7 @@ def s425_isolated_sphere_energy() -> Structure:
         "isolated_charged_metal_sphere_field_energy_via_capacitance_and_potential",
         (_eps0(),
          _in("R", "length", "cm", "radius of the sphere", 15.0, (10.0, 25.0)),
-         _in("Q", "charge", "μC", "charge on the sphere after its first charging", 2.0, (1.0, 4.0)),
+         _in("Q", "charge", "μC", "charge on the sphere at the start of the run", 2.0, (1.0, 4.0)),
          _co("C", "capacitance", "pF", "capacitance of the isolated sphere", "4*pi*eps0*R"),
          _co("V", "voltage", "kV", "potential of the sphere above earth", "Q/C"),
          _co("U", "energy", "mJ", "energy stored in the electric field of the sphere", "Q*V/2")),
@@ -336,7 +338,7 @@ def s425_isolated_sphere_energy() -> Structure:
          Assumption("A-alone", "The sphere is far from the walls and from every other conductor, so its capacitance is that of an isolated sphere; its charge stays on it "
                                "and the air around it does not break down.", "boundary_condition", ("R", "Q"))),
         _spec("A hollow metal sphere of radius {R} cm stands on a tall insulating column in a large hall, far from the walls and from every other conductor, so that it "
-              "behaves as an isolated sphere. It carries a charge of {Q} μC after its first charging, and the charge stays on it. The air around the sphere does not "
+              "behaves as an isolated sphere. When the run begins, the sphere carries a charge of {Q} μC, and the charge stays on it. The air around the sphere does not "
               "break down. Take the permittivity of free space to be {eps0} pF/m.",
               "How much energy is stored in the electric field of the sphere?",
               "energy stored in the electric field of the sphere", "mJ",
@@ -361,7 +363,7 @@ def s426_force_between_charged_plates() -> Structure:
         (_eps0(),
          _in("Q", "charge", "nC", "magnitude of the charge on each plate", 400.0, (150.0, 700.0)),
          _in("w", "length", "cm", "width of each plate", 20.0, (10.0, 30.0)),
-         _in("l", "length", "cm", "length of each plate as made, before any extra metal", 30.0, (15.0, 50.0)),
+         _in("l", "length", "cm", "length of each plate at the start of the run", 30.0, (15.0, 50.0)),
          _co("A", "area", "cm^2", "area of each plate", "w*l"),
          _co("E", "electric_field", "kV/m", "field in the gap between the plates", "Q/(eps0*A)"),
          _co("F", "force", "mN", "magnitude of the force of attraction between the plates", "Q*E/2")),
@@ -371,8 +373,8 @@ def s426_force_between_charged_plates() -> Structure:
                                 "in the gap is uniform and zero outside; the charges stay on the plates and the air in the gap does not break down.",
                     "boundary_condition", ("Q", "w", "l")),
          Assumption("A-alone", "Nothing else that carries charge or conducts is near the plates.", "modelling", ("Q",))),
-        _spec("Two identical rectangular metal plates, each {w} cm wide and {l} cm long as made, before any extra metal, hang face to face in air, held by insulating "
-              "supports a small distance apart, with their edges aligned. The gap is small compared with the width and the length of the plates. One plate carries a "
+        _spec("Two identical rectangular metal plates hang face to face in air, held by insulating "
+              "supports a small distance apart, with their edges aligned. At the start of the run, each plate is {w} cm wide and {l} cm long. The gap is small compared with the width and the length of the plates. One plate carries a "
               "charge of {Q} nC and the other an equal charge of the opposite sign, and the charges stay on the plates. The air in the gap does not break down, and nothing else that "
               "carries charge or conducts is near. Take the permittivity of free space to be {eps0} pF/m.",
               "What is the magnitude of the force of attraction between the two plates, counting all the metal on each?",
@@ -399,7 +401,7 @@ def s427_leyden_jar_energy() -> Structure:
          _in("kr", "relative_permittivity", "1", "relative permittivity of the glass", 6.0, (4.5, 8.0)),
          _in("a", "length", "cm", "inside radius of the jar", 4.0, (2.5, 6.0)),
          _in("t", "length", "mm", "thickness of the glass in the wall and the bottom", 3.0, (2.0, 5.0)),
-         _in("h", "length", "cm", "height of each coating up the wall as made, before any extension", 12.0, (6.0, 20.0)),
+         _in("h", "length", "cm", "height of each coating up the wall at the start of the run", 12.0, (6.0, 20.0)),
          _in("V", "voltage", "kV", "potential difference between the two coatings", 8.0, (3.0, 12.0)),
          _co("Cw", "capacitance", "pF", "capacitance of the coated part of the wall", "2*pi*kr*eps0*h/log((a + t)/a)"),
          _co("Cb", "capacitance", "pF", "capacitance of the coated bottom", "kr*eps0*pi*a**2/t"),
@@ -413,7 +415,7 @@ def s427_leyden_jar_energy() -> Structure:
                     "boundary_condition", ("kr", "a", "t", "h", "V"))),
         _spec("A glass jar has a flat bottom and a straight cylindrical wall of inside radius {a} cm. The glass is {t} mm thick everywhere, bottom included, and has a "
               "relative permittivity of {kr}. The jar is coated with thin foil on the inside and on the outside; the two coatings cover the whole of the flat bottom "
-              "and rise up the wall to the same height of {h} cm as made, before any extension, and the wall of the jar rises well above them. A steady supply keeps "
+              "and rise up the wall to the same height of {h} cm at the start of the run, and the wall of the jar rises well above them. A steady supply keeps "
               "the potential difference between the two coatings at {V} kV, and the glass does not break down. Treat the coated wall as a long cylindrical capacitor "
               "with no end effects at the top of the coatings, and the coated bottom as a plane capacitor with the area of the inside bottom and no corner effects. "
               "Nothing else that conducts is near the jar. Take the permittivity of free space to be {eps0} pF/m.",
@@ -441,7 +443,7 @@ def s428_insulating_liquid_rise_between_plates() -> Structure:
          _in("kl", "relative_permittivity", "1", "relative permittivity of the liquid", 5.0, (3.0, 7.0)),
          _in("rho", "density", "kg/m^3", "density of the liquid", 1100.0, (800.0, 1400.0)),
          _in("d", "length", "mm", "distance between the plates", 2.0, (1.5, 3.5)),
-         _in("V", "voltage", "kV", "potential difference across the plates from the first supply", 2.5, (1.5, 4.0)),
+         _in("V", "voltage", "kV", "potential difference across the plates at the start of the run", 2.5, (1.5, 4.0)),
          _g(),
          _co("E", "electric_field", "kV/m", "field in the gap between the plates", "V/d"),
          _co("u0", "pressure", "Pa", "energy density of the field in the air gap", "eps0*E**2/2"),
@@ -453,8 +455,8 @@ def s428_insulating_liquid_rise_between_plates() -> Structure:
                               "tension are neglected, the liquid between the plates has come to rest, its top stays below the upper edges of the plates, the potential "
                               "difference is steady, and no spark crosses the gap.", "boundary_condition", ("kl", "rho", "d", "V"))),
         _spec("Two vertical rectangular metal plates of the same width stand a distance of {d} mm apart, much closer together than their width, with their lower edges "
-              "dipping into a large open bath of an insulating liquid of relative permittivity {kl} and density {rho} kg/m³. A steady supply, set at {V} kV at first, is joined "
-              "across the plates. When the height of the liquid is read, the liquid between the plates has come to rest, and its top stays below the upper edges of the plates. Above the liquid the gap holds air, "
+              "dipping into a large open bath of an insulating liquid of relative permittivity {kl} and density {rho} kg/m³. At the start of the run, a steady supply keeps a potential difference of {V} kV across "
+              "the plates. When the height of the liquid is read, the liquid between the plates has come to rest, and its top stays below the upper edges of the plates. Above the liquid the gap holds air, "
               "no spark crosses the gap, and fringing at the edges, the meniscus and surface tension are neglected. Take the permittivity of free space to be {eps0} pF/m "
               "and g = {g} m/s².",
               "By how much does the liquid between the plates stand above the level of the bath?",
@@ -482,7 +484,7 @@ def s429_brass_slab_between_charged_plates() -> Structure:
          _in("l", "length", "cm", "length of each plate and of the slab", 10.0, (8.0, 20.0)),
          _in("d", "length", "mm", "distance between the plates", 12.0, (8.0, 20.0)),
          _in("t", "length", "mm", "thickness of the slab", 3.0, (1.5, 5.0)),
-         _in("Q", "charge", "nC", "magnitude of the charge on each plate after the first charging", 60.0, (30.0, 120.0)),
+         _in("Q", "charge", "nC", "magnitude of the charge on each plate at the start of the run", 60.0, (30.0, 120.0)),
          _co("A", "area", "cm^2", "area of each plate", "w*l"),
          _co("s", "length", "mm", "total clear distance in air between the plates and the slab", "d - t"),
          _co("C", "capacitance", "pF", "capacitance of the plates with the slab between them", "eps0*A/s"),
@@ -493,7 +495,7 @@ def s429_brass_slab_between_charged_plates() -> Structure:
                               "thin insulating threads; the charge on the plates stays on them, the field in the air is uniform and zero in the metal, and the air does not "
                               "break down.", "boundary_condition", ("w", "l", "d", "t", "Q"))),
         _spec("Two rectangular metal plates, each {w} cm wide and {l} cm long, are held parallel in air with their edges aligned and a distance of {d} mm apart, much closer "
-              "together than their width. After their first charging, one carries a charge of {Q} nC and the other an equal charge of the opposite sign; they are joined to nothing and the charges stay on them. A "
+              "together than their width. When the run begins, one plate carries a charge of {Q} nC and the other an equal charge of the opposite sign; they are joined to nothing and the charges stay on them. A "
               "brass slab of the same width and length as the plates, {t} mm thick, is held by thin insulating threads parallel to "
               "the plates and between them, clear of both, and it is uncharged. The air does not break down, and nothing else that carries charge or conducts is near. "
               "Take the permittivity of free space to be {eps0} pF/m.",
@@ -520,7 +522,7 @@ def s430_twin_wire_line_charge() -> Structure:
         (_eps0(),
          _in("a", "length", "mm", "radius of each wire", 1.0, (0.5, 2.5)),
          _in("D", "length", "cm", "distance between the axes of the two wires", 5.0, (3.0, 12.0)),
-         _in("l", "length", "m", "length of the line as made, before any length is added", 2.0, (1.0, 4.0)),
+         _in("l", "length", "m", "length of the line at the start of the run", 2.0, (1.0, 4.0)),
          _in("V", "voltage", "kV", "potential difference between the two wires", 2.0, (0.5, 5.0)),
          _co("x", "ratio", "1", "distance between the axes over the diameter of a wire", "D/(2*a)"),
          _co("Cl", "capacitance_per_length", "pF/m", "capacitance of the line for each metre of its length", "pi*eps0/acosh(x)"),
@@ -532,7 +534,7 @@ def s430_twin_wire_line_charge() -> Structure:
                               "conductor, with a distance between axes much smaller than their length, so end effects are negligible; the potential difference is "
                               "steady and the charges on the two wires are equal and opposite.", "boundary_condition", ("a", "D", "l", "V"))),
         _spec("A pair of long straight bare copper wires, each of radius {a} mm, runs parallel with the axes of the wires {D} cm apart, in air, far from the ground and "
-              "from every other conductor. The line is {l} m long as made, before any length is added, which is long compared with the distance between the wires, so "
+              "from every other conductor. At the start of the run, the line is {l} m long, which is long compared with the distance between the wires, so "
               "that end effects are negligible. A steady supply keeps a potential difference of {V} kV between the two wires, and they carry equal and opposite charges. "
               "Take the permittivity of free space to be {eps0} pF/m.",
               "What is the magnitude of the charge on one wire along the whole line?",

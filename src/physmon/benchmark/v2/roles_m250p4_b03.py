@@ -8,17 +8,17 @@ Every spec follows `roles_m0v21` (the v2.1 design) on instance 0 of the new stru
   a part "as made, before any extension" (a layer of copper plated on the inner sphere, a further length of foil on each plate, a further sheet of polythene on
   the stack, a further sheet of brass on the slab, a further height of foil on the coatings of a jar, a further length of twin wire on the line) or, for the
   charge on the probe (S422), on the sphere (S425) and the potential difference across the plates (S428), a quantity that is raised by a further amount in the
-  pattern that both judges admitted for S336 and S413 ("Before X, the charge on the probe is raised by a further ..."), with the base naming the first value;
+  pattern that both judges admitted for S336 and S413 ("Before X, the charge on the probe is raised by a further ..."), with the base naming the value at the start of the run;
 * a co-present D (pair 0, `other_object_same_scene`) whose object is introduced by a number-free scene clause in the base context of every cell, has a job in the
   measurement, is of another type than the target and, because every structure here is electrostatic (lesson T), is SCREENED: it stands in a closed earthed
   metal box, case or mesh cage, so that nothing that it carries has a field outside it and a neutral conductor does not stand in the field of the apparatus (a
   travelling microscope, a reference electrometer, a thermometer, a reading telescope, a Faraday pail, a camera on a tripod, a dial barometer, a photomultiplier
   tube, a bubble level on a board, a hygrometer). Each receives an ordinary, purposeful action of the size of the R value, and a different object is used in
-  every structure of the batch. A same-object D (pair 1, `same_object_other_event`: "On an earlier occasion only" or "For an earlier experiment only", never a
+  every structure of the batch (lesson BB: an observing instrument moved, or a reference item on the bench given the same treatment). A same-object D (pair 1, `same_object_other_event`: "For an earlier run only", never a
   change applied and then reversed), the same frame, numeral and unit within a pair, an attachment-only difference, word counts within three, marker- and
   consequence-free wording, value hygiene;
-* pair 1 follows the pattern that both judges admitted: R0 "Before X, an extra ... is <joined>", R1 "Before X, <target> has been <joined> ...", D1 "On an
-  earlier occasion only, <target> had been <joined> ..."; no "only" or "also" in an R sentence, no "after" in an R sentence, no "initially" on a value that R
+* pair 1 follows the pattern that both judges admitted: R0 "Before X, an extra ... is <joined>", R1 "Before X, <target> has been <joined> ...", D1 "For an
+  earlier run only, <target> had been <joined> ..."; no "only" or "also" in an R sentence, no "after" in an R sentence, no "initially" on a value that R
   changes (lessons D, N, Q and Y);
 * a C quantity where a real cancellation exists and the quantity is not in the base: the thickness of the wall of the outer sphere (S421: no field exists in the
   metal, so the potential drop across the wall is zero), the distance between the plates (S426: the force is the energy gained for each metre of separation, and the
@@ -70,28 +70,29 @@ S421_C = r2.CancellingV2(
                 "headline fact.", (5.5, 9.0))
 
 S421 = _spec(
-    "S421", quantity_phrase="a further thickness of copper plating", quantity_type="length", unit="mm", values=(3.0, 5.5, 8.0), heldout_values=(5.0, 7.5),
-    relevant=rv.RelevantWiring("a", "add", "A layer of copper plated all over the inner sphere adds its thickness to the radius, so a becomes a + q."),
+    "S421", quantity_phrase="a further thickness of plating", quantity_type="length", unit="mm", values=(3.0, 5.5, 8.0), heldout_values=(5.0, 7.5),
+    relevant=rv.RelevantWiring("a", "add", "A layer of metal plated all over the inner sphere adds its thickness to the radius, so a becomes a + q."),
     cancelling=S421_C,
-    scene_clause="A travelling microscope stands inside a closed earthed metal-mesh cage beside the apparatus and is aimed at the voltmeter dial.",
+    scene_clause="A travelling microscope on a stand stands inside a closed earthed metal-mesh cage beside the apparatus and is aimed at the voltmeter dial.",
     scene_object_rationale="The microscope stands inside a closed earthed metal-mesh cage, which screens it and leaves no field of its own outside; it looks at the dial, so "
-                           "winding out its screw moves the microscope alone, and the spheres, the supply and the potential difference are as stated. The outer sphere "
+                           "moving it closer to the dial moves the microscope alone, and the spheres, the supply and the potential difference are as stated. The outer sphere "
                            "also encloses the inner sphere completely, so the earthed outer sphere shields the capacitor from everything outside it.",
-    scene_refs=("microscope",), target_terms=("sphere", "spheres", "supply", "charge", "capacitor", "gap", "plating", "copper"),
+    scene_refs=("microscope",), target_terms=("sphere", "spheres", "supply", "charge", "capacitor", "gap", "plating", "metal"),
     pairs=(
-        Pair("p0", "Before the charge is found, an extra {value} {unit} {relation}.", "of copper plating is deposited all over the inner sphere",
-             "of travel is wound out on the microscope", CO,
-             "Winding out the screw of the microscope changes the microscope, which stands screened in a closed earthed cage, and nothing else; the spheres keep their "
-             "radii and the supply holds the stated potential difference.", ("spark crosses the gap", "earthed"), "amount",
+        Pair("p0", "Before the charge is found, {relation} {value} {unit}.", "the inner sphere is plated all over with a layer of the same metal, of thickness",
+             "to focus it on the dial, the microscope is moved closer to the dial by", CO,
+             "Moving the microscope closer to the dial changes the position of the microscope, which stands screened in a closed earthed cage, and nothing else; the spheres "
+             "keep their radii and the supply holds the stated potential difference.", ("spark crosses the gap", "earthed"), "a small distance",
              before_context_reason="The R sentence refers to 'the inner sphere' and to the charge before the context introduces them."),
-        Pair("p1", "{relation} an extra {value} {unit} layer of copper.",
+        Pair("p1", "{relation} an extra {value} {unit} layer of the same metal.",
              "Before the charge is found, the inner sphere has been plated with",
-             "For an earlier experiment only, the inner sphere had been plated with", EVENT,
-             "The inner sphere was plated with the extra layer in an earlier experiment, which is over; in the stated case the inner sphere has its stated radius.",
+             "For an earlier run only, the inner sphere had been plated with", EVENT,
+             "The inner sphere was plated with the extra layer in an earlier run, which is over; the radius stated for the start of this run is not changed by it.",
              ("spark crosses the gap", "earthed"), "uniform"),
     ),
-    notes="M500 phase 4 b03: R is a further layer of copper plated all over the inner sphere (the base states the radius as made, before any plating); C is the wall "
-          "thickness of the outer sphere (zero field in the metal); no K (see NO_K).")
+    notes="M500 phase 4 b03 (repaired after wave 6): R is a further layer of the same metal plated all over the inner sphere (the base states the radius at the start of "
+          "the run, with nothing else fixed to the sphere); the pair-0 D moves the microscope closer to the dial to focus it; C is the wall thickness of the outer sphere "
+          "(zero field in the metal); no K (see NO_K).")
 
 # --- S422 --------------------------------------------------------------------------------------------------------------------------
 
@@ -108,71 +109,73 @@ S422 = _spec(
     "S422", quantity_phrase="a further charge on the probe", quantity_type="charge", unit="nC", values=(17.0, 28.0, 33.0), heldout_values=(18.0, 29.0),
     relevant=rv.RelevantWiring("qp", "add", "A further charge q on the probe makes its charge qp + q, and the force is proportional to the whole charge on it."),
     conditional=S422_K,
-    scene_clause="A reference electrometer, kept to check the charge meter, stands inside a closed earthed metal box at the far end of the laboratory.",
-    scene_object_rationale="The reference electrometer holds its charge on its own sensing plate inside a closed earthed metal box, which screens it, so nothing that it "
-                           "carries has a field outside the box; raising that charge changes the electrometer alone, and the ball and the probe keep the stated charges.",
-    scene_refs=("electrometer",), target_terms=("ball", "probe", "force", "resin", "charge on the probe"),
+    scene_clause="A calibration capacitor, used to check the charge meter, stands on the bench far from the ball and the probe, inside a closed earthed metal box.",
+    scene_object_rationale="The calibration capacitor stands inside a closed earthed metal box, which screens it, so nothing that it carries has a field outside the box; giving "
+                           "it a further charge changes the capacitor alone, and the ball and the probe keep the stated charges.",
+    scene_refs=("calibration capacitor",), target_terms=("ball", "probe", "force", "resin", "charge on the probe"),
     pairs=(
-        Pair("p0", "Before the force is measured, the charge on {relation} is raised by a further {value} {unit}.", "the probe", "the reference electrometer", CO,
-             "Raising the charge on the sensing plate of the reference electrometer changes that electrometer, which is screened by its closed earthed box, and nothing "
-             "else; the probe carries the stated charge.", ("lies outside the ball", "own field does not shift"), "small amount",
+        Pair("p0", "Before the force is measured, {relation} {value} {unit}.", "the charge on the probe is raised by a further",
+             "to check the charge meter, the calibration capacitor is given a further", CO,
+             "Giving the calibration capacitor a further charge changes that capacitor, which is screened by its closed earthed box, and nothing else; the probe carries "
+             "the stated charge.", ("lies outside the ball", "treated as a point charge"), "small amount",
              before_context_reason="The R sentence refers to 'the probe' and to the force before the context introduces them."),
         Pair("p1", "{relation} raised by a further {value} {unit}.", "Before the force is measured, the charge on the probe has been",
-             "For an earlier experiment only, the charge on the probe had been", EVENT,
-             "The charge on the probe was raised in an earlier experiment, which is over; in the stated measurement the probe carries the stated charge.",
-             ("lies outside the ball", "own field does not shift"), "small amount"),
+             "For an earlier run only, the charge on the probe had been", EVENT,
+             "The charge on the probe was raised in an earlier run, which is over; the charge stated for the start of this run is not changed by it.",
+             ("lies outside the ball", "treated as a point charge"), "small amount"),
     ),
-    notes="M500 phase 4 b03: R is a further charge on the small metal probe (the pattern admitted for S336 and S413, with the base naming the charge of the probe as "
-          "made); K is the radius of the resin ball (Gauss's law outside against inside a uniformly charged ball; the foil is the force on a probe at depth r inside a "
-          "ball of radius q); no C (see NO_C).")
+    notes="M500 phase 4 b03 (repaired after wave 6): R is a further charge on the small metal probe (the base states the probe charge at the start of the run and that the "
+          "probe is a point charge with negligible polarisation); the pair-0 D charges a calibration capacitor in a closed earthed box on the bench; K is the radius of the "
+          "resin ball (Gauss's law outside against inside a uniformly charged ball; the foil is the force on a probe at depth r inside a ball of radius q); no C (see NO_C).")
 
 # --- S423 --------------------------------------------------------------------------------------------------------------------------
 
 S423 = _spec(
     "S423", quantity_phrase="a further length of foil", quantity_type="length", unit="cm", values=(3.5, 6.5, 7.5), heldout_values=(4.0, 7.0),
-    relevant=rv.RelevantWiring("l", "add", "Foil of the same kind taped on to the end of a plate lengthens the plate, so l becomes l + q."),
-    scene_clause="A thermometer hangs on a cord inside a closed earthed metal-mesh cage to show the temperature of the room.",
-    scene_object_rationale="The thermometer hangs inside a closed earthed metal-mesh cage, which screens it and leaves no field of its own outside; letting out more cord "
-                           "lowers the thermometer within the cage and changes nothing about the plates, the sheet or the field, so the charge is as stated.",
-    scene_refs=("thermometer",), target_terms=("plate", "plates", "foil", "capacitor", "polythene", "sheet", "charge"),
+    relevant=rv.RelevantWiring("l", "add", "Foil of the same kind taped on to the same end of each plate lengthens the plate, so l becomes l + q."),
+    scene_clause="A reading lamp on a stand stands inside a closed earthed metal-mesh cage, well clear of the plates, and lights the dial of the voltmeter.",
+    scene_object_rationale="The lamp stands inside a closed earthed metal-mesh cage, which screens it and leaves no field of its own outside; moving the lamp farther from the dial "
+                           "changes the lamp alone and changes nothing about the plates, the sheet or the field, so the charge is as stated.",
+    scene_refs=("lamp",), target_terms=("plate", "plates", "foil", "capacitor", "polythene", "sheet", "charge"),
     pairs=(
-        Pair("p0", "Before the charge is found, an extra {value} {unit} {relation}.", "of the same foil is taped on to the end of each plate",
-             "of cord is let out to lower the thermometer in its cage", CO,
-             "Letting out more cord lowers the thermometer inside its closed earthed cage and changes nothing else; each plate keeps its stated width and length and the "
-             "sheet its stated thickness.", ("edge effects are negligible", "polythene"), "length",
+        Pair("p0", "Before the charge is found, {relation} {value} {unit}.", "more of the same foil is taped on to the same end of each plate, lengthening it by",
+             "to cut the glare on the dial, the lamp is moved farther from the dial by", CO,
+             "Moving the lamp farther from the dial changes the position of the lamp inside its closed earthed cage and nothing else; each plate keeps its stated width and "
+             "length and the sheet its stated thickness.", ("edge effects are negligible", "polythene"), "a small distance",
              before_context_reason="The R sentence refers to 'each plate' and to the charge before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same foil.",
-             "Before the charge is found, each plate has been lengthened at one end by",
-             "On an earlier occasion only, each plate had been lengthened at one end by", EVENT,
-             "Each plate had been lengthened by the extra foil on an earlier occasion only; in the stated measurement each plate has its stated length.",
+             "Before the charge is found, each plate has been lengthened at the same end by",
+             "For an earlier run only, each plate had been lengthened at the same end by", EVENT,
+             "Each plate was lengthened by the extra foil in an earlier run, which is over; the width and length stated for the start of this run are not changed by it.",
              ("edge effects are negligible", "polythene"), "length"),
     ),
-    notes="M500 phase 4 b03: R is a further length of the same foil taped on to the end of each plate (the base states the length as made, before any extra foil); no C and "
-          "no K (see NO_C, NO_K).")
+    notes="M500 phase 4 b03 (repaired after wave 6): R is a further length of the same foil taped on to the same end of each plate, so that the extensions still face each "
+          "other and the large sheet still projects beyond them (the base states the plate size at the start of the run); the pair-0 D moves a reading lamp farther from "
+          "the dial; no C and no K (see NO_C, NO_K).")
 
 # --- S424 --------------------------------------------------------------------------------------------------------------------------
 
 S424 = _spec(
     "S424", quantity_phrase="a further thickness of polythene sheet", quantity_type="length", unit="mm", values=(1.6, 3.3, 4.4), heldout_values=(1.8, 4.2),
     relevant=rv.RelevantWiring("t2", "add", "A further sheet of the same polythene laid on the polythene sheet adds its thickness, so t2 becomes t2 + q."),
-    scene_clause="A reading telescope on a stand sits inside a closed earthed metal-mesh cage and is aimed at the dial of the meter.",
-    scene_object_rationale="The reading telescope and its stand sit inside a closed earthed metal-mesh cage, which screens them and leaves no field of their own outside; "
-                           "adding height to the stand raises the telescope within the cage and changes nothing about the plates or the sheets, so the capacitance is as stated.",
+    scene_clause="A reading telescope on a stand stands inside a closed earthed metal-mesh cage, well clear of the plates, and is aimed at the dial of the capacitance bridge.",
+    scene_object_rationale="The reading telescope and its stand sit inside a closed earthed metal-mesh cage, which screens them and leaves no field of their own outside; putting "
+                           "packing under the stand levels the telescope with the dial and changes nothing about the plates or the sheets, so the capacitance is as stated.",
     scene_refs=("telescope",), target_terms=("polythene", "mica", "sheet", "stack", "plates", "capacitor", "foil", "capacitance"),
     pairs=(
         Pair("p0", "Before the capacitance is read, an extra {value} {unit} {relation}.", "of the same polythene is laid on the polythene sheet, inside the plates",
-             "of height is given to the stand of the reading telescope", CO,
-             "Giving more height to the stand raises the telescope inside its closed earthed cage and changes nothing else; the stack keeps its stated sheets and the plates "
-             "stay pressed against it.", ("no air between them", "edge effects are negligible"), "amount",
+             "of packing is put under the telescope stand to level the telescope", CO,
+             "Putting packing under the telescope stand raises the telescope inside its closed earthed cage and changes nothing else; the stack keeps its stated sheets and "
+             "the plates stay pressed against it.", ("no air between them", "edge effects are negligible"), "amount",
              before_context_reason="The R sentence refers to 'the polythene sheet' and to the capacitance before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same polythene.",
              "Before the capacitance is read, the polythene sheet has been thickened by",
-             "On an earlier occasion only, the polythene sheet had been thickened by", EVENT,
-             "The polythene sheet had been thickened on an earlier occasion only; in the stated reading the sheet has its stated thickness.",
+             "For an earlier run only, the polythene sheet had been thickened by", EVENT,
+             "The polythene sheet was thickened in an earlier run, which is over; the thickness stated for the start of this run is not changed by it.",
              ("no air between them", "edge effects are negligible"), "amount"),
     ),
-    notes="M500 phase 4 b03: R is a further sheet of the same polythene laid on the polythene sheet (the base states the thickness as made, before any sheet is added); no C "
-          "and no K (see NO_C, NO_K).")
+    notes="M500 phase 4 b03 (repaired after wave 6): R is a further sheet of the same polythene laid on the polythene sheet (the base states the thickness at the start of "
+          "the run); the pair-0 D puts packing under the stand of a reading telescope to level it; no C and no K (see NO_C, NO_K).")
 
 # --- S425 --------------------------------------------------------------------------------------------------------------------------
 
@@ -189,23 +192,24 @@ S425 = _spec(
     "S425", quantity_phrase="a further charge on the sphere", quantity_type="charge", unit="μC", values=(0.5, 1.3, 1.7), heldout_values=(0.6, 1.6),
     relevant=rv.RelevantWiring("Q", "add", "A further charge q placed on the sphere makes its charge Q + q."),
     conditional=S425_K,
-    scene_clause="A Faraday pail, connected to a charge meter, stands inside a closed earthed metal box at the far end of the hall.",
-    scene_object_rationale="The Faraday pail and its charge meter stand inside a closed earthed metal box, which screens them, so nothing that the pail holds has a field "
-                           "outside the box; raising the charge in the pail changes the pail alone, and the sphere keeps the stated charge.",
-    scene_refs=("Faraday pail",), target_terms=("sphere", "charge", "energy", "field", "column", "hall"),
+    scene_clause="A small metal test ball, used to check the charge meter, hangs on a nylon thread on the bench far from the sphere, inside a closed earthed metal box.",
+    scene_object_rationale="The test ball hangs inside a closed earthed metal box, which screens it, so nothing that it holds has a field outside the box; giving it a further "
+                           "charge changes the test ball alone, and the sphere keeps the stated charge.",
+    scene_refs=("test ball",), target_terms=("sphere", "energy", "field", "column", "hall", "charge on the sphere"),
     pairs=(
-        Pair("p0", "Before the energy is found, the charge on {relation} is raised by a further {value} {unit}.", "the sphere", "the Faraday pail", CO,
-             "Raising the charge in the Faraday pail changes the pail alone, which is screened by its closed earthed box; the sphere carries the stated charge.",
+        Pair("p0", "Before the energy is found, {relation} {value} {unit}.", "the charge on the sphere is raised by a further",
+             "to check the charge meter, the test ball is given a further", CO,
+             "Giving the test ball a further charge changes the test ball, which is screened by its closed earthed box, and nothing else; the sphere carries the stated charge.",
              ("far from the walls", "does not break down"), "small amount",
              before_context_reason="The R sentence refers to 'the sphere' and to the energy before the context introduces them."),
         Pair("p1", "{relation} raised by a further {value} {unit}.", "Before the energy is found, the charge on the sphere has been",
-             "For an earlier experiment only, the charge on the sphere had been", EVENT,
-             "The charge on the sphere was raised in an earlier experiment, which is over; in the stated case the sphere carries the stated charge.",
+             "For an earlier run only, the charge on the sphere had been", EVENT,
+             "The charge on the sphere was raised in an earlier run, which is over; the charge stated for the start of this run is not changed by it.",
              ("far from the walls", "does not break down"), "small amount"),
     ),
-    notes="M500 phase 4 b03: R is a further charge on the sphere (the pattern admitted for S336 and S413, with the base naming the charge after its first charging); K is "
-          "the breakdown field of the air (the surface field of the sphere stays below it; the foil is the energy at the largest charge that the air can leave on the "
-          "sphere); no C (see NO_C).")
+    notes="M500 phase 4 b03 (repaired after wave 6): R is a further charge on the sphere (the base states the charge at the start of the run); the pair-0 D charges a test "
+          "ball in a closed earthed box on the bench; K is the breakdown field of the air (the surface field of the sphere stays below it; the foil is the energy at the "
+          "largest charge that the air can leave on the sphere); no C (see NO_C).")
 
 # --- S426 --------------------------------------------------------------------------------------------------------------------------
 
@@ -231,51 +235,52 @@ S426_K = r2.ConditionalV2(
 
 S426 = _spec(
     "S426", quantity_phrase="a further length of metal", quantity_type="length", unit="cm", values=(7.5, 13.0, 16.0), heldout_values=(8.0, 14.0),
-    relevant=rv.RelevantWiring("l", "add", "Metal of the same kind joined on in line with the end of a plate lengthens the plate, so l becomes l + q."),
+    relevant=rv.RelevantWiring("l", "add", "Metal of the same kind joined on in line with the same end of each plate lengthens the plate, so l becomes l + q."),
     conditional=S426_K, cancelling=S426_C,
-    scene_clause="A camera on a tripod stands inside a closed earthed metal-mesh cage and films the dial of the instrument that reads the force.",
+    scene_clause="A camera on a tripod stands inside a closed earthed metal-mesh cage, well clear of the plates, and films the dial of the instrument that reads the force.",
     scene_object_rationale="The camera and its tripod stand inside a closed earthed metal-mesh cage, which screens them and leaves no field of their own outside; extending the "
                            "legs of the tripod raises the camera within the cage and changes nothing about the plates or their charges, so the force is as stated.",
     scene_refs=("camera",), target_terms=("plates", "plate", "force", "charge", "gap", "metal", "attraction"),
     pairs=(
-        Pair("p0", "Before the force is read, an extra {value} {unit} {relation}.", "of the same metal is joined to the end of each plate",
-             "of height is given to the camera by extending its tripod legs", CO,
+        Pair("p0", "Before the force is read, an extra {value} {unit} {relation}.", "of the same metal is joined on at the same end of each plate",
+             "of height is given to the camera by extending its tripod legs to see the dial", CO,
              "Extending the legs of the tripod raises the camera inside its closed earthed cage and changes nothing else; each plate keeps its stated width and length and "
              "its charge.", ("gap is small compared", "charges stay"), "amount",
              before_context_reason="The R sentence refers to 'each plate' and to the force before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same metal.",
-             "Before the force is read, each plate has been lengthened at one end by",
-             "On an earlier occasion only, each plate had been lengthened at one end by", EVENT,
-             "Each plate had been lengthened by the extra metal on an earlier occasion only; in the stated reading each plate has its stated length.",
+             "Before the force is read, each plate has been lengthened at the same end by",
+             "For an earlier run only, each plate had been lengthened at the same end by", EVENT,
+             "Each plate was lengthened by the extra metal in an earlier run, which is over; the width and length stated for the start of this run are not changed by it.",
              ("gap is small compared", "charges stay"), "amount"),
     ),
-    notes="M500 phase 4 b03: R is a further length of the same metal joined on to the end of each plate (the base states the length as made, before any extra metal; the "
-          "charges stay on the plates); C is the distance between the plates (the force does not depend on it); K is the breakdown field of the air in the gap (the field "
-          "stays below it; the foil is the force at the largest field that the gap can hold).")
+    notes="M500 phase 4 b03 (repaired after wave 6): R is a further length of the same metal joined on at the same end of each plate (the base states the plate size at the "
+          "start of the run; the charges stay on the plates); the pair-0 D raises the camera by extending its tripod legs to see the dial; C is the distance between the "
+          "plates (the force does not depend on it); K is the breakdown field of the air in the gap (the field stays below it; the foil is the force at the largest field "
+          "that the gap can hold).")
 
 # --- S427 --------------------------------------------------------------------------------------------------------------------------
 
 S427 = _spec(
     "S427", quantity_phrase="a further height of foil", quantity_type="length", unit="cm", values=(5.0, 7.0, 9.5), heldout_values=(6.5, 9.0),
     relevant=rv.RelevantWiring("h", "add", "Foil of the same kind stuck on to the top of each coating raises each coating by that height, so h becomes h + q."),
-    scene_clause="A dial barometer hangs from a hook inside a closed earthed metal-mesh cage to show the pressure of the air.",
-    scene_object_rationale="The barometer hangs inside a closed earthed metal-mesh cage, which screens it and leaves no field of its own outside; letting out more chain "
-                           "lowers the barometer within the cage and changes nothing about the jar, its coatings or the supply, so the energy is as stated.",
-    scene_refs=("barometer",), target_terms=("coating", "coatings", "jar", "foil", "glass", "wall", "energy"),
+    scene_clause="A hand magnifier on a stand stands inside a closed earthed metal-mesh cage, well clear of the jar, and is aimed at the dial of the voltmeter.",
+    scene_object_rationale="The magnifier stands inside a closed earthed metal-mesh cage, which screens it and leaves no field of its own outside; moving it farther from the dial "
+                           "moves the magnifier alone and changes nothing about the jar, its coatings or the supply, so the energy is as stated.",
+    scene_refs=("magnifier",), target_terms=("coating", "coatings", "jar", "foil", "glass", "wall", "energy"),
     pairs=(
-        Pair("p0", "Before the energy is found, an extra {value} {unit} {relation}.", "of the same foil is stuck on to the top of each coating",
-             "of chain is let out to lower the barometer in its cage", CO,
-             "Letting out more chain lowers the barometer inside its closed earthed cage and changes nothing else; each coating keeps its stated height and the supply its "
-             "stated potential difference.", ("does not break down", "well above"), "length",
+        Pair("p0", "Before the energy is found, {relation} {value} {unit}.", "a strip of the same foil is stuck on to the top of each coating, extending it by",
+             "to take in the whole dial, the magnifier is moved farther from the dial by", CO,
+             "Moving the magnifier farther from the dial changes the magnifier inside its closed earthed cage and nothing else; each coating keeps its stated height and the "
+             "supply its stated potential difference.", ("does not break down", "well above"), "a small distance",
              before_context_reason="The R sentence refers to 'each coating' and to the energy before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same foil.",
              "Before the energy is found, each coating has been extended upwards by",
-             "On an earlier occasion only, each coating had been extended upwards by", EVENT,
-             "Each coating had been extended by the extra foil on an earlier occasion only; in the stated case each coating has its stated height.",
+             "For an earlier run only, each coating had been extended upwards by", EVENT,
+             "Each coating was extended by the extra foil in an earlier run, which is over; the height stated for the start of this run is not changed by it.",
              ("does not break down", "well above"), "length"),
     ),
-    notes="M500 phase 4 b03: R is a further height of the same foil stuck on to the top of each coating (the base states the height as made, before any extension; the wall "
-          "rises well above the coatings); no C and no K (see NO_C, NO_K).")
+    notes="M500 phase 4 b03 (repaired after wave 6): R is a further height of the same foil stuck on to the top of each coating (the base states the height at the start of "
+          "the run; the wall rises well above the coatings); the pair-0 D moves a hand magnifier back from the dial; no C and no K (see NO_C, NO_K).")
 
 # --- S428 --------------------------------------------------------------------------------------------------------------------------
 
@@ -301,26 +306,27 @@ S428_K = r2.ConditionalV2(
 
 S428 = _spec(
     "S428", quantity_phrase="a further potential difference", quantity_type="voltage", unit="kV", values=(0.9, 1.5, 1.8), heldout_values=(1.2, 1.7),
-    relevant=rv.RelevantWiring("V", "add", "A second supply joined in series with the first adds its potential difference, so V becomes V + q."),
+    relevant=rv.RelevantWiring("V", "add", "Raising the supply by a further potential difference q makes the potential difference across the plates V + q."),
     cancelling=S428_C, conditional=S428_K,
-    scene_clause="A photomultiplier tube, used to check the lighting of the room, stands inside a closed earthed metal case with its own high-voltage supply.",
-    scene_object_rationale="The photomultiplier tube and its supply stand inside a closed earthed metal case, which screens them, so the potential of the tube has no field "
-                           "outside the case; raising its supply changes the tube alone, and the plates keep the stated potential difference.",
-    scene_refs=("photomultiplier tube",), target_terms=("liquid", "plates", "bath", "supply", "gap", "rise"),
+    scene_clause="A calibration circuit, used to check the voltmeter on the plates, is fed by a supply that serves nothing else; the circuit and its supply stand on the bench, "
+                 "well clear of the plates, inside a closed earthed metal-mesh cage.",
+    scene_object_rationale="The calibration circuit and its supply stand inside a closed earthed metal-mesh cage, which screens them, so the voltage of the circuit has no "
+                           "field outside the cage; raising it changes the calibration circuit alone, and the plates keep their stated potential difference.",
+    scene_refs=("calibration circuit",), target_terms=("liquid", "plates", "bath", "gap", "rise", "level"),
     pairs=(
-        Pair("p0", "Before the level is read, the potential difference across {relation} is raised by a further {value} {unit}.", "the plates",
-             "the photomultiplier tube", CO,
-             "Raising the supply of the photomultiplier tube changes that tube, which is screened by its closed earthed case, and nothing else; the plates keep the stated "
-             "potential difference.", ("no spark crosses the gap", "has come to rest"), "small amount",
+        Pair("p0", "Before the level is read, {relation} {value} {unit}.", "the potential difference across the plates is raised by a further",
+             "to check the voltmeter, the calibration circuit voltage is raised by a further", CO,
+             "Raising the voltage of the calibration circuit changes that circuit, which is screened by its closed earthed cage, and nothing else; the plates keep their "
+             "stated potential difference.", ("no spark crosses the gap", "has come to rest"), "small amount",
              before_context_reason="The R sentence refers to 'the plates' and to the level before the context introduces them."),
         Pair("p1", "{relation} raised by a further {value} {unit}.", "Before the level is read, the potential difference across the plates has been",
-             "For an earlier experiment only, the potential difference across the plates had been", EVENT,
-             "The potential difference was raised in an earlier experiment, which is over; in the stated reading the plates have the stated potential difference.",
+             "For an earlier run only, the potential difference across the plates had been", EVENT,
+             "The potential difference was raised in an earlier run, which is over; the potential difference stated for the start of this run is not changed by it.",
              ("no spark crosses the gap", "has come to rest"), "small amount"),
     ),
-    notes="M500 phase 4 b03: R is a further potential difference across the plates from a second supply in series (the pattern admitted for S336 and S413, with the base "
-          "naming the supply as first set); C is the width of the plates (the pull and the weight both grow in proportion to it); K is the height of the plates above "
-          "the bath (the liquid cannot rise above the top edges; the foil is that height).")
+    notes="M500 phase 4 b03 (repaired after wave 6): R is a further potential difference across the plates (the base states the supply at the start of the run); the "
+          "pair-0 D raises the voltage of a calibration circuit in a closed earthed cage on the bench; C is the width of the plates (the pull and the weight both grow in "
+          "proportion to it); K is the height of the plates above the bath (the liquid cannot rise above the top edges; the foil is that height).")
 
 # --- S429 --------------------------------------------------------------------------------------------------------------------------
 
@@ -337,48 +343,50 @@ S429_C = r2.CancellingV2(
 
 S429 = _spec(
     "S429", quantity_phrase="a further charge on each plate", quantity_type="charge", unit="nC", values=(17.0, 32.0, 47.0), heldout_values=(25.0, 40.0),
-    relevant=rv.RelevantWiring("Q", "add", "A further charge q on each plate makes the magnitude of the charge on each plate Q + q."),
+    relevant=rv.RelevantWiring("Q", "add", "A further charge q on each plate, of its own sign, makes the magnitude of the charge on each plate Q + q."),
     cancelling=S429_C,
-    scene_clause="A gold-leaf electroscope, kept to check the charge meter, stands inside a closed earthed metal case with a mesh window.",
-    scene_object_rationale="The electroscope holds its charge on its own leaves inside a closed earthed metal case, which screens it, so nothing that it carries has a field "
-                           "outside the case; raising that charge changes the electroscope alone, and the plates and the slab keep the stated charges.",
-    scene_refs=("electroscope",), target_terms=("slab", "plates", "brass", "capacitor", "charge on each plate", "field", "energy"),
+    scene_clause="A test capacitor, used to check the charge meter, stands on the bench, well clear of the plates, inside a closed earthed metal-mesh cage.",
+    scene_object_rationale="The test capacitor stands inside a closed earthed metal-mesh cage, which screens it, so nothing that it carries has a field outside the cage; "
+                           "charging it further changes the test capacitor alone, and the plates and the slab keep the stated charges.",
+    scene_refs=("test capacitor",), target_terms=("slab", "plates", "brass", "field", "energy", "charge on each plate"),
     pairs=(
-        Pair("p0", "Before the energy is found, the charge on {relation} is raised by a further {value} {unit}.", "each plate, in magnitude,", "the gold-leaf electroscope", CO,
-             "Raising the charge on the leaves of the electroscope changes that electroscope, which is screened by its closed earthed case, and nothing else; the plates keep "
-             "the stated charges.", ("clear of both", "stay on them"), "small amount",
-             before_context_reason="The R sentence refers to 'each plate' and to the energy before the context introduces them."),
-        Pair("p1", "{relation} raised by a further {value} {unit}.", "Before the energy is found, the charge on each plate, in magnitude, has been",
-             "For an earlier experiment only, the charge on each plate, in magnitude, had been", EVENT,
-             "The charge on the plates was raised in an earlier experiment, which is over; in the stated case the plates carry the stated charges.",
-             ("clear of both", "stay on them"), "small amount"),
+        Pair("p0", "Before the energy is found, {relation} {value} {unit}.", "each of the two plates is charged up further by",
+             "to check the meter, the test capacitor is charged up further by", CO,
+             "Charging the test capacitor further changes that capacitor, which is screened by its closed earthed cage, and nothing else; the plates keep the stated "
+             "charges.", ("clear of both", "stay on them"), "a small amount",
+             before_context_reason="The R sentence refers to 'the plates' and to the energy before the context introduces them."),
+        Pair("p1", "{relation} {value} {unit}.", "Before the energy is found, each of the two plates has been charged up further by",
+             "For an earlier run only, each of the two plates had been charged up further by", EVENT,
+             "The plates were charged up further in an earlier run, which is over; the charges stated for the start of this run are not changed by it.",
+             ("clear of both", "stay on them"), "a small amount"),
     ),
-    notes="M500 phase 4 b03: R is a further charge on each plate (the pattern admitted for S336 and S413, with the base naming the charge after the first charging; the slab "
-          "stays clear of both plates); C is the distance from the slab to one of the plates (the two gaps add to the clear distance); no K (see NO_K).")
+    notes="M500 phase 4 b03 (repaired after wave 6): R is a further charge on each plate, of its own sign (the base states the plate charges at the start of the run; the "
+          "slab stays clear of both plates); the pair-0 D charges a test capacitor in a closed earthed cage on the bench; C is the distance from the slab to one of the plates "
+          "(the two gaps add to the clear distance); no K (see NO_K).")
 
 # --- S430 --------------------------------------------------------------------------------------------------------------------------
 
 S430 = _spec(
     "S430", quantity_phrase="a further length of twin wire", quantity_type="length", unit="m", values=(0.7, 1.3, 1.8), heldout_values=(0.8, 1.6),
     relevant=rv.RelevantWiring("l", "add", "Twin wire of the same kind joined on at the end lengthens the line, so l becomes l + q."),
-    scene_clause="A hygrometer hangs on a cord inside a closed earthed metal-mesh cage to show the humidity of the air.",
-    scene_object_rationale="The hygrometer hangs inside a closed earthed metal-mesh cage, which screens it and leaves no field of its own outside; letting out more cord lowers "
-                           "the hygrometer within the cage and changes nothing about the wires, the supply or the air, so the charge is as stated.",
-    scene_refs=("hygrometer",), target_terms=("wire", "wires", "line", "charge", "supply", "twin"),
+    scene_clause="The reading of the voltmeter is carried to a laptop along a glass fibre-optic link, which holds no charge and conducts nothing.",
+    scene_object_rationale="The glass fibre-optic link only carries the reading of the voltmeter to the laptop; it holds no charge and conducts nothing, as the scene states, and "
+                           "adding optical fibre to it changes nothing about the wires, the supply or the air, so the charge is as stated.",
+    scene_refs=("fibre-optic link",), target_terms=("wire", "wires", "line", "charge", "supply", "twin"),
     pairs=(
         Pair("p0", "Before the charge is found, an extra {value} {unit} {relation}.", "of the same twin wire is joined on at the end of the line",
-             "of cord is let out to lower the hygrometer in its cage", CO,
-             "Letting out more cord lowers the hygrometer inside its closed earthed cage and changes nothing else; the line keeps its stated length and the supply its stated "
+             "of optical fibre is added to the fibre-optic link to reach the laptop on a farther bench", CO,
+             "Adding optical fibre to the link changes the link only, which holds no charge and conducts nothing; the line keeps its stated length and the supply its stated "
              "potential difference.", ("end effects are negligible", "equal and opposite"), "length",
              before_context_reason="The R sentence refers to 'the line' and to the charge before the context introduces them."),
         Pair("p1", "{relation} an extra {value} {unit} of the same twin wire.",
              "Before the charge is found, the line has been lengthened at one end by",
-             "On an earlier occasion only, the line had been lengthened at one end by", EVENT,
-             "The line had been lengthened by the extra wire on an earlier occasion only; in the stated case the line has its stated length.",
+             "For an earlier run only, the line had been lengthened at one end by", EVENT,
+             "The line was lengthened by the extra wire in an earlier run, which is over; the length stated for the start of this run is not changed by it.",
              ("end effects are negligible", "equal and opposite"), "length"),
     ),
-    notes="M500 phase 4 b03: R is a further length of the same twin wire joined on at the far end (the base states the length of the line as made, before any length is "
-          "added); no C and no K (see NO_C, NO_K).")
+    notes="M500 phase 4 b03 (repaired after wave 6): R is a further length of the same twin wire joined on at the end of the line (the base states the length of the line at "
+          "the start of the run); the pair-0 D adds optical fibre to the glass fibre-optic link to a laptop; no C and no K (see NO_C, NO_K).")
 
 ROLE_SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S421, S422, S423, S424, S425, S426, S427, S428, S429, S430)}
 SPECS = ROLE_SPECS
