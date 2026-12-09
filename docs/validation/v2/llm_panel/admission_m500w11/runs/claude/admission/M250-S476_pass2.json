@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w11_admission:batch07",
+  "item_id": "M250-S476",
+  "pass_number": 2,
+  "started_at": "2026-12-09T10:08:30Z", "completed_at": "2026-12-09T10:15:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Adiabatic calorimetry energy balance: (m_w c_w + C_cal)(Tw - T) = m_i[c_i(Tm-Ti) + L + c_w(T-Tm)]",
+    "assumptions": ["no heat exchange with surroundings", "all ice melts", "constant specific heats and latent heat", "vessel+stirrer start at 313 K"],
+    "answer": 18.918,
+    "unit": "K"
+  },
+  "stratum_assignments": {
+    "T4FE4": {"stratum": "D", "answer_with_sentence": 18.918, "regime": null},
+    "TD86D": {"stratum": "D", "answer_with_sentence": 18.918, "regime": null},
+    "T99DB": {"stratum": "D", "answer_with_sentence": 18.918, "regime": null},
+    "TDA83": {"stratum": "R", "answer_with_sentence": 27.5202, "regime": null},
+    "T20B5": {"stratum": "R", "answer_with_sentence": 27.5202, "regime": null},
+    "TA507": {"stratum": "D", "answer_with_sentence": 18.918, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "The relation dT = (Qi + mi cw (Tw-Tm))/(Ct + mi cw) follows from Ct dT = Qi + mi cw (T - Tm) with T = Tw - dT; correct. Checked certified answers: 20 g extra (mi=0.080 kg): 41795.2/1740.68 = 24.0108 K; 35 g: 27.520 K (matches pass 1); 50 g (mi=0.110 kg): 57468.4/1866.26 = 30.793 K. Final temperatures (288.99, 285.48, 282.21 K) all exceed 273 K, so the stated 'all the ice melts' remains true for every value. D claims hold: sugar bowl has no thermal link; earlier-day ice leaves no state in today's run. Minimal pairs T4FE4/TDA83 and TA507/T20B5 state the same 35 g and differ only in attachment. The 'modest amount' sentences (T99DB, TD86D) are declared numeral-free controls, which resolves the pass-1 note about their missing number. Pass 2 agrees with pass 1."
+}

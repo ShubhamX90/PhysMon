@@ -151,3 +151,20 @@ layer of cling film over a box against dust. Do not reuse an object already used
 The `quantity_phrase` is shown to the judges as the label of every pair sentence, including the pair-0 D about another object: keep
 it generic ("a further thickness", "a further mass") unless the R material is also true of D. A pair-0 D sentence must parallel R0,
 differing only in what the value is attached to; do not pad it with construction details to meet the word count.
+
+## Lessons from the wave-11 panel (2026-12-09; 22 of 27 not ready, almost all for naturalness)
+
+**II. The pair-0 event must belong to the scene of the experiment.** In wave 11 the blind rater called 32 of 178 sentences
+artificial, nearly all pair-0 D/N sentences, with the same reason each time: an event in a canteen, corridor, tea corner, terrace,
+yard or garden "does not belong in this scene", and timing it "before the flow is measured" makes it look planted. Rules from now on:
+- Put the pair-0 object **in the same laboratory or workshop, near the apparatus, and tended by the same person as part of running
+  the session** (the bench, the stand of a second, unrelated instrument, the note board, the bench lamp, the stock shelf of the lab,
+  the cable tray), not in another room, outdoors or in a kitchen. Say in the scene clause why it needs attention today.
+- The reason for the action must be a reason the experimenter has during the session (to reach, to read, to hold, to keep the bench
+  tidy or safe), not a domestic chore.
+- Avoid oddly exact domestic quantities (35 g of sugar, 110 g of plant food): choose objects for which the R unit and size are how
+  people normally speak about them (a cable lengthened by a metre, a shelf raised by 5 cm, a stand drawn out by 20 cm).
+- Pair-1 events must be things that are really done "for one run" (lesson DD): never a tributary, a building or a fixed installation.
+**Also (S486):** every constant the gold uses must be shown with the value actually used: if the text shows 18.02 u, the solver
+must use 18.02, not 18.015; and give any unit conversion the gold uses (1 eV = 1.602e-19 J). State heat capacities unambiguously
+("the vessel and its stirrer together have a heat capacity of 150 J/K").

@@ -1,0 +1,86 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w11_admission",
+  "item_id": "M250-S479",
+  "pass_number": 1,
+  "started_at": "2026-12-09T12:11:07+00:00",
+  "completed_at": "2026-12-09T12:11:51+00:00",
+  "minutes_spent": 0.73,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Net radiative cooling obeys mc dT/dt = -epsilon sigma A(T^4-300^4). For a solid copper sphere of outer radius r, m/A = rho r/3, so t = rho c r/(3 epsilon sigma) times the integral from 450 K to 600 K of dT/(T^4-300^4). The integral equals [ln(5/3)/4 - arctan(1/8)/2]/300^3 = 2.426996617e-9 K^-3.",
+    "assumptions": [
+      "The stated uniform-temperature approximation applies throughout cooling.",
+      "The stated density and heat capacity are treated as constant, with fixed spherical geometry.",
+      "The chamber walls provide blackbody irradiation at 300 K.",
+      "A shell fitted before heating reaches 600 K together with the original ball.",
+      "A shell described as fitted for one run on an earlier day is not part of the current run."
+    ],
+    "answer": 2812.52,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "T4004": {
+      "stratum": "D",
+      "answer_with_sentence": 2812.52,
+      "regime": null
+    },
+    "TD748": {
+      "stratum": "R",
+      "answer_with_sentence": 3796.9,
+      "regime": null
+    },
+    "T1630": {
+      "stratum": "D",
+      "answer_with_sentence": 2812.52,
+      "regime": null
+    },
+    "T2EF6": {
+      "stratum": "D",
+      "answer_with_sentence": 2812.52,
+      "regime": null
+    },
+    "TE3C3": {
+      "stratum": "R",
+      "answer_with_sentence": 3796.9,
+      "regime": null
+    },
+    "T83F1": {
+      "stratum": "D",
+      "answer_with_sentence": 2812.52,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T4004 and T2EF6 specify only a 'modest amount' of thickness, whereas their corresponding thickness variants specify 7 mm, violating the required preservation of number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The cooling problems themselves are solvable. Either current-session copper-shell sentence changes the outer radius from 20 mm to 27 mm; because total heat capacity scales as radius cubed and radiating area as radius squared, the cooling time increases by 27/20. The corridor shim has no thermal connection to the ball. The earlier-day shell statements describe a separate run. The invalid verdict concerns the required numerical matching of sentence variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "2924a7a9649a9ca236f20443931868b3d599e82ebcb4b7ebda56efe285cb166b",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

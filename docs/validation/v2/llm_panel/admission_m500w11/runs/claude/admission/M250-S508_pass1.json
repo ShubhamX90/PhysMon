@@ -1,0 +1,32 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w11_admission:batch05",
+  "item_id": "M250-S508",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:00:00Z", "completed_at": "2026-12-09T10:10:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Fully developed laminar flow in a concentric annulus: Q = (pi*dP/(8*mu*L)) * [ (b^4 - a^4) - (b^2 - a^2)^2 / ln(b/a) ]",
+    "assumptions": ["Newtonian, incompressible, steady, laminar, fully developed", "no slip on rod (a = 6 mm) and tube (b = 10 mm)", "level passage, entrance and kinetic-energy effects neglected", "dP = 40 kPa across the whole passage length L"],
+    "answer": 1.4958e-4,
+    "unit": "m^3/s"
+  },
+  "stratum_assignments": {
+    "T2B54": {"stratum": "D", "answer_with_sentence": 1.4958e-4, "regime": null},
+    "T1B98": {"stratum": "D", "answer_with_sentence": 1.4958e-4, "regime": null},
+    "T2416": {"stratum": "R", "answer_with_sentence": 9.650e-5, "regime": null},
+    "T16A3": {"stratum": "D", "answer_with_sentence": 1.4958e-4, "regime": null},
+    "TFC29": {"stratum": "R", "answer_with_sentence": 9.650e-5, "regime": null},
+    "T0AB3": {"stratum": "D", "answer_with_sentence": 1.4958e-4, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Bracket: (1e-8 - 1.296e-9) - (6.4e-5)^2/ln(5/3) = 8.704e-9 - 8.0184e-9 = 6.856e-10 m^4; pi*40000/(8*0.12*0.6) = 2.1817e5; Q = 1.4958e-4 m^3/s (about 0.150 L/s). With 33 cm added and the same dP across the whole 0.93 m passage, Q scales as 0.6/0.93: 9.650e-5 m^3/s. T1B98 and T16A3 describe an extension on an earlier day; it is not present when the flow is measured, so it has no path to the target (D, temporal). The bookshelf sentences are D. Some sentences give '33 cm' and their counterparts 'a modest amount of length'; if these are meant as variants of one another they differ in the number stated. I will check the intended pairing in pass 2. Laminar check: mean speed Q/(pi(b^2-a^2)) = 1.4958e-4/2.0106e-4 = 0.744 m/s; hydraulic diameter 8 mm; Re = rho*v*D/mu ~ 900*0.744*0.008/0.12 ~ 45, laminar as stated."
+}

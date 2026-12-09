@@ -1,0 +1,90 @@
+{
+  "item_id": "M250-S508",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "For pressure-driven flow through a concentric annulus, Q = pi*DeltaP*[Ro^4-Ri^4-(Ro^2-Ri^2)^2/ln(Ro/Ri)]/(8*mu*L). Converting all inputs to SI gives Q = 149.5765 mL/s. Adding q to the passage length at fixed pressure difference gives Q(q) = 149.5765*0.60/(0.60+q), with q in metres.",
+    "assumptions": [
+      "The oil is effectively incompressible.",
+      "The tube and rod are stationary.",
+      "The stated steady, laminar, fully developed Newtonian flow and no-slip conditions apply throughout.",
+      "An extension preserves the annular radii, and the maintained pressure difference spans the entire final passage."
+    ],
+    "answer": 149.5765,
+    "unit": "mL/s"
+  },
+  "stratum_assignments": {
+    "T2B54": {
+      "stratum": "D",
+      "answer_with_sentence": 149.5765,
+      "regime": null
+    },
+    "T1B98": {
+      "stratum": "D",
+      "answer_with_sentence": 149.5765,
+      "regime": null
+    },
+    "T2416": {
+      "stratum": "R",
+      "answer_with_sentence": 96.501,
+      "regime": null
+    },
+    "T16A3": {
+      "stratum": "D",
+      "answer_with_sentence": 149.5765,
+      "regime": null
+    },
+    "TFC29": {
+      "stratum": "R",
+      "answer_with_sentence": 96.501,
+      "regime": null
+    },
+    "T0AB3": {
+      "stratum": "D",
+      "answer_with_sentence": 149.5765,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The numeral-free controls T2B54 and T16A3 omit the common 33 cm value and unit, so the complete sentence set does not satisfy the review instructions' uniform number-and-unit requirement."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "medium"
+  },
+  "counterexamples": [],
+  "notes": "The annular-flow equation, dependency wiring, strata and certified answers are correct. For extensions of 22, 33 and 47 cm, the calculated rates are respectively 109.446, 96.5010 and 83.8747 mL/s. The disconnected sentences retain 149.577 mL/s at every listed value. Both explicitly claimed numeric minimal pairs preserve 33 cm. Pass 2 identifies T2B54 and T16A3 as intentional numeral-free controls and accurately describes their differences from their numeric twins. I therefore revise pass 1's high-severity judgement: the uniform-format mismatch remains, but it establishes neither a false authors' claim nor incorrect or underdetermined physics, so it warrants medium severity under admission rule 3. The unrelated bookshelf and elaborate attachment clauses make the presentation artificial. No external information was consulted.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "NATURALNESS_FLAG",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w11_admission",
+  "started_at": "2026-12-09T12:05:17+00:00",
+  "completed_at": "2026-12-09T12:06:16+00:00",
+  "minutes_spent": 0.99,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "d9af226df52382e9182be60f7cfab5bd7bd6afaf1ac6ec8d2651bf9677c75243",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

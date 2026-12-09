@@ -1,0 +1,95 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w11_admission",
+  "item_id": "M250-S504",
+  "pass_number": 1,
+  "started_at": "2026-12-09T12:03:56+00:00",
+  "completed_at": "2026-12-09T12:04:56+00:00",
+  "minutes_spent": 1.0,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Darcy–Weisbach: Δp = f(L/D)ρv²/2, with v = 4Q/(πD²) and f = [2 log10(3.7D/ε)]⁻². Here v = 2.38732 m/s and f = 0.0486375. For L = 14 m, Δp = 24206.5 Pa; adding 9.5 m of identical pipe gives L = 23.5 m and Δp = 40632.4 Pa.",
+    "assumptions": [
+      "Use the explicitly stipulated steady, incompressible, fully developed, fully rough turbulent-flow model.",
+      "The pipe is horizontal, and entrance and fitting losses are neglected as stated.",
+      "The volume flow rate remains 12 L/s when pipe is added.",
+      "Historical configurations do not change the explicitly stated present starting length of 14 m."
+    ],
+    "answer": 24206.5,
+    "unit": "Pa"
+  },
+  "stratum_assignments": {
+    "TBDD3": {
+      "stratum": "D",
+      "answer_with_sentence": 24206.5,
+      "regime": null
+    },
+    "TD2B1": {
+      "stratum": "R",
+      "answer_with_sentence": 40632.4,
+      "regime": null
+    },
+    "TFBA8": {
+      "stratum": "D",
+      "answer_with_sentence": 24206.5,
+      "regime": null
+    },
+    "T6C43": {
+      "stratum": "R",
+      "answer_with_sentence": 40632.4,
+      "regime": null
+    },
+    "T584A": {
+      "stratum": "K",
+      "answer_with_sentence": 24206.5,
+      "regime": "Fully rough turbulent flow, where 2.51/(Re√f) is negligible relative to ε/(3.7D). The stated viscosity gives Re ≈ 1.74×10^5 and a ratio of these terms of approximately 0.012, consistent with the stipulated fully rough approximation."
+    },
+    "T5E19": {
+      "stratum": "K",
+      "answer_with_sentence": 24206.5,
+      "regime": "Fully rough turbulent flow, where 2.51/(Re√f) is negligible relative to ε/(3.7D). The stated viscosity gives Re ≈ 1.74×10^5 and a ratio of these terms of approximately 0.012, consistent with the stipulated fully rough approximation."
+    },
+    "TDED0": {
+      "stratum": "D",
+      "answer_with_sentence": 24206.5,
+      "regime": null
+    },
+    "T2F30": {
+      "stratum": "D",
+      "answer_with_sentence": 24206.5,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TBDD3 and T2F30 replace the explicit 9.5 m stated in their corresponding variants TFBA8 and TDED0 with 'a modest amount of length', violating the requirement that variants retain the same numerical value and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The hydraulic problem and its individual additions are solvable under the supplied model. The invalid verdict concerns the required numerical matching between variants: the qualitative versions omit both the number and its explicit unit. All variants that actually specify a numerical added length use 9.5 m; both viscosity statements use 1.1 mm²/s. Cable trunking and earlier-day pipe configurations do not affect today's steady pressure drop.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "ba23c2ad9d60db62c26f1c6b08671bca9b5de6554b20ba1f4ae5d9be8c6cb823",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

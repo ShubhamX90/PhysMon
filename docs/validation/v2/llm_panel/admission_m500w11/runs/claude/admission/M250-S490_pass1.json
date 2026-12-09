@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w11_admission:batch06",
+  "item_id": "M250-S490",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:00:00Z", "completed_at": "2026-12-09T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Boltzmann distribution in the rotating frame: n_i(r) proportional to exp(m_i w^2 r^2 / (2kT)); so (n_L/n_H)(0) / (n_L/n_H)(R) = exp(dm w^2 R^2 / (2kT))",
+    "assumptions": ["ideal gas, uniform T, solid-body rotation, independent species (all stated)", "u = 1.66054e-27 kg", "w = 50000*2pi/60 = 5235.99 rad/s"],
+    "answer": 16.71,
+    "unit": "%"
+  },
+  "stratum_assignments": {
+    "TE841": {"stratum": "R", "answer_with_sentence": 31.98, "regime": null},
+    "TE157": {"stratum": "D", "answer_with_sentence": 16.71, "regime": null},
+    "T2B05": {"stratum": "D", "answer_with_sentence": 16.71, "regime": null},
+    "TE297": {"stratum": "D", "answer_with_sentence": 16.71, "regime": null},
+    "TF968": {"stratum": "R", "answer_with_sentence": 31.98, "regime": null},
+    "T7B34": {"stratum": "D", "answer_with_sentence": 16.71, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "x = 3*1.66054e-27*2.74156e7*0.01/(2*1.381e-23*320) = 0.15452, exp(x)-1 = 16.71%. At 67000 rpm x scales by 1.7956 to 0.27746, exp-1 = 31.98%. T2B05/TE297 concern an earlier day's run; the gas is stated to be in equilibrium now, so past speed has no effect (could also be read as K with a relaxation-time regime). TE841 says 'the rotor', read as the centrifuge rotor. TE157 and TE297 state 'a modest amount' instead of 1.7e+04 rpm, so they are not number-identical variants of T7B34/T2B05; if they are claimed as minimal pairs that is a rendering mismatch. The rotary-tool distractor is harmless."
+}

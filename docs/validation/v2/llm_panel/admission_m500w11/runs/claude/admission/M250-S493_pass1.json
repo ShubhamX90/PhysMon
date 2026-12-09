@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w11_admission:batch07",
+  "item_id": "M250-S493",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:33:00Z", "completed_at": "2026-12-09T10:45:00Z", "minutes_spent": 12,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Einstein solid multiplicity Omega = (q+N-1)!/(q!(N-1)!), S = kB ln Omega with Stirling: S = kB[(q+N) ln(q+N) - q ln q - N ln N] = N kB[x ln(1+1/x) + ln(1+x)], x = q/N, q = E/epsilon",
+    "assumptions": ["all delivered heat stored as quanta (stated)", "oscillators start in ground state (stated)", "equilibrium, equal a priori probabilities (stated)", "Stirling's approximation, N-1 ~ N (stated large N, q)", "1 eV = 1.602176634e-19 J (standard unit conversion)"],
+    "answer": 47.48,
+    "unit": "J/K"
+  },
+  "stratum_assignments": {
+    "TC521": {"stratum": "D", "answer_with_sentence": 47.48, "regime": null},
+    "TA5C9": {"stratum": "D", "answer_with_sentence": 47.48, "regime": null},
+    "T02C8": {"stratum": "D", "answer_with_sentence": 47.48, "regime": null},
+    "TC7DA": {"stratum": "D", "answer_with_sentence": 47.48, "regime": null},
+    "T3CDE": {"stratum": "R", "answer_with_sentence": 52.86, "regime": null},
+    "T3AEE": {"stratum": "R", "answer_with_sentence": 52.86, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "epsilon = 12 meV = 1.92261e-21 J; q = 4000/1.92261e-21 = 2.08050e24; N = 3e24; x = 0.693501. S/(N kB) = x ln(1+1/x) + ln(1+x) = 0.693501*0.892801 + 0.526798 = 1.145957; N kB = 41.43 J/K; S = 47.48 J/K. With 4.9 kJ: q = 2.54862e24, x = 0.849539, S/(N kB) = 0.660940 + 0.614937 = 1.275877, S = 52.86 J/K. Soup sentences: no path to the crystal. Earlier-day sentences: the problem fixes today's state (oscillators start in ground states, 4 kJ stored when the session begins), so a past run leaves no trace in today's energy. Minor reading note: for a thermally insulated crystal, a reader could wonder whether earlier-day heat persisted, and the question's 'all the heat that the heater has delivered' could be read as including the earlier run; the explicit ground-state start and the 4 kJ at session start settle it, so I do not flag it. TC7DA and TA5C9 give 'a modest amount' with no number; the numeric sentences all state 0.9 kJ. Unit conversion meV->J uses the standard elementary charge, not stated but a unit definition."
+}

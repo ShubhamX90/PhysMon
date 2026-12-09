@@ -1,0 +1,34 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w11_admission:batch04",
+  "item_id": "M250-S506",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:00:00Z", "completed_at": "2026-12-09T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Manning's law per unit width for a wide channel: q = y^(5/3) S^(1/2) / n, with q = Q/b; specific energy E = y + V^2/(2g), V = q/y.",
+    "assumptions": ["steady uniform flow", "hydraulic radius = depth (wide channel)", "Manning valid (fully rough turbulent)", "g = 9.81 m/s^2"],
+    "answer": 0.5050,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T8FC3": {"stratum": "R", "answer_with_sentence": 0.6750, "regime": null},
+    "TB7A7": {"stratum": "D", "answer_with_sentence": 0.5050, "regime": null},
+    "TFD1E": {"stratum": "D", "answer_with_sentence": 0.5050, "regime": null},
+    "TAACF": {"stratum": "R", "answer_with_sentence": 0.6750, "regime": null},
+    "TA8B6": {"stratum": "D", "answer_with_sentence": 0.5050, "regime": null},
+    "T163C": {"stratum": "K", "answer_with_sentence": 0.5050, "regime": "fully rough turbulent flow, where Manning's law with a fixed n holds independent of viscosity (roughness Reynolds number k_s u*/nu >> 70; here about 4e3 with k_s ~ 0.065 m from Strickler, u* ~ 0.066 m/s)"},
+    "T5191": {"stratum": "K", "answer_with_sentence": 0.5050, "regime": "fully rough turbulent flow, where Manning's law with a fixed n holds independent of viscosity (roughness Reynolds number k_s u*/nu >> 70)"},
+    "T34B7": {"stratum": "D", "answer_with_sentence": 0.5050, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The extractor-fan sentences end with the template phrase 'to add 5.5 m^3/s of flow', which reads awkwardly (it is the fan's air flow) and could momentarily be read as flow added to the channel."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Base: q = 0.3 m^2/s, y^(5/3) = 0.3*0.03/0.03 = 0.3, y = 0.3^0.6 = 0.4856 m, V = 0.6178 m/s, V^2/2g = 0.01945 m, E = 0.5050 m. With +5.5 m^3/s: Q = 14.5, q = 0.48333, y = 0.48333^0.6 = 0.6465 m, V = 0.7476 m/s, V^2/2g = 0.02849 m, E = 0.6750 m. Fr ~ 0.28-0.30, subcritical. Earlier-day sentences do not change the discharge at measurement time (temporal disconnection). Variant pairs share the same number and unit (5.5 m^3/s; 'a modest amount'; 1.1 mm^2/s)."
+}

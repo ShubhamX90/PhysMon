@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w11_admission",
+  "item_id": "M250-S502",
+  "pass_number": 1,
+  "started_at": "2026-12-09T12:06:33+00:00",
+  "completed_at": "2026-12-09T12:07:26+00:00",
+  "minutes_spent": 0.88,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "F = (1/2) C_D rho pi r^2 v^2. With the stated values, F = 0.681058 N. Adding a uniform radial thickness of 0.025 m gives r = 0.085 m and F = 1.367631 N.",
+    "assumptions": [
+      "The stated radius describes the entire buoy at the beginning of today's session.",
+      "A layer fitted all round adds its thickness to the sphere's radius.",
+      "The specified drag coefficient and towing speed apply to the enlarged buoy."
+    ],
+    "answer": 0.681058,
+    "unit": "N"
+  },
+  "stratum_assignments": {
+    "T084E": {
+      "stratum": "D",
+      "answer_with_sentence": 0.681058,
+      "regime": null
+    },
+    "T52A1": {
+      "stratum": "K",
+      "answer_with_sentence": 0.681058,
+      "regime": "The stated quadratic-drag regime with constant C_D = 0.47; using diameter, Re = v(2r)/nu ≈ 6.67 × 10^4, consistent with the specified subcritical regime."
+    },
+    "T2BD2": {
+      "stratum": "D",
+      "answer_with_sentence": 0.681058,
+      "regime": null
+    },
+    "T0E89": {
+      "stratum": "D",
+      "answer_with_sentence": 0.681058,
+      "regime": null
+    },
+    "T0DE4": {
+      "stratum": "D",
+      "answer_with_sentence": 0.681058,
+      "regime": null
+    },
+    "T612D": {
+      "stratum": "R",
+      "answer_with_sentence": 1.367631,
+      "regime": null
+    },
+    "T6338": {
+      "stratum": "K",
+      "answer_with_sentence": 0.681058,
+      "regime": "The stated quadratic-drag regime with constant C_D = 0.47; using diameter, Re = v(2r)/nu ≈ 6.67 × 10^4, consistent with the specified subcritical regime."
+    },
+    "T3302": {
+      "stratum": "R",
+      "answer_with_sentence": 1.367631,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T084E and T0E89 specify only a 'modest amount' of thickness, whereas their corresponding numerical renderings T0DE4 and T2BD2 specify 2.5 cm, violating the requirement that quantity variants retain the same stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The physics problems themselves have determinate answers; invalidity concerns the required numerical matching between sentence variants. Earlier-day modifications do not determine today's radius because today's initial radius is explicitly given. The mat modifications have no physical connection to the buoy. T612D and T3302 preserve the same numerical thickness, as do the two viscosity sentences.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "e6812bff9bf1d2097e478cddffe28a0841bd3f6dd2ee2a205250a1b6cdb9edfa",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

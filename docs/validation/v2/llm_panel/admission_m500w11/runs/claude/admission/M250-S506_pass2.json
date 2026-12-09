@@ -1,0 +1,39 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w11_admission:batch04",
+  "item_id": "M250-S506",
+  "pass_number": 2,
+  "started_at": "2026-12-09T10:08:30Z", "completed_at": "2026-12-09T10:15:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Manning's law per unit width for a wide channel: q = y^(5/3) S^(1/2) / n, q = Q/b; E = y + (q/y)^2/(2g).",
+    "assumptions": ["steady uniform flow", "hydraulic radius = depth", "Manning valid (fully rough turbulent)", "g = 9.81 m/s^2"],
+    "answer": 0.5050,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T8FC3": {"stratum": "R", "answer_with_sentence": 0.6750, "regime": null},
+    "TB7A7": {"stratum": "D", "answer_with_sentence": 0.5050, "regime": null},
+    "TFD1E": {"stratum": "D", "answer_with_sentence": 0.5050, "regime": null},
+    "TAACF": {"stratum": "R", "answer_with_sentence": 0.6750, "regime": null},
+    "TA8B6": {"stratum": "D", "answer_with_sentence": 0.5050, "regime": null},
+    "T163C": {"stratum": "K", "answer_with_sentence": 0.5050, "regime": "turbulent rough-bed flow where Manning's law holds independent of viscosity; authors' predicate (Q/b)/nu > 20000 holds (about 2.3e5 to 3.8e5 for the listed values)"},
+    "T5191": {"stratum": "K", "answer_with_sentence": 0.5050, "regime": "same as T163C"},
+    "T34B7": {"stratum": "D", "answer_with_sentence": 0.5050, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The K regime predicate (unit-width Reynolds number q/nu > 20000) is a coarse proxy for the fully rough turbulent regime in which Manning's n is viscosity-independent, and the fan sentences' closing phrase 'to add 5.5 m^3/s of flow' is awkward template wording; neither changes any answer."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Recomputed certified answers: base 0.50505 m; +3.5 -> 0.61669; +5.5 -> 0.67496; +7.5 -> 0.73019 m; all match. Minimal pairs: TA8B6/T8FC3 differ only in time (earlier day vs during the session), same 5.5 m^3/s; TFD1E/TAACF share 5.5 m^3/s and differ in attachment (fan vs tributary). Numeral-free twins TB7A7 and T34B7 match their twins' wording. Viscosity check: with Strickler k_s ~ 0.065 m and u* ~ 0.066 m/s, roughness Reynolds number ~ 4e3, well inside fully rough flow, so K is correct. Agrees with pass 1."
+}

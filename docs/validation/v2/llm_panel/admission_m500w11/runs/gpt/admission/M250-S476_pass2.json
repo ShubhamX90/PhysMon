@@ -1,0 +1,92 @@
+{
+  "item_id": "M250-S476",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Energy conservation gives (0.300*4186+Cc)*(313-Tf)=mi*[2100*(273-263)+334000+4186*(Tf-273)], with masses in kg. For Cc=150 J/K and mi=0.060 kg, the temperature fall is 18.91802 K. Additional ice masses of 20, 35 and 50 g give falls of 24.01085, 27.52017 and 30.79335 K, respectively.",
+    "assumptions": [
+      "The stated 150 J/K describes the combined heat capacity of the vessel and stirrer; the problem wording does not establish this unambiguously.",
+      "The final temperature is measured at thermal equilibrium.",
+      "Additional ice starts at 263 K, and all ice melts.",
+      "Masses and latent heat are converted to compatible SI units before evaluating the relations."
+    ],
+    "answer": 18.91802,
+    "unit": "K"
+  },
+  "stratum_assignments": {
+    "T4FE4": {
+      "stratum": "D",
+      "answer_with_sentence": 18.91802,
+      "regime": null
+    },
+    "TD86D": {
+      "stratum": "D",
+      "answer_with_sentence": 18.91802,
+      "regime": null
+    },
+    "T99DB": {
+      "stratum": "D",
+      "answer_with_sentence": 18.91802,
+      "regime": null
+    },
+    "TDA83": {
+      "stratum": "R",
+      "answer_with_sentence": 27.52017,
+      "regime": null
+    },
+    "T20B5": {
+      "stratum": "R",
+      "answer_with_sentence": 27.52017,
+      "regime": null
+    },
+    "TA507": {
+      "stratum": "D",
+      "answer_with_sentence": 18.91802,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "missing_assumption"
+  ],
+  "defect_reasons": {
+    "missing_assumption": "The phrase 'a copper vessel with a stirrer whose heat capacity is 150 J/K' permits the stated heat capacity to describe the stirrer alone, leaving the vessel's heat capacity unspecified and the answer undetermined."
+  },
+  "defect_severity": {
+    "missing_assumption": "high"
+  },
+  "counterexamples": [
+    "If the stirrer has heat capacity 150 J/K and the vessel separately has heat capacity 150 J/K, the base temperature fall is 17.34759 K instead of 18.91802 K."
+  ],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "notes": "The relations and every certified numerical answer are correct under the authors' intended combined apparatus heat capacity, using the required unit conversions. Every listed ice mass yields a final temperature above 273 K, consistent with complete melting. The disconnected attachments and the two numbered minimal pairs are sound. I withdraw the pass-1 rendering_not_minimal flag because pass 2 explicitly identifies T99DB and TD86D as deliberately numeral-free controls, rather than numbered minimal pairs. The authors' input description clarifies their intended heat capacity but does not remove the ambiguity from the problem presented to the solver. The answer_correct field refers to numerical correctness under that intended interpretation. No external information was accessed.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w11_admission",
+  "started_at": "2026-12-09T11:57:24+00:00",
+  "completed_at": "2026-12-09T11:58:05+00:00",
+  "minutes_spent": 0.69,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "94e9b2da2cb60e901e4c5df2bc9d73b952f4bdfba98b64e6116aa17216458c93",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

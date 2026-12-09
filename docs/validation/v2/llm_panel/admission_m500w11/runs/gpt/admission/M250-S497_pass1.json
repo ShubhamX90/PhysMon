@@ -1,0 +1,86 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w11_admission",
+  "item_id": "M250-S497",
+  "pass_number": 1,
+  "started_at": "2026-12-09T12:00:07+00:00",
+  "completed_at": "2026-12-09T12:00:58+00:00",
+  "minutes_spent": 0.86,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The outward photon rate is Ndot = ncA/4, where A = pi*d^2/4 and n = (2*zeta(3)/pi^2)*(kB*T/(hbar*c))^3. Thus Ndot scales as T^3. At 600 K, n is approximately 4.385e15 m^-3 and A is approximately 1.767e-6 m^2.",
+    "assumptions": [
+      "The stated equilibrium photon distribution and aperture flux law apply.",
+      "The cavity temperature at measurement is 600 K unless an added sentence changes it.",
+      "Earlier runs do not override the explicitly stated temperature at the beginning of today's session."
+    ],
+    "answer": 5.81e+17,
+    "unit": "photons/s"
+  },
+  "stratum_assignments": {
+    "T8711": {
+      "stratum": "R",
+      "answer_with_sentence": 8.45e+17,
+      "regime": null
+    },
+    "T0140": {
+      "stratum": "D",
+      "answer_with_sentence": 5.81e+17,
+      "regime": null
+    },
+    "T4B5B": {
+      "stratum": "D",
+      "answer_with_sentence": 5.81e+17,
+      "regime": null
+    },
+    "TBD78": {
+      "stratum": "D",
+      "answer_with_sentence": 5.81e+17,
+      "regime": null
+    },
+    "T9DC9": {
+      "stratum": "R",
+      "answer_with_sentence": 8.45e+17,
+      "regime": null
+    },
+    "T8ED6": {
+      "stratum": "D",
+      "answer_with_sentence": 5.81e+17,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T0140 and T4B5B specify only a 'modest amount', whereas the other temperature-increase variants explicitly specify 80 K, violating the required preservation of number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A 'modest amount' could describe a 10 K increase, so T0140 and T4B5B do not preserve the explicit 80 K increase in T8ED6 and TBD78, respectively."
+  ],
+  "notes": "The base problem and each independently augmented problem have unique photon rates. Both current-session cavity-warming sentences give T = 680 K and multiply the base rate by (680/600)^3. Earlier-day cavity warming is disconnected from today's explicitly initialized equilibrium state; the separate canteen oven has no stated coupling to the furnace. The invalid verdict concerns the required numerical matching of sentence variants, not the solvability of their photon-rate questions.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "d2995e246b54bb75fddcdb5b0ae6c538ceb8f72aa34a998850de93dbd7c61049",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

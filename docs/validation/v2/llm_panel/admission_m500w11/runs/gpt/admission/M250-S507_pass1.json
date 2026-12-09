@@ -1,0 +1,88 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w11_admission",
+  "item_id": "M250-S507",
+  "pass_number": 1,
+  "started_at": "2026-12-09T12:05:56+00:00",
+  "completed_at": "2026-12-09T12:06:52+00:00",
+  "minutes_spent": 0.92,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The upstream depth is H=p/(rho*g)=2.4003154 m. For gap a, the contracted depth is y1=0.61a. Bernoulli gives v1²=2g(H-y1). Conservation of momentum across the hydraulic jump gives y1²/2+q²/(g*y1)=y2²/2+q²/(g*y2), where q=y1*v1. The deeper conjugate solution is y2=(y1/2)[sqrt(1+8v1²/(g*y1))-1]. With a=0.14 m, y1=0.0854 m and y2=0.847580 m.",
+    "assumptions": [
+      "The stated steady, incompressible, lossless free-flow model applies at the final gate setting.",
+      "Free surfaces are at atmospheric pressure.",
+      "The stated hydrostatic-force and momentum-flux model applies across the jump in the constant-width channel.",
+      "The downstream conjugate depth is the deeper hydraulic-jump solution."
+    ],
+    "answer": 0.84758,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T3DC8": {
+      "stratum": "D",
+      "answer_with_sentence": 0.84758,
+      "regime": null
+    },
+    "TB2DB": {
+      "stratum": "D",
+      "answer_with_sentence": 0.84758,
+      "regime": null
+    },
+    "T7E00": {
+      "stratum": "D",
+      "answer_with_sentence": 0.84758,
+      "regime": null
+    },
+    "TB0BA": {
+      "stratum": "D",
+      "answer_with_sentence": 0.84758,
+      "regime": null
+    },
+    "TE5F3": {
+      "stratum": "R",
+      "answer_with_sentence": 1.016869,
+      "regime": null
+    },
+    "TA683": {
+      "stratum": "R",
+      "answer_with_sentence": 1.016869,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TB2DB and TB0BA replace the specified 7 cm with an unspecified 'modest amount', so the sentence variants do not preserve the required numerical value and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A saddle increase of 3 cm satisfies TB2DB but does not satisfy T7E00, demonstrating that their quantitative content differs.",
+    "An earlier gate increase of 3 cm satisfies TB0BA but does not satisfy T3DC8."
+  ],
+  "notes": "The hydraulic problem and all six individual additions have determinate answers. The invalid verdict concerns the required numerical identity between variants. Earlier-day gate settings do not determine today's setting, which is explicitly initialized at 14 cm. Either current-session gate increase makes the final gap 21 cm and the contracted depth 0.1281 m. The bicycle additions are disconnected from the hydraulic system.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "ccfa0fd56acc86936e8c7144e860c929a6f443f33535465349903161d32cad95",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

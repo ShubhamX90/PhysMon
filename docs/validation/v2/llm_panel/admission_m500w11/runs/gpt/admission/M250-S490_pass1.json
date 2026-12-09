@@ -1,0 +1,87 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w11_admission",
+  "item_id": "M250-S490",
+  "pass_number": 1,
+  "started_at": "2026-12-09T12:02:13+00:00",
+  "completed_at": "2026-12-09T12:03:04+00:00",
+  "minutes_spent": 0.85,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Rotating-frame equilibrium gives n_i(r)=n_i(0) exp[m_i omega^2 r^2/(2kT)]. Consequently, the axis-to-wall enhancement of the light-to-heavy ratio is exp[(m_h-m_l) omega^2 R^2/(2kT)], and the requested percentage is 100 times this factor minus 100. With omega=50000(2pi/60) rad/s and mass difference 3u, the exponent is approximately 0.154523.",
+    "assumptions": [
+      "The base measurement uses the stated rotor speed of 50000 rpm.",
+      "The stated uniform-temperature ideal-gas equilibrium applies independently to both molecular species.",
+      "The atomic mass unit is u approximately 1.66054e-27 kg."
+    ],
+    "answer": 16.71,
+    "unit": "%"
+  },
+  "stratum_assignments": {
+    "TE841": {
+      "stratum": "R",
+      "answer_with_sentence": 31.98,
+      "regime": null
+    },
+    "TE157": {
+      "stratum": "D",
+      "answer_with_sentence": 16.71,
+      "regime": null
+    },
+    "T2B05": {
+      "stratum": "D",
+      "answer_with_sentence": 16.71,
+      "regime": null
+    },
+    "TE297": {
+      "stratum": "D",
+      "answer_with_sentence": 16.71,
+      "regime": null
+    },
+    "TF968": {
+      "stratum": "R",
+      "answer_with_sentence": 31.98,
+      "regime": null
+    },
+    "T7B34": {
+      "stratum": "D",
+      "answer_with_sentence": 16.71,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TE157 and TE297 replace the explicit increment 1.7e+04 rpm with an unspecified 'modest amount of speed', so the sentence variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "TE157 permits a rotary-tool speed increment of 100 rpm, whereas T7B34 explicitly specifies 17000 rpm; the two variants therefore need not describe the same increment.",
+    "TE297 permits an earlier centrifuge speed increment of 1000 rpm, whereas T2B05 specifies 17000 rpm."
+  ],
+  "notes": "The base physics and all six individual augmented problems have determinate answers. For TE841 and TF968 the measurement speed is 67000 rpm, and the exponent increases by (67000/50000)^2. Changes to the separate rotary tool have no stated coupling to the gas. Changes confined to an earlier day's run do not change today's specified equilibrium. The invalid verdict concerns the required numerical matching of sentence variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "8e2b5de6cabb8010dada6a7cbf107fa63f731317ca26ace211698217cd2edb8d",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

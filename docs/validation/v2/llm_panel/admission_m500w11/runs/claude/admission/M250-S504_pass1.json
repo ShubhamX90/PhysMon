@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w11_admission:batch01",
+  "item_id": "M250-S504",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:00:00Z", "completed_at": "2026-12-09T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Darcy-Weisbach dp = f (L/D) rho V^2/2 with fully rough friction factor 1/sqrt(f) = 2 log10(3.7 D/e); V = Q/(pi D^2/4)",
+    "assumptions": ["steady incompressible fully developed fully rough turbulent flow", "horizontal pipe so no hydrostatic term", "entrance effects and fittings neglected"],
+    "answer": 24206.5,
+    "unit": "Pa"
+  },
+  "stratum_assignments": {
+    "TBDD3": {"stratum": "D", "answer_with_sentence": 24206.5, "regime": null},
+    "TD2B1": {"stratum": "R", "answer_with_sentence": 40632.4, "regime": null},
+    "TFBA8": {"stratum": "D", "answer_with_sentence": 24206.5, "regime": null},
+    "T6C43": {"stratum": "R", "answer_with_sentence": 40632.4, "regime": null},
+    "T584A": {"stratum": "K", "answer_with_sentence": 24206.5, "regime": "fully rough regime: Re = VD/nu ~ 1.74e5, roughness Reynolds number e+ ~ 270 > ~70, friction factor independent of viscosity"},
+    "T5E19": {"stratum": "K", "answer_with_sentence": 24206.5, "regime": "fully rough regime: Re ~ 1.74e5, e+ ~ 270 > ~70"},
+    "TDED0": {"stratum": "D", "answer_with_sentence": 24206.5, "regime": null},
+    "T2F30": {"stratum": "D", "answer_with_sentence": 24206.5, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "e/D = 0.02, 3.7D/e = 185, 1/sqrt(f) = 4.53434, f = 0.048638. V = 0.012/(pi*0.0016) = 2.38732 m/s, rho V^2/2 = 2843.96 Pa. L=14 m: L/D=175, dp = 24206.5 Pa (24.2 kPa). L=23.5 m: dp = 40632 Pa (40.6 kPa). Viscosity: Colebrook check gives f about 0.5% higher, within the stated fully-rough model; the item explicitly imposes the fully-rough law, so viscosity does not enter. Earlier-day extension (TDED0, T2F30) describes a past configuration; the pipe 'as it stands' today is 14 m. Trunking sentences have no physical path. Note TBDD3 and T2F30 state 'a modest amount of length' rather than 9.5 m, so if they are meant as variants of TFBA8/TDED0 they do not state the same number; this matters only for minimal-pair claims, checked in pass 2."
+}

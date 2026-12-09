@@ -1,0 +1,32 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w11_admission:batch04",
+  "item_id": "M250-S491",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:42:00Z", "completed_at": "2026-12-09T10:48:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Landauer bound via entropy: S = kB ln(2^N) = N kB ln 2; reversible isothermal reset passes Q = T dS = N kB T ln 2.",
+    "assumptions": ["elements independent and equally likely in either state", "reversible isothermal reset at 300 K", "N = 3200e9 elements"],
+    "answer": 9.189e-9,
+    "unit": "J"
+  },
+  "stratum_assignments": {
+    "T5B8C": {"stratum": "D", "answer_with_sentence": 9.189e-9, "regime": null},
+    "TE643": {"stratum": "R", "answer_with_sentence": 1.522e-8, "regime": null},
+    "T996E": {"stratum": "D", "answer_with_sentence": 9.189e-9, "regime": null},
+    "TB526": {"stratum": "D", "answer_with_sentence": 9.189e-9, "regime": null},
+    "T7D21": {"stratum": "D", "answer_with_sentence": 9.189e-9, "regime": null},
+    "TC5C1": {"stratum": "R", "answer_with_sentence": 1.522e-8, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "TE643 says the joined block adds '2100 Gbit of data' while TC5C1 and TB526 say '2100 Gbit of memory'; joining blank random spin elements adds capacity (elements), so 'data' is loose wording, though the count of elements is the same."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "kB T ln2 = 1.381e-23*300*0.693147 = 2.87171e-21 J per element. Base N = 3.2e12: Q = 9.1895e-9 J. With N = 5.3e12: Q = 1.52201e-8 J. Earlier-day joining leaves no state (the register's size is given at the start of today's session). Backup-disk sentences are disconnected. Numbers and units match across variants (2100 Gbit; 'a modest amount')."
+}

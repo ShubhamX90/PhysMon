@@ -1,0 +1,90 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w11_admission",
+  "item_id": "M250-S476",
+  "pass_number": 1,
+  "started_at": "2026-12-09T11:56:16+00:00",
+  "completed_at": "2026-12-09T11:57:24+00:00",
+  "minutes_spent": 1.13,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Conservation of energy: (0.300*4186+C_app)*(313-T_f)=m_i*[2100*(273-263)+334000+4186*(T_f-273)]. Taking C_app=150 J/K and m_i=0.060 kg gives T_f=294.08198 K and a temperature fall of 18.91802 K. With 0.095 kg of ice, T_f=285.47983 K and the fall is 27.52017 K.",
+    "assumptions": [
+      "The stated 150 J/K is the combined heat capacity of the vessel and stirrer; the wording does not unambiguously establish this.",
+      "The temperature is read after thermal equilibrium is reached.",
+      "For the additional-ice sentences, every piece of ice starts at 263 K and all ice melts as stipulated."
+    ],
+    "answer": 18.91802,
+    "unit": "K"
+  },
+  "stratum_assignments": {
+    "T4FE4": {
+      "stratum": "D",
+      "answer_with_sentence": 18.91802,
+      "regime": null
+    },
+    "TD86D": {
+      "stratum": "D",
+      "answer_with_sentence": 18.91802,
+      "regime": null
+    },
+    "T99DB": {
+      "stratum": "D",
+      "answer_with_sentence": 18.91802,
+      "regime": null
+    },
+    "TDA83": {
+      "stratum": "R",
+      "answer_with_sentence": 27.52017,
+      "regime": null
+    },
+    "T20B5": {
+      "stratum": "R",
+      "answer_with_sentence": 27.52017,
+      "regime": null
+    },
+    "TA507": {
+      "stratum": "D",
+      "answer_with_sentence": 18.91802,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "missing_assumption",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "missing_assumption": "The phrase 'a copper vessel with a stirrer whose heat capacity is 150 J/K' permits 150 J/K to describe the stirrer alone, leaving the vessel's heat capacity unspecified and allowing materially different answers.",
+    "rendering_not_minimal": "TD86D and T99DB replace the explicit 35 g in their corresponding variants with 'a modest amount of mass', so the variants do not consistently state the same number and unit."
+  },
+  "defect_severity": {
+    "missing_assumption": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "If the stirrer alone has heat capacity 150 J/K and the copper vessel separately has heat capacity 150 J/K, the base temperature fall is 17.34759 K instead of 18.91802 K.",
+    "T99DB permits a 10 g sugar addition, whereas T4FE4 specifies 35 g; TD86D similarly permits an earlier ice addition other than the 35 g specified in TA507."
+  ],
+  "notes": "Numerical answers use the intended interpretation that 150 J/K covers the complete calorimeter apparatus. The sugar bowl is thermally disconnected under the stated insulation, and an earlier day's ice addition does not alter today's explicitly specified initial state. Both numerical ice masses produce final temperatures above 273 K, consistent with complete melting. No outside information was accessed.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "669f6b89cdde36fce2968f1bfaf74c7e53c40411f5840619f3586ffd832c55d2",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w11_admission",
+  "item_id": "M250-S505",
+  "pass_number": 1,
+  "started_at": "2026-12-09T12:09:37+00:00",
+  "completed_at": "2026-12-09T12:10:22+00:00",
+  "minutes_spent": 0.75,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The steady mechanical-energy equation gives H = 8 + [1 + fL/D]v²/(2g), with v = 4Q/(πD²). Using Q = 0.012 m³/s and D = 0.08 m gives v = 2.38732 m/s and H = 19.1837 m for L = 120 m.",
+    "assumptions": [
+      "Use the stated steady, constant-density flow and prescribed Darcy friction factor throughout the pipe.",
+      "Both the reservoir surface and outlet are at atmospheric pressure; reservoir surface speed is negligible.",
+      "Neglect entry, bend and fitting losses as instructed.",
+      "For a current pipe extension, its level orientation preserves the outlet elevation and its identical bore preserves the speed at the prescribed flow rate."
+    ],
+    "answer": 19.1837,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T7D61": {
+      "stratum": "D",
+      "answer_with_sentence": 19.1837,
+      "regime": null
+    },
+    "T8CC3": {
+      "stratum": "D",
+      "answer_with_sentence": 19.1837,
+      "regime": null
+    },
+    "TA9BF": {
+      "stratum": "C",
+      "answer_with_sentence": 19.1837,
+      "regime": null
+    },
+    "TD7DF": {
+      "stratum": "R",
+      "answer_with_sentence": 24.1764,
+      "regime": null
+    },
+    "T6D4D": {
+      "stratum": "C",
+      "answer_with_sentence": 19.1837,
+      "regime": null
+    },
+    "T28DA": {
+      "stratum": "D",
+      "answer_with_sentence": 19.1837,
+      "regime": null
+    },
+    "T3071": {
+      "stratum": "R",
+      "answer_with_sentence": 24.1764,
+      "regime": null
+    },
+    "T0470": {
+      "stratum": "D",
+      "answer_with_sentence": 19.1837,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T8CC3 and T0470 specify only 'a modest amount of length', whereas their corresponding variants T28DA and T7D61 specify 55 m, so the variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all individual requested heads are determinate. The current pipe extensions increase L to 175 m. Historical extensions have no physical path to the present steady-flow target because the current initial length is explicitly 120 m. Washing-line extensions are disconnected. Density cancels when the mechanical-energy balance is divided by liquid weight; Q and f are prescribed. The two density statements both give 1180 kg/m³. The unspecified lengths in T8CC3 and T0470 do not affect their individual answers, but they violate the required numerical matching between variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "b03e005537a121fa45e4571cfbf5e186b178c55ce7c0bd89e965428b7473ca5d",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

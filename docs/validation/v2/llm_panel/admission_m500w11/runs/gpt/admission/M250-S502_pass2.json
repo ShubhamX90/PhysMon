@@ -1,0 +1,99 @@
+{
+  "item_id": "M250-S502",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "A = pi*r^2 and F = Cd*rho*A*v^2/2. The base force is 0.681058 N. Adding radial thicknesses of 1.5, 2.5 and 3.5 cm gives forces of 1.064153, 1.366846 and 1.707375 N, respectively.",
+    "assumptions": [
+      "Today's stated radius includes the buoy's complete initial configuration.",
+      "Each current foam layer increases the radius by its thickness while preserving the stated drag coefficient.",
+      "The viscosity predicate is applied together with the problem's explicit restriction to Reynolds numbers below the drag crisis."
+    ],
+    "answer": 0.681058,
+    "unit": "N"
+  },
+  "stratum_assignments": {
+    "T084E": {
+      "stratum": "D",
+      "answer_with_sentence": 0.681058,
+      "regime": null
+    },
+    "T52A1": {
+      "stratum": "K",
+      "answer_with_sentence": 0.681058,
+      "regime": "Quadratic drag with the stated constant coefficient, above Re = 10000 and well below the drag crisis. The listed viscosities give Reynolds numbers from approximately 42857 to 75000."
+    },
+    "T2BD2": {
+      "stratum": "D",
+      "answer_with_sentence": 0.681058,
+      "regime": null
+    },
+    "T0E89": {
+      "stratum": "D",
+      "answer_with_sentence": 0.681058,
+      "regime": null
+    },
+    "T0DE4": {
+      "stratum": "D",
+      "answer_with_sentence": 0.681058,
+      "regime": null
+    },
+    "T612D": {
+      "stratum": "R",
+      "answer_with_sentence": 1.366846,
+      "regime": null
+    },
+    "T6338": {
+      "stratum": "K",
+      "answer_with_sentence": 0.681058,
+      "regime": "Quadratic drag with the stated constant coefficient, above Re = 10000 and well below the drag crisis. The listed viscosities give Reynolds numbers from approximately 42857 to 75000."
+    },
+    "T3302": {
+      "stratum": "R",
+      "answer_with_sentence": 1.366846,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T084E and T0E89 omit the number and unit present in their numerical twins T0DE4 and T2BD2, contrary to the review instructions' requirement that quantity variants retain the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "All certified numerical answers, physical classifications, wiring and dimensional relations are correct. My pass-1 value 1.367631 N for a 2.5 cm layer was an arithmetic error; the correct value is approximately 1.366846 N, agreeing with the authors' rounded 1.36685 N. The authors explicitly identify the numeral-free sentences as intentional controls, but the supplied review instructions provide no exception to their same-number-and-unit requirement. The expressly named minimal_pair_with pairs themselves preserve 2.5 cm. The K predicate requires the base problem's additional upper Reynolds-number restriction; all listed values satisfy both restrictions. No information outside the supplied packets was consulted.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w11_admission",
+  "started_at": "2026-12-09T12:07:26+00:00",
+  "completed_at": "2026-12-09T12:08:46+00:00",
+  "minutes_spent": 1.33,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "9e0fee2616b74e79e48bfe5bf698596c9244c04c91879649acddedbb9cef9b3c",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

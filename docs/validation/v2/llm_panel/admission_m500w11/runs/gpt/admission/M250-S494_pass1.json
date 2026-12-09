@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w11_admission",
+  "item_id": "M250-S494",
+  "pass_number": 1,
+  "started_at": "2026-12-09T12:07:42+00:00",
+  "completed_at": "2026-12-09T12:08:22+00:00",
+  "minutes_spent": 0.67,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "At fixed volume, boundary work is zero, so Q = ΔU = (m/M)(5R/2)(Tf − Ti). Thus Q = (50/28.01)(5/2)(8.314)(250 − 150) = 3710.282 J.",
+    "assumptions": [
+      "The stated ideal-gas model and constant molar heat capacity apply throughout heating.",
+      "The gas exchanges energy only through the specified heater during heating, with no other work.",
+      "The base heating run contains the stated 50 g of nitrogen."
+    ],
+    "answer": 3710.282,
+    "unit": "J"
+  },
+  "stratum_assignments": {
+    "TD5D3": {
+      "stratum": "R",
+      "answer_with_sentence": 5416.655,
+      "regime": null
+    },
+    "TC2A2": {
+      "stratum": "D",
+      "answer_with_sentence": 3710.282,
+      "regime": null
+    },
+    "T4581": {
+      "stratum": "D",
+      "answer_with_sentence": 3710.282,
+      "regime": null
+    },
+    "T7FB0": {
+      "stratum": "K",
+      "answer_with_sentence": 3710.282,
+      "regime": "Vibrations remain frozen out when T is much smaller than the characteristic vibrational temperature; 150–250 K is far below 3600 K."
+    },
+    "TCC04": {
+      "stratum": "D",
+      "answer_with_sentence": 3710.282,
+      "regime": null
+    },
+    "T1641": {
+      "stratum": "D",
+      "answer_with_sentence": 3710.282,
+      "regime": null
+    },
+    "T0FA5": {
+      "stratum": "K",
+      "answer_with_sentence": 3710.282,
+      "regime": "Vibrations remain frozen out when T is much smaller than the characteristic vibrational temperature; 150–250 K is far below 3600 K."
+    },
+    "TD4B7": {
+      "stratum": "R",
+      "answer_with_sentence": 5416.655,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TC2A2 and T1641 replace the specified 23 g in their corresponding quantitative variants with an unspecified 'modest amount of mass', so the mass variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and individual added statements are well-posed. Adding nitrogen before heating increases the heated mass to 73 g and does not contradict the prohibition on mass transfer during heating. Earlier-day additions do not change today's explicitly stated initial mass. Salt additions have no physical connection to the target. All quantitative added-mass variants consistently specify 23 g, and both vibrational-temperature variants specify 3600 K; the two qualitative mass variants violate the packet's stated numerical matching requirement. The unrelated salt-cellar detail makes the presentation slightly artificial.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "a56662b626a2bdd9cc17f35c6d8fd5e3a6cc737988652b94990c5fccd7b891e0",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

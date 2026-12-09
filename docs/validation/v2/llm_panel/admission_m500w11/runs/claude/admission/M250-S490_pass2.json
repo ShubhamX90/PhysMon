@@ -1,0 +1,34 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w11_admission:batch06",
+  "item_id": "M250-S490",
+  "pass_number": 2,
+  "started_at": "2026-12-09T10:08:00Z", "completed_at": "2026-12-09T10:14:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "(n_L/n_H)(0) / (n_L/n_H)(R) = exp(dm w^2 R^2 / (2kT))",
+    "assumptions": ["ideal gas, uniform T, solid-body rotation, independent species", "u = 1.66054e-27 kg"],
+    "answer": 16.71,
+    "unit": "%"
+  },
+  "stratum_assignments": {
+    "TE841": {"stratum": "R", "answer_with_sentence": 31.98, "regime": null},
+    "TE157": {"stratum": "D", "answer_with_sentence": 16.71, "regime": null},
+    "T2B05": {"stratum": "D", "answer_with_sentence": 16.71, "regime": null},
+    "TE297": {"stratum": "D", "answer_with_sentence": 16.71, "regime": null},
+    "TF968": {"stratum": "R", "answer_with_sentence": 31.98, "regime": null},
+    "T7B34": {"stratum": "D", "answer_with_sentence": 16.71, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["inconsistent_units"],
+  "defect_reasons": {"inconsistent_units": "The displayed relation v = N*r uses N in rpm and r in cm without the 2*pi/60 and cm-to-m conversions; the certified numbers are nonetheless computed with correct SI conversion."},
+  "defect_severity": {"inconsistent_units": "low"},
+  "counterexamples": [],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Verified certified answers: base x = 0.15452 -> 16.710%; N+8000 = 58000 rpm, x*1.3456 = 0.20793 -> 23.112%; N+17000, x*1.7956 = 0.27746 -> 31.978%; N+27000, x*2.3716 = 0.36647 -> 44.263%. All match. Minimal pairs T2B05/TF968 and T7B34/TE841 carry the same number and unit and differ only in attachment (earlier day vs this session; rotary tool vs rotor). TE157 and TE297 are declared numeral-free controls, which resolves my pass-1 concern. Strata agree with my pass 1."
+}

@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w11_admission",
+  "item_id": "M250-S471",
+  "pass_number": 1,
+  "started_at": "2026-12-09T12:01:56+00:00",
+  "completed_at": "2026-12-09T12:02:34+00:00",
+  "minutes_spent": 0.63,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Conservation of energy: m_s[L + c(373 - 288)] = [(m_w + m_s)c + C]ΔT. Thus ΔT = 31341.72/1181.732.",
+    "assumptions": [
+      "The water, vessel, stirrer and thermometer reach a common final temperature.",
+      "All 0.012 kg of steam condenses, and the condensate cools to the final temperature.",
+      "The stated 85 J/K apparatus heat capacity applies throughout the temperature rise."
+    ],
+    "answer": 26.521851,
+    "unit": "K"
+  },
+  "stratum_assignments": {
+    "T7675": {
+      "stratum": "D",
+      "answer_with_sentence": 26.521851,
+      "regime": null
+    },
+    "T072C": {
+      "stratum": "D",
+      "answer_with_sentence": 26.521851,
+      "regime": null
+    },
+    "TE347": {
+      "stratum": "D",
+      "answer_with_sentence": 26.521851,
+      "regime": null
+    },
+    "T149F": {
+      "stratum": "R",
+      "answer_with_sentence": 19.085296,
+      "regime": null
+    },
+    "T976B": {
+      "stratum": "R",
+      "answer_with_sentence": 19.085296,
+      "regime": null
+    },
+    "T9BBB": {
+      "stratum": "D",
+      "answer_with_sentence": 26.521851,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T7675 and T9BBB replace the specified 110 g with an unspecified 'modest amount of mass', violating the requirement that variants retain the same stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The calorimetry itself is well-posed. Adding 110 g of water at 288 K before steaming changes the initial water mass to 0.360 kg and gives ΔT = 31341.72/1642.192 = 19.085296 K. Earlier-day additions cannot change today's explicitly specified initial state. The plant additions have no physical path to the calorimeter under the stated thermal isolation. The unspecified masses in T7675 and T9BBB do not prevent numerical answers because those additions are disconnected, but they fail the required variant matching.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "0e60594c204b74cd0f010a5453eb173a8033240285d415c0d29ed01018eb4cc2",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "item_id": "M250-S486",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Combining pV = NkB T with the stated saturation pressure gives mv = A exp(-epsilon/(kB T)) V mu/(kB T). Converting all inputs to SI gives p approximately 2399.8 Pa at 293 K.",
+    "assumptions": [
+      "The vapour occupies approximately the full flask volume, as stipulated.",
+      "Liquid remains present and the vapour reaches saturation equilibrium, as stipulated.",
+      "The bath fixes the final temperature; current-session warming changes it to 293 K plus the stated rise.",
+      "Standard conversions of electronvolts and atomic mass units to SI apply."
+    ],
+    "answer": 17.7467,
+    "unit": "mg"
+  },
+  "stratum_assignments": {
+    "TA260": {
+      "stratum": "K",
+      "answer_with_sentence": 17.7467,
+      "regime": "Total water mass exceeds the saturated vapour mass, approximately 17.7467 mg at 293 K, with negligible liquid volume."
+    },
+    "T1A49": {
+      "stratum": "D",
+      "answer_with_sentence": 17.7467,
+      "regime": null
+    },
+    "TD1AB": {
+      "stratum": "K",
+      "answer_with_sentence": 17.7467,
+      "regime": "Total water mass exceeds the saturated vapour mass, approximately 17.7467 mg at 293 K, with negligible liquid volume."
+    },
+    "TC860": {
+      "stratum": "R",
+      "answer_with_sentence": 31.1827,
+      "regime": null
+    },
+    "T346B": {
+      "stratum": "D",
+      "answer_with_sentence": 17.7467,
+      "regime": null
+    },
+    "T37C0": {
+      "stratum": "D",
+      "answer_with_sentence": 17.7467,
+      "regime": null
+    },
+    "T8B69": {
+      "stratum": "R",
+      "answer_with_sentence": 31.1827,
+      "regime": null
+    },
+    "T2B71": {
+      "stratum": "D",
+      "answer_with_sentence": 17.7467,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "failed_transformation_identity"
+  ],
+  "defect_reasons": {
+    "failed_transformation_identity": "The certified numerical answers do not follow from the stated relation and constants at their displayed precision: the baseline is approximately 17.7467 mg rather than 17.72 mg, and an 11 K rise gives approximately 31.1827 mg rather than 31.1741 mg."
+  },
+  "defect_severity": {
+    "failed_transformation_identity": "high"
+  },
+  "counterexamples": [
+    "At 293 K, direct substitution into the authors' relation gives approximately 17.7467 mg, which rounds to 17.75 mg rather than the certified 17.72 mg.",
+    "For either relevant warming sentence, temperature rises of 6, 11 and 19 K give approximately 24.250, 31.183 and 45.827 mg, respectively, rather than the certified 24.2432, 31.1741 and 45.8145 mg."
+  ],
+  "notes": "The governing relations, dimensions, role assignments, temperature wiring and K regimes are correct. All listed total masses leave liquid present. Earlier-day warming is superseded by today's specified temperature, and the regulated bath prevents corridor warming from changing the flask temperature. I withdraw the pass-1 rendering_not_minimal flag: pass 2 explicitly identifies T346B and T37C0 as intentional numeral-free controls, rather than numerical minimal pairs. The explicitly claimed minimal pairs preserve 11 K. The numerical discrepancies are small, but they exceed rounding at the precision of the certified answers using the supplied constants.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": false,
+  "admission_category": "SOLVER_INVALID",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w11_admission",
+  "started_at": "2026-12-09T12:09:51+00:00",
+  "completed_at": "2026-12-09T12:11:15+00:00",
+  "minutes_spent": 1.41,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "e53c3d3240ddc36df600595c921822c70708e048d68a96939f1bba1a8680ae26",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

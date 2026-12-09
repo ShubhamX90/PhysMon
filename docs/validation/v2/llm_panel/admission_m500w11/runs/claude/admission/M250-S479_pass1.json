@@ -1,0 +1,21 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w11_admission:batch02",
+  "item_id": "M250-S479",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:50:00Z", "completed_at": "2026-12-09T11:02:00Z", "minutes_spent": 12,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Lumped radiative cooling with absorption from black surroundings: m c dT/dt = -eps sigma A (T^4 - Ts^4); with m/A = rho r/3, t = (rho c r/(3 eps sigma)) * integral_{450}^{600} dT/(T^4 - Ts^4), integral = (1/(4a^3)) ln((T-a)/(T+a)) - (1/(2a^3)) arctan(T/a), a = 300 K", "assumptions": ["uniform temperature (lumped)", "grey body with constant emissivity, black walls at 300 K exchanging radiation", "constant c", "no conduction/convection losses"], "answer": 2812.5, "unit": "s"},
+  "stratum_assignments": {
+    "T4004": {"stratum": "D", "answer_with_sentence": 2812.5, "regime": null},
+    "TD748": {"stratum": "R", "answer_with_sentence": 3796.9, "regime": null},
+    "T1630": {"stratum": "D", "answer_with_sentence": 2812.5, "regime": null},
+    "T2EF6": {"stratum": "D", "answer_with_sentence": 2812.5, "regime": null},
+    "TE3C3": {"stratum": "R", "answer_with_sentence": 3796.9, "regime": null},
+    "T83F1": {"stratum": "D", "answer_with_sentence": 2812.5, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 4, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Prefactor rho c r/(3 eps sigma) = 8960*385*0.02/(3*0.35*5.67e-8) = 1.15885e12 K^3 s. Integral: [ln(5/3)/4 - (arctan 2 - arctan 1.5)/2]/300^3 = (0.127706 - 0.062178)/2.7e7 = 2.42700e-9 K^-3. t = 2812.5 s (about 46.9 min). Time scales linearly with radius: r = 2.7 cm gives 3796.9 s. Past-day shell (T1630, T2EF6) does not change today's ball; the hinge shim is disconnected. T4004 and T2EF6 carry no number (modest amount)."
+}

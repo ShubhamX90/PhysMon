@@ -1,0 +1,32 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w11_admission:batch04",
+  "item_id": "M250-S509",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:30:00Z", "completed_at": "2026-12-09T10:37:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Stokes terminal speed with buoyancy: v = 2 r^2 (rho_s - rho_f) g / (9 mu); time = d1/v1 + d2/v2.",
+    "assumptions": ["terminal speed reached at once in each layer", "Stokes drag (Re << 1)", "no wall effects", "interface transition time neglected", "g = 9.81 m/s^2"],
+    "answer": 90.22,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "TCA84": {"stratum": "D", "answer_with_sentence": 90.22, "regime": null},
+    "T763E": {"stratum": "D", "answer_with_sentence": 90.22, "regime": null},
+    "TB28E": {"stratum": "D", "answer_with_sentence": 90.22, "regime": null},
+    "TEE27": {"stratum": "R", "answer_with_sentence": 104.18, "regime": null},
+    "T4D72": {"stratum": "R", "answer_with_sentence": 104.18, "regime": null},
+    "T2AF7": {"stratum": "D", "answer_with_sentence": 90.22, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "2 r^2 g / 9 = 7.848e-7 m^2/s. v1 = 7.848e-7*6940/0.4 = 0.013616 m/s; v2 = 7.848e-7*6540/1.4 = 0.0036661 m/s. t1 = 0.30/v1 = 22.032 s; t2 = 0.25/v2 = 68.192 s; total 90.224 s. With 0.49 m upper oil: t1 = 35.986 s, total 104.178 s. Re checks: upper ~0.035, lower ~0.004; relaxation time ~1.6 ms, so 'almost at once' holds. Variants share 19 cm / 'a modest amount'."
+}

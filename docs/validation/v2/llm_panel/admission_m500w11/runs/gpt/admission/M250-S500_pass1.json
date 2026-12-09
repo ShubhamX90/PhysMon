@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w11_admission",
+  "item_id": "M250-S500",
+  "pass_number": 1,
+  "started_at": "2026-12-09T12:09:02+00:00",
+  "completed_at": "2026-12-09T12:09:40+00:00",
+  "minutes_spent": 0.63,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "P = A ε π [2hc²/λ⁵]/[exp(hc/(λkB T)) − 1] Δλ. With A = 0.003 m², λ = 2e-6 m and Δλ = 1e-8 m, the band exitance is approximately 233.99 W/m².",
+    "assumptions": [
+      "Use the stated constant-exitance approximation across the detector band.",
+      "Integrate emission over the outward hemisphere and the whole current radiating face.",
+      "The added plate strips have the same emissivity as the original plate."
+    ],
+    "answer": 0.70196,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "T1E6F": {
+      "stratum": "D",
+      "answer_with_sentence": 0.70196,
+      "regime": null
+    },
+    "TF870": {
+      "stratum": "D",
+      "answer_with_sentence": 0.70196,
+      "regime": null
+    },
+    "T90A6": {
+      "stratum": "R",
+      "answer_with_sentence": 1.19333,
+      "regime": null
+    },
+    "T7FC8": {
+      "stratum": "D",
+      "answer_with_sentence": 0.70196,
+      "regime": null
+    },
+    "T4609": {
+      "stratum": "D",
+      "answer_with_sentence": 0.70196,
+      "regime": null
+    },
+    "T67AD": {
+      "stratum": "R",
+      "answer_with_sentence": 1.19333,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T1E6F and TF870 specify only 'a modest amount of area', whereas the corresponding numerical variants specify 21 cm², violating the required matching number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The radiation problem itself is well-posed and its numerical answers are determinate. Today's initial area explicitly fixes the present geometry independently of an earlier run, so T1E6F and T7FC8 are disconnected historical information. Window-film additions do not affect the requested emitted power at the held temperature. Either current plate extension increases the area to 51 cm² and the power by a factor of 1.7. The invalid verdict concerns the required sentence-variant matching, not the radiation calculation.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "d4105dc90743d72201c4cd786ee36cca893b85c28d3c431229a1277c743f38d4",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

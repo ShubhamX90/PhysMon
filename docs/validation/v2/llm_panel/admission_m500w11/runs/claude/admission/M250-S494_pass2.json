@@ -1,0 +1,25 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w11_admission:batch03",
+  "item_id": "M250-S494",
+  "pass_number": 2,
+  "started_at": "2026-12-09T10:55:00Z", "completed_at": "2026-12-09T11:02:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Q = (m/M)(5R/2)(T2 - T1) at constant volume", "assumptions": ["rigid vessel, no work", "ideal diatomic gas, vibration frozen", "closed during heating", "all heat to gas"], "answer": 3.7103, "unit": "kJ"},
+  "stratum_assignments": {
+    "TD5D3": {"stratum": "R", "answer_with_sentence": 5.4170, "regime": null},
+    "TC2A2": {"stratum": "D", "answer_with_sentence": 3.7103, "regime": null},
+    "T4581": {"stratum": "D", "answer_with_sentence": 3.7103, "regime": null},
+    "T7FB0": {"stratum": "K", "answer_with_sentence": 3.7103, "regime": "theta_v >> T2 (vibration frozen); 3600 K vs 250 K"},
+    "TCC04": {"stratum": "D", "answer_with_sentence": 3.7103, "regime": null},
+    "T1641": {"stratum": "D", "answer_with_sentence": 3.7103, "regime": null},
+    "T0FA5": {"stratum": "K", "answer_with_sentence": 3.7103, "regime": "theta_v >> T2 (vibration frozen); 3600 K vs 250 K"},
+    "TD4B7": {"stratum": "R", "answer_with_sentence": 5.4170, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 1, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": ["other"], "defect_reasons": {"other": "The out-of-regime reference expression n(7R/2)(T2 - T1) holds only when T >> theta_v, not throughout the region theta_v < 10 T2 (e.g. theta_v = 1000 K would give a partial vibrational contribution); it is marked reference-only and not certified."}, "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Base 3.71028 kJ matches my 3710.3 J. R answers: (66/28.01) x 2.0785 = 4.89757, (73/28.01) x 2.0785 = 5.41701, (91/28.01) x 2.0785 = 6.75271 kJ; all match. K regime theta_v > 10 T2 = 2500 K holds for 3300, 3600, 4200 K; the exact vibrational energy change at 3300 K would be ~n R theta_v e^(-13.2) ~ 0.1 J, negligible against 3710 J. The K sentences are consistent with (not contradicting) the stated frozen vibration. Minimal pairs T4581/TD5D3 (time) and TCC04/TD4B7 (object) carry the same 23 g; TC2A2 and T1641 are declared numeral-free controls. TD5D3 and TD4B7 differ in wording ('filled with' vs 'admitted into') but both are R with identical answers, not a claimed pair."
+}

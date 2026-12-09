@@ -1,0 +1,34 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w11_admission:batch01",
+  "item_id": "M250-S510",
+  "pass_number": 2,
+  "started_at": "2026-12-09T10:22:30Z", "completed_at": "2026-12-09T10:27:00Z", "minutes_spent": 5,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Nusselt film flow: mass flow per width = rho^2 g sin(theta) h^3/(3 mu)",
+    "assumptions": ["steady fully developed laminar film", "no slip at plate, zero shear at free surface", "edges neglected", "flat surface"],
+    "answer": 88.4707,
+    "unit": "g/(s*m)"
+  },
+  "stratum_assignments": {
+    "TDA2C": {"stratum": "R", "answer_with_sentence": 409.586, "regime": null},
+    "TC420": {"stratum": "D", "answer_with_sentence": 88.4707, "regime": null},
+    "TB780": {"stratum": "D", "answer_with_sentence": 88.4707, "regime": null},
+    "T4B04": {"stratum": "R", "answer_with_sentence": 409.586, "regime": null},
+    "T8198": {"stratum": "D", "answer_with_sentence": 88.4707, "regime": null},
+    "T262B": {"stratum": "D", "answer_with_sentence": 88.4707, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Relations (surface speed rho g sin(theta) h^2/(2 mu), mean = 2/3 surface, qv = ub h, md = rho qv) reproduce rho^2 g sin(theta) h^3/(3 mu). Checked all certified answers: h = 6 mm 88.471, 8 mm 209.708, 10 mm 409.586, 11.5 mm 622.93 g/(s m); all match my arithmetic. Film Reynolds number rho qv/mu stays below ~0.7 at 11.5 mm, so the laminar flat-surface regime holds at every listed value. Minimal pairs T8198/T4B04 and TC420/TDA2C differ only in attachment/timing with the same 4 mm; numeral-free twins TB780 and T262B match their D twins. Agrees with pass 1."
+}

@@ -1,0 +1,86 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w11_admission",
+  "item_id": "M250-S509",
+  "pass_number": 1,
+  "started_at": "2026-12-09T12:02:30+00:00",
+  "completed_at": "2026-12-09T12:03:18+00:00",
+  "minutes_spent": 0.81,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Balance weight against buoyancy and Stokes drag: (4/3)πr³(ρ_ball−ρ_oil)g = 6πμrv, giving v = 2r²g(ρ_ball−ρ_oil)/(9μ). The upper and lower terminal speeds are 0.01361628 m/s and 0.00366613714 m/s. Total time is 0.30/v_upper + 0.25/v_lower.",
+    "assumptions": [
+      "Use the stated terminal-speed approximation throughout each layer and neglect the stated interface adjustment time.",
+      "Use the stated Stokes drag, densities, viscosities and constant temperature.",
+      "Use the full stated layer depths as the travel distances, consistent with the problem's depth-counting convention."
+    ],
+    "answer": 90.2241,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "TCA84": {
+      "stratum": "D",
+      "answer_with_sentence": 90.2241,
+      "regime": null
+    },
+    "T763E": {
+      "stratum": "D",
+      "answer_with_sentence": 90.2241,
+      "regime": null
+    },
+    "TB28E": {
+      "stratum": "D",
+      "answer_with_sentence": 90.2241,
+      "regime": null
+    },
+    "TEE27": {
+      "stratum": "R",
+      "answer_with_sentence": 104.178,
+      "regime": null
+    },
+    "T4D72": {
+      "stratum": "R",
+      "answer_with_sentence": 104.178,
+      "regime": null
+    },
+    "T2AF7": {
+      "stratum": "D",
+      "answer_with_sentence": 90.2241,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TCA84 and T2AF7 specify only 'a modest amount of depth', whereas the other variants specify 19 cm, violating the requirement that variants retain the same stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "An addition of 5 cm could satisfy 'a modest amount of depth' in TCA84 or T2AF7, but would not satisfy the corresponding explicit 19 cm statement."
+  ],
+  "notes": "The base physics is well-posed under the expressly stated approximations. Earlier-day additions do not determine today's release depth because the upper layer is explicitly 30 cm deep when today's session begins. Current oil additions increase that depth to 49 cm; corridor sand additions have no physical connection to the sinking time. TEE27 and T4D72 preserve the same value and physical effect. The invalid verdict concerns the required matching of numerical content across variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "f6873a251a752fafe6de9245c4dadfa2faa2aa4ad9173af0f07eea6d95cacf32",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

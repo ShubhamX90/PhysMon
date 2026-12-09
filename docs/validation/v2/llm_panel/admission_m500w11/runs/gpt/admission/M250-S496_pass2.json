@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w11_admission",
+  "item_id": "M250-S496",
+  "pass_number": 2,
+  "started_at": "2026-12-09T12:01:28+00:00",
+  "completed_at": "2026-12-09T12:02:30+00:00",
+  "minutes_spent": 1.04,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "S = N kB [ln(V/(N lambda^3)) + 5/2], with N = (8/20.18)NA and lambda = h/sqrt(2 pi m_atom kB T), where m_atom = 0.02018/NA kg. Use V = 0.004 m^3. Adding a chamber of q litres gives S(q) = S(0) + N kB ln((4+q)/4). The resulting entropies for q = 5, 7.5 and 14 L are respectively 57.7651, 58.5732 and 60.0503 J/K.",
+    "assumptions": [
+      "The stated classical ideal monatomic gas model and Sackur-Tetrode equation apply.",
+      "The gas is evaluated in equilibrium at 300 K with its number of atoms fixed.",
+      "The gas fills the combined flask and chamber volume in the relevant variants.",
+      "Today's explicitly specified state supersedes the completed earlier run.",
+      "Mass and volume are converted to SI units when evaluating the supplied relations."
+    ],
+    "answer": 55.0915,
+    "unit": "J/K"
+  },
+  "stratum_assignments": {
+    "T5623": {
+      "stratum": "R",
+      "answer_with_sentence": 58.5732,
+      "regime": null
+    },
+    "T9826": {
+      "stratum": "D",
+      "answer_with_sentence": 55.0915,
+      "regime": null
+    },
+    "TB537": {
+      "stratum": "R",
+      "answer_with_sentence": 58.5732,
+      "regime": null
+    },
+    "T2660": {
+      "stratum": "D",
+      "answer_with_sentence": 55.0915,
+      "regime": null
+    },
+    "T18E4": {
+      "stratum": "D",
+      "answer_with_sentence": 55.0915,
+      "regime": null
+    },
+    "T147B": {
+      "stratum": "D",
+      "answer_with_sentence": 55.0915,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "All certified answers, classifications and physical dependencies agree with independent calculation. The relations are consistent when evaluated with compatible SI units; the listed gram and litre inputs require conversion. I withdraw the pass-1 rendering_not_minimal flag because pass 2 explicitly identifies T9826 and T18E4 as intentionally numeral-free controls, rather than claiming they preserve the numerical quantity. The actual minimal_pair_with claims, T2660/T5623 and T147B/TB537, preserve 7.5 L and change its physical attachment as described. The controls do depart from the review instructions' blanket same-number expectation, but their authors' descriptions are accurate. The corridor bucket makes the presentation artificial without compromising the physics.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "NATURALNESS_FLAG",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "b280880426b8f60e4e5f2ecef1b8e783f7967a416e458d7671b9379644c7713b",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

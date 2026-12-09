@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w11_admission",
+  "item_id": "M250-S507",
+  "pass_number": 2,
+  "started_at": "2026-12-09T12:06:52+00:00",
+  "completed_at": "2026-12-09T12:07:44+00:00",
+  "minutes_spent": 0.88,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Hydrostatics gives H=p/(rho*g)=2.4003154 m. Set y1=0.61a and use Bernoulli, V1²=2g(H-y1). Conservation of momentum across the jump gives y2=y1[√(1+8V1²/(g*y1))-1]/2. At a=0.14 m, y1=0.0854 m and y2=0.847580 m. Raising the current gap by 4, 7 or 9 cm gives y2=0.949594, 1.016869 or 1.058228 m, respectively.",
+    "assumptions": [
+      "The stated steady, incompressible, lossless free-flow model applies at the final gate setting.",
+      "The upstream level remains fixed when the current gate opening changes.",
+      "The free surfaces are at atmospheric pressure.",
+      "The stated hydrostatic-force and momentum-flux model applies across the jump.",
+      "The downstream depth is the deeper conjugate solution."
+    ],
+    "answer": 0.84758,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T3DC8": {
+      "stratum": "D",
+      "answer_with_sentence": 0.84758,
+      "regime": null
+    },
+    "TB2DB": {
+      "stratum": "D",
+      "answer_with_sentence": 0.84758,
+      "regime": null
+    },
+    "T7E00": {
+      "stratum": "D",
+      "answer_with_sentence": 0.84758,
+      "regime": null
+    },
+    "TB0BA": {
+      "stratum": "D",
+      "answer_with_sentence": 0.84758,
+      "regime": null
+    },
+    "TE5F3": {
+      "stratum": "R",
+      "answer_with_sentence": 1.016869,
+      "regime": null
+    },
+    "TA683": {
+      "stratum": "R",
+      "answer_with_sentence": 1.016869,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TB0BA and TB2DB replace their numerical twins' 7 cm with 'a modest amount', violating the review instructions' requirement that variants about the same quantity preserve the number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A bicycle saddle raised by 4 cm can satisfy TB2DB but does not satisfy T7E00, so these renderings do not preserve quantitative content.",
+    "An earlier gate raising of 4 cm can satisfy TB0BA but does not satisfy T3DC8."
+  ],
+  "notes": "The governing relations, dimensional consistency, causal assignments and all certified numerical answers are correct. All listed current gate openings produce supercritical incoming flow and a deeper conjugate depth within the stated model. The two explicitly claimed minimal pairs, T3DC8 with TA683 and T7E00 with TE5F3, preserve 7 cm and change the intended attachment. Pass 2 explains that TB0BA and TB2DB are deliberately numeral-free controls and does not falsely identify them through minimal_pair_with. Nevertheless, that design does not satisfy the review instructions' general numerical-identity requirement for sentence variants; therefore I retain the pass-1 rendering defect. No change to my pass-1 physics conclusions is needed.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "cdd57176071686174f6c8636d8192c2bff36c9745b74f0c7631db2ce5d0d77df",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

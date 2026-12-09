@@ -1,0 +1,34 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w11_admission:batch05",
+  "item_id": "M250-S486",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:33:00Z", "completed_at": "2026-12-09T10:45:00Z", "minutes_spent": 12,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Saturated vapour pressure p = A exp(-eps/(kB T)); ideal gas m_vap = p V m_molecule/(kB T)",
+    "assumptions": ["vapour saturated (liquid remains)", "liquid volume negligible so vapour fills 1 L", "ideal vapour", "1 eV = 1.602177e-19 J, 1 u = 1.660539e-27 kg"],
+    "answer": 17.72,
+    "unit": "mg"
+  },
+  "stratum_assignments": {
+    "TA260": {"stratum": "K", "answer_with_sentence": 17.72, "regime": "Total water exceeds the saturated vapour mass (so liquid remains and the vapour is saturated): 300 mg > 17.7 mg (and > 31.2 mg at 304 K)"},
+    "T1A49": {"stratum": "D", "answer_with_sentence": 17.72, "regime": null},
+    "TD1AB": {"stratum": "K", "answer_with_sentence": 17.72, "regime": "same as TA260"},
+    "TC860": {"stratum": "R", "answer_with_sentence": 31.18, "regime": null},
+    "T346B": {"stratum": "D", "answer_with_sentence": 17.72, "regime": null},
+    "T37C0": {"stratum": "D", "answer_with_sentence": 17.72, "regime": null},
+    "T8B69": {"stratum": "R", "answer_with_sentence": 31.18, "regime": null},
+    "T2B71": {"stratum": "D", "answer_with_sentence": 17.72, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "At 293 K: kB T = 4.04633e-21 J, eps = 6.72914e-20 J, eps/kBT = 16.6302, p = 40e9*exp(-16.6302) = 2396.8 Pa; N = pV/kBT = 5.9236e20; m = N*18.02 u = 5.9236e20*2.99229e-26 kg = 1.7725e-5 kg = 17.72 mg. At 304 K (warmed by 11 K): eps/kBT = 16.0285, p = 4375.0 Pa, N = 1.04210e21, m = 31.18 mg. The total-mass sentences (300 mg) are consistent with the stated 'enough liquid' and act only through the regime (if the total were below the saturated vapour mass all water would evaporate). The two total-mass sentences give the same 300 mg. Earlier-day warming and the corridor heater are D. 'Modest amount' sentences presumably numeral-free controls."
+}

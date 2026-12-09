@@ -1,0 +1,29 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w11_admission:batch01",
+  "item_id": "M250-S510",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:16:00Z", "completed_at": "2026-12-09T10:22:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Nusselt film flow on an incline: volume flow per width q = rho g sin(theta) h^3/(3 mu); mass flow per width = rho q = rho^2 g sin(theta) h^3/(3 mu)",
+    "assumptions": ["steady fully developed laminar film", "no slip at plate, zero shear at free surface", "edges neglected", "flat surface (no waves)"],
+    "answer": 0.088471,
+    "unit": "kg/(s*m)"
+  },
+  "stratum_assignments": {
+    "TDA2C": {"stratum": "R", "answer_with_sentence": 0.409586, "regime": null},
+    "TC420": {"stratum": "D", "answer_with_sentence": 0.088471, "regime": null},
+    "TB780": {"stratum": "D", "answer_with_sentence": 0.088471, "regime": null},
+    "T4B04": {"stratum": "R", "answer_with_sentence": 0.409586, "regime": null},
+    "T8198": {"stratum": "D", "answer_with_sentence": 0.088471, "regime": null},
+    "T262B": {"stratum": "D", "answer_with_sentence": 0.088471, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "sin 8 deg = 0.139173; rho^2 g sin(theta) = 810000*1.365286 = 1.105882e6. h = 6 mm: h^3 = 2.16e-7, mass flow = 1.105882e6*2.16e-7/2.7 = 0.08847 kg/(s m). h = 10 mm: 1.105882/2.7 = 0.40959 kg/(s m). Reynolds number rho q/mu ~ 0.1 (6 mm) and ~0.46 (10 mm), far below wave onset, consistent with the stated regime. Earlier-day addition leaves no state; bubble-wrap sentences have no path. TB780 and T262B carry 'a modest amount' rather than 4 mm, presumably numeral-free controls; checked in pass 2."
+}

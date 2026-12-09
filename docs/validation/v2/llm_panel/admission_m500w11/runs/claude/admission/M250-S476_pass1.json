@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w11_admission:batch07",
+  "item_id": "M250-S476",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:00:00Z", "completed_at": "2026-12-09T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Adiabatic calorimetry energy balance: (m_w c_w + C_cal)(313 - T) = m_i[c_i(273-263) + L + c_w(T-273)]",
+    "assumptions": ["no heat exchange with surroundings (stated)", "all ice melts (stated, and T>273 K confirms)", "constant specific heats and latent heat (stated)", "vessel+stirrer start at 313 K (stated)"],
+    "answer": 18.918,
+    "unit": "K"
+  },
+  "stratum_assignments": {
+    "T4FE4": {"stratum": "D", "answer_with_sentence": 18.918, "regime": null},
+    "TD86D": {"stratum": "D", "answer_with_sentence": 18.918, "regime": null},
+    "T99DB": {"stratum": "D", "answer_with_sentence": 18.918, "regime": null},
+    "TDA83": {"stratum": "R", "answer_with_sentence": 27.520, "regime": null},
+    "T20B5": {"stratum": "R", "answer_with_sentence": 27.520, "regime": null},
+    "TA507": {"stratum": "D", "answer_with_sentence": 18.918, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Base: heat capacity of water+vessel = 0.3*4186+150 = 1405.8 J/K; per kg ice 21000+334000 J plus 4186(T-273). m=0.060 kg: 1656.96 T = 487282.08, T = 294.082 K, fall 18.918 K. With 35 g extra ice (m=0.095 kg): 1803.47 T = 514854.31, T = 285.480 K (>273 K, so all ice still melts, consistent with the problem statement), fall 27.520 K. The final state is independent of when the second lump is added (adiabatic, state-function energy balance). Sugar-bowl sentences and earlier-day ice sentences have no physical path to today's run. TDA83 and T20B5 state the same 35 g and differ only in wording. T99DB and TD86D say 'a modest amount' with no number, while T4FE4 and TA507 say 35 g; if any of these are meant as variants of each other they differ in the stated number, which I note for pass 2. All sentences give the same unit (g) where a value is stated."
+}

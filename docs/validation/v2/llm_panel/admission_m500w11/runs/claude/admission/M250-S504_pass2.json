@@ -1,0 +1,36 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w11_admission:batch01",
+  "item_id": "M250-S504",
+  "pass_number": 2,
+  "started_at": "2026-12-09T10:08:30Z", "completed_at": "2026-12-09T10:15:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Darcy-Weisbach dp = f (L/D) rho V^2/2 with fully rough friction factor 1/sqrt(f) = 2 log10(3.7 D/e); V = Q/(pi D^2/4)",
+    "assumptions": ["steady incompressible fully developed fully rough turbulent flow", "horizontal pipe", "entrance effects and fittings neglected"],
+    "answer": 24.2065,
+    "unit": "kPa"
+  },
+  "stratum_assignments": {
+    "TBDD3": {"stratum": "D", "answer_with_sentence": 24.2065, "regime": null},
+    "TD2B1": {"stratum": "R", "answer_with_sentence": 40.6324, "regime": null},
+    "TFBA8": {"stratum": "D", "answer_with_sentence": 24.2065, "regime": null},
+    "T6C43": {"stratum": "R", "answer_with_sentence": 40.6324, "regime": null},
+    "T584A": {"stratum": "K", "answer_with_sentence": 24.2065, "regime": "ks*v*sqrt(f/8)/nu > 100 (fully rough); value ~ 271 at 1.1 mm^2/s"},
+    "T5E19": {"stratum": "K", "answer_with_sentence": 24.2065, "regime": "ks*v*sqrt(f/8)/nu > 100 (fully rough); value ~ 271 at 1.1 mm^2/s"},
+    "TDED0": {"stratum": "D", "answer_with_sentence": 24.2065, "regime": null},
+    "T2F30": {"stratum": "D", "answer_with_sentence": 24.2065, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "All claims agree with pass 1. Base 24.2065 kPa; R answers scale linearly with L: L=20 m -> 34.581 kPa, 23.5 m -> 40.632 kPa, 33.5 m -> 57.923 kPa, all match. K regime predicate: ks*v*sqrt(f/8) = 0.0016*2.3873*0.07797 = 2.978e-4 m^2/s, divided by nu gives 298, 271, 229 for 1.0, 1.1, 1.3 mm^2/s, all > 100; counter-regime at 1000 mm^2/s gives 0.30 (and laminar Re ~ 190, so the Hagen-Poiseuille reference 32 rho nu L v/D^2 is appropriate). Minimal pairs TDED0/T6C43 (timing differs, same 9.5 m) and TFBA8/TD2B1 (trunking vs pipe, same 9.5 m) hold; the numeral-free twins TBDD3 and T2F30 resolve my pass-1 note about 'a modest amount'. Minor: T6C43 says 'joined to a further length' without 'end to end', but 'with no step, the flow rate held' and 'same pipe' make the series, straight, horizontal continuation the natural reading; not flagged."
+}
