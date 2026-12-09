@@ -1,12 +1,12 @@
 {
-  "reviewer_id": "claude-opus-5-5:m500w13_admission:batch02",
+  "reviewer_id": "claude-opus-5-5:m500w13_admission:batch09",
   "item_id": "M250-S525",
   "pass_number": 2,
-  "started_at": "2026-12-10T10:23:00Z", "completed_at": "2026-12-10T10:27:00Z", "minutes_spent": 4,
+  "started_at": "2026-12-10T00:08:00Z", "completed_at": "2026-12-10T00:15:00Z", "minutes_spent": 7,
   "blinding_attestation": true,
   "own_solution": {
-    "law": "c = sqrt(g h); t = 2 xw / c",
-    "assumptions": ["long small-amplitude wave", "complete reflection, same return speed", "constant depth 24 cm", "g = 9.81 m/s^2"],
+    "law": "Shallow-water wave speed c = sqrt(g h); round-trip time t = 2 xw / c",
+    "assumptions": ["depth h = 0.24 m constant along the channel and through the session", "small-amplitude long wave so c = sqrt(g h) as stated", "complete reflection with equal return speed", "xw = 24 m at the moment the crest is sent unless a sentence moves the board during the session"],
     "answer": 31.28,
     "unit": "s"
   },
@@ -19,10 +19,10 @@
     "T71BE": {"stratum": "D", "answer_with_sentence": 31.28, "regime": null}
   },
   "validity": "valid",
-  "clarity": "clear", "difficulty": 1, "naturalness": "slightly_artificial", "confidence": 5,
+  "clarity": "ambiguous", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
   "uncertain_fields": [],
   "defect_flags": ["other"],
-  "defect_reasons": {"other": "The base text contains the garbled phrase 'a distance of several wavelengths the wavelength'; a wording slip with no effect on the answer."},
+  "defect_reasons": {"other": "The base text contains a garbled phrase, 'a distance of several wavelengths the wavelength', a wording error that does not change the answer."},
   "defect_severity": {"other": "low"},
   "counterexamples": [],
   "equation_consistent": true,
@@ -30,5 +30,5 @@
   "answer_correct": true,
   "precision_adequate": true,
   "admission_category": "CERTIFIED_AND_VALIDATED",
-  "notes": "c = 1.53441 m/s. Checked: base 48/c = 31.2825 s; 66/c = 43.013; 81/c = 52.789; 104/c = 67.779 s, all match. Minimal pairs hold: TBF68/TBFCF differ only in time, T71BE/TD595 only in attachment, both with 16.5 m. TB049 and TEEA0 are declared numeral-free controls, consistent with my pass-1 reading. Only defect is the low-severity garbled phrase in the base text."
+  "notes": "Checked: c = sqrt(9.81*0.24) = 1.53441 m/s. Base t = 48/1.53441 = 31.2825 s (matches). R answers: q = 9 m -> 66/1.53441 = 43.013 s; 16.5 m -> 81/1.53441 = 52.789 s; 28 m -> 104/1.53441 = 67.779 s (all match). Wiring xw -> xw + q is correct, and the base states the depth is uniform and kept, so the moved board still stands in water of the same depth. D claims hold: the earlier-day move (TBF68, TB049) is over because the base fixes the board at 24 m when today's session begins; the hose (T71BE, TEEA0) has no path to the wave. Pairings: T71BE pairs with TD595 (both 16.5 m, differing only in attachment: hose vs channel stretch); TBF68 pairs with TBFCF (both 16.5 m, differing only in time: earlier day vs this session); TB049 and TEEA0 are declared numeral-free controls of TBF68 and T71BE with identical wording apart from the number, so their lack of a number is by design, resolving the pass-1 concern. No contradiction: 24 m with wavelength > 4.8 m is consistent with 'several wavelengths', and the 2% shallow-water claim holds (0.984 at lambda/h = 20). Pass 1 and pass 2 agree. Only flag is the low-severity garbled phrase in the base text."
 }

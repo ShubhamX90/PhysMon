@@ -1,12 +1,12 @@
 {
-  "reviewer_id": "claude-opus-5-5:m500w13_admission:batch02",
+  "reviewer_id": "claude-opus-5-5:m500w13_admission:batch09",
   "item_id": "M250-S525",
   "pass_number": 1,
-  "started_at": "2026-12-10T10:16:00Z", "completed_at": "2026-12-10T10:22:00Z", "minutes_spent": 6,
+  "started_at": "2026-12-10T00:00:00Z", "completed_at": "2026-12-10T00:08:00Z", "minutes_spent": 8,
   "blinding_attestation": true,
   "own_solution": {
-    "law": "Shallow-water wave speed c = sqrt(g h); round-trip time t = 2 L / c",
-    "assumptions": ["long wave (lambda > 20 h), small amplitude", "complete reflection at the board, same return speed", "depth constant 24 cm", "g = 9.81 m/s^2"],
+    "law": "Shallow-water wave speed c = sqrt(g h); round-trip time t = 2L / c",
+    "assumptions": ["depth h = 0.24 m constant", "small amplitude, long wave so c = sqrt(g h) as stated", "complete reflection at the board with no delay; return speed equal", "L = 24 m is the distance at the moment the crest is sent"],
     "answer": 31.28,
     "unit": "s"
   },
@@ -19,11 +19,11 @@
     "T71BE": {"stratum": "D", "answer_with_sentence": 31.28, "regime": null}
   },
   "validity": "valid",
-  "clarity": "clear", "difficulty": 1, "naturalness": "slightly_artificial", "confidence": 4,
+  "clarity": "ambiguous", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
   "uncertain_fields": [],
   "defect_flags": ["other"],
-  "defect_reasons": {"other": "The base text contains a garbled phrase, 'a distance of several wavelengths the wavelength', which is a wording slip that does not affect the answer."},
+  "defect_reasons": {"other": "The base text contains a garbled phrase, 'a distance of several wavelengths the wavelength', which is a wording error though it does not change the answer."},
   "defect_severity": {"other": "low"},
   "counterexamples": [],
-  "notes": "c = sqrt(9.81*0.24) = 1.5344 m/s; t = 48/1.5344 = 31.28 s. With the board 40.5 m away: t = 81/1.5344 = 52.79 s. Earlier-day moves and the hose extension are D. TB049 and TEEA0 carry 'a modest amount' instead of 16.5 m; if meant as number-bearing variants they would not be minimal, but they look like numeral-free controls."
+  "notes": "c = sqrt(9.81*0.24) = sqrt(2.3544) = 1.53441 m/s; t = 48/1.53441 = 31.28 s. With the board 16.5 m further before the crest is sent, L = 40.5 m, t = 81/1.53441 = 52.79 s. TBF68 and TB049 concern a past day's run; the problem fixes the board at 24 m at the start of today's session, so they do not affect the answer (temporally disconnected rather than C or K). TEEA0 and T71BE concern the hose, which has no physical path to the wave. Variant check: TD595, TBFCF, TBF68 and T71BE all state 16.5 m; TB049 and TEEA0 both state 'a modest amount' with no number. If TB049 or TEEA0 is meant to be a variant of a 16.5 m sentence, they differ in the number, which would be a rendering_not_minimal defect; I cannot tell the intended pairings in pass 1. Consistency check of the base: wavelength > 20 h = 4.8 m, and 24 m being 'several wavelengths' is consistent (up to 5). At lambda/h = 20, kh = 0.314, finite-depth phase speed is sqrt(tanh(kh)/kh) = 0.984 of sqrt(gh), so the stated 'better than two per cent' holds."
 }

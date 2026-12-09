@@ -126,7 +126,7 @@ Structures: ADMIT 27, REJECT 3
 ## M250-S525: ADMIT  (ready: admitted and natural)
 
 - claude: pass-2 PASS, validity valid, category CERTIFIED_AND_VALIDATED
-  - flag other (low): The base text contains the garbled phrase 'a distance of several wavelengths the wavelength'; a wording slip with no effect on the answer.
+  - flag other (low): The base text contains a garbled phrase, 'a distance of several wavelengths the wavelength', a wording error that does not change the answer.
 - gpt: pass-2 PASS, validity valid, category CERTIFIED_AND_VALIDATED
   - flag rendering_not_minimal (medium): TB049 and TEEA0 omit the numerical length, departing from the review prompt's common-number-and-unit convention, although the packet explicitly identifies them as intentional numeral-free controls rather than numerical minimal pairs.
 - note: judges disagree on medium flags (recorded, not a rejection): {"claude": [], "gpt": ["rendering_not_minimal"]}
