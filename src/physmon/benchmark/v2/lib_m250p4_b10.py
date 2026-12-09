@@ -237,7 +237,7 @@ def s493_einstein_solid_entropy() -> Structure:
         "S493", "Entropy of an Einstein solid that a heater has warmed from its ground state", "statistical physics",
         "einstein_solid_microcanonical_entropy_from_multiplicity_of_quanta_more_heat_delivered",
         (_in("Nosc", "count", "septillion", "number of oscillators of the crystal, in septillions (units of one million million million million)", 3.0, (1.0, 9.0)),
-         _in("Eh", "heat", "kJ", "heat that the heater has delivered to the crystal when today's session begins", 4.0, (1.0, 9.0)),
+         _in("Eh", "heat", "kJ", "heat that the heater has delivered to the crystal today, when today's session begins", 4.0, (1.0, 9.0)),
          _in("eps", "ratio", "1", "energy quantum of each oscillator, as a number of millielectronvolts", 12.0, (8.0, 22.0)),
          _in("kB", "boltzmann_constant", "J/K", "Boltzmann constant, a stated constant", 1.381e-23, (1.3e-23, 1.4e-23), provenance="assumed"),
          _in("qm", "energy", "J", "energy of one millielectronvolt, a stated constant", 1.602176634e-22, (1.6e-22, 1.61e-22), provenance="assumed"),
@@ -246,13 +246,13 @@ def s493_einstein_solid_entropy() -> Structure:
         "Ss",
         (Assumption("A-einstein", "The crystal is thermally insulated and its oscillators are independent, identical and quantum, so that its energy above the ground state is the number of quanta times the quantum, and in equilibrium every way "
                                   "of sharing the quanta among the oscillators is equally likely, so that the entropy is kB times the logarithm of their number.", "modelling", ("Nosc", "eps", "kB", "qm")),
-         Assumption("A-stirling", "The oscillators start in their ground states, all the heat is stored as quanta, none is lost, and the numbers of oscillators and quanta are so large that the logarithm of a factorial is the number "
+         Assumption("A-stirling", "The oscillators are in their ground states at the start of each day, after the crystal has been cooled, all the heat is stored as quanta, none is lost, and the numbers of oscillators and quanta are so large that the logarithm of a factorial is the number "
                                   "times its logarithm minus the number.", "boundary_condition", ("Eh",))),
-        _spec("A crystal is an Einstein solid: it consists of {Nosc} septillion independent quantum harmonic oscillators, each with the same energy quantum {eps} meV, and it is thermally insulated. Its oscillators "
-              "start in their ground states, and when today's session begins a heater has delivered {Eh} kJ of heat to the crystal, all of which is stored as quanta shared among the oscillators, none being lost. "
+        _spec("A crystal is an Einstein solid: it consists of {Nosc} septillion independent quantum harmonic oscillators, each with the same energy quantum {eps} meV. At the start of each day the crystal is cooled until all its oscillators are in their ground states, and it is then thermally insulated; "
+              "when today's session begins a heater has delivered {Eh} kJ of heat to the crystal today, all of which is stored as quanta shared among the oscillators, none being lost. "
               "The crystal is in equilibrium, in which every way of sharing the quanta among the oscillators is equally likely. The number of ways of sharing q quanta among N oscillators is the factorial of (q + N minus one) divided by the product of the factorial of q and the factorial of (N minus one), and "
               "the entropy is kB times its natural logarithm, with N and q so large that the logarithm of n! may be taken as n ln n − n. Take the Boltzmann constant to be {kB} J/K. A millielectronvolt is {qm} J.",
-              "What is the entropy of the crystal, counting all the heat that the heater has delivered?",
+              "What is the entropy of the crystal, counting all the heat that the heater has delivered to it today?",
               "entropy of the crystal", "J/K",
               "A separate crystal B in another laboratory has an entropy of {v} {u}, but it is unrelated to this crystal.",
               "A reference crystal B has an entropy of {v} {u}.",

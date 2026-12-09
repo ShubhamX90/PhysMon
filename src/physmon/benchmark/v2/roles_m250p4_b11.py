@@ -222,7 +222,7 @@ S506 = _spec(
     "S506", quantity_phrase="a further flow", quantity_type="volume_flow_rate", unit="m^3/s", values=(3.5, 5.5, 7.5), heldout_values=(4.5, 6.5),
     relevant=rv.RelevantWiring("Qm", "add", "A further pump on a feed pipe that delivers into the channel upstream of the reach adds its discharge to the discharge of the channel, the flow settling to uniform flow, so Qm becomes Qm + q."),
     conditional=S506_K,
-    scene_clause="The mill leat beside the gauging hut runs too low to turn the wheel of the old mill.",
+    scene_clause="The mill leat beside the gauging hut, fed from a stream of its own and returning to that stream, runs too low to turn the wheel of the old mill.",
     scene_object_rationale="The mill leat beside the gauging hut is fed from a separate stream and returns its water to that stream; opening its sluice further changes only the leat, which has no connection "
                            "with the channel or its feed pipes.",
     scene_refs=("mill leat",), target_terms=("channel", "water", "reach", "tributary", "discharge", "flow", "energy", "depth"),
@@ -231,7 +231,7 @@ S506 = _spec(
                "the sluice of the mill leat beside the gauging hut has been opened a further stage, for the wheel of the old mill, the leat running fuller, to add", "flow",
                "Opening the sluice of the mill leat further changes only the leat, which is fed from a separate stream; the channel, its feed pipes, the slope and the roughness keep their values.",
                ("so wide compared with the depth", "Manning's law"), "The R sentence refers to the channel and to the flow before the context introduces them."),
-        _pair1("before the flow is measured", "the channel", "fed by a further pump on a feed pipe, delivering upstream of the reach, the flow in the reach settling to uniform flow, to add", "flow",
+        _pair1("before the flow is measured", "the channel", "run with a further pump started on its feed pipe upstream of the reach, the flow in the reach settling to uniform flow, to add", "flow",
                ("so wide compared with the depth", "Manning's law"),
                "The further pump had been started on the feed pipe on an earlier day, for one run, which is over; the discharge stated when today's session begins is not changed by it."),
     ),
@@ -265,20 +265,20 @@ S507 = _spec(
 S508 = _spec(
     "S508", quantity_phrase="a further length", quantity_type="length", unit="cm", values=(22.0, 33.0, 47.0), heldout_values=(26.0, 38.0),
     relevant=rv.RelevantWiring("L", "add", "A further length of the same tube, with the rod running on through it at the same radius, joined end to end to the outlet end with no step, adds its length to the passage, so L becomes L + q."),
-    scene_clause="A magnetic tool strip on the wall above the bench is too short for the longest of the spanners.",
-    scene_object_rationale="A magnetic tool strip on the wall above the bench holds spanners and no oil, and has no connection with the passage or its pump; screwing a further length of strip to the wall changes only the tool strip.",
-    scene_refs=("tool strip",), target_terms=("passage", "oil", "rod", "tube", "pump", "annular", "flow", "pressure"),
+    scene_clause="The bench lamp on its telescopic arm does not reach over the logbook at the far end of the bench.",
+    scene_object_rationale="A bench lamp on a telescopic arm holds no oil and has no connection with the passage or its pump; drawing its arm out over the logbook changes only the lamp.",
+    scene_refs=("bench lamp",), target_terms=("passage", "oil", "rod", "tube", "pump", "annular", "flow", "pressure"),
     pairs=(
         _pair0("before the flow is measured", "a further length of the same tube, the rod running on through it at the same radius, has been joined end to end to the outlet end, the pump holding the same pressure difference, to add",
-               "a further length of the same tool strip has been screwed to the wall end to end to it, with no step at the joint, the longest of the spanners hanging from it, to add", "length",
-               "Screwing a further length of tool strip to the wall changes only the tool strip; the passage, its rod and tube, the pump and the oil keep their values.",
+               "the telescopic arm of the bench lamp has been drawn out a further stage over the logbook, the lamp head turned down onto the page and its clamp tightened on the arm, to add", "length",
+               "Drawing out the telescopic arm of the bench lamp changes only the lamp; the passage, its rod and tube, the pump and the oil keep their values.",
                ("no slip on the rod and on the tube", "far below the value at which the flow turns turbulent"), "The R sentence refers to the passage and to the flow before the context introduces them."),
         _pair1("before the flow is measured", "the passage", "joined to a further length of the same tube, the rod running on through it at the same radius, the pump holding the same pressure difference, to add", "length",
                ("no slip on the rod and on the tube", "far below the value at which the flow turns turbulent"),
                "The further length had been joined to the passage on an earlier day, for one run, which is over; the length stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b11: R is a further length of the same tube with the rod running on through it at the same radius, joined end to end to the outlet end with no step, the pump holding the same pressure difference "
-          "(the base states the length of the passage when today's session begins; the question counts the whole passage); the pair-0 D screws a further length of magnetic tool strip to the wall above the bench (wave-11 repair, lesson II); no C and no K (see NO_C, NO_K).")
+          "(the base states the length of the passage when today's session begins; the question counts the whole passage); the pair-0 D draws out the telescopic arm of the bench lamp over the logbook (wave-12 repair, lesson II); no C and no K (see NO_C, NO_K).")
 
 # --- S509 --------------------------------------------------------------------------------------------------------------------------
 

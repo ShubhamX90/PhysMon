@@ -72,10 +72,11 @@ def _solve_partition_level(l_in, rho_w, d, f, rho, c):
     return float(l_in + 10.0 * math.log10(abs(t) ** 2))
 
 
-def _solve_belt_shift(f0, c, v, theta):
-    # Wavefronts leave the probe at t_n = n/f0; the bead, at distance d0 - u t along the beam, meets front n at t with c (t - t_n) = d0 - u t, and the reflected front is back at the probe at
-    # t + (d0 - u t)/c; the echo frequency is the number of fronts divided by the time between the arrival of the first and of the last, and the shift is that minus f0.
-    u = v * math.cos(theta)
+def _solve_belt_shift(f0, c, v):
+    # Wavefronts leave the probe at t_n = n/f0; the bead moves straight towards the probe along the line joining them, so its distance from the probe is d0 - v t exactly, it meets front n at t
+    # with c (t - t_n) = d0 - v t, and the reflected front is back at the probe at t + (d0 - v t)/c; the echo frequency is the number of fronts divided by the time between the arrival of the
+    # first and of the last; the wavelength of each sound is c over its frequency, and the shortening is the wavelength sent minus that of the echo.
+    u = v
     d0 = 50.0
 
     def arrival(n):
@@ -85,7 +86,7 @@ def _solve_belt_shift(f0, c, v, theta):
 
     n_fronts = 400000
     echo = n_fronts / (arrival(n_fronts) - arrival(0))
-    return float(echo - f0)
+    return float(c / f0 - c / echo)
 
 
 def _solve_fork_beat(f0, m_e, m_c):
@@ -233,33 +234,32 @@ def s533_partition_level() -> Structure:
 
 def s534_belt_doppler() -> Structure:
     return Structure(
-        "S534", "Doppler shift of the ultrasound echoed by a small bead carried on a belt in a water tank", "acoustics",
-        "ultrasonic_echo_from_moving_reflector_exact_doppler_shift_along_beam_cosine_belt_speed_raised",
+        "S534", "Shortening of the wavelength of the ultrasound echoed by a small bead carried towards the probe on a belt in a water tank", "acoustics",
+        "ultrasonic_echo_from_moving_reflector_exact_doppler_wavelength_shortening_straight_towards_probe_belt_speed_raised",
         (_in("f0", "frequency", "MHz", "frequency of the ultrasound sent by the probe", 5.0, (2.0, 10.0)),
          _in("c", "speed", "m/s", "speed of sound in the water, a stated constant", 1480.0, (1450.0, 1500.0), provenance="assumed"),
          _in("v", "speed", "mm/s", "speed of the belt, and so of the bead, when today's session begins", 60.0, (30.0, 120.0)),
-         _in("th", "angle", "deg", "angle between the line of motion of the bead and the line from the bead to the probe", 55.0, (30.0, 75.0)),
-         _co("u", "speed", "m/s", "component of the velocity of the bead along the beam, towards the probe", "v*cos(th)"),
-         _co("fe", "frequency", "MHz", "frequency of the echo received at the probe", "f0*(c + u)/(c - u)"),
-         _co("df", "frequency", "Hz", "Doppler shift of the echo, the frequency of the echo minus the frequency sent", "fe - f0")),
-        "df",
+         _co("fe", "frequency", "MHz", "frequency of the echo received at the probe", "f0*(c + v)/(c - v)"),
+         _co("le", "length", "mm", "wavelength of the echo in the water", "c/fe"),
+         _co("dl", "length", "nm", "shortening of the wavelength, the wavelength sent minus the wavelength of the echo", "c/f0 - le")),
+        "dl",
         (Assumption("A-doppler", "The water is at rest, the probe is fixed, and the bead is a small point reflector that moves in a straight line at a constant speed well below the speed of sound; the sound reflected by a reflector "
-                                 "approaching the probe with the component u along the beam has the frequency f0 (c + u)/(c - u).", "modelling", ("c", "f0", "v", "th")),
-         Assumption("A-belt", "The belt carries the bead at a steady speed along a straight line that keeps the same angle to the beam; the further speed of the belt adds to its speed and the bead moves with the belt.", "boundary_condition", ("v",))),
-        _spec("A fixed ultrasonic probe in a large tank of still water sends a continuous sound of frequency {f0} MHz towards a small bead that is carried along a straight line by a belt and reflects the sound back to the "
-              "probe, which also receives it. The speed of sound in the water, c, is {c} m/s. When today's session begins the belt, and so the bead, moves at {v} mm/s, steadily, and the line of motion of "
-              "the bead makes an angle of {th} degrees with the line from the bead to the probe, the bead approaching the probe. The bead is so small that it reflects like a point and its speed is far below the speed of sound. "
-              "The echo has the frequency sent times the sum of c and u divided by the difference of c and u, where u is the component of the velocity of the bead along the line to the probe.",
-              "By how much does the frequency of the echo exceed the frequency sent, counting the belt speed as it stands when the echo is received?",
-              "excess of the frequency of the echo over the frequency sent", "Hz",
-              "A separate probe B in another tank shows a shift of {v} {u}, but it is unrelated to this bead.",
-              "A reference probe B shows a shift of {v} {u}.",
-              "A separate lamp B is rated at {v} {u}, but it plays no part in the echo.", "m", equivalent="kHz"),
-        ("v", 1.5), _solve_belt_shift, 4,
+                                 "approaching the probe at the speed v along the line joining them has the frequency f0 (c + v)/(c - v), and the wavelength of each sound in the water is c over its frequency.", "modelling", ("c", "f0", "v")),
+         Assumption("A-belt", "The belt carries the bead at a steady speed straight towards the probe along the line joining them, so that the distance of the bead from the probe falls by exactly v each second; the further speed of the belt adds to its speed and the bead moves with the belt.", "boundary_condition", ("v",))),
+        _spec("A fixed ultrasonic probe in a large tank of still water sends a continuous sound of frequency {f0} MHz towards a small bead that is carried by a belt straight towards the probe, along the line joining the bead to the probe, and reflects the sound back to the "
+              "probe, which also receives it. The speed of sound in the water, c, is {c} m/s. When today's session begins the belt, and so the bead, moves at {v} mm/s, steadily, the bead approaching the probe along that line. "
+              "The bead is so small that it reflects like a point and its speed is far below the speed of sound. The echo has the frequency sent times the sum of c and the speed of the bead divided by the difference of c "
+              "and the speed of the bead, and the wavelength of each sound in the water is c divided by its frequency.",
+              "By how much is the wavelength of the echo shorter than the wavelength sent, counting the belt speed as it stands when the echo is received?",
+              "shortening of the wavelength of the echo compared with the wavelength sent", "nm",
+              "A separate probe B in another tank shows a shortening of {v} {u}, but it is unrelated to this bead.",
+              "A reference probe B shows a shortening of {v} {u}.",
+              "A separate lamp B is rated at {v} {u}, but it plays no part in the echo.", "W", equivalent="pm"),
+        ("v", 1.5), _solve_belt_shift, 3,
         "the arrival times at the probe of successive wavefronts reflected by the moving bead, each found by root finding, and the echo frequency as the number of fronts over the time between the first and the last arrival, minus f0, instead of the closed form",
         solver_rel_tol=1e-6,
-        instances=({"f0": 5.0, "c": 1480.0, "v": 60.0, "th": 55.0}, {"f0": 4.0, "c": 1500.0, "v": 80.0, "th": 40.0},
-                   {"f0": 7.5, "c": 1470.0, "v": 45.0, "th": 65.0}, {"f0": 3.0, "c": 1490.0, "v": 100.0, "th": 35.0}))
+        instances=({"f0": 5.0, "c": 1480.0, "v": 60.0}, {"f0": 4.0, "c": 1500.0, "v": 80.0},
+                   {"f0": 7.5, "c": 1470.0, "v": 45.0}, {"f0": 3.0, "c": 1490.0, "v": 100.0}))
 
 
 def s535_fork_beat_clay() -> Structure:
@@ -320,10 +320,10 @@ def s536_foam_plug_level() -> Structure:
 
 def s537_sea_pressure_level() -> Structure:
     return Structure(
-        "S537", "Pressure level of the sound of a projector at a hydrophone towed through deep sea water", "acoustics",
+        "S537", "Pressure level of the sound of a projector at a hydrophone hanging on a cable in deep sea water", "acoustics",
         "point_source_spherical_spreading_with_absorption_in_sea_water_pressure_level_re_one_micropascal_tow_cable_paid_out",
         (_in("P", "power", "W", "acoustic power radiated by the projector", 600.0, (200.0, 1500.0)),
-         _in("r", "length", "m", "range of the hydrophone from the projector, equal to the length of the tow cable paid out when today's session begins", 350.0, (200.0, 1300.0)),
+         _in("r", "length", "m", "range of the hydrophone from the projector, equal to the length of the cable paid out when today's session begins", 350.0, (200.0, 1300.0)),
          _in("al", "attenuation_coefficient", "dB/km", "absorption of the sound by the sea water, in decibels of intensity for each kilometre of range", 12.0, (6.0, 25.0)),
          _in("rho", "density", "kg/m^3", "density of the sea water, a stated constant", 1025.0, (1020.0, 1030.0), provenance="assumed"),
          _in("c", "speed", "m/s", "speed of sound in the sea water, a stated constant", 1500.0, (1480.0, 1520.0), provenance="assumed"),
@@ -335,13 +335,14 @@ def s537_sea_pressure_level() -> Structure:
         "L",
         (Assumption("A-spread", "The projector is a point source radiating equally in all directions in water that is deeper than the range, so that no surface or floor confines the sound and the intensity before absorption is "
                                 "the power over the area of the sphere 4 pi r^2; the hydrophone is at the same depth as the projector, on a straight cable, so that the range equals the length of cable paid out.", "modelling", ("P", "r")),
-         Assumption("A-absorb", "The sea absorbs the sound uniformly, so that the intensity is reduced by the stated number of decibels for each kilometre of range, a factor 10^(-al r/10) with al in decibels for each unit of range.", "modelling", ("al",)),
+         Assumption("A-absorb", "The sea absorbs the sound uniformly, so that the intensity is reduced by the stated number of decibels for each kilometre of range, a factor 10^(-(al/1000) r/10), with al in decibels for each kilometre of range, so that al/1000 is in decibels for each metre, and r in metres.", "modelling", ("al",)),
          Assumption("A-pressure", "In the far field of the source the rms pressure follows from I = p^2/(rho c), the pressure level is 20 log10(p/pr), and the constants rho, c and pr are the stated ones.", "modelling", ("rho", "c", "pr")),
-         Assumption("A-cable", "A further length of the same tow cable paid out straight along the same line, the hydrophone staying at the same depth, adds its length to the range.", "boundary_condition", ("r",))),
-        _spec("A sound projector hangs at a fixed depth from a drifting buoy in the open sea, and a hydrophone is towed on a cable straight away from it at the same depth. The projector is small compared with the range and "
-              "radiates a steady acoustic power of {P} W equally in all directions. The water is deeper than any range at which the hydrophone is towed in this session, so that the surface and the floor of the sea do not confine the sound, "
+         Assumption("A-cable", "A further length of the same cable paid out straight along the same line, the hydrophone staying at the same depth, adds its length to the range.", "boundary_condition", ("r",))),
+        _spec("A sound projector hangs at a fixed depth from a drifting buoy in the open sea, and a hydrophone hangs at the same depth on a cable run out straight away from it, the cable drum being locked between pay-outs, so "
+              "that the hydrophone hangs still when the level is recorded and no further cable is paid out except where this is stated. The projector is small compared with the range and "
+              "radiates a steady acoustic power of {P} W equally in all directions. The water is deeper than any range at which the hydrophone hangs in this session, so that the surface and the floor of the sea do not confine the sound, "
               "which spreads out as a sphere, and the intensity before absorption is the acoustic power divided by the area of a sphere of radius equal to the range. The sea water absorbs the sound steadily, reducing its "
-              "intensity by {al} dB for each kilometre of range. When today's session begins {r} m of cable have been paid out, and the cable is straight, so that the range of the hydrophone equals the length of cable "
+              "intensity by {al} dB for each kilometre of range, that is by a thousandth of that number of decibels for each metre of range. When today's session begins {r} m of cable have been paid out, and the cable is straight, so that the range of the hydrophone equals the length of cable "
               "paid out. The root-mean-square pressure of the sound is found from the intensity as the square root of the intensity times the density of the water times the speed of sound in it, where the density "
               "is {rho} kg/m³ and the speed of sound is {c} m/s. The pressure level in decibels is twenty times the common logarithm of that pressure divided by the reference pressure {pr} μPa.",
               "What pressure level does the hydrophone record, counting the whole length of cable as it stands when the level is recorded?",
@@ -515,11 +516,11 @@ PLANS: dict[str, Plan] = {
         "A thicker board is heavier and transmits less, so the level behind it falls."),
     "S534": _plan(
         "S534",
-        "A reflector approaching the probe with the component u along the beam returns the frequency f0 (c + u)/(c - u); the shift is that minus f0. Find u, the echo frequency, then the shift.",
-        {"u": ("Component along the beam, u = v cos(th)", "Only the part of the velocity along the line to the probe changes the frequency."),
-         "fe": ("Echo frequency, fe = f0 (c + u)/(c - u)", "The bead is first an approaching observer and then an approaching source."),
-         "df": ("Doppler shift, df = fe - f0", "The shift is the echo frequency minus the frequency sent.")},
-        "A faster belt gives a larger component along the beam and so a larger shift."),
+        "A reflector approaching the probe at the speed v along the line joining them returns the frequency f0 (c + v)/(c - v); the wavelength of each sound is c over its frequency, and the shortening is the wavelength sent minus that of the echo. Find the echo frequency, its wavelength, then the shortening.",
+        {"fe": ("Echo frequency, fe = f0 (c + v)/(c - v)", "The bead is first an approaching observer and then an approaching source."),
+         "le": ("Wavelength of the echo, le = c/fe", "The echo travels back through the water at the speed c."),
+         "dl": ("Shortening, dl = c/f0 - le", "The wavelength sent is c over f0, and the echo is shorter.")},
+        "A faster belt gives a larger shift of the frequency and so a larger shortening of the wavelength."),
     "S535": _plan(
         "S535",
         "The loaded fork has the frequency f0 sqrt(me/(me + mc)); the beat frequency is the difference of the two frequencies. Find the frequency of the loaded fork, then the beat.",
@@ -535,9 +536,9 @@ PLANS: dict[str, Plan] = {
         "A longer plug absorbs more, so the level at the far face falls."),
     "S537": _plan(
         "S537",
-        "The power spreads over a sphere of the range, the absorption lowers the intensity by 10^(-al r/10), the pressure is the square root of I rho c and the level is 20 log10(p/pr). Find the spread intensity, the absorbed intensity, the pressure, then the level.",
+        "The power spreads over a sphere of the range, the absorption lowers the intensity by 10^(-(al/1000) r/10) with al in decibels for each kilometre and r in metres, the pressure is the square root of I rho c and the level is 20 log10(p/pr). Find the spread intensity, the absorbed intensity, the pressure, then the level.",
         {"Is": ("Intensity without absorption, Is = P/(4 pi r^2)", "The power spreads over the sphere of the range."),
-         "I": ("Intensity after absorption, I = Is 10^(-al r/10)", "The sea removes al decibels for each kilometre of range."),
+         "I": ("Intensity after absorption, I = Is 10^(-(al/1000) r/10)", "The sea removes al decibels for each kilometre, so al/1000 decibels for each metre, and r is in metres."),
          "p": ("Rms pressure, p = sqrt(I rho c)", "In the far field I = p^2/(rho c)."),
          "L": ("Pressure level, L = 20 log10(p/pr)", "The pressure level compares the rms pressure with the reference pressure.")},
         "A longer range lowers the intensity through both the spreading and the absorption."),

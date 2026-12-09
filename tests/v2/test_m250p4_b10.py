@@ -436,7 +436,7 @@ def test_the_panel_wording_rules(sid):
     # rule 3: the action on the co-present object is an ordinary one for that kind of object
     ordinary = {"S491": "a further batch of the day's logs has been copied onto the backup disk on the shelf to add",
                 "S492": "the keyboard tray under the bench that carries the keyboard for the logging computer has been drawn out on its runners by",
-                "S493": "the heat given to the beaker of water by the hot plate has been increased, the water warming through, by",
+                "S493": "the hot plate under the beaker of water has been turned up, the water warming through, to add",
                 "S494": "a further quantity of the powder has been spooned into the tub of sodium bicarbonate on the stock shelf to add",
                 "S495": "a further quantity of tea has been tipped into the tea caddy on the shelf in the staff room from the packet to add",
                 "S496": "the water in the cleaner's bucket on the trolley in the corridor has been topped up from the tap, for washing the floor, by",

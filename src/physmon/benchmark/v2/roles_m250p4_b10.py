@@ -141,13 +141,13 @@ S493 = _spec(
                            "connected to the crystal.",
     scene_refs=("hot plate",), target_terms=("crystal", "heater", "oscillator", "quanta", "quantum", "entropy", "equilibrium"),
     pairs=(
-        _pair0_by("before the entropy is worked out", "the heat delivered to the crystal by the heater has been increased, the crystal reaching equilibrium, by",
-                  "the heat given to the beaker of water by the hot plate has been increased, the water warming through, by",
-                  "Giving the water in the beaker further heat changes only the water; the crystal, its heater and the oscillators keep their values.",
-                  ("thermally insulated", "equally likely"), "The R sentence refers to the crystal and to the entropy before the context introduces them."),
+        _pair0("before the entropy is worked out", "the heater of the crystal has been left running a further spell, the crystal reaching equilibrium, to add",
+               "the hot plate under the beaker of water has been turned up, the water warming through, to add", "heat",
+               "Turning up the hot plate under the beaker gives the water further heat and changes only the water; the crystal, its heater and the oscillators keep their values.",
+               ("thermally insulated", "equally likely"), "The R sentence refers to the crystal and to the entropy before the context introduces them."),
         _pair1("before the entropy is worked out", "the crystal", "given a further quantity of heat by the heater, the crystal reaching equilibrium, to add", "heat",
                ("thermally insulated", "equally likely"),
-               "The further heat had been delivered on an earlier day, for one run, which is over; the heat stated when today's session begins is not changed by it."),
+               "The further heat had been delivered on an earlier day, for one run, which is over; the base says that the crystal is cooled to its ground states at the start of each day, so nothing of that run is left, and the heat stated for today is not changed by it."),
     ),
     notes="M500 phase 4 b10: R is a further quantity of heat delivered to the crystal by the same heater, all stored as quanta (the base states the heat delivered when today's session begins, with the "
           "oscillators starting in their ground states; the question counts all the heat delivered); the pair-0 D gives a beaker of water on a hot plate further heat (wave-11 repair, lesson II; the repair also states 1 meV in joules); no C and no K (see NO_C, NO_K).")
@@ -285,7 +285,7 @@ S499 = _spec(
     scene_object_rationale="A weighing boat on the side bench holds no part of the crystal or its heater; tipping further salt into it, to make up the recipe, changes only the boat.",
     scene_refs=("weighing boat",), target_terms=("crystal", "heater", "Debye", "atoms", "heat"),
     pairs=(
-        _pair0("before the heater is switched on", "a further piece of the same crystal, at the same temperature, has been cemented to it with a negligible amount of cement to add",
+        _pair0("before the heater is switched on", "a second crystal of the same material, cooled to the same temperature, has been cemented to it with a negligible amount of cement to add",
                "a further scoop of salt has been tipped into the weighing boat on the side bench from the stock jar to add", "mass",
                "Tipping further salt into the weighing boat changes only the boat; the crystal, its heater and the temperatures keep their values.",
                ("constant volume", "Debye T³ law"), "The R sentence refers to the crystal and to the heater before the context introduces them."),

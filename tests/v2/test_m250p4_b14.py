@@ -151,9 +151,10 @@ def _s533(q: float) -> float:  # q cm more board: level behind the limp partitio
     return 86.0 - _db(1.0 + x * x)
 
 
-def _s534(q: float) -> float:  # q mm/s more belt speed: Doppler shift of the echo, Hz
-    u = (60.0 + q) / 1000.0 * math.cos(math.radians(55.0))
-    return 5.0e6 * ((1480.0 + u) / (1480.0 - u) - 1.0)
+def _s534(q: float) -> float:  # q mm/s more belt speed: shortening of the wavelength of the echo, nm
+    u = (60.0 + q) / 1000.0
+    echo = 5.0e6 * (1480.0 + u) / (1480.0 - u)
+    return (1480.0 / 5.0e6 - 1480.0 / echo) * 1e9
 
 
 def _s535(q: float) -> float:  # q g more clay: beat frequency of the forks, Hz
@@ -295,25 +296,26 @@ def test_s533_the_limp_partition_transmits_the_fraction_one_over_one_plus_x_squa
 
 def test_s534_the_echo_of_a_point_reflector_and_the_speed_is_far_below_the_speed_of_sound():
     for i in _instances("S534"):
-        u = i["v"] / 1000.0 * math.cos(math.radians(i["th"]))
+        u = i["v"] / 1000.0  # the bead moves straight towards the probe along the line joining them
         assert (i["v"] + 42.0) / 1000.0 / i["c"] < 1e-3
         f0 = i["f0"] * 1e6
-        exact = f0 * ((i["c"] + u) / (i["c"] - u) - 1.0)
+        echo = f0 * (i["c"] + u) / (i["c"] - u)
+        exact = (i["c"] / f0 - i["c"] / echo) * 1e9  # nm
         assert dg.gold_for(lf.STRUCTURES["S534"], i) == pytest.approx(exact, rel=1e-9)
-        assert exact > 2.0 * f0 * u / i["c"]  # the exact law is a little above its linear limit; the gold is the exact law
-        assert exact == pytest.approx(lf._solve_belt_shift(f0, i["c"], i["v"] / 1000.0, math.radians(i["th"])), rel=1e-6)
+        assert echo - f0 > 2.0 * f0 * u / i["c"]  # the exact law is a little above its linear limit; the gold is the exact law
+        assert exact == pytest.approx(lf._solve_belt_shift(f0, i["c"], i["v"] / 1000.0) * 1e9, rel=1e-6)
 
 
 def test_s534_c_the_distance_of_the_bead_from_the_probe_cancels_in_the_echo_frequency():
     for i in _instances("S534")[:2]:
         f0, c = i["f0"] * 1e6, i["c"]
-        u = i["v"] / 1000.0 * math.cos(math.radians(i["th"]))
+        u = i["v"] / 1000.0
         values = []
         for q in (0.004, 0.011, 0.5):
             def arrival(t_sent: float) -> float:
                 met = (q + c * t_sent) / (c + u)  # the front meets the bead
                 return met + (q - u * met) / c  # and is back at the probe
-            values.append(1.0 / (arrival(1.0 / f0) - arrival(0.0)) - f0)
+            values.append((c / f0 - c * (arrival(1.0 / f0) - arrival(0.0))) * 1e9)
         assert values[0] == pytest.approx(values[1], rel=1e-5) and values[1] == pytest.approx(values[2], rel=1e-3)
         assert values[0] == pytest.approx(dg.gold_for(lf.STRUCTURES["S534"], i), rel=1e-4)
 
@@ -421,12 +423,12 @@ def test_the_panel_wording_rules(sid):
     ordinary = {
         "S531": "the trolley that carries the day's glassware has been wheeled away from the bench, to leave room at the bench, to add",
         "S532": "the telescopic pointer on the lecture bench has been drawn out a further stretch, to reach the top of the diagram, to add",
-        "S533": "a block of wood has been slipped under the base of the spectrometer stand on the side bench, to raise its dial to eye height, to add",
+        "S533": "a further sheet of plywood has been laid under the foot of the spectrometer stand on the side bench to add",
         "S534": "the paper drive of the chart recorder has been set to run faster, to resolve the traces, to add",
         "S535": "a further paper clip has been hung on the spring balance on the stand at the end of the bench, to stretch it further, to add",
         "S536": "a further rod has been screwed into the top of the retort stand on the bench, to bring the clamp to the beaker, to add",
         "S537": "a further length of cable has been spliced onto the end of the reel of signal cable in the instrument hut, to reach the mast, to add",
-        "S538": "a further dust sheet has been spread over the instruments in the apparatus store, to keep off dust, to add",
+        "S538": "a further dust sheet has been laid over the bare instruments on the shelves of the apparatus store to add",
         "S539": "the mobile whiteboard on castors has been rolled away from the bench, to be read by the whole class, to add",
         "S540": "the telescopic arm of the magnifier over the log book has been drawn out a further stretch, to bring the lens over the page, to add"}
     assert p0.d_attach == ordinary[sid]

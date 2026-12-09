@@ -472,7 +472,7 @@ def test_the_panel_wording_rules(sid):
         "S505": "a further length of wire from the stock drum has been wound onto the reel of enamelled wire on the coil winder at the end of the bench to add",
         "S506": "the sluice of the mill leat beside the gauging hut has been opened a further stage, for the wheel of the old mill, the leat running fuller, to add",
         "S507": "the sash of the fume cupboard has been raised a further stage in its guides, for the tall flask, to add",
-        "S508": "a further length of the same tool strip has been screwed to the wall end to end to it, with no step at the joint, the longest of the spanners hanging from it, to add",
+        "S508": "the telescopic arm of the bench lamp has been drawn out a further stage over the logbook, the lamp head turned down onto the page and its clamp tightened on the arm, to add",
         "S509": "a further depth of packing chips has been tipped into the shipping crate beside the bench, the oscilloscope settling into them, to add",
         "S510": "a further strip of leather has been glued over the worn liner on each jaw of the bench vice, pressed flat along its length, to add"}
     assert p0.d_attach == ordinary[sid]

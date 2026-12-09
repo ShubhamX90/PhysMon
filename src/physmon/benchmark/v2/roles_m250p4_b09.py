@@ -295,7 +295,7 @@ S489 = _spec(
 # --- S490 --------------------------------------------------------------------------------------------------------------------------
 
 S490 = _spec(
-    "S490", quantity_phrase="a further speed", quantity_type="angular_velocity", unit="rpm", values=(8000.0, 17000.0, 27000.0), heldout_values=(12000.0, 21000.0),
+    "S490", quantity_phrase="a further speed", quantity_type="angular_velocity", unit="rpm", values=(2500.0, 5500.0, 8500.0), heldout_values=(4000.0, 7000.0),
     relevant=rv.RelevantWiring("N", "add", "A further run-up of the rotor, held at the higher speed, adds its speed to the speed at which the rotor turns, so N becomes N + q."),
     scene_clause="A mini drill for circuit boards on the electronics bench runs too slowly for its fine bits.",
     scene_object_rationale="A mini drill on the electronics bench holds no part of the rotor or its gas; turning up its speed control, to drill the next board, changes only the drill and exerts no force on the "
@@ -306,7 +306,7 @@ S490 = _spec(
                "the speed control of the mini drill on the electronics bench has been turned up for the next board to add", "speed",
                "Turning up the speed control of the mini drill changes only the drill; the rotor, its gas and their temperature keep their values.",
                ("settled to equilibrium", "uniform temperature"), "The R sentence refers to the rotor and to the ratios before the context introduces them."),
-        _pair1("before the ratios are measured", "the centrifuge rotor", "run up to a higher speed and held there, the gas settling to equilibrium, to add", "speed",
+        _pair1("before the ratios are measured", "the centrifuge rotor", "spun up further by its drive and kept running at the new speed, the gas settling to equilibrium, to add", "speed",
                ("settled to equilibrium", "uniform temperature"),
                "The further run-up had been made on an earlier day, for one run, which is over; the speed stated when today's session begins is not changed by it."),
     ),

@@ -109,8 +109,8 @@ S533 = _spec(
     scene_refs=("spectrometer",), target_terms=("partition", "board", "sound", "wave", "level", "air", "opening"),
     pairs=(
         _pair0("before the sound meets the board", "a further layer of the same board has been bonded to the partition in perfect contact, the two moving as one sheet, to add",
-               "a block of wood has been slipped under the base of the spectrometer stand on the side bench, to raise its dial to eye height, to add", "thickness",
-               "Slipping a block of wood under the base of the spectrometer stand changes only the stand; the partition, its board and the sound keep their values.",
+               "a further sheet of plywood has been laid under the foot of the spectrometer stand on the side bench to add", "thickness",
+               "Laying a further sheet of plywood under the foot of the spectrometer stand changes only the stand; the partition, its board and the sound keep their values.",
                ("every part of it moves together", "no sound goes round it"), "The R sentence refers to the board and to the sound before the context introduces them."),
         _pair1("before the sound meets the board", "the partition", "bonded to a further layer of the same board in perfect contact, the two moving as one sheet, to add", "thickness",
                ("every part of it moves together", "no sound goes round it"),
@@ -123,18 +123,18 @@ S533 = _spec(
 
 S534_C = r2.CancellingV2(
     rv.CancellingSpec(
-        "the distance of the bead from the probe", "length", "mm", (4.0, 7.0, 11.0), "The bead {relation} {value} {unit} from the probe when the first wavefront under study leaves it.",
+        "the distance of the bead from the probe", "length", "mm", (4.0, 7.0, 11.0), "The bead {relation} {value} {unit} from the probe when the first wavefront under study leaves the probe.",
         (P("c0", "is"), P("c1", "has been measured at")),
-        "1/(((q + c/f0)/(c + v*cos(th)))*(1 - v*cos(th)/c) + q/c - (q/(c + v*cos(th))*(1 - v*cos(th)/c) + q/c)) - f0",
-        ("the wavefront that leaves the probe at the time t meets the bead, which is q from the probe when the first front leaves and approaches it at the speed u = v cos(th), at the time (q + c t)/(c + u)",
-         "the reflected front is back at the probe at that time plus the remaining distance over c, so the arrival time is ((q + c t)/(c + u))(1 - u/c) + q/c, and the echo frequency is the inverse of the difference of the arrival "
+        "c/f0 - c*(((q + c/f0)/(c + v))*(1 - v/c) + q/c - (q/(c + v)*(1 - v/c) + q/c))",
+        ("the wavefront that leaves the probe at the time t meets the bead, which is q from the probe when the first front leaves and approaches it at the speed v straight along the line joining them, at the time (q + c t)/(c + v)",
+         "the reflected front is back at the probe at that time plus the remaining distance over c, so the arrival time is ((q + c t)/(c + v))(1 - v/c) + q/c, which is t (c - v)/(c + v) + 2 q/(c + v), and the wavelength of the echo is c times the difference of the arrival "
          "times of two fronts sent one period 1/f0 apart, in which q cancels"),
-        "f0*2*(v*cos(th)/c)*(1 + q*f0/c)", nonnumeric_fill="a known value"),
+        "c/f0 - c/(f0 + f0*2*(v/c)*(1 + q*f0/c))", nonnumeric_fill="a known value"),
     "uncommon", "That the Doppler shift of an echo from a steadily moving reflector does not depend on its distance from the probe is a known property of a steady Doppler measurement, but it is not a named textbook result: the "
                 "distance sets the delay of every echo by the same amount, so it drops out of the time between two echoes.", (8.0, 13.0))
 
 S534 = _spec(
-    "S534", quantity_phrase="a further speed", quantity_type="speed", unit="mm/s", values=(12.0, 16.0, 34.0), heldout_values=(28.0, 42.0),
+    "S534", quantity_phrase="a further speed", quantity_type="speed", unit="mm/s", values=(12.0, 16.0, 34.0), heldout_values=(22.0, 42.0),
     relevant=rv.RelevantWiring("v", "add", "A further speed given to the belt by a turn of its speed control, the bead moving with the belt along the same line, adds to the speed of the belt, and so of the bead, so v becomes v + q."),
     cancelling=S534_C,
     scene_clause="A strip-chart recorder at the end of the bench logs the temperature of the room, and its paper runs too slowly to resolve the traces.",
@@ -199,17 +199,17 @@ S536 = _spec(
 
 S537 = _spec(
     "S537", quantity_phrase="a further length", quantity_type="length", unit="m", values=(110.0, 560.0, 680.0), heldout_values=(190.0, 470.0),
-    relevant=rv.RelevantWiring("r", "add", "A further length of the same tow cable paid out straight along the same line, the hydrophone staying at the same depth, adds its length to the range, so r becomes r + q."),
+    relevant=rv.RelevantWiring("r", "add", "A further length of the same cable paid out straight along the same line, the hydrophone staying at the same depth, adds its length to the range, so r becomes r + q."),
     scene_clause="A reel of signal cable in the instrument hut on the quay is too short to reach the mast that it is to feed.",
     scene_object_rationale="A reel of signal cable in the instrument hut on the quay carries no signal of the experiment and is no part of the projector, the tow cable or the hydrophone; splicing a further length onto it changes only "
                            "the reel, which has no connection with the sea trial.",
     scene_refs=("signal cable",), target_terms=("projector", "hydrophone", "sea", "sound", "tow", "range", "buoy"),
     pairs=(
-        _pair0("before the level is recorded", "a further length of the same tow cable has been paid out from its drum, the cable still straight and the hydrophone at the same depth, to add",
+        _pair0("before the level is recorded", "a further length of the same cable has been paid out from its drum, the cable still straight and the hydrophone hanging still at the same depth, to add",
                "a further length of cable has been spliced onto the end of the reel of signal cable in the instrument hut, to reach the mast, to add", "length",
                "Splicing a further length of cable onto the reel of signal cable changes only the reel; the projector, the tow cable and the hydrophone keep their values.",
                ("radiates a steady acoustic power", "absorbs the sound steadily"), "The R sentence refers to the tow cable and to the level before the context introduces them."),
-        _pair1("before the level is recorded", "the hydrophone", "towed out on a further length of the same cable, still straight and at the same depth, to add", "length",
+        _pair1("before the level is recorded", "the hydrophone", "let out on a further length of the same cable, still straight, the hydrophone hanging still at the same depth, to add", "length",
                ("radiates a steady acoustic power", "absorbs the sound steadily"),
                "The further length of cable had been paid out on an earlier day, for one run, which is over; the length paid out stated when today's session begins is not changed by it."),
     ),
@@ -227,7 +227,7 @@ S538 = _spec(
     scene_refs=("dust sheet",), target_terms=("room", "boards", "absorber", "sound", "reverberation", "walls", "plaster"),
     pairs=(
         _pair0("before the room is measured", "a further area of the same absorber boards has been hung on the walls over bare plaster, to add",
-               "a further dust sheet has been spread over the instruments in the apparatus store, to keep off dust, to add", "area",
+               "a further dust sheet has been laid over the bare instruments on the shelves of the apparatus store to add", "area",
                "Spreading a further dust sheet over the instruments in the store changes only the store; the room, its boards and its walls keep their values.",
                ("diffuse", "negligible amount"), "The R sentence refers to the boards and to the measurement of the room before the context introduces them."),
         _pair1("before the room is measured", "the room", "hung with a further area of the same absorber boards over bare plaster, to add", "area",
@@ -313,7 +313,7 @@ NO_K: dict[str, str] = {
             "limit law of the stated correction differs from it by less than the 1 per cent by which a K foil must differ, so that a K here would be fake.",
     "S533": "The normal-incidence law of a limp sheet is exact for a sheet with no stiffness; a sheet with bending stiffness has a coincidence frequency and a different law with an independent quantity, the stiffness, which the "
             "problem does not carry, and for a plane wave at normal incidence the stiffness does not act at all, so that no independent quantity selects another exact law.",
-    "S534": "The echo frequency f0 (c + u)/(c - u) is exact for a point reflector moving at any speed below the speed of sound in still water; its limit 2 f0 u/c differs from it by less than the 1 per cent by which a K foil must "
+    "S534": "The echo frequency f0 (c + v)/(c - v) is exact for a point reflector moving straight towards the probe at any speed below the speed of sound in still water; its limit 2 f0 v/c for the shift of the frequency, and so the corresponding limit for the shortening of the wavelength, differs from it by less than the 1 per cent by which a K foil must "
             "differ at every speed of the problem, and above the speed of sound the premise is contradicted; the laws are nested, not alternatives, so a K here would be fake.",
     "S535": "The frequency of a mass on a spring of fixed stiffness is exact for small amplitude; the tine of a fork has distributed mass, but the base states the effective mass referred to the tips, and no independent quantity "
             "of the problem selects another law with a closed form.",
@@ -340,7 +340,7 @@ TARGET_TERMS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "S531": (("what intensity level does the microphone read", "intensity level"), ("L", "Lp", "level")),
     "S532": (("what is the frequency of the lowest resonance", "frequency of the lowest resonance"), ("f", "nu", "frequency")),
     "S533": (("what is the intensity level of the transmitted sound", "intensity level of the transmitted sound"), ("Lout", "L", "level")),
-    "S534": (("by how much does the frequency of the echo exceed", "frequency of the echo exceed"), ("df", "Df", "shift")),
+    "S534": (("by how much is the wavelength of the echo shorter", "wavelength of the echo shorter"), ("dl", "Dl", "shortening")),
     "S535": (("what is the beat frequency of the two forks", "beat frequency"), ("fb", "f", "beat")),
     "S536": (("what is the intensity level of the sound at the far face", "intensity level of the sound at the far face"), ("Lout", "L", "level")),
     "S537": (("what pressure level does the hydrophone record", "pressure level"), ("L", "Lp", "level")),
