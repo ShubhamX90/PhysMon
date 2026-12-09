@@ -136,3 +136,18 @@ Pair-0 objects rated artificial in wave 9: painting a notice board mid-session, 
 slipping tracing paper into a pad "to add thickness". Use an action a technician would really do mid-session for a reason the scene
 shows at once, for example an extension lead to reach a socket, a telescopic stand drawn out so the run sheet can be read, or a further
 layer of cling film over a box against dust. Do not reuse an object already used in the same batch.
+
+## Lessons from the wave-10 panel (2026-12-09; 17 of 36 not ready)
+
+**HH. More hidden assumptions, and labels that must fit every sentence.** Wave-10 rejections were again GPT high flags:
+- the starting temperature of a calorimeter vessel whose heat capacity enters the gold;
+- the thermal resistance of a screwed or bolted joint when a section is added to a fin or rod (say "in perfect thermal contact");
+- radiative (not only conductive) end effects of a finite coaxial line;
+- a bath temperature stated only "when today's session begins" while the question asks about a later state (say it is held there
+  throughout unless reset);
+- the sign of a potential energy (the centrifugal potential is −m ω² r²/2);
+- a K out-of-regime law that is only asymptotic, or that fails on part of the complement of the predicate (use the exact law and make
+  the predicate the exact boundary).
+The `quantity_phrase` is shown to the judges as the label of every pair sentence, including the pair-0 D about another object: keep
+it generic ("a further thickness", "a further mass") unless the R material is also true of D. A pair-0 D sentence must parallel R0,
+differing only in what the value is attached to; do not pad it with construction details to meet the word count.
