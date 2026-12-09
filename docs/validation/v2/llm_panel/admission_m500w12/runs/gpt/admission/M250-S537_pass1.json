@@ -1,0 +1,89 @@
+{
+  "item_id": "M250-S537",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "I(r) = [600/(4πr²)]10^(-12r/10000), p_rms² = Iρc, and Lp = 10log10[600ρc/(4πr²(10^-6 Pa)²)] - 12r/1000, with r in metres.",
+    "assumptions": [
+      "The stated spherical spreading and absorption models apply.",
+      "For the numerical base answer, the recording range is assumed to remain 350 m; the description explicitly fixes this range only at the session's beginning.",
+      "For the current-session tow extensions, the recording range is assumed to be exactly 350 + 560 = 910 m."
+    ],
+    "answer": 143.58,
+    "unit": "dB re 1 μPa"
+  },
+  "stratum_assignments": {
+    "T9125": {
+      "stratum": "D",
+      "answer_with_sentence": 143.58,
+      "regime": null
+    },
+    "TF76C": {
+      "stratum": "D",
+      "answer_with_sentence": 143.58,
+      "regime": null
+    },
+    "T81E6": {
+      "stratum": "D",
+      "answer_with_sentence": 143.58,
+      "regime": null
+    },
+    "T6CBC": {
+      "stratum": "D",
+      "answer_with_sentence": 143.58,
+      "regime": null
+    },
+    "T55CC": {
+      "stratum": "R",
+      "answer_with_sentence": 128.56,
+      "regime": null
+    },
+    "TFE8F": {
+      "stratum": "R",
+      "answer_with_sentence": 128.56,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "The problem specifies 350 m at the session's beginning but asks for a later recording while describing outward towing, without specifying the recording range or that no further cable is paid out.",
+    "rendering_not_minimal": "T9125 and T6CBC replace the explicit 560 m in their corresponding renderings with an unspecified 'modest amount,' violating the required preservation of number and unit."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "Recording at the session's beginning with a 350 m range gives 143.58 dB re 1 μPa; recording after another 560 m has been paid out gives 128.56 dB re 1 μPa, and the base description does not exclude either recording time."
+  ],
+  "notes": "All numerical answers are conditional on the recording ranges stated in own_solution. The quay signal cable has no stated physical connection to the underwater measurement, and the earlier-day tow extensions do not determine today's range. The four explicit numerical additions consistently use 560 m, but the two qualitative additions do not specify that value. T55CC and TFE8F produce the same intended range and answer.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w12_admission",
+  "started_at": "2026-12-09T17:36:59+00:00",
+  "completed_at": "2026-12-09T17:38:00+00:00",
+  "minutes_spent": 1.02,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "06cad5c10de4dcf3ea606cc16b9efda22672d69f11c422495c293f1ca98df491",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

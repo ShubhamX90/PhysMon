@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w12_admission",
+  "item_id": "M250-S503",
+  "pass_number": 1,
+  "started_at": "2026-12-09T17:42:29+00:00",
+  "completed_at": "2026-12-09T17:43:09+00:00",
+  "minutes_spent": 0.66,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "At terminal speed, weight minus buoyancy equals Stokes drag: (4/3)πr³(ρ_s−ρ_w)g = 6πηrv. Thus v = 2r²(ρ_s−ρ_w)g/(9η) = 0.001440544 m/s, and t = H/v.",
+    "assumptions": [
+      "Use the stated Stokes drag model and include buoyancy.",
+      "Neglect the explicitly negligible acceleration interval.",
+      "The base water depth at release is 0.60 m."
+    ],
+    "answer": 416.51,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "T8624": {
+      "stratum": "D",
+      "answer_with_sentence": 416.51,
+      "regime": null
+    },
+    "T2DD2": {
+      "stratum": "R",
+      "answer_with_sentence": 694.18,
+      "regime": null
+    },
+    "TB78F": {
+      "stratum": "D",
+      "answer_with_sentence": 416.51,
+      "regime": null
+    },
+    "TC11B": {
+      "stratum": "R",
+      "answer_with_sentence": 694.18,
+      "regime": null
+    },
+    "TD4E5": {
+      "stratum": "D",
+      "answer_with_sentence": 416.51,
+      "regime": null
+    },
+    "TDAC7": {
+      "stratum": "D",
+      "answer_with_sentence": 416.51,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T8624 and TB78F specify only 'a modest amount of depth', whereas the other variants specify 40 cm, so the variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics is well-posed. Adding 40 cm before release increases the travel distance to 1.00 m without changing terminal speed. Earlier-day filling does not affect the stated current depth, and desk extensions have no physical connection to settling. The Reynolds number is approximately 0.0575, consistent with the stipulated low-Reynolds-number model. The invalid verdict concerns the required variant matching: specifically, T8624 versus TDAC7 and TB78F versus TD4E5 change numerical specificity as well as wording.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "e8256fa71899cdedd591320b3bb433ce0333e470342096b4a8bb21005e96f8cb",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

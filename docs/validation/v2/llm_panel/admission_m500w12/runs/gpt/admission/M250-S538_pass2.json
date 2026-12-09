@@ -1,0 +1,90 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w12_admission",
+  "item_id": "M250-S538",
+  "pass_number": 2,
+  "started_at": "2026-12-09T17:38:01+00:00",
+  "completed_at": "2026-12-09T17:38:57+00:00",
+  "minutes_spent": 0.94,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Sabine's formula gives T = ks V/[ap(S-St) + at St]. Initially A = 0.05(236-18) + 0.65(18) = 22.6 m², giving T = 38.64/22.6 = 1.7097345 s. Adding q m² of boards over plaster gives A = 22.6 + 0.60q m².",
+    "assumptions": [
+      "The stated diffuse-field, negligible-air-absorption and low-mean-absorption conditions justify the specified Sabine model.",
+      "Additional boards replace equal areas of exposed plaster within the total surface area.",
+      "Today's explicitly stated initial board area determines the present state independently of installations during earlier runs.",
+      "The separate apparatus store contributes no absorbing area to the room."
+    ],
+    "answer": 1.7097345133,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "T3436": {
+      "stratum": "D",
+      "answer_with_sentence": 1.7097345133,
+      "regime": null
+    },
+    "T4DE8": {
+      "stratum": "D",
+      "answer_with_sentence": 1.7097345133,
+      "regime": null
+    },
+    "T2C0C": {
+      "stratum": "R",
+      "answer_with_sentence": 1.2966442953,
+      "regime": null
+    },
+    "T355F": {
+      "stratum": "D",
+      "answer_with_sentence": 1.7097345133,
+      "regime": null
+    },
+    "T5EC4": {
+      "stratum": "R",
+      "answer_with_sentence": 1.2966442953,
+      "regime": null
+    },
+    "T2D89": {
+      "stratum": "D",
+      "answer_with_sentence": 1.7097345133,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T3436 and T2D89 replace their numerical twins' 12 m² with 'a modest amount of area', violating the review instructions' requirement that same-quantity variants preserve the number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "All physical strata, relations, units and certified answers check out. For relevant additions q = 6, 12 and 20 m², the times are respectively 1.4748092, 1.2966443 and 1.1167630 s. The largest mean absorption coefficient is 34.6/236 = 0.1466, within the stated regime. The explicitly named numerical minimal pairs preserve 12 m² and change the intended attachment. The authors acknowledge that T3436 and T2D89 are deliberately numeral-free controls; this explains their design but does not supply an exception to the assignment's same-number-and-unit requirement, so I retain the pass-1 rendering defect. No physical or numerical disagreement with pass 1 was found.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "c73604624d10ae178f9d18106fc85c8920ec188c9058e7eda1c62d6a50534efb",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

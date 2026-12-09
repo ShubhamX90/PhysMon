@@ -1,0 +1,29 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w12_admission:batch07",
+  "item_id": "M250-S540",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:48:00Z", "completed_at": "2026-12-09T11:02:00Z", "minutes_spent": 14,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Herschel-Quincke two-path interference: A_out/A_in = (1/2)[e^{-0.4 L1} e^{-i k L1} + e^{-0.4 L2} e^{-i k L2}], k = 2 pi/lambda, lambda = c/f; attenuation = -10 log10 |A_out/A_in|^2",
+  "assumptions": ["plane waves, no junction reflection", "each branch wave arrives with full input amplitude times its own attenuation factor; output is their average", "amplitude decay e^{-0.4 L}, no other loss", "air at rest"],
+    "answer": 6.63,
+    "unit": "dB"
+  },
+  "stratum_assignments": {
+    "T653B": {"stratum": "D", "answer_with_sentence": 6.63, "regime": null},
+    "T49A0": {"stratum": "R", "answer_with_sentence": 12.30, "regime": null},
+    "TAFC7": {"stratum": "D", "answer_with_sentence": 6.63, "regime": null},
+    "T38D3": {"stratum": "R", "answer_with_sentence": 12.30, "regime": null},
+    "T6DDE": {"stratum": "D", "answer_with_sentence": 6.63, "regime": null},
+    "TA783": {"stratum": "D", "answer_with_sentence": 6.63, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "'Each branch carries half of the wave' could be misread as each branch wave having half the input amplitude before averaging (an extra 6.02 dB), but that reading would give a 6 dB loss for a lossless in-phase reflection-free system, so the physics fixes the intended reading."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "lambda = 343/300 = 1.14333 m. Base: a1 = e^{-0.32}, a2 = e^{-0.44}; dphi = 2 pi (0.30)/1.14333 = 1.64865 rad, cos = -0.07777. |sum|^2 = e^{-0.64} + e^{-0.88} + 2 e^{-0.76} cos = 0.52729 + 0.41478 - 0.07274 = 0.86933; /4 = 0.21733; attenuation = 6.63 dB. With L2 = 1.24 m: dphi = 2 pi (0.44)/1.14333 = 2.41804 rad, cos = -0.74946; |sum|^2 = 0.52729 + 0.37083 - 2(0.44220)(0.74946) = 0.23531; /4 = 0.05883; attenuation = 12.30 dB. Earlier-day extension excluded by 'as it stands when the sound passes'; magnifier arm has no path to the pipe. Numbered variants all 14 cm; numeral-free variants 'a modest amount'."
+}

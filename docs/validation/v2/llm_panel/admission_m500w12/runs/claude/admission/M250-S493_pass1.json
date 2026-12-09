@@ -1,0 +1,32 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w12_admission:batch03",
+  "item_id": "M250-S493",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:00:00Z", "completed_at": "2026-12-09T10:10:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Einstein solid multiplicity Omega = (q+N-1)!/(q!(N-1)!), S = kB ln Omega with Stirling: S/(N kB) = (1+x)ln(1+x) - x ln x, x = q/N; q = Q/epsilon",
+    "assumptions": ["insulated crystal, all delivered heat stored as quanta", "starting from ground state so q = Q/epsilon", "N-1 ~ N, Stirling as stated"],
+    "answer": 47.48,
+    "unit": "J/K"
+  },
+  "stratum_assignments": {
+    "TC521": {"stratum": "D", "answer_with_sentence": 47.48, "regime": null},
+    "TA5C9": {"stratum": "D", "answer_with_sentence": 47.48, "regime": null},
+    "T02C8": {"stratum": "D", "answer_with_sentence": 47.48, "regime": null},
+    "TC7DA": {"stratum": "D", "answer_with_sentence": 47.48, "regime": null},
+    "T3CDE": {"stratum": "R", "answer_with_sentence": 52.86, "regime": null},
+    "T3AEE": {"stratum": "R", "answer_with_sentence": 52.86, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 3,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The earlier-day sentences (TA5C9, T02C8) say the insulated crystal was given 'a further quantity' of heat; read as additional to the 4 kJ it would still be stored (insulated) and change the answer, so the intended reading (already included in the 4 kJ delivered by session start) relies on the base text's cumulative statement and is not fully explicit."},
+  "defect_severity": {"other": "medium"},
+  "counterexamples": [],
+  "notes": "epsilon = 1.92261e-21 J; q = 2.0805e24, x = 0.69350; S/(N kB) = 1.14596; S = 1.14596 * 3e24 * 1.381e-23 = 47.48 J/K. With 4.9 kJ: x = 0.84954, S/(N kB) = 1.27588, S = 52.86 J/K. Since the base problem states that by the start of today's session a total of 4 kJ has been delivered starting from ground states, I treat earlier-day heat as part of that history (D). Pairs TC521/TC7DA, TA5C9/T02C8 are number-vs-vague variants; T3CDE and T3AEE both state 0.9 kJ and differ only in wording."
+}

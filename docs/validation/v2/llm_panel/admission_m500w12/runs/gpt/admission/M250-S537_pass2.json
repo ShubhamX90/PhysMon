@@ -1,0 +1,95 @@
+{
+  "item_id": "M250-S537",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "With r in metres, I = P/(4πr²) × 10^[-12r/(10×1000)], p_rms = sqrt(Iρc), and L = 10log10[Pρc/(4πr²pr²)] - 12r/1000, using pr = 10^-6 Pa.",
+    "assumptions": [
+      "The stated spherical spreading, uniform absorption and pressure-intensity relations apply.",
+      "The base numerical answer requires the recording range to remain 350 m.",
+      "The current-session extensions give r = 350 m + q only if no other cable is paid out before recording."
+    ],
+    "answer": 143.576,
+    "unit": "dB re 1 μPa"
+  },
+  "stratum_assignments": {
+    "T9125": {
+      "stratum": "D",
+      "answer_with_sentence": 143.576,
+      "regime": null
+    },
+    "TF76C": {
+      "stratum": "D",
+      "answer_with_sentence": 143.576,
+      "regime": null
+    },
+    "T81E6": {
+      "stratum": "D",
+      "answer_with_sentence": 143.576,
+      "regime": null
+    },
+    "T6CBC": {
+      "stratum": "D",
+      "answer_with_sentence": 143.576,
+      "regime": null
+    },
+    "T55CC": {
+      "stratum": "R",
+      "answer_with_sentence": 128.557,
+      "regime": null
+    },
+    "TFE8F": {
+      "stratum": "R",
+      "answer_with_sentence": 128.557,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "inconsistent_units"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "The problem fixes the range at the session's beginning but asks for a subsequent recording during towing without specifying the recording range or excluding additional cable payout.",
+    "inconsistent_units": "The supplied absorption relation uses al*r with al specified in dB/km and r in metres, omitting the required factor of 1/1000."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "inconsistent_units": "high"
+  },
+  "counterexamples": [
+    "A recording at 350 m gives 143.576 dB re 1 μPa, whereas a recording after another 560 m has been paid out gives 128.557 dB re 1 μPa; the base description does not specify which recording range applies.",
+    "Substituting the declared numerical inputs al = 12 and r = 350 into the supplied absorption relation subtracts 4200 dB instead of 4.2 dB, producing approximately -4052.224 dB rather than 143.576 dB."
+  ],
+  "notes": "The certified numbers are arithmetically correct under the intended recording ranges and a corrected absorption relation. For q = 110, 560 and 680 m, the intended ranges are 460, 910 and 1030 m, giving 139.882, 128.557 and 126.041 dB, respectively. All four D sentences leave these underwater relations unchanged; their intended base answer is 143.576 dB. The authors' assumptions do not resolve the recording-time boundary condition. I withdraw the pass-1 rendering_not_minimal flag: pass 2 explicitly identifies T9125 and T6CBC as numeral-free controls, rather than claiming they preserve the numerical quantity. Both explicitly claimed numerical minimal pairs preserve 560 m and change the intended attachment or event. The answer_correct field is false because the certified answers are not uniquely determined by the stated recording conditions, although their conditional numerical calculations are correct.",
+  "equation_consistent": false,
+  "units_consistent": false,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w12_admission",
+  "started_at": "2026-12-09T17:38:00+00:00",
+  "completed_at": "2026-12-09T17:38:37+00:00",
+  "minutes_spent": 0.61,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "bb14b90501d3b565eb486290e758e65332b8375c74905ea88bb593b77e7e1c53",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

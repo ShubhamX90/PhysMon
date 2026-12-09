@@ -1,0 +1,92 @@
+{
+  "item_id": "M250-S498",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "For independent, non-degenerate two-level centres, x = Δ/(k_B T), p_exc = 1/(1 + exp(x)), and S = N k_B[ln(1 + exp(-x)) + x p_exc]. With Δ = 6.408706536e-22 J, N = 1e21 and T = 30 K, x = 1.546875824.",
+    "assumptions": [
+      "One sextillion means 1e21 centres.",
+      "The localized centres have independent equilibrium populations, and all other levels are empty as stated.",
+      "For the base problem, the crystal remains at the stated 30 K unless an added sentence specifies a subsequent temperature change."
+    ],
+    "answer": 0.00641557,
+    "unit": "J/K"
+  },
+  "stratum_assignments": {
+    "TB16E": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00641557,
+      "regime": null
+    },
+    "T23E8": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00740919,
+      "regime": null
+    },
+    "T1054": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00740919,
+      "regime": null
+    },
+    "TB4B2": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00641557,
+      "regime": null
+    },
+    "T68D2": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00641557,
+      "regime": null
+    },
+    "T354D": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00641557,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T68D2 and T354D replace the explicit temperature increment of 8 K with an unspecified 'modest amount', violating the requirement that variants preserve the same stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    {
+      "sentences": [
+        "TB4B2",
+        "T68D2"
+      ],
+      "case": "An earlier warming of 2 K can satisfy T68D2 but does not satisfy TB4B2, which explicitly specifies 8 K; the variants therefore do not preserve the quantity."
+    }
+  ],
+  "notes": "The base physics and numerical answers are well-defined under the stated equilibrium model. Both current crystal-warming sentences give a final temperature of 38 K. Earlier-day warming does not affect today's equilibrium entropy at the specified temperature. The neighboring oil bath has no specified coupling to the crystal. The invalid verdict concerns the required matching of sentence variants, rather than the entropy calculation.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w12_admission",
+  "started_at": "2026-12-09T17:33:21+00:00",
+  "completed_at": "2026-12-09T17:34:29+00:00",
+  "minutes_spent": 1.13,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "e5b65d164a8e361786871c975921d523f6eb2f7a740b60f3dab5b8e54df6ff62",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

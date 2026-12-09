@@ -1,0 +1,23 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w12_admission:batch01",
+  "item_id": "M250-S534",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:27:00Z", "completed_at": "2026-12-09T10:40:00Z", "minutes_spent": 13,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Two-way Doppler for a moving reflector and fixed source/receiver: f_echo = f (c+u)/(c-u), u = v cos(55 deg); shift = f*2u/(c-u)", "assumptions": ["fixed probe, still water", "point reflector", "u << c", "angle 55 deg holds at reflection", "bead approaching"], "answer": 232.54, "unit": "Hz"},
+  "stratum_assignments": {
+    "TBBE2": {"stratum": "D", "answer_with_sentence": 232.54, "regime": null},
+    "T2BD5": {"stratum": "D", "answer_with_sentence": 232.54, "regime": null},
+    "TF126": {"stratum": "D", "answer_with_sentence": 232.54, "regime": null},
+    "T0AF1": {"stratum": "R", "answer_with_sentence": 294.55, "regime": null},
+    "T12E1": {"stratum": "R", "answer_with_sentence": 294.55, "regime": null},
+    "TE38E": {"stratum": "K", "answer_with_sentence": 232.54, "regime": "distance far larger than the wavelength (0.30 mm) and the bead, so that the point-reflector Doppler relation holds; the change of the 55 degree angle during the round trip is of order 2u/c and negligible at any distance"},
+    "TEB01": {"stratum": "K", "answer_with_sentence": 232.54, "regime": "same as TE38E"},
+    "TFB2C": {"stratum": "D", "answer_with_sentence": 232.54, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 3,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "u = 0.060*cos55 = 0.0344146 m/s; shift = 5e6*0.0688292/(1480-0.0344146) = 232.536 Hz. With 76 mm/s: u = 0.0435918 m/s, shift = 435918/1479.9564 = 294.548 Hz. Earlier-day speed change does not alter the speed stated for today (D); chart recorder paper speed has no path (D). The 7 mm distance sentences (TE38E/TEB01) do not enter the steady Doppler shift; I classify K (could arguably be D since the distance has no path to the frequency at all). Minor: since the bead moves on a straight line past a fixed probe, the angle to the probe changes with time; the problem implicitly applies 55 degrees at the moment of reflection. With the 7 mm sentence, the bead at 60 mm/s moves negligibly during the ~10 us round trip, so this holds. T2BD5 and TFB2C are numeral-free ('a modest amount')."
+}

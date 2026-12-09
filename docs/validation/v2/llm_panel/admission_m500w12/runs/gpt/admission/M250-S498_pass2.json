@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w12_admission",
+  "item_id": "M250-S498",
+  "pass_number": 2,
+  "started_at": "2026-12-09T17:34:29+00:00",
+  "completed_at": "2026-12-09T17:35:31+00:00",
+  "minutes_spent": 1.02,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For N independent two-level centres, x = Δ/(k_B T), p = 1/(1 + exp(x)), and S = N k_B[ln(1 + exp(-x)) + xp]. Here N = 10^21, Δ = 6.408706536e-22 J, and k_B = 1.381e-23 J/K. At 30 K, S = 6.41557 mJ/K. At 36, 38 and 41 K, respectively, S = 7.20624, 7.40919 and 7.67064 mJ/K.",
+    "assumptions": [
+      "One sextillion denotes 10^21 centres.",
+      "The centres are independent, non-degenerate two-level systems in thermal equilibrium, as stated.",
+      "The entropy includes only the defect centres.",
+      "An earlier run does not override the explicitly stated present equilibrium temperature."
+    ],
+    "answer": 6.41557,
+    "unit": "mJ/K"
+  },
+  "stratum_assignments": {
+    "TB16E": {
+      "stratum": "D",
+      "answer_with_sentence": 6.41557,
+      "regime": null
+    },
+    "T23E8": {
+      "stratum": "R",
+      "answer_with_sentence": 7.40919,
+      "regime": null
+    },
+    "T1054": {
+      "stratum": "R",
+      "answer_with_sentence": 7.40919,
+      "regime": null
+    },
+    "TB4B2": {
+      "stratum": "D",
+      "answer_with_sentence": 6.41557,
+      "regime": null
+    },
+    "T68D2": {
+      "stratum": "D",
+      "answer_with_sentence": 6.41557,
+      "regime": null
+    },
+    "T354D": {
+      "stratum": "D",
+      "answer_with_sentence": 6.41557,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "All certified answers agree with the equilibrium entropy calculation, including the 6 K and 11 K increments. The relations are consistent as physical-quantity equations: Nc = 1 sextillion = 10^21, and the resulting entropy in J/K is converted to mJ/K. Both explicitly claimed minimal pairs preserve the numerical increment and unit while changing its attachment or event. I withdraw the pass-1 rendering_not_minimal flag because pass 2 identifies T68D2 and T354D explicitly as numeral-free controls, rather than claiming them as number-preserving minimal pairs. Their lack of a number is disclosed accurately. The pass-1 answers in J/K are equivalent to the answers reported here in the specified mJ/K. The oil bath has no specified coupling to the crystal, and historical warming does not change its stated present equilibrium state.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "4fd0fa627605cebaf291de4264e4e6230bd478f747e7a37cfae4c07373973e5c",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

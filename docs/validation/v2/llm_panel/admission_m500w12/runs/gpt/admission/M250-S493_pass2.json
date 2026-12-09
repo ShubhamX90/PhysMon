@@ -1,0 +1,95 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w12_admission",
+  "item_id": "M250-S493",
+  "pass_number": 2,
+  "started_at": "2026-12-09T17:36:16+00:00",
+  "completed_at": "2026-12-09T17:37:21+00:00",
+  "minutes_spent": 1.08,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Use q = E/epsilon and S = kB[(q+N)ln(q+N) - q ln(q) - N ln(N)]. With E = 4000 J, epsilon = 12(1.602176634e-22) J, N = 3e24 and kB = 1.381e-23 J/K, S = 47.47697 J/K. Increasing the retained energy to 4600, 4900 and 7400 J gives respectively 51.1463, 52.8595 and 64.8320 J/K.",
+    "assumptions": [
+      "Septillion means 10^24.",
+      "The specified 4 kJ is the total stored excitation energy when today's session begins.",
+      "Earlier heating is included in that total; no intervening reset or heat loss is stated.",
+      "The supplied Einstein-solid counting and Stirling approximation apply."
+    ],
+    "answer": 47.47697,
+    "unit": "J/K"
+  },
+  "stratum_assignments": {
+    "TC521": {
+      "stratum": "D",
+      "answer_with_sentence": 47.47697,
+      "regime": null
+    },
+    "TA5C9": {
+      "stratum": "C",
+      "answer_with_sentence": 47.47697,
+      "regime": null
+    },
+    "T02C8": {
+      "stratum": "C",
+      "answer_with_sentence": 47.47697,
+      "regime": null
+    },
+    "TC7DA": {
+      "stratum": "D",
+      "answer_with_sentence": 47.47697,
+      "regime": null
+    },
+    "T3CDE": {
+      "stratum": "R",
+      "answer_with_sentence": 52.85954,
+      "regime": null
+    },
+    "T3AEE": {
+      "stratum": "R",
+      "answer_with_sentence": 52.85954,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "hidden_coupling",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "hidden_coupling": "The historical-heating claims incorrectly assert no causal path and no retained state, although heat delivered to the insulated crystal remains stored and contributes to the specified 4 kJ total.",
+    "rendering_not_minimal": "TA5C9 and TC7DA omit the numerical quantity and unit, violating the review instructions' requirement that variants of the same quantity preserve its number and unit, even though the authors explicitly designate them numeral-free controls."
+  },
+  "defect_severity": {
+    "hidden_coupling": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "An earlier contribution of 0.9 kJ followed by 3.1 kJ of other heating satisfies the stated 4 kJ total with no loss: the earlier contribution leaves stored excitation energy, contradicting the authors' claim that the completed run leaves no state behind."
+  ],
+  "notes": "The certified numerical answers are correct under the fixed-total interpretation used in pass 1. Historical heating cancels through E_old + E_other = 4 kJ; its invariance does not establish structural disconnection. Merely saying an earlier run is over does not reset an insulated crystal. The packet's explanation therefore does not change my historical C assignments. The authors acknowledge the numeral-free controls, but this does not satisfy the supplied number-and-unit matching requirement. The governing relations are consistent when Eh is expressed in joules and Nosc denotes the actual oscillator count, rather than the numerical count in septillions. All listed energies are positive and within the stated counting model, and the answer precision is adequate.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "c1ee3c449d082417a0f9713f23cce330a4e73935f557b44240db78efaa7176b9",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

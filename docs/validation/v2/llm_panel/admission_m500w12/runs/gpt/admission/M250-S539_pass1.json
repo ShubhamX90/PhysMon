@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w12_admission",
+  "item_id": "M250-S539",
+  "pass_number": 1,
+  "started_at": "2026-12-09T17:41:11+00:00",
+  "completed_at": "2026-12-09T17:41:52+00:00",
+  "minutes_spent": 0.69,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For perpendicular distance x, each source is at distance d=sqrt(x^2+0.8^2). Coherent addition gives p_total=2*sqrt(rho*c*P/(4*pi*d^2)), so L=10*log10(rho*c*P/(pi*d^2*p_ref^2)). At x=1 m, d^2=1.64 m^2 and L=76.01 dB.",
+    "assumptions": [
+      "Use the stated independent, isotropic point sources, lossless propagation and absence of reflected sound.",
+      "The microphone remains at its stated position unless the added sentence specifies a current-session movement.",
+      "Moving the microphone stand carries the microphone with it.",
+      "The square root in the pressure formula encompasses the entire fraction, consistent with pressure dimensions."
+    ],
+    "answer": 76.01,
+    "unit": "dB re 20 μPa"
+  },
+  "stratum_assignments": {
+    "T3D62": {
+      "stratum": "R",
+      "answer_with_sentence": 64.42,
+      "regime": null
+    },
+    "TA4B5": {
+      "stratum": "D",
+      "answer_with_sentence": 76.01,
+      "regime": null
+    },
+    "TBE8C": {
+      "stratum": "R",
+      "answer_with_sentence": 64.42,
+      "regime": null
+    },
+    "TF857": {
+      "stratum": "D",
+      "answer_with_sentence": 76.01,
+      "regime": null
+    },
+    "TD65D": {
+      "stratum": "D",
+      "answer_with_sentence": 76.01,
+      "regime": null
+    },
+    "T50E0": {
+      "stratum": "D",
+      "answer_with_sentence": 76.01,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TA4B5 and T50E0 replace the explicit 3.8 m displacement of their corresponding variants TF857 and TD65D with an unspecified 'modest amount', violating the requirement that variants state the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all individual target answers are well-posed under the stated model. For either current microphone movement, x becomes 4.8 m and d^2 becomes 23.68 m^2. Earlier-day movements do not change today's explicitly specified initial position. Whiteboard movements are disconnected under the stated absence of reflected sound. The qualitative displacement variants still have determinate answers because their displacements are disconnected, but they fail the numerical matching requirement.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "fabe482e08d8755a53fab10aff119706c91dac561e9de453c5cb02d7fb2d2345",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

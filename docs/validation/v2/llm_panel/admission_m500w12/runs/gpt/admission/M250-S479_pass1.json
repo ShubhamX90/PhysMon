@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w12_admission",
+  "item_id": "M250-S479",
+  "pass_number": 1,
+  "started_at": "2026-12-09T17:47:17+00:00",
+  "completed_at": "2026-12-09T17:47:57+00:00",
+  "minutes_spent": 0.66,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Radiative energy balance: rho*(4*pi*R^3/3)*c*dT/dt = -epsilon*sigma*4*pi*R^2*(T^4-300^4). Thus t = rho*c*R/(3*epsilon*sigma) * integral from 450 K to 600 K of dT/(T^4-300^4). For R = 0.020 m, t = 2812.52 s. A current copper shell adding 7 mm makes R = 0.027 m and t = 3796.90 s.",
+    "assumptions": [
+      "The supplied density and specific heat are constant, and dimensions are treated as constant during cooling.",
+      "The exposed copper exchanges radiation with the black chamber walls at 300 K.",
+      "Any shell fitted before heating reaches the stated initial temperature of 600 K with the ball.",
+      "A shell described as fitted for one run on an earlier day is not part of the present suspended assembly."
+    ],
+    "answer": 2812.52,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "T4004": {
+      "stratum": "D",
+      "answer_with_sentence": 2812.52,
+      "regime": null
+    },
+    "TD748": {
+      "stratum": "R",
+      "answer_with_sentence": 3796.9,
+      "regime": null
+    },
+    "T1630": {
+      "stratum": "D",
+      "answer_with_sentence": 2812.52,
+      "regime": null
+    },
+    "T2EF6": {
+      "stratum": "D",
+      "answer_with_sentence": 2812.52,
+      "regime": null
+    },
+    "TE3C3": {
+      "stratum": "R",
+      "answer_with_sentence": 3796.9,
+      "regime": null
+    },
+    "T83F1": {
+      "stratum": "D",
+      "answer_with_sentence": 2812.52,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T4004 and T2EF6 specify only 'a modest amount of thickness', whereas their numerical counterparts T83F1 and T1630 specify 7 mm, so the variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The cooling physics is well-posed; the invalid verdict concerns the required matching of sentence variants. For a current shell, both heat capacity and radiating area increase, leaving cooling time proportional to outer radius. The historical shells and whiteboard shims do not affect the present cooling calculation. The qualitative thickness statements do not themselves create contradictory physical conditions because each sentence is added independently.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "bd0d96f97372665d817d7944105272017de3bcf434280aede61f1aa90e8c3ab6",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

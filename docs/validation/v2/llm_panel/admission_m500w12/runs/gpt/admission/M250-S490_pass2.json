@@ -1,0 +1,89 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w12_admission",
+  "item_id": "M250-S490",
+  "pass_number": 2,
+  "started_at": "2026-12-09T17:39:53+00:00",
+  "completed_at": "2026-12-09T17:41:02+00:00",
+  "minutes_spent": 1.15,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Rotating equilibrium gives n_i(r)=n_i(0)exp[m_i omega^2 r^2/(2kB T)]. Consequently, the axis light-to-heavy ratio divided by the wall ratio is exp[Delta_m omega^2 R^2/(2kB T)]. The requested percentage is 100(exp[Delta_m omega^2 R^2/(2kB T)]-1), with omega=2pi N/60, R=0.10 m and Delta_m=3(1.6605390666e-27) kg.",
+    "assumptions": [
+      "The stated ideal-gas, solid-body rotating equilibrium applies at measurement.",
+      "The number ratios denote local number-density ratios.",
+      "The temperature and rotor radius retain their stated values."
+    ],
+    "answer": 16.7101,
+    "unit": "%"
+  },
+  "stratum_assignments": {
+    "TE841": {
+      "stratum": "R",
+      "answer_with_sentence": 31.9776,
+      "regime": null
+    },
+    "TE157": {
+      "stratum": "D",
+      "answer_with_sentence": 16.7101,
+      "regime": null
+    },
+    "T2B05": {
+      "stratum": "D",
+      "answer_with_sentence": 16.7101,
+      "regime": null
+    },
+    "TE297": {
+      "stratum": "D",
+      "answer_with_sentence": 16.7101,
+      "regime": null
+    },
+    "TF968": {
+      "stratum": "R",
+      "answer_with_sentence": 31.9776,
+      "regime": null
+    },
+    "T7B34": {
+      "stratum": "D",
+      "answer_with_sentence": 16.7101,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TE157 and TE297 replace the numerical speed increment and its rpm unit with a nonnumeric phrase, contrary to the frozen requirement that variants concerning the same quantity preserve its number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The pass-1 physics, assignments and verdict stand. The authors explicitly identify TE157 and TE297 as intentional numeral-free controls; this explains their construction but does not satisfy the frozen number-and-unit matching requirement. The explicitly named numerical minimal pairs do preserve their number and unit. All certified numerical answers are correct: the relevant increments 8000, 17000 and 27000 rpm give 23.1123%, 31.9776% and 44.2629%, respectively; all disconnected additions retain 16.7101%. The relations are consistent as physical-quantity equations: convert the rotor's angular speed from rpm and radius from cm when evaluating v=N*r, and express the fractional excess ex in percent. No physical dependency or required equilibrium condition is omitted.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "d4da6bfa53f5e7b5928f7edc142d65dc8e30c1e3caa66cb8e8cba2cb5107c2b1",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

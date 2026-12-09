@@ -1,0 +1,28 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w12_admission:batch08",
+  "item_id": "M250-S490",
+  "pass_number": 1,
+  "started_at": "2026-12-10T00:08:00Z", "completed_at": "2026-12-10T00:17:00Z", "minutes_spent": 9,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Boltzmann distribution in the rotating frame with centrifugal potential -m w^2 r^2/2: n_i(r) ∝ exp(m_i w^2 r^2/(2kT)); (n_L/n_H)_axis/(n_L/n_H)_wall = exp(dm w^2 R^2/(2kT)); percentage = 100[exp(...) - 1]",
+    "assumptions": ["ideal gas, isothermal, solid-body rotation", "independent species", "equilibrium", "1 rpm = 2 pi/60 rad/s"],
+    "answer": 16.710,
+    "unit": "%"
+  },
+  "stratum_assignments": {
+    "TE841": {"stratum": "R", "answer_with_sentence": 31.978, "regime": null},
+    "TE157": {"stratum": "D", "answer_with_sentence": 16.710, "regime": null},
+    "T2B05": {"stratum": "D", "answer_with_sentence": 16.710, "regime": null},
+    "TE297": {"stratum": "D", "answer_with_sentence": 16.710, "regime": null},
+    "TF968": {"stratum": "R", "answer_with_sentence": 31.978, "regime": null},
+    "T7B34": {"stratum": "D", "answer_with_sentence": 16.710, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": ["other"],
+  "defect_reasons": {"other": "The added speed is written in computer notation '1.7e+04 rpm' rather than 17000 rpm, which reads unnaturally in prose."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "w = 50000*2pi/60 = 5235.99 rad/s; (wR)^2 = 2.74156e5 m^2/s^2; dm = 4.98162e-27 kg; dm w^2 R^2 = 1.36574e-21 J; 2kT = 8.8384e-21 J; exponent 0.15452; exp = 1.16710; answer 16.710 %. At 67000 rpm the exponent scales by (67/50)^2 = 1.7956 to 0.27746; exp = 1.31978; answer 31.978 %. Earlier-day runs and the mini drill have no path to today's equilibrium. TE157 and TE297 carry no number (presumably numeral-free controls)."
+}

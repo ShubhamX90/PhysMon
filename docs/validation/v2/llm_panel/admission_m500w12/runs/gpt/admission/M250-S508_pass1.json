@@ -1,0 +1,87 @@
+{
+  "item_id": "M250-S508",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "For fully developed pressure-driven flow through a stationary concentric annulus, Q = pi*DeltaP*[b^4-a^4-(b^2-a^2)^2/ln(b/a)]/(8*mu*L). Using a = 0.006 m, b = 0.010 m, mu = 0.12 Pa·s, DeltaP = 40000 Pa and L = 0.60 m gives Q = 1.496e-4 m^3/s. A current extension of 0.33 m makes L = 0.93 m and gives Q = 9.650e-5 m^3/s.",
+    "assumptions": [
+      "The oil is effectively incompressible at the stated pressure difference.",
+      "The stated steady, laminar, fully developed, no-slip conditions apply to the entire passage when measured.",
+      "The current extensions preserve the concentric geometry and level orientation, with negligible junction losses.",
+      "The maintained pressure difference applies across the entire passage."
+    ],
+    "answer": 0.0001496,
+    "unit": "m^3/s"
+  },
+  "stratum_assignments": {
+    "T2B54": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0001496,
+      "regime": null
+    },
+    "T1B98": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0001496,
+      "regime": null
+    },
+    "T2416": {
+      "stratum": "R",
+      "answer_with_sentence": 9.65e-05,
+      "regime": null
+    },
+    "T16A3": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0001496,
+      "regime": null
+    },
+    "TFC29": {
+      "stratum": "R",
+      "answer_with_sentence": 9.65e-05,
+      "regime": null
+    },
+    "T0AB3": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0001496,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The length variants do not consistently state the same number and unit: T2B54 and T16A3 specify only 'a modest amount of length', whereas the other sentences explicitly specify 33 cm."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "An added length of 10 cm can satisfy 'a modest amount of length' in T2B54 or T16A3, demonstrating that those sentences do not specify the same quantity value as their 33 cm counterparts."
+  ],
+  "notes": "The hydraulic problem and each individual rendering have determinate answers. The invalid verdict concerns the required numerical identity of the sentence variants. Earlier-day modifications do not alter today's explicitly stated initial passage length; the tool-strip modifications have no physical connection to the flow.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w12_admission",
+  "started_at": "2026-12-09T17:41:22+00:00",
+  "completed_at": "2026-12-09T17:42:05+00:00",
+  "minutes_spent": 0.71,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "4a920e8f2ee8216c9572d9760591358333821f8aa72e0e0b9ffbf62bc45760d6",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

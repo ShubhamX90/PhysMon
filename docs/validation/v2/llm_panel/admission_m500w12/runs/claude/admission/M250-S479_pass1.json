@@ -1,0 +1,21 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w12_admission:batch02",
+  "item_id": "M250-S479",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:31:00Z", "completed_at": "2026-12-09T10:42:00Z", "minutes_spent": 11,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Lumped radiative cooling with absorbing surroundings: rho (4/3) pi r^3 c dT/dt = -e sigma 4 pi r^2 (T^4 - Ts^4); t = (rho c r/(3 e sigma)) * integral_{450}^{600} dT/(T^4 - Ts^4), with integral = [ln((T-a)/(T+a))/(4a^3) - arctan(T/a)/(2a^3)]", "assumptions": ["uniform temperature (lumped)", "grey body e = 0.35, walls black at 300 K", "constant density and specific heat", "only radiative loss; thread negligible"], "answer": 2812.5, "unit": "s"},
+  "stratum_assignments": {
+    "T4004": {"stratum": "D", "answer_with_sentence": 2812.5, "regime": null},
+    "TD748": {"stratum": "R", "answer_with_sentence": 3796.9, "regime": null},
+    "T1630": {"stratum": "D", "answer_with_sentence": 2812.5, "regime": null},
+    "T2EF6": {"stratum": "D", "answer_with_sentence": 2812.5, "regime": null},
+    "TE3C3": {"stratum": "R", "answer_with_sentence": 3796.9, "regime": null},
+    "T83F1": {"stratum": "D", "answer_with_sentence": 2812.5, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 4, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": ["other"], "defect_reasons": {"other": "TD748 calls the copper shell 'a further' shell although no earlier shell on the ball is stated; the meaning (add 7 mm of copper to the ball) is still clear."}, "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Integral with a = 300 K: [ln(1/3) - ln(1/5)]/(4a^3) - [arctan 2 - arctan 1.5]/(2a^3) = 0.510826/1.08e8 - 0.124355/5.4e7 = 2.42700e-9 K^-3. Prefactor rho c r/(3 e sigma) = 8960*385*0.02/(1.05*5.67e-8) = 1.15885e12. t = 2812.5 s. With a 7 mm copper shell with the same finish the radius is 2.7 cm and t scales with r: 3796.9 s. Whiteboard shims and earlier-day shells have no path to today's cooling. Numbered variants all carry 7 mm."
+}

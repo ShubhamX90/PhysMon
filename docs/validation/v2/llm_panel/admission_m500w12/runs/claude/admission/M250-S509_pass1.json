@@ -1,0 +1,29 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w12_admission:batch09",
+  "item_id": "M250-S509",
+  "pass_number": 1,
+  "started_at": "2026-12-10T00:00:00Z", "completed_at": "2026-12-10T00:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Stokes terminal speed with buoyancy, v = 2 r^2 g (rho_s - rho_f) / (9 mu), in each layer; t = h_upper/v_upper + h_lower/v_lower",
+    "assumptions": ["terminal speed reached instantly in each layer", "Stokes drag (Re << 1; checked: Re ~ 0.035 upper, ~ 0.004 lower)", "no wall effects (wide cylinder, far from wall)", "interface transient neglected", "oils at rest, constant properties"],
+    "answer": 90.22,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "TCA84": {"stratum": "D", "answer_with_sentence": 90.22, "regime": null},
+    "T763E": {"stratum": "D", "answer_with_sentence": 90.22, "regime": null},
+    "TB28E": {"stratum": "D", "answer_with_sentence": 90.22, "regime": null},
+    "TEE27": {"stratum": "R", "answer_with_sentence": 104.18, "regime": null},
+    "T4D72": {"stratum": "R", "answer_with_sentence": 104.18, "regime": null},
+    "T2AF7": {"stratum": "D", "answer_with_sentence": 90.22, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "v_upper = 2(0.6e-3)^2(9.81)(6940)/(9*0.4) = 0.0136163 m/s, t1 = 0.30/v = 22.032 s; v_lower = 2(0.6e-3)^2(9.81)(6540)/(9*1.4) = 0.0036661 m/s, t2 = 0.25/v = 68.192 s; total 90.22 s. With 19 cm more upper oil before release (TEE27, T4D72): t1 = 0.49/0.0136163 = 35.986 s, total 104.18 s. TCA84/T763E describe a top-up on an earlier day; today's session begins at 30 cm and the question counts the depth at release, so no path to the answer (D). TB28E/T2AF7 concern packing chips in the crate (D). Variant pairs: TCA84 ('a modest amount') vs T763E ('19 cm') and T2AF7 ('a modest amount') vs TB28E ('19 cm') do not state the same number; if they are claimed as minimal pairs this is a rendering difference in the stated quantity (possibly an intentional non-numeric variant). TEE27 vs T4D72 differ only in wording (poured on top vs cylinder topped up), same 19 cm; TEE27's 'on top' implicitly means on top of the upper oil in the cylinder. Base problem's crate/chips sentence is a harmless distractor."
+}

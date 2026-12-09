@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w12_admission:batch10",
+  "item_id": "M250-S471",
+  "pass_number": 1,
+  "started_at": "2026-12-10T00:00:00Z", "completed_at": "2026-12-10T00:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Calorimetric energy balance: m_s L + m_s c (T_s - T) = (m_w c + C)(T - T_0); target dT = T - T_0",
+    "assumptions": ["no heat loss", "steam condenses fully and condensate cools to the final temperature", "c constant at 4186 J/(kg K)", "L = 2256 kJ/kg at 373 K", "vessel, stirrer, thermometer start at 288 K with the water", "uniform final temperature"],
+    "answer": 26.52,
+    "unit": "K"
+  },
+  "stratum_assignments": {
+    "T7675": {"stratum": "D", "answer_with_sentence": 26.52, "regime": null},
+    "T072C": {"stratum": "D", "answer_with_sentence": 26.52, "regime": null},
+    "TE347": {"stratum": "D", "answer_with_sentence": 26.52, "regime": null},
+    "T149F": {"stratum": "R", "answer_with_sentence": 19.09, "regime": null},
+    "T976B": {"stratum": "R", "answer_with_sentence": 19.09, "regime": null},
+    "T9BBB": {"stratum": "D", "answer_with_sentence": 26.52, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Base: m_s L = 27072 J, m_s c = 50.232 J/K, m_w c + C = 1131.5 J/K; T = (27072 + 50.232*373 + 1131.5*288)/(1131.5+50.232) = 314.522 K, dT = 26.52 K. With 110 g more water at 288 K added in today's session before the steam (m_w = 360 g): m_w c + C = 1591.96 J/K, T = 504293.0/1642.192 = 307.085 K, dT = 19.09 K. Earlier-day top-ups (T7675, TE347) do not change today's 250 g starting state, and slotted masses on the spring-stand hanger (T072C, T9BBB) have no thermal path to the calorimeter. The 110 g sentences all state the same number and unit; T7675 and T9BBB state only 'a modest amount' with no number, which is consistent with each other as vague variants but would not by themselves permit a numerical R answer (both are D, so no answer is needed). The spring-stand clause in the base is a scene-setting distractor and is not contradicted by adding 110 g (it would at most bring the spring nearer its line)."
+}

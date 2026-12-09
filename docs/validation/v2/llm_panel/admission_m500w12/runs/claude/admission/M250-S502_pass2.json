@@ -1,0 +1,27 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w12_admission:batch04",
+  "item_id": "M250-S502",
+  "pass_number": 2,
+  "started_at": "2026-12-09T10:08:30Z", "completed_at": "2026-12-09T10:15:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Quadratic drag F = (1/2) C_d rho (pi r^2) v^2", "assumptions": ["C_d = 0.47 as stated", "steady towing, fully submerged, no wall or free-surface effects", "Re in the subcritical Newton regime as stated"], "answer": 0.6811, "unit": "N"},
+  "stratum_assignments": {
+    "T084E": {"stratum": "D", "answer_with_sentence": 0.681058, "regime": null},
+    "T52A1": {"stratum": "K", "answer_with_sentence": 0.681058, "regime": "Re = 2rv/nu > 1e4 (and below the drag crisis, as the problem states); Re = 4.3e4 to 7.5e4 for the listed values"},
+    "T2BD2": {"stratum": "D", "answer_with_sentence": 0.681058, "regime": null},
+    "T0E89": {"stratum": "D", "answer_with_sentence": 0.681058, "regime": null},
+    "T0DE4": {"stratum": "D", "answer_with_sentence": 0.681058, "regime": null},
+    "T612D": {"stratum": "R", "answer_with_sentence": 1.36685, "regime": null},
+    "T6338": {"stratum": "K", "answer_with_sentence": 0.681058, "regime": "Same as T52A1"},
+    "T3302": {"stratum": "R", "answer_with_sentence": 1.36685, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": ["other"],
+  "defect_reasons": {"other": "The K regime predicate states only the lower bound Re > 1e4; the upper bound (below the drag crisis, ~2e5) is carried by the problem text rather than the predicate, and the out-of-regime reference (Stokes drag) applies only at Re << 1, not just below 1e4."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Checked: base 0.681058 N; r+q answers at 1.5/2.5/3.5 cm = 1.06415/1.36685/1.70737 N match my arithmetic. All listed viscosities and radii (up to 9.5 cm) give Re between 4.3e4 and 1.2e5, inside the constant-C_d regime. Minimal pairs T0DE4/T612D (earlier-day vs this-session, same 2.5 cm) and T2BD2/T3302 (padding in case vs foam on buoy, same 2.5 cm) differ only in attachment. Numeral-free twins as designed. Agrees with pass 1."
+}

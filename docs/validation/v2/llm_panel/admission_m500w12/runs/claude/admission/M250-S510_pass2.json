@@ -1,0 +1,23 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w12_admission:batch05",
+  "item_id": "M250-S510",
+  "pass_number": 2,
+  "started_at": "2026-12-09T10:53:00Z", "completed_at": "2026-12-09T10:59:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {"law": "mass flow per width = rho^2 g sin(theta) h^3/(3 mu) (Nusselt film)", "assumptions": ["steady laminar fully developed film, no slip, shear-free surface, edges neglected (stated)"], "answer": 88.4707, "unit": "g/(s m)"},
+  "stratum_assignments": {
+    "TDA2C": {"stratum": "R", "answer_with_sentence": 409.586, "regime": null},
+    "TC420": {"stratum": "D", "answer_with_sentence": 88.4707, "regime": null},
+    "TB780": {"stratum": "D", "answer_with_sentence": 88.4707, "regime": null},
+    "T4B04": {"stratum": "R", "answer_with_sentence": 409.586, "regime": null},
+    "T8198": {"stratum": "D", "answer_with_sentence": 88.4707, "regime": null},
+    "T262B": {"stratum": "D", "answer_with_sentence": 88.4707, "regime": null}
+  },
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Relations (surface speed rho g sin(theta) h^2/(2 mu), mean speed 2/3 of it, mass flow rho*ub*h) reproduce rho^2 g sin(theta) h^3/(3 mu). Target unit g/(s m): base 88.4707 g/(s m) = 0.08847 kg/(s m), matching my pass 1. Recomputed: h = 8 mm -> 209.708; 10 mm -> 409.586; 11.5 mm -> 622.93 g/(s m). All match. Film Reynolds number rho q/mu is at most about 0.69 (11.5 mm), so the stated laminar flat-surface regime holds at every listed value. Minimal pairs T8198/T4B04 and TC420/TDA2C share 4 mm and differ only in attachment or time; TB780 and T262B are declared numeral-free controls. The problem does not fix the unit of the answer, which is acceptable. Agrees with pass 1."
+}

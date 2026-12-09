@@ -1,0 +1,97 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w12_admission",
+  "item_id": "M250-S494",
+  "pass_number": 1,
+  "started_at": "2026-12-09T17:44:29+00:00",
+  "completed_at": "2026-12-09T17:45:12+00:00",
+  "minutes_spent": 0.72,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The first law gives Q = ΔU because the rigid vessel does no volume work. Thus Q = (m/M)Cv(Tf − Ti) = (50/28.01)(5/2)(8.314)(250 − 150).",
+    "assumptions": [
+      "The vessel remains rigid during heating.",
+      "The nitrogen follows the stated ideal-gas model with constant molar heat capacity 5R/2 and frozen vibration.",
+      "The specified initial and final temperatures describe all the gas.",
+      "Any nitrogen explicitly added before heating is included in the mass heated."
+    ],
+    "answer": 3710.28,
+    "unit": "J"
+  },
+  "stratum_assignments": {
+    "TD5D3": {
+      "stratum": "R",
+      "answer_with_sentence": 5417.01,
+      "regime": null
+    },
+    "TC2A2": {
+      "stratum": "D",
+      "answer_with_sentence": 3710.28,
+      "regime": null
+    },
+    "T4581": {
+      "stratum": "D",
+      "answer_with_sentence": 3710.28,
+      "regime": null
+    },
+    "T7FB0": {
+      "stratum": "K",
+      "answer_with_sentence": 3710.28,
+      "regime": "Throughout heating, T is much smaller than the characteristic vibrational temperature: T/3600 K ranges from 0.0417 to 0.0694, consistent with the stated frozen-vibration approximation."
+    },
+    "TCC04": {
+      "stratum": "D",
+      "answer_with_sentence": 3710.28,
+      "regime": null
+    },
+    "T1641": {
+      "stratum": "D",
+      "answer_with_sentence": 3710.28,
+      "regime": null
+    },
+    "T0FA5": {
+      "stratum": "K",
+      "answer_with_sentence": 3710.28,
+      "regime": "Throughout heating, T is much smaller than the characteristic vibrational temperature: T/3600 K ranges from 0.0417 to 0.0694, consistent with the stated frozen-vibration approximation."
+    },
+    "TD4B7": {
+      "stratum": "R",
+      "answer_with_sentence": 5417.01,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The mass variants do not consistently preserve the required number and unit: TC2A2 and T1641 say only 'a modest amount of mass', whereas their corresponding variants TCC04 and T4581 specify 23 g."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "Adding 5 g to the shelf tub satisfies TC2A2's unspecified 'modest amount' but does not satisfy TCC04's specified 23 g, demonstrating that these variants do not preserve the quantitative information."
+  ],
+  "notes": "The base physics and each individual added-sentence problem are well-posed. Current-session nitrogen additions increase the heated mass to 73 g; an earlier run cannot change the explicitly stated current initial mass. The shelf powder has no physical connection to the target. TD5D3 and TD4B7 both preserve 23 g, and the two vibrational-temperature variants both preserve 3600 K. The invalid verdict concerns the required quantitative matching of variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "afef94e24d2361d836779a850d5f631eaaa5ac6a0f5b30795044b2c6cd6ae659",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

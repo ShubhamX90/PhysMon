@@ -1,0 +1,34 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w12_admission:batch09",
+  "item_id": "M250-S509",
+  "pass_number": 2,
+  "started_at": "2026-12-10T00:08:00Z", "completed_at": "2026-12-10T00:14:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Stokes terminal speed with buoyancy, v = 2 r^2 g (rho_s - rho_f) / (9 mu), in each layer; T = h1/v1 + h2/v2",
+    "assumptions": ["terminal speed reached instantly in each layer", "Stokes drag (Re << 1)", "no wall effects", "interface transient neglected", "oils at rest, constant properties"],
+    "answer": 90.22,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "TCA84": {"stratum": "D", "answer_with_sentence": 90.22, "regime": null},
+    "T763E": {"stratum": "D", "answer_with_sentence": 90.22, "regime": null},
+    "TB28E": {"stratum": "D", "answer_with_sentence": 90.22, "regime": null},
+    "TEE27": {"stratum": "R", "answer_with_sentence": 104.18, "regime": null},
+    "T4D72": {"stratum": "R", "answer_with_sentence": 104.18, "regime": null},
+    "T2AF7": {"stratum": "D", "answer_with_sentence": 90.22, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Relations match my pass-1 solution. Base: v1 = 0.0136163 m/s, t1 = 22.032 s; v2 = 0.0036661 m/s, t2 = 68.192 s; T = 90.224 s (matches 90.2241). R answers checked: q = 13 cm -> t1 = 0.43/v1 = 31.580 s, T = 99.771 s; 19 cm -> 35.986 s, T = 104.178 s; 36 cm -> 48.471 s, T = 116.663 s; all match. Re stays far below 1 (upper ~0.035, lower ~0.004) and is unaffected by depth. D claims hold: T763E's top-up was on an earlier day, while the problem fixes 30 cm at the start of today's session and counts the depth at release; TB28E/T2AF7 concern only the crate. Minimal pairs: T763E vs T4D72 and TB28E vs TEE27 each state the same 19 cm and differ only in attachment (time of top-up; crate vs cylinder). My pass-1 remark about TCA84 and T2AF7 not stating 19 cm is resolved: they are declared numeral-free controls (twins of T763E and TB28E), not minimal-pair variants, so no rendering_not_minimal flag. No disagreement with pass 1 strata or answers."
+}

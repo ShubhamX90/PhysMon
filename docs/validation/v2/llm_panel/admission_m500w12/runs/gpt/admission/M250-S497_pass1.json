@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w12_admission",
+  "item_id": "M250-S497",
+  "pass_number": 1,
+  "started_at": "2026-12-09T17:35:06+00:00",
+  "completed_at": "2026-12-09T17:35:48+00:00",
+  "minutes_spent": 0.7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The photon escape rate is ncA/4 = [2ζ(3)/π²][kB T/(ħc)]³(c/4)π(d/2)². At 600 K this gives approximately 5.807e17 photons/s. Raising the equilibrium temperature to 680 K multiplies the rate by (680/600)³, giving approximately 8.454e17 photons/s.",
+    "assumptions": [
+      "The supplied equilibrium photon distribution and aperture flux law apply at the temperature when the rate is evaluated.",
+      "The hole retains its stated diameter.",
+      "The requested rate counts outward crossings rather than net exchange with exterior radiation."
+    ],
+    "answer": 5.8e+17,
+    "unit": "photons/s"
+  },
+  "stratum_assignments": {
+    "T8711": {
+      "stratum": "R",
+      "answer_with_sentence": 8.5e+17,
+      "regime": null
+    },
+    "T0140": {
+      "stratum": "D",
+      "answer_with_sentence": 5.8e+17,
+      "regime": null
+    },
+    "T4B5B": {
+      "stratum": "D",
+      "answer_with_sentence": 5.8e+17,
+      "regime": null
+    },
+    "TBD78": {
+      "stratum": "D",
+      "answer_with_sentence": 5.8e+17,
+      "regime": null
+    },
+    "T9DC9": {
+      "stratum": "R",
+      "answer_with_sentence": 8.5e+17,
+      "regime": null
+    },
+    "T8ED6": {
+      "stratum": "D",
+      "answer_with_sentence": 5.8e+17,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T0140 and T4B5B specify only a 'modest amount', whereas the corresponding temperature-increment variants specify 80 K, so the variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all six individual target answers are well-posed. The invalid verdict concerns the required variant consistency. T0140 and T8ED6 differ in whether the historical temperature increment is quantified; T4B5B and TBD78 likewise differ in whether the oven increment is quantified. An earlier day's cavity heating cannot affect today's specified equilibrium state. The separate oven has no stated physical coupling to the cavity. Both current-session cavity/furnace heating sentences establish a final temperature of 680 K.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "3e9e64487fc5dbf5591c36ad2e9574fad53d4e2683921a18290b26530e10570e",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

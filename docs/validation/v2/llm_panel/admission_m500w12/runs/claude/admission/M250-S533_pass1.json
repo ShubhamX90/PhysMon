@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w12_admission:batch08",
+  "item_id": "M250-S533",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:00:00Z", "completed_at": "2026-12-09T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Normal-incidence mass law for a limp panel: tau = 1/(1+x^2), x = pi f rho_b t/(rho_a c) (= omega m_s / 2 rho_a c); L_t = L_i - 10 log10(1+x^2)",
+    "assumptions": ["limp, large panel moving as one sheet", "no flanking or leakage", "air velocity continuous across panel", "normal plane-wave incidence", "same air on both sides"],
+    "answer": 51.44,
+    "unit": "dB"
+  },
+  "stratum_assignments": {
+    "TC510": {"stratum": "D", "answer_with_sentence": 51.44, "regime": null},
+    "TA2F8": {"stratum": "D", "answer_with_sentence": 51.44, "regime": null},
+    "TDD95": {"stratum": "R", "answer_with_sentence": 46.58, "regime": null},
+    "T3079": {"stratum": "D", "answer_with_sentence": 51.44, "regime": null},
+    "TE4E6": {"stratum": "D", "answer_with_sentence": 51.44, "regime": null},
+    "T0E67": {"stratum": "R", "answer_with_sentence": 46.58, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Base: x = pi*500*700*0.02/(1.2*343) = 53.43, x^2+1 = 2855.6, TL = 34.56 dB, L_t = 86 - 34.56 = 51.44 dB. With 1.5 cm added (3.5 cm): x = 93.50, 1+x^2 = 8743, TL = 39.42 dB, L_t = 46.58 dB. TA2F8 and T3079 concern an earlier day's configuration; the question fixes the board as it stands when the sound meets it, so no path (temporally disconnected). The spectrometer block (TC510, TE4E6) has no physical path to the transmission. TC510 and T3079 give 'a modest amount' rather than 1.5 cm; if they are meant as variants of the 1.5 cm sentences they would not state the same number, which would be a rendering issue - to be checked against the authors' pairing in pass 2. The phrase 'to add ... of thickness' attached to a block under a stand is slightly awkward."
+}

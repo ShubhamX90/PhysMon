@@ -1,0 +1,93 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w12_admission",
+  "item_id": "M250-S492",
+  "pass_number": 1,
+  "started_at": "2026-12-09T17:47:11+00:00",
+  "completed_at": "2026-12-09T17:48:10+00:00",
+  "minutes_spent": 0.97,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "U = uV = (4σT^4/c)AL. Here A = 0.004 m², L = 0.30 m, V = 0.0012 m³, and u = 0.0038298032 J/m³.",
+    "assumptions": [
+      "The stated uniform thermal equilibrium applies when the energy is evaluated.",
+      "Lengthening the tube preserves its stated cross-sectional area."
+    ],
+    "answer": 4.59576384e-06,
+    "unit": "J"
+  },
+  "stratum_assignments": {
+    "T1C13": {
+      "stratum": "C",
+      "answer_with_sentence": 4.59576384e-06,
+      "regime": null
+    },
+    "T0839": {
+      "stratum": "D",
+      "answer_with_sentence": 4.59576384e-06,
+      "regime": null
+    },
+    "T1B67": {
+      "stratum": "D",
+      "answer_with_sentence": 4.59576384e-06,
+      "regime": null
+    },
+    "TE742": {
+      "stratum": "D",
+      "answer_with_sentence": 4.59576384e-06,
+      "regime": null
+    },
+    "TA975": {
+      "stratum": "D",
+      "answer_with_sentence": 4.59576384e-06,
+      "regime": null
+    },
+    "T3EB4": {
+      "stratum": "C",
+      "answer_with_sentence": 4.59576384e-06,
+      "regime": null
+    },
+    "T62B5": {
+      "stratum": "R",
+      "answer_with_sentence": 7.96599066e-06,
+      "regime": null
+    },
+    "TCECD": {
+      "stratum": "R",
+      "answer_with_sentence": 7.96599066e-06,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TE742 and TA975 replace the explicit 22 cm in the corresponding numerical renderings with 'a modest amount', so those comparisons do not preserve the number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "medium"
+  },
+  "counterexamples": [],
+  "notes": "All rendered physics questions have unique answers. The rendering flag records a departure from the requested numerical matching; no explicit minimal_pair_with claims are supplied in this pass. TE742 and TA975 themselves match in using an unspecified modest amount, and their answers remain determinate because these quantities are disconnected. Emissivity cancels between emission and absorption in equilibrium: εσT⁴ = εcu/4 for ε = 0.62. The earlier day's extension does not determine today's volume, which is explicitly reset by the stated starting length. Drawing the keyboard tray out by 22 cm does not necessarily contradict its insufficient reach for typing.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "2e4453376432d170f3161d2ce449f50fddbedf9e7e9f9a114acc404fa89d3446",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

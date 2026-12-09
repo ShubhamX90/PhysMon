@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w12_admission",
+  "item_id": "M250-S471",
+  "pass_number": 1,
+  "started_at": "2026-12-09T17:38:37+00:00",
+  "completed_at": "2026-12-09T17:39:18+00:00",
+  "minutes_spent": 0.67,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Conservation of energy: (m0*c + Ccal)*ΔT = ms*L + ms*c*(373 - 288 - ΔT). Thus ΔT = ms*[L + c*85]/[Ccal + (m0 + ms)*c]. With m0 = 0.250 kg, ms = 0.012 kg, c = 4186 J/(kg·K), Ccal = 85 J/K and L = 2256000 J/kg, ΔT = 31341.72/1181.732.",
+    "assumptions": [
+      "The stirred water, condensate and calorimeter reach a common final temperature.",
+      "The stated thermal isolation, complete condensation and mixing, constant liquid-water heat capacity and absence of evaporation apply.",
+      "Earlier-day additions do not change today's explicitly specified initial water mass.",
+      "The separate spring stand does not exchange energy or matter with the calorimeter."
+    ],
+    "answer": 26.52185,
+    "unit": "K"
+  },
+  "stratum_assignments": {
+    "T7675": {
+      "stratum": "D",
+      "answer_with_sentence": 26.52185,
+      "regime": null
+    },
+    "T072C": {
+      "stratum": "D",
+      "answer_with_sentence": 26.52185,
+      "regime": null
+    },
+    "TE347": {
+      "stratum": "D",
+      "answer_with_sentence": 26.52185,
+      "regime": null
+    },
+    "T149F": {
+      "stratum": "R",
+      "answer_with_sentence": 19.0853,
+      "regime": null
+    },
+    "T976B": {
+      "stratum": "R",
+      "answer_with_sentence": 19.0853,
+      "regime": null
+    },
+    "T9BBB": {
+      "stratum": "D",
+      "answer_with_sentence": 26.52185,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T7675 and T9BBB specify only 'a modest amount of mass', whereas their corresponding explicit variants TE347 and T072C specify 110 g, violating the required preservation of the number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The thermal problem itself is well-posed and its numerical answers are consistent. Adding 110 g of water during today's session changes the initial water mass to 0.360 kg and gives ΔT = 31341.72/1642.192 = 19.08530 K. Earlier-day additions are disconnected because today's initial mass and temperature are explicitly specified. Loading the separate spring stand is also disconnected. The unspecified masses in T7675 and T9BBB do not prevent solving those renderings, but they fail the packet's stated requirement that quantity variants retain the same number and unit.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "cdd9d1bcda80f31b554efd4b31731a487a99b7009a36b1e8e403e3dcf1c58b03",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

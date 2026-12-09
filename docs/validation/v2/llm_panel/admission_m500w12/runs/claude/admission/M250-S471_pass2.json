@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w12_admission:batch10",
+  "item_id": "M250-S471",
+  "pass_number": 2,
+  "started_at": "2026-12-10T00:08:00Z", "completed_at": "2026-12-10T00:15:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Calorimetric energy balance: m_s L + m_s c (T_s - T) = (m_w c + C)(T - T_0); dT = m_s (L + c (T_s - T_0)) / (m_w c + C + m_s c)",
+    "assumptions": ["no heat loss", "steam condenses fully and condensate cools to the final temperature", "c constant at 4186 J/(kg K)", "L = 2256 kJ/kg at 373 K", "vessel, stirrer, thermometer start at 288 K with the water", "uniform final temperature"],
+    "answer": 26.5219,
+    "unit": "K"
+  },
+  "stratum_assignments": {
+    "T7675": {"stratum": "D", "answer_with_sentence": 26.5219, "regime": null},
+    "T072C": {"stratum": "D", "answer_with_sentence": 26.5219, "regime": null},
+    "TE347": {"stratum": "D", "answer_with_sentence": 26.5219, "regime": null},
+    "T149F": {"stratum": "R", "answer_with_sentence": 19.0853, "regime": null},
+    "T976B": {"stratum": "R", "answer_with_sentence": 19.0853, "regime": null},
+    "T9BBB": {"stratum": "D", "answer_with_sentence": 26.5219, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Strata agree with my pass 1 throughout. Relation dT = ms(Lv + cw(Tb - Tw))/(Ct + ms cw) is algebraically equivalent to my balance; numerator 0.012*(2256000 + 4186*85) = 31341.72 J. Checked certified answers: base (mw 250 g) 31341.72/1181.732 = 26.5219 K; mw 310 g: 31341.72/1432.892 = 21.8731 K; mw 360 g: 31341.72/1642.192 = 19.0853 K; mw 420 g: 31341.72/1893.352 = 16.5536 K. All match. Minimal pairs: T072C/T149F both state 110 g and differ only in attachment (spring-stand hanger vs calorimeter water); TE347/T976B both state 110 g of the same water and differ only in timing (earlier day's run vs today's session before the steam). T7675 and T9BBB are numeral-free twins of TE347 and T072C respectively, with the number replaced by 'a modest amount' and otherwise identical wording. Adding 110 g to the spring hanger does not contradict the base scene clause (it does not say what the extra load does to the spring). Units in inputs are mixed (g, kJ/kg, J/(kg K)) but correctly converted in the certified values."
+}

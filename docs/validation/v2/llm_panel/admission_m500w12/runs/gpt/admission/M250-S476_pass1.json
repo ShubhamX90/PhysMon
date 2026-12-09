@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w12_admission",
+  "item_id": "M250-S476",
+  "pass_number": 1,
+  "started_at": "2026-12-09T17:31:24+00:00",
+  "completed_at": "2026-12-09T17:32:36+00:00",
+  "minutes_spent": 1.21,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Conservation of energy: (0.300×4186+150)(313−T)=m[2100(273−263)+334000+4186(T−273)]. With m=0.060 kg, T=294.08198 K, giving a temperature fall of 18.91802 K.",
+    "assumptions": [
+      "The final temperature is the common equilibrium temperature of the water, vessel and stirrer.",
+      "The stated insulation and constant thermal properties apply throughout.",
+      "For the additional-ice sentences, 'at the temperature of the first' means the first ice's initial temperature of 263 K."
+    ],
+    "answer": 18.91802,
+    "unit": "K"
+  },
+  "stratum_assignments": {
+    "T4FE4": {
+      "stratum": "D",
+      "answer_with_sentence": 18.91802,
+      "regime": null
+    },
+    "TD86D": {
+      "stratum": "D",
+      "answer_with_sentence": 18.91802,
+      "regime": null
+    },
+    "T99DB": {
+      "stratum": "D",
+      "answer_with_sentence": 18.91802,
+      "regime": null
+    },
+    "TDA83": {
+      "stratum": "R",
+      "answer_with_sentence": 27.52017,
+      "regime": null
+    },
+    "T20B5": {
+      "stratum": "R",
+      "answer_with_sentence": 27.52017,
+      "regime": null
+    },
+    "TA507": {
+      "stratum": "D",
+      "answer_with_sentence": 18.91802,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TD86D and T99DB specify only 'a modest amount of mass', whereas the other mass variants specify 35 g, violating the required matching numerical value and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The calorimetry and all individual target answers are well-posed under the usual final-equilibrium reading. Adding 35 g of ice today makes the total ice mass 0.095 kg and gives T=285.47983 K, consistent with complete melting. Filings remaining in a separate shelf pot have no thermal path to the insulated calorimeter. An earlier day's ice addition does not alter today's explicitly specified initial state. The invalid verdict concerns the required numerical matching of sentence variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "e9ba8a7c9de9bda51ce6f8aedffaabce9d500c6a634208631011af9c91130982",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

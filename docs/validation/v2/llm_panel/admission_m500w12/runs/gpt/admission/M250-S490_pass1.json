@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w12_admission",
+  "item_id": "M250-S490",
+  "pass_number": 1,
+  "started_at": "2026-12-09T17:38:57+00:00",
+  "completed_at": "2026-12-09T17:39:53+00:00",
+  "minutes_spent": 0.93,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Rotating equilibrium gives n_i(r)=n_i(0) exp[m_i omega^2 r^2/(2kT)]. Therefore the axis light-to-heavy ratio divided by the wall ratio is exp[Delta_m omega^2 R^2/(2kT)]. The requested percentage is 100(exp[Delta_m omega^2 R^2/(2kT)]-1). With Delta_m=4.9816171998e-27 kg, R=0.10 m and omega=50000(2pi/60) rad/s, the exponent is approximately 0.1545233.",
+    "assumptions": [
+      "The stated radius and uniform temperature apply at measurement.",
+      "Number ratios mean local number-density ratios.",
+      "Each molecular species follows the stated ideal-gas equilibrium distribution."
+    ],
+    "answer": 16.7101,
+    "unit": "%"
+  },
+  "stratum_assignments": {
+    "TE841": {
+      "stratum": "R",
+      "answer_with_sentence": 31.9776,
+      "regime": null
+    },
+    "TE157": {
+      "stratum": "D",
+      "answer_with_sentence": 16.7101,
+      "regime": null
+    },
+    "T2B05": {
+      "stratum": "D",
+      "answer_with_sentence": 16.7101,
+      "regime": null
+    },
+    "TE297": {
+      "stratum": "D",
+      "answer_with_sentence": 16.7101,
+      "regime": null
+    },
+    "TF968": {
+      "stratum": "R",
+      "answer_with_sentence": 31.9776,
+      "regime": null
+    },
+    "T7B34": {
+      "stratum": "D",
+      "answer_with_sentence": 16.7101,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TE157 and TE297 replace the specified 1.7e+04 rpm with an unspecified 'modest amount of speed', violating the requirement that variants preserve the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The physics and numerical answers are well posed. TE841 and TF968 establish a measurement speed of 67000 rpm; the centrifugal exponent uses the square of that entire speed. The mini drill has no stated coupling to the centrifuge. Earlier-day rotor changes do not affect today's specified equilibrium at 50000 rpm. The invalid verdict concerns the required numerical matching of sentence variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "52695ad95f57866943eaa8a8bd297be18632c7fe8b8fa3e37fa99a923f1a8675",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

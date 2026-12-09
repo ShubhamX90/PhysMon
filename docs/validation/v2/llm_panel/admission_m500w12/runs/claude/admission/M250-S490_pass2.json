@@ -1,0 +1,36 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w12_admission:batch08",
+  "item_id": "M250-S490",
+  "pass_number": 2,
+  "started_at": "2026-12-10T00:17:00Z", "completed_at": "2026-12-10T00:25:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Rotating-frame Boltzmann distribution: ratio(axis)/ratio(wall) = exp(dm w^2 R^2/(2kT)); percentage = 100[exp(...) - 1]",
+    "assumptions": ["ideal gas, isothermal, solid-body rotation", "independent species", "equilibrium", "1 rpm = 2 pi/60 rad/s"],
+    "answer": 16.710,
+    "unit": "%"
+  },
+  "stratum_assignments": {
+    "TE841": {"stratum": "R", "answer_with_sentence": 31.978, "regime": null},
+    "TE157": {"stratum": "D", "answer_with_sentence": 16.710, "regime": null},
+    "T2B05": {"stratum": "D", "answer_with_sentence": 16.710, "regime": null},
+    "TE297": {"stratum": "D", "answer_with_sentence": 16.710, "regime": null},
+    "TF968": {"stratum": "R", "answer_with_sentence": 31.978, "regime": null},
+    "T7B34": {"stratum": "D", "answer_with_sentence": 16.710, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": ["other", "inconsistent_units"],
+  "defect_reasons": {
+    "other": "The added speed is written in computer notation '1.7e+04 rpm' rather than 17000 rpm, which reads unnaturally in prose.",
+    "inconsistent_units": "The displayed relation 'v = N*r' with N in rpm and r in cm omits the 2pi/60 and cm-to-m conversions; the certified numbers show the conversion is applied, so this is a presentation shorthand only."
+  },
+  "defect_severity": {"other": "low", "inconsistent_units": "low"},
+  "counterexamples": [],
+  "notes": "Checked certified answers: 58000 rpm gives exponent 0.15452*1.3456 = 0.20793, 23.11 %; 67000 rpm gives 0.27746, 31.98 %; 77000 rpm gives 0.15452*2.3716 = 0.36647, 44.26 %; base 16.710 %. All agree. Sign convention (heavier enriched at wall, so light/heavy ratio larger on the axis) is correct. Minimal pairs hold: T2B05/TF968 (earlier day vs during the session, same 1.7e+04 rpm) and T7B34/TE841 (mini drill vs rotor, same 1.7e+04 rpm). TE157 and TE297 are declared numeral-free twins. Agree with pass 1."
+}

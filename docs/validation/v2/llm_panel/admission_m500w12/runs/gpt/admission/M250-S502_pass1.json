@@ -1,0 +1,93 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w12_admission",
+  "item_id": "M250-S502",
+  "pass_number": 1,
+  "started_at": "2026-12-09T17:44:07+00:00",
+  "completed_at": "2026-12-09T17:44:48+00:00",
+  "minutes_spent": 0.67,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "F_D = (1/2) C_D rho pi r^2 v^2. Substituting C_D = 0.47, rho = 1025 kg/m³, r = 0.06 m and v = 0.5 m/s gives F_D = 0.681058 N.",
+    "assumptions": [
+      "Use the explicitly prescribed quadratic drag model and constant drag coefficient.",
+      "The stated radius is the outer radius when towing begins; any sleeve added during this session increases that radius by its thickness."
+    ],
+    "answer": 0.681058,
+    "unit": "N"
+  },
+  "stratum_assignments": {
+    "T084E": {
+      "stratum": "D",
+      "answer_with_sentence": 0.681058,
+      "regime": null
+    },
+    "T52A1": {
+      "stratum": "K",
+      "answer_with_sentence": 0.681058,
+      "regime": "The prescribed constant-C_D quadratic regime: Reynolds number well above one and below the smooth-sphere drag crisis. With nu = 9e-7 m²/s, Re = v(2r)/nu is approximately 6.67e4."
+    },
+    "T2BD2": {
+      "stratum": "D",
+      "answer_with_sentence": 0.681058,
+      "regime": null
+    },
+    "T0E89": {
+      "stratum": "D",
+      "answer_with_sentence": 0.681058,
+      "regime": null
+    },
+    "T0DE4": {
+      "stratum": "D",
+      "answer_with_sentence": 0.681058,
+      "regime": null
+    },
+    "T612D": {
+      "stratum": "R",
+      "answer_with_sentence": 1.366845,
+      "regime": null
+    },
+    "T6338": {
+      "stratum": "K",
+      "answer_with_sentence": 0.681058,
+      "regime": "The prescribed constant-C_D quadratic regime: Reynolds number well above one and below the smooth-sphere drag crisis. With nu = 9e-7 m²/s, Re = v(2r)/nu is approximately 6.67e4."
+    },
+    "T3302": {
+      "stratum": "R",
+      "answer_with_sentence": 1.366845,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 1,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The thickness variants T084E and T0E89 specify only 'a modest amount', whereas the other thickness variants specify 2.5 cm, violating the requirement that variants preserve the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The drag calculations are well-posed. A current sleeve increases the outer radius to 0.085 m, yielding 1.366845 N. Earlier-day sleeves describe a previous run; today's explicitly specified starting radius fixes the present geometry. Case padding has no physical connection to the buoy's drag. The unspecified historical and case-padding thicknesses do not prevent computing their answers, but they fail the stated variant requirement.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "ced72bb1972e532479e48e6dcf9ea3618473b03cad5bdbcddfcf8dc1d63ad01e",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

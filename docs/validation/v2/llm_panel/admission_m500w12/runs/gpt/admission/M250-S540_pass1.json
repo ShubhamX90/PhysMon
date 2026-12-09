@@ -1,0 +1,86 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w12_admission",
+  "item_id": "M250-S540",
+  "pass_number": 1,
+  "started_at": "2026-12-09T17:33:19+00:00",
+  "completed_at": "2026-12-09T17:34:23+00:00",
+  "minutes_spent": 1.07,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Coherent superposition with the stated averaging rule gives I_out/I_in = [exp(-0.8 L_s) + exp(-0.8 L_l) + 2 exp(-0.4(L_s+L_l)) cos(2*pi*f*(L_l-L_s)/c)]/4. The attenuation is -10 log10(I_out/I_in). For L_s=0.80 m and L_l=1.10 m, the intensity ratio is approximately 0.21733.",
+    "assumptions": [
+      "The branch waves are coherent copies of the incident monochromatic wave.",
+      "The stated averaging rule specifies the output amplitude relative to the incident amplitude.",
+      "The stated attenuation coefficient and propagation speed apply throughout any added pipe."
+    ],
+    "answer": 6.63,
+    "unit": "dB"
+  },
+  "stratum_assignments": {
+    "T653B": {
+      "stratum": "D",
+      "answer_with_sentence": 6.63,
+      "regime": null
+    },
+    "T49A0": {
+      "stratum": "R",
+      "answer_with_sentence": 12.3,
+      "regime": null
+    },
+    "TAFC7": {
+      "stratum": "D",
+      "answer_with_sentence": 6.63,
+      "regime": null
+    },
+    "T38D3": {
+      "stratum": "R",
+      "answer_with_sentence": 12.3,
+      "regime": null
+    },
+    "T6DDE": {
+      "stratum": "D",
+      "answer_with_sentence": 6.63,
+      "regime": null
+    },
+    "TA783": {
+      "stratum": "D",
+      "answer_with_sentence": 6.63,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T653B and TAFC7 specify only 'a modest amount of length', whereas their corresponding numerical variants T6DDE and TA783 specify 14 cm, so the variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "An extension of 10 cm satisfies the unspecified 'modest amount' wording but does not satisfy the corresponding 14 cm wording."
+  ],
+  "notes": "The base physics is well-posed under the explicit propagation and averaging rules. Adding 14 cm to the current longer branch makes its length 1.24 m and gives an intensity ratio of approximately 0.058831, hence 12.30 dB attenuation. Earlier-day modifications do not change the explicitly stated present-session initial length of 110 cm. The magnifier has no physical connection to the sound transmission. The invalid verdict concerns the required numerical matching of sentence variants; the unspecified lengths do not prevent calculation of their disconnected targets.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "f8aa3c590f52a0e430707d5a0f1b820e9ed690a74da212f446676994b5654e80",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w12_admission:batch04",
+  "item_id": "M250-S502",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:00:00Z", "completed_at": "2026-12-09T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Quadratic drag F = (1/2) C_d rho (pi r^2) v^2", "assumptions": ["C_d = 0.47 as stated", "steady towing, fully submerged, no wall or free-surface effects", "Re in the subcritical Newton regime as stated"], "answer": 0.6810, "unit": "N"},
+  "stratum_assignments": {
+    "T084E": {"stratum": "D", "answer_with_sentence": 0.6810, "regime": null},
+    "T52A1": {"stratum": "K", "answer_with_sentence": 0.6810, "regime": "Viscosity matters only through Re; with nu = 0.9 mm^2/s, Re = v*2r/nu = 6.7e4 (9.4e4 at r = 8.5 cm), inside the Newton regime (~1e3 to ~2e5) where C_d is constant"},
+    "T2BD2": {"stratum": "D", "answer_with_sentence": 0.6810, "regime": null},
+    "T0E89": {"stratum": "D", "answer_with_sentence": 0.6810, "regime": null},
+    "T0DE4": {"stratum": "D", "answer_with_sentence": 0.6810, "regime": null},
+    "T612D": {"stratum": "R", "answer_with_sentence": 1.3669, "regime": null},
+    "T6338": {"stratum": "K", "answer_with_sentence": 0.6810, "regime": "Same as T52A1: Re = 6.7e4, within the constant-C_d regime"},
+    "T3302": {"stratum": "R", "answer_with_sentence": 1.3669, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Base: 0.5*0.47*1025*pi*(0.06)^2*0.25 = 0.6810 N. With 2.5 cm foam: r = 0.085 m, F = 60.219*pi*0.007225 = 1.3669 N. Earlier-day foam and meter-case padding do not reach the buoy as towed today (D). 'Modest amount' sentences have no number; variants T2BD2/T0E89 and T084E/T0DE4 differ in the number being stated vs unstated, which is presumably the intended contrast. Viscosity sentences state the same 0.9 mm^2/s. The bench case/meter sentence in the base problem is an unconnected decoy."
+}

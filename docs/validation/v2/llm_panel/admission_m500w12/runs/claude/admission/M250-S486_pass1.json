@@ -1,0 +1,23 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w12_admission:batch02",
+  "item_id": "M250-S486",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:12:00Z", "completed_at": "2026-12-09T10:22:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {"law": "p = A exp(-eps/(kB T)); ideal gas m_v = p V m_molecule/(kB T)", "assumptions": ["vapour saturated and ideal", "liquid volume negligible so vapour volume = 1 L", "liquid remains at every temperature reached", "flask at bath temperature"], "answer": 17.73, "unit": "mg"},
+  "stratum_assignments": {
+    "TA260": {"stratum": "K", "answer_with_sentence": 17.73, "regime": "matters only if the total water mass were below the saturated vapour mass (about 17.7 mg at 293 K, 31.2 mg at 304 K) so all liquid evaporated, or so large that the liquid volume is not small; 300 mg is inside the regime where some liquid remains and its volume (0.3 mL) is negligible"},
+    "T1A49": {"stratum": "D", "answer_with_sentence": 17.73, "regime": null},
+    "TD1AB": {"stratum": "K", "answer_with_sentence": 17.73, "regime": "same as TA260"},
+    "TC860": {"stratum": "R", "answer_with_sentence": 31.18, "regime": null},
+    "T346B": {"stratum": "D", "answer_with_sentence": 17.73, "regime": null},
+    "T37C0": {"stratum": "D", "answer_with_sentence": 17.73, "regime": null},
+    "T8B69": {"stratum": "R", "answer_with_sentence": 31.18, "regime": null},
+    "T2B71": {"stratum": "D", "answer_with_sentence": 17.73, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "At 293 K: eps/(kB T) = 6.72914e-20/4.04633e-21 = 16.6302; p = 40e9*exp(-16.6302) = 2396.9 Pa; molecule mass 2.99229e-26 kg; N = pV/(kT) = 5.9236e20; m = 1.7725e-5 kg = 17.73 mg. At 304 K: ratio 16.0285, p = 4375.0 Pa, N = 1.04209e21, m = 3.118e-5 kg = 31.18 mg. Total-water sentences: the problem already asserts liquid remains; 300 mg is consistent with that (exceeds 31 mg) so no contradiction; I class them K (they would matter only if all water evaporated). Incubator and earlier-day sentences are disconnected. Variant sentences carry identical numbers (300 mg; 11 K)."
+}

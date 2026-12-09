@@ -1,0 +1,34 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w12_admission:batch07",
+  "item_id": "M250-S540",
+  "pass_number": 2,
+  "started_at": "2026-12-09T11:02:30Z", "completed_at": "2026-12-09T11:10:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Herschel-Quincke two-path interference: A_out/A_in = (1/2)[e^{-(g+ik) L1} + e^{-(g+ik) L2}], k = 2 pi f/c; attenuation = -10 log10 |A_out/A_in|^2",
+    "assumptions": ["plane waves, no junction reflection", "output is the average of the two branch waves, each with full input amplitude times its own attenuation", "amplitude decay e^{-0.4 L}, no other loss", "air at rest"],
+    "answer": 6.63,
+    "unit": "dB"
+  },
+  "stratum_assignments": {
+    "T653B": {"stratum": "D", "answer_with_sentence": 6.63, "regime": null},
+    "T49A0": {"stratum": "R", "answer_with_sentence": 12.30, "regime": null},
+    "TAFC7": {"stratum": "D", "answer_with_sentence": 6.63, "regime": null},
+    "T38D3": {"stratum": "R", "answer_with_sentence": 12.30, "regime": null},
+    "T6DDE": {"stratum": "D", "answer_with_sentence": 6.63, "regime": null},
+    "TA783": {"stratum": "D", "answer_with_sentence": 6.63, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "'Each branch carries half of the wave' could be misread as halving each branch amplitude before averaging; the authors' relation confirms the intended reading (average of full-amplitude branch waves), which is also the only one consistent with no loss in the lossless in-phase limit."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Agrees with pass 1 (base 6.629 dB, with 14 cm 12.304 dB). Checked other certified answers by hand: q=7 cm -> dphi=2.0333 rad, |A|^2=0.12840, 8.914 dB; q=19 cm -> dphi=2.6928 rad, |A|^2=0.025639, 15.911 dB. All match. Authors' relation with ph = pi f dl/c and cos(2 ph) equals my 2 pi dl/lambda phase. Minimal pairs: T6DDE/T49A0 both 14 cm, differ in attachment (magnifier arm vs longer branch); TA783/T38D3 differ only in earlier-day vs this-session. Numeral-free twins match."
+}

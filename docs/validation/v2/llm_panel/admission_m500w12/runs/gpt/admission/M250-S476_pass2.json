@@ -1,0 +1,90 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w12_admission",
+  "item_id": "M250-S476",
+  "pass_number": 2,
+  "started_at": "2026-12-09T17:32:36+00:00",
+  "completed_at": "2026-12-09T17:33:25+00:00",
+  "minutes_spent": 0.8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Energy conservation gives (mw*cw+Cc)*(313-T)=m*[ci*(273-263)+Lf+cw*(T-273)]. With masses in kg and Lf=334000 J/kg, the fall is dT=m*522440/(1405.8+4186*m). For m=0.060 kg, dT=18.91802 K.",
+    "assumptions": [
+      "The temperature sought is the final common equilibrium temperature.",
+      "The stated insulation, complete melting and constant thermal properties apply.",
+      "The further ice has the first ice's specified initial temperature of 263 K.",
+      "Masses and latent heat are converted to consistent units before numerical substitution."
+    ],
+    "answer": 18.91802,
+    "unit": "K"
+  },
+  "stratum_assignments": {
+    "T4FE4": {
+      "stratum": "D",
+      "answer_with_sentence": 18.91802,
+      "regime": null
+    },
+    "TD86D": {
+      "stratum": "D",
+      "answer_with_sentence": 18.91802,
+      "regime": null
+    },
+    "T99DB": {
+      "stratum": "D",
+      "answer_with_sentence": 18.91802,
+      "regime": null
+    },
+    "TDA83": {
+      "stratum": "R",
+      "answer_with_sentence": 27.52017,
+      "regime": null
+    },
+    "T20B5": {
+      "stratum": "R",
+      "answer_with_sentence": 27.52017,
+      "regime": null
+    },
+    "TA507": {
+      "stratum": "D",
+      "answer_with_sentence": 18.91802,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TD86D and T99DB replace the other mass variants' 35 g with 'a modest amount of mass', failing the review instruction that variants of the same quantity retain the same numerical value and unit, even though the authors explicitly designate them numeral-free controls."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "All physical classifications, governing relations and certified numerical answers are correct. For an additional 20, 35 or 50 g of ice, the respective falls are 24.01084, 27.52017 and 30.79339 K. Even at 50 g additional ice, the final temperature is 282.20661 K, consistent with complete melting. The filings remain thermally disconnected, and the earlier run cannot alter today's expressly specified initial state. The two explicit minimal_pair_with links preserve 35 g as claimed. Pass 2 explains that the two number-free sentences are intentional controls, but this does not satisfy the review's broader requirement that variants of the same quantity preserve their number and unit; the pass-1 defect therefore remains. No additional physical defect was found.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "78fd015fc7cb143577abf37c8ab09901b3d5b4d7da0405ece41505cac408e180",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

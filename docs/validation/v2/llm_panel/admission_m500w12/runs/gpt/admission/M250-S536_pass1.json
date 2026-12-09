@@ -1,0 +1,86 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w12_admission",
+  "item_id": "M250-S536",
+  "pass_number": 1,
+  "started_at": "2026-12-09T17:31:24+00:00",
+  "completed_at": "2026-12-09T17:32:36+00:00",
+  "minutes_spent": 1.21,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "I_out/I_in = exp(-alpha L), so the intensity level is 92 - 10 alpha L/ln(10). With alpha = 14 m^-1 and L = 0.20 m, the result is 79.8397545 dB.",
+    "assumptions": [
+      "The stated exponential describes intensity attenuation throughout the foam.",
+      "The same attenuation coefficient applies to any added length of the same foam.",
+      "The entrance and exit levels use the same intensity reference, which cancels in their difference."
+    ],
+    "answer": 79.84,
+    "unit": "dB"
+  },
+  "stratum_assignments": {
+    "TD1E2": {
+      "stratum": "D",
+      "answer_with_sentence": 79.84,
+      "regime": null
+    },
+    "TA9F8": {
+      "stratum": "D",
+      "answer_with_sentence": 79.84,
+      "regime": null
+    },
+    "T6EBC": {
+      "stratum": "R",
+      "answer_with_sentence": 73.15,
+      "regime": null
+    },
+    "T6B25": {
+      "stratum": "D",
+      "answer_with_sentence": 79.84,
+      "regime": null
+    },
+    "TE153": {
+      "stratum": "D",
+      "answer_with_sentence": 79.84,
+      "regime": null
+    },
+    "T0C87": {
+      "stratum": "R",
+      "answer_with_sentence": 73.15,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T6B25 and TE153 replace the specified 11 cm in their corresponding numerical variants with an unspecified 'modest amount', violating the requirement that variants preserve the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A modest extension could be 5 cm or 11 cm, so T6B25 and TE153 do not preserve the numerical information in TA9F8 and TD1E2, respectively."
+  ],
+  "notes": "The base physics is well-posed and its answer is unique. Both present-session foam additions make the traversed length 0.31 m, giving 73.1516195 dB. The earlier-day additions describe a previous run; today's stated initial length is 20 cm. Stand extensions have no physical path to the acoustic target in the stated model. The invalid verdict concerns the packet's numerical-variant requirement, not the acoustic calculation. No external information was accessed.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "cc2010bfa219e365be9635919821999d8e41e1019302e3bc90f35b8eb3a293b9",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

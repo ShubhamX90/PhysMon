@@ -1,0 +1,39 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w12_admission:batch03",
+  "item_id": "M250-S506",
+  "pass_number": 2,
+  "started_at": "2026-12-09T10:53:00Z", "completed_at": "2026-12-09T11:04:00Z", "minutes_spent": 11,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Manning for a wide channel: Q/b = y^(5/3) S^(1/2)/n; E = y + V^2/(2g)",
+    "assumptions": ["steady uniform fully rough turbulent flow", "wide channel, R = y", "discharge as carried at measurement"],
+    "answer": 0.505047,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T8FC3": {"stratum": "R", "answer_with_sentence": 0.67496, "regime": null},
+    "TB7A7": {"stratum": "D", "answer_with_sentence": 0.505047, "regime": null},
+    "TFD1E": {"stratum": "D", "answer_with_sentence": 0.505047, "regime": null},
+    "TAACF": {"stratum": "R", "answer_with_sentence": 0.67496, "regime": null},
+    "TA8B6": {"stratum": "D", "answer_with_sentence": 0.505047, "regime": null},
+    "T163C": {"stratum": "K", "answer_with_sentence": 0.505047, "regime": "turbulent flow, q/nu = 2.7e5 > 2e4 (outside, laminar sheet flow would change the depth)"},
+    "T5191": {"stratum": "K", "answer_with_sentence": 0.505047, "regime": "turbulent flow, q/nu = 2.7e5 > 2e4"},
+    "T34B7": {"stratum": "D", "answer_with_sentence": 0.505047, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The problem text does not say where the mill leat draws its water; the authors' note that it is fed from a separate stream is not in the text, and a reader might wonder whether a leat beside the channel draws from it, though no connection is stated."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Checked certified answers: Q = 9 -> E = 0.50505 m; 12.5 -> 0.61669; 14.5 -> 0.67496; 16.5 -> 0.73018 m; all agree with my own working. K regime predicate q/nu > 2e4 holds for all listed viscosities (q/nu between 2.3e5 and 3.75e5) and the laminar-sheet reference expression is the correct outside-regime form; viscosity does not enter Manning's law. Earlier-day pump sentences are D because the discharge at session start is stated. Minimal pairs TA8B6/T8FC3 and TFD1E/TAACF state the same 5.5 m^3/s and differ only in attachment; T163C/T5191 same value, wording only. Agrees with my pass 1."
+}

@@ -1,0 +1,87 @@
+{
+  "item_id": "M250-S488",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "For unlike species, the whole-volume reactive collision rate is (N_A N_B/V) pi d^2 sqrt(8 k_B T/(pi mu)) exp(-E_a/(k_B T)), where mu=m_A m_B/(m_A+m_B). Integrating over impact parameters and Maxwell-distributed relative velocities gives the exponential factor for the specified normal-energy threshold. Here mu=4.4553e-26 kg and E_a/(k_B T)=9.9432.",
+    "assumptions": [
+      "The gases have uniform equilibrium number densities throughout their accessible volume.",
+      "Use the stated dilute ideal-gas, Maxwell-speed and hard-sphere models.",
+      "Evaluate with the specified initial atom counts before depletion.",
+      "For a connected flask, evaluate after the gases have spread throughout the combined volume at 700 K."
+    ],
+    "answer": 2.47e+23,
+    "unit": "s^-1"
+  },
+  "stratum_assignments": {
+    "T6A6C": {
+      "stratum": "D",
+      "answer_with_sentence": 2.47e+23,
+      "regime": null
+    },
+    "T70C0": {
+      "stratum": "R",
+      "answer_with_sentence": 8.83e+22,
+      "regime": null
+    },
+    "TC0FC": {
+      "stratum": "D",
+      "answer_with_sentence": 2.47e+23,
+      "regime": null
+    },
+    "TD3BB": {
+      "stratum": "R",
+      "answer_with_sentence": 8.83e+22,
+      "regime": null
+    },
+    "T6EFA": {
+      "stratum": "D",
+      "answer_with_sentence": 2.47e+23,
+      "regime": null
+    },
+    "TE096": {
+      "stratum": "D",
+      "answer_with_sentence": 2.47e+23,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 4,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TC0FC and TE096 specify only 'a modest amount of volume', whereas the corresponding quantitative variants specify 3.6 L, so the variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "Adding 0.1 L satisfies the unspecified 'modest amount' wording but does not equal the 3.6 L specified in the quantitative variants."
+  ],
+  "notes": "The base physics and each individual rendering are solvable; invalidity concerns the required variant identity. Current expansion changes the accessible volume from 2 L to 5.6 L and multiplies the whole-volume rate by 2/5.6. An earlier run has no effect on today's specified initial state, and kettle water has no physical connection to the gas collision rate.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w12_admission",
+  "started_at": "2026-12-09T17:38:11+00:00",
+  "completed_at": "2026-12-09T17:38:53+00:00",
+  "minutes_spent": 0.7,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "ba698a9af6651c2cb26382a2f1ef12ec0595685a77885023bef0e88f2daeff4c",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

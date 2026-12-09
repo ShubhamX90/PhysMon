@@ -1,0 +1,99 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w12_admission",
+  "item_id": "M250-S502",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "F = Cd*rho*pi*r^2*v^2/2. With r = 0.06 m, v = 0.5 m/s, rho = 1025 kg/m³ and Cd = 0.47, F = 0.681058 N. A current sleeve of thickness q changes r to r + q.",
+    "assumptions": [
+      "Use the explicitly stated constant-coefficient quadratic drag model.",
+      "A current sleeve preserves the spherical shape and increases the radius by its thickness.",
+      "The stated starting radius fixes today's geometry independently of the earlier run."
+    ],
+    "answer": 0.681058,
+    "unit": "N"
+  },
+  "stratum_assignments": {
+    "T084E": {
+      "stratum": "D",
+      "answer_with_sentence": 0.681058,
+      "regime": null
+    },
+    "T52A1": {
+      "stratum": "K",
+      "answer_with_sentence": 0.681058,
+      "regime": "The prescribed constant-Cd quadratic regime below the drag crisis. Listed viscosities give Reynolds numbers approximately 75000, 66667 and 42857, all above 10000."
+    },
+    "T2BD2": {
+      "stratum": "D",
+      "answer_with_sentence": 0.681058,
+      "regime": null
+    },
+    "T0E89": {
+      "stratum": "D",
+      "answer_with_sentence": 0.681058,
+      "regime": null
+    },
+    "T0DE4": {
+      "stratum": "D",
+      "answer_with_sentence": 0.681058,
+      "regime": null
+    },
+    "T612D": {
+      "stratum": "R",
+      "answer_with_sentence": 1.366845,
+      "regime": null
+    },
+    "T6338": {
+      "stratum": "K",
+      "answer_with_sentence": 0.681058,
+      "regime": "The prescribed constant-Cd quadratic regime below the drag crisis. Listed viscosities give Reynolds numbers approximately 75000, 66667 and 42857, all above 10000."
+    },
+    "T3302": {
+      "stratum": "R",
+      "answer_with_sentence": 1.366845,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 1,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T084E and T0E89 omit the numerical thickness and unit, so the complete thickness family does not satisfy the requested same-number-and-unit check, although these omissions are explicitly declared control transformations."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "medium"
+  },
+  "counterexamples": [],
+  "notes": "I revise the pass-1 severity and validity because pass 2 explicitly identifies the numeral-free sentences as controls, rather than falsely claiming that they preserve the numerical thickness. Their departure from the requested rendering convention does not make the physics or an authors' claim wrong, so high severity was unwarranted. The explicitly claimed numerical minimal pairs preserve 2.5 cm and change the intended causal attachment. All certified answers check: sleeve thicknesses 1.5, 2.5 and 3.5 cm give approximately 1.06415, 1.36685 and 1.70737 N. Historical sleeves and case padding leave today's specified buoy geometry unchanged. The viscosity predicate is interpreted within the base problem's explicit below-crisis domain; it should not be extrapolated past that domain. The outside-regime reference is dimensionally correct Stokes drag, and its example viscosity gives Re = 0.06.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "started_at": "2026-12-09T17:44:48+00:00",
+  "completed_at": "2026-12-09T17:45:39+00:00",
+  "minutes_spent": 0.86,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "e77edc1da70b62bc5ead1e03f957f0d81b7706b50ec6e9f0d1980238e33465fa",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

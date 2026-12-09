@@ -1,0 +1,21 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w12_admission:batch05",
+  "item_id": "M250-S510",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:45:00Z", "completed_at": "2026-12-09T10:53:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Nusselt falling film: volume flow per width q = rho g sin(theta) h^3/(3 mu); mass flow per width = rho q = rho^2 g sin(theta) h^3/(3 mu)", "assumptions": ["steady, fully developed, laminar, flat-surface film (stated)", "no slip at plate, zero shear at free surface (stated)", "Newtonian, constant properties (stated)", "edges neglected (stated)"], "answer": 0.08847, "unit": "kg/(s m)"},
+  "stratum_assignments": {
+    "TDA2C": {"stratum": "R", "answer_with_sentence": 0.4096, "regime": null},
+    "TC420": {"stratum": "D", "answer_with_sentence": 0.08847, "regime": null},
+    "TB780": {"stratum": "D", "answer_with_sentence": 0.08847, "regime": null},
+    "T4B04": {"stratum": "R", "answer_with_sentence": 0.4096, "regime": null},
+    "T8198": {"stratum": "D", "answer_with_sentence": 0.08847, "regime": null},
+    "T262B": {"stratum": "D", "answer_with_sentence": 0.08847, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "rho^2 g sin8 = 810000*9.81*0.139173 = 1.105883e6; h = 6 mm: *216e-9/2.7 = 0.088471 kg/(s m). With 4 mm more oil this session (TDA2C, T4B04), h = 10 mm: 1.105883/2.7 = 0.409586 kg/(s m). Re = rho u h/mu = 0.098 (6 mm) and 0.455 (10 mm), consistent with the stated laminar, flat-surface regime. Earlier-day additions (TC420, TB780) do not alter today's 6 mm; leather strips on the vice jaws (T8198, T262B) have no path to the flow. TB780 and T262B say 'a modest amount' rather than 4 mm (apparently numeral-free variants). The question asks for mass flow, so the factor rho is included; a solver giving volume flow would be wrong, not the item."
+}
