@@ -5,18 +5,19 @@ Format and rules: `skills/physmon-journaling/SKILL.md`. Overwrite at every check
 ## State in one paragraph
 Stage 15, dataset step. G1 frozen (amendments A1, A2, A3 in `docs/registry/v2/g1/freeze/amendments.md`). **Goal (A3): 500 structures,
 all used in experiments, split FIRST_USE / CHECK_LATER by a seeded cluster-level randomization (M0 + UPGRADED_V1 fixed FIRST_USE).**
-Ready: **320** = 143 in `data/v2/dataset/m250_explore_v4` + 94 phase-3 + 83 phase-4 (waves 8-10). Repaired and re-gated, awaiting
-wave 11: the 17 not ready after wave 10 (J15.1-108). Written, not yet judged: b11 (S501-S510). Role script
-`scripts/v2/s208_assign_a3_roles.py` ready (synthetic tests only; run it only when a block is final, never during admission).
-Lessons AA-HH in `docs/status/m500_phase4_brief.md`. Journal up to J15.1-108.
+Ready: **324** = 143 in `data/v2/dataset/m250_explore_v4` + 94 phase-3 + 87 phase-4 (waves 8-11; S488 withdrawn for re-judging
+after a text fix). Repaired and re-gated, awaiting wave 12: the 22 not ready after wave 11 (S462 on its last round) + S488
+(J15.1-110). Written, not yet judged: b12, b13 (pair-0 objects being reworked under lesson II), b14 (S531-S540). Role script
+`scripts/v2/s208_assign_a3_roles.py` ready (synthetic tests only; never run during admission). Lessons AA-II in
+`docs/status/m500_phase4_brief.md` (II: pair-0 objects in the laboratory; displayed constants equal used values). Journal up to J15.1-110.
 
 ## Running now
-Two Sonnet workers: b12 (S511-S520, fluid statics) and b13 (S521-S530, waves); gate dirs `new_m250_p4/checks/b1{2,3}_<n>`.
+Two Sonnet workers: b12/b13 pair-0 rework (gate `new_m250_p4/checks/b1213_rework_<n>`) and b15 (S541-S550, quantum mechanics).
 
 ## Next steps, in order
-1. Review b12 and b13 (recompute every gold by hand), commit.
-2. Wave 11 panel: b11-b13 + the 17 repairs (47 structures) (two-judge recipe as `admission_m500w10`: s198 build of the ids to `checks/w11_1`, s199 packets,
-   s183 GPT kit + retry script as a user unit, Claude judges two at a time with agent ids in `/scratch/pabitra/physmon/judge/m500w11_agents.json`,
+1. Review the b12/b13 rework and b15 (recompute every gold by hand), commit.
+2. Wave 12 panel: b12-b15 + the 22 wave-11 repairs + S488 (63 structures) (two-judge recipe as `admission_m500w10`: s198 build of the ids to `checks/w12_1`, s199 packets,
+   s183 GPT kit + retry script as a user unit, Claude judges two at a time with agent ids in `/scratch/pabitra/physmon/judge/m500w12_agents.json`,
    s180/s184 audits, s190b score). If GPT stops for its usage limit, the retry script waits 30 min; restart the unit at once after a credit reset.
 3. Continue b14-b28 in waves of about three batches; repair at most three rounds per structure.
 4. When all batches are judged: build `m500_v1` (`s198 --round p4`), then assign FIRST_USE / CHECK_LATER per A3 with `s208` (blocks per A3; block 1 must be drawn before any model run on a never-run structure;
