@@ -19,7 +19,7 @@ Two Sonnet workers: b12 (S511-S520, fluid statics) and b13 (S521-S530, waves); g
    s183 GPT kit + retry script as a user unit, Claude judges two at a time with agent ids in `/scratch/pabitra/physmon/judge/m500w11_agents.json`,
    s180/s184 audits, s190b score). If GPT stops for its usage limit, the retry script waits 30 min; restart the unit at once after a credit reset.
 3. Continue b14-b28 in waves of about three batches; repair at most three rounds per structure.
-4. When all batches are judged: build `m500_v1` (`s198 --round p4`), then assign FIRST_USE / CHECK_LATER per A3 (script to write,
+4. When all batches are judged: build `m500_v1` (`s198 --round p4`), then assign FIRST_USE / CHECK_LATER per A3 with `s208` (blocks per A3; block 1 must be drawn before any model run on a never-run structure;
    seed 20261207, cluster-level, stratified).
 5. Later: G2 step 3 calibration on FIRST_USE; S281 human adjudication; B5.3 awaits the user.
 
