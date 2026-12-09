@@ -85,9 +85,9 @@ def _solve_cavity_energy(a, length, t, sigma, c):
     return float(density * a * length)
 
 
-def _solve_einstein_entropy(nosc, energy, eps, kb):
+def _solve_einstein_entropy(nosc, energy, eps, kb, qm):
     # The number of ways of sharing q quanta among N oscillators is Gamma(q + N)/(Gamma(q + 1) Gamma(N)); its logarithm is found with the log-gamma function, without Stirling's formula.
-    quanta = energy / eps
+    quanta = energy / (eps * qm)
     return float(kb * (gammaln(quanta + nosc) - gammaln(quanta + 1.0) - gammaln(nosc)))
 
 
@@ -136,9 +136,9 @@ def _solve_photon_rate(t, d, kb, hbar, c, z3):
     return float(density * c / 4.0 * math.pi * d ** 2 / 4.0)
 
 
-def _solve_two_level_entropy(nc, d, t, kb):
+def _solve_two_level_entropy(nc, d, t, kb, qm):
     # The partition function of one centre is Z = 1 + exp(-D/kT); the entropy per centre is k (ln Z + U/(k T)) with the mean energy U = D exp(-D/kT)/Z.
-    x = d / (kb * t)
+    x = d * qm / (kb * t)
     z = 1.0 + math.exp(-x)
     return float(nc * kb * (math.log(z) + x * math.exp(-x) / z))
 
@@ -229,35 +229,39 @@ def s492_cavity_radiation_energy() -> Structure:
                    {"A": 60.0, "L": 20.0, "T": 1800.0, "sigma": 5.67e-8, "c": 3.0e8}, {"A": 35.0, "L": 38.0, "T": 1350.0, "sigma": 5.67e-8, "c": 2.998e8}))
 
 
+_CQ = {"qm": 1.602176634e-22}
+
+
 def s493_einstein_solid_entropy() -> Structure:
     return Structure(
         "S493", "Entropy of an Einstein solid that a heater has warmed from its ground state", "statistical physics",
         "einstein_solid_microcanonical_entropy_from_multiplicity_of_quanta_more_heat_delivered",
         (_in("Nosc", "count", "septillion", "number of oscillators of the crystal, in septillions (units of one million million million million)", 3.0, (1.0, 9.0)),
          _in("Eh", "heat", "kJ", "heat that the heater has delivered to the crystal when today's session begins", 4.0, (1.0, 9.0)),
-         _in("eps", "energy", "meV", "energy quantum of each oscillator", 12.0, (8.0, 22.0)),
+         _in("eps", "ratio", "1", "energy quantum of each oscillator, as a number of millielectronvolts", 12.0, (8.0, 22.0)),
          _in("kB", "boltzmann_constant", "J/K", "Boltzmann constant, a stated constant", 1.381e-23, (1.3e-23, 1.4e-23), provenance="assumed"),
-         _co("qn", "count", "1", "number of energy quanta in the crystal", "Eh/eps"),
+         _in("qm", "energy", "J", "energy of one millielectronvolt, a stated constant", 1.602176634e-22, (1.6e-22, 1.61e-22), provenance="assumed"),
+         _co("qn", "count", "1", "number of energy quanta in the crystal", "Eh/(eps*qm)"),
          _co("Ss", "entropy", "J/K", "entropy of the crystal", "kB*((qn + Nosc)*log(qn + Nosc) - qn*log(qn) - Nosc*log(Nosc))")),
         "Ss",
         (Assumption("A-einstein", "The crystal is thermally insulated and its oscillators are independent, identical and quantum, so that its energy above the ground state is the number of quanta times the quantum, and in equilibrium every way "
-                                  "of sharing the quanta among the oscillators is equally likely, so that the entropy is kB times the logarithm of their number.", "modelling", ("Nosc", "eps", "kB")),
+                                  "of sharing the quanta among the oscillators is equally likely, so that the entropy is kB times the logarithm of their number.", "modelling", ("Nosc", "eps", "kB", "qm")),
          Assumption("A-stirling", "The oscillators start in their ground states, all the heat is stored as quanta, none is lost, and the numbers of oscillators and quanta are so large that the logarithm of a factorial is the number "
                                   "times its logarithm minus the number.", "boundary_condition", ("Eh",))),
         _spec("A crystal is an Einstein solid: it consists of {Nosc} septillion independent quantum harmonic oscillators, each with the same energy quantum {eps} meV, and it is thermally insulated. Its oscillators "
               "start in their ground states, and when today's session begins a heater has delivered {Eh} kJ of heat to the crystal, all of which is stored as quanta shared among the oscillators, none being lost. "
               "The crystal is in equilibrium, in which every way of sharing the quanta among the oscillators is equally likely. The number of ways of sharing q quanta among N oscillators is the factorial of (q + N minus one) divided by the product of the factorial of q and the factorial of (N minus one), and "
-              "the entropy is kB times its natural logarithm, with N and q so large that the logarithm of n! may be taken as n ln n − n. Take the Boltzmann constant to be {kB} J/K.",
+              "the entropy is kB times its natural logarithm, with N and q so large that the logarithm of n! may be taken as n ln n − n. Take the Boltzmann constant to be {kB} J/K. A millielectronvolt is {qm} J.",
               "What is the entropy of the crystal, counting all the heat that the heater has delivered?",
               "entropy of the crystal", "J/K",
               "A separate crystal B in another laboratory has an entropy of {v} {u}, but it is unrelated to this crystal.",
               "A reference crystal B has an entropy of {v} {u}.",
-              "A separate lamp B is rated at {v} {u}, but it plays no part in the heating.", "W", equivalent="mJ/K", formats={"kB": ".4g"}),
-        ("Eh", 1.3), _solve_einstein_entropy, 4,
+              "A separate lamp B is rated at {v} {u}, but it plays no part in the heating.", "W", equivalent="mJ/K", formats={"kB": ".4g", "qm": ".10g"}),
+        ("Eh", 1.3), _solve_einstein_entropy, 5,
         "the logarithm of the number of ways of sharing the quanta by the log-gamma function of the exact binomial coefficient, instead of Stirling's formula",
         solver_rel_tol=1e-9,
-        instances=({"Nosc": 3.0, "Eh": 4.0, "eps": 12.0, "kB": 1.381e-23}, {"Nosc": 2.0, "Eh": 2.5, "eps": 15.0, "kB": 1.381e-23},
-                   {"Nosc": 4.5, "Eh": 7.0, "eps": 9.0, "kB": 1.38e-23}, {"Nosc": 1.2, "Eh": 1.8, "eps": 20.0, "kB": 1.381e-23}))
+        instances=({"Nosc": 3.0, "Eh": 4.0, "eps": 12.0, "kB": 1.381e-23, **_CQ}, {"Nosc": 2.0, "Eh": 2.5, "eps": 15.0, "kB": 1.381e-23, **_CQ},
+                   {"Nosc": 4.5, "Eh": 7.0, "eps": 9.0, "kB": 1.38e-23, **_CQ}, {"Nosc": 1.2, "Eh": 1.8, "eps": 20.0, "kB": 1.381e-23, **_CQ}))
 
 
 def s494_diatomic_gas_heat() -> Structure:
@@ -285,7 +289,7 @@ def s494_diatomic_gas_heat() -> Structure:
               "heat that the heater supplies to the gas", "kJ",
               "A separate vessel B in another laboratory has taken {v} {u} from its heater, but it is unrelated to this vessel.",
               "A reference vessel B has taken {v} {u} from its heater.",
-              "A separate lamp B is rated at {v} {u}, but it plays no part in the warming.", "W", equivalent="J"),
+              "A separate lamp B is rated at {v} {u}, but it plays no part in the warming.", "W", equivalent="J", formats={"M": ".5g"}),
         ("m", 1.3), _solve_diatomic_heat, 5,
         "the internal energy as n R T^2 d(ln Z)/dT with the classical partition function Z proportional to T^(5/2), the derivative taken by the complex-step method, and the heat as the difference of the energy at "
         "the two temperatures, instead of n (5/2) R times the rise",
@@ -411,31 +415,32 @@ def s498_two_level_centre_entropy() -> Structure:
         "S498", "Entropy of two-level defect centres in a crystal that a cryostat has warmed", "statistical physics",
         "schottky_two_level_entropy_per_centre_from_upper_level_occupation_crystal_warmed_further",
         (_in("Nc", "count", "sextillion", "number of defect centres in the crystal, in sextillions (units of one thousand million million million)", 1.0, (0.5, 3.0)),
-         _in("D", "energy", "meV", "energy of the excited level above the ground level", 4.0, (2.0, 8.0)),
+         _in("D", "ratio", "1", "energy of the excited level above the ground level, as a number of millielectronvolts", 4.0, (2.0, 8.0)),
          _in("T", "temperature", "K", "temperature of the crystal when today's session begins", 30.0, (20.0, 50.0)),
          _in("kB", "boltzmann_constant", "J/K", "Boltzmann constant, a stated constant", 1.381e-23, (1.3e-23, 1.4e-23), provenance="assumed"),
-         _co("x", "ratio", "1", "energy of the excited level in units of kB T", "D/(kB*T)"),
+         _in("qm", "energy", "J", "energy of one millielectronvolt, a stated constant", 1.602176634e-22, (1.6e-22, 1.61e-22), provenance="assumed"),
+         _co("x", "ratio", "1", "energy of the excited level in units of kB T", "D*qm/(kB*T)"),
          _co("p", "ratio", "1", "probability that a centre is in its excited level", "1/(exp(x) + 1)"),
          _co("s", "ratio", "1", "entropy of one centre in units of kB", "-(p*log(p) + (1 - p)*log(1 - p))"),
          _co("Sc", "entropy", "mJ/K", "entropy of the defect centres", "Nc*kB*s")),
         "Sc",
         (Assumption("A-two-level", "Each centre has two non-degenerate levels that matter, a ground level and an excited level the stated energy above it, every other level being so far above them that it is empty, and the centres do not "
-                                   "interact with one another.", "modelling", ("D", "kB")),
+                                   "interact with one another.", "modelling", ("D", "kB", "qm")),
          Assumption("A-equilibrium", "The centres are in thermal equilibrium with the crystal at its temperature, so that the probability of the excited level is the Boltzmann factor over the partition function, and the entropy asked "
                                      "for is that of the centres alone, not that of the lattice.", "boundary_condition", ("T", "Nc"))),
         _spec("A crystal contains {Nc} sextillion identical defect centres that do not interact with one another. Each centre has two non-degenerate energy levels that matter, a ground level and an excited level "
               "{D} meV above it, and every other level is so far above them that it is empty. The centres are in thermal equilibrium with the crystal at a temperature of {T} K when today's session begins. Take the "
-              "Boltzmann constant to be {kB} J/K.",
+              "Boltzmann constant to be {kB} J/K. A millielectronvolt is {qm} J.",
               "What is the entropy of the defect centres, in equilibrium with the crystal at the temperature that it then has?",
               "entropy of the defect centres", "mJ/K",
               "A separate crystal B in another laboratory has centres with an entropy of {v} {u}, but it is unrelated to this crystal.",
               "A reference crystal B has centres with an entropy of {v} {u}.",
-              "A separate lamp B is rated at {v} {u}, but it plays no part in the centres.", "W", equivalent="J/K", formats={"kB": ".4g"}),
-        ("T", 1.3), _solve_two_level_entropy, 4,
+              "A separate lamp B is rated at {v} {u}, but it plays no part in the centres.", "W", equivalent="J/K", formats={"kB": ".4g", "qm": ".10g"}),
+        ("T", 1.3), _solve_two_level_entropy, 5,
         "the partition function Z = 1 + exp(-D/kT) of one centre with the entropy as k (ln Z + U/(k T)) from the mean energy, instead of the Shannon form in the occupation probability",
         solver_rel_tol=1e-9,
-        instances=({"Nc": 1.0, "D": 4.0, "T": 30.0, "kB": 1.381e-23}, {"Nc": 2.5, "D": 3.0, "T": 25.0, "kB": 1.381e-23},
-                   {"Nc": 0.8, "D": 6.0, "T": 45.0, "kB": 1.38e-23}, {"Nc": 1.6, "D": 5.0, "T": 35.0, "kB": 1.381e-23}))
+        instances=({"Nc": 1.0, "D": 4.0, "T": 30.0, "kB": 1.381e-23, **_CQ}, {"Nc": 2.5, "D": 3.0, "T": 25.0, "kB": 1.381e-23, **_CQ},
+                   {"Nc": 0.8, "D": 6.0, "T": 45.0, "kB": 1.38e-23, **_CQ}, {"Nc": 1.6, "D": 5.0, "T": 35.0, "kB": 1.381e-23, **_CQ}))
 
 
 def s499_debye_t_cubed_heat() -> Structure:
@@ -557,7 +562,7 @@ PLANS: dict[str, Plan] = {
         "S493",
         "The heat is stored as quanta, so their number is the heat over the quantum; the entropy is kB times the logarithm of the number of ways of sharing them, which for large numbers is kB [(q + N) ln(q + N) - q ln q - N ln N]. "
         "Find the number of quanta, then the entropy.",
-        {"qn": ("Number of quanta, q = Eh/eps", "Each quantum carries the energy eps, and all the heat that the heater delivered is stored as quanta."),
+        {"qn": ("Number of quanta, q = Eh/(eps qm)", "Each quantum carries the energy eps qm, and all the heat that the heater delivered is stored as quanta."),
          "Ss": ("Entropy, S = kB [(q + N) ln(q + N) - q ln q - N ln N]", "The logarithm of (q + N - 1)!/(q! (N - 1)!) with Stirling's formula for the large factorials.")},
         "More heat means more quanta to share, so the entropy rises."),
     "S494": _plan(
@@ -592,9 +597,9 @@ PLANS: dict[str, Plan] = {
         "A hotter cavity has many more photons, so the rate through the same hole rises as the cube of the temperature."),
     "S498": _plan(
         "S498",
-        "Each centre has two levels, so the probability of the excited level is 1/(exp(x) + 1) with x = D/(kB T), the entropy of one centre is -kB [p ln p + (1 - p) ln(1 - p)], and the total is N times it. Find x, p, the entropy "
+        "Each centre has two levels, so the probability of the excited level is 1/(exp(x) + 1) with x = D qm/(kB T), the entropy of one centre is -kB [p ln p + (1 - p) ln(1 - p)], and the total is N times it. Find x, p, the entropy "
         "per centre, then the total.",
-        {"x": ("Level energy over thermal energy, x = D/(kB T)", "The Boltzmann exponent of the excited level."),
+        {"x": ("Level energy over thermal energy, x = D qm/(kB T)", "The Boltzmann exponent of the excited level."),
          "p": ("Excited probability, p = 1/(exp(x) + 1)", "The Boltzmann factor over the partition function 1 + exp(-x)."),
          "s": ("Entropy per centre, s = -[p ln p + (1 - p) ln(1 - p)]", "The Gibbs entropy of a two-state distribution in units of kB."),
          "Sc": ("Entropy of the centres, Sc = Nc kB s", "The centres are independent, so their entropies add.")},

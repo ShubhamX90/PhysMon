@@ -162,7 +162,7 @@ def _s485(q: float) -> float:  # q L more volume: initial rate of effusion, nmol
 def _s486(q: float) -> float:  # q K more temperature: mass of saturated vapour, mg
     t = 293.0 + q
     pressure = 40e9 * math.exp(-0.42 * EV / (KB * t))
-    return pressure * 1e-3 * 18.015 * U / (KB * t) * 1e6
+    return pressure * 1e-3 * 18.02 * U / (KB * t) * 1e6
 
 
 def _s487(q: float) -> float:  # q cm more tube: mean time of flight, ms
@@ -398,11 +398,11 @@ def test_the_panel_wording_rules(sid):
                 "S483": "a further length of lead has been wound out through the tip of the mechanical pencil beside the log book to add",
                 "S484": "a further strip of backing paper has been taped along the lower edge of the wall chart beside the door to add",
                 "S485": "a further quantity of water has been poured into the watering can by the door of the laboratory from the tap to add",
-                "S486": "the thermostat of the heater in the corridor outside the laboratory has been turned up by",
+                "S486": "the temperature dial of the incubator on the shelf above the bench has been turned up by",
                 "S487": "a further length of bench paper has been rolled out along the side bench of the laboratory from the roll to add",
                 "S488": "a further quantity of water has been poured into the electric kettle on the side bench from the tap to add",
                 "S489": "the hole in the wooden stand has been drilled deeper with the drill press to add",
-                "S490": "the speed dial of the rotary tool on the side bench has been turned up for the next cut to add"}
+                "S490": "the speed control of the mini drill on the electronics bench has been turned up for the next board to add"}
     assert p0.d_attach == ordinary[sid]
     assert not re.search(r"\b\d+(\.\d+)?\s*(cm|mm|degrees|°)\b", spec.scene_clause)
     # rule 4: the co-present object is never 'a second ...' or 'identical'

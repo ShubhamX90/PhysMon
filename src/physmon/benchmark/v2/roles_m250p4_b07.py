@@ -101,20 +101,20 @@ S462 = _spec(
     "S462", quantity_phrase="a further thickness", quantity_type="length", unit="μm", values=(7.0, 11.0, 15.0), heldout_values=(9.0, 13.0),
     relevant=rv.RelevantWiring("h", "add", "A further foil slid into the stack adds its thickness to the thickness of the stack, so h becomes h + q."),
     conditional=S462_K,
-    scene_clause="A box of lens tissues on the side bench is kept covered with cling film against dust, and the film has split along one side.",
-    scene_object_rationale="A box of lens tissues on the side bench holds no part of the wedge; a further layer of cling film stretched over it, to keep the dust out, "
-                            "changes only the cover of the box and sends no light into the oil.",
-    scene_refs=("box of lens tissues",), target_terms=("plates", "oil", "foil", "fringe", "edge", "wedge", "glass"),
+    scene_clause="A dish of rinsing water on the side bench is kept covered with cling film against dust, and the film has split along one side.",
+    scene_object_rationale="A dish of rinsing water on the side bench holds no part of the wedge; a further layer of cling film stretched over it, to keep the dust out, "
+                            "changes only the cover of the dish and sends no light into the oil.",
+    scene_refs=("dish of rinsing water",), target_terms=("plates", "oil", "foil", "fringe", "edge", "wedge", "glass"),
     pairs=(
         _pair0("before the fringes are viewed", "a further foil has been slid into the stack of foils between the two plates, adding",
-               "the split cling film over the box of lens tissues has been mended with a further layer, adding", "thickness",
-               "A further layer of cling film mended over the split cover of the box of lens tissues changes only the cover of the box; the plates, the oil and the stack of foils keep their values.",
+               "the split cling film over the dish of rinsing water has been mended with a further layer, adding", "thickness",
+               "A further layer of cling film mended over the split cover of the dish of rinsing water changes only the cover of the dish; the plates, the oil and the stack of foils keep their values.",
                ("small", "normal incidence"), "The R sentence refers to the stack and to the fringes before the context introduces them."),
         _pair1("before the fringes are viewed", "the stack of foils", "built up with a further foil, to add", "thickness", ("small", "normal incidence"),
                "The further foil had been in the stack on an earlier day, for one run, which is over; the thickness stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b07: R is a further foil in the stack that holds the plates apart (the base states the thickness of the stack when today's session begins; the question counts every "
-          "foil in it); the pair-0 D stretches a further layer of cling film over a box of lens tissues whose cover has split; no C; K is the index of the bottom plate (below the oil's, the edge is dark and the first dark fringe "
+          "foil in it); the pair-0 D mends the split cling film over a dish of rinsing water on the same bench with a further layer (wave-11 repair, lesson II: the object is on the side bench of the same laboratory); no C; K is the index of the bottom plate (below the oil's, the edge is dark and the first dark fringe "
           "is where the round trip is one wavelength; above the oil's, the edge is bright and the first dark fringe is at half of that).")
 
 # --- S463 --------------------------------------------------------------------------------------------------------------------------

@@ -465,16 +465,16 @@ def test_the_panel_wording_rules(sid):
         assert not re.search(r"\bset\b|\bheld at\b|\bfixed at\b|\binstead\b|\bnow\b", text), text
     # rule 3: the action on the co-present object is an ordinary one for that kind of object
     ordinary = {
-        "S501": "a further length of tape from its roll has been run out round the skip to reach the last post of the hazard-tape cordon, closing the cordon at that post, to add",
-        "S502": "a further layer of felt underlay has been laid beneath the exercise mat, from a roll in the store, to add",
-        "S503": "a further depth of compost has been tipped into the raised bed on the terrace from the sacks stacked beside it, to add",
+        "S501": "a further length of floor tape from the roll in the stock cupboard has been pressed down along the walkway marking beside the bench to reach the fire door, ending the marking there, to add",
+        "S502": "a further sheet of padding has been laid in the hard case on the bench under the meter to add",
+        "S503": "a further leaf has been pulled out at the rear of the writing desk beside the bench, level with the desk top, to add",
         "S504": "a further length of cable trunking has been screwed to the wall of the corridor from a box of lengths in the store, to reach the last door, to add",
-        "S505": "a further length of washing line has been strung across the yard from the post by the shed, from a coil in the shed, to reach the fence post, to add",
-        "S506": "the control of the extractor fan of the vehicle workshop has been turned up a further notch to clear the exhaust fumes from the bays, to add",
-        "S507": "the saddle of the bicycle in the shed has been raised a further stage on its seat post, for its rider, to add",
-        "S508": "a further length of shelf board has been fitted to the bookshelf in the corridor from the offcuts in the store, to carry the last of the manuals of the instruments, to add",
-        "S509": "a further depth of sand has been tipped into the fire bucket in the corridor from the sack beside it, for the next drill, to add",
-        "S510": "a further turn of bubble wrap has been wound round the parcel on the packing bench from the roll beside it, to protect its contents, to add"}
+        "S505": "a further length of wire from the stock drum has been wound onto the reel of enamelled wire on the coil winder at the end of the bench to add",
+        "S506": "the sluice of the mill leat beside the gauging hut has been opened a further stage, for the wheel of the old mill, the leat running fuller, to add",
+        "S507": "the sash of the fume cupboard has been raised a further stage in its guides, for the tall flask, to add",
+        "S508": "a further length of the same tool strip has been screwed to the wall end to end to it, with no step at the joint, the longest of the spanners hanging from it, to add",
+        "S509": "a further depth of packing chips has been tipped into the shipping crate beside the bench, the oscilloscope settling into them, to add",
+        "S510": "a further strip of leather has been glued over the worn liner on each jaw of the bench vice, pressed flat along its length, to add"}
     assert p0.d_attach == ordinary[sid]
     assert not re.search(r"\b\d+(\.\d+)?\s*(cm|mm|degrees|°)\b", spec.scene_clause)
     # rule 4: the co-present object is never 'a second ...' or 'identical'
@@ -535,8 +535,8 @@ def test_a_reversal_a_consequence_clause_a_marker_and_a_remote_d_are_rejected():
     spec = SPECS["S501"]
     assert "reversal_free" in spec_cert("S501", with_pair(spec, 1, d_attach="On an earlier occasion only, a further length had been taken out"))["failed"]
     assert "consequence_free" in spec_cert("S501", with_pair(spec, 0, r_attach="a further length of the same pipe is joined, so that the flow falls, to add"))["failed"]
-    assert "marker_free" in spec_cert("S501", with_pair(spec, 0, d_attach="a further length of tape that is idle is run out round the hazard-tape cordon to add"))["failed"]
-    assert "remoteness_free_d" in spec_cert("S501", with_pair(spec, 0, d_attach="a further length of tape is run out round the hazard-tape cordon in the next room to add"))["failed"]
+    assert "marker_free" in spec_cert("S501", with_pair(spec, 0, d_attach="a further length of floor tape that is idle is pressed down along the walkway marking to add"))["failed"]
+    assert "remoteness_free_d" in spec_cert("S501", with_pair(spec, 0, d_attach="a further length of floor tape is pressed down along the walkway marking in the next room to add"))["failed"]
 
 
 def test_a_co_present_d_on_the_target_and_a_same_object_d_without_a_time_anchor_are_rejected():

@@ -334,7 +334,7 @@ def s506_wide_channel_energy() -> Structure:
         "E",
         (A_G, Assumption("A-manning", "The flow is steady, uniform and turbulent over a rough bed, so that Manning's law holds with lengths in metres and times in seconds: the discharge per unit width is the depth to the power "
                                       "five thirds times the square root of the slope divided by n.", "modelling", ("S", "n")),
-         Assumption("A-wide", "The channel is rectangular and so wide that the hydraulic radius equals the depth; a tributary that joins upstream adds its discharge to the discharge of the channel, and the flow is "
+         Assumption("A-wide", "The channel is rectangular and so wide that the hydraulic radius equals the depth; a further pump on a feed pipe that delivers into the channel upstream of the reach adds its discharge to the discharge of the channel, and the flow is "
                               "uniform again in the reach with the same width, slope and roughness.", "boundary_condition", ("Qm", "b"))),
         _spec("A long straight channel of rectangular cross-section carries water in steady, uniform, turbulent flow over a rough bed. The channel is {b} m wide, so wide compared with the depth of the water that "
               "its hydraulic radius may be taken as equal to the depth, and its bed has a constant slope of {S}, the drop per unit length along the bed. When today's session begins the channel carries a "

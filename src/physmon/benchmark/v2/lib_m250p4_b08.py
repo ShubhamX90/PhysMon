@@ -189,7 +189,7 @@ def s471_steam_into_calorimeter() -> Structure:
                                 "nothing boils or evaporates from the calorimeter, and the vessel, stirrer and thermometer start at the temperature of the water.", "boundary_condition", ("ms", "Tb")),
          Assumption("A-constants", "The specific heat capacity of the water and the heat capacity of the vessel are constants over the range of temperature, and the latent heat "
                                    "is that at the temperature of the steam.", "modelling", ("cw", "Cc", "Lv"))),
-        _spec("A lagged calorimeter, a copper vessel with a stirrer and a thermometer whose heat capacity together is {Cc} J/K, holds water, and when today's session begins "
+        _spec("A lagged calorimeter, a copper vessel with its stirrer and thermometer, which together have a heat capacity of {Cc} J/K, holds water, and when today's session begins "
               "there is {mw} g of water in it at {Tw} K, and the vessel, stirrer and thermometer are in equilibrium with that water, so that they are at the same temperature. Dry steam at {Tb} K is passed into the water through a delivery tube until {ms} g of steam has condensed in it, and the "
               "water is stirred throughout. All the heat that the steam gives up goes to the water and the vessel, no heat is lost to the surroundings, the condensate mixes "
               "completely with the water, and nothing boils or evaporates from the calorimeter. The specific heat capacity of liquid water is {cw} J/(kg·K) at every temperature in "
@@ -373,7 +373,7 @@ def s476_ice_dropped_into_calorimeter() -> Structure:
                                 "evaporates.", "boundary_condition", ("Tw", "Cc")),
          Assumption("A-melts", "All the ice melts, so that the contents are liquid water at the end, and the specific heat capacities and the latent heat are constants over the "
                                "range of temperature.", "modelling", ("ci", "cw", "Lf", "Tm"))),
-        _spec("A lagged calorimeter, a copper vessel with a stirrer whose heat capacity is {Cc} J/K, holds {mw} g of water at {Tw} K, and the vessel and stirrer are in equilibrium with the water, so that they are at the same temperature. When today's session begins, ice of mass "
+        _spec("A lagged calorimeter, a copper vessel and its stirrer, which together have a heat capacity of {Cc} J/K, holds {mw} g of water at {Tw} K, and the vessel and stirrer are in equilibrium with the water, so that they are at the same temperature. When today's session begins, ice of mass "
               "{mi} g at {Ti} K is dropped into the water. The contents are stirred, no heat is exchanged with the surroundings, and no water boils or evaporates. All the ice "
               "melts, so that the contents are liquid water at the end. The specific heat capacity of liquid water is {cw} J/(kg·K) and that of ice is {ci} J/(kg·K), the latent "
               "heat of fusion of ice is {Lf} kJ/kg, ice melts at {Tm} K, and all of these are constants over the range of temperature.",

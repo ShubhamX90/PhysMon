@@ -65,21 +65,21 @@ def _pair0(before: str, r0: str, d0: str, noun: str, d0_reason: str, preserved: 
 S471 = _spec(
     "S471", quantity_phrase="a further mass", quantity_type="mass", unit="g", values=(60.0, 110.0, 170.0), heldout_values=(80.0, 140.0),
     relevant=rv.RelevantWiring("mw", "add", "A further quantity of water at the same temperature poured into the calorimeter adds its mass to the mass of water in it, so mw becomes mw + q."),
-    scene_clause="A potted plant stands on the window sill away from the bench, and its soil is dry.",
-    scene_object_rationale="A potted plant on the window sill holds no part of the calorimeter; a further drink of plant food poured onto its soil changes only the soil and sends no "
+    scene_clause="A mass hanger hangs from a spring on the stand at the end of the bench, and it is too lightly loaded to bring the spring down to its marked line.",
+    scene_object_rationale="A mass hanger on a spring stand holds no part of the calorimeter; a further set of slotted masses hung on it changes only the load on its spring and sends no "
                            "heat to the steam or to the water of the calorimeter.",
-    scene_refs=("potted plant",), target_terms=("calorimeter", "steam", "stirrer", "vessel", "thermometer", "condensate"),
+    scene_refs=("mass hanger",), target_terms=("calorimeter", "steam", "stirrer", "vessel", "thermometer", "condensate"),
     pairs=(
         _pair0("before the steam is passed in", "a further quantity of the same water at the same temperature has been poured into the calorimeter, adding",
-               "a further drink of plant food has been poured onto the dry soil of the potted plant, adding", "mass",
-               "A further drink of plant food poured onto the dry soil of the potted plant changes only the plant; the calorimeter, its water and the steam keep their values.",
+               "a further set of slotted masses has been hung on the mass hanger of the spring stand, adding", "mass",
+               "A further set of slotted masses hung on the mass hanger changes only the load on the spring; the calorimeter, its water and the steam keep their values.",
                ("no heat is lost to the surroundings", "mixes completely"), "The R sentence refers to the calorimeter and to the steam before the context introduces them."),
         _pair1("before the steam is passed in", "the water in the calorimeter", "topped up with a further quantity of the same water at the same temperature, to add", "mass",
                ("no heat is lost to the surroundings", "mixes completely"),
                "The further quantity had been in the calorimeter on an earlier day, for one run, which is over; the mass stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b08: R is a further quantity of the same water at the same temperature in the calorimeter (the base states the mass of water when today's session begins; the "
-          "question counts every part of the water in the calorimeter); the pair-0 D pours a further drink of plant food onto the soil of a dry potted plant; no C and no K "
+          "question counts every part of the water in the calorimeter); the pair-0 D hangs a further set of slotted masses on a lightly loaded mass hanger on a spring stand at the end of the bench (wave-11 repair, lesson II); no C and no K "
           "(see NO_C, NO_K).")
 
 # --- S472 --------------------------------------------------------------------------------------------------------------------------
@@ -186,21 +186,21 @@ S475 = _spec(
 S476 = _spec(
     "S476", quantity_phrase="a further mass", quantity_type="mass", unit="g", values=(20.0, 35.0, 50.0), heldout_values=(28.0, 42.0),
     relevant=rv.RelevantWiring("mi", "add", "A further lump of ice at the same temperature dropped into the calorimeter adds its mass to the mass of ice, so mi becomes mi + q."),
-    scene_clause="A sugar bowl in the tea corner of the room is nearly empty.",
-    scene_object_rationale="A sugar bowl in the tea corner holds no part of the calorimeter; a further scoop of sugar tipped into it changes only the bowl and sends no heat to the "
+    scene_clause="A pot of iron filings on the shelf above the bench, kept for the field-line demonstration, is nearly empty.",
+    scene_object_rationale="A pot of iron filings on the shelf above the bench holds no part of the calorimeter; a further scoop of filings tipped into it changes only the pot and sends no heat to the "
                            "ice or the water.",
-    scene_refs=("sugar bowl",), target_terms=("calorimeter", "ice", "water", "vessel", "stirrer", "contents"),
+    scene_refs=("pot of iron filings",), target_terms=("calorimeter", "ice", "water", "vessel", "stirrer", "contents"),
     pairs=(
         _pair0("before the temperature is read", "a further lump of ice at the temperature of the first has been dropped into the calorimeter to add",
-               "a further scoop of sugar from the same packet has been tipped into the sugar bowl to add", "mass",
-               "A further scoop of sugar tipped into the sugar bowl changes only the bowl; the calorimeter, its water and its ice keep their values.",
+               "a further scoop of filings has been tipped into the pot of iron filings on the shelf to add", "mass",
+               "A further scoop of filings tipped into the pot of iron filings changes only the pot; the calorimeter, its water and its ice keep their values.",
                ("no heat is exchanged with the surroundings", "All the ice melts"), "The R sentence refers to the calorimeter and to the temperature before the context introduces them."),
         _pair1("before the temperature is read", "the ice in the calorimeter", "made up with a further lump of ice at the temperature of the first, to add", "mass",
                ("no heat is exchanged with the surroundings", "All the ice melts"),
                "The further lump had been in the calorimeter on an earlier day, for one run, which is over; the mass stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b08: R is a further lump of ice at the same temperature dropped into the calorimeter (the base states the mass of ice when today's session begins and that all "
-          "the ice melts; the question counts every piece of ice); the pair-0 D tips a further scoop of sugar into a nearly empty sugar bowl; no C and no K (see NO_C, NO_K).")
+          "the ice melts; the question counts every piece of ice); the pair-0 D tips a further scoop of filings into a nearly empty pot of iron filings on the shelf above the bench (wave-11 repair, lesson II); no C and no K (see NO_C, NO_K).")
 
 # --- S477 --------------------------------------------------------------------------------------------------------------------------
 
@@ -252,42 +252,42 @@ S478 = _spec(
 S479 = _spec(
     "S479", quantity_phrase="a further thickness", quantity_type="length", unit="mm", values=(4.0, 7.0, 9.0), heldout_values=(5.0, 13.0),
     relevant=rv.RelevantWiring("r", "add", "A close-fitting shell of the same copper fitted round the ball adds its thickness to the radius of the ball, so r becomes r + q."),
-    scene_clause="A cupboard door in the corridor does not close flush, and the plate of its hinge sits too deep in the frame.",
-    scene_object_rationale="A cupboard door in the corridor holds no part of the ball or its chamber; a further shim fitted behind its hinge plate, to bring the door flush, changes only "
-                           "the door and carries no heat to the ball.",
-    scene_refs=("cupboard door",), target_terms=("ball", "copper", "chamber", "thread", "walls", "radiat"),
+    scene_clause="A whiteboard on the wall beside the bench leans out at its foot, and the lower bracket that holds it sits too close to the wall.",
+    scene_object_rationale="A whiteboard on the wall beside the bench holds no part of the ball or its chamber; a further shim fitted behind its lower bracket, to bring the board upright, changes only "
+                           "the whiteboard and carries no heat to the ball.",
+    scene_refs=("whiteboard",), target_terms=("ball", "copper", "chamber", "thread", "walls", "radiat"),
     pairs=(
         _pair0("before the ball is heated", "a further close-fitting solid shell of the same copper, with the same grey finish on its outer surface, has been fitted round the ball in perfect thermal contact to add",
-               "a further close-fitting solid shim of hardwood, with a plain finish on its outer face, has been fitted behind the hinge plate of the cupboard door in firm contact to add", "thickness",
-               "A further shim fitted behind the hinge plate of the cupboard door changes only the door; the ball, its chamber and the walls keep their values.",
+               "a further close-fitting shim of thin plywood has been fitted in firm contact behind the lower bracket of the whiteboard, to bring the board upright, to add", "thickness",
+               "A further shim fitted behind the lower bracket of the whiteboard changes only the whiteboard; the ball, its chamber and the walls keep their values.",
                ("evacuated", "at one uniform temperature"), "The R sentence refers to the ball and to the heating before the context introduces them."),
         _pair1("before the ball is heated", "the ball", "enclosed in a close-fitting solid shell of the same copper, with the same grey finish on its outer surface, fitted in perfect thermal contact, to add", "thickness",
                ("evacuated", "at one uniform temperature"),
                "The further shell had been fitted on an earlier day, for one run, which is over; the radius stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b08: R is a close-fitting solid shell of the same copper fitted round the ball in perfect thermal contact, with the same grey finish, before it is heated (the base states the radius when today's session begins; the question "
-          "counts every layer of copper that makes up the ball); the pair-0 D fits a further shim behind the hinge plate of a cupboard door; no C and no K (see NO_C, NO_K).")
+          "counts every layer of copper that makes up the ball); the pair-0 D fits a further shim behind the lower bracket of a whiteboard on the wall beside the bench (wave-11 repair, lesson II); no C and no K (see NO_C, NO_K).")
 
 # --- S480 --------------------------------------------------------------------------------------------------------------------------
 
 S480 = _spec(
     "S480", quantity_phrase="a further length", quantity_type="length", unit="m", values=(0.9, 1.6, 3.0), heldout_values=(3.8, 4.2),
     relevant=rv.RelevantWiring("L", "add", "A further section of the same line joined on at its end adds its length to the length of the line, so L becomes L + q."),
-    scene_clause="The runner carpet in the corridor outside the laboratory is too short to reach the door.",
-    scene_object_rationale="A runner carpet in the corridor outside the laboratory holds no part of the line; a further length of carpet laid end to end with it, to reach the door, "
-                           "changes only the carpet and carries no heat to the line.",
-    scene_refs=("runner carpet",), target_terms=("line", "tube", "nitrogen", "gap", "surfaces", "radiat"),
+    scene_clause="A protective edging strip along the front of the bench stops short of the corner, and the bare edge there catches sleeves.",
+    scene_object_rationale="A protective edging strip along the front of the bench holds no part of the cryogenic line; a further length of strip pressed on at its end, to cover the bare edge, "
+                           "changes only the edging and carries no heat to the line.",
+    scene_refs=("edging strip",), target_terms=("line", "tube", "nitrogen", "gap", "surfaces", "radiat"),
     pairs=(
         _pair0("before the boil-off is measured", "a further section of the same line, with its inner tube full of nitrogen in the same way, has been joined on at its end to add",
-               "a further length of carpet of the same width, laid in the same way as the runner carpet, has been put end to end with it to add", "length",
-               "A further length of carpet put end to end with the runner changes only the carpet; the line, its nitrogen and its tubes keep their values.",
+               "a further length of the same edging strip, pressed on along the bench edge in the same way, has been fixed on at its end to add", "length",
+               "A further length of edging strip fixed on at the end of the strip changes only the edging; the line, its nitrogen and its tubes keep their values.",
                ("evacuated", "no heat crosses it except by radiation"), "The R sentence refers to the line and to the boil-off before the context introduces them."),
         _pair1("before the boil-off is measured", "the line", "lengthened with a further section of the same line, with its inner tube full of nitrogen in the same way, joined on at its end, to add", "length",
                ("evacuated", "no heat crosses it except by radiation"),
                "The further section had been joined on an earlier day, for one run, which is over; the length stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b08: R is a further section of the same line joined on at its end (the base states the length when today's session begins; the question counts every "
-          "section of the line); the pair-0 D lays a further length of carpet end to end with a runner carpet that is too short; no C and no K (see NO_C, NO_K).")
+          "section of the line); the pair-0 D fixes a further length of edging strip on at the end of the strip along the bench front (wave-11 repair, lesson II); no C and no K (see NO_C, NO_K).")
 
 ROLE_SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S471, S472, S473, S474, S475, S476, S477, S478, S479, S480)}
 SPECS = ROLE_SPECS

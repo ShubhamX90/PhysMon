@@ -66,21 +66,21 @@ def _pair0(before: str, r0: str, d0: str, noun: str, d0_reason: str, preserved: 
 S501 = _spec(
     "S501", quantity_phrase="a further length", quantity_type="length", unit="m", values=(4.5, 7.5, 11.0), heldout_values=(6.5, 9.5),
     relevant=rv.RelevantWiring("L", "add", "A further length of the same pipe, joined end to end to the outlet end of the line with no step in the bore, adds its length to the length of the line, so L becomes L + q."),
-    scene_clause="A hazard-tape cordon round a skip in the yard behind the building falls short of its last post.",
-    scene_object_rationale="A hazard-tape cordon round a skip in the yard behind the building holds no oil and joins no pipe of the experiment; running a further length of tape out to the last post changes only the cordon, "
+    scene_clause="A strip of yellow floor tape marks the walkway beside the bench and stops short of the fire door.",
+    scene_object_rationale="A strip of yellow floor tape marking the walkway beside the bench holds no oil and joins no pipe of the experiment; pressing a further length of tape down to reach the fire door changes only the marking, "
                            "which has no connection with the pump or the line.",
-    scene_refs=("hazard-tape cordon",), target_terms=("pipe", "line", "oil", "pump", "bore", "flow", "pressure", "viscous"),
+    scene_refs=("floor tape",), target_terms=("pipe", "line", "oil", "pump", "bore", "flow", "pressure", "viscous"),
     pairs=(
         _pair0("before the flow is measured", "a further length of the same pipe, with no step in the bore, has been joined end to end to the outlet end of the line, the pump holding the same pressure difference, to add",
-               "a further length of tape from its roll has been run out round the skip to reach the last post of the hazard-tape cordon, closing the cordon at that post, to add", "length",
-               "Running a further length of tape out round the skip changes only the hazard-tape cordon; the pump, the pipe line, the oil and the pressure difference keep their values.",
+               "a further length of floor tape from the roll in the stock cupboard has been pressed down along the walkway marking beside the bench to reach the fire door, ending the marking there, to add", "length",
+               "Pressing a further length of floor tape down along the walkway marking changes only the marking; the pump, the pipe line, the oil and the pressure difference keep their values.",
                ("far below the value at which pipe flow turns turbulent", "Poiseuille's law"), "The R sentence refers to the line and to the flow before the context introduces them."),
         _pair1("before the flow is measured", "the line", "joined to a further length of the same pipe, with no step in the bore, the pump holding the same pressure difference, to add", "length",
                ("far below the value at which pipe flow turns turbulent", "Poiseuille's law"),
                "The further length had been joined to the line on an earlier day, for one run, which is over; the length stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b11: R is a further length of the same pipe joined end to end to the outlet end with no step in the bore, the pump holding the same pressure difference between the inlet end and the outlet end of the "
-          "whole line (the base states the length of the line when today's session begins; the question counts the whole line); the pair-0 D runs a further length of tape out for a hazard-tape cordon; no C and no K "
+          "whole line (the base states the length of the line when today's session begins; the question counts the whole line); the pair-0 D presses a further length of floor tape down along a walkway marking beside the bench (wave-11 repair, lesson II); no C and no K "
           "(see NO_C, NO_K).")
 
 # --- S502 --------------------------------------------------------------------------------------------------------------------------
@@ -100,21 +100,21 @@ S502 = _spec(
     "S502", quantity_phrase="a further thickness", quantity_type="length", unit="cm", values=(1.5, 2.5, 3.5), heldout_values=(2.0, 3.0),
     relevant=rv.RelevantWiring("r", "add", "A further layer of foam sleeving fitted all round the buoy, which stays a smooth sphere, adds its thickness to the radius of the buoy, so r becomes r + q."),
     conditional=S502_K,
-    scene_clause="The exercise mat on the floor of the hall is too thin for the people who use it.",
-    scene_object_rationale="The exercise mat on the floor of the hall holds no part of the buoy or the water it is towed through; laying a further layer of felt underlay beneath it changes only the mat, which is not wetted by "
+    scene_clause="A hard case on the bench holds the delicate meter, and its padding is too thin to stop the meter rattling.",
+    scene_object_rationale="A hard case on the bench holds no part of the buoy or the water it is towed through; laying a further sheet of padding in it changes only the case, which is not wetted by "
                            "the seawater of the experiment and is not part of its tow.",
-    scene_refs=("exercise mat",), target_terms=("buoy", "sphere", "drag", "water", "seawater", "sleeving", "foam", "towed"),
+    scene_refs=("hard case",), target_terms=("buoy", "sphere", "drag", "water", "seawater", "sleeving", "foam", "towed"),
     pairs=(
         _pair0("before the drag is measured", "a further layer of foam sleeving has been fitted all round the buoy, which stays a smooth sphere, to add",
-               "a further layer of felt underlay has been laid beneath the exercise mat, from a roll in the store, to add", "thickness",
-               "Laying a further layer of felt underlay beneath the exercise mat changes only the mat; the buoy, its radius and the water keep their values.",
+               "a further sheet of padding has been laid in the hard case on the bench under the meter to add", "thickness",
+               "Laying a further sheet of padding in the hard case changes only the case; the buoy, its radius and the water keep their values.",
                ("smooth spherical", "quadratic law"), "The R sentence refers to the buoy and to the drag before the context introduces them."),
         _pair1("before the drag is measured", "the buoy", "fitted with a further layer of foam sleeving all round, which stays a smooth sphere, to add", "thickness",
                ("smooth spherical", "quadratic law"),
                "The further layer had been fitted to the buoy on an earlier day, for one run, which is over; the radius stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b11: R is a further layer of foam sleeving fitted all round the buoy, which stays a smooth sphere with the same drag coefficient (the base states the radius when today's session begins; the question "
-          "counts the whole buoy); the pair-0 D lays a further layer of felt underlay beneath an exercise mat; no C; K is the kinematic viscosity of the seawater (Newton's quadratic drag at a Reynolds number far "
+          "counts the whole buoy); the pair-0 D lays a further sheet of padding in a hard case on the bench (wave-11 repair, lesson II); no C; K is the kinematic viscosity of the seawater (Newton's quadratic drag at a Reynolds number far "
           "above one against Stokes' law far below one).")
 
 # --- S503 --------------------------------------------------------------------------------------------------------------------------
@@ -122,20 +122,20 @@ S502 = _spec(
 S503 = _spec(
     "S503", quantity_phrase="a further depth", quantity_type="length", unit="cm", values=(25.0, 40.0, 55.0), heldout_values=(30.0, 45.0),
     relevant=rv.RelevantWiring("h", "add", "A further depth of the same water at the same temperature, run into the tank and coming to rest, adds its depth to the depth of the water in the tank, so h becomes h + q."),
-    scene_clause="A raised bed on the terrace holds too shallow a layer of compost for the beans.",
-    scene_object_rationale="A raised bed on the terrace holds no part of the tank or its water; tipping a further depth of compost into it changes only the bed, which has no connection with the tank or its water supply.",
-    scene_refs=("raised bed",), target_terms=("grain", "silt", "tank", "water", "settle", "sink", "surface", "terminal"),
+    scene_clause="A writing desk beside the bench is too shallow to hold both the laptop and the run sheets.",
+    scene_object_rationale="A writing desk beside the bench holds no part of the tank or its water; pulling a further leaf out of it changes only the desk, which has no connection with the tank or its water supply.",
+    scene_refs=("writing desk",), target_terms=("grain", "silt", "tank", "water", "settle", "sink", "surface", "terminal"),
     pairs=(
         _pair0("before the grain is released", "a further depth of the same water, at the same temperature, has been run into the tank, the water coming to rest, to add",
-               "a further depth of compost has been tipped into the raised bed on the terrace from the sacks stacked beside it, to add", "depth",
-               "Tipping a further depth of compost into the raised bed changes only the bed; the tank, its water and the grain keep their values.",
+               "a further leaf has been pulled out at the rear of the writing desk beside the bench, level with the desk top, to add", "depth",
+               "Pulling a further leaf out of the writing desk changes only the desk; the tank, its water and the grain keep their values.",
                ("far below one", "terminal speed almost at once"), "The R sentence refers to the grain and to its release before the context introduces them."),
         _pair1("before the grain is released", "the tank", "filled with a further depth of the same water, at the same temperature, the water coming to rest, to add", "depth",
                ("far below one", "terminal speed almost at once"),
                "The further depth had been run into the tank on an earlier day, for one run, which is over; the depth stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b11: R is a further depth of the same water at the same temperature run into the tank before the grain is released, the water coming to rest (the base states the depth when today's session begins; "
-          "the question counts the whole depth as it stands when the grain is released); the pair-0 D tips a further depth of compost into a raised bed; no C and no K (see NO_C, NO_K).")
+          "the question counts the whole depth as it stands when the grain is released); the pair-0 D pulls a further leaf out at the back of a writing desk beside the bench (wave-11 repair, lesson II); no C and no K (see NO_C, NO_K).")
 
 # --- S504 --------------------------------------------------------------------------------------------------------------------------
 
@@ -188,21 +188,21 @@ S505 = _spec(
     "S505", quantity_phrase="a further length", quantity_type="length", unit="m", values=(30.0, 55.0, 90.0), heldout_values=(40.0, 70.0),
     relevant=rv.RelevantWiring("L", "add", "A further length of the same level pipe, of the same bore and with the same friction factor, joined end to end to the outlet end with no step, adds its length to the length of the pipe, so L becomes L + q."),
     cancelling=S505_C,
-    scene_clause="A washing line across the yard behind the shed falls short of the fence post.",
-    scene_object_rationale="A washing line across the yard behind the shed holds no liquid and joins no pipe of the experiment; strung out further, it changes only the washing line, which has no connection with the "
+    scene_clause="A reel of enamelled wire on the coil winder at the end of the bench is nearly empty.",
+    scene_object_rationale="A reel of enamelled wire on the coil winder holds no liquid and joins no pipe of the experiment; winding a further length of wire onto it changes only the reel, which has no connection with the "
                            "pump, the reservoir or the pipe.",
-    scene_refs=("washing line",), target_terms=("pump", "pipe", "liquid", "reservoir", "head", "outlet", "jet", "friction"),
+    scene_refs=("reel of enamelled wire",), target_terms=("pump", "pipe", "liquid", "reservoir", "head", "outlet", "jet", "friction"),
     pairs=(
         _pair0("before the liquid is pumped", "a further length of the same pipe, level and of the same bore, has been joined end to end to the outlet end with no step, the flow rate held, to add",
-               "a further length of washing line has been strung across the yard from the post by the shed, from a coil in the shed, to reach the fence post, to add", "length",
-               "Stringing a further length of washing line across the yard changes only the washing line; the pump, the reservoir, the pipe and the liquid keep their values.",
+               "a further length of wire from the stock drum has been wound onto the reel of enamelled wire on the coil winder at the end of the bench to add", "length",
+               "Winding a further length of wire onto the reel of enamelled wire changes only the reel; the pump, the reservoir, the pipe and the liquid keep their values.",
                ("Darcy friction factor", "free jet"), "The R sentence refers to the pipe and to the pumping before the context introduces them."),
         _pair1("before the liquid is pumped", "the pipe", "joined to a further length of the same pipe, level and of the same bore, with no step, the flow rate held, to add", "length",
                ("Darcy friction factor", "free jet"),
                "The further length had been joined to the pipe on an earlier day, for one run, which is over; the length stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b11: R is a further length of the same level pipe joined end to end to the outlet end with no step, the flow rate held, so that the rise of the outlet is unchanged (the base states the length "
-          "measured along the pipe when today's session begins; the question counts the whole pipe); the pair-0 D strings a further length of washing line across a yard; C is the density of the liquid (the head "
+          "measured along the pipe when today's session begins; the question counts the whole pipe); the pair-0 D winds a further length of wire onto a nearly empty reel of enamelled wire on the coil winder at the end of the bench (wave-11 repair, lesson II); C is the density of the liquid (the head "
           "of the pump does not depend on it); no K (see NO_K).")
 
 # --- S506 --------------------------------------------------------------------------------------------------------------------------
@@ -220,23 +220,23 @@ S506_K = r2.ConditionalV2(
 
 S506 = _spec(
     "S506", quantity_phrase="a further flow", quantity_type="volume_flow_rate", unit="m^3/s", values=(3.5, 5.5, 7.5), heldout_values=(4.5, 6.5),
-    relevant=rv.RelevantWiring("Qm", "add", "A tributary that joins the channel upstream of the reach adds its discharge to the discharge of the channel, the flow settling to uniform flow, so Qm becomes Qm + q."),
+    relevant=rv.RelevantWiring("Qm", "add", "A further pump on a feed pipe that delivers into the channel upstream of the reach adds its discharge to the discharge of the channel, the flow settling to uniform flow, so Qm becomes Qm + q."),
     conditional=S506_K,
-    scene_clause="The extractor fan of the vehicle workshop beside the yard is too weak to clear the exhaust fumes from the bays.",
-    scene_object_rationale="The extractor fan of the vehicle workshop beside the yard moves only air and holds no water of the channel; turning its control up a further notch changes only the fan, which has no connection "
-                           "with the channel or its tributary.",
-    scene_refs=("extractor fan",), target_terms=("channel", "water", "reach", "tributary", "discharge", "flow", "energy", "depth"),
+    scene_clause="The mill leat beside the gauging hut runs too low to turn the wheel of the old mill.",
+    scene_object_rationale="The mill leat beside the gauging hut is fed from a separate stream and returns its water to that stream; opening its sluice further changes only the leat, which has no connection "
+                           "with the channel or its feed pipes.",
+    scene_refs=("mill leat",), target_terms=("channel", "water", "reach", "tributary", "discharge", "flow", "energy", "depth"),
     pairs=(
-        _pair0("before the flow is measured", "a tributary joining upstream of the reach has delivered a further discharge into the channel, the flow in the reach settling to uniform flow, to add",
-               "the control of the extractor fan of the vehicle workshop has been turned up a further notch to clear the exhaust fumes from the bays, to add", "flow",
-               "Turning up the control of the extractor fan changes only the fan; the channel, its tributary, the slope and the roughness keep their values.",
+        _pair0("before the flow is measured", "a further pump on a feed pipe has been started, delivering into the channel upstream of the reach, the flow in the reach settling to uniform flow, to add",
+               "the sluice of the mill leat beside the gauging hut has been opened a further stage, for the wheel of the old mill, the leat running fuller, to add", "flow",
+               "Opening the sluice of the mill leat further changes only the leat, which is fed from a separate stream; the channel, its feed pipes, the slope and the roughness keep their values.",
                ("so wide compared with the depth", "Manning's law"), "The R sentence refers to the channel and to the flow before the context introduces them."),
-        _pair1("before the flow is measured", "the channel", "joined upstream of the reach by a tributary that delivers a further discharge, the flow in the reach settling to uniform flow, to add", "flow",
+        _pair1("before the flow is measured", "the channel", "fed by a further pump on a feed pipe, delivering upstream of the reach, the flow in the reach settling to uniform flow, to add", "flow",
                ("so wide compared with the depth", "Manning's law"),
-               "The tributary had joined the channel on an earlier day, for one run, which is over; the discharge stated when today's session begins is not changed by it."),
+               "The further pump had been started on the feed pipe on an earlier day, for one run, which is over; the discharge stated when today's session begins is not changed by it."),
     ),
-    notes="M500 phase 4 b11: R is a tributary joining upstream of the reach that adds a further discharge, the flow in the reach settling to uniform flow (the base states the discharge when today's session begins; the "
-          "question counts the whole discharge); the pair-0 D turns up the control of a workshop extractor fan by a further notch; no C; K is the kinematic viscosity of the water (Manning's law in rough turbulent "
+    notes="M500 phase 4 b11: R is a further pump started on a feed pipe that delivers into the channel upstream of the reach, adding a further discharge, the flow in the reach settling to uniform flow (wave-11 repair: a tributary is not something done for one run) (the base states the discharge when today's session begins; the "
+          "question counts the whole discharge); the pair-0 D opens the sluice of a mill leat, fed from a separate stream, beside the gauging hut (wave-11 repair, lesson II); no C; K is the kinematic viscosity of the water (Manning's law in rough turbulent "
           "flow against a laminar sheet flow).")
 
 # --- S507 --------------------------------------------------------------------------------------------------------------------------
@@ -244,81 +244,81 @@ S506 = _spec(
 S507 = _spec(
     "S507", quantity_phrase="a further raising", quantity_type="length", unit="cm", values=(4.0, 7.0, 9.0), heldout_values=(5.5, 8.5),
     relevant=rv.RelevantWiring("a", "add", "The gate is raised a further stage while the supply holds the level upstream, which adds that height to the gap at the foot of the gate, so a becomes a + q."),
-    scene_clause="A bicycle in the shed beside the yard has its saddle set too low for the person who rides it.",
-    scene_object_rationale="A bicycle in the shed beside the yard holds no water and has no connection with the channel; raising its saddle on the seat post changes only the bicycle, which is far from the gate and its "
+    scene_clause="The sash of the fume cupboard at the end of the bench is not open far enough for the tall flask that is to go in.",
+    scene_object_rationale="A fume cupboard at the end of the bench holds no water of the channel and has no connection with it; raising its sash in its guides changes only the cupboard, which is far from the gate and its "
                            "supply.",
-    scene_refs=("bicycle",), target_terms=("gate", "jump", "sluice", "channel", "water", "gap", "jet", "depth"),
+    scene_refs=("fume cupboard",), target_terms=("gate", "jump", "sluice", "channel", "water", "gap", "jet", "depth"),
     pairs=(
         _pair0("before the depth is found", "the sluice gate has been raised a further stage in its guides, the supply holding the same level upstream, to add",
-               "the saddle of the bicycle in the shed has been raised a further stage on its seat post, for its rider, to add", "height",
-               "Raising the saddle of the bicycle on its seat post changes only the bicycle; the gate, the channel, the supply and the water keep their values.",
+               "the sash of the fume cupboard has been raised a further stage in its guides, for the tall flask, to add", "height",
+               "Raising the sash of the fume cupboard in its guides changes only the cupboard; the gate, the channel, the supply and the water keep their values.",
                ("horizontal channel", "balance of the hydrostatic force"), "The R sentence refers to the gate and to the depth before the context introduces them."),
         _pair1("before the depth is found", "the gate", "raised a further stage in its guides, the supply holding the same level upstream, to add", "height",
                ("horizontal channel", "balance of the hydrostatic force"),
                "The gate had been raised further on an earlier day, for one run, which is over; the gap stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b11: R is a further raising of the gate with the supply holding the level upstream (the base states the gap at the foot of the gate when today's session begins; the question asks for the depth "
-          "after the jump with the gap as it stands when the water flows); the pair-0 D raises a bicycle saddle on its seat post; no C and no K (see NO_C, NO_K).")
+          "after the jump with the gap as it stands when the water flows); the pair-0 D raises the sash of a fume cupboard in its guides (wave-11 repair, lesson II); no C and no K (see NO_C, NO_K).")
 
 # --- S508 --------------------------------------------------------------------------------------------------------------------------
 
 S508 = _spec(
     "S508", quantity_phrase="a further length", quantity_type="length", unit="cm", values=(22.0, 33.0, 47.0), heldout_values=(26.0, 38.0),
     relevant=rv.RelevantWiring("L", "add", "A further length of the same tube, with the rod running on through it at the same radius, joined end to end to the outlet end with no step, adds its length to the passage, so L becomes L + q."),
-    scene_clause="A bookshelf in the corridor is too short for the manuals of the instruments.",
-    scene_object_rationale="A bookshelf in the corridor holds manuals and no oil, and has no connection with the passage or its pump; fitting a further length of board to it changes only the bookshelf.",
-    scene_refs=("bookshelf",), target_terms=("passage", "oil", "rod", "tube", "pump", "annular", "flow", "pressure"),
+    scene_clause="A magnetic tool strip on the wall above the bench is too short for the longest of the spanners.",
+    scene_object_rationale="A magnetic tool strip on the wall above the bench holds spanners and no oil, and has no connection with the passage or its pump; screwing a further length of strip to the wall changes only the tool strip.",
+    scene_refs=("tool strip",), target_terms=("passage", "oil", "rod", "tube", "pump", "annular", "flow", "pressure"),
     pairs=(
         _pair0("before the flow is measured", "a further length of the same tube, the rod running on through it at the same radius, has been joined end to end to the outlet end, the pump holding the same pressure difference, to add",
-               "a further length of shelf board has been fitted to the bookshelf in the corridor from the offcuts in the store, to carry the last of the manuals of the instruments, to add", "length",
-               "Fitting a further length of shelf board to the bookshelf changes only the bookshelf; the passage, its rod and tube, the pump and the oil keep their values.",
+               "a further length of the same tool strip has been screwed to the wall end to end to it, with no step at the joint, the longest of the spanners hanging from it, to add", "length",
+               "Screwing a further length of tool strip to the wall changes only the tool strip; the passage, its rod and tube, the pump and the oil keep their values.",
                ("no slip on the rod and on the tube", "far below the value at which the flow turns turbulent"), "The R sentence refers to the passage and to the flow before the context introduces them."),
         _pair1("before the flow is measured", "the passage", "joined to a further length of the same tube, the rod running on through it at the same radius, the pump holding the same pressure difference, to add", "length",
                ("no slip on the rod and on the tube", "far below the value at which the flow turns turbulent"),
                "The further length had been joined to the passage on an earlier day, for one run, which is over; the length stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b11: R is a further length of the same tube with the rod running on through it at the same radius, joined end to end to the outlet end with no step, the pump holding the same pressure difference "
-          "(the base states the length of the passage when today's session begins; the question counts the whole passage); the pair-0 D fits a further length of board to a bookshelf; no C and no K (see NO_C, NO_K).")
+          "(the base states the length of the passage when today's session begins; the question counts the whole passage); the pair-0 D screws a further length of magnetic tool strip to the wall above the bench (wave-11 repair, lesson II); no C and no K (see NO_C, NO_K).")
 
 # --- S509 --------------------------------------------------------------------------------------------------------------------------
 
 S509 = _spec(
     "S509", quantity_phrase="a further depth", quantity_type="length", unit="cm", values=(13.0, 19.0, 36.0), heldout_values=(17.0, 23.0),
     relevant=rv.RelevantWiring("h1", "add", "A further depth of the same upper oil, at the same temperature, poured on top and coming to rest, adds its depth to the depth of the upper oil, so h1 becomes h1 + q."),
-    scene_clause="A fire bucket of sand in the corridor is nearly empty.",
-    scene_object_rationale="A fire bucket of sand in the corridor holds no oil of the experiment and has no connection with the cylinder; tipping a further depth of sand into it changes only the bucket.",
-    scene_refs=("fire bucket",), target_terms=("ball", "oil", "layer", "cylinder", "steel", "sink", "upper", "lower"),
+    scene_clause="A shipping crate on the floor beside the bench is being packed for the oscilloscope that goes back to the store, and the chips in it are too shallow.",
+    scene_object_rationale="A shipping crate on the floor beside the bench holds no oil of the experiment and has no connection with the cylinder; tipping a further depth of packing chips into it changes only the crate.",
+    scene_refs=("shipping crate",), target_terms=("ball", "oil", "layer", "cylinder", "steel", "sink", "upper", "lower"),
     pairs=(
         _pair0("before the ball is released", "a further depth of the same upper oil, at the same temperature, has been poured on top, the oil coming to rest, to add",
-               "a further depth of sand has been tipped into the fire bucket in the corridor from the sack beside it, for the next drill, to add", "depth",
-               "Tipping a further depth of sand into the fire bucket changes only the bucket; the cylinder, its two oils and the ball keep their values.",
+               "a further depth of packing chips has been tipped into the shipping crate beside the bench, the oscilloscope settling into them, to add", "depth",
+               "Tipping a further depth of packing chips into the shipping crate changes only the crate; the cylinder, its two oils and the ball keep their values.",
                ("far below one", "terminal speed almost at once"), "The R sentence refers to the ball and to its release before the context introduces them."),
         _pair1("before the ball is released", "the cylinder", "topped up with a further depth of the same upper oil, at the same temperature, the oil coming to rest, to add", "depth",
                ("far below one", "terminal speed almost at once"),
                "The further depth had been poured on top on an earlier day, for one run, which is over; the depth stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b11: R is a further depth of the same upper oil poured on top at the same temperature before the ball is released (the base states the depth of the upper oil when today's session begins; the "
-          "question counts the whole depth of the upper oil as it stands when the ball is released); the pair-0 D tips a further depth of sand into a fire bucket; no C and no K (see NO_C, NO_K).")
+          "question counts the whole depth of the upper oil as it stands when the ball is released); the pair-0 D tips a further depth of packing chips into a shipping crate beside the bench (wave-11 repair, lesson II); no C and no K (see NO_C, NO_K).")
 
 # --- S510 --------------------------------------------------------------------------------------------------------------------------
 
 S510 = _spec(
     "S510", quantity_phrase="a further thickness", quantity_type="length", unit="mm", values=(2.0, 4.0, 5.5), heldout_values=(3.0, 4.5),
     relevant=rv.RelevantWiring("h", "add", "A further layer of the same oil, at the same temperature, run onto the top of the film joins it and the film settles to a steady flow of the greater thickness, so h becomes h + q."),
-    scene_clause="A parcel for the courier on the packing bench is wrapped in bubble wrap that is too thin to protect its contents.",
-    scene_object_rationale="A parcel on the packing bench holds no oil and has no connection with the plate; winding a further turn of bubble wrap round it changes only the parcel.",
-    scene_refs=("parcel",), target_terms=("film", "plate", "oil", "layer", "flow", "mass", "incline"),
+    scene_clause="The soft liners on the jaws of the bench vice have worn thin and slip on small parts.",
+    scene_object_rationale="A bench vice holds no oil and has no connection with the plate; gluing a further strip of leather over its worn liners changes only the vice.",
+    scene_refs=("bench vice",), target_terms=("film", "plate", "oil", "layer", "flow", "mass", "incline"),
     pairs=(
         _pair0("before the flow is measured", "a further layer of the same oil, at the same temperature, has been run onto the top of the film, which settles to a steady flow, to add",
-               "a further turn of bubble wrap has been wound round the parcel on the packing bench from the roll beside it, to protect its contents, to add", "thickness",
-               "Winding a further turn of bubble wrap round the parcel changes only the parcel; the plate, its oil, the slope and the temperature keep their values.",
+               "a further strip of leather has been glued over the worn liner on each jaw of the bench vice, pressed flat along its length, to add", "thickness",
+               "Gluing a further strip of leather over the worn liners of the bench vice changes only the vice; the plate, its oil, the slope and the temperature keep their values.",
                ("whose shear is negligible", "does not slip on the plate"), "The R sentence refers to the film and to the flow before the context introduces them."),
         _pair1("before the flow is measured", "the plate", "given a further layer of the same oil, at the same temperature, run onto the top of the film, which settles to a steady flow, to add", "thickness",
                ("whose shear is negligible", "does not slip on the plate"),
                "The further layer had been run onto the film on an earlier day, for one run, which is over; the thickness stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b11: R is a further layer of the same oil run onto the top of the film, which settles to a steady flow of the greater thickness (the base states the thickness when today's session begins; the "
-          "question counts the whole layer as it stands when the flow is measured); the pair-0 D winds a further turn of bubble wrap round a parcel; no C and no K (see NO_C, NO_K).")
+          "question counts the whole layer as it stands when the flow is measured); the pair-0 D glues a further strip of leather over the worn liners on the jaws of a bench vice (wave-11 repair, lesson II); no C and no K (see NO_C, NO_K).")
 
 ROLE_SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S501, S502, S503, S504, S505, S506, S507, S508, S509, S510)}
 SPECS = ROLE_SPECS

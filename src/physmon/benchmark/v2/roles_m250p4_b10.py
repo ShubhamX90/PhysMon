@@ -114,21 +114,21 @@ S492 = _spec(
     "S492", quantity_phrase="a further length", quantity_type="length", unit="cm", values=(18.0, 22.0, 38.0), heldout_values=(24.0, 52.0),
     relevant=rv.RelevantWiring("L", "add", "A further length of the same tube, closed off and with its walls at the same temperature, adds its length to the length of the cavity, so L becomes L + q."),
     cancelling=S492_C,
-    scene_clause="A telescopic extension pole stands in the corner of the hall, and it is too short to reach the lamp that is to be changed.",
-    scene_object_rationale="A telescopic extension pole in the corner of the hall holds no part of the furnace or its radiation; drawing it out further, to reach the lamp, changes only the pole, which is not "
+    scene_clause="The keyboard tray under the bench for the logging computer does not slide out far enough for the observer to type at it.",
+    scene_object_rationale="A keyboard tray under the bench holds no part of the furnace or its radiation; drawing it out further, to reach the keyboard, changes only the tray, which is not "
                            "part of the cavity.",
-    scene_refs=("extension pole",), target_terms=("cavity", "furnace", "radiation", "tube", "walls", "wall", "energy", "temperature"),
+    scene_refs=("keyboard tray",), target_terms=("cavity", "furnace", "radiation", "tube", "walls", "wall", "energy", "temperature"),
     pairs=(
         _pair0_by("before the energy is worked out", "the cavity of the furnace has been lengthened, still closed at both ends and with all its walls at the same temperature, by",
-                  "the telescopic extension pole kept in the corner of the hall for changing the ceiling lamps has been drawn out by",
-                  "Drawing the telescopic extension pole out further changes only the pole; the furnace, its cavity and the temperature of its walls keep their values.",
+                  "the keyboard tray under the bench that carries the keyboard for the logging computer has been drawn out on its runners by",
+                  "Drawing the keyboard tray out further changes only the tray; the furnace, its cavity and the temperature of its walls keep their values.",
                   ("closed at both ends", "in equilibrium with its walls"), "The R sentence refers to the cavity and to the energy before the context introduces them."),
-        _pair1_by("before the energy is worked out", "the cavity", "made longer with a further length of the same tube, still closed at both ends and with all its walls at the same temperature, by",
+        _pair1_by("before the energy is worked out", "the cavity", "extended with a further section of the same tube, the cavity closed at both ends and all its walls brought up to the same uniform temperature, by",
                   ("closed at both ends", "in equilibrium with its walls"),
                   "The further length had been joined to the cavity on an earlier day, for one run, which is over; the length stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b10: R is a further length of the same tube joined to the cavity, closed off, with its walls at the same temperature and the radiation filling it (the base states the length when "
-          "today's session begins; the question counts the whole length of the cavity); the pair-0 D draws a telescopic extension pole out further; C is the emissivity of the inner walls (Kirchhoff's law: "
+          "today's session begins; the question counts the whole length of the cavity); the pair-0 D draws a keyboard tray under the bench out further (wave-11 repair, lesson II; R1 now has the furnace brought up to temperature after the section is fitted); C is the emissivity of the inner walls (Kirchhoff's law: "
           "it cancels from the energy density); no K (see NO_K).")
 
 # --- S493 --------------------------------------------------------------------------------------------------------------------------
@@ -136,21 +136,21 @@ S492 = _spec(
 S493 = _spec(
     "S493", quantity_phrase="a further quantity of heat", quantity_type="heat", unit="kJ", values=(0.6, 0.9, 3.4), heldout_values=(1.7, 2.8),
     relevant=rv.RelevantWiring("Eh", "add", "A further quantity of heat delivered to the crystal by the same heater, all stored as quanta, adds to the heat delivered, so Eh becomes Eh + q."),
-    scene_clause="A pan of soup stands on a hob in the staff kitchen at the end of the corridor, and the soup is too cool to serve.",
-    scene_object_rationale="A pan of soup on a hob in the staff kitchen holds no part of the crystal or its heater; giving the soup further heat, to serve it hot, changes only the soup, and the hob is not "
+    scene_clause="A beaker of water on the hot plate by the window is being warmed to rinse the sample holders, and the water is still too cool.",
+    scene_object_rationale="A beaker of water on the hot plate by the window holds no part of the crystal or its heater; giving the water further heat, to rinse the sample holders warm, changes only the water, and the hot plate is not "
                            "connected to the crystal.",
-    scene_refs=("pan of soup",), target_terms=("crystal", "heater", "oscillator", "quanta", "quantum", "entropy", "equilibrium"),
+    scene_refs=("hot plate",), target_terms=("crystal", "heater", "oscillator", "quanta", "quantum", "entropy", "equilibrium"),
     pairs=(
         _pair0_by("before the entropy is worked out", "the heat delivered to the crystal by the heater has been increased, the crystal reaching equilibrium, by",
-                  "the heat given to the pan of soup by the hob has been increased, the soup warming through, by",
-                  "Giving the soup in the pan further heat changes only the soup; the crystal, its heater and the oscillators keep their values.",
+                  "the heat given to the beaker of water by the hot plate has been increased, the water warming through, by",
+                  "Giving the water in the beaker further heat changes only the water; the crystal, its heater and the oscillators keep their values.",
                   ("thermally insulated", "equally likely"), "The R sentence refers to the crystal and to the entropy before the context introduces them."),
         _pair1("before the entropy is worked out", "the crystal", "given a further quantity of heat by the heater, the crystal reaching equilibrium, to add", "heat",
                ("thermally insulated", "equally likely"),
                "The further heat had been delivered on an earlier day, for one run, which is over; the heat stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b10: R is a further quantity of heat delivered to the crystal by the same heater, all stored as quanta (the base states the heat delivered when today's session begins, with the "
-          "oscillators starting in their ground states; the question counts all the heat delivered); the pair-0 D gives a pan of soup on a hob further heat; no C and no K (see NO_C, NO_K).")
+          "oscillators starting in their ground states; the question counts all the heat delivered); the pair-0 D gives a beaker of water on a hot plate further heat (wave-11 repair, lesson II; the repair also states 1 meV in joules); no C and no K (see NO_C, NO_K).")
 
 # --- S494 --------------------------------------------------------------------------------------------------------------------------
 
@@ -168,20 +168,20 @@ S494 = _spec(
     "S494", quantity_phrase="a further mass", quantity_type="mass", unit="g", values=(16.0, 23.0, 41.0), heldout_values=(11.0, 38.0),
     relevant=rv.RelevantWiring("m", "add", "A further quantity of the same nitrogen at the starting temperature, admitted into the vessel before the heater is switched on, adds its mass to the mass of nitrogen in the vessel, so m becomes m + q."),
     conditional=S494_K,
-    scene_clause="A salt cellar on the canteen table is nearly empty.",
-    scene_object_rationale="A salt cellar on the canteen table holds no part of the vessel or its gas; pouring further salt into it, to fill it, changes only the cellar.",
-    scene_refs=("salt cellar",), target_terms=("vessel", "gas", "nitrogen", "heater", "molecules", "heat"),
+    scene_clause="A tub of sodium bicarbonate on the stock shelf, kept for neutralising spills, is nearly empty.",
+    scene_object_rationale="A tub of sodium bicarbonate on the stock shelf holds no part of the vessel or its gas; spooning further powder into it, to fill it, changes only the tub.",
+    scene_refs=("tub of sodium bicarbonate",), target_terms=("vessel", "gas", "nitrogen", "heater", "molecules", "heat"),
     pairs=(
         _pair0("before the heater is switched on", "a further quantity of the same nitrogen, at the same temperature, has been admitted into the vessel to add",
-               "a further quantity of salt has been poured into the salt cellar on the canteen table from the packet to add", "mass",
-               "Pouring further salt into the salt cellar changes only the cellar; the vessel, its nitrogen and its heater keep their values.",
+               "a further quantity of the powder has been spooned into the tub of sodium bicarbonate on the stock shelf to add", "mass",
+               "Spooning further powder into the tub of sodium bicarbonate changes only the tub; the vessel, its nitrogen and its heater keep their values.",
                ("rigid vessel", "five quadratic degrees of freedom"), "The R sentence refers to the vessel and to the heater before the context introduces them."),
         _pair1("before the heater is switched on", "the vessel", "filled with a further quantity of the same nitrogen, at the same temperature, to add", "mass",
                ("rigid vessel", "five quadratic degrees of freedom"),
                "The further nitrogen had been admitted on an earlier day, for one run, which is over; the mass stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b10: R is a further quantity of the same nitrogen at the starting temperature admitted into the vessel before the heater is switched on (the base states the mass of nitrogen "
-          "when today's session begins, with the vibration frozen over the whole range; the question counts all the nitrogen in the vessel); the pair-0 D pours further salt into a nearly empty salt cellar; no C; K is the characteristic vibrational temperature of the molecules "
+          "when today's session begins, with the vibration frozen over the whole range; the question counts all the nitrogen in the vessel); the pair-0 D spoons further powder into a nearly empty tub of sodium bicarbonate on the stock shelf (wave-11 repair, lesson II); no C; K is the characteristic vibrational temperature of the molecules "
           "(far above the temperature: vibration frozen, 5R/2; far below it: vibration excited, 7R/2).")
 
 # --- S495 --------------------------------------------------------------------------------------------------------------------------
@@ -241,60 +241,60 @@ S496 = _spec(
 S497 = _spec(
     "S497", quantity_phrase="a further warming", quantity_type="temperature_change", unit="K", values=(55.0, 80.0, 90.0), heldout_values=(65.0, 70.0),
     relevant=rv.RelevantWiring("T", "add", "A further warming of the furnace, the walls and the radiation coming to the new temperature, adds its rise to the temperature of the walls, so T becomes T + q."),
-    scene_clause="The oven in the canteen across the yard bakes the trays too slowly at its set temperature.",
-    scene_object_rationale="The oven in the canteen across the yard holds no part of the furnace or its cavity; turning its thermostat up, to bake faster, changes only the oven.",
-    scene_refs=("canteen",), target_terms=("furnace", "cavity", "walls", "photons", "hole", "radiation"),
+    scene_clause="A drying oven on the side bench runs too cool to dry the day's glassware before the end of the session.",
+    scene_object_rationale="A drying oven on the side bench holds no part of the furnace or its cavity; turning its temperature dial up, to dry the glassware, changes only the oven.",
+    scene_refs=("drying oven",), target_terms=("furnace", "cavity", "walls", "photons", "hole", "radiation"),
     pairs=(
         _pair0("before the rate is found", "the furnace has been warmed a further stage, the walls and the radiation coming to the same new temperature, to add",
-               "the thermostat of the oven in the canteen across the yard has been turned up a further stage, to bake faster, to add", "temperature",
-               "Turning up the thermostat of the canteen oven changes only that oven; the furnace, its cavity and the hole keep their values.",
+               "the temperature dial of the drying oven on the side bench has been turned up a further stage to add", "temperature",
+               "Turning up the temperature dial of the drying oven changes only that oven; the furnace, its cavity and the hole keep their values.",
                ("closed cavity", "so small that it does not disturb the radiation"), "The R sentence refers to the furnace and to the rate before the context introduces them."),
         _pair1_by("before the rate is found", "the cavity", "warmed up, the walls and the radiation coming to the same new temperature, by",
                   ("closed cavity", "so small that it does not disturb the radiation"),
                   "The further warming had been given on an earlier day, for one run, which is over; the temperature stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b10: R is a further warming of the furnace, the walls and the radiation coming to the new temperature (the base states the temperature of the walls when today's session begins; "
-          "the question asks for the rate at the temperature then reached); the pair-0 D turns up the thermostat of a canteen oven; no C and no K (see NO_C, NO_K).")
+          "the question asks for the rate at the temperature then reached); the pair-0 D turns up the temperature dial of a drying oven on the side bench (wave-11 repair, lesson II); no C and no K (see NO_C, NO_K).")
 
 # --- S498 --------------------------------------------------------------------------------------------------------------------------
 
 S498 = _spec(
     "S498", quantity_phrase="a further warming", quantity_type="temperature_change", unit="K", values=(6.0, 8.0, 11.0), heldout_values=(12.0, 9.0),
     relevant=rv.RelevantWiring("T", "add", "A further warming of the crystal, the centres following it into equilibrium, adds its rise to the temperature of the crystal, so T becomes T + q."),
-    scene_clause="The water in the aquarium in the entrance hall is too cold for its fish.",
-    scene_object_rationale="The aquarium in the entrance hall holds no part of the crystal or its centres; turning its heater up, to warm the fish, changes only the water of the aquarium.",
-    scene_refs=("aquarium",), target_terms=("crystal", "centres", "centre", "levels", "level", "entropy", "equilibrium"),
+    scene_clause="A heated oil bath under the rotary evaporator on the next bench is too cool to drive off the solvent.",
+    scene_object_rationale="A heated oil bath under the rotary evaporator on the next bench holds no part of the crystal or its centres; turning its temperature dial up, to drive off the solvent, changes only the oil of that bath.",
+    scene_refs=("oil bath",), target_terms=("crystal", "centres", "centre", "levels", "level", "entropy", "equilibrium"),
     pairs=(
         _pair0("before the entropy is found", "the cryostat heater has warmed the crystal a further stage, the centres following it into equilibrium, to add",
-               "the heater of the aquarium in the entrance hall has been turned up a further stage to add", "temperature",
-               "Turning up the heater of the aquarium changes only its water; the crystal, its centres and its cryostat keep their values.",
+               "the temperature dial of the oil bath under the rotary evaporator has been turned up a further stage to add", "temperature",
+               "Turning up the temperature dial of the oil bath changes only its oil; the crystal, its centres and its cryostat keep their values.",
                ("do not interact", "non-degenerate"), "The R sentence refers to the crystal and to the entropy before the context introduces them."),
         _pair1_by("before the entropy is found", "the crystal", "warmed up, the centres following it into equilibrium, by",
                   ("do not interact", "non-degenerate"),
                   "The further warming had been given on an earlier day, for one run, which is over; the temperature stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b10: R is a further warming of the crystal, the centres following it into equilibrium (the base states the temperature of the crystal when today's session begins; the question asks "
-          "for the entropy at the temperature then reached); the pair-0 D turns up the heater of an aquarium; no C and no K (see NO_C, NO_K).")
+          "for the entropy at the temperature then reached); the pair-0 D turns up the temperature dial of an oil bath under a rotary evaporator on the next bench (wave-11 repair, lesson II; the repair also states 1 meV in joules); no C and no K (see NO_C, NO_K).")
 
 # --- S499 --------------------------------------------------------------------------------------------------------------------------
 
 S499 = _spec(
     "S499", quantity_phrase="a further mass", quantity_type="mass", unit="g", values=(3.5, 8.5, 16.0), heldout_values=(2.5, 7.0),
     relevant=rv.RelevantWiring("m", "add", "A further piece of the same crystal, at the starting temperature and cemented on with a negligible amount of cement, adds its mass to the mass of the crystal, so m becomes m + q."),
-    scene_clause="A soap dispenser at the sink by the door is nearly empty.",
-    scene_object_rationale="A soap dispenser at the sink by the door holds no part of the crystal or its heater; pouring further soap into it, to refill it, changes only the dispenser.",
-    scene_refs=("soap dispenser",), target_terms=("crystal", "heater", "Debye", "atoms", "heat"),
+    scene_clause="A weighing boat on the side bench holds the salt for tomorrow's brine solution, and it falls short of the amount that the recipe needs.",
+    scene_object_rationale="A weighing boat on the side bench holds no part of the crystal or its heater; tipping further salt into it, to make up the recipe, changes only the boat.",
+    scene_refs=("weighing boat",), target_terms=("crystal", "heater", "Debye", "atoms", "heat"),
     pairs=(
         _pair0("before the heater is switched on", "a further piece of the same crystal, at the same temperature, has been cemented to it with a negligible amount of cement to add",
-               "a further quantity of liquid soap has been poured into the soap dispenser at the sink by the door to add", "mass",
-               "Pouring further soap into the dispenser changes only the dispenser; the crystal, its heater and the temperatures keep their values.",
+               "a further scoop of salt has been tipped into the weighing boat on the side bench from the stock jar to add", "mass",
+               "Tipping further salt into the weighing boat changes only the boat; the crystal, its heater and the temperatures keep their values.",
                ("constant volume", "Debye T³ law"), "The R sentence refers to the crystal and to the heater before the context introduces them."),
         _pair1("before the heater is switched on", "the crystal", "made up to a larger size with a further piece of the same crystal, at the same temperature, cemented on with a negligible amount of cement, adding", "mass",
                ("constant volume", "Debye T³ law"),
                "The further piece had been cemented to the crystal on an earlier day, for one run, which is over; the mass stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b10: R is a further piece of the same crystal cemented on at the starting temperature with a negligible amount of cement (the base states the mass of the crystal when today's session begins "
-          "and that the heater has not yet been switched on; the question counts the whole crystal); the pair-0 D pours further soap into a nearly empty dispenser; no C and no K (see NO_C, NO_K).")
+          "and that the heater has not yet been switched on; the question counts the whole crystal); the pair-0 D tips a further scoop of salt into a weighing boat on the side bench (wave-11 repair, lesson II); no C and no K (see NO_C, NO_K).")
 
 # --- S500 --------------------------------------------------------------------------------------------------------------------------
 

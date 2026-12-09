@@ -210,15 +210,15 @@ S486 = _spec(
     "S486", quantity_phrase="a further rise of temperature", quantity_type="temperature_change", unit="K", values=(6.0, 11.0, 19.0), heldout_values=(8.0, 14.0),
     relevant=rv.RelevantWiring("T", "add", "A further warming of the bath, the flask following it, adds its rise to the temperature of the flask, so T becomes T + q."),
     conditional=S486_K,
-    scene_clause="The corridor outside the laboratory is cold, and the thermostat of its heater is set too low.",
-    scene_object_rationale="The heater of the corridor outside the laboratory holds no part of the flask or the bath; turning its thermostat up, to warm the corridor, changes only the "
-                           "corridor and carries no heat to the water bath.",
-    scene_refs=("thermostat",), target_terms=("flask", "bath", "vapour", "water", "liquid", "pressure"),
+    scene_clause="An incubator on the shelf above the bench keeps its culture plates too cool for quick growth.",
+    scene_object_rationale="An incubator on the shelf above the bench holds no part of the flask or the bath; turning its temperature dial up, to speed the growth, changes only the "
+                           "incubator and carries no heat to the water bath.",
+    scene_refs=("incubator",), target_terms=("flask", "bath", "vapour", "water", "liquid", "pressure"),
     pairs=(
         Pair("p0", "During the session, before the vapour mass is found, {relation} {value} {unit}.",
              "the water bath has been warmed, the flask following it to the same new temperature throughout, by",
-             "the thermostat of the heater in the corridor outside the laboratory has been turned up by", CO,
-             "Turning up the thermostat of the corridor heater changes only the corridor; the flask, the bath and the water keep their values.",
+             "the temperature dial of the incubator on the shelf above the bench has been turned up by", CO,
+             "Turning up the temperature dial of the incubator changes only the incubator; the flask, the bath and the water keep their values.",
              ("ideal gas", "enough liquid for some of it to remain"), FILL, before_context_reason="The R sentence refers to the bath and to the vapour before the context introduces them."),
         Pair("p1", "{relation} {value} {unit}.", "During the session, before the vapour mass is found, the flask in its water bath has been warmed, its contents following to the same new temperature throughout, by",
              "On an earlier day, for one run, the flask in its water bath had been warmed, its contents following to the same new temperature throughout, by", EVENT,
@@ -226,7 +226,7 @@ S486 = _spec(
              ("ideal gas", "enough liquid for some of it to remain"), FILL),
     ),
     notes="M500 phase 4 b09: R is a further warming of the water bath, the flask and its contents following to the same new temperature (the base states the temperature when today's session "
-          "begins and that enough liquid remains at every temperature that the flask reaches); the pair-0 D turns up the thermostat of a corridor heater; no C; K is the total mass of "
+          "begins and that enough liquid remains at every temperature that the flask reaches); the pair-0 D turns up the temperature dial of an incubator on the shelf above the bench (wave-11 repair, lesson II); the repair also makes the molecular mass 18.02 u as displayed and states 1 eV and 1 u in joules and kilograms; no C; K is the total mass of "
           "water sealed in (enough: saturated vapour with the Boltzmann law; too little: all of it evaporates).")
 
 # --- S487 --------------------------------------------------------------------------------------------------------------------------
@@ -297,21 +297,21 @@ S489 = _spec(
 S490 = _spec(
     "S490", quantity_phrase="a further speed", quantity_type="angular_velocity", unit="rpm", values=(8000.0, 17000.0, 27000.0), heldout_values=(12000.0, 21000.0),
     relevant=rv.RelevantWiring("N", "add", "A further run-up of the rotor, held at the higher speed, adds its speed to the speed at which the rotor turns, so N becomes N + q."),
-    scene_clause="A rotary tool on the side bench cuts too slowly at its set speed.",
-    scene_object_rationale="A rotary tool on the side bench holds no part of the rotor or its gas; turning up its speed dial, to cut faster, changes only the tool and exerts no force on the "
+    scene_clause="A mini drill for circuit boards on the electronics bench runs too slowly for its fine bits.",
+    scene_object_rationale="A mini drill on the electronics bench holds no part of the rotor or its gas; turning up its speed control, to drill the next board, changes only the drill and exerts no force on the "
                            "rotor.",
-    scene_refs=("rotary tool",), target_terms=("rotor", "centrifuge", "gas", "molecule", "hexafluoride", "wall", "axis"),
+    scene_refs=("mini drill",), target_terms=("rotor", "centrifuge", "gas", "molecule", "hexafluoride", "wall", "axis"),
     pairs=(
         _pair0("before the ratios are measured", "the rotor has been run up to a higher speed and held there, the gas settling to equilibrium, to add",
-               "the speed dial of the rotary tool on the side bench has been turned up for the next cut to add", "speed",
-               "Turning up the speed dial of the rotary tool changes only the tool; the rotor, its gas and their temperature keep their values.",
+               "the speed control of the mini drill on the electronics bench has been turned up for the next board to add", "speed",
+               "Turning up the speed control of the mini drill changes only the drill; the rotor, its gas and their temperature keep their values.",
                ("settled to equilibrium", "uniform temperature"), "The R sentence refers to the rotor and to the ratios before the context introduces them."),
         _pair1("before the ratios are measured", "the centrifuge rotor", "run up to a higher speed and held there, the gas settling to equilibrium, to add", "speed",
                ("settled to equilibrium", "uniform temperature"),
                "The further run-up had been made on an earlier day, for one run, which is over; the speed stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b09: R is a further run-up of the rotor, held at the higher speed with the gas settling to equilibrium (the base states the speed when today's session begins; the question "
-          "counts the whole speed of the rotor); the pair-0 D turns up the speed dial of a rotary tool; no C and no K (see NO_C, NO_K).")
+          "counts the whole speed of the rotor); the pair-0 D turns up the speed control of a mini drill for circuit boards on the electronics bench (wave-11 repair, lesson II; the repair also states 1 u in kilograms); no C and no K (see NO_C, NO_K).")
 
 ROLE_SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S481, S482, S483, S484, S485, S486, S487, S488, S489, S490)}
 SPECS = ROLE_SPECS

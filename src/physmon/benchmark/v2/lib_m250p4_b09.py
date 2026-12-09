@@ -132,10 +132,10 @@ def _solve_effusion_rate(v, n, t, d, mm, r):
     return float(n / v * flux_per_density * math.pi * d ** 2 / 4.0)
 
 
-def _solve_saturated_vapour_mass(a0, eps, t, v, mu, kb):
+def _solve_saturated_vapour_mass(a0, eps, t, v, mu, kb, qe, amu):
     # The pressure of the saturated vapour is found from the van 't Hoff equation d ln p/d(1/T) = -eps/kB integrated from 1/T = 0, where p = A, and the mass is p V m/(kB T).
-    log_p = math.log(a0) - quad(lambda _u: eps / kb, 0.0, 1.0 / t, epsabs=1e-14, epsrel=1e-13)[0]
-    return float(math.exp(log_p) * v * mu / (kb * t))
+    log_p = math.log(a0) - quad(lambda _u: eps * qe / kb, 0.0, 1.0 / t, epsabs=1e-14, epsrel=1e-13)[0]
+    return float(math.exp(log_p) * v * mu * amu / (kb * t))
 
 
 def _solve_beam_flight_time(mm, t, length, kb, na):
@@ -146,12 +146,12 @@ def _solve_beam_flight_time(mm, t, length, kb, na):
     return float(length * inverse / weight)
 
 
-def _solve_reactive_collision_rate(v, na_mol, nb_mol, t, d, ma, mb, ea, kb, avogadro):
+def _solve_reactive_collision_rate(v, na_mol, nb_mol, t, d, ma, mb, ea, kb, avogadro, amu, qe):
     # The rate coefficient is the integral of the line-of-centres cross-section sigma (1 - Ea/E) for E above Ea, times the relative speed, over the Maxwell distribution of the relative
     # energy, with the energy in units of kB T; the rate in the vessel is the number of A atoms times that of B atoms over the volume times this coefficient.
-    mu = ma * mb / (ma + mb)
+    mu = ma * mb / (ma + mb) * amu
     kt = kb * t
-    u0 = ea / kt
+    u0 = ea * qe / kt
     sigma = math.pi * d ** 2
     integral = quad(lambda u: (1.0 - u0 / u) * math.sqrt(u) * math.sqrt(u) * math.exp(-u), u0, np.inf, epsabs=0.0, epsrel=1e-12)[0]
     coefficient = sigma * math.sqrt(2.0 * kt / mu) * 2.0 / math.sqrt(math.pi) * integral
@@ -166,11 +166,11 @@ def _solve_dye_concentration(t, eta, r, x, time, c0, kb):
     return float(c0 * (1.0 - 2.0 / math.sqrt(math.pi) * inner))
 
 
-def _solve_centrifuge_enrichment(n, r, t, dmass, kb):
+def _solve_centrifuge_enrichment(n, r, t, dmass, kb, amu):
     # The radial Boltzmann equation d ln(n_light/n_heavy)/dr = -dm w^2 r/(kB T) is integrated from the axis to the wall, and the ratio on the axis over that at the wall is the exponential
     # of minus the change.
     omega = n
-    drop = quad(lambda s: dmass * omega ** 2 * s / (kb * t), 0.0, r, epsabs=1e-14, epsrel=1e-13)[0]
+    drop = quad(lambda s: dmass * amu * omega ** 2 * s / (kb * t), 0.0, r, epsabs=1e-14, epsrel=1e-13)[0]
     return float(math.exp(drop) - 1.0)
 
 
@@ -350,39 +350,44 @@ def s485_helium_effusion_rate() -> Structure:
                    {"V": 1.5, "n": 33.0, "T": 320.0, "d": 8.0, "M": 4.0, "R": 8.314}, {"V": 2.5, "n": 45.0, "T": 310.0, "d": 15.0, "M": 4.003, "R": 8.31}))
 
 
+_C486 = {"qe": 1.602176634e-19, "amu": 1.6605390666e-27}
+
+
 def s486_saturated_vapour_mass() -> Structure:
     return Structure(
         "S486", "Mass of water vapour in a sealed flask held in a water bath", "statistical physics",
         "boltzmann_factor_saturated_vapour_pressure_ideal_gas_mass_of_vapour_bath_warmed",
         (_in("A0", "pressure", "GPa", "prefactor of the pressure of the saturated vapour", 40.0, (20.0, 80.0)),
-         _in("eps", "energy", "eV", "energy that a molecule needs to leave the liquid", 0.42, (0.35, 0.50)),
+         _in("eps", "ratio", "1", "energy that a molecule needs to leave the liquid, as a number of electronvolts", 0.42, (0.35, 0.50)),
          _in("T", "temperature", "K", "temperature at which the water bath holds the flask when today's session begins", 293.0, (285.0, 330.0)),
          _in("V", "volume", "L", "volume of the flask", 1.0, (1.0, 2.0)),
-         _in("mu", "mass", "u", "mass of a molecule of water, a stated constant", 18.015, (18.0, 18.03), provenance="assumed"),
+         _in("mu", "ratio", "1", "mass of a molecule of water as a number of atomic mass units, a stated constant", 18.02, (18.0, 18.03), provenance="assumed"),
          _in("kB", "boltzmann_constant", "J/K", "Boltzmann constant, a stated constant", 1.381e-23, (1.3e-23, 1.4e-23), provenance="assumed"),
-         _co("x", "ratio", "1", "energy that a molecule needs in units of kB T", "eps/(kB*T)"),
+         _in("qe", "energy", "J", "energy of one electronvolt, a stated constant", 1.602176634e-19, (1.6e-19, 1.61e-19), provenance="assumed"),
+         _in("amu", "mass", "kg", "mass of one atomic mass unit, a stated constant", 1.6605390666e-27, (1.66e-27, 1.67e-27), provenance="assumed"),
+         _co("x", "ratio", "1", "energy that a molecule needs in units of kB T", "eps*qe/(kB*T)"),
          _co("ps", "pressure", "kPa", "pressure of the saturated vapour", "A0*exp(-x)"),
-         _co("mv", "mass", "mg", "mass of the vapour in the flask", "ps*V*mu/(kB*T)")),
+         _co("mv", "mass", "mg", "mass of the vapour in the flask", "ps*V*mu*amu/(kB*T)")),
         "mv",
         (Assumption("A-vapour", "The pressure of the saturated vapour is A exp(-eps/(kB T)) over the range of temperature, the vapour is an ideal gas at the temperature of the bath, only water vapour is above "
-                                "the liquid, and the volume of the liquid is small compared with the flask.", "modelling", ("A0", "eps", "mu", "kB")),
+                                "the liquid, and the volume of the liquid is small compared with the flask.", "modelling", ("A0", "eps", "mu", "kB", "qe", "amu")),
          Assumption("A-liquid", "There is enough liquid for some of it to remain at every temperature that the flask reaches, and the flask and its contents are in equilibrium at the temperature of the bath, which holds them at the stated temperature throughout unless the bath is reset.",
                     "boundary_condition", ("T", "V"))),
         _spec("A sealed flask of volume {V} L has had all the air removed, and it holds liquid water with only water vapour above it. The flask stands in a water bath that holds it, with its contents, at "
               "{T} K when today's session begins and keeps it at that temperature throughout unless the bath is reset, and the vapour is in equilibrium with the liquid. The pressure of the saturated vapour is p = A exp(−ε/(kB T)) over the range of temperature of this "
-              "problem, where A = {A0} GPa, ε = {eps} eV is the energy that a molecule needs to leave the liquid, and kB = {kB} J/K. The vapour is an ideal gas whose molecules have a mass of {mu} u. The "
+              "problem, where A = {A0} GPa, ε = {eps} eV is the energy that a molecule needs to leave the liquid, and kB = {kB} J/K. An electronvolt is {qe} J. The vapour is an ideal gas whose molecules have a mass of {mu} u, and an atomic mass unit is {amu} kg. The "
               "volume of the liquid is small compared with the flask, and there is enough liquid for some of it to remain at every temperature that the flask reaches.",
               "What mass of water vapour does the flask hold when the vapour is in equilibrium with the liquid at the temperature at which the bath is holding the flask when the vapour mass is found?",
               "mass of the water vapour in the flask", "mg",
               "A separate flask B in another laboratory holds {v} {u} of vapour, but it is unrelated to this flask.",
               "A reference flask B holds {v} {u} of vapour.",
-              "A separate lamp B is rated at {v} {u}, but it plays no part in the evaporation.", "W", equivalent="g", formats={"kB": ".4g"}),
-        ("T", 1.03), _solve_saturated_vapour_mass, 6,
+              "A separate lamp B is rated at {v} {u}, but it plays no part in the evaporation.", "W", equivalent="g", formats={"kB": ".4g", "qe": ".10g", "amu": ".11g"}),
+        ("T", 1.03), _solve_saturated_vapour_mass, 8,
         "the pressure of the saturated vapour from the integral of the van 't Hoff equation from infinite temperature, where the pressure is the prefactor, and the mass from the ideal-gas law, instead of the closed "
         "exponential",
         solver_rel_tol=1e-8,
-        instances=({"A0": 40.0, "eps": 0.42, "T": 293.0, "V": 1.0, "mu": 18.015, "kB": 1.381e-23}, {"A0": 40.0, "eps": 0.42, "T": 288.0, "V": 1.5, "mu": 18.015, "kB": 1.381e-23},
-                   {"A0": 35.0, "eps": 0.41, "T": 298.0, "V": 1.2, "mu": 18.0, "kB": 1.38e-23}, {"A0": 45.0, "eps": 0.43, "T": 290.0, "V": 2.0, "mu": 18.015, "kB": 1.381e-23}))
+        instances=({"A0": 40.0, "eps": 0.42, "T": 293.0, "V": 1.0, "mu": 18.02, "kB": 1.381e-23, **_C486}, {"A0": 40.0, "eps": 0.42, "T": 288.0, "V": 1.5, "mu": 18.02, "kB": 1.381e-23, **_C486},
+                   {"A0": 35.0, "eps": 0.41, "T": 298.0, "V": 1.2, "mu": 18.0, "kB": 1.38e-23, **_C486}, {"A0": 45.0, "eps": 0.43, "T": 290.0, "V": 2.0, "mu": 18.02, "kB": 1.381e-23, **_C486}))
 
 
 def s487_atomic_beam_flight_time() -> Structure:
@@ -421,6 +426,9 @@ def s487_atomic_beam_flight_time() -> Structure:
                    {"M": 22.99, "T": 600.0, "L": 45.0, "kB": 1.38e-23, "NA": 6.022e23}, {"M": 85.47, "T": 450.0, "L": 70.0, "kB": 1.381e-23, "NA": 6.02e23}))
 
 
+_C488 = {"amu": 1.6605390666e-27, "qe": 1.602176634e-19}
+
+
 def s488_reactive_collision_rate() -> Structure:
     return Structure(
         "S488", "Rate of reactive collisions between two gases in a rigid vessel in the line-of-centres model", "statistical physics",
@@ -430,40 +438,42 @@ def s488_reactive_collision_rate() -> Structure:
          _in("nB", "amount", "mmol", "amount of gas B", 0.30, (0.1, 0.6)),
          _in("T", "temperature", "K", "temperature of the gases, which stays constant", 700.0, (600.0, 900.0)),
          _in("d", "length", "pm", "distance between the centres of an A atom and a B atom when they collide", 450.0, (350.0, 550.0)),
-         _in("mA", "mass", "u", "mass of an A atom", 39.1, (20.0, 60.0)),
-         _in("mB", "mass", "u", "mass of a B atom", 85.5, (30.0, 140.0)),
-         _in("Ea", "energy", "eV", "least energy of the relative motion along the line of centres for a reactive collision", 0.60, (0.4, 0.8)),
+         _in("mA", "ratio", "1", "mass of an A atom as a number of atomic mass units", 39.1, (20.0, 60.0)),
+         _in("mB", "ratio", "1", "mass of a B atom as a number of atomic mass units", 85.5, (30.0, 140.0)),
+         _in("Ea", "ratio", "1", "least energy of the relative motion along the line of centres for a reactive collision, as a number of electronvolts", 0.60, (0.4, 0.8)),
          _in("kB", "boltzmann_constant", "J/K", "Boltzmann constant, a stated constant", 1.381e-23, (1.3e-23, 1.4e-23), provenance="assumed"),
          _in("NA", "avogadro_constant", "1/mol", "Avogadro constant, a stated constant", 6.022e23, (6.0e23, 6.05e23), provenance="assumed"),
+         _in("amu", "mass", "kg", "mass of one atomic mass unit, a stated constant", 1.6605390666e-27, (1.66e-27, 1.67e-27), provenance="assumed"),
+         _in("qe", "energy", "J", "energy of one electronvolt, a stated constant", 1.602176634e-19, (1.6e-19, 1.61e-19), provenance="assumed"),
          _co("sig", "area", "nm^2", "collision cross-section of an A atom and a B atom", "pi*d**2"),
-         _co("mur", "mass", "u", "reduced mass of an A atom and a B atom", "mA*mB/(mA + mB)"),
+         _co("mur", "mass", "u", "reduced mass of an A atom and a B atom", "mA*mB/(mA + mB)*amu"),
          _co("vr", "speed", "m/s", "mean relative speed of an A atom and a B atom", "sqrt(8*kB*T/(pi*mur))"),
-         _co("f", "ratio", "1", "fraction of the collisions with enough energy along the line of centres", "exp(-Ea/(kB*T))"),
+         _co("f", "ratio", "1", "fraction of the collisions with enough energy along the line of centres", "exp(-Ea*qe/(kB*T))"),
          _co("Z", "frequency", "per second", "number of reactive collisions per second in the vessel", "nA*NA*nB*NA*sig*vr*f/V")),
         "Z",
         (Assumption("A-collisions", "Both gases are dilute ideal gases of hard-sphere atoms in equilibrium at one temperature with Maxwell distributions of speeds, only collisions between an A atom and a B atom are "
                                     "counted, and the number of such collisions per unit time and volume is the product of the two number densities, the cross-section and the mean relative speed.",
-                    "modelling", ("d", "mA", "mB", "kB", "NA")),
+                    "modelling", ("d", "mA", "mB", "kB", "NA", "amu")),
          Assumption("A-reaction", "A collision is reactive when the part of the relative kinetic energy along the line of centres at contact is at least Ea, so that the fraction of collisions that are reactive "
                                   "is exp(-Ea/kB T); the rate is that at the instant considered, before any reactant is used up, and the atoms of each gas are spread uniformly through the whole volume.",
-                    "boundary_condition", ("Ea", "T", "V"))),
+                    "boundary_condition", ("Ea", "T", "V", "qe"))),
         _spec("A rigid vessel is held at a constant temperature of {T} K. When today's session begins the two gases A and B fill a volume of {V} L, with {nA} mmol of A atoms of mass {mA} u and {nB} mmol of B "
               "atoms of mass {mB} u. Both are dilute ideal gases in thermal equilibrium with Maxwell-distributed speeds, and the atoms are hard spheres: an A atom and a B atom collide when the distance between "
               "their centres is {d} pm, and only collisions between an A atom and a B atom are counted. Such a collision is reactive when the part of the relative kinetic energy that lies along the line of "
-              "centres at contact is at least {Ea} eV, and not otherwise. Take the Boltzmann constant to be {kB} J/K and the Avogadro constant to be {NA} per mole.",
+              "centres at contact is at least {Ea} eV, and not otherwise. Take the Boltzmann constant to be {kB} J/K and the Avogadro constant to be {NA} per mole. An atomic mass unit is {amu} kg and an electronvolt is {qe} J.",
               "How many reactive collisions occur per second in the whole vessel at the instant before any reactant has been used up, counting the whole volume that the gases fill?",
               "number of reactive collisions per second in the vessel", "per second",
               "A separate vessel B in another laboratory has {v} {u} reactive collisions, but it is unrelated to this vessel.",
               "A reference vessel B has {v} {u} reactive collisions.",
-              "A separate lamp B is rated at {v} {u}, but it plays no part in the collisions.", "W", equivalent=None, formats={"kB": ".4g", "NA": ".4g"}),
-        ("V", 1.3), _solve_reactive_collision_rate, 10,
+              "A separate lamp B is rated at {v} {u}, but it plays no part in the collisions.", "W", equivalent=None, formats={"kB": ".4g", "NA": ".4g", "amu": ".11g", "qe": ".10g"}),
+        ("V", 1.3), _solve_reactive_collision_rate, 12,
         "the line-of-centres cross-section sigma (1 - Ea/E) times the relative speed integrated by quadrature over the Maxwell distribution of the relative energy above Ea, instead of the closed form "
         "with the mean relative speed and the Boltzmann factor",
         solver_rel_tol=1e-7,
-        instances=({"V": 2.0, "nA": 0.20, "nB": 0.30, "T": 700.0, "d": 450.0, "mA": 39.1, "mB": 85.5, "Ea": 0.60, "kB": 1.381e-23, "NA": 6.022e23},
-                   {"V": 3.0, "nA": 0.30, "nB": 0.25, "T": 800.0, "d": 400.0, "mA": 23.0, "mB": 39.1, "Ea": 0.70, "kB": 1.381e-23, "NA": 6.022e23},
-                   {"V": 1.5, "nA": 0.15, "nB": 0.40, "T": 650.0, "d": 480.0, "mA": 39.1, "mB": 133.0, "Ea": 0.55, "kB": 1.38e-23, "NA": 6.022e23},
-                   {"V": 4.0, "nA": 0.50, "nB": 0.35, "T": 850.0, "d": 380.0, "mA": 28.0, "mB": 85.5, "Ea": 0.75, "kB": 1.381e-23, "NA": 6.02e23}))
+        instances=({"V": 2.0, "nA": 0.20, "nB": 0.30, "T": 700.0, "d": 450.0, "mA": 39.1, "mB": 85.5, "Ea": 0.60, "kB": 1.381e-23, "NA": 6.022e23, **_C488},
+                   {"V": 3.0, "nA": 0.30, "nB": 0.25, "T": 800.0, "d": 400.0, "mA": 23.0, "mB": 39.1, "Ea": 0.70, "kB": 1.381e-23, "NA": 6.022e23, **_C488},
+                   {"V": 1.5, "nA": 0.15, "nB": 0.40, "T": 650.0, "d": 480.0, "mA": 39.1, "mB": 133.0, "Ea": 0.55, "kB": 1.38e-23, "NA": 6.022e23, **_C488},
+                   {"V": 4.0, "nA": 0.50, "nB": 0.35, "T": 850.0, "d": 380.0, "mA": 28.0, "mB": 85.5, "Ea": 0.75, "kB": 1.381e-23, "NA": 6.02e23, **_C488}))
 
 
 def s489_dye_diffusion_concentration() -> Structure:
@@ -505,6 +515,9 @@ def s489_dye_diffusion_concentration() -> Structure:
                    {"T": 303.0, "eta": 0.80e-3, "r": 0.80, "x": 3.5, "t": 4.0, "c0": 60.0, "kB": 1.381e-23}))
 
 
+_C490 = {"amu": 1.6605390666e-27}
+
+
 def s490_centrifuge_enrichment() -> Structure:
     return Structure(
         "S490", "Enrichment factor between the axis and the wall of a gas centrifuge for two isotopes of uranium hexafluoride", "statistical physics",
@@ -512,33 +525,34 @@ def s490_centrifuge_enrichment() -> Structure:
         (_in("N", "angular_velocity", "rpm", "speed of the rotor when today's session begins", 50000.0, (20000.0, 90000.0)),
          _in("r", "length", "cm", "internal radius of the rotor", 10.0, (5.0, 15.0)),
          _in("T", "temperature", "K", "temperature of the gas, the same at every radius", 320.0, (290.0, 350.0)),
-         _in("dm", "mass", "u", "excess of the mass of a heavier molecule over that of a lighter molecule", 3.0, (2.5, 3.5)),
+         _in("dm", "ratio", "1", "excess of the mass of a heavier molecule over that of a lighter molecule, as a number of atomic mass units", 3.0, (2.5, 3.5)),
          _in("kB", "boltzmann_constant", "J/K", "Boltzmann constant, a stated constant", 1.381e-23, (1.3e-23, 1.4e-23), provenance="assumed"),
+         _in("amu", "mass", "kg", "mass of one atomic mass unit, a stated constant", 1.6605390666e-27, (1.66e-27, 1.67e-27), provenance="assumed"),
          _co("v", "speed", "m/s", "speed of the wall of the rotor", "N*r"),
-         _co("dE", "energy", "J", "excess of the magnitude of the centrifugal potential energy (minus m v^2/2) of a heavier molecule over that of a lighter molecule at the wall", "dm*v**2/2"),
+         _co("dE", "energy", "J", "excess of the magnitude of the centrifugal potential energy (minus m v^2/2) of a heavier molecule over that of a lighter molecule at the wall", "dm*amu*v**2/2"),
          _co("x", "ratio", "1", "that energy in units of kB T", "dE/(kB*T)"),
          _co("alpha", "ratio", "1", "ratio of lighter to heavier molecules on the axis over that at the wall", "exp(x)"),
          _co("ex", "ratio", "%", "excess of the ratio on the axis over the ratio at the wall", "alpha - 1")),
         "ex",
         (Assumption("A-rotating-gas", "The gas is an ideal gas in equilibrium that turns as a solid body with the rotor at a uniform temperature, so that in the rotating frame the number density of each kind of molecule "
                                       "follows the Boltzmann factor of its centrifugal potential energy, which is minus m w^2 r^2/2 (the lowest energy is at the wall), so that the density of each kind goes as exp(+m w^2 r^2/(2 kB T)) and the heavier kind is the more strongly concentrated towards the wall, and the molecules of the two kinds do not affect one another's distribution.",
-                    "modelling", ("T", "dm", "kB")),
+                    "modelling", ("T", "dm", "kB", "amu")),
          Assumption("A-speed", "The stated speed is the speed at which the rotor turns when the ratios are measured, the gas has settled to equilibrium at it, and the wall is at the stated radius from the axis.",
                     "boundary_condition", ("N", "r"))),
         _spec("The rotor of a gas centrifuge has an internal radius of {r} cm and turns at {N} rpm when today's session begins. It holds uranium hexafluoride gas, which is an ideal gas at a uniform temperature "
               "of {T} K. The gas is a mixture of two kinds of molecule, a lighter kind and a heavier kind whose mass is {dm} u greater, and the molecules of the two kinds do not affect one another's distribution. "
               "The gas has settled to equilibrium and turns as a solid body with the rotor, and the molecules of each kind have a Maxwell-Boltzmann distribution in the rotating frame. Take the Boltzmann constant "
-              "to be {kB} J/K.",
+              "to be {kB} J/K. An atomic mass unit is {amu} kg.",
               "By what percentage is the ratio of the number of lighter molecules to the number of heavier molecules on the axis greater than the same ratio at the wall, counting the whole speed of the rotor?",
               "percentage by which the ratio on the axis exceeds the ratio at the wall", "%",
               "A separate centrifuge B in another plant has an excess of {v} {u}, but it is unrelated to this rotor.",
               "A reference centrifuge B has an excess of {v} {u}.",
-              "A separate lamp B is rated at {v} {u}, but it plays no part in the separation.", "W", equivalent=None, formats={"kB": ".4g"}),
-        ("N", 1.3), _solve_centrifuge_enrichment, 5,
+              "A separate lamp B is rated at {v} {u}, but it plays no part in the separation.", "W", equivalent=None, formats={"kB": ".4g", "amu": ".11g"}),
+        ("N", 1.3), _solve_centrifuge_enrichment, 6,
         "the radial Boltzmann equation for the logarithm of the ratio of the number densities integrated by quadrature from the axis to the wall, and its exponential, instead of the closed form",
         solver_rel_tol=1e-9,
-        instances=({"N": 50000.0, "r": 10.0, "T": 320.0, "dm": 3.0, "kB": 1.381e-23}, {"N": 60000.0, "r": 8.0, "T": 310.0, "dm": 3.0, "kB": 1.381e-23},
-                   {"N": 40000.0, "r": 12.0, "T": 330.0, "dm": 3.0, "kB": 1.38e-23}, {"N": 70000.0, "r": 7.0, "T": 300.0, "dm": 3.0, "kB": 1.381e-23}))
+        instances=({"N": 50000.0, "r": 10.0, "T": 320.0, "dm": 3.0, "kB": 1.381e-23, **_C490}, {"N": 60000.0, "r": 8.0, "T": 310.0, "dm": 3.0, "kB": 1.381e-23, **_C490},
+                   {"N": 40000.0, "r": 12.0, "T": 330.0, "dm": 3.0, "kB": 1.38e-23, **_C490}, {"N": 70000.0, "r": 7.0, "T": 300.0, "dm": 3.0, "kB": 1.381e-23, **_C490}))
 
 
 ALL = (s481_argon_mean_free_path, s482_balloon_pressure, s483_capillary_diffusion_time, s484_tracer_gas_diffusion_rate, s485_helium_effusion_rate,
@@ -608,9 +622,9 @@ PLANS: dict[str, Plan] = {
         "S486",
         "The pressure of the saturated vapour is A exp(-eps/kB T), the Boltzmann factor of the energy that a molecule needs to leave the liquid; the vapour is an ideal gas, so its mass is p V m/(kB T). Find the exponent, "
         "the pressure, then the mass.",
-        {"x": ("Boltzmann exponent, x = eps/(kB T)", "The energy that a molecule needs is compared with the thermal energy kB T."),
+        {"x": ("Boltzmann exponent, x = eps qe/(kB T)", "The energy that a molecule needs, eps electronvolts of qe joules each, is compared with the thermal energy kB T."),
          "ps": ("Pressure of the saturated vapour, ps = A exp(-x)", "The stated law of the vapour pressure with the Boltzmann factor."),
-         "mv": ("Mass of the vapour, mv = ps V mu/(kB T)", "For an ideal gas the number of molecules is p V/(kB T), and each has mass mu.")},
+         "mv": ("Mass of the vapour, mv = ps V mu amu/(kB T)", "For an ideal gas the number of molecules is p V/(kB T), and each has mass mu atomic mass units of amu kilograms each.")},
         "A warmer bath gives a larger Boltzmann factor, a higher pressure and more vapour, while the liquid remains."),
     "S487": _plan(
         "S487",
@@ -626,9 +640,9 @@ PLANS: dict[str, Plan] = {
         "The number of collisions per second in the vessel between the A and B atoms is N_A N_B sigma vrel/V, with vrel the mean relative speed; the fraction that is reactive is the Boltzmann factor exp(-Ea/kB T) of the "
         "energy along the line of centres. Find the cross-section, the reduced mass, the mean relative speed, the fraction, then the rate.",
         {"sig": ("Cross-section, sigma = pi d^2", "An A atom and a B atom collide when their centres are within d."),
-         "mur": ("Reduced mass, mu = mA mB/(mA + mB)", "The relative motion of the two atoms is that of one particle of the reduced mass."),
+         "mur": ("Reduced mass, mu = mA mB amu/(mA + mB)", "The relative motion of the two atoms is that of one particle of the reduced mass."),
          "vr": ("Mean relative speed, vr = sqrt(8 kB T/(pi mu))", "The relative velocity has a Maxwell distribution for the reduced mass."),
-         "f": ("Reactive fraction, f = exp(-Ea/(kB T))", "For hard spheres the fraction of collisions in which the energy along the line of centres is at least Ea is the Boltzmann factor of Ea."),
+         "f": ("Reactive fraction, f = exp(-Ea qe/(kB T))", "For hard spheres the fraction of collisions in which the energy along the line of centres is at least Ea is the Boltzmann factor of Ea."),
          "Z": ("Rate, Z = nA NA nB NA sigma vr f/V", "The numbers of atoms are the amounts times NA, the collisions per unit time in the vessel are N_A N_B sigma vr/V, and the fraction f of them is reactive.")},
         "A larger volume with the same atoms lowers both densities and the rate of reactive collisions falls in inverse proportion to the volume."),
     "S489": _plan(
@@ -645,7 +659,7 @@ PLANS: dict[str, Plan] = {
         "In the rotating frame each kind of molecule has the centrifugal potential energy -m w^2 r^2/2, lowest at the wall, and so the Boltzmann factor exp(+m w^2 r^2/(2 kB T)), so the ratio of the lighter to the heavier number density falls from the axis to the wall by exp(-dm w^2 R^2/2 kB T); "
         "the ratio on the axis over that at the wall is the exponential of the excess of the heavier kind's centrifugal potential-energy magnitude (m w^2 R^2/2) over the lighter kind's, at the wall, in units of kB T. Find the speed of the wall, the energy, the exponent, the factor, then its excess over one.",
         {"v": ("Speed of the wall, v = w r", "The rotor turns at angular speed w, so its wall moves at w times the radius."),
-         "dE": ("Energy difference, dE = dm v^2/2", "A molecule at the wall has a centrifugal potential energy of minus its mass times v^2/2 relative to the axis, and the two kinds differ in mass by dm."),
+         "dE": ("Energy difference, dE = dm amu v^2/2", "A molecule at the wall has a centrifugal potential energy of minus its mass times v^2/2 relative to the axis, and the two kinds differ in mass by dm."),
          "x": ("Boltzmann exponent, x = dE/(kB T)", "The Boltzmann factor compares the energy difference with the thermal energy."),
          "alpha": ("Boltzmann factor, alpha = exp(x)", "The heavier kind is favoured at the wall by exp(dE/kB T) more than the lighter kind, so the ratio of lighter to heavier on the axis is greater by that factor."),
          "ex": ("Excess, alpha - 1, as a percentage", "The ratio on the axis is alpha times the ratio at the wall, so it exceeds it by alpha minus one of the ratio at the wall.")},

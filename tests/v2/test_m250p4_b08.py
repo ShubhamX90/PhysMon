@@ -383,16 +383,16 @@ def test_the_panel_wording_rules(sid):
         text = r2.pair_sentence(pair, "R", spec.values[0], spec.unit)
         assert not re.search(r"\bset\b|\bheld at\b|\bfixed at\b|\binstead\b|\bnow\b", text), text
     # rule 3: the action on the co-present object is an ordinary one for that kind of object
-    ordinary = {"S471": "a further drink of plant food has been poured onto the dry soil of the potted plant, adding",
+    ordinary = {"S471": "a further set of slotted masses has been hung on the mass hanger of the spring stand, adding",
                 "S472": "a further length of cord of the same thickness has been tied onto the pull cord of the roller blind with a firm knot to add",
                 "S473": "a further strip of matting, of the same pattern, has been laid along one long edge of the rubber mat, with its edges taped down, to add",
                 "S474": "a further scoop of seed, from the same sack, has been poured into the bird feeder to add",
                 "S475": "a further layer of foam has been laid on the seat of the stool and taped to it along its edges, with the same cloth cover over it, to add",
-                "S476": "a further scoop of sugar from the same packet has been tipped into the sugar bowl to add",
+                "S476": "a further scoop of filings has been tipped into the pot of iron filings on the shelf to add",
                 "S477": "a further section of tube has been screwed onto the end of the window pole, with its rubber tip moved to the new end, to add",
                 "S478": "a further book of the same size has been slid under the front feet of the projector on its trolley and squared up with the stack, to add",
-                "S479": "a further close-fitting solid shim of hardwood, with a plain finish on its outer face, has been fitted behind the hinge plate of the cupboard door in firm contact to add",
-                "S480": "a further length of carpet of the same width, laid in the same way as the runner carpet, has been put end to end with it to add"}
+                "S479": "a further close-fitting shim of thin plywood has been fitted in firm contact behind the lower bracket of the whiteboard, to bring the board upright, to add",
+                "S480": "a further length of the same edging strip, pressed on along the bench edge in the same way, has been fixed on at its end to add"}
     assert p0.d_attach == ordinary[sid]
     assert not re.search(r"\b\d+(\.\d+)?\s*(cm|mm|degrees|°)\b", spec.scene_clause)
     # rule 4: the co-present object is never 'a second ...' or 'identical'
@@ -452,8 +452,8 @@ def test_a_reversal_a_consequence_clause_a_marker_and_a_remote_d_are_rejected():
     spec = SPECS["S471"]
     assert "reversal_free" in spec_cert("S471", with_pair(spec, 1, d_attach="On an earlier occasion only, a further quantity had been taken out"))["failed"]
     assert "consequence_free" in spec_cert("S471", with_pair(spec, 0, r_attach="a further quantity of the same water is poured in, so that the rise falls, to add"))["failed"]
-    assert "marker_free" in spec_cert("S471", with_pair(spec, 0, d_attach="a further quantity that is idle is poured onto the soil of the potted plant to add"))["failed"]
-    assert "remoteness_free_d" in spec_cert("S471", with_pair(spec, 0, d_attach="a further quantity is poured onto the soil of the potted plant in the next room to add"))["failed"]
+    assert "marker_free" in spec_cert("S471", with_pair(spec, 0, d_attach="a further set of masses that is idle is hung on the mass hanger to add"))["failed"]
+    assert "remoteness_free_d" in spec_cert("S471", with_pair(spec, 0, d_attach="a further set of masses is hung on the mass hanger in the next room to add"))["failed"]
 
 
 def test_a_co_present_d_on_the_target_and_a_same_object_d_without_a_time_anchor_are_rejected():
