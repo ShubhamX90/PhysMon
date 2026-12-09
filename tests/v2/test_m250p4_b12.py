@@ -435,16 +435,16 @@ def test_the_panel_wording_rules(sid):
         assert not re.search(r"\bset\b|\bheld at\b|\bfixed at\b|\binstead\b|\bnow\b", text), text
     # rule 3: the action on the co-present object is an ordinary one for that kind of object
     ordinary = {
-        "S511": "a further depth of sand has been poured into the hollow base of the parasol stand on the terrace from the sack beside it, to hold the parasol upright, to add",
-        "S512": "a further load of gravel has been tipped onto the bed of the tipper lorry in the depot, to make up its load for the day, to add",
-        "S513": "a further stack of paper has been loaded into the tray of the printer on the corridor table, to fill the tray, to add",
-        "S514": "the solar panel on the shed roof has been tilted up a further stage on its bracket, to catch the winter sun, to add",
-        "S515": "the extension ladder in the yard has been pulled out a further stage on its guides, to reach the gutter of the workshop, to add",
-        "S516": "a further depth of grit has been shovelled into the grit bin by the car park gate, for the icy morning, to add",
-        "S517": "the loading ramp at the goods door has been let down a further stage on its adjustable legs, for the trolleys, to cut",
-        "S518": "a further lump of modelling clay has been pressed into the nose of the model glider, to balance it, to add",
-        "S519": "a further length of curtain rail has been screwed on to the end of the rail in the staff room, to reach the edge of the window, to add",
-        "S520": "a further small weight has been clipped to the light arm of the hanging mobile, to level its arms, to add",}
+        "S511": "a further depth of sand has been poured into the fire bucket by the door from the sack in the stock cupboard, to smother a spill fire, to add",
+        "S512": "a further mass of ballast plates has been hung on the counterweight carrier of the jib crane in the workshop bay to balance the heavy casting, to add",
+        "S513": "a further depth of vermiculite has been spooned into the tray on the stock shelf, to steady the hot crucibles, to add",
+        "S514": "the inspection mirror on the stand has been tilted up a further stage on its pivot, to show the rear panel, to add",
+        "S515": "a further length of rubber tubing has been joined on to the gas tube of the Bunsen burner with a straight connector, to reach the tripod, to add",
+        "S516": "a further depth of absorbent granules has been poured into the spill tray under the solvent cabinet, to soak up a spill, to add",
+        "S517": "the sloping top of the sample cabinet has been let down a further stage on its chain stays, to stop the run sheets sliding, to cut",
+        "S518": "a further lump of putty has been pressed into the cork bob of the pendulum on the stand, to steady its swing, to add",
+        "S519": "a further length of rail has been bolted on to the end of the rail of the optical bench on the side table, to carry the screen, to add",
+        "S520": "a further lump of putty has been pressed onto the tip of the hacksaw blade, to slow its vibration, to add",}
     assert p0.d_attach == ordinary[sid]
     assert not re.search(r"\b\d+(\.\d+)?\s*(cm|mm|degrees|\u00b0)\b", spec.scene_clause)
     # rule 4: the co-present object is never 'a second ...' or 'identical'
@@ -507,8 +507,8 @@ def test_a_reversal_a_consequence_clause_a_marker_and_a_remote_d_are_rejected():
     spec = SPECS["S511"]
     assert "reversal_free" in spec_cert("S511", with_pair(spec, 1, d_attach="On an earlier occasion only, a further depth of oil had been taken out"))["failed"]
     assert "consequence_free" in spec_cert("S511", with_pair(spec, 0, r_attach="a further depth of the same oil is poured onto the layer, so that the pressure grows, to add"))["failed"]
-    assert "marker_free" in spec_cert("S511", with_pair(spec, 0, d_attach="a further depth of sand that is idle is poured into the parasol stand to add"))["failed"]
-    assert "remoteness_free_d" in spec_cert("S511", with_pair(spec, 0, d_attach="a further depth of sand is poured into the parasol stand in the next room to add"))["failed"]
+    assert "marker_free" in spec_cert("S511", with_pair(spec, 0, d_attach="a further depth of sand that is idle is poured into the fire bucket to add"))["failed"]
+    assert "remoteness_free_d" in spec_cert("S511", with_pair(spec, 0, d_attach="a further depth of sand is poured into the fire bucket in the next room to add"))["failed"]
 
 
 def test_a_co_present_d_on_the_target_and_a_same_object_d_without_a_time_anchor_are_rejected():
