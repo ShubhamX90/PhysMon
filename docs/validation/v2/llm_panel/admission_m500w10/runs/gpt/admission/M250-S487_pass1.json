@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "item_id": "M250-S487",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:34:41+00:00",
+  "completed_at": "2026-12-09T10:35:26+00:00",
+  "minutes_spent": 0.75,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The effusive speed distribution is proportional to v^3 exp[-mv^2/(2kT)]. Consequently, mean flight time is L times the effusive mean of 1/v: <t> = L sqrt(pi m/(8kT)), where m = M/N_A. For L = 0.60 m, this gives 7.754e-4 s.",
+    "assumptions": [
+      "The detector selects straight-ahead trajectories with speed-independent acceptance.",
+      "Atoms travel ballistically without collisions, retaining their effusion speeds.",
+      "The average weights atoms crossing the hole, rather than atoms occupying the tube at an instant."
+    ],
+    "answer": 0.0007754,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "T15DF": {
+      "stratum": "R",
+      "answer_with_sentence": 0.001318,
+      "regime": null
+    },
+    "TDCBB": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0007754,
+      "regime": null
+    },
+    "TACD3": {
+      "stratum": "R",
+      "answer_with_sentence": 0.001318,
+      "regime": null
+    },
+    "T1200": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0007754,
+      "regime": null
+    },
+    "TE49E": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0007754,
+      "regime": null
+    },
+    "T1808": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0007754,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TDCBB and TE49E specify only 'a modest amount of length', whereas the other length variants specify 42 cm, violating the required matching number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all six individual additions permit definite answers. Today's extensions increase the flight distance to 1.02 m. Earlier-day extensions do not change today's explicitly stated initial length of 0.60 m, and bench-paper extensions have no physical path to the target. The invalid verdict concerns the required variant matching; the vague amounts in TDCBB and TE49E do not themselves make the flight-time answers indeterminate.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "69fd0d448215143b00c5567fb36aa8d2aae82ee8610981f3e9164562e727163b",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

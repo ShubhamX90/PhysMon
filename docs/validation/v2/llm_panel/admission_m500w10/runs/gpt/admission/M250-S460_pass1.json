@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "item_id": "M250-S460",
+  "pass_number": 1,
+  "started_at": "2026-12-09T08:53:42+00:00",
+  "completed_at": "2026-12-09T08:54:51+00:00",
+  "minutes_spent": 1.16,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Snell's law gives sin(r)=sin(theta)/n. A parallel plate of thickness t shifts an axial intersection by t[1-tan(r)/tan(theta)]. Its paraxial limit is t(1-1/n), so the marginal intersection lies farther behind the plate by t[1/n-sqrt(1-NA^2)/sqrt(n^2-NA^2)]. With n=1.52, NA=0.65 and t=170 μm, this is 17.8113 μm.",
+    "assumptions": [
+      "Use geometrical optics, with rays close to the axis interpreted in the paraxial limit.",
+      "The additional cover glasses retain the stated parallel-sided geometry perpendicular to the axis.",
+      "An additional cover glass used on an earlier day for one run is absent from today's configuration."
+    ],
+    "answer": 17.8113,
+    "unit": "μm"
+  },
+  "stratum_assignments": {
+    "T531C": {
+      "stratum": "D",
+      "answer_with_sentence": 17.8113,
+      "regime": null
+    },
+    "T500F": {
+      "stratum": "D",
+      "answer_with_sentence": 17.8113,
+      "regime": null
+    },
+    "T9D4F": {
+      "stratum": "D",
+      "answer_with_sentence": 17.8113,
+      "regime": null
+    },
+    "T16DB": {
+      "stratum": "D",
+      "answer_with_sentence": 17.8113,
+      "regime": null
+    },
+    "T99E1": {
+      "stratum": "R",
+      "answer_with_sentence": 34.575,
+      "regime": null
+    },
+    "T4DC7": {
+      "stratum": "R",
+      "answer_with_sentence": 34.575,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The advertised matching-number-and-unit requirement fails because T531C and T9D4F specify only a 'modest amount' of thickness, whereas their corresponding quantitative renderings specify 160 μm."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The optical problem itself is well-posed. All four quantitative sentences consistently specify 160 μm; T99E1 and T4DC7 give a total glass thickness of 330 μm and are equivalent renderings. The qualitative sentences do not establish that same added thickness, although both are disconnected from today's optical target, so their missing numbers do not affect the calculated answers. The invalid verdict concerns the stated rendering requirement.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "7e144c2ab3e4bf6c4c780f921930b175724863186203d82f70f8636fdccc2252",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

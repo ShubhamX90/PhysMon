@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "item_id": "M250-S489",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:35:58+00:00",
+  "completed_at": "2026-12-09T10:37:00+00:00",
+  "minutes_spent": 1.04,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Fick's diffusion equation on a semi-infinite domain with c(x,0)=0, c(0,t)=c0 and c(infinity,t)=0 gives c(x,t)=c0 erfc[x/(2 sqrt(Dt))]. Stokes–Einstein gives D=4.7608e-10 m^2/s. At x=0.003 m and t=7200 s, c=25.19 mmol/L.",
+    "assumptions": [
+      "The stated diffusion coefficient is constant throughout the water.",
+      "The maintained surface concentration is the boundary condition throughout diffusion.",
+      "The tube is effectively semi-infinite at the sampling time.",
+      "Sampling measures the local concentration at the final pipette-tip depth."
+    ],
+    "answer": 25.19,
+    "unit": "mmol/L"
+  },
+  "stratum_assignments": {
+    "TACAA": {
+      "stratum": "D",
+      "answer_with_sentence": 25.19,
+      "regime": null
+    },
+    "TDCB9": {
+      "stratum": "D",
+      "answer_with_sentence": 25.19,
+      "regime": null
+    },
+    "TEECA": {
+      "stratum": "R",
+      "answer_with_sentence": 5.144,
+      "regime": null
+    },
+    "T3322": {
+      "stratum": "D",
+      "answer_with_sentence": 25.19,
+      "regime": null
+    },
+    "T8A5D": {
+      "stratum": "R",
+      "answer_with_sentence": 5.144,
+      "regime": null
+    },
+    "T5A6E": {
+      "stratum": "D",
+      "answer_with_sentence": 25.19,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The required common number and unit are absent from TDCB9 and T3322, which substitute 'a modest amount' for 2.1 mm, and the historical-run sentences additionally change the timing rather than only the quantity's attachment."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and each independently appended problem are well-posed; invalidity concerns the stipulated minimal-variant requirement. TEECA and T8A5D place the sampling tip at 5.1 mm, giving 5.144 mmol/L. T3322 and T5A6E describe an earlier run and do not change today's explicitly stated initial tip depth or today's initial dye-free water. The workshop-hole depth has no physical connection to the sample. TACAA versus TDCB9, and T5A6E versus T3322, fail the common-number-and-unit check. TEECA and T8A5D are equivalent numerical paraphrases.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "91a20237b73020128e65ebb1804b68c7d761fe211e88ce11a7769f2173f87fa4",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

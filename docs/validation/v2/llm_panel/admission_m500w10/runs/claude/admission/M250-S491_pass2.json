@@ -1,0 +1,36 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w10_admission:batch01",
+  "item_id": "M250-S491",
+  "pass_number": 2,
+  "started_at": "2026-12-09T10:58:00Z", "completed_at": "2026-12-09T11:06:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "S = kB ln 2^N; reversible isothermal reset Q = T*S = N kB T ln 2",
+    "assumptions": ["Elements equally likely in either state, independent", "Reversible isothermal reset at 300 K"],
+    "answer": 9.189e-9,
+    "unit": "J"
+  },
+  "stratum_assignments": {
+    "TC5C1": {"stratum": "R", "answer_with_sentence": 1.522e-8, "regime": null},
+    "TBF59": {"stratum": "K", "answer_with_sentence": 9.189e-9, "regime": "energy splitting << kB T (25.9 meV); 0.65 meV is inside"},
+    "TB090": {"stratum": "K", "answer_with_sentence": 9.189e-9, "regime": "energy splitting << kB T (25.9 meV); 0.65 meV is inside"},
+    "TE643": {"stratum": "R", "answer_with_sentence": 1.522e-8, "regime": null},
+    "T996E": {"stratum": "D", "answer_with_sentence": 9.189e-9, "regime": null},
+    "TB526": {"stratum": "D", "answer_with_sentence": 9.189e-9, "regime": null},
+    "T7D21": {"stratum": "D", "answer_with_sentence": 9.189e-9, "regime": null},
+    "T5B8C": {"stratum": "D", "answer_with_sentence": 9.189e-9, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The out-of-regime reference expression (1 + x)exp(-x) is only the large-x asymptote of the two-level entropy, not the exact form ln(1 + e^-x) + x e^-x/(1 + e^-x); it is marked reference-only and not certified, and the scene note mentions a cryostat absent from the problem."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Verified certified answers: base 9.1895 nJ; Nb = 3700, 3900, 5300 Gbit give 10.625, 11.200, 15.220 nJ. K regime q < 0.05 kB T = 1.29 meV contains 0.45, 0.65, 0.85 meV. Strictly, an exact two-level calculation with 0.85 meV (x = 0.033) would lower the entropy by a relative ~2e-4 (about 9.188 nJ), but the problem itself stipulates the equally-likely model, so within the stated model the answer is exact and the K claim holds at the stated precision. Minimal pairs TB526/TC5C1 and T996E/TE643 share 2100 Gbit and differ only in time/attachment; TBF59/TB090 both state 0.65 meV; T5B8C and T7D21 are declared numeral-free controls. Agrees with pass 1.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED"
+}

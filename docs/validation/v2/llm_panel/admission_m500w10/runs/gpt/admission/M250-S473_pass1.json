@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "item_id": "M250-S473",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:40:35+00:00",
+  "completed_at": "2026-12-09T10:41:31+00:00",
+  "minutes_spent": 0.94,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "In steady state, electrical power equals net radiative loss: P = 2 epsilon w L sigma (T_plate^4 - T_walls^4). With w = 0.30 m and L = 0.40 m, P = 272.97294 W. Widening the plate by 0.14 m gives P = 400.36031 W.",
+    "assumptions": [
+      "The black chamber walls provide equilibrium irradiation at 295 K to both plate faces.",
+      "The stated dimensions describe the sheet area used in the radiation calculation.",
+      "Any added sheet strip shares the plate's temperature and emissivity, as specified."
+    ],
+    "answer": 272.97294,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "T4CD2": {
+      "stratum": "D",
+      "answer_with_sentence": 272.97294,
+      "regime": null
+    },
+    "T84A1": {
+      "stratum": "D",
+      "answer_with_sentence": 272.97294,
+      "regime": null
+    },
+    "T7295": {
+      "stratum": "D",
+      "answer_with_sentence": 272.97294,
+      "regime": null
+    },
+    "T5E56": {
+      "stratum": "D",
+      "answer_with_sentence": 272.97294,
+      "regime": null
+    },
+    "T1AB4": {
+      "stratum": "R",
+      "answer_with_sentence": 400.36031,
+      "regime": null
+    },
+    "TEF0B": {
+      "stratum": "R",
+      "answer_with_sentence": 400.36031,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The width variants do not consistently state the required same number and unit: T4CD2 and T84A1 specify only a modest amount, whereas the remaining sentences specify 14 cm."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The radiation problem and each individual augmented problem have unique answers; the invalid verdict concerns the required numerical identity across variants. All four numerical sentences consistently use 14 cm. The earlier-day modifications do not change today's explicitly specified initial width of 30 cm. The external mat has no radiative connection to the plate inside the closed black enclosure. T1AB4 and TEF0B describe the same current addition and give identical answers.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "aa5648e01a204b775d7f75b4a04c0bb5b832e2a253fec51a0c4ca51e5e45d41e",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

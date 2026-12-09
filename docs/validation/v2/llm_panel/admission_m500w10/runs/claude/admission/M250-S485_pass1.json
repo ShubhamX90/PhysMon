@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w10_admission:batch03",
+  "item_id": "M250-S485",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:00:00Z", "completed_at": "2026-12-09T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Effusion (Knudsen) molar flux: dN/dt = (1/4) (n/V) v_mean A, with v_mean = sqrt(8RT/(pi M)), A = pi d^2/4",
+    "assumptions": ["ideal gas, Maxwell speed distribution", "effusive regime (hole << mean free path), thin wall", "no backflow from vacuum", "rate asked as molar rate (no Avogadro constant given)", "uniform gas over the whole filled volume"],
+    "answer": 4.947e-10,
+    "unit": "mol/s"
+  },
+  "stratum_assignments": {
+    "T3769": {"stratum": "D", "answer_with_sentence": 4.947e-10, "regime": null},
+    "T6A5A": {"stratum": "D", "answer_with_sentence": 4.947e-10, "regime": null},
+    "T029B": {"stratum": "R", "answer_with_sentence": 1.767e-10, "regime": null},
+    "T5795": {"stratum": "K", "answer_with_sentence": 4.947e-10, "regime": "effusion formula holds while the hole diameter (10 um) and wall thickness are much smaller than the mean free path; 360 um >> 10 um (Kn ~ 36)"},
+    "T91DD": {"stratum": "K", "answer_with_sentence": 4.947e-10, "regime": "same as T5795: lambda = 360 um >> 10 um hole, free-molecular effusion"},
+    "TE82E": {"stratum": "R", "answer_with_sentence": 1.767e-10, "regime": null},
+    "T9A8A": {"stratum": "D", "answer_with_sentence": 4.947e-10, "regime": null},
+    "TAEE5": {"stratum": "D", "answer_with_sentence": 4.947e-10, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "ambiguous", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "'At what rate does helium leave' does not name the unit (molar, number, mass or volume rate); the absence of the Avogadro constant suggests mol/s, but the target unit should be stated."},
+  "defect_severity": {"other": "medium"},
+  "counterexamples": [],
+  "notes": "v_mean = sqrt(8*8.314*300/(pi*0.004003)) = 1259.6 m/s; A = pi*(5e-6)^2 = 7.854e-11 m^2; molar density 40e-6/2e-3 = 0.02 mol/m^3; rate = 0.25*0.02*1259.6*7.854e-11 = 4.947e-10 mol/s (= 2.98e14 atoms/s). With 5.6 L total, rate scales by 2/5.6: 1.767e-10 mol/s. Stated mean free path 360 um is consistent with the density (hard-sphere He estimate ~ 0.39 mm). Variant check: T6A5A, T029B, TE82E all state 3.6 L; TAEE5 states 3.6 L of water; but T3769 (water) and T9A8A (earlier-day flask) say 'a modest amount of volume' rather than 3.6 L, so if they are meant as variants of the 3.6 L sentences they differ in the number stated. They do not change the answer either way."
+}

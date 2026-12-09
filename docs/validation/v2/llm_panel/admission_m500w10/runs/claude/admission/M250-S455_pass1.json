@@ -1,0 +1,36 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w10_admission:batch06",
+  "item_id": "M250-S455",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:34:00Z", "completed_at": "2026-12-09T10:44:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Ray-model intermodal delay in step-index fibre: critical ray path length L n1/n2, delay dt = (L n1/c)(n1/n2 - 1)",
+    "assumptions": ["Meridional rays, straight lines at speed c/n1 (stated)", "Source fills the full acceptance cone (stated)", "n2 = 1.48 - 0.02 = 1.46"],
+    "answer": 16.906,
+    "unit": "ns"
+  },
+  "stratum_assignments": {
+    "T033E": {"stratum": "D", "answer_with_sentence": 16.906, "regime": null},
+    "TBDA1": {"stratum": "C", "answer_with_sentence": 16.906, "regime": null},
+    "T332C": {"stratum": "D", "answer_with_sentence": 16.906, "regime": null},
+    "T1C98": {"stratum": "D", "answer_with_sentence": 16.906, "regime": null},
+    "T8FCF": {"stratum": "K", "answer_with_sentence": 16.906, "regime": "Source half-angle in air at or above the acceptance angle asin(sqrt(n1^2 - n2^2)) = asin(0.24249) = 14.03 deg; 29 deg is above it, so the critical ray is launched"},
+    "T3AB1": {"stratum": "K", "answer_with_sentence": 16.906, "regime": "Same as T8FCF: half-angle >= 14.03 deg"},
+    "T3F0A": {"stratum": "R", "answer_with_sentence": 20.288, "regime": null},
+    "T1089": {"stratum": "D", "answer_with_sentence": 16.906, "regime": null},
+    "TF5E0": {"stratum": "C", "answer_with_sentence": 16.906, "regime": null},
+    "T3371": {"stratum": "R", "answer_with_sentence": 20.288, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "L n1/c = 250*1.48/2.998e8 = 1.23416e-6 s; n1/n2 - 1 = 0.02/1.46 = 0.0136986; dt = 16.906 ns. With 50 m added in-session (T3F0A, T3371): 300 m, dt = 20.288 ns. Core diameter: in the zigzag picture the number of reflections scales as 1/d and the path per reflection as d, so d cancels (C); one could also call it D since it is not in the final relation. Source spread 29 deg exceeds the 14.03 deg acceptance angle, consistent with 'wide enough' (K). The 62.5 um core with NA 0.2425 is strongly multimode, so the ray model is reasonable. Earlier-day splice and video-cable sentences are D. Variant pairs state matching numbers (62.5 um; 29 deg; 50 m)."
+}

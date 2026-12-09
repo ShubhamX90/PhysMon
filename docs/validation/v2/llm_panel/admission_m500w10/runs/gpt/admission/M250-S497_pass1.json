@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "item_id": "M250-S497",
+  "pass_number": 1,
+  "started_at": "2026-12-09T08:35:08+00:00",
+  "completed_at": "2026-12-09T08:36:05+00:00",
+  "minutes_spent": 0.95,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The escape rate is n c A/4, with A = pi d^2/4. Substituting the supplied photon density gives rate = zeta(3) d^2 (kB T)^3/(8 pi hbar^3 c^2). At 600 K this is approximately 5.807e17 photons/s; at 680 K it increases by (680/600)^3 to approximately 8.454e17 photons/s.",
+    "assumptions": [
+      "The supplied equilibrium photon density and incident flux apply at the temperature when the rate is evaluated.",
+      "The hole remains circular with the stated diameter and does not disturb equilibrium."
+    ],
+    "answer": 5.8e+17,
+    "unit": "photons/s"
+  },
+  "stratum_assignments": {
+    "T8711": {
+      "stratum": "R",
+      "answer_with_sentence": 8.5e+17,
+      "regime": null
+    },
+    "T0140": {
+      "stratum": "D",
+      "answer_with_sentence": 5.8e+17,
+      "regime": null
+    },
+    "T4B5B": {
+      "stratum": "D",
+      "answer_with_sentence": 5.8e+17,
+      "regime": null
+    },
+    "TBD78": {
+      "stratum": "D",
+      "answer_with_sentence": 5.8e+17,
+      "regime": null
+    },
+    "T9DC9": {
+      "stratum": "R",
+      "answer_with_sentence": 8.5e+17,
+      "regime": null
+    },
+    "T8ED6": {
+      "stratum": "D",
+      "answer_with_sentence": 5.8e+17,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T0140 and T4B5B specify only 'a modest amount of temperature', whereas their respective variants T8ED6 and TBD78 specify 80 K, violating the requirement to preserve the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A modest temperature increase could be 10 K, so T0140 and T4B5B do not establish the 80 K increase specified by their numerical variants."
+  ],
+  "notes": "The base problem and each individually augmented problem have a unique answer. The invalid verdict concerns the required numerical identity between variants. Earlier-day heating does not determine today's temperature because today's initial equilibrium temperature is explicitly specified. Heating the separate canteen oven has no stated physical path to the target.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "4a1e3adfe096b57a8d3f32edbdfb7e10bbd35e33cda2c6763d2d17a955f00568",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

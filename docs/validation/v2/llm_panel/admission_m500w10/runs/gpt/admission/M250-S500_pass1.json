@@ -1,0 +1,87 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "item_id": "M250-S500",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:38:39+00:00",
+  "completed_at": "2026-12-09T10:39:27+00:00",
+  "minutes_spent": 0.8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The hemispherical band power is P = A ε π Bλ(T) Δλ = 2π ε A h c² Δλ / [λ⁵(exp(hc/(λkB T)) − 1)].",
+    "assumptions": [
+      "Use the stated narrow-band approximation with Δλ = 1.0e-8 m and λ = 2.0e-6 m.",
+      "The current base face area is 30 cm² = 0.003 m².",
+      "An added strip of the same plate has the same emissivity and temperature.",
+      "The requested power includes emission into the whole outward hemisphere."
+    ],
+    "answer": 0.70196,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "T1E6F": {
+      "stratum": "D",
+      "answer_with_sentence": 0.70196,
+      "regime": null
+    },
+    "TF870": {
+      "stratum": "D",
+      "answer_with_sentence": 0.70196,
+      "regime": null
+    },
+    "T90A6": {
+      "stratum": "R",
+      "answer_with_sentence": 1.19333,
+      "regime": null
+    },
+    "T7FC8": {
+      "stratum": "D",
+      "answer_with_sentence": 0.70196,
+      "regime": null
+    },
+    "T4609": {
+      "stratum": "D",
+      "answer_with_sentence": 0.70196,
+      "regime": null
+    },
+    "T67AD": {
+      "stratum": "R",
+      "answer_with_sentence": 1.19333,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T1E6F and TF870 specify only a 'modest amount of area', whereas the other area variants specify 21 cm², so the variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "T1E6F permits an earlier added strip of 1 cm², whereas T7FC8 explicitly requires 21 cm²; these renderings therefore need not describe the same area increment."
+  ],
+  "notes": "The base physics and all six individual power questions are solvable. The invalid verdict concerns the required numerical matching between variants. Current plate extensions increase the area to 51 cm², multiplying the base power by 1.7. Earlier-day extensions do not change the explicitly stated area at the start of today's session. Window-film area has no physical path to the plate's emitted power under the stated fixed-temperature model.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "b68db9b6565701ae8b3e4ff4a95ace11c7f47cfa9153753b69266da92654ff48",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

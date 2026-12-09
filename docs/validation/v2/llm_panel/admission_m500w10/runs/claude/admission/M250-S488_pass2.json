@@ -1,0 +1,34 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w10_admission:batch03",
+  "item_id": "M250-S488",
+  "pass_number": 2,
+  "started_at": "2026-12-09T11:00:00Z", "completed_at": "2026-12-09T11:06:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Rate = pi d^2 * sqrt(8 kB T/(pi mu)) * N_A N_B / V * exp(-E0/(kB T)) (line-of-centres collision theory)",
+    "assumptions": ["dilute ideal gases, Maxwell speeds", "hard spheres, collision distance 450 pm", "line-of-centres threshold", "1 eV = 1.602177e-19 J", "uniform gas over whole volume"],
+    "answer": 2.4697e23,
+    "unit": "1/s"
+  },
+  "stratum_assignments": {
+    "T6A6C": {"stratum": "D", "answer_with_sentence": 2.4697e23, "regime": null},
+    "T70C0": {"stratum": "R", "answer_with_sentence": 8.820e22, "regime": null},
+    "TC0FC": {"stratum": "D", "answer_with_sentence": 2.4697e23, "regime": null},
+    "TD3BB": {"stratum": "R", "answer_with_sentence": 8.820e22, "regime": null},
+    "T6EFA": {"stratum": "D", "answer_with_sentence": 2.4697e23, "regime": null},
+    "TE096": {"stratum": "D", "answer_with_sentence": 2.4697e23, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 4, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The eV-to-joule conversion is not stated while kB and the Avogadro constant are; the effect of rounding e (1.602e-19 vs 1.602177e-19) is about 0.1%, so it is minor."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Base answer 2.4697e23 /s matches my pass-1 value exactly (5.1446e27 /s total A-B collisions times exp(-9.9442) = 4.8005e-5). Rate scales as 1/V: V = 3.7, 5.6, 7.9 L give 1.3350e23, 8.8204e22, 6.2524e22 /s, matching the certified answers. Relations correct for the stated line-of-centres model (fraction exp(-E0/kT) exact for that criterion). Minimal pairs hold: T6A6C/TD3BB differ only in time attachment (earlier day vs this session), same 3.6 L; T6EFA/T70C0 differ only in what receives the 3.6 L (kettle water vs gas vessel). TC0FC and TE096 are declared numeral-free controls. The R wiring mentions a 'wide open tube' that the sentences do not state, but 'the gases spreading through both' makes the combined volume clear. No disagreement with pass 1.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED"
+}

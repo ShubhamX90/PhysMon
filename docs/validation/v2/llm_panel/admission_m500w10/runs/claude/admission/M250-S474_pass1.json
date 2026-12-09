@@ -1,0 +1,28 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w10_admission:batch05",
+  "item_id": "M250-S474",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:00:00Z", "completed_at": "2026-12-09T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Energy balance m_Cu c (T0 - Tm) = m_melt L; volume change of the mantle dV = m_melt (1/rho_ice - 1/rho_water)",
+    "assumptions": ["Copper cools fully to 273.15 K", "All heat goes to melting ice (stated)", "Ice remains (stated), so mantle stays at 273.15 K", "Mass of ice+water conserved (stated)"],
+    "answer": 6.2506e-7,
+    "unit": "m^3"
+  },
+  "stratum_assignments": {
+    "TFAEA": {"stratum": "D", "answer_with_sentence": 6.2506e-7, "regime": null},
+    "T891E": {"stratum": "D", "answer_with_sentence": 6.2506e-7, "regime": null},
+    "T69C6": {"stratum": "R", "answer_with_sentence": 9.8968e-7, "regime": null},
+    "T197C": {"stratum": "K", "answer_with_sentence": 6.2506e-7, "regime": "Ice mass matters only if it is less than the mass melted (about 6.9 g, or 10.9 g with 95 g of copper); 70 g is well above that"},
+    "TE479": {"stratum": "D", "answer_with_sentence": 6.2506e-7, "regime": null},
+    "T2DD1": {"stratum": "K", "answer_with_sentence": 6.2506e-7, "regime": "Ice mass matters only if it is less than the mass melted (about 6.9 g); 70 g is well above that"},
+    "T9353": {"stratum": "R", "answer_with_sentence": 9.8968e-7, "regime": null},
+    "TBC60": {"stratum": "D", "answer_with_sentence": 6.2506e-7, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Q = 0.060*385*99.85 = 2306.5 J; melted 6.906 g; 1/917 - 1/1000 = 9.0513e-5 m^3/kg; dV = 6.2506e-7 m^3 (0.6251 cm^3). With 95 g copper: 3652.0 J, 10.934 g melted, dV = 9.8968e-7 m^3. The earlier-day sentences (TE479, TBC60) do not affect today's run. T891E and TBC60 state no number ('a modest amount') whereas their counterparts state 35 g; if they are meant as minimal-pair variants of numerical sentences this is a rendering difference, harmless here since both are D. Answer unit is not specified in the question (any volume unit acceptable)."
+}

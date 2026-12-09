@@ -1,0 +1,100 @@
+{
+  "item_id": "M250-S484",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Fick's law gives rate = D*A*(p1-p2)/(kB*T*L), with A = pi*d^2/4. Converting to SI gives D = 2.0e-5 m^2/s, d = 0.008 m and L = 0.40 m. Adding q metres changes the denominator to L+q. For additions of 15, 25 and 45 cm, the rates are respectively 1.76475e13, 1.49325e13 and 1.14189e13 molecules/s.",
+    "assumptions": [
+      "Bore denotes internal diameter.",
+      "The target is the net diffusive transfer rate.",
+      "The stated steady state and chamber partial pressures apply when the rate is evaluated, including after an extension.",
+      "The stated dilute ideal tracer and continuum diffusion model apply."
+    ],
+    "answer": 24265300000000.0,
+    "unit": "molecules/s"
+  },
+  "stratum_assignments": {
+    "TE312": {
+      "stratum": "R",
+      "answer_with_sentence": 14932500000000.0,
+      "regime": null
+    },
+    "T5289": {
+      "stratum": "D",
+      "answer_with_sentence": 24265300000000.0,
+      "regime": null
+    },
+    "T20D9": {
+      "stratum": "K",
+      "answer_with_sentence": 24265300000000.0,
+      "regime": "Continuum diffusion with mean free path much smaller than the bore and the supplied D fixed. All listed values satisfy the authors' q < d/10 predicate."
+    },
+    "T69F4": {
+      "stratum": "D",
+      "answer_with_sentence": 24265300000000.0,
+      "regime": null
+    },
+    "T970B": {
+      "stratum": "D",
+      "answer_with_sentence": 24265300000000.0,
+      "regime": null
+    },
+    "T3E59": {
+      "stratum": "K",
+      "answer_with_sentence": 24265300000000.0,
+      "regime": "Continuum diffusion with mean free path much smaller than the bore and the supplied D fixed. All listed values satisfy the authors' q < d/10 predicate."
+    },
+    "TAC78": {
+      "stratum": "R",
+      "answer_with_sentence": 14932500000000.0,
+      "regime": null
+    },
+    "TFDD3": {
+      "stratum": "D",
+      "answer_with_sentence": 24265300000000.0,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T69F4 and TFDD3 omit the number and unit retained in their quantitative twins, departing from the review instructions' general matching requirement, although the authors explicitly identify these as numeral-free controls."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "medium"
+  },
+  "counterexamples": [],
+  "notes": "All certified numerical answers, classifications and stated dependencies agree with the diffusion model. The two explicitly claimed minimal pairs retain 25 cm and change the relevant attachment or event. Today's specified initial length fixes the present geometry despite an earlier run. The mean-free-path values give q/d between 1.125e-5 and 2.0e-5, safely within continuum diffusion. The outside-regime reference expression is dimensionally consistent and serves only as a transport-scaling illustration, not an additional certified answer. I revise pass 1's high-severity judgement: pass 2 explicitly discloses the numeral-free controls and does not claim that they preserve the quantitative minimal-pair constraint. Their mismatch is therefore a format issue, not a false physics or minimal-pair claim.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "started_at": "2026-12-09T08:13:47+00:00",
+  "completed_at": "2026-12-09T08:23:47+00:00",
+  "minutes_spent": 9.99,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "d0e969662dc553b8647362e56da79ef0e953b407a29eb3669ace423f95bd423c",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

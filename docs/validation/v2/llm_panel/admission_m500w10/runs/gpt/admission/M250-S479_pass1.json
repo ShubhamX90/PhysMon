@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "item_id": "M250-S479",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:40:02+00:00",
+  "completed_at": "2026-12-09T10:40:58+00:00",
+  "minutes_spent": 0.95,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Radiative energy balance gives rho*c*(4*pi*r^3/3)*dT/dt = -epsilon*sigma*4*pi*r^2*(T^4-300^4). Thus t = rho*c*r/(3*epsilon*sigma) times the integral from 450 K to 600 K of dT/(T^4-300^4). With r=0.020 m and sigma=5.67e-8 W/(m^2*K^4), t=2812.52 s.",
+    "assumptions": [
+      "The stated constant density makes the copper volume and radius constant during cooling.",
+      "The ball exchanges thermal radiation with the black chamber walls at 300 K.",
+      "For an attached copper shell, the ball and shell share the stated uniform temperature, and radiation leaves their outer surface.",
+      "An enclosure described as belonging to one run on an earlier day is historical and is not part of the present run."
+    ],
+    "answer": 2812.52,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "T4004": {
+      "stratum": "D",
+      "answer_with_sentence": 2812.52,
+      "regime": null
+    },
+    "TD748": {
+      "stratum": "R",
+      "answer_with_sentence": 3796.9,
+      "regime": null
+    },
+    "T1630": {
+      "stratum": "D",
+      "answer_with_sentence": 2812.52,
+      "regime": null
+    },
+    "T2EF6": {
+      "stratum": "D",
+      "answer_with_sentence": 2812.52,
+      "regime": null
+    },
+    "TE3C3": {
+      "stratum": "R",
+      "answer_with_sentence": 3796.9,
+      "regime": null
+    },
+    "T83F1": {
+      "stratum": "D",
+      "answer_with_sentence": 2812.52,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T4004 and T2EF6 specify only 'a modest amount of thickness', whereas the other thickness variants specify 7 mm, violating the required preservation of numerical value and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base cooling problem is well-posed. A present copper shell increases the outer radius to 0.027 m; because total copper volume divided by radiating area is r/3, the cooling time increases by 0.027/0.020=1.35. The cupboard shim has no physical connection to cooling, and the earlier-day shell statements describe historical runs. The unquantified thicknesses occur in disconnected statements and do not prevent computing their cooling answers, but they fail the packet's explicit requirement that thickness variants state the same number and unit.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "6c8660756695107d00f8dd548e4740b50924b0254ad77ebb2d901010859ce53c",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

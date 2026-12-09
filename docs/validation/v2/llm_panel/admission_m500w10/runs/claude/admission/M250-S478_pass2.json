@@ -1,0 +1,34 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w10_admission:batch01",
+  "item_id": "M250-S478",
+  "pass_number": 2,
+  "started_at": "2026-12-09T10:10:00Z", "completed_at": "2026-12-09T10:18:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Isothermal vertical plate natural convection: Ra = g*beta*dT*H^3/(nu*alpha), beta = 1/T_mean; Nu = 0.59 Ra^(1/4) (Ra < 1e9); h = Nu*k/H; Q = h*W*H*dT",
+    "assumptions": ["Steady state, plate at 360 K, air at 300 K", "Ideal gas beta = 1/330 K^-1", "Front face only, no radiation or edge effects"],
+    "answer": 43.76,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "TF5D5": {"stratum": "D", "answer_with_sentence": 43.76, "regime": null},
+    "T18F4": {"stratum": "D", "answer_with_sentence": 43.76, "regime": null},
+    "T80A5": {"stratum": "R", "answer_with_sentence": 49.23, "regime": null},
+    "T8B31": {"stratum": "R", "answer_with_sentence": 49.23, "regime": null},
+    "T5693": {"stratum": "D", "answer_with_sentence": 43.76, "regime": null},
+    "TEA9A": {"stratum": "D", "answer_with_sentence": 43.76, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The projector sentences mention 'a further book' and 'the stack' although no stack under the projector is introduced; wording only, no effect on the answer."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Verified certified answers: base 43.759 W (Ra = 4.369e8, laminar). H = 54.5 cm: 43.759*1.09^0.75 = 46.68 W; H = 58.5 cm: 43.759*1.17^0.75 = 49.23 W (Ra = 7.00e8); H = 61.5 cm: Ra = 8.13e8 < 1e9, 43.759*1.23^0.75 = 51.11 W. All listed values stay in the laminar branch, so the sign() convention at exactly Ra = 1e9 is never reached. Relations match the text (beta = 1/Tf). Minimal pairs TEA9A/T8B31 and TF5D5/T80A5 share 8.5 cm and differ only in attachment/time as intended; T18F4 and T5693 are declared numeral-free controls, which resolves my pass-1 query about their missing number. Pass 1 agrees with all strata.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED"
+}

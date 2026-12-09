@@ -1,0 +1,91 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "item_id": "M250-S477",
+  "pass_number": 1,
+  "started_at": "2026-12-09T08:02:31+00:00",
+  "completed_at": "2026-12-09T08:03:54+00:00",
+  "minutes_spent": 1.38,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For a uniform cylindrical fin with an insulated tip, Q = sqrt(h P k A)(Tb-Ta)tanh(mL), where m = sqrt(hP/(kA)), A = pi d^2/4 and P = pi d. Here m = 9.0167 m^-1 and L = 0.10 m.",
+    "assumptions": [
+      "The stated steady state applies when heat is measured, including in scenarios with an extension.",
+      "The supplied one-dimensional conduction model, constant conductivity, uniform convection coefficient and neglected radiation apply throughout the projecting rod."
+    ],
+    "answer": 2.9983,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "T6AB1": {
+      "stratum": "D",
+      "answer_with_sentence": 2.9983,
+      "regime": null
+    },
+    "T9F2D": {
+      "stratum": "D",
+      "answer_with_sentence": 2.9983,
+      "regime": null
+    },
+    "T074E": {
+      "stratum": "R",
+      "answer_with_sentence": 3.9178,
+      "regime": null
+    },
+    "TEE7E": {
+      "stratum": "R",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "TC95E": {
+      "stratum": "D",
+      "answer_with_sentence": 2.9983,
+      "regime": null
+    },
+    "T638E": {
+      "stratum": "D",
+      "answer_with_sentence": 2.9983,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "missing_assumption",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "missing_assumption": "TEE7E specifies a screwed joint without specifying perfect thermal contact or its thermal resistance, which affects the measured heat flow.",
+    "rendering_not_minimal": "T6AB1 and T638E give only 'a modest amount' instead of the other variants' 9 cm, violating the required common numerical value and unit."
+  },
+  "defect_severity": {
+    "missing_assumption": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    {
+      "sentence_id": "TEE7E",
+      "description": "Perfect thermal contact gives approximately 3.9178 W, whereas a joint thermal resistance of 100 K/W gives approximately 3.27 W under the same steady-state fin model."
+    }
+  ],
+  "notes": "The base problem is well-posed. The earlier-day extensions do not change today's explicitly stated starting length and steady-state result. Extending the active rod in T074E changes its length to 0.19 m. TEE7E would give the same 3.9178 W only with an additional perfect-contact assumption; its R classification identifies the physical dependency despite the undetermined answer. Moving the cap leaves the extended rod's end insulated. The window-pole extensions have no specified physical path to the target. I interpret the global steady-state condition as applying at measurement; measuring during relaxation after extension would require additional thermal initial conditions and elapsed time. T074E and TEE7E also differ in whether perfect thermal contact is explicitly guaranteed.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "d75b8d684a30b3b1904994152ad958a25e8359e1daec02303f65090c35efb1e3",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

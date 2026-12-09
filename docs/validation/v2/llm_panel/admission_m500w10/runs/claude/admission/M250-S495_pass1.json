@@ -1,0 +1,28 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w10_admission:batch02",
+  "item_id": "M250-S495",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:46:00Z", "completed_at": "2026-12-09T10:56:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Free-electron Fermi gas at T = 0: n = rho N_A/M, E_F = (hbar^2/2m_e)(3 pi^2 n)^(2/3), total kinetic energy U = (3/5) N E_F with N = (mass/M) N_A",
+    "assumptions": ["one conduction electron per atom (stated)", "free non-interacting spin-1/2 electrons, parabolic dispersion (stated)", "fully degenerate occupation, thermal energy negligible (stated)", "density uniform; added metal at the same density and no gaps so n unchanged"],
+    "answer": 158510.0,
+    "unit": "J"
+  },
+  "stratum_assignments": {
+    "T6038": {"stratum": "D", "answer_with_sentence": 158510.0, "regime": null},
+    "T9B1C": {"stratum": "D", "answer_with_sentence": 158510.0, "regime": null},
+    "T157A": {"stratum": "K", "answer_with_sentence": 158510.0, "regime": "kB T << E_F (fully degenerate gas); 26 meV vs E_F = 3.148 eV gives kB T/E_F ~ 0.008, so the Sommerfeld correction (5 pi^2/12)(kB T/E_F)^2 ~ 3e-4 is negligible as the problem states"},
+    "TB5B5": {"stratum": "R", "answer_with_sentence": 491382.0, "regime": null},
+    "T809B": {"stratum": "K", "answer_with_sentence": 158510.0, "regime": "kB T << E_F (fully degenerate gas); 26 meV is far inside it"},
+    "TC41A": {"stratum": "D", "answer_with_sentence": 158510.0, "regime": null},
+    "T6C4C": {"stratum": "R", "answer_with_sentence": 491382.0, "regime": null},
+    "T35C6": {"stratum": "D", "answer_with_sentence": 158510.0, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Working: n = 968*6.022e23/0.02299 = 2.535579e28 m^-3; 3 pi^2 n = 7.50755e29; k_F = 9.08865e9 m^-1, k_F^2 = 8.26036e19; hbar^2/(2 m_e) = 6.10485e-39 J m^2; E_F = 5.04283e-19 J (3.148 eV); N = (20/22.99)*6.022e23 = 5.23880e23; U = 0.6*N*E_F = 1.58510e5 J. With 62 g (E_F unchanged since density is unchanged): U scales by 3.1 to 4.91382e5 J. Earlier-day pressing leaves no state since the mass is stated as 20 g when today's session begins; tea sentences are D. The kB T sentences are K: the base text already states the thermal energy is negligible, and at 26 meV the true finite-T correction is ~0.03%, below the precision implied by the inputs. Variant sentences carry the same value and unit (42 g; 26 meV) or the same non-numeric phrase."
+}

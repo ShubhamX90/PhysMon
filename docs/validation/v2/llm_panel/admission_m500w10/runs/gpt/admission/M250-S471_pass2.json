@@ -1,0 +1,90 @@
+{
+  "item_id": "M250-S471",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Energy conservation gives ms*[Lv+cw*(373-Tf)]=mw*cw*(Tf-288)+Cc*(Tf-Tc0). Thus dT={ms*[Lv+cw*(373-288)]+Cc*(Tc0-288)}/[(mw+ms)*cw+Cc], using kilograms and joules.",
+    "assumptions": [
+      "The vessel, stirrer and thermometer initially have temperature 288 K for the quoted numerical answer; this initial condition is not stated.",
+      "Heat capacities are constant, all steam condenses and mixes completely, and no heat or water escapes."
+    ],
+    "answer": 26.52185,
+    "unit": "K"
+  },
+  "stratum_assignments": {
+    "T7675": {
+      "stratum": "D",
+      "answer_with_sentence": 26.52185,
+      "regime": null
+    },
+    "T072C": {
+      "stratum": "D",
+      "answer_with_sentence": 26.52185,
+      "regime": null
+    },
+    "TE347": {
+      "stratum": "D",
+      "answer_with_sentence": 26.52185,
+      "regime": null
+    },
+    "T149F": {
+      "stratum": "R",
+      "answer_with_sentence": 19.0853,
+      "regime": null
+    },
+    "T976B": {
+      "stratum": "R",
+      "answer_with_sentence": 19.0853,
+      "regime": null
+    },
+    "T9BBB": {
+      "stratum": "D",
+      "answer_with_sentence": 26.52185,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "The initial temperature of the vessel assembly is unspecified, although its nonzero heat capacity makes that temperature necessary to determine the water's temperature rise."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high"
+  },
+  "counterexamples": [
+    "If the vessel assembly initially has temperature 300 K while the water starts at 288 K, the base rise is [31341.72+85*(300-288)]/1181.732=27.38499 K, rather than 26.5219 K."
+  ],
+  "equation_consistent": false,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "notes": "All displayed answers and certified values are numerically correct conditional on the vessel assembly initially sharing the water's 288 K temperature. Under that additional condition, the relevant variants give 21.8731, 19.0853 and 16.5536 K for added masses of 60, 110 and 170 g, respectively; all disconnected variants retain 26.5219 K. The authors' equation omits the term involving the unspecified initial vessel temperature, so its unconditional applicability and the uniqueness of the certified answers fail. Units are consistent when masses are converted from grams to kilograms and latent heat from kJ/kg to J/kg before substitution. The stated condensation regime is consistent with the resulting temperatures. Both explicitly claimed numerical minimal pairs preserve the number and unit and have the claimed attachments. I withdraw pass 1's rendering_not_minimal flag because pass 2 explicitly identifies T7675 and T9BBB as intentional numeral-free controls rather than numerical minimal pairs. The disconnection rationales and relevant-mass wiring otherwise hold.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "started_at": "2026-12-09T08:53:33+00:00",
+  "completed_at": "2026-12-09T08:54:35+00:00",
+  "minutes_spent": 1.03,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "d243d6bffdd0a16447c32c750714a03e407586fe64e5a34d62b75fc00fdcff0e",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

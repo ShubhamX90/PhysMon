@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "item_id": "M250-S480",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:41:44+00:00",
+  "completed_at": "2026-12-09T10:42:47+00:00",
+  "minutes_spent": 1.06,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For long concentric diffuse-grey cylinders, Q = sigma*2*pi*r_inner*L*(T_outer^4-T_inner^4)/[1/epsilon_inner+(r_inner/r_outer)*(1/epsilon_outer-1)]. The denominator is 13.6. At L = 2 m, Q = 3.8428 W, and the hourly boil-off is Q*3600/199000 = 0.069518 kg/h. Adding 1.6 m makes L = 3.6 m and multiplies the result by 1.8.",
+    "assumptions": [
+      "Use the usual long-cylinder approximation, neglecting radiative end effects.",
+      "The stated temperatures and surface properties apply throughout each current section, including an added section of the same line.",
+      "All radiation absorbed by the inner tube supplies latent heat, as stated."
+    ],
+    "answer": 0.069518,
+    "unit": "kg/h"
+  },
+  "stratum_assignments": {
+    "T69F1": {
+      "stratum": "D",
+      "answer_with_sentence": 0.069518,
+      "regime": null
+    },
+    "T3B40": {
+      "stratum": "D",
+      "answer_with_sentence": 0.069518,
+      "regime": null
+    },
+    "TDD60": {
+      "stratum": "R",
+      "answer_with_sentence": 0.125132,
+      "regime": null
+    },
+    "TEF93": {
+      "stratum": "D",
+      "answer_with_sentence": 0.069518,
+      "regime": null
+    },
+    "TD657": {
+      "stratum": "R",
+      "answer_with_sentence": 0.125132,
+      "regime": null
+    },
+    "T9919": {
+      "stratum": "D",
+      "answer_with_sentence": 0.069518,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T69F1 and T9919 replace the specified 1.6 m extension with an unquantified 'modest amount', so the variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base calculation and all sentence-specific targets are determinate under the usual long-cylinder approximation. Earlier-day extensions do not change today's explicitly stated initial length of 2 m. Current line extensions increase the radiating length to 3.6 m; carpet extensions have no physical connection to the heat transfer. All explicitly quantified extensions agree at 1.6 m, but T69F1 versus T3B40 and T9919 versus TEF93 differ in numerical specificity, contrary to the required variant construction.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "714507a88f9305c5cd224bd768774b99ffcf5c3a48607118807fa629843f0119",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

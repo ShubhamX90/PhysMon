@@ -1,0 +1,25 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w10_admission:batch07",
+  "item_id": "M250-S494",
+  "pass_number": 2,
+  "started_at": "2026-12-09T10:53:00Z", "completed_at": "2026-12-09T10:59:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Q = (m/M)(5/2)R(T2 - T1), rigid vessel so no work", "assumptions": ["ideal diatomic gas, vibration frozen (stated)", "rigid closed vessel"], "answer": 3.71028, "unit": "kJ"},
+  "stratum_assignments": {
+    "TD5D3": {"stratum": "R", "answer_with_sentence": 5.41701, "regime": null},
+    "TC2A2": {"stratum": "D", "answer_with_sentence": 3.71028, "regime": null},
+    "T4581": {"stratum": "D", "answer_with_sentence": 3.71028, "regime": null},
+    "T7FB0": {"stratum": "K", "answer_with_sentence": 3.71028, "regime": "theta_v much greater than T2 = 250 K (authors: theta_v > 10*T2)"},
+    "TCC04": {"stratum": "D", "answer_with_sentence": 3.71028, "regime": null},
+    "T1641": {"stratum": "D", "answer_with_sentence": 3.71028, "regime": null},
+    "T0FA5": {"stratum": "K", "answer_with_sentence": 3.71028, "regime": "theta_v much greater than T2 = 250 K (authors: theta_v > 10*T2)"},
+    "TD4B7": {"stratum": "R", "answer_with_sentence": 5.41701, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": ["other"], "defect_reasons": {"other": "The vibrational temperature 3600 K (and the listed 3300-4200 K) is offered for nitrogen whose accepted value is about 3390 K, and the reference-only counter-regime (q = 30 K) would contradict the base statement that vibration carries no energy; neither affects any certified answer."}, "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Checked: 50 g -> 1.785077 mol -> 3.71028 kJ; 66 g -> 2.356301 mol -> 4.89757 kJ; 73 g -> 2.606212 mol -> 5.41701 kJ; 91 g -> 3.248840 mol -> 6.75271 kJ (each times 2.5*8.314*100 = 2078.5 J/mol). All match pass 1 (3710.28 J, 5417.01 J). K regime theta_v > 10*T2 = 2500 K holds for 3300, 3600 and 4200 K; the vibrational contribution at 250 K is ~exp(-13) relative, negligible. Minimal pairs T4581/TD5D3 and TCC04/TD4B7 carry 23 g and differ only in attachment; T7FB0/T0FA5 both 3600 K. The 'outside regime' reference expression 7R/2 is crude (full classical vibration) but explicitly not certified. Agrees with pass 1."
+}

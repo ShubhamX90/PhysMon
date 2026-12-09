@@ -1,0 +1,28 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w10_admission:batch02",
+  "item_id": "M250-S484",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:00:00Z", "completed_at": "2026-12-09T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Fick's first law in steady state: rate = D A (n1 - n2) / L, with n = p/(k_B T) and A = pi d^2/4",
+    "assumptions": ["ideal dilute tracer, n = p/(kT)", "no bulk flow (equal total pressure)", "steady linear concentration profile along tube", "continuum (molecular) diffusion since mean free path << bore", "end effects negligible (tube long compared with bore)"],
+    "answer": 2.4266e13,
+    "unit": "molecules/s"
+  },
+  "stratum_assignments": {
+    "TE312": {"stratum": "R", "answer_with_sentence": 1.4933e13, "regime": null},
+    "T5289": {"stratum": "D", "answer_with_sentence": 2.4266e13, "regime": null},
+    "T20D9": {"stratum": "K", "answer_with_sentence": 2.4266e13, "regime": "Knudsen number lambda/d << 1 (continuum diffusion); 120 nm vs 8 mm bore gives Kn ~ 1.5e-5, so Knudsen wall diffusion would matter only if lambda were comparable to or larger than the bore"},
+    "T69F4": {"stratum": "D", "answer_with_sentence": 2.4266e13, "regime": null},
+    "T970B": {"stratum": "D", "answer_with_sentence": 2.4266e13, "regime": null},
+    "T3E59": {"stratum": "K", "answer_with_sentence": 2.4266e13, "regime": "Knudsen number lambda/d << 1 (continuum diffusion); value 120 nm is far inside it"},
+    "TAC78": {"stratum": "R", "answer_with_sentence": 1.4933e13, "regime": null},
+    "TFDD3": {"stratum": "D", "answer_with_sentence": 2.4266e13, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Working: A = pi(0.004 m)^2 = 5.0265e-5 m^2; dn = 40 Pa/(1.381e-23*300) = 9.6548e21 m^-3; D = 2e-5 m^2/s; rate = 2e-5*9.6548e21*5.0265e-5/0.40 = 2.4266e13 s^-1. With 65 cm: 1.4933e13 s^-1. Earlier-day lengthening (T970B, TFDD3) does not alter today's tube, which is stated to be 40 cm at the start of the session; I classed these D (past state, no causal path). Wall-chart sentences are D. The 120 nm mean free path is roughly consistent with D = 0.2 cm^2/s (D ~ lambda v/3 ~ 0.16 cm^2/s) and with the base statement that the tube is wide compared with the mean free path. Variant sentences carry the same value and unit (25 cm; 'a modest amount'; 120 nm)."
+}

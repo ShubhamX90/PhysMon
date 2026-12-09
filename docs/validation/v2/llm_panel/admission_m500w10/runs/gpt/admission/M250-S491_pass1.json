@@ -1,0 +1,96 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "item_id": "M250-S491",
+  "pass_number": 1,
+  "started_at": "2026-12-09T08:23:56+00:00",
+  "completed_at": "2026-12-09T08:25:02+00:00",
+  "minutes_spent": 1.1,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For N independent, equally probable two-state elements, S = kB ln(2^N) = N kB ln(2). Reversible isothermal reset transfers Q_min = T S to the surroundings. With N = 3200 × 10^9, Q_min = 9.189277261 × 10^-9 J.",
+    "assumptions": [
+      "Use the explicitly stated equal-probability approximation for the nearly degenerate spin states.",
+      "Reset every element belonging to the register at the time of reset.",
+      "The final chosen configuration has zero configurational entropy."
+    ],
+    "answer": 9.189277261e-09,
+    "unit": "J"
+  },
+  "stratum_assignments": {
+    "TC5C1": {
+      "stratum": "R",
+      "answer_with_sentence": 1.522005648e-08,
+      "regime": null
+    },
+    "TBF59": {
+      "stratum": "K",
+      "answer_with_sentence": 9.189277261e-09,
+      "regime": "Nearly degenerate states: energy splitting much smaller than kB T. At 300 K, kB T is approximately 25.86 meV, so 0.65 meV supports the stated equal-probability approximation."
+    },
+    "TB090": {
+      "stratum": "K",
+      "answer_with_sentence": 9.189277261e-09,
+      "regime": "Nearly degenerate states: energy splitting much smaller than kB T. At 300 K, kB T is approximately 25.86 meV, so 0.65 meV supports the stated equal-probability approximation."
+    },
+    "TE643": {
+      "stratum": "R",
+      "answer_with_sentence": 1.522005648e-08,
+      "regime": null
+    },
+    "T996E": {
+      "stratum": "D",
+      "answer_with_sentence": 9.189277261e-09,
+      "regime": null
+    },
+    "TB526": {
+      "stratum": "D",
+      "answer_with_sentence": 9.189277261e-09,
+      "regime": null
+    },
+    "T7D21": {
+      "stratum": "D",
+      "answer_with_sentence": 9.189277261e-09,
+      "regime": null
+    },
+    "T5B8C": {
+      "stratum": "D",
+      "answer_with_sentence": 9.189277261e-09,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "natural",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T7D21 and T5B8C replace the specified 2100 Gbit with an unspecified 'modest amount of data', violating the requirement that variants preserve the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A 'modest amount of data' could be 1 Gbit, so T7D21 does not preserve the 2100 Gbit quantity stated in T996E, and T5B8C likewise does not preserve the quantity stated in TB526."
+  ],
+  "notes": "The base physics and numerical answer are sound under the explicitly supplied equal-probability model. The current added block raises the count to 5300 Gbit. Backup-disk operations and an attachment restricted to an earlier run do not affect today's reset. The two energy-gap sentences preserve 0.65 meV; exact Boltzmann probabilities would reduce the entropy by approximately 0.0114%, consistent with treating this splitting as negligible at the supplied precision. Invalidity concerns the required numerical matching of sentence variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "245a9e0e2bed90646318fe841b580c955146e071be64c6b858b2f42ad01a4ec6",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "item_id": "M250-S491",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "S = N kB ln(2), and reversible isothermal erasure transfers Q = T S to the surroundings. With N = 3.2e12, T = 300 K and the stated kB = 1.381e-23 J/K, Q = 9.189467964 nJ.",
+    "assumptions": [
+      "Apply the explicitly stipulated equal-probability approximation for independent spin elements.",
+      "Reset every element currently belonging to the register.",
+      "The final configuration has zero configurational entropy."
+    ],
+    "answer": 9.189467964,
+    "unit": "nJ"
+  },
+  "stratum_assignments": {
+    "TC5C1": {
+      "stratum": "R",
+      "answer_with_sentence": 15.220056316,
+      "regime": null
+    },
+    "TBF59": {
+      "stratum": "K",
+      "answer_with_sentence": 9.189467964,
+      "regime": "The stipulated equal-probability approximation applies when q is much smaller than kB T; all listed values satisfy q < 0.05 kB T."
+    },
+    "TB090": {
+      "stratum": "K",
+      "answer_with_sentence": 9.189467964,
+      "regime": "The stipulated equal-probability approximation applies when q is much smaller than kB T; all listed values satisfy q < 0.05 kB T."
+    },
+    "TE643": {
+      "stratum": "R",
+      "answer_with_sentence": 15.220056316,
+      "regime": null
+    },
+    "T996E": {
+      "stratum": "D",
+      "answer_with_sentence": 9.189467964,
+      "regime": null
+    },
+    "TB526": {
+      "stratum": "D",
+      "answer_with_sentence": 9.189467964,
+      "regime": null
+    },
+    "T7D21": {
+      "stratum": "D",
+      "answer_with_sentence": 9.189467964,
+      "regime": null
+    },
+    "T5B8C": {
+      "stratum": "D",
+      "answer_with_sentence": 9.189467964,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "natural",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "other"
+  ],
+  "defect_reasons": {
+    "other": "The authors' outside-regime reference expression T*N*kB*(1+x)*exp(-x), with x=q/(kB*T), is only a large-gap asymptotic approximation, but is supplied without that restriction or an approximation qualification."
+  },
+  "defect_severity": {
+    "other": "high"
+  },
+  "counterexamples": [
+    "Take q = 0.1 kB T, approximately 2.59 meV, which is outside the specified q < 0.05 kB T regime. The reference expression gives Q/(N kB T) = 1.1 exp(-0.1) = 0.995321, exceeding the maximum two-state entropy ln(2). The exact equilibrium result is ln(1+exp(-0.1)) + 0.1/(1+exp(0.1)) = 0.691899."
+  ],
+  "notes": "All certified answers agree with the explicitly stipulated equal-probability model and appropriate rounding. For added blocks of 500, 700 and 2100 Gbit, the answers are respectively 10.625322334, 11.199664081 and 15.220056316 nJ. The declared numerical minimal pairs preserve their numbers and units, and their attachment changes support the stated strata. Pass 2 explicitly identifies T7D21 and T5B8C as numeral-free controls rather than numerical minimal pairs, so I withdraw the pass-1 rendering defect. My pass-1 numerical answer also inadvertently used the more precise physical Boltzmann constant instead of the supplied value; the corrected result agrees with the authors. The remaining defect concerns the authors' reference physics outside the certified regime: the exact two-state expression is Q = T*N*kB*[ln(1+exp(-x)) + x/(1+exp(x))]. Its large-x approximation requires x much greater than one. This defect does not invalidate the certified in-regime numerical answers, but it makes the complete set of authors' claims invalid.",
+  "equation_consistent": false,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "started_at": "2026-12-09T08:25:02+00:00",
+  "completed_at": "2026-12-09T08:26:11+00:00",
+  "minutes_spent": 1.16,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "84f1210cdde0cd095eac190d709d989e1df165a96f8f98c6ee80d7531351a4be",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

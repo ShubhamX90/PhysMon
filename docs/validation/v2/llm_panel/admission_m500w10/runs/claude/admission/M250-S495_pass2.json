@@ -1,0 +1,36 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w10_admission:batch02",
+  "item_id": "M250-S495",
+  "pass_number": 2,
+  "started_at": "2026-12-09T10:56:00Z", "completed_at": "2026-12-09T11:04:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Free-electron Fermi gas at T = 0: E_F = (hbar^2/2m_e)(3 pi^2 rho N_A/M)^(2/3), U = (3/5) N E_F, N = m N_A/M",
+    "assumptions": ["one electron per atom", "free spin-1/2 electrons, parabolic dispersion", "fully degenerate occupation (stated)", "added metal has the same density, so E_F unchanged"],
+    "answer": 158.51,
+    "unit": "kJ"
+  },
+  "stratum_assignments": {
+    "T6038": {"stratum": "D", "answer_with_sentence": 158.51, "regime": null},
+    "T9B1C": {"stratum": "D", "answer_with_sentence": 158.51, "regime": null},
+    "T157A": {"stratum": "K", "answer_with_sentence": 158.51, "regime": "kB T << E_F (claimed predicate q < E_F/50 = 63 meV)"},
+    "TB5B5": {"stratum": "R", "answer_with_sentence": 491.381, "regime": null},
+    "T809B": {"stratum": "K", "answer_with_sentence": 158.51, "regime": "kB T << E_F (claimed predicate q < E_F/50 = 63 meV)"},
+    "TC41A": {"stratum": "D", "answer_with_sentence": 158.51, "regime": null},
+    "T6C4C": {"stratum": "R", "answer_with_sentence": 491.381, "regime": null},
+    "T35C6": {"stratum": "D", "answer_with_sentence": 158.51, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The K claim rests on the problem's stipulation of a fully degenerate gas; physically the Sommerfeld correction (5 pi^2/12)(kB T/E_F)^2 is about 2.8e-4 at 26 meV and 4.8e-4 at 34 meV (158.59 kJ), which shows in the fifth significant figure of the certified 158.51, so the regime threshold E_F/50 is loose relative to the displayed precision, though the answer is correct under the stated model."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Certified answers reproduced: E_F = 5.04283e-19 J (3.148 eV), N = 5.23880e23, U = 1.58510e5 J = 158.51 kJ (pass 1, same value in J). R answers scale with mass at fixed density: 51 g -> 404.20 kJ; 62 g -> 491.381 kJ; 66 g -> 523.083 kJ; all match. Relations and units consistent. K regime q < E_F/50 (about 63 meV) contains 22, 26, 34 meV; the base text explicitly states every state below E_F is filled and the thermal energy is negligible, so the kB T sentences do not contradict it and do not change the answer within the stated model. The out-of-regime reference 3 Ne q/2 is the classical limit and is not certified. Minimal pairs T35C6/TB5B5 and T6038/T6C4C share 42 g and differ only in attachment or time; numeral-free twins match. Earlier-day pressing leaves no state as 20 g is stated at the start of today's session. No disagreement with pass 1.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED"
+}

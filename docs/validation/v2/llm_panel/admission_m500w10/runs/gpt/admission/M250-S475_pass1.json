@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "item_id": "M250-S475",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:35:30+00:00",
+  "completed_at": "2026-12-09T10:36:33+00:00",
+  "minutes_spent": 1.04,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Steady radial conduction through cylindrical insulation and convection act as series thermal resistances: q/L = (420 - 293)/[ln(r_o/r_i)/(2*pi*k) + 1/(2*pi*r_o*h)]. With r_i = 0.020 m and r_o = 0.050 m, q/L = 34.9035 W/m. Adding 0.016 m of identical insulation makes r_o = 0.066 m and gives 28.0721 W/m.",
+    "assumptions": [
+      "The stated steady-state condition applies to the configuration when heat loss is measured, including after a current-session addition.",
+      "The stated conductivity and convection coefficient apply throughout the relevant temperature range.",
+      "End effects are negligible for the long pipe."
+    ],
+    "answer": 34.9035,
+    "unit": "W/m"
+  },
+  "stratum_assignments": {
+    "TD141": {
+      "stratum": "R",
+      "answer_with_sentence": 28.0721,
+      "regime": null
+    },
+    "T9B88": {
+      "stratum": "R",
+      "answer_with_sentence": 28.0721,
+      "regime": null
+    },
+    "T3552": {
+      "stratum": "D",
+      "answer_with_sentence": 34.9035,
+      "regime": null
+    },
+    "T3B07": {
+      "stratum": "D",
+      "answer_with_sentence": 34.9035,
+      "regime": null
+    },
+    "T30ED": {
+      "stratum": "D",
+      "answer_with_sentence": 34.9035,
+      "regime": null
+    },
+    "T382F": {
+      "stratum": "D",
+      "answer_with_sentence": 34.9035,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T30ED and T382F replace the corresponding variants' explicit 16 mm with 'a modest amount', so these variants do not preserve the required numerical value and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The thermal calculation is well-posed under the stated steady-state condition. TD141 and T9B88 both add insulation to the current pipe and therefore have identical relevant effects. T3552 and T382F describe an earlier run; today's initial insulation thickness is explicitly specified, and steady state removes dependence on earlier thermal history. The stool additions have no physical path to the target in the stated model. The invalid verdict concerns the required numerical matching of sentence variants, not the heat-transfer calculation.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "d7ddbc2cd69440b54279b20fea8a107796917c401ed7058434181e21b662dd74",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

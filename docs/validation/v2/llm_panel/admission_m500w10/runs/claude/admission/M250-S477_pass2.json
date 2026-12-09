@@ -1,0 +1,37 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w10_admission:batch06",
+  "item_id": "M250-S477",
+  "pass_number": 2,
+  "started_at": "2026-12-09T10:25:00Z", "completed_at": "2026-12-09T10:33:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Insulated-tip fin: Q = sqrt(h P k A) (Tb - Tinf) tanh(mL)",
+    "assumptions": ["Steady state, constant h and k, 1-D conduction, no radiation, adiabatic tip, root at wall temperature"],
+    "answer": 2.998,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "T6AB1": {"stratum": "D", "answer_with_sentence": 2.998, "regime": null},
+    "T9F2D": {"stratum": "D", "answer_with_sentence": 2.998, "regime": null},
+    "T074E": {"stratum": "R", "answer_with_sentence": 3.918, "regime": null},
+    "TEE7E": {"stratum": "R", "answer_with_sentence": 3.918, "regime": null},
+    "TC95E": {"stratum": "D", "answer_with_sentence": 2.998, "regime": null},
+    "T638E": {"stratum": "D", "answer_with_sentence": 2.998, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["missing_assumption"],
+  "defect_reasons": {"missing_assumption": "TEE7E, unlike T074E, does not state that the screwed-on section is in perfect thermal contact; the R answers assume no contact resistance, which is the natural reading for a section of 'the same rod' screwed in line."},
+  "defect_severity": {"missing_assumption": "medium"},
+  "counterexamples": [],
+  "notes": "Agrees with pass 1. Checked all certified answers with m = 9.0167 1/m and prefactor 4.1810 W: L=0.10 m tanh=0.71711 -> 2.99826; L=0.14 m tanh=0.85171 -> 3.56102; L=0.19 m tanh=0.93704 -> 3.91778; L=0.27 m tanh=0.98476 -> 4.11729. All match. Minimal pairs T9F2D/T074E and TC95E/TEE7E state the same 9 cm. Numeral-free twins replace only '9 cm of length' by 'a modest amount of length'. The contact-resistance omission in TEE7E is kept at medium because joining two pieces of the same rod is conventionally treated as a continuous rod."
+}

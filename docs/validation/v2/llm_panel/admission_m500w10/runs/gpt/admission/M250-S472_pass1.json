@@ -1,0 +1,86 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "item_id": "M250-S472",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:40:14+00:00",
+  "completed_at": "2026-12-09T10:41:11+00:00",
+  "minutes_spent": 0.96,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Steady one-dimensional Fourier conduction gives P = k A (T_heater - T_block)/L, with A = pi d^2/4. Thus T_heater = 293 + 20(0.30)/(205 pi(0.016)^2/4) = 438.57 K.",
+    "assumptions": [
+      "The stated steady state applies to the configuration at the temperature measurement, including any added rod section.",
+      "The stated diameter and lengths are the dimensions used in the conduction calculation.",
+      "The block maintains the rod's cold end at 293 K."
+    ],
+    "answer": 438.57,
+    "unit": "K"
+  },
+  "stratum_assignments": {
+    "T1D2D": {
+      "stratum": "D",
+      "answer_with_sentence": 438.57,
+      "regime": null
+    },
+    "T892C": {
+      "stratum": "D",
+      "answer_with_sentence": 438.57,
+      "regime": null
+    },
+    "T58E5": {
+      "stratum": "R",
+      "answer_with_sentence": 525.91,
+      "regime": null
+    },
+    "T4532": {
+      "stratum": "R",
+      "answer_with_sentence": 525.91,
+      "regime": null
+    },
+    "T9995": {
+      "stratum": "D",
+      "answer_with_sentence": 438.57,
+      "regime": null
+    },
+    "TA238": {
+      "stratum": "D",
+      "answer_with_sentence": 438.57,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T892C and TA238 replace the specified 18 cm with 'a modest amount of length', so the supplied variants do not all retain the same numerical quantity and unit as required."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A 5 cm extension and an 18 cm extension could both be described as 'a modest amount of length'; the vague variants therefore do not specify the same quantity as the numerical variants."
+  ],
+  "notes": "The numerical variants consistently specify 18 cm. Adding that length to the current conducting rod gives L = 0.48 m and T_heater = 293 + 20(0.48)/(205 pi(0.016)^2/4) = 525.91 K. Earlier-day alterations do not change today's explicitly specified initial length, and blind-cord alterations have no thermal connection to the target. I interpret the stated steady-state condition as applying at measurement after any current-session alteration; otherwise the two current rod-extension variants would require transient initial conditions and a measurement time.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "116c3856d0b78f95493d26e5b4ba2e70600fd732c2cdcb3a00b26dcff753a39e",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

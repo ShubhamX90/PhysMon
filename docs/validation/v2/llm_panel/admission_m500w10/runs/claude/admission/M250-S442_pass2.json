@@ -1,0 +1,39 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w10_admission:batch04",
+  "item_id": "M250-S442",
+  "pass_number": 2,
+  "started_at": "2026-12-09T10:37:00Z", "completed_at": "2026-12-09T10:41:00Z", "minutes_spent": 4,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Ideal non-inverting amplifier: Vout = Vin (1 + Rf/Rg)",
+    "assumptions": ["ideal op-amp in linear range (stated)"],
+    "answer": 1.995,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "T9240": {"stratum": "D", "answer_with_sentence": 1.995, "regime": null},
+    "T2DF2": {"stratum": "R", "answer_with_sentence": 1.2113, "regime": null},
+    "T0213": {"stratum": "R", "answer_with_sentence": 1.2113, "regime": null},
+    "T2825": {"stratum": "K", "answer_with_sentence": 1.995, "regime": "irrelevant while Vo < positive rail; 1.995 V < 5, 7.5, 18 V"},
+    "T46BC": {"stratum": "D", "answer_with_sentence": 1.995, "regime": null},
+    "T43EA": {"stratum": "D", "answer_with_sentence": 1.995, "regime": null},
+    "T2A57": {"stratum": "K", "answer_with_sentence": 1.995, "regime": "irrelevant while Vo < positive rail; 1.995 V < 5, 7.5, 18 V"},
+    "TF71D": {"stratum": "D", "answer_with_sentence": 1.995, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Checked certified R answers: Rg = 16.8, 19.1, 34 kOhm give 1.32917, 1.21126, 0.83382 V; all match. K regime Vo < q holds for all listed rail values 5, 7.5, 18 V, and the problem itself states linear operation, so the rail sentences cannot contradict it. Minimal pairs T43EA/T2DF2 and T46BC/T0213 share 9.1 kOhm and differ only in attachment/time. Numeral-free twins T9240 and TF71D as declared. Strata agree with pass 1.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED"
+}

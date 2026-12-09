@@ -1,0 +1,105 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "item_id": "M250-S455",
+  "pass_number": 1,
+  "started_at": "2026-12-09T08:35:09+00:00",
+  "completed_at": "2026-12-09T08:45:26+00:00",
+  "minutes_spent": 10.3,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Snell's law and total internal reflection give cos(theta_max) = n_cladding/n_core for the internal axial ray angle. Thus delta_t = n_core*L/c*(n_core/n_cladding - 1), with n_cladding = 1.46.",
+    "assumptions": [
+      "Use the stated geometrical ray model with propagation speed c/n_core.",
+      "The axial and limiting guided rays enter simultaneously.",
+      "An ideal splice introduces no additional delay beyond propagation through the added fibre.",
+      "The critical ray is understood as the limiting totally reflected ray."
+    ],
+    "answer": 16.906248,
+    "unit": "ns"
+  },
+  "stratum_assignments": {
+    "T033E": {
+      "stratum": "D",
+      "answer_with_sentence": 16.906248,
+      "regime": null
+    },
+    "TBDA1": {
+      "stratum": "C",
+      "answer_with_sentence": 16.906248,
+      "regime": null
+    },
+    "T332C": {
+      "stratum": "D",
+      "answer_with_sentence": 16.906248,
+      "regime": null
+    },
+    "T1C98": {
+      "stratum": "D",
+      "answer_with_sentence": 16.906248,
+      "regime": null
+    },
+    "T8FCF": {
+      "stratum": "K",
+      "answer_with_sentence": 16.906248,
+      "regime": "The external source half-angle must cover the acceptance half-angle, arcsin(sqrt(1.48^2 - 1.46^2)) = approximately 14.03 degrees. The stated 29 degrees satisfies this condition."
+    },
+    "T3AB1": {
+      "stratum": "K",
+      "answer_with_sentence": 16.906248,
+      "regime": "The external source half-angle must be at least approximately 14.03 degrees and illuminate the full guided angular range; 29 degrees satisfies this condition."
+    },
+    "T3F0A": {
+      "stratum": "R",
+      "answer_with_sentence": 20.287498,
+      "regime": null
+    },
+    "T1089": {
+      "stratum": "D",
+      "answer_with_sentence": 16.906248,
+      "regime": null
+    },
+    "TF5E0": {
+      "stratum": "C",
+      "answer_with_sentence": 16.906248,
+      "regime": null
+    },
+    "T3371": {
+      "stratum": "R",
+      "answer_with_sentence": 20.287498,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The added-length sentences do not consistently state the same number and unit as required: T033E and T332C give only a 'modest amount of length', whereas the quantitative length variants explicitly give 50 m."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "All sentence answers are in ns. The physics of the base problem is well-posed under its explicit ray model. Historical additions do not change the current length, which is explicitly 250 m when the session begins; additions during this session make it 300 m. Camera cable length has no physical connection to the optical transit time. Core diameter determines reflection spacing, but cancels from the total path length L/cos(theta). The two diameter sentences match at 62.5 μm, the two source-angle sentences match at 29 degrees, and the explicit numerical length variants match at 50 m. No specific minimal-pair mapping is supplied in this pass; the rendering flag concerns the packet's general same-number-and-unit requirement.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "afa65396f7acde386ce829efb93b2022d9b735050e613f07063673c6ee40bebb",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

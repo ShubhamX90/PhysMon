@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w10_admission:batch02",
+  "item_id": "M250-S483",
+  "pass_number": 2,
+  "started_at": "2026-12-09T10:39:00Z", "completed_at": "2026-12-09T10:46:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Stokes-Einstein D = kB T/(6 pi eta r); t = L^2/(2D)",
+    "assumptions": ["Stokes no-slip drag", "free 1D diffusion, ends ignored", "water at rest", "L is the whole water-filled length at the time of the estimate"],
+    "answer": 70.0162,
+    "unit": "min"
+  },
+  "stratum_assignments": {
+    "TCE08": {"stratum": "D", "answer_with_sentence": 70.0162, "regime": null},
+    "T0B5F": {"stratum": "D", "answer_with_sentence": 70.0162, "regime": null},
+    "T3107": {"stratum": "R", "answer_with_sentence": 354.457, "regime": null},
+    "T0713": {"stratum": "R", "answer_with_sentence": 354.457, "regime": null},
+    "T8819": {"stratum": "D", "answer_with_sentence": 70.0162, "regime": null},
+    "TDC60": {"stratum": "D", "answer_with_sentence": 70.0162, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Rechecked: 6 pi eta r = 8.49926e-12 kg/s (my pass-1 note wrote 8.499355e-12, a slip in the last digits); D = 4.76080e-10 m^2/s; t = 4e-6/9.52160e-10 = 4200.97 s = 70.0162 min, matching the certified base answer (pass-1 4201.0 s is the same to its stated rounding). R answers: t scales as L^2 with 1050.24 s/mm^2: L = 3.2 mm -> 10754.5 s = 179.242 min; 4.5 mm -> 21267.4 s = 354.457 min; 5.7 mm -> 34122.4 s = 568.707 min; all match. Target unit is minutes; the problem does not ask for a unit, so seconds or minutes are both acceptable. Minimal pairs TCE08/T3107 and TDC60/T0713 share 2.5 mm and differ only in attachment or time; numeral-free twins match. Earlier-day lengthening leaves no state since 2 mm is stated at the start of today's session. No substantive disagreement with pass 1.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED"
+}

@@ -1,0 +1,28 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w10_admission:batch08",
+  "item_id": "M250-S493",
+  "pass_number": 2,
+  "started_at": "2026-12-09T10:27:00Z", "completed_at": "2026-12-09T10:36:00Z", "minutes_spent": 9,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "S = kB[(q+N)ln(q+N) - q ln q - N ln N], q = Q/epsilon",
+    "assumptions": ["all heat stored as quanta", "Stirling approximation", "standard eV-joule conversion", "N-1 ~ N"],
+    "answer": 47.48,
+    "unit": "J/K"
+  },
+  "stratum_assignments": {
+    "TC521": {"stratum": "D", "answer_with_sentence": 47.48, "regime": null},
+    "TA5C9": {"stratum": "D", "answer_with_sentence": 47.48, "regime": null},
+    "T02C8": {"stratum": "D", "answer_with_sentence": 47.48, "regime": null},
+    "TC7DA": {"stratum": "D", "answer_with_sentence": 47.48, "regime": null},
+    "T3CDE": {"stratum": "R", "answer_with_sentence": 52.86, "regime": null},
+    "T3AEE": {"stratum": "R", "answer_with_sentence": 52.86, "regime": null}
+  },
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 4, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Relations agree with my pass-1 solution. Checked by hand: base 47.477 J/K; +0.6 kJ: x = 0.79753, sum 1.23452, S = 51.146; +0.9 kJ: 52.86; +3.4 kJ: x = 1.28298, sum 1.56486, S = 64.832. All certified answers match. Minimal pairs (T02C8/T3CDE, TC521/T3AEE) carry the same 0.9 kJ and differ only in timing/attachment; the 'modest amount' sentences are declared numeral-free controls, resolving the point noted in pass 1. Minor: meV-to-J conversion is not stated in the item but is a standard constant and does not affect the answer at the stated precision; the earlier-day run on an 'insulated' crystal leaves implicit how it was returned to the ground state, but the base explicitly fixes today's starting state, so no contradiction."
+}

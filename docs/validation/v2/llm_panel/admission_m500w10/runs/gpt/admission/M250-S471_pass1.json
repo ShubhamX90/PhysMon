@@ -1,0 +1,89 @@
+{
+  "item_id": "M250-S471",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Energy conservation: (m*c+C)*(Tf-288)=ms*L+ms*c*(373-Tf)+C*(Tv-288), where Tv is the initial temperature of the vessel assembly. If Tv=288 K, the rise is ms*[L+c*(373-288)]/[(m+ms)*c+C].",
+    "assumptions": [
+      "The vessel, stirrer and thermometer initially share the water's temperature of 288 K; this necessary initial condition is not explicitly stated.",
+      "The assembly's heat capacity is constant over the temperature range.",
+      "The stated complete condensation, complete mixing, retention of water and absence of heat loss apply."
+    ],
+    "answer": 26.52185,
+    "unit": "K"
+  },
+  "stratum_assignments": {
+    "T7675": {
+      "stratum": "D",
+      "answer_with_sentence": 26.52185,
+      "regime": null
+    },
+    "T072C": {
+      "stratum": "D",
+      "answer_with_sentence": 26.52185,
+      "regime": null
+    },
+    "TE347": {
+      "stratum": "D",
+      "answer_with_sentence": 26.52185,
+      "regime": null
+    },
+    "T149F": {
+      "stratum": "R",
+      "answer_with_sentence": 19.0853,
+      "regime": null
+    },
+    "T976B": {
+      "stratum": "R",
+      "answer_with_sentence": 19.0853,
+      "regime": null
+    },
+    "T9BBB": {
+      "stratum": "D",
+      "answer_with_sentence": 26.52185,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "Only the water's initial temperature is specified; the initial temperature of the vessel assembly also affects the energy balance and must be specified for a unique answer.",
+    "rendering_not_minimal": "T7675 and T9BBB replace the explicit 110 g used in the corresponding historical-water and plant-food variants with an unspecified 'modest amount', so these variants do not preserve the same stated number and unit."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "With the water initially at 288 K but the vessel assembly initially at 300 K, the base temperature rise is (31341.72+85*12)/1181.732 = 27.38499 K, rather than 26.52185 K."
+  ],
+  "notes": "All numerical answers above assume the vessel assembly initially has temperature 288 K; otherwise the answers are not unique. The base calculation uses 0.250 kg of initial water, whereas T149F and T976B increase that mass to 0.360 kg. Condensate contributes another 0.012 kg to the final heat capacity. Earlier-day additions do not alter today's explicitly specified starting mass. Adding plant food after the session begins does not contradict the soil being dry initially. All explicitly numerical added masses are 110 g, but T7675 and T9BBB provide no numerical mass.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "started_at": "2026-12-09T08:52:30+00:00",
+  "completed_at": "2026-12-09T08:53:33+00:00",
+  "minutes_spent": 1.04,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "78a0bd2309b227fcfa55bb178f61308885f041f16b5d9641f5050f38332bedc0",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

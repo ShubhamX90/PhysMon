@@ -1,0 +1,96 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "item_id": "M250-S477",
+  "pass_number": 2,
+  "started_at": "2026-12-09T08:03:54+00:00",
+  "completed_at": "2026-12-09T08:13:30+00:00",
+  "minutes_spent": 9.62,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For an insulated-tip uniform fin, Q = sqrt(hPkA)(Tb-Tinf)tanh(mL), where P = pi D, A = pi D^2/4 and m = sqrt(hP/(kA)). With D = 0.006 m and L = 0.10 m, m = 9.0167 m^-1.",
+    "assumptions": [
+      "The stated steady state applies at measurement, including after an extension.",
+      "The stated one-dimensional conduction model, constant conductivity, uniform convection coefficient and neglected radiation apply."
+    ],
+    "answer": 2.99826,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "T6AB1": {
+      "stratum": "D",
+      "answer_with_sentence": 2.99826,
+      "regime": null
+    },
+    "T9F2D": {
+      "stratum": "D",
+      "answer_with_sentence": 2.99826,
+      "regime": null
+    },
+    "T074E": {
+      "stratum": "R",
+      "answer_with_sentence": 3.91778,
+      "regime": null
+    },
+    "TEE7E": {
+      "stratum": "R",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "TC95E": {
+      "stratum": "D",
+      "answer_with_sentence": 2.99826,
+      "regime": null
+    },
+    "T638E": {
+      "stratum": "D",
+      "answer_with_sentence": 2.99826,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "missing_assumption",
+    "relevant_variable_removed_from_equation"
+  ],
+  "defect_reasons": {
+    "missing_assumption": "TEE7E does not specify perfect thermal contact or the thermal resistance of its screwed joint, although that resistance determines the heat flow.",
+    "relevant_variable_removed_from_equation": "For TEE7E the authors replace L by L+q in a continuous-fin equation without including the potentially nonzero joint thermal resistance."
+  },
+  "defect_severity": {
+    "missing_assumption": "high",
+    "relevant_variable_removed_from_equation": "high"
+  },
+  "counterexamples": [
+    {
+      "sentence_id": "TEE7E",
+      "description": "With a 9 cm extension, perfect contact gives 3.91778 W, whereas a joint thermal resistance of 100 K/W gives approximately 3.27 W with all other stated conditions unchanged."
+    }
+  ],
+  "notes": "The base answer, dimensions and numerical evaluations are correct. T074E explicitly guarantees perfect contact, and its answers for extensions of 4, 9 and 17 cm are respectively 3.56102, 3.91778 and 4.11729 W. Those same values for TEE7E require an unstated perfect-contact assumption. The disconnected classifications and their invariant answers hold. The numerical minimal pairs retain 9 cm. Pass 2 explicitly identifies T6AB1 and T638E as numeral-free controls, accurately describing their wording; I therefore withdraw the pass-1 rendering_not_minimal flag against the authors' claims, while recording that these controls do not satisfy the blanket same-number/unit instruction. The contact-resistance objection from pass 1 remains. I continue to interpret the global steady-state condition as applying at measurement.",
+  "equation_consistent": false,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "4dee4467d20141049009299bb592f86e603da02f0d2eda40bc4954b8fb50bb45",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

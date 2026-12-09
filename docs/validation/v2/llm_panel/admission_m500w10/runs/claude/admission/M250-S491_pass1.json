@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w10_admission:batch01",
+  "item_id": "M250-S491",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:48:00Z", "completed_at": "2026-12-09T10:58:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Boltzmann entropy S = kB ln W with W = 2^N; reversible isothermal reset Q = T*dS = N kB T ln 2 (Landauer bound)",
+    "assumptions": ["N = 3.2e12 independent elements, each equally likely in either state", "Reversible isothermal reset at 300 K", "kB = 1.381e-23 J/K"],
+    "answer": 9.189e-9,
+    "unit": "J"
+  },
+  "stratum_assignments": {
+    "TC5C1": {"stratum": "R", "answer_with_sentence": 1.522e-8, "regime": null},
+    "TBF59": {"stratum": "K", "answer_with_sentence": 9.189e-9, "regime": "energy splitting much less than kB T (kB T = 25.9 meV at 300 K), so the two states are equally likely; 0.65 meV is about 0.025 kB T, inside this regime"},
+    "TB090": {"stratum": "K", "answer_with_sentence": 9.189e-9, "regime": "energy splitting much less than kB T (kB T = 25.9 meV at 300 K), so the two states are equally likely; 0.65 meV is about 0.025 kB T, inside this regime"},
+    "TE643": {"stratum": "R", "answer_with_sentence": 1.522e-8, "regime": null},
+    "T996E": {"stratum": "D", "answer_with_sentence": 9.189e-9, "regime": null},
+    "TB526": {"stratum": "D", "answer_with_sentence": 9.189e-9, "regime": null},
+    "T7D21": {"stratum": "D", "answer_with_sentence": 9.189e-9, "regime": null},
+    "T5B8C": {"stratum": "D", "answer_with_sentence": 9.189e-9, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "kB T = 4.143e-21 J; kB T ln 2 = 2.8717e-21 J; Q = 3.2e12 * 2.8717e-21 = 9.189e-9 J. With 5300 Gbit: 5.3e12 * 2.8717e-21 = 1.522e-8 J. For the 0.65 meV splitting, x = dE/kBT = 0.0252; the exact two-level entropy per element falls below ln 2 by about x^2/8 = 7.9e-5, a relative change of about 1.1e-4 (9.1894 -> 9.1884 nJ), negligible at the stated precision and consistent with the problem's 'much less than kB T' model, hence K. Earlier-day block and backup-disk data are D. T7D21 and T5B8C carry no number ('a modest amount'), unlike their 2100 Gbit counterparts; they are D so no answer is affected."
+}

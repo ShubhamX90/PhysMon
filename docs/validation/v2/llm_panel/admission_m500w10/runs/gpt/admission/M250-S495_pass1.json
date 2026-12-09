@@ -1,0 +1,93 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "item_id": "M250-S495",
+  "pass_number": 1,
+  "started_at": "2026-12-09T08:45:11+00:00",
+  "completed_at": "2026-12-09T08:46:23+00:00",
+  "minutes_spent": 1.2,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For a three-dimensional free-electron gas with spin degeneracy two, n = rho N_A/M, E_F = hbar^2(3 pi^2 n)^(2/3)/(2 m_e), and U = (3/5) N E_F, where N = m N_A/M. These give n = 2.53558e28 m^-3, N = 5.23880e23, E_F = 5.04282e-19 J, and U approximately 1.58510e5 J.",
+    "assumptions": [
+      "Use the stated negligible-temperature approximation and the macroscopic continuum density of electron states.",
+      "The added same-metal pieces retain the stated bulk density, so adding metal changes electron number and volume proportionally."
+    ],
+    "answer": 158510,
+    "unit": "J"
+  },
+  "stratum_assignments": {
+    "T6038": {
+      "stratum": "D",
+      "answer_with_sentence": 158510,
+      "regime": null
+    },
+    "T9B1C": {
+      "stratum": "D",
+      "answer_with_sentence": 158510,
+      "regime": null
+    },
+    "T157A": {
+      "stratum": "K",
+      "answer_with_sentence": 158510,
+      "regime": "k_B T much less than E_F, with thermal corrections neglected as stated. Here E_F approximately 3.15 eV and k_B T/E_F approximately 0.00826."
+    },
+    "TB5B5": {
+      "stratum": "R",
+      "answer_with_sentence": 491381,
+      "regime": null
+    },
+    "T809B": {
+      "stratum": "K",
+      "answer_with_sentence": 158510,
+      "regime": "k_B T much less than E_F, with thermal corrections neglected as stated. Here E_F approximately 3.15 eV and k_B T/E_F approximately 0.00826."
+    },
+    "TC41A": {
+      "stratum": "D",
+      "answer_with_sentence": 158510,
+      "regime": null
+    },
+    "T6C4C": {
+      "stratum": "R",
+      "answer_with_sentence": 491381,
+      "regime": null
+    },
+    "T35C6": {
+      "stratum": "D",
+      "answer_with_sentence": 158510,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T9B1C and TC41A replace the quantitative mass addition of 42 g in their corresponding variants T6038 and T35C6 with an unspecified 'modest amount', violating the required preservation of number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and individual target answers are well-posed under the stated low-temperature approximation. Adding 42 g during today's session makes the current block mass 62 g and multiplies its energy by 62/20. Earlier-day additions do not change the explicitly specified 20 g mass at the beginning of today's session. The unspecified masses in the disconnected sentences do not prevent solving those individual renderings, but they fail the required quantitative variant check. At 26 meV, the leading finite-temperature relative energy correction is approximately 0.00028, consistent with neglecting thermal contributions at the supplied precision.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "1784e507d72b546e2f25a59be67f2e99c5bc95897f440744095c62ef5b23fd6b",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

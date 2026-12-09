@@ -1,0 +1,36 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w10_admission:batch02",
+  "item_id": "M250-S484",
+  "pass_number": 2,
+  "started_at": "2026-12-09T10:08:00Z", "completed_at": "2026-12-09T10:15:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Fick's first law in steady state: rate = D A (n1 - n2) / L, n = p/(k_B T), A = pi d^2/4",
+    "assumptions": ["ideal dilute tracer", "no bulk flow", "linear steady profile", "continuum diffusion (mean free path << bore)"],
+    "answer": 2.42653e13,
+    "unit": "molecules/s"
+  },
+  "stratum_assignments": {
+    "TE312": {"stratum": "R", "answer_with_sentence": 1.49325e13, "regime": null},
+    "T5289": {"stratum": "D", "answer_with_sentence": 2.42653e13, "regime": null},
+    "T20D9": {"stratum": "K", "answer_with_sentence": 2.42653e13, "regime": "mean free path << bore (q < d/10 = 0.8 mm)"},
+    "T69F4": {"stratum": "D", "answer_with_sentence": 2.42653e13, "regime": null},
+    "T970B": {"stratum": "D", "answer_with_sentence": 2.42653e13, "regime": null},
+    "T3E59": {"stratum": "K", "answer_with_sentence": 2.42653e13, "regime": "mean free path << bore (q < d/10 = 0.8 mm)"},
+    "TAC78": {"stratum": "R", "answer_with_sentence": 1.49325e13, "regime": null},
+    "TFDD3": {"stratum": "D", "answer_with_sentence": 2.42653e13, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The out-of-regime reference expression A*(d*D/q)*dn/L is not the standard Knudsen diffusion form (D_K = d*v_mean/3), and the claims for T5289/T69F4 label the quantity 'a further length of tube' although those sentences are about backing paper on a wall chart; neither affects the certified in-regime answers."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Rechecked: A = 5.02655e-5 m^2, dn = 9.65484e21 m^-3, D = 2e-5 m^2/s gives 9.70610e12 / L; L = 0.40 m -> 2.42653e13 s^-1 (my pass-1 2.4266e13 differs only in the last rounding digit); L = 0.55 -> 1.76475e13; 0.65 -> 1.49325e13; 0.85 -> 1.14189e13. All certified answers match. K regime q < d/10 = 0.8 mm holds for 90, 120, 160 nm and is consistent with the base statement that the tube is wide compared with the mean free path; 120 nm is also physically consistent with D = 0.2 cm^2/s. Minimal pairs T5289/TAC78 and T970B/TE312 carry the same number and unit (25 cm) and differ only in attachment/time. The earlier-day lengthening leaves no state since the tube is stated to be 40 cm when today's session begins. No disagreement with pass 1.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED"
+}

@@ -1,0 +1,91 @@
+{
+  "item_id": "M250-S480",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Under the long-cylinder approximation, Q = sigma*2*pi*r1*L*(T2^4-T1^4)/[1/e1+(r1/r2)*(1/e2-1)]. The denominator is 13.6, giving Q = 3.8428 W and mass loss = 3600*1000*Q/199000 = 69.518 g/h. A current extension q multiplies this by (2+q)/2.",
+    "assumptions": [
+      "Radiative end effects are negligible, so the inner cylindrical surface has view factor one to the outer cylindrical surface.",
+      "Added sections have the stated temperatures, emissivities and radii.",
+      "All absorbed heat supplies the stated latent heat of vaporisation."
+    ],
+    "answer": 69.518,
+    "unit": "g/h"
+  },
+  "stratum_assignments": {
+    "T69F1": {
+      "stratum": "D",
+      "answer_with_sentence": 69.518,
+      "regime": null
+    },
+    "T3B40": {
+      "stratum": "D",
+      "answer_with_sentence": 69.518,
+      "regime": null
+    },
+    "TDD60": {
+      "stratum": "R",
+      "answer_with_sentence": 125.132,
+      "regime": null
+    },
+    "TEF93": {
+      "stratum": "D",
+      "answer_with_sentence": 69.518,
+      "regime": null
+    },
+    "TD657": {
+      "stratum": "R",
+      "answer_with_sentence": 125.132,
+      "regime": null
+    },
+    "T9919": {
+      "stratum": "D",
+      "answer_with_sentence": 69.518,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "missing_assumption"
+  ],
+  "defect_reasons": {
+    "missing_assumption": "The claimed radiation relation requires negligible radiative end effects or specified enclosing end surfaces, whereas the problem excludes only heat conduction through the ends and leaves their radiative boundary conditions unspecified."
+  },
+  "defect_severity": {
+    "missing_assumption": "high"
+  },
+  "counterexamples": [
+    "Finite tubes with annular ends exposed to external thermal radiation admit radiation paths absent from the claimed two-surface enclosure relation; changing the external radiation temperature changes the boil-off while preserving the stated cylindrical surface temperatures and negligible end conduction."
+  ],
+  "equation_consistent": false,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "notes": "All certified numbers follow from the supplied long-cylinder relation after converting to g/h: current extensions of 0.9, 1.6 and 3 m give 100.801, 125.132 and 173.795 g/h. The disconnected cases remain at 69.518 g/h. My pass-1 kg/h values agree after conversion. However, pass 1 accepted an unstated long-cylinder approximation; under the admission rule, negligible end conduction does not establish negligible end radiation. The numerical answers are therefore conditional rather than uniquely established. I withdraw the pass-1 high rendering flag: pass 2 explicitly identifies T69F1 and T9919 as numeral-free controls, and neither is claimed as a numbered minimal pair. The explicitly claimed minimal pairs preserve 1.6 m and make the intended attachment changes.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "started_at": "2026-12-09T10:42:48+00:00",
+  "completed_at": "2026-12-09T10:43:52+00:00",
+  "minutes_spent": 1.08,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "44a1b3c14a7d5cd579667563cbacb21bb8fa8d63f1b2f30a3c4ba72e2ce0a4a1",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

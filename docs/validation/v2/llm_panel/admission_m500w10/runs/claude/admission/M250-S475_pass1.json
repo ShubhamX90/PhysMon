@@ -1,0 +1,29 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w10_admission:batch01",
+  "item_id": "M250-S475",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:18:00Z", "completed_at": "2026-12-09T10:26:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Series thermal resistances per unit length: cylindrical conduction ln(r2/r1)/(2*pi*k) plus outer convection 1/(2*pi*r2*h); Q' = (Tw - Tinf)/R'",
+    "assumptions": ["Steady state, radial conduction only", "Wall at 420 K, air at 293 K", "Uniform h = 8 W/(m^2 K) on outer face", "No radiation, no contact resistance"],
+    "answer": 34.90,
+    "unit": "W/m"
+  },
+  "stratum_assignments": {
+    "TD141": {"stratum": "R", "answer_with_sentence": 28.07, "regime": null},
+    "T9B88": {"stratum": "R", "answer_with_sentence": 28.07, "regime": null},
+    "T3552": {"stratum": "D", "answer_with_sentence": 34.90, "regime": null},
+    "T3B07": {"stratum": "D", "answer_with_sentence": 34.90, "regime": null},
+    "T30ED": {"stratum": "D", "answer_with_sentence": 34.90, "regime": null},
+    "T382F": {"stratum": "D", "answer_with_sentence": 34.90, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "r1 = 0.02 m, r2 = 0.05 m. R'cond = ln 2.5/(2*pi*0.045) = 3.2407 m K/W; R'conv = 1/(2*pi*0.05*8) = 0.3979 m K/W; Q' = 127/3.6386 = 34.90 W/m. With 16 mm more lagging (r = 0.066 m): ln 3.3/(2*pi*0.045) = 4.2226; 1/(2*pi*0.066*8) = 0.3014; Q' = 127/4.5241 = 28.07 W/m. Critical radius k/h = 5.6 mm is well below r, so adding lagging reduces the loss. Earlier-day thickening leaves today's 30 mm unchanged (D); stool foam has no path (D). T30ED and T382F carry no number ('a modest amount') unlike their 16 mm counterparts; they are D so no answer is affected."
+}

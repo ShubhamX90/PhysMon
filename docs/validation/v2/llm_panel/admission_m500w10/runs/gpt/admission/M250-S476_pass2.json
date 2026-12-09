@@ -1,0 +1,93 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "item_id": "M250-S476",
+  "pass_number": 2,
+  "started_at": "2026-12-09T08:03:43+00:00",
+  "completed_at": "2026-12-09T08:04:39+00:00",
+  "minutes_spent": 0.94,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Conservation of energy. With masses in kg, let Tc be the initial apparatus temperature and m the total added ice mass. Then dT = {m[ci(Tm-Ti)+Lf+cw(Tw-Tm)] + Cc(Tw-Tc)}/{mw*cw+Cc+m*cw}. If Tc=Tw=313 K and Cc=150 J/K, the base temperature fall is 18.91802 K. Further ice masses of 20, 35 and 50 g give falls of 24.0108, 27.5202 and 30.7934 K, respectively.",
+    "assumptions": [
+      "The 150 J/K describes the combined vessel and stirrer heat capacity.",
+      "The vessel and stirrer initially have temperature 313 K; this necessary initial condition is not stated.",
+      "The final apparatus and contents reach thermal equilibrium.",
+      "Stirring supplies negligible energy.",
+      "Masses and latent heat are converted to consistent SI units."
+    ],
+    "answer": 18.91802,
+    "unit": "K"
+  },
+  "stratum_assignments": {
+    "T4FE4": {
+      "stratum": "D",
+      "answer_with_sentence": 18.91802,
+      "regime": null
+    },
+    "TD86D": {
+      "stratum": "D",
+      "answer_with_sentence": 18.91802,
+      "regime": null
+    },
+    "T99DB": {
+      "stratum": "D",
+      "answer_with_sentence": 18.91802,
+      "regime": null
+    },
+    "TDA83": {
+      "stratum": "R",
+      "answer_with_sentence": 27.52017,
+      "regime": null
+    },
+    "T20B5": {
+      "stratum": "R",
+      "answer_with_sentence": 27.52017,
+      "regime": null
+    },
+    "TA507": {
+      "stratum": "D",
+      "answer_with_sentence": 18.91802,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "The initial temperature of the vessel and stirrer is unspecified, although their nonzero heat capacity makes it affect the final temperature and the certified answers."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high"
+  },
+  "counterexamples": [
+    "Take the combined apparatus heat capacity as 150 J/K and its initial temperature as 303 K, with the water still initially at 313 K. Conservation of energy gives a base temperature fall of 19.82329 K, rather than 18.91802 K, and all the ice still melts."
+  ],
+  "notes": "All certified numerical values and their rounding are correct conditional on the apparatus initially being at 313 K and 150 J/K describing its combined heat capacity. At every listed additional ice mass, the calculated final temperature exceeds 273 K. The R mass additions and D disconnections are physically correct. The displayed dT relation omits the Cc(Tw-Tc) contribution allowed by the unstated initial apparatus temperature; equation_consistent and answer_correct are therefore false as unconditional claims about the stated problem. Units are consistent when g and kJ/kg are converted appropriately. I revise the pass-1 rendering_not_minimal finding: pass 2 expressly identifies TD86D and T99DB as numeral-free controls, rather than claiming that they preserve the numerical value and unit. The explicitly claimed numerical minimal pairs preserve 35 g and make the intended changes of attachment. The wording also leaves ambiguity about whether 'whose heat capacity' refers to the stirrer alone or to the complete apparatus.",
+  "equation_consistent": false,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "180f3de302167134e848ffeba1b639ceb35e881167519d6ee622c573817e3311",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

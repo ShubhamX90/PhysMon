@@ -1,0 +1,106 @@
+{
+  "item_id": "M250-S486",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Saturation equilibrium and the ideal-gas law give m_sat(T_f) = A exp[-epsilon/(kB T_f)] V mu/(kB T_f). While liquid remains, the vapour mass equals m_sat(T_f).",
+    "assumptions": [
+      "The vapour is ideal and obeys the stated saturation-pressure relation.",
+      "The liquid volume is negligible compared with the flask volume.",
+      "Liquid remains present and the contents reach equilibrium at the final bath temperature.",
+      "A numerical base answer requires the final bath temperature, which is not specified."
+    ],
+    "answer": null,
+    "unit": "mg"
+  },
+  "stratum_assignments": {
+    "TA260": {
+      "stratum": "K",
+      "answer_with_sentence": null,
+      "regime": "The total water mass exceeds m_sat(T_f), so liquid remains present."
+    },
+    "T1A49": {
+      "stratum": "D",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "TD1AB": {
+      "stratum": "K",
+      "answer_with_sentence": null,
+      "regime": "The total water mass exceeds m_sat(T_f), so liquid remains present."
+    },
+    "TC860": {
+      "stratum": "R",
+      "answer_with_sentence": 31.2,
+      "regime": null
+    },
+    "T346B": {
+      "stratum": "D",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "T37C0": {
+      "stratum": "D",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "T8B69": {
+      "stratum": "R",
+      "answer_with_sentence": 31.2,
+      "regime": null
+    },
+    "T2B71": {
+      "stratum": "D",
+      "answer_with_sentence": null,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "invalid_parameter_domain"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "The problem specifies the bath temperature only when the session begins, but the target depends on its unspecified final temperature, so the base and D/K certified answers require an additional condition.",
+    "invalid_parameter_domain": "The outside-regime reference expression m_v = q does not hold throughout the complement of q > 3*m_sat: for m_sat < q <= 3*m_sat, liquid remains and the vapour mass is still m_sat."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "invalid_parameter_domain": "high"
+  },
+  "counterexamples": [
+    "With 300 mg total water, final bath temperatures of 293 K and 304 K give approximately 17.72 mg and 31.17 mg of vapour respectively; both satisfy the base description and leave liquid present.",
+    "At 293 K with q = 40 mg total water, q > 3*m_sat is false because 3*m_sat is approximately 53.16 mg, but the vapour mass remains approximately 17.72 mg, rather than the stated outside-regime reference value of 40 mg."
+  ],
+  "notes": "The governing relations are dimensionally and physically correct when T denotes the equilibrium temperature being evaluated. Conditional on the intended final temperatures, the numerical claims agree at the precision warranted by the inputs: approximately 17.72 mg at 293 K, 24.24 mg at 299 K, 31.17 mg at 304 K and 45.81 mg at 312 K. The R answers assume the stated rise determines the final temperature. The base and D/K renderings do not establish that the bath finally remains at 293 K. The supplied scene explanation supports the intended corridor disconnection, and the earlier-day event is superseded by today's specified initial equilibrium. All listed total masses lie within the authors' sufficient K regime at the intended temperature; q > 3*m_sat is sufficient but is not the actual liquid-presence threshold. I withdraw pass 1's rendering_not_minimal flag: pass 2 explicitly identifies T346B and T37C0 as deliberate numeral-free controls rather than numerical minimal pairs. The claimed numerical minimal pairs preserve 11 K, and the two total-mass variants preserve 300 mg.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "started_at": "2026-12-09T10:39:02+00:00",
+  "completed_at": "2026-12-09T10:40:02+00:00",
+  "minutes_spent": 1.0,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "93479d3d388923f0c747076edc6f8be6c220eef339e2b5abf7ef156509418140",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

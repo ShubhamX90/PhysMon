@@ -1,0 +1,90 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "item_id": "M250-S497",
+  "pass_number": 2,
+  "started_at": "2026-12-09T08:36:05+00:00",
+  "completed_at": "2026-12-09T08:45:11+00:00",
+  "minutes_spent": 9.1,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The escaping photon rate is n c A/4, where A = pi d^2/4. Hence rate = zeta(3) d^2 (kB T)^3/(8 pi hbar^3 c^2), using d in metres. Divide photons/s by 10^15 to obtain quadrillion per second. The base rate is 580.732; warming by q multiplies it by ((600+q)/600)^3.",
+    "assumptions": [
+      "The stated equilibrium distribution and incident flux apply when the rate is evaluated.",
+      "The hole retains its stated diameter and does not disturb equilibrium."
+    ],
+    "answer": 580.732,
+    "unit": "quadrillion photons per second"
+  },
+  "stratum_assignments": {
+    "T8711": {
+      "stratum": "R",
+      "answer_with_sentence": 845.374,
+      "regime": null
+    },
+    "T0140": {
+      "stratum": "D",
+      "answer_with_sentence": 580.732,
+      "regime": null
+    },
+    "T4B5B": {
+      "stratum": "D",
+      "answer_with_sentence": 580.732,
+      "regime": null
+    },
+    "TBD78": {
+      "stratum": "D",
+      "answer_with_sentence": 580.732,
+      "regime": null
+    },
+    "T9DC9": {
+      "stratum": "R",
+      "answer_with_sentence": 845.374,
+      "regime": null
+    },
+    "T8ED6": {
+      "stratum": "D",
+      "answer_with_sentence": 580.732,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T0140 and T4B5B replace the numerical warming of 80 K with an unspecified modest amount, violating the review instructions' requirement that variants preserve the number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A modest warming could mean 10 K, so neither T0140 nor T4B5B specifies the 80 K warming appearing in its numerical twin."
+  ],
+  "notes": "All physical classifications, wiring claims and certified answers agree with the governing law. For the relevant sentences, warming by 55, 80 and 90 K gives respectively 755.520, 845.374 and 883.221 quadrillion photons per second. Earlier-day warming cannot override today's explicitly specified initial equilibrium temperature; the separate oven has no stated coupling to the cavity. The relations are consistent when the supplied diameter is converted from millimetres to metres and the resulting rate is converted to the target unit. Pass 1 expressed equivalent rates in photons/s. The explicitly linked numerical minimal pairs preserve 80 K and differ in attachment as intended. The authors explain that the two nonnumerical controls deliberately omit the number and unit; this explains their construction but does not satisfy the supplied review requirement, so the pass-1 rendering flag remains. No physics defect or numerical discrepancy was found.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "a8e25e40a4dc560374945a67c575e18ed345764b2c1bfa2937a18e10070875eb",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

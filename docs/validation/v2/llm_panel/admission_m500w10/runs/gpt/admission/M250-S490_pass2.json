@@ -1,0 +1,92 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "item_id": "M250-S490",
+  "pass_number": 2,
+  "started_at": "2026-12-09T10:34:41+00:00",
+  "completed_at": "2026-12-09T10:35:58+00:00",
+  "minutes_spent": 1.28,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The centrifugal effective potential is U_i(r)=-m_i*omega^2*r^2/2. Consequently n_i(r)=n_i(0)*exp[m_i*omega^2*r^2/(2*kB*T)], and the axial light-to-heavy ratio divided by the wall ratio is exp[dm*omega^2*R^2/(2*kB*T)]. The percentage increase is 100*(exp[dm*omega^2*R^2/(2*kB*T)]-1), with omega=2*pi*N/60 for numerical N in rpm.",
+    "assumptions": [
+      "Use the stated ideal-gas, uniform-temperature, solid-body rotating equilibrium and Maxwell-Boltzmann models.",
+      "Use u=1.66053906660e-27 kg and convert the radius to metres.",
+      "Compare the axis and wall at the same axial height.",
+      "The base measurement occurs at the stated speed; a current-session run-up changes the equilibrium measurement speed."
+    ],
+    "answer": 16.7102,
+    "unit": "%"
+  },
+  "stratum_assignments": {
+    "TE841": {
+      "stratum": "R",
+      "answer_with_sentence": 31.9776,
+      "regime": null
+    },
+    "TE157": {
+      "stratum": "D",
+      "answer_with_sentence": 16.7102,
+      "regime": null
+    },
+    "T2B05": {
+      "stratum": "D",
+      "answer_with_sentence": 16.7102,
+      "regime": null
+    },
+    "TE297": {
+      "stratum": "D",
+      "answer_with_sentence": 16.7102,
+      "regime": null
+    },
+    "TF968": {
+      "stratum": "R",
+      "answer_with_sentence": 31.9776,
+      "regime": null
+    },
+    "T7B34": {
+      "stratum": "D",
+      "answer_with_sentence": 16.7102,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "other"
+  ],
+  "defect_reasons": {
+    "other": "The authors identify the centrifugal potential energy as positive m*omega^2*r^2/2, whereas it is negative; applying the standard Boltzmann factor to their stated potential reverses the radial density distribution."
+  },
+  "defect_severity": {
+    "other": "high"
+  },
+  "counterexamples": [
+    "At the stated radius and speed, the authors' positive centrifugal potential combined with exp(-U/kB*T) predicts an axial-to-wall light/heavy ratio factor exp(-0.1545233), giving approximately -14.3% instead of the certified positive 16.7101%."
+  ],
+  "notes": "The problem itself is solvable, and the strata, causal attachments and certified numerical answers at all listed speeds are correct within the precision of the inputs. The displayed relation chain yields those answers when rotational speed is converted to radians per second, masses and lengths are converted consistently, and the fractional excess is expressed as a percentage. Its positive exponent requires the negative centrifugal potential stated in my solution. I withdraw my pass-1 rendering_not_minimal flag: pass 2 explicitly identifies TE157 and TE297 as numeral-free controls, while the claimed numerical minimal pairs preserve 17000 rpm. The remaining invalidity concerns the authors' explicit potential-energy sign claim.",
+  "equation_consistent": false,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "41e0f0b853357fb9a2f56e7687d9cd3b42f312f512e1a19a585606183983792c",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

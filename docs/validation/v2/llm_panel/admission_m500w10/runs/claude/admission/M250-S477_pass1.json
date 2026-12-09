@@ -1,0 +1,32 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w10_admission:batch06",
+  "item_id": "M250-S477",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:15:00Z", "completed_at": "2026-12-09T10:25:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Steady 1-D fin with insulated tip: Q = sqrt(h P k A) (T_b - T_inf) tanh(mL), m = sqrt(hP/(kA)) = sqrt(4h/(kD))",
+    "assumptions": ["Steady state, uniform h and k, insulated tip, no radiation, root at wall temperature (all stated)", "Thin rod: 1-D conduction (stated)"],
+    "answer": 2.998,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "T6AB1": {"stratum": "D", "answer_with_sentence": 2.998, "regime": null},
+    "T9F2D": {"stratum": "D", "answer_with_sentence": 2.998, "regime": null},
+    "T074E": {"stratum": "R", "answer_with_sentence": 3.918, "regime": null},
+    "TEE7E": {"stratum": "R", "answer_with_sentence": 3.918, "regime": null},
+    "TC95E": {"stratum": "D", "answer_with_sentence": 2.998, "regime": null},
+    "T638E": {"stratum": "D", "answer_with_sentence": 2.998, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["missing_assumption"],
+  "defect_reasons": {"missing_assumption": "TEE7E says the further section is 'screwed on in line' but, unlike T074E, does not state perfect thermal contact at the joint; a contact resistance would change the answer, though neglecting it is the usual default for 'the same rod'."},
+  "defect_severity": {"missing_assumption": "medium"},
+  "counterexamples": [],
+  "notes": "m = sqrt(4*25/(205*0.006)) = sqrt(81.3008) = 9.0167 1/m; kAm = 205*2.82743e-5*9.0167 = 0.052263 W/K; theta_b = 80 K, prefactor 4.1810 W. L = 0.10 m: tanh(0.90167) = 0.71711, Q = 2.998 W. L = 0.19 m: tanh(1.71317) = 0.93704, Q = 3.918 W. Earlier-day sentences: the projecting length at the start of today's session is stated as 10 cm, so a past run's lengthening has no path (D). Window-pole sentences D. Numbered sentences all state 9 cm; 'modest amount' versions are numeral-free."
+}

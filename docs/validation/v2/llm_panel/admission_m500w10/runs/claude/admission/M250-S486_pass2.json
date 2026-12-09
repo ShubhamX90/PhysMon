@@ -1,0 +1,27 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w10_admission:batch09",
+  "item_id": "M250-S486",
+  "pass_number": 2,
+  "started_at": "2026-12-09T10:53:00Z", "completed_at": "2026-12-09T11:02:00Z", "minutes_spent": 9,
+  "blinding_attestation": true,
+  "own_solution": {"law": "p = A exp(-eps/(kB T)); m_vap = p V m_molecule/(kB T)", "assumptions": ["saturated vapour (liquid remains), ideal gas, vapour volume 1 L"], "answer": 17.72, "unit": "mg"},
+  "stratum_assignments": {
+    "TA260": {"stratum": "K", "answer_with_sentence": 17.72, "regime": "irrelevant while total mass exceeds the saturated vapour mass (authors use q > 3 mv)"},
+    "T1A49": {"stratum": "D", "answer_with_sentence": 17.72, "regime": null},
+    "TD1AB": {"stratum": "K", "answer_with_sentence": 17.72, "regime": "as TA260"},
+    "TC860": {"stratum": "R", "answer_with_sentence": 31.17, "regime": null},
+    "T346B": {"stratum": "D", "answer_with_sentence": 17.72, "regime": null},
+    "T37C0": {"stratum": "D", "answer_with_sentence": 17.72, "regime": null},
+    "T8B69": {"stratum": "R", "answer_with_sentence": 31.17, "regime": null},
+    "T2B71": {"stratum": "D", "answer_with_sentence": 17.72, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": ["other"],
+  "defect_reasons": {"other": "The K regime 'q > 3*mv' is a conservative sufficient condition rather than the physical boundary (q > mv, all water evaporating below it), though every listed value lies inside both."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Checked by hand: eps/kB = 4872.7 K. T = 293 K: p = 2397 Pa, m = 17.72 mg. T = 299 K: p = 3346 Pa, m = 24.25 mg (certified 24.2432). T = 304 K: m = 31.18 mg (certified 31.1741). T = 312 K: m = 45.83 mg (certified 45.8145). Differences of order 0.01-0.05% are attributable to my hand arithmetic and constant choices (eV, u); accepted. 300 mg (and 200, 500 mg) all exceed the vapour mass, consistent with the base statement that some liquid remains, so no contradiction. Minimal pairs T1A49/TC860 and T2B71/T8B69 share 11 K and differ only in attachment/timing."
+}

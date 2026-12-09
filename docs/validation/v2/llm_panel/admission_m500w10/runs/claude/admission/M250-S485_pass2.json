@@ -1,0 +1,36 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w10_admission:batch03",
+  "item_id": "M250-S485",
+  "pass_number": 2,
+  "started_at": "2026-12-09T10:08:00Z", "completed_at": "2026-12-09T10:14:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Effusion: rate = (n/V)(v_mean/4)A, v_mean = sqrt(8RT/(pi M)), A = pi d^2/4",
+    "assumptions": ["ideal gas, Maxwell speeds", "free-molecular effusion through a thin-walled hole", "rate at the moment of opening", "molar rate"],
+    "answer": 0.4947,
+    "unit": "nmol/s"
+  },
+  "stratum_assignments": {
+    "T3769": {"stratum": "D", "answer_with_sentence": 0.4947, "regime": null},
+    "T6A5A": {"stratum": "D", "answer_with_sentence": 0.4947, "regime": null},
+    "T029B": {"stratum": "R", "answer_with_sentence": 0.17666, "regime": null},
+    "T5795": {"stratum": "K", "answer_with_sentence": 0.4947, "regime": "mean free path >> hole diameter (claimed predicate lambda > 10 d = 100 um); 360 um inside"},
+    "T91DD": {"stratum": "K", "answer_with_sentence": 0.4947, "regime": "same as T5795"},
+    "TE82E": {"stratum": "R", "answer_with_sentence": 0.17666, "regime": null},
+    "T9A8A": {"stratum": "D", "answer_with_sentence": 0.4947, "regime": null},
+    "TAEE5": {"stratum": "D", "answer_with_sentence": 0.4947, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "ambiguous", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The question does not state the unit or kind of rate (molar vs number vs mass); the certified target is nmol/s, which is the natural reading since no Avogadro constant is given, but it should be stated."},
+  "defect_severity": {"other": "medium"},
+  "counterexamples": [],
+  "notes": "All certified answers checked: base 0.25*0.02 mol/m^3*1259.6 m/s*7.854e-11 m^2 = 4.9466e-10 mol/s = 0.4947 nmol/s; with V+q: 2/3.4, 2/5.6, 2/7.9 times base give 0.2910, 0.1767, 0.1252 nmol/s, matching. Minimal pairs hold: T6A5A/T029B differ only in time attachment (earlier day vs this session), same 3.6 L; TAEE5/TE82E differ only in what receives the 3.6 L (watering can vs helium vessel). T3769 and T9A8A are declared numeral-free controls, which resolves my pass-1 note about their missing number. K regime predicate lambda > 10 d (100 um) contains 320, 360, 450 um; these values are also consistent with the hard-sphere estimate for this density (~0.39 mm) and with the problem's own statement that the hole is much smaller than the mean free path, so no contradiction. The out-of-regime reference expression is not part of the certified claim and is not judged. No disagreement with pass 1.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED"
+}

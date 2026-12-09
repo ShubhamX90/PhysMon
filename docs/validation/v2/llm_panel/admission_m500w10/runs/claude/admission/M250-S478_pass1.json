@@ -1,0 +1,29 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w10_admission:batch01",
+  "item_id": "M250-S478",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:00:00Z", "completed_at": "2026-12-09T10:10:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Natural convection from an isothermal vertical plate: Ra_L = g*beta*dT*L^3/(nu*alpha), beta = 1/T_mean; laminar Nu = 0.59 Ra^(1/4) for Ra < 1e9; h = Nu*k/L; Q = h*A*dT with A = L*W (front face only)",
+    "assumptions": ["Steady state, isothermal plate at 360 K, air at 300 K", "Ideal gas, beta = 1/330 K^-1", "Front face only, no radiation, no edge effects", "Properties at 330 K as given"],
+    "answer": 43.76,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "TF5D5": {"stratum": "D", "answer_with_sentence": 43.76, "regime": null},
+    "T18F4": {"stratum": "D", "answer_with_sentence": 43.76, "regime": null},
+    "T80A5": {"stratum": "R", "answer_with_sentence": 49.23, "regime": null},
+    "T8B31": {"stratum": "R", "answer_with_sentence": 49.23, "regime": null},
+    "T5693": {"stratum": "D", "answer_with_sentence": 43.76, "regime": null},
+    "TEA9A": {"stratum": "D", "answer_with_sentence": 43.76, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The projector sentences refer to 'a further book' and 'the stack' though no stack of books under the projector is mentioned in the base problem; this is wording only and cannot affect the answer."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Base: Ra = 9.81*(60/330)*0.5^3/(18.9e-6*27e-6) = 4.369e8 < 1e9, laminar; Nu = 0.59*Ra^0.25 = 85.30; h = 85.30*0.0285/0.5 = 4.862 W/(m^2 K); Q = 4.862*0.15*60 = 43.76 W. With L = 0.585 m: Ra = 4.369e8*1.17^3 = 6.998e8, still < 1e9 so the laminar law still applies; Q scales as L^(3/4): 43.76*1.17^0.75 = 49.23 W. Earlier-day extensions do not change today's plate (50 cm at session start), so D by time. T18F4 and T5693 give no number ('a modest amount') while their counterparts give 8.5 cm; they are D either way, so no answer is affected, but if they are meant as minimal-pair variants of the 8.5 cm sentences they differ in the number (checked further in pass 2)."
+}

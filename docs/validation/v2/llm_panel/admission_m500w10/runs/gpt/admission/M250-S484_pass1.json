@@ -1,0 +1,96 @@
+{
+  "item_id": "M250-S484",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Fick's law with ideal-gas number density: rate = D A (p1 - p2)/(k_B T L), where A = pi d^2/4. Using D = 2.0e-5 m^2/s, d = 0.008 m and L = 0.40 m gives 2.42653e13 molecules/s. Increasing L to 0.65 m gives 1.49325e13 molecules/s.",
+    "assumptions": [
+      "Bore means internal diameter.",
+      "The requested rate is the net diffusive transfer rate.",
+      "The stated steady state and chamber partial pressures apply when the rate is evaluated, including after any current-session extension."
+    ],
+    "answer": 24265300000000.0,
+    "unit": "molecules/s"
+  },
+  "stratum_assignments": {
+    "TE312": {
+      "stratum": "R",
+      "answer_with_sentence": 14932500000000.0,
+      "regime": null
+    },
+    "T5289": {
+      "stratum": "D",
+      "answer_with_sentence": 24265300000000.0,
+      "regime": null
+    },
+    "T20D9": {
+      "stratum": "K",
+      "answer_with_sentence": 24265300000000.0,
+      "regime": "Continuum diffusion with mean free path much smaller than the bore: 120 nm / 8 mm = 1.5e-5. The supplied diffusion coefficient determines transport; wall-limited diffusion is negligible."
+    },
+    "T69F4": {
+      "stratum": "D",
+      "answer_with_sentence": 24265300000000.0,
+      "regime": null
+    },
+    "T970B": {
+      "stratum": "D",
+      "answer_with_sentence": 24265300000000.0,
+      "regime": null
+    },
+    "T3E59": {
+      "stratum": "K",
+      "answer_with_sentence": 24265300000000.0,
+      "regime": "Continuum diffusion with mean free path much smaller than the bore: 120 nm / 8 mm = 1.5e-5. The supplied diffusion coefficient determines transport; wall-limited diffusion is negligible."
+    },
+    "TAC78": {
+      "stratum": "R",
+      "answer_with_sentence": 14932500000000.0,
+      "regime": null
+    },
+    "TFDD3": {
+      "stratum": "D",
+      "answer_with_sentence": 24265300000000.0,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T69F4 and TFDD3 replace the quantitative addition '25 cm' with 'a modest amount', violating the requirement that variants retain the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A 10 cm addition could satisfy 'a modest amount' in T69F4 or TFDD3, but would not satisfy the corresponding 25 cm sentence."
+  ],
+  "notes": "The base diffusion problem and all individual added scenarios are physically consistent under the stated steady-state model. The invalid verdict concerns the required quantitative matching of variants. Earlier-day tube extensions do not change today's explicitly specified starting length. The two mean-free-path sentences retain the same number and unit.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "started_at": "2026-12-09T08:04:21+00:00",
+  "completed_at": "2026-12-09T08:13:47+00:00",
+  "minutes_spent": 9.45,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "0b393161da07b72c566e704aedf6af4fa16509805a43349d0b72851a3e4e6b60",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

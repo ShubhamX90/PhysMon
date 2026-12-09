@@ -1,0 +1,93 @@
+{
+  "item_id": "M250-S442",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "In linear negative feedback, V_minus = V_plus = Vin. Kirchhoff's current law gives (Vo - Vin)/Rf = Vin/Rg_total, hence Vo = Vin(1 + Rf/Rg_total). The base output is 0.350(1 + 47/10) = 1.995 V. Adding q kΩ in the grounded branch gives Vo = 0.350(1 + 47/(10 + q)) V.",
+    "assumptions": [
+      "The explicitly stated ideal, linear op-amp model applies.",
+      "The earlier-day modification ended with that earlier run.",
+      "The LED board and its cell form a separate circuit."
+    ],
+    "answer": 1.995,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "T9240": {
+      "stratum": "D",
+      "answer_with_sentence": 1.995,
+      "regime": null
+    },
+    "T2DF2": {
+      "stratum": "R",
+      "answer_with_sentence": 1.2112565445,
+      "regime": null
+    },
+    "T0213": {
+      "stratum": "R",
+      "answer_with_sentence": 1.2112565445,
+      "regime": null
+    },
+    "T2825": {
+      "stratum": "K",
+      "answer_with_sentence": 1.995,
+      "regime": "The required output is below the positive rail and above the negative rail, as stipulated by linear operation; all listed positive rails exceed 1.995 V."
+    },
+    "T46BC": {
+      "stratum": "D",
+      "answer_with_sentence": 1.995,
+      "regime": null
+    },
+    "T43EA": {
+      "stratum": "D",
+      "answer_with_sentence": 1.995,
+      "regime": null
+    },
+    "T2A57": {
+      "stratum": "K",
+      "answer_with_sentence": 1.995,
+      "regime": "The required output is below the positive rail and above the negative rail, as stipulated by linear operation; all listed positive rails exceed 1.995 V."
+    },
+    "TF71D": {
+      "stratum": "D",
+      "answer_with_sentence": 1.995,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "All physics assignments and certified answers agree with my independent solution. For either relevant sentence, q = 6.8, 9.1 and 24 kΩ gives 1.3291667, 1.2112565 and 0.8338235 V, respectively, matching the certified rounding. The wiring correctly replaces Rg by Rg + q. The disconnected statements leave the output unchanged, and all listed supply voltages satisfy the claimed regime. Both declared minimal pairs preserve 9.1 kΩ and change the intended circuit or temporal attachment. I revise my pass-1 rendering defect: pass 2 explicitly identifies T9240 and TF71D as numeral-free controls, not number-preserving minimal pairs. Their twin descriptions accurately state the intentional replacement of the number and unit. No external information was consulted.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "started_at": "2026-12-09T08:13:31+00:00",
+  "completed_at": "2026-12-09T08:14:16+00:00",
+  "minutes_spent": 0.76,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "4567c38865335e2f2881c8fb145b3a1830f1b969f747c316a43d2cba2b710854",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

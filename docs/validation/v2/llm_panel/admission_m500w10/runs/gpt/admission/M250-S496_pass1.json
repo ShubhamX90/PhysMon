@@ -1,0 +1,86 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "item_id": "M250-S496",
+  "pass_number": 1,
+  "started_at": "2026-12-09T08:46:19+00:00",
+  "completed_at": "2026-12-09T08:50:24+00:00",
+  "minutes_spent": 4.09,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "S = N kB [ln(V/(N lambda^3)) + 5/2], with N = (8/20.18) NA = 2.3873e23 atoms, atomic mass m = 0.02018/NA kg, and lambda = h/sqrt(2 pi m kB T) = 2.2434e-11 m. At V = 0.004 m^3 and T = 300 K, S = 55.09 J/K.",
+    "assumptions": [
+      "The stated classical ideal monatomic gas model applies at equilibrium.",
+      "For the current-session expansion, the gas reaches equilibrium throughout the combined volume at 300 K, with negligible connecting-tube volume."
+    ],
+    "answer": 55.09,
+    "unit": "J/K"
+  },
+  "stratum_assignments": {
+    "T5623": {
+      "stratum": "R",
+      "answer_with_sentence": 58.57,
+      "regime": null
+    },
+    "T9826": {
+      "stratum": "D",
+      "answer_with_sentence": 55.09,
+      "regime": null
+    },
+    "TB537": {
+      "stratum": "R",
+      "answer_with_sentence": 58.57,
+      "regime": null
+    },
+    "T2660": {
+      "stratum": "D",
+      "answer_with_sentence": 55.09,
+      "regime": null
+    },
+    "T18E4": {
+      "stratum": "D",
+      "answer_with_sentence": 55.09,
+      "regime": null
+    },
+    "T147B": {
+      "stratum": "D",
+      "answer_with_sentence": 55.09,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T9826 and T18E4 specify only 'a modest amount of volume', whereas the other volume variants explicitly specify 7.5 L, so the variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "Adding 1 L to the bucket satisfies T9826's unspecified 'modest amount' but does not satisfy T2660's explicit 7.5 L.",
+    "An earlier run with 1 L of added chamber volume satisfies T18E4's unspecified amount but does not satisfy T147B's explicit 7.5 L."
+  ],
+  "notes": "The base physics is well-posed under the stated model. Each current-session chamber connection increases the volume to 11.5 L and increases entropy by N kB ln(11.5/4) = 3.482 J/K. Bucket water has no physical connection to the neon. Earlier-day chamber volumes do not affect today's entropy because today's amount, temperature and initial occupied volume are specified, and entropy is a state function. The invalid verdict concerns the required numerical matching of sentence variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "8ed1facf3681198d7d6f127ff5498cfa288a22b2604bb96ce7b3fb9925f79293",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

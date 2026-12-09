@@ -1,0 +1,37 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w10_admission:batch04",
+  "item_id": "M250-S498",
+  "pass_number": 2,
+  "started_at": "2026-12-09T10:08:00Z", "completed_at": "2026-12-09T10:14:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Two-level canonical ensemble: S = N k [ln(1+e^{-x}) + x e^{-x}/(1+e^{-x})], x = Delta/(kT)",
+    "assumptions": ["1 sextillion = 1e21", "1 meV = 1.602177e-22 J", "independent localized centres, two levels only"],
+    "answer": 6.4156,
+    "unit": "mJ/K"
+  },
+  "stratum_assignments": {
+    "TB16E": {"stratum": "D", "answer_with_sentence": 6.4156, "regime": null},
+    "T23E8": {"stratum": "R", "answer_with_sentence": 7.4092, "regime": null},
+    "T1054": {"stratum": "R", "answer_with_sentence": 7.4092, "regime": null},
+    "TB4B2": {"stratum": "D", "answer_with_sentence": 6.4156, "regime": null},
+    "T68D2": {"stratum": "D", "answer_with_sentence": 6.4156, "regime": null},
+    "T354D": {"stratum": "D", "answer_with_sentence": 6.4156, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "'1 sextillion' relies on the short-scale convention (1e21); the authors' inputs confirm this reading but the text does not."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Independently checked all certified answers: T=36 K gives 7.2063 mJ/K, T=38 K gives 7.4092 mJ/K, T=41 K gives 7.6706 mJ/K; base 6.4156 mJ/K. All match. The entropy relation via p = 1/(e^x+1) is equivalent to mine. Minimal pairs TB16E/T23E8 and TB4B2/T1054 share 8 K and differ only in attachment. T68D2 and T354D are declared numeral-free controls of TB4B2 and TB16E, which resolves my pass-1 remark about their missing number. Strata agree with my pass 1 throughout.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED"
+}

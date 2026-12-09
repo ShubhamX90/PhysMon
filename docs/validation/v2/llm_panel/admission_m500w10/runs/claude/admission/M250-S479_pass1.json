@@ -1,0 +1,32 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w10_admission:batch04",
+  "item_id": "M250-S479",
+  "pass_number": 1,
+  "started_at": "2026-12-09T10:15:00Z", "completed_at": "2026-12-09T10:25:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Lumped grey-body radiative exchange: rho V c dT/dt = -eps sigma A (T^4 - Tw^4); t = (rho c r/3)/(eps sigma) * Integral_{Tf}^{Ti} dT/(T^4 - Tw^4), with Integral = (1/(4a^3))[ln((T-a)/(T+a))] - (1/(2a^3))[arctan(T/a)] evaluated between limits, a = Tw",
+    "assumptions": ["uniform temperature (lumped)", "grey surface absorbs wall radiation with the same emissivity", "walls black at 300 K, large enclosure", "constant rho and c"],
+    "answer": 2812.5,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "T4004": {"stratum": "D", "answer_with_sentence": 2812.5, "regime": null},
+    "TD748": {"stratum": "R", "answer_with_sentence": 3796.9, "regime": null},
+    "T1630": {"stratum": "D", "answer_with_sentence": 2812.5, "regime": null},
+    "T2EF6": {"stratum": "D", "answer_with_sentence": 2812.5, "regime": null},
+    "TE3C3": {"stratum": "R", "answer_with_sentence": 3796.9, "regime": null},
+    "T83F1": {"stratum": "D", "answer_with_sentence": 2812.5, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 4,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Integral: ln-term difference 0.510826/4 = 0.127707; arctan(2)-arctan(1.5) = 0.124355, /2 = 0.062178; net 0.065529/2.7e7 = 2.4270e-9 K^-3. rho c r/3 = 22997.3 J/(m^2 K); eps sigma = 1.9845e-8. t = 22997.3*2.4270e-9/1.9845e-8 = 2812.5 s (about 46.9 min). With 7 mm copper shell (same finish, perfect contact) the body is a 2.7 cm copper sphere; t scales with r: 3796.9 s. Earlier-day shell sentences describe a finished past run, so D. Hinge shim sentences are D. T4004 and T2EF6 carry no number ('a modest amount') while their counterparts carry 7 mm; read as numeral-free controls. TD748's word 'further' for a first shell is slightly odd wording."
+}

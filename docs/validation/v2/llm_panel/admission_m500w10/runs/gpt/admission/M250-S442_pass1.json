@@ -1,0 +1,94 @@
+{
+  "item_id": "M250-S442",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Negative feedback in the stated linear regime gives V_minus = V_plus = 0.350 V. Zero input current gives (V_out - 0.350)/47000 = 0.350/R_ground_total, hence V_out = 0.350(1 + 47000/R_ground_total). With R_ground_total = 10000 ohm, V_out = 1.995 V.",
+    "assumptions": [
+      "The grounded branch initially contains only the stated 10 kΩ resistor.",
+      "Statements about an earlier run describe that run alone and do not change today's circuit.",
+      "The separately powered LED circuit has no electrical connection to the amplifier circuit."
+    ],
+    "answer": 1.995,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "T9240": {
+      "stratum": "D",
+      "answer_with_sentence": 1.995,
+      "regime": null
+    },
+    "T2DF2": {
+      "stratum": "R",
+      "answer_with_sentence": 1.2112565445,
+      "regime": null
+    },
+    "T0213": {
+      "stratum": "R",
+      "answer_with_sentence": 1.2112565445,
+      "regime": null
+    },
+    "T2825": {
+      "stratum": "K",
+      "answer_with_sentence": 1.995,
+      "regime": "The required output lies between the supply rails; 1.995 V is below the stated positive rail of 7.5 V, and operation within both rails is stipulated."
+    },
+    "T46BC": {
+      "stratum": "D",
+      "answer_with_sentence": 1.995,
+      "regime": null
+    },
+    "T43EA": {
+      "stratum": "D",
+      "answer_with_sentence": 1.995,
+      "regime": null
+    },
+    "T2A57": {
+      "stratum": "K",
+      "answer_with_sentence": 1.995,
+      "regime": "The required output lies between the supply rails; 1.995 V is below the stated positive rail of 7.5 V, and operation within both rails is stipulated."
+    },
+    "TF71D": {
+      "stratum": "D",
+      "answer_with_sentence": 1.995,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T9240 and TF71D replace the explicit 9.1 kΩ in their corresponding variants T46BC and T43EA with an unspecified 'modest amount', violating the requirement that variants preserve the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The circuit and its numerical answers are well-posed; the invalid verdict concerns the required variant construction. T2DF2 and T0213 both produce a total grounded-branch resistance of 19.1 kΩ. Earlier-day additions are scoped to one earlier run and therefore do not alter today's output. No information outside this packet was consulted.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "started_at": "2026-12-09T08:04:39+00:00",
+  "completed_at": "2026-12-09T08:13:30+00:00",
+  "minutes_spent": 8.85,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "8827d42a4dbe0775a6d84002011e7b9ed5d10fe6c1a7b06f52ababd92ac12a8b",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

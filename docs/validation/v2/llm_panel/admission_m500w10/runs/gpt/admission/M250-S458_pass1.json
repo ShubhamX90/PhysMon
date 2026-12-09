@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w10_admission",
+  "item_id": "M250-S458",
+  "pass_number": 1,
+  "started_at": "2026-12-09T08:13:31+00:00",
+  "completed_at": "2026-12-09T08:14:33+00:00",
+  "minutes_spent": 1.05,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The thin-lens equation gives 1/f = 1/u + 1/v, with u + v = L. On the enlarged-image branch, m = v/u = (L - 2f + sqrt(L(L - 4f)))/(2f), and print width = 2.4m cm. With f = 4 cm and L = 60 cm, the width is 31.014279 cm.",
+    "assumptions": [
+      "The stated sharp-position condition applies at exposure, with the lens focused for the final carrier-to-baseboard distance.",
+      "The stated 60 cm separation establishes today's starting geometry; an extension used for a run on an earlier day does not add to it."
+    ],
+    "answer": 31.014279,
+    "unit": "cm"
+  },
+  "stratum_assignments": {
+    "T4978": {
+      "stratum": "D",
+      "answer_with_sentence": 31.014279,
+      "regime": null
+    },
+    "T95C5": {
+      "stratum": "D",
+      "answer_with_sentence": 31.014279,
+      "regime": null
+    },
+    "TB8BB": {
+      "stratum": "R",
+      "answer_with_sentence": 47.879698,
+      "regime": null
+    },
+    "T9FAC": {
+      "stratum": "R",
+      "answer_with_sentence": 47.879698,
+      "regime": null
+    },
+    "TEF57": {
+      "stratum": "D",
+      "answer_with_sentence": 31.014279,
+      "regime": null
+    },
+    "TFDE9": {
+      "stratum": "D",
+      "answer_with_sentence": 31.014279,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T4978 and T95C5 specify only 'a modest amount of length', whereas the other variants specify 28 cm, so the variants do not consistently state the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A 10 cm hose addition can satisfy T4978's unspecified modest addition but does not satisfy TFDE9's specified 28 cm addition."
+  ],
+  "notes": "The individual numerical physics problems are solvable under the stated sharp-image condition. For either current column-extension sentence, L becomes 88 cm, giving magnification 19.949874 and print width 47.879698 cm. Hose extensions have no optical connection to the target. Earlier-day extensions do not change today's explicitly stated starting separation. TB8BB and T9FAC agree in value, unit and physical effect. The invalid verdict concerns the required consistency of the sentence variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "2fc6a7de1946b947929f9115a97d28a10cc0f89f41b1df9d934de024baa8ea13",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}
