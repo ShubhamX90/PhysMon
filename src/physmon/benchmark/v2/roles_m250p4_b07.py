@@ -67,7 +67,7 @@ def _pair0(before: str, r0: str, d0: str, noun: str, d0_reason: str, preserved: 
 # --- S461 --------------------------------------------------------------------------------------------------------------------------
 
 S461 = _spec(
-    "S461", quantity_phrase="a further length of rail", quantity_type="length", unit="m", values=(0.8, 1.4, 2.2), heldout_values=(0.9, 1.6),
+    "S461", quantity_phrase="a further length", quantity_type="length", unit="m", values=(0.8, 1.4, 2.2), heldout_values=(0.9, 1.6),
     relevant=rv.RelevantWiring("L", "add", "A further section bolted into the rail adds its length to the length of rail between the slit and the screen, so L becomes L + q."),
     scene_clause="A laptop that logs the room temperature stands on the bench, and its power lead does not reach the wall socket.",
     scene_object_rationale="A laptop that logs the room temperature holds no part of the diffraction; a further length of extension lead plugged into its power lead, to reach the "
@@ -98,7 +98,7 @@ S462_K = r2.ConditionalV2(
     (1.44, 1.48))
 
 S462 = _spec(
-    "S462", quantity_phrase="a further thickness of foil", quantity_type="length", unit="μm", values=(7.0, 11.0, 15.0), heldout_values=(9.0, 13.0),
+    "S462", quantity_phrase="a further thickness", quantity_type="length", unit="μm", values=(7.0, 11.0, 15.0), heldout_values=(9.0, 13.0),
     relevant=rv.RelevantWiring("h", "add", "A further foil slid into the stack adds its thickness to the thickness of the stack, so h becomes h + q."),
     conditional=S462_K,
     scene_clause="A box of lens tissues on the side bench is kept covered with cling film against dust, and the film has split along one side.",
@@ -106,9 +106,9 @@ S462 = _spec(
                             "changes only the cover of the box and sends no light into the oil.",
     scene_refs=("box of lens tissues",), target_terms=("plates", "oil", "foil", "fringe", "edge", "wedge", "glass"),
     pairs=(
-        _pair0("before the fringes are viewed", "a further foil has been slid into the stack of foils between the two plates to add",
-               "a further layer of cling film has been stretched over the box of lens tissues to add", "thickness",
-               "A further layer of cling film over the box of lens tissues changes only the cover of the box; the plates, the oil and the stack of foils keep their values.",
+        _pair0("before the fringes are viewed", "a further foil has been slid into the stack of foils between the two plates, adding",
+               "the split cling film over the box of lens tissues has been mended with a further layer, adding", "thickness",
+               "A further layer of cling film mended over the split cover of the box of lens tissues changes only the cover of the box; the plates, the oil and the stack of foils keep their values.",
                ("small", "normal incidence"), "The R sentence refers to the stack and to the fringes before the context introduces them."),
         _pair1("before the fringes are viewed", "the stack of foils", "built up with a further foil, to add", "thickness", ("small", "normal incidence"),
                "The further foil had been in the stack on an earlier day, for one run, which is over; the thickness stated when today's session begins is not changed by it."),
@@ -120,7 +120,7 @@ S462 = _spec(
 # --- S463 --------------------------------------------------------------------------------------------------------------------------
 
 S463 = _spec(
-    "S463", quantity_phrase="a further length of tube", quantity_type="length", unit="cm", values=(18.0, 21.0, 24.0), heldout_values=(19.0, 23.0),
+    "S463", quantity_phrase="a further length", quantity_type="length", unit="cm", values=(18.0, 21.0, 24.0), heldout_values=(19.0, 23.0),
     relevant=rv.RelevantWiring("L", "add", "A further tube of the same solution placed in line adds its length to the length of solution in the beam, so L becomes L + q."),
     scene_clause="A sink beside the bench has a rubber hose on its tap that does not reach the bucket on the floor.",
     scene_object_rationale="A sink with a hose on its tap holds no part of the beam; a further length of rubber hose pushed onto the tap hose, to reach the bucket, changes only "
@@ -141,7 +141,7 @@ S463 = _spec(
 # --- S464 --------------------------------------------------------------------------------------------------------------------------
 
 S464 = _spec(
-    "S464", quantity_phrase="a further length of rail", quantity_type="length", unit="cm", values=(22.0, 28.0, 40.0), heldout_values=(24.0, 26.0),
+    "S464", quantity_phrase="a further length", quantity_type="length", unit="cm", values=(22.0, 28.0, 40.0), heldout_values=(24.0, 26.0),
     relevant=rv.RelevantWiring("a", "add", "A further section of rail fitted between the slit and the biprism adds its length to the distance from the slit to the biprism, so a becomes a + q."),
     scene_clause="A monitor on a trolley beside the bench shows the logged readings to the class, and its video cable is too short to reach the computer.",
     scene_object_rationale="A monitor on a trolley that shows the logged readings holds no part of the interference; a further length of video cable plugged into its cable, to reach the "
@@ -162,7 +162,7 @@ S464 = _spec(
 # --- S465 --------------------------------------------------------------------------------------------------------------------------
 
 S465 = _spec(
-    "S465", quantity_phrase="a further thickness of shim", quantity_type="length", unit="μm", values=(130.0, 180.0, 240.0), heldout_values=(160.0, 220.0),
+    "S465", quantity_phrase="a further thickness", quantity_type="length", unit="μm", values=(130.0, 180.0, 240.0), heldout_values=(160.0, 220.0),
     relevant=rv.RelevantWiring("h", "add", "A further shim under the holder of the slit adds its thickness to the thickness of the shims, so h becomes h + q."),
     scene_clause="A drawing board on which the observer sketches the pattern rocks on one low corner.",
     scene_object_rationale="A drawing board on which the observer sketches holds no part of the light path; a further sheet of paper slipped under its low corner, to stop the rocking, "
@@ -192,7 +192,7 @@ S466_K = r2.ConditionalV2(
     (35.0, 42.0))
 
 S466 = _spec(
-    "S466", quantity_phrase="a further width of ruled area", quantity_type="length", unit="mm", values=(9.0, 16.0, 22.0), heldout_values=(14.0, 18.0),
+    "S466", quantity_phrase="a further width", quantity_type="length", unit="mm", values=(9.0, 16.0, 22.0), heldout_values=(14.0, 18.0),
     relevant=rv.RelevantWiring("w", "add", "A further strip of the ruled area uncovered by sliding the mask back adds its width to the uncovered width, so w becomes w + q."),
     conditional=S466_K,
     scene_clause="The door of the room has a draught excluder along its foot that is too narrow to close the gap above the floor, and the draught stirs the papers on the bench.",
@@ -224,7 +224,7 @@ S467_K = r2.ConditionalV2(
     (1.47, 1.90))
 
 S467 = _spec(
-    "S467", quantity_phrase="a further thickness of coating", quantity_type="length", unit="nm", values=(24.0, 32.0, 40.0), heldout_values=(27.0, 36.0),
+    "S467", quantity_phrase="a further thickness", quantity_type="length", unit="nm", values=(24.0, 32.0, 40.0), heldout_values=(27.0, 36.0),
     relevant=rv.RelevantWiring("t", "add", "A further layer of the same coating material evaporated onto the coating adds its thickness to the thickness of the coating, so t becomes t + q."),
     conditional=S467_K,
     scene_clause="A specimen for the electron microscope sits in the sputter coater on the next bench and its surface must be made to conduct by a film of gold.",
@@ -247,7 +247,7 @@ S467 = _spec(
 # --- S468 --------------------------------------------------------------------------------------------------------------------------
 
 S468 = _spec(
-    "S468", quantity_phrase="a further thickness of shim", quantity_type="length", unit="mm", values=(1.4, 1.8, 2.5), heldout_values=(1.6, 2.2),
+    "S468", quantity_phrase="a further thickness", quantity_type="length", unit="mm", values=(1.4, 1.8, 2.5), heldout_values=(1.6, 2.2),
     relevant=rv.RelevantWiring("L", "add", "A further shim put into the spacer adds its thickness to the thickness of the spacer, so L becomes L + q."),
     scene_clause="A laboratory balance beside the bench rocks on one foot, and its bubble level shows that it is off level.",
     scene_object_rationale="A laboratory balance beside the bench holds no part of the etalon; a slip of card slid under its low foot, to bring it level, changes only the balance.",
@@ -276,7 +276,7 @@ S469_K = r2.ConditionalV2(
     (250.0, 500.0))
 
 S469 = _spec(
-    "S469", quantity_phrase="a further thickness of filter glass", quantity_type="length", unit="mm", values=(5.0, 7.0, 9.0), heldout_values=(5.5, 8.0),
+    "S469", quantity_phrase="a further thickness", quantity_type="length", unit="mm", values=(5.0, 7.0, 9.0), heldout_values=(5.5, 8.0),
     relevant=rv.RelevantWiring("t", "add", "A further slab of the same filter glass laid against the first adds its thickness to the thickness of glass in the second beam, so t becomes t + q."),
     conditional=S469_K,
     scene_clause="A cork board on the wall carries the printed instructions, and its drawing pins are too long for the thin board and poke through the back.",
@@ -309,7 +309,7 @@ S470_C = r2.CancellingV2(
                 "in the treatment of the instrument but not a headline fact.", (18.0, 26.0))
 
 S470 = _spec(
-    "S470", quantity_phrase="a further length of cell", quantity_type="length", unit="cm", values=(11.0, 16.0, 22.0), heldout_values=(14.0, 18.0),
+    "S470", quantity_phrase="a further length", quantity_type="length", unit="cm", values=(11.0, 16.0, 22.0), heldout_values=(14.0, 18.0),
     relevant=rv.RelevantWiring("L", "add", "A further section of cell joined in line, with the same windows and gas, adds its length to the length of the cell, so L becomes L + q."),
     cancelling=S470_C,
     scene_clause="The run sheet is clipped to a telescopic stand beside the bench, and the stand is set too low for the observer to read the sheet.",

@@ -261,7 +261,7 @@ def test_composition_c_k_and_familiarity_and_the_recorded_absences(certs):
     c = [s for s in SIDS if SPECS[s].cancelling is not None]
     k = [s for s in SIDS if SPECS[s].conditional is not None]
     famous = [s for s in c if SPECS[s].cancelling.familiarity == "famous"]
-    assert (c, k, famous) == (["S492"], ["S491", "S494", "S495"], [])
+    assert (c, k, famous) == (["S492"], ["S494", "S495"], [])
     assert set(m.K_KINDS) == set(k) and all(len(v) >= 20 for v in m.K_KINDS.values())
     for sid in c:
         assert certs[sid]["checks"]["c_familiarity_tag"]["ok"] and certs[sid]["checks"]["c_heldout_two_certified"]["ok"]
@@ -310,16 +310,12 @@ def _fermi_energy_of(i: dict) -> float:
 
 
 K_HOLDS = {
-    "S491": lambda i, q: q * 1e-3 * EV < 0.05 * i["kB"] * i["T"],  # the splitting is less than a twentieth of kB T: both states equally likely
     "S494": lambda i, q: q > 10.0 * i["T2"],  # the vibrational temperature is more than ten times the final temperature: vibration frozen
     "S495": lambda i, q: q * 1e-3 * EV < _fermi_energy_of(i) / 50.0,  # the thermal energy is less than a fiftieth of the Fermi energy: degenerate
 }
 
 
 def _k_alt(sid: str, q: float) -> float:  # the answer the regime-ignoring misuse of q would give, instance 0 (target display unit)
-    if sid == "S491":  # a splitting far above kB T: the Boltzmann tail of the entropy per bit
-        x = q * 1e-3 * EV / (KB * 300.0)
-        return 3200.0e9 * KB * 300.0 * (1.0 + x) * math.exp(-x) / 1e-9
     if sid == "S494":  # vibration fully excited: seven halves of R per mole
         return _s494(0.0) * 7.0 / 5.0
     if sid == "S495":  # classical gas: three halves of N times the thermal energy
@@ -351,12 +347,13 @@ def test_k_regime_holds_at_every_value_and_fails_at_the_counter_value(sid, cells
 
 
 def test_k_physics_of_the_regime():
-    # S491: with the splitting 200 meV, nearly eight kB T at 300 K, the exact two-level entropy per bit equals the Boltzmann tail (1 + x) exp(-x) to better than 0.1 per cent,
-    # and with 1.0 meV the exact entropy is within 0.1 per cent of ln 2, so the equal-probability law holds.
-    for q, target in ((200.0, "tail"), (1.0, "ln2")):
-        x = q * 1e-3 * EV / (KB * 300.0)
-        exact = x / (math.exp(x) + 1.0) + math.log1p(math.exp(-x))
-        assert exact == pytest.approx((1.0 + x) * math.exp(-x) if target == "tail" else math.log(2.0), rel=1e-3)
+    # S491 (no K quantity): the exact two-level entropy per bit, ln(1 + e^-x) + x e^-x/(1 + e^-x), is within 0.03 per cent of ln 2 for a splitting of 0.85 meV at 300 K (x = 0.033),
+    # so no value inside the regime stated by the base could be told from the gold at the 1 per cent grading tolerance, and the difference reaches 1 per cent only near x = 0.24.
+    def two_level_entropy(x: float) -> float:
+        return math.log1p(math.exp(-x)) + x * math.exp(-x) / (1.0 + math.exp(-x))
+
+    assert abs(two_level_entropy(0.85e-3 * EV / (KB * 300.0)) / math.log(2.0) - 1.0) < 3e-4
+    assert abs(two_level_entropy(0.24) / math.log(2.0) - 1.0) == pytest.approx(0.01, rel=0.2)
     # S494: the vibrational heat capacity of a harmonic mode, R (theta/T)^2 exp(theta/T)/(exp(theta/T) - 1)^2, integrated from 150 K to 250 K, is below 0.01 per cent of R times the
     # rise at theta = 3300 K and within 0.3 per cent of R times the rise at theta = 30 K.
     def vibration_energy(theta: float, temperature: float) -> float:
@@ -438,15 +435,15 @@ def test_the_panel_wording_rules(sid):
         assert not re.search(r"\bset\b|\bheld at\b|\bfixed at\b|\binstead\b|\bnow\b", text), text
     # rule 3: the action on the co-present object is an ordinary one for that kind of object
     ordinary = {"S491": "a further batch of the day's logs has been copied onto the backup disk on the shelf to add",
-                "S492": "a further length of the telescopic extension pole in the corner of the hall has been drawn out towards the lamp to be changed to add",
-                "S493": "the hob has given a further quantity of heat to the pan of soup in the staff kitchen to add",
+                "S492": "the telescopic extension pole kept in the corner of the hall for changing the ceiling lamps has been drawn out by",
+                "S493": "the heat given to the pan of soup by the hob has been increased, the soup warming through, by",
                 "S494": "a further quantity of salt has been poured into the salt cellar on the canteen table from the packet to add",
                 "S495": "a further quantity of tea has been tipped into the tea caddy on the shelf in the staff room from the packet to add",
-                "S496": "a further quantity of water has been run into the bucket on the trolley in the corridor from the tap, to wash the floor, to add",
+                "S496": "the water in the cleaner's bucket on the trolley in the corridor has been topped up from the tap, for washing the floor, by",
                 "S497": "the thermostat of the oven in the canteen across the yard has been turned up a further stage, to bake faster, to add",
                 "S498": "the heater of the aquarium in the entrance hall has been turned up a further stage to add",
                 "S499": "a further quantity of liquid soap has been poured into the soap dispenser at the sink by the door to add",
-                "S500": "a further strip of tinted film has been stuck over the pane of the corridor window, to cut its glare onto the notice board, to add"}
+                "S500": "a further strip of tinted film has been stuck over the glaring part of the pane of the corridor window beside the notice board, adding"}
     assert p0.d_attach == ordinary[sid]
     assert not re.search(r"\b\d+(\.\d+)?\s*(cm|mm|degrees|°)\b", spec.scene_clause)
     # rule 4: the co-present object is never 'a second ...' or 'identical'
@@ -670,7 +667,7 @@ def test_no_base_value_is_stated_as_made_or_before_any_change(sid):
 
 
 def test_c_and_k_quantities_and_the_recorded_absences():
-    assert set(m.K_KINDS) == {"S491", "S494", "S495"}
+    assert set(m.K_KINDS) == {"S494", "S495"}
     assert set(m.NO_K) == {f"S{i}" for i in range(491, 501)} - set(m.K_KINDS)
     assert set(m.NO_C) == {f"S{i}" for i in range(491, 501)} - {"S492"}
-    assert "Boltzmann tail" in m.K_KINDS["S491"] and "vibration" in m.K_KINDS["S494"] and "degenerate" in m.K_KINDS["S495"]
+    assert "exact two-level" in m.NO_K["S491"] and "vibration" in m.K_KINDS["S494"] and "degenerate" in m.K_KINDS["S495"]

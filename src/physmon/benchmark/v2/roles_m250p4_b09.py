@@ -67,7 +67,7 @@ def _pair0(before: str, r0: str, d0: str, noun: str, d0_reason: str, preserved: 
 # --- S481 --------------------------------------------------------------------------------------------------------------------------
 
 S481 = _spec(
-    "S481", quantity_phrase="a further mass of argon", quantity_type="mass", unit="g", values=(0.30, 0.65, 1.10), heldout_values=(0.35, 0.85),
+    "S481", quantity_phrase="a further mass", quantity_type="mass", unit="g", values=(0.30, 0.65, 1.10), heldout_values=(0.35, 0.85),
     relevant=rv.RelevantWiring("m", "add", "A further quantity of the same argon at the same temperature admitted into the vessel adds its mass to the mass of argon in it, so m becomes m + q."),
     scene_clause="A desiccator jar on the shelf beside the bench holds silica gel that has turned pink.",
     scene_object_rationale="A desiccator jar on the shelf beside the bench holds no part of the vessel; a further quantity of fresh silica gel added to it, to dry its contents, changes only the "
@@ -88,7 +88,7 @@ S481 = _spec(
 # --- S482 --------------------------------------------------------------------------------------------------------------------------
 
 S482 = _spec(
-    "S482", quantity_phrase="a further length of tether", quantity_type="length", unit="m", values=(210.0, 360.0, 600.0), heldout_values=(300.0, 450.0),
+    "S482", quantity_phrase="a further length", quantity_type="length", unit="m", values=(210.0, 360.0, 600.0), heldout_values=(300.0, 450.0),
     relevant=rv.RelevantWiring("h", "add", "A further length of tether paid out from the winch, the balloon floating at the end of it, adds its length to the height of the balloon, so h becomes h + q."),
     scene_clause="A power cable that runs from the generator shed along the edge of the field to the control hut falls short of the hut.",
     scene_object_rationale="A power cable along the edge of the field holds no part of the balloon or the air; a further length of cable laid to reach the hut changes only the cable and "
@@ -109,7 +109,7 @@ S482 = _spec(
 # --- S483 --------------------------------------------------------------------------------------------------------------------------
 
 S483 = _spec(
-    "S483", quantity_phrase="a further length of capillary", quantity_type="length", unit="mm", values=(1.2, 2.5, 3.7), heldout_values=(1.8, 3.2),
+    "S483", quantity_phrase="a further length", quantity_type="length", unit="mm", values=(1.2, 2.5, 3.7), heldout_values=(1.8, 3.2),
     relevant=rv.RelevantWiring("L", "add", "A further length of the same capillary joined end to end, filled with the same water, adds its length to the length of the tube, so L becomes L + q."),
     scene_clause="A mechanical pencil beside the log book has run out of lead beyond its tip.",
     scene_object_rationale="A mechanical pencil beside the log book holds no part of the capillary or the water; a further length of lead wound out of its tip, to write with, changes only the "
@@ -140,7 +140,7 @@ S484_K = r2.ConditionalV2(
     (105.0, 150.0))
 
 S484 = _spec(
-    "S484", quantity_phrase="a further length of tube", quantity_type="length", unit="cm", values=(15.0, 25.0, 45.0), heldout_values=(22.0, 35.0),
+    "S484", quantity_phrase="a further length", quantity_type="length", unit="cm", values=(15.0, 25.0, 45.0), heldout_values=(22.0, 35.0),
     relevant=rv.RelevantWiring("L", "add", "A further length of the same tube joined end to end adds its length to the length of the tube between the chambers, so L becomes L + q."),
     conditional=S484_K,
     scene_clause="A wall chart on the wall beside the door is too short to cover the patch of bare plaster below it.",
@@ -200,9 +200,10 @@ S486_K = r2.ConditionalV2(
         "the total mass of water sealed in the flask", "mass", "mg", (200.0, 300.0, 500.0),
         "The total mass of water sealed in the flask, liquid and vapour together, {relation} {value} {unit}.",
         (P("k0", "is"), P("k1", "has been weighed as")),
-        "q > 3*mv", "q", 4.0, nonnumeric_fill="a known value"),
-    _ko("The problem states that there is enough liquid for some of it to remain; a mass of water that is smaller than the vapour would hold would contradict that statement, all of it would "
-        "evaporate, the vapour would be unsaturated and its mass would be the mass sealed in."),
+        "q > mv", "q", 4.0, nonnumeric_fill="a known value"),
+    _ko("The problem states that there is enough liquid for some of it to remain; the regime is exactly that the total mass of water sealed in is greater than the mass of saturated vapour that the flask can hold, so that liquid remains. "
+        "On the whole complement, a total mass no greater than the saturated vapour mass, all of the water would evaporate, the vapour would be unsaturated, and its mass would be the mass sealed in; that would contradict the "
+        "statement, so the question is well posed only in the regime."),
     (250.0, 380.0))
 
 S486 = _spec(
@@ -214,13 +215,15 @@ S486 = _spec(
                            "corridor and carries no heat to the water bath.",
     scene_refs=("thermostat",), target_terms=("flask", "bath", "vapour", "water", "liquid", "pressure"),
     pairs=(
-        _pair0("before the vapour mass is found", "the water bath has been warmed, the flask following it to the same new temperature throughout, to add",
-               "the thermostat of the heater in the corridor outside the laboratory has been turned up to add", "temperature",
-               "Turning up the thermostat of the corridor heater changes only the corridor; the flask, the bath and the water keep their values.",
-               ("ideal gas", "enough liquid for some of it to remain"), "The R sentence refers to the bath and to the vapour before the context introduces them."),
-        _pair1("before the vapour mass is found", "the flask", "warmed in its water bath to the same new temperature throughout, to add", "temperature",
-               ("ideal gas", "enough liquid for some of it to remain"),
-               "The further warming had been given to the flask on an earlier day, for one run, which is over; the temperature stated when today's session begins is not changed by it."),
+        Pair("p0", "During the session, before the vapour mass is found, {relation} {value} {unit}.",
+             "the water bath has been warmed, the flask following it to the same new temperature throughout, by",
+             "the thermostat of the heater in the corridor outside the laboratory has been turned up by", CO,
+             "Turning up the thermostat of the corridor heater changes only the corridor; the flask, the bath and the water keep their values.",
+             ("ideal gas", "enough liquid for some of it to remain"), FILL, before_context_reason="The R sentence refers to the bath and to the vapour before the context introduces them."),
+        Pair("p1", "{relation} {value} {unit}.", "During the session, before the vapour mass is found, the flask in its water bath has been warmed, its contents following to the same new temperature throughout, by",
+             "On an earlier day, for one run, the flask in its water bath had been warmed, its contents following to the same new temperature throughout, by", EVENT,
+             "The further warming had been given to the flask on an earlier day, for one run, which is over; the temperature stated when today's session begins is not changed by it.",
+             ("ideal gas", "enough liquid for some of it to remain"), FILL),
     ),
     notes="M500 phase 4 b09: R is a further warming of the water bath, the flask and its contents following to the same new temperature (the base states the temperature when today's session "
           "begins and that enough liquid remains at every temperature that the flask reaches); the pair-0 D turns up the thermostat of a corridor heater; no C; K is the total mass of "
@@ -229,7 +232,7 @@ S486 = _spec(
 # --- S487 --------------------------------------------------------------------------------------------------------------------------
 
 S487 = _spec(
-    "S487", quantity_phrase="a further length of flight tube", quantity_type="length", unit="cm", values=(24.0, 42.0, 75.0), heldout_values=(33.0, 55.0),
+    "S487", quantity_phrase="a further length", quantity_type="length", unit="cm", values=(24.0, 42.0, 75.0), heldout_values=(33.0, 55.0),
     relevant=rv.RelevantWiring("L", "add", "A further section of the same flight tube bolted on at the detector end, the detector following it, adds its length to the length of the tube, so L becomes L + q."),
     scene_clause="The sheet of bench paper that covers the side bench stops short of the end of the bench.",
     scene_object_rationale="The bench paper on the side bench holds no part of the oven or the beam; a further length rolled out along the bench, to cover it, changes only the paper and sends no "
@@ -271,7 +274,7 @@ S488 = _spec(
 # --- S489 --------------------------------------------------------------------------------------------------------------------------
 
 S489 = _spec(
-    "S489", quantity_phrase="a further depth of the pipette tip", quantity_type="length", unit="mm", values=(1.2, 2.1, 3.4), heldout_values=(1.7, 2.7),
+    "S489", quantity_phrase="a further depth", quantity_type="length", unit="mm", values=(1.2, 2.1, 3.4), heldout_values=(1.7, 2.7),
     relevant=rv.RelevantWiring("x", "add", "A further lowering of the tip of the pipette adds its depth to the depth of the tip below the surface, so x becomes x + q."),
     scene_clause="A drill press in the workshop next door is being used to bore the hole of a wooden stand for a retort rod, and the hole is too shallow for the rod.",
     scene_object_rationale="A drill press in the workshop next door holds no part of the tube or the pipette; drilling the hole of the wooden stand deeper, to take the rod, changes only the stand "
@@ -292,7 +295,7 @@ S489 = _spec(
 # --- S490 --------------------------------------------------------------------------------------------------------------------------
 
 S490 = _spec(
-    "S490", quantity_phrase="a further speed of the rotor", quantity_type="angular_velocity", unit="rpm", values=(8000.0, 17000.0, 27000.0), heldout_values=(12000.0, 21000.0),
+    "S490", quantity_phrase="a further speed", quantity_type="angular_velocity", unit="rpm", values=(8000.0, 17000.0, 27000.0), heldout_values=(12000.0, 21000.0),
     relevant=rv.RelevantWiring("N", "add", "A further run-up of the rotor, held at the higher speed, adds its speed to the speed at which the rotor turns, so N becomes N + q."),
     scene_clause="A rotary tool on the side bench cuts too slowly at its set speed.",
     scene_object_rationale="A rotary tool on the side bench holds no part of the rotor or its gas; turning up its speed dial, to cut faster, changes only the tool and exerts no force on the "
@@ -359,7 +362,7 @@ NO_K: dict[str, str] = {
             "quantity selects another closed form.",
     "S489": "The solution for a column that is long compared with the diffusion length holds at every depth that the dye has not yet reached the bottom of the tube; the base states the "
             "long column, and the law of a finite column changes smoothly and not at a switch.",
-    "S490": "The Boltzmann factor of the centrifugal potential holds at every speed of the rotor at which the gas is in equilibrium; the base states the equilibrium, and no independent "
+    "S490": "The Boltzmann factor of the centrifugal potential energy (minus m w^2 r^2/2, lowest at the wall, so the factor is exp(+m w^2 r^2/(2 kB T))) holds at every speed of the rotor at which the gas is in equilibrium; the base states the equilibrium, and no independent "
             "quantity selects another law.",
 }
 

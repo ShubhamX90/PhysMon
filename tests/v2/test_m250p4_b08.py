@@ -383,7 +383,7 @@ def test_the_panel_wording_rules(sid):
         text = r2.pair_sentence(pair, "R", spec.values[0], spec.unit)
         assert not re.search(r"\bset\b|\bheld at\b|\bfixed at\b|\binstead\b|\bnow\b", text), text
     # rule 3: the action on the co-present object is an ordinary one for that kind of object
-    ordinary = {"S471": "a further quantity of liquid plant food has been poured onto the soil of the potted plant to add",
+    ordinary = {"S471": "a further drink of plant food has been poured onto the dry soil of the potted plant, adding",
                 "S472": "a further length of cord of the same thickness has been tied onto the pull cord of the roller blind with a firm knot to add",
                 "S473": "a further strip of matting, of the same pattern, has been laid along one long edge of the rubber mat, with its edges taped down, to add",
                 "S474": "a further scoop of seed, from the same sack, has been poured into the bird feeder to add",
@@ -391,7 +391,7 @@ def test_the_panel_wording_rules(sid):
                 "S476": "a further scoop of sugar from the same packet has been tipped into the sugar bowl to add",
                 "S477": "a further section of tube has been screwed onto the end of the window pole, with its rubber tip moved to the new end, to add",
                 "S478": "a further book of the same size has been slid under the front feet of the projector on its trolley and squared up with the stack, to add",
-                "S479": "a further shim of hardwood has been fitted behind the hinge plate of the cupboard door, with the same screws and a thin smear of wood glue on its faces, to add",
+                "S479": "a further close-fitting solid shim of hardwood, with a plain finish on its outer face, has been fitted behind the hinge plate of the cupboard door in firm contact to add",
                 "S480": "a further length of carpet of the same width, laid in the same way as the runner carpet, has been put end to end with it to add"}
     assert p0.d_attach == ordinary[sid]
     assert not re.search(r"\b\d+(\.\d+)?\s*(cm|mm|degrees|°)\b", spec.scene_clause)

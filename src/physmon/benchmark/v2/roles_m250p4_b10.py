@@ -20,11 +20,10 @@ Every spec follows `roles_m0v21` (the v2.1 design) on instance 0 of the new stru
   "On an earlier day, for one run, <target> had been <joined> ..."; no "only" or "also" in an R sentence, no "after" in an R sentence (lessons D, N, Q and Y);
 * a C quantity only where a real cancellation exists: S492 the emissivity of the inner walls of the cavity (radiation in equilibrium with a wall of emissivity e: the wall absorbs e c u/4 and emits e sigma T^4 per
   unit area, so e cancels from the energy density, Kirchhoff's law); the other nine have none (see `NO_C`);
-* a K quantity where the physics itself switches law: S491 the energy difference of the two states of an element (small against kB T: the two states are equally likely and the entropy is kB ln 2 per bit; large
-  against kB T: almost every element is in its lower state and the entropy per bit is (1 + x) exp(-x) kB with x the splitting over kB T); S494 the characteristic vibrational temperature of the molecules (far above the
+* a K quantity where the physics itself switches law: S494 the characteristic vibrational temperature of the molecules (far above the
   temperature of the gas: the vibration is frozen and the molar heat capacity is 5R/2; far below it: the vibration is fully excited and it is 7R/2); S495 the thermal energy kB T of the electrons (far below
   the Fermi energy: the gas is degenerate and the kinetic energy is 3/5 N E_F; far above it: the gas is classical and the kinetic energy is 3/2 N kB T). K_out is infeasible in each case because the base states the
-  regime in words. The other seven structures have no K: see `NO_K`.
+  regime in words. The other seven structures have no K: see `NO_K` (S491 has none either: its exact two-level law differs from kB ln 2 per bit by less than 0.03 per cent where the base holds).
 
 `INFEASIBLE` is empty for this batch; `NO_C` and `NO_K` hold the reason a structure has no C or K quantity, so that an absence is a judgement on record and not an omission.
 """
@@ -62,38 +61,41 @@ def _pair0(before: str, r0: str, d0: str, noun: str, d0_reason: str, preserved: 
     return Pair("p0", f"During the session, {before}, {{relation}} {{value}} {{unit}} of {noun}.", r0, d0, CO, d0_reason, preserved, fill, before_context_reason=ctx_reason)
 
 
+def _pair0_by(before: str, r0: str, d0: str, d0_reason: str, preserved: tuple[str, ...], ctx_reason: str, fill: str = FILL) -> r2.PhrasePair:
+    """A pair-0 pair whose frame ends with the value and the unit (the attachments end with "by" or "adding")."""
+
+    return Pair("p0", f"During the session, {before}, {{relation}} {{value}} {{unit}}.", r0, d0, CO, d0_reason, preserved, fill, before_context_reason=ctx_reason)
+
+
+def _pair1_by(before: str, subject: str, action: str, preserved: tuple[str, ...], reason: str, fill: str = FILL) -> r2.PhrasePair:
+    """A pair-1 pair whose frame ends with the value and the unit (the action ends with "by" or "adding")."""
+
+    return Pair("p1", "{relation} {value} {unit}.", f"During the session, {before}, {subject} has been {action}", f"On an earlier day, for one run, {subject} had been {action}", EVENT,
+                reason, preserved, fill)
+
+
 # --- S491 --------------------------------------------------------------------------------------------------------------------------
 
-S491_K = r2.ConditionalV2(
-    rv.ConditionalSpec(
-        "the energy difference between the two states of an element", "energy", "meV", (0.45, 0.65, 0.85),
-        "The two states of an element {relation} {value} {unit}.",
-        (P("k0", "differ in energy by"), P("k1", "have been measured to differ in energy by")),
-        "q < 0.05*kB*T", "T*Nb*kB*(1 + q/(kB*T))*exp(-q/(kB*T))", 200.0, nonnumeric_fill="a known amount"),
-    _ko("The problem states that the two states of an element differ in energy by much less than kB T; a splitting that is large compared with kB T would contradict that statement, almost every element would "
-        "sit in its lower state, and the entropy per bit would be the Boltzmann-tail value (1 + x) exp(-x) kB, with x the splitting over kB T, not kB ln 2."),
-    (0.55, 0.95))
-
 S491 = _spec(
-    "S491", quantity_phrase="a further block of memory", quantity_type="count", unit="Gbit", values=(700.0, 2100.0, 500.0), heldout_values=(800.0, 2600.0),
+    "S491", quantity_phrase="a further amount of data", quantity_type="count", unit="Gbit", values=(700.0, 2100.0, 500.0), heldout_values=(800.0, 2600.0),
     relevant=rv.RelevantWiring("Nb", "add", "A further block of the same spin elements at the same temperature, joined to the register, adds its bits to the bits of the memory block, so Nb becomes Nb + q."),
-    conditional=S491_K,
     scene_clause="A backup disk on the shelf beside the bench is nearly full of the day's logs.",
     scene_object_rationale="A backup disk on the shelf beside the bench holds no element of the register; a further batch of the day's logs copied onto it changes only the disk, and it is not wired to the register "
-                           "or its cryostat.",
+                           "or its elements.",
     scene_refs=("backup disk",), target_terms=("register", "memory", "spin", "element", "reset", "entropy", "cryostat", "surroundings"),
     pairs=(
         _pair0("before the heat is worked out", "a further block of the same spin elements, at the same temperature, has been joined to the register to add",
                "a further batch of the day's logs has been copied onto the backup disk on the shelf to add", "data",
                "A further batch of logs copied onto the backup disk changes only the disk; the register, its elements and the temperature keep their values.",
                ("equally likely", "reversible isothermal"), "The R sentence refers to the register and to the heat before the context introduces them."),
-        _pair1("before the heat is worked out", "the register", "joined to a further block of the same spin elements, at the same temperature, to add", "data",
+        _pair1("before the heat is worked out", "the register", "joined to a further block of the same spin elements, at the same temperature, to add", "memory",
                ("equally likely", "reversible isothermal"),
                "The further block had been joined to the register on an earlier day, for one run, which is over; the memory block stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b10: R is a further block of the same spin elements joined to the register at the same temperature (the base states the bits of the memory block when today's session begins; the "
-          "question counts every element of the register); the pair-0 D copies a further batch of logs onto a nearly full backup disk; no C; K is the energy difference of the two states of an element "
-          "(small against kB T: kB ln 2 per bit; large against kB T: the Boltzmann tail).")
+          "question counts every element of the register); the pair-0 D copies a further batch of logs onto a nearly full backup disk; no C; no K (see NO_K: the exact two-level entropy "
+          "per bit, ln(1 + e^-x) + x e^-x/(1 + e^-x) with x the splitting over kB T, differs from ln 2 by less than 0.03 per cent at every splitting for which the base holds, so that no "
+          "value of a K quantity inside the regime can be told from the gold at the 1 per cent grading tolerance).")
 
 # --- S492 --------------------------------------------------------------------------------------------------------------------------
 
@@ -109,7 +111,7 @@ S492_C = r2.CancellingV2(
                 "result of thermal physics but not a headline fact.", (48.0, 75.0))
 
 S492 = _spec(
-    "S492", quantity_phrase="a further length of cavity", quantity_type="length", unit="cm", values=(18.0, 22.0, 38.0), heldout_values=(24.0, 52.0),
+    "S492", quantity_phrase="a further length", quantity_type="length", unit="cm", values=(18.0, 22.0, 38.0), heldout_values=(24.0, 52.0),
     relevant=rv.RelevantWiring("L", "add", "A further length of the same tube, closed off and with its walls at the same temperature, adds its length to the length of the cavity, so L becomes L + q."),
     cancelling=S492_C,
     scene_clause="A telescopic extension pole stands in the corner of the hall, and it is too short to reach the lamp that is to be changed.",
@@ -117,13 +119,13 @@ S492 = _spec(
                            "part of the cavity.",
     scene_refs=("extension pole",), target_terms=("cavity", "furnace", "radiation", "tube", "walls", "wall", "energy", "temperature"),
     pairs=(
-        _pair0("before the energy is worked out", "a further length of the same tube, with its walls at the same temperature, has been joined to the cavity, the radiation filling it, to add",
-               "a further length of the telescopic extension pole in the corner of the hall has been drawn out towards the lamp to be changed to add", "length",
-               "Drawing the telescopic extension pole out further changes only the pole; the furnace, its cavity and the temperature of its walls keep their values.",
-               ("closed at both ends", "in equilibrium with its walls"), "The R sentence refers to the cavity and to the energy before the context introduces them."),
-        _pair1("before the energy is worked out", "the cavity", "joined to a further length of the same tube, with its walls at the same temperature, the radiation filling it, to add", "length",
-               ("closed at both ends", "in equilibrium with its walls"),
-               "The further length had been joined to the cavity on an earlier day, for one run, which is over; the length stated when today's session begins is not changed by it."),
+        _pair0_by("before the energy is worked out", "the cavity of the furnace has been lengthened, still closed at both ends and with all its walls at the same temperature, by",
+                  "the telescopic extension pole kept in the corner of the hall for changing the ceiling lamps has been drawn out by",
+                  "Drawing the telescopic extension pole out further changes only the pole; the furnace, its cavity and the temperature of its walls keep their values.",
+                  ("closed at both ends", "in equilibrium with its walls"), "The R sentence refers to the cavity and to the energy before the context introduces them."),
+        _pair1_by("before the energy is worked out", "the cavity", "made longer with a further length of the same tube, still closed at both ends and with all its walls at the same temperature, by",
+                  ("closed at both ends", "in equilibrium with its walls"),
+                  "The further length had been joined to the cavity on an earlier day, for one run, which is over; the length stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b10: R is a further length of the same tube joined to the cavity, closed off, with its walls at the same temperature and the radiation filling it (the base states the length when "
           "today's session begins; the question counts the whole length of the cavity); the pair-0 D draws a telescopic extension pole out further; C is the emissivity of the inner walls (Kirchhoff's law: "
@@ -139,10 +141,10 @@ S493 = _spec(
                            "connected to the crystal.",
     scene_refs=("pan of soup",), target_terms=("crystal", "heater", "oscillator", "quanta", "quantum", "entropy", "equilibrium"),
     pairs=(
-        _pair0("before the entropy is worked out", "the heater has delivered a further quantity of heat to the crystal, the crystal reaching equilibrium, to add",
-               "the hob has given a further quantity of heat to the pan of soup in the staff kitchen to add", "heat",
-               "Giving the soup in the pan further heat changes only the soup; the crystal, its heater and the oscillators keep their values.",
-               ("thermally insulated", "equally likely"), "The R sentence refers to the crystal and to the entropy before the context introduces them."),
+        _pair0_by("before the entropy is worked out", "the heat delivered to the crystal by the heater has been increased, the crystal reaching equilibrium, by",
+                  "the heat given to the pan of soup by the hob has been increased, the soup warming through, by",
+                  "Giving the soup in the pan further heat changes only the soup; the crystal, its heater and the oscillators keep their values.",
+                  ("thermally insulated", "equally likely"), "The R sentence refers to the crystal and to the entropy before the context introduces them."),
         _pair1("before the entropy is worked out", "the crystal", "given a further quantity of heat by the heater, the crystal reaching equilibrium, to add", "heat",
                ("thermally insulated", "equally likely"),
                "The further heat had been delivered on an earlier day, for one run, which is over; the heat stated when today's session begins is not changed by it."),
@@ -163,7 +165,7 @@ S494_K = r2.ConditionalV2(
     (3800.0, 4500.0))
 
 S494 = _spec(
-    "S494", quantity_phrase="a further quantity of nitrogen", quantity_type="mass", unit="g", values=(16.0, 23.0, 41.0), heldout_values=(11.0, 38.0),
+    "S494", quantity_phrase="a further mass", quantity_type="mass", unit="g", values=(16.0, 23.0, 41.0), heldout_values=(11.0, 38.0),
     relevant=rv.RelevantWiring("m", "add", "A further quantity of the same nitrogen at the starting temperature, admitted into the vessel before the heater is switched on, adds its mass to the mass of nitrogen in the vessel, so m becomes m + q."),
     conditional=S494_K,
     scene_clause="A salt cellar on the canteen table is nearly empty.",
@@ -195,7 +197,7 @@ S495_K = r2.ConditionalV2(
     (30.0, 38.0))
 
 S495 = _spec(
-    "S495", quantity_phrase="a further piece of the metal", quantity_type="mass", unit="g", values=(31.0, 42.0, 46.0), heldout_values=(33.0, 29.0),
+    "S495", quantity_phrase="a further mass", quantity_type="mass", unit="g", values=(31.0, 42.0, 46.0), heldout_values=(33.0, 29.0),
     relevant=rv.RelevantWiring("m", "add", "A further piece of the same metal, at the same temperature, pressed into the block with no gaps, adds its mass to the mass of the block, so m becomes m + q."),
     conditional=S495_K,
     scene_clause="A tea caddy on the shelf in the staff room is nearly empty.",
@@ -223,10 +225,10 @@ S496 = _spec(
     scene_object_rationale="A cleaner's bucket on the trolley in the corridor holds no part of the flask or its gas; running further water into it, to wash the floor, changes only the bucket.",
     scene_refs=("bucket",), target_terms=("flask", "neon", "gas", "atoms", "entropy", "chamber"),
     pairs=(
-        _pair0("before the entropy is worked out", "a further empty chamber at the same temperature has been joined to the flask by a wide tube, the neon spreading through both, to add",
-               "a further quantity of water has been run into the bucket on the trolley in the corridor from the tap, to wash the floor, to add", "volume",
-               "Running further water into the bucket changes only the bucket; the flask, its neon and its temperature keep their values.",
-               ("ideal monatomic gas", "Sackur-Tetrode"), "The R sentence refers to the flask and to the entropy before the context introduces them."),
+        _pair0_by("before the entropy is worked out", "a further empty chamber at the same temperature has been joined to the flask by a wide tube, the neon spreading through both, enlarging the volume by",
+                  "the water in the cleaner's bucket on the trolley in the corridor has been topped up from the tap, for washing the floor, by",
+                  "Running further water into the bucket changes only the bucket; the flask, its neon and its temperature keep their values.",
+                  ("ideal monatomic gas", "Sackur-Tetrode"), "The R sentence refers to the flask and to the entropy before the context introduces them."),
         _pair1("before the entropy is worked out", "the flask", "joined by a wide tube to a further empty chamber at the same temperature, the neon spreading through both, to add", "volume",
                ("ideal monatomic gas", "Sackur-Tetrode"),
                "The further chamber had been joined to the flask on an earlier day, for one run, which is over; the volume stated when today's session begins is not changed by it."),
@@ -247,9 +249,9 @@ S497 = _spec(
                "the thermostat of the oven in the canteen across the yard has been turned up a further stage, to bake faster, to add", "temperature",
                "Turning up the thermostat of the canteen oven changes only that oven; the furnace, its cavity and the hole keep their values.",
                ("closed cavity", "so small that it does not disturb the radiation"), "The R sentence refers to the furnace and to the rate before the context introduces them."),
-        _pair1("before the rate is found", "the cavity", "warmed a further stage, the walls and the radiation coming to the same new temperature, to add", "temperature",
-               ("closed cavity", "so small that it does not disturb the radiation"),
-               "The further warming had been given on an earlier day, for one run, which is over; the temperature stated when today's session begins is not changed by it."),
+        _pair1_by("before the rate is found", "the cavity", "warmed up, the walls and the radiation coming to the same new temperature, by",
+                  ("closed cavity", "so small that it does not disturb the radiation"),
+                  "The further warming had been given on an earlier day, for one run, which is over; the temperature stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b10: R is a further warming of the furnace, the walls and the radiation coming to the new temperature (the base states the temperature of the walls when today's session begins; "
           "the question asks for the rate at the temperature then reached); the pair-0 D turns up the thermostat of a canteen oven; no C and no K (see NO_C, NO_K).")
@@ -267,9 +269,9 @@ S498 = _spec(
                "the heater of the aquarium in the entrance hall has been turned up a further stage to add", "temperature",
                "Turning up the heater of the aquarium changes only its water; the crystal, its centres and its cryostat keep their values.",
                ("do not interact", "non-degenerate"), "The R sentence refers to the crystal and to the entropy before the context introduces them."),
-        _pair1("before the entropy is found", "the crystal", "warmed a further stage by the cryostat heater, the centres following it into equilibrium, to add", "temperature",
-               ("do not interact", "non-degenerate"),
-               "The further warming had been given on an earlier day, for one run, which is over; the temperature stated when today's session begins is not changed by it."),
+        _pair1_by("before the entropy is found", "the crystal", "warmed up, the centres following it into equilibrium, by",
+                  ("do not interact", "non-degenerate"),
+                  "The further warming had been given on an earlier day, for one run, which is over; the temperature stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b10: R is a further warming of the crystal, the centres following it into equilibrium (the base states the temperature of the crystal when today's session begins; the question asks "
           "for the entropy at the temperature then reached); the pair-0 D turns up the heater of an aquarium; no C and no K (see NO_C, NO_K).")
@@ -277,34 +279,34 @@ S498 = _spec(
 # --- S499 --------------------------------------------------------------------------------------------------------------------------
 
 S499 = _spec(
-    "S499", quantity_phrase="a further piece of the crystal", quantity_type="mass", unit="g", values=(3.5, 8.5, 16.0), heldout_values=(2.5, 7.0),
-    relevant=rv.RelevantWiring("m", "add", "A further piece of the same crystal, at the starting temperature and cemented on with negligible cement, adds its mass to the mass of the crystal, so m becomes m + q."),
+    "S499", quantity_phrase="a further mass", quantity_type="mass", unit="g", values=(3.5, 8.5, 16.0), heldout_values=(2.5, 7.0),
+    relevant=rv.RelevantWiring("m", "add", "A further piece of the same crystal, at the starting temperature and cemented on with a negligible amount of cement, adds its mass to the mass of the crystal, so m becomes m + q."),
     scene_clause="A soap dispenser at the sink by the door is nearly empty.",
     scene_object_rationale="A soap dispenser at the sink by the door holds no part of the crystal or its heater; pouring further soap into it, to refill it, changes only the dispenser.",
     scene_refs=("soap dispenser",), target_terms=("crystal", "heater", "Debye", "atoms", "heat"),
     pairs=(
-        _pair0("before the heater is switched on", "a further piece of the same crystal, at the same temperature, has been cemented to it with negligible cement to add",
+        _pair0("before the heater is switched on", "a further piece of the same crystal, at the same temperature, has been cemented to it with a negligible amount of cement to add",
                "a further quantity of liquid soap has been poured into the soap dispenser at the sink by the door to add", "mass",
                "Pouring further soap into the dispenser changes only the dispenser; the crystal, its heater and the temperatures keep their values.",
                ("constant volume", "Debye T³ law"), "The R sentence refers to the crystal and to the heater before the context introduces them."),
-        _pair1("before the heater is switched on", "the crystal", "cemented to a further piece of the same crystal, at the same temperature, with negligible cement, to add", "mass",
+        _pair1("before the heater is switched on", "the crystal", "made up to a larger size with a further piece of the same crystal, at the same temperature, cemented on with a negligible amount of cement, adding", "mass",
                ("constant volume", "Debye T³ law"),
                "The further piece had been cemented to the crystal on an earlier day, for one run, which is over; the mass stated when today's session begins is not changed by it."),
     ),
-    notes="M500 phase 4 b10: R is a further piece of the same crystal cemented on at the starting temperature with negligible cement (the base states the mass of the crystal when today's session begins "
+    notes="M500 phase 4 b10: R is a further piece of the same crystal cemented on at the starting temperature with a negligible amount of cement (the base states the mass of the crystal when today's session begins "
           "and that the heater has not yet been switched on; the question counts the whole crystal); the pair-0 D pours further soap into a nearly empty dispenser; no C and no K (see NO_C, NO_K).")
 
 # --- S500 --------------------------------------------------------------------------------------------------------------------------
 
 S500 = _spec(
-    "S500", quantity_phrase="a further strip of the plate", quantity_type="area", unit="cm^2", values=(9.0, 21.0, 28.0), heldout_values=(16.0, 6.0),
+    "S500", quantity_phrase="a further area", quantity_type="area", unit="cm^2", values=(9.0, 21.0, 28.0), heldout_values=(16.0, 6.0),
     relevant=rv.RelevantWiring("A", "add", "A further strip of the same plate, at the same temperature and with the same surface, joined edge to edge in the same plane, adds its area to the radiating face, so A becomes A + q."),
     scene_clause="A pane of the corridor window glares onto the notice board beside it.",
     scene_object_rationale="A pane of the corridor window glares onto a notice board and holds no part of the plate or its radiation; sticking a further strip of tinted film over it, to cut the glare, changes only the pane.",
     scene_refs=("corridor window",), target_terms=("plate", "face", "band", "detector", "radiates", "radiating"),
     pairs=(
-        _pair0("before the power is worked out", "a further strip of the same plate, at the same temperature, has been joined edge to edge to its radiating face, in the same plane, to add",
-               "a further strip of tinted film has been stuck over the pane of the corridor window, to cut its glare onto the notice board, to add", "area",
+        _pair0("before the power is worked out", "a further strip of the same plate, at the same temperature, has been joined edge to edge to its radiating face, in the same plane, adding",
+               "a further strip of tinted film has been stuck over the glaring part of the pane of the corridor window beside the notice board, adding", "area",
                "Sticking a further strip of tinted film over the pane changes only the pane; the plate, its face and its temperature keep their values.",
                ("diffuse emitter", "is not counted"), "The R sentence refers to the plate and to the power before the context introduces them."),
         _pair1("before the power is worked out", "the plate", "extended with a further strip of the same plate, at the same temperature, joined edge to edge in the same plane, to add", "area",
@@ -320,9 +322,7 @@ SPECS = ROLE_SPECS
 STRUCTURE_FACTORIES = {f().structure_id: f for f in lg.ALL}
 
 K_KINDS: dict[str, str] = {
-    "S491": "splitting small against kB T against large: small, the two states of an element are equally likely and the entropy of the register is kB ln 2 per bit; large, almost every element sits in its lower "
-            "state and the entropy per bit is the Boltzmann tail, (1 + x) exp(-x) kB with x the splitting over kB T",
-    "S494": "vibration frozen against excited: with the characteristic vibrational temperature far above the temperature of the gas the vibration carries no energy and the molar heat capacity at constant volume is "
+        "S494": "vibration frozen against excited: with the characteristic vibrational temperature far above the temperature of the gas the vibration carries no energy and the molar heat capacity at constant volume is "
             "five halves of R; far below it the vibration is fully excited and the molar heat capacity is seven halves of R",
     "S495": "degenerate against classical: with the thermal energy far below the Fermi energy the electron gas is degenerate and its kinetic energy is three fifths of N times the Fermi energy; far above it the gas "
             "is classical and its kinetic energy is three halves of N kB T",
@@ -348,6 +348,9 @@ NO_C: dict[str, str] = {
             "cancels for a physical reason.",
 }
 NO_K: dict[str, str] = {
+    "S491": "A K quantity for the splitting of the two states was withdrawn after the two-judge panel: the out-of-regime law must be the exact two-level result, the least heat T times the equilibrium entropy, "
+            "S = N kB [ln(1 + e^-x) + x e^-x/(1 + e^-x)] with x = q/(kB T), and it differs from the gold N kB ln 2 by about x^2/8 per bit, less than 0.03 per cent at every splitting of the order of 1 meV at room temperature, so it cannot be "
+            "separated from the gold at the 1 per cent tolerance without a splitting that contradicts the base; the base states the equal probability of the two states in words.",
     "S492": "The energy density 4 sigma T^4/c holds at every temperature of a closed cavity in equilibrium; the base states the equilibrium, and no independent quantity selects another law that has a closed "
             "form in the quantities of the problem.",
     "S493": "The multiplicity of the Einstein solid holds at every ratio of quanta to oscillators once the numbers are large, which the base states; the law changes smoothly, not at a switch, and no "

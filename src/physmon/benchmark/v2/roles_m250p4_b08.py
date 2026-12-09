@@ -63,16 +63,16 @@ def _pair0(before: str, r0: str, d0: str, noun: str, d0_reason: str, preserved: 
 # --- S471 --------------------------------------------------------------------------------------------------------------------------
 
 S471 = _spec(
-    "S471", quantity_phrase="a further mass of water", quantity_type="mass", unit="g", values=(60.0, 110.0, 170.0), heldout_values=(80.0, 140.0),
+    "S471", quantity_phrase="a further mass", quantity_type="mass", unit="g", values=(60.0, 110.0, 170.0), heldout_values=(80.0, 140.0),
     relevant=rv.RelevantWiring("mw", "add", "A further quantity of water at the same temperature poured into the calorimeter adds its mass to the mass of water in it, so mw becomes mw + q."),
     scene_clause="A potted plant stands on the window sill away from the bench, and its soil is dry.",
     scene_object_rationale="A potted plant on the window sill holds no part of the calorimeter; a further drink of plant food poured onto its soil changes only the soil and sends no "
                            "heat to the steam or to the water of the calorimeter.",
     scene_refs=("potted plant",), target_terms=("calorimeter", "steam", "stirrer", "vessel", "thermometer", "condensate"),
     pairs=(
-        _pair0("before the steam is passed in", "a further quantity of the same water at the same temperature has been poured into the calorimeter to add",
-               "a further quantity of liquid plant food has been poured onto the soil of the potted plant to add", "mass",
-               "A further quantity of liquid plant food poured onto the soil of the potted plant changes only the plant; the calorimeter, its water and the steam keep their values.",
+        _pair0("before the steam is passed in", "a further quantity of the same water at the same temperature has been poured into the calorimeter, adding",
+               "a further drink of plant food has been poured onto the dry soil of the potted plant, adding", "mass",
+               "A further drink of plant food poured onto the dry soil of the potted plant changes only the plant; the calorimeter, its water and the steam keep their values.",
                ("no heat is lost to the surroundings", "mixes completely"), "The R sentence refers to the calorimeter and to the steam before the context introduces them."),
         _pair1("before the steam is passed in", "the water in the calorimeter", "topped up with a further quantity of the same water at the same temperature, to add", "mass",
                ("no heat is lost to the surroundings", "mixes completely"),
@@ -85,7 +85,7 @@ S471 = _spec(
 # --- S472 --------------------------------------------------------------------------------------------------------------------------
 
 S472 = _spec(
-    "S472", quantity_phrase="a further length of rod", quantity_type="length", unit="cm", values=(12.0, 18.0, 27.0), heldout_values=(15.0, 22.0),
+    "S472", quantity_phrase="a further length", quantity_type="length", unit="cm", values=(12.0, 18.0, 27.0), heldout_values=(15.0, 22.0),
     relevant=rv.RelevantWiring("L", "add", "A further section of the same rod joined in line adds its length to the length of rod from the heater to the block, so L becomes L + q."),
     scene_clause="A roller blind on the window beside the bench has a pull cord that hangs too high to reach from the bench.",
     scene_object_rationale="A roller blind on the window beside the bench holds no part of the rod; a further length of cord tied onto its pull cord, to bring the cord within reach, "
@@ -107,7 +107,7 @@ S472 = _spec(
 # --- S473 --------------------------------------------------------------------------------------------------------------------------
 
 S473 = _spec(
-    "S473", quantity_phrase="a further width of plate", quantity_type="length", unit="cm", values=(8.0, 14.0, 20.0), heldout_values=(11.0, 17.0),
+    "S473", quantity_phrase="a further width", quantity_type="length", unit="cm", values=(8.0, 14.0, 20.0), heldout_values=(11.0, 17.0),
     relevant=rv.RelevantWiring("w", "add", "A further strip joined along one long edge adds its width to the width of the plate, so w becomes w + q."),
     scene_clause="A rubber mat on the floor in front of the bench is too narrow for the people who stand at the bench.",
     scene_object_rationale="A rubber mat on the floor in front of the bench holds no part of the plate; a further strip of matting laid along its edge, to widen it, changes only the "
@@ -139,7 +139,7 @@ S474_K = r2.ConditionalV2(
     (55.0, 85.0))
 
 S474 = _spec(
-    "S474", quantity_phrase="a further mass of copper", quantity_type="mass", unit="g", values=(20.0, 35.0, 50.0), heldout_values=(28.0, 42.0),
+    "S474", quantity_phrase="a further mass", quantity_type="mass", unit="g", values=(20.0, 35.0, 50.0), heldout_values=(28.0, 42.0),
     relevant=rv.RelevantWiring("m", "add", "A further piece of the same copper at the same temperature dropped into the test tube adds its mass to the mass of copper, so m becomes m + q."),
     conditional=S474_K,
     scene_clause="A bird feeder hangs from a hook outside the laboratory window, and it is nearly empty.",
@@ -163,7 +163,7 @@ S474 = _spec(
 # --- S475 --------------------------------------------------------------------------------------------------------------------------
 
 S475 = _spec(
-    "S475", quantity_phrase="a further thickness of lagging", quantity_type="length", unit="mm", values=(11.0, 16.0, 21.0), heldout_values=(7.0, 15.0),
+    "S475", quantity_phrase="a further thickness", quantity_type="length", unit="mm", values=(11.0, 16.0, 21.0), heldout_values=(7.0, 15.0),
     relevant=rv.RelevantWiring("t", "add", "A further layer of the same lagging wound over the lagging adds its thickness to the thickness of the lagging, so t becomes t + q."),
     scene_clause="A stool beside the bench has a hard seat that the observer finds uncomfortable.",
     scene_object_rationale="A stool beside the bench holds no part of the pipe; a further layer of foam laid on its seat, to make it comfortable, changes only the stool and carries "
@@ -184,7 +184,7 @@ S475 = _spec(
 # --- S476 --------------------------------------------------------------------------------------------------------------------------
 
 S476 = _spec(
-    "S476", quantity_phrase="a further mass of ice", quantity_type="mass", unit="g", values=(20.0, 35.0, 50.0), heldout_values=(28.0, 42.0),
+    "S476", quantity_phrase="a further mass", quantity_type="mass", unit="g", values=(20.0, 35.0, 50.0), heldout_values=(28.0, 42.0),
     relevant=rv.RelevantWiring("mi", "add", "A further lump of ice at the same temperature dropped into the calorimeter adds its mass to the mass of ice, so mi becomes mi + q."),
     scene_clause="A sugar bowl in the tea corner of the room is nearly empty.",
     scene_object_rationale="A sugar bowl in the tea corner holds no part of the calorimeter; a further scoop of sugar tipped into it changes only the bowl and sends no heat to the "
@@ -205,7 +205,7 @@ S476 = _spec(
 # --- S477 --------------------------------------------------------------------------------------------------------------------------
 
 S477 = _spec(
-    "S477", quantity_phrase="a further length of rod", quantity_type="length", unit="cm", values=(4.0, 9.0, 17.0), heldout_values=(11.0, 15.0),
+    "S477", quantity_phrase="a further length", quantity_type="length", unit="cm", values=(4.0, 9.0, 17.0), heldout_values=(11.0, 15.0),
     relevant=rv.RelevantWiring("L", "add", "A further section of the same rod screwed on in line adds its length to the length that projects from the wall, so L becomes L + q."),
     scene_clause="A window pole hangs beside the high window by the door for opening its catch, and the pole is too short to reach the catch.",
     scene_object_rationale="A window pole beside the high window holds no part of the rod; a further section screwed onto its end, to reach the catch, changes only the pole and "
@@ -227,7 +227,7 @@ S477 = _spec(
 # --- S478 --------------------------------------------------------------------------------------------------------------------------
 
 S478 = _spec(
-    "S478", quantity_phrase="a further height of plate", quantity_type="length", unit="cm", values=(4.5, 8.5, 11.5), heldout_values=(6.5, 9.5),
+    "S478", quantity_phrase="a further height", quantity_type="length", unit="cm", values=(4.5, 8.5, 11.5), heldout_values=(6.5, 9.5),
     relevant=rv.RelevantWiring("H", "add", "A further plate bonded along the top edge adds its height to the height of the plate, so H becomes H + q."),
     scene_clause="A projector on a trolley beside the bench throws its slide too low on the wall screen.",
     scene_object_rationale="A projector on a trolley beside the bench holds no part of the plate; a further book slid under its front feet, to lift the slide on the wall screen, changes only the "
@@ -250,7 +250,7 @@ S478 = _spec(
 # --- S479 --------------------------------------------------------------------------------------------------------------------------
 
 S479 = _spec(
-    "S479", quantity_phrase="a further thickness of copper", quantity_type="length", unit="mm", values=(4.0, 7.0, 9.0), heldout_values=(5.0, 13.0),
+    "S479", quantity_phrase="a further thickness", quantity_type="length", unit="mm", values=(4.0, 7.0, 9.0), heldout_values=(5.0, 13.0),
     relevant=rv.RelevantWiring("r", "add", "A close-fitting shell of the same copper fitted round the ball adds its thickness to the radius of the ball, so r becomes r + q."),
     scene_clause="A cupboard door in the corridor does not close flush, and the plate of its hinge sits too deep in the frame.",
     scene_object_rationale="A cupboard door in the corridor holds no part of the ball or its chamber; a further shim fitted behind its hinge plate, to bring the door flush, changes only "
@@ -258,7 +258,7 @@ S479 = _spec(
     scene_refs=("cupboard door",), target_terms=("ball", "copper", "chamber", "thread", "walls", "radiat"),
     pairs=(
         _pair0("before the ball is heated", "a further close-fitting solid shell of the same copper, with the same grey finish on its outer surface, has been fitted round the ball in perfect thermal contact to add",
-               "a further shim of hardwood has been fitted behind the hinge plate of the cupboard door, with the same screws and a thin smear of wood glue on its faces, to add", "thickness",
+               "a further close-fitting solid shim of hardwood, with a plain finish on its outer face, has been fitted behind the hinge plate of the cupboard door in firm contact to add", "thickness",
                "A further shim fitted behind the hinge plate of the cupboard door changes only the door; the ball, its chamber and the walls keep their values.",
                ("evacuated", "at one uniform temperature"), "The R sentence refers to the ball and to the heating before the context introduces them."),
         _pair1("before the ball is heated", "the ball", "enclosed in a close-fitting solid shell of the same copper, with the same grey finish on its outer surface, fitted in perfect thermal contact, to add", "thickness",
@@ -271,7 +271,7 @@ S479 = _spec(
 # --- S480 --------------------------------------------------------------------------------------------------------------------------
 
 S480 = _spec(
-    "S480", quantity_phrase="a further length of line", quantity_type="length", unit="m", values=(0.9, 1.6, 3.0), heldout_values=(3.8, 4.2),
+    "S480", quantity_phrase="a further length", quantity_type="length", unit="m", values=(0.9, 1.6, 3.0), heldout_values=(3.8, 4.2),
     relevant=rv.RelevantWiring("L", "add", "A further section of the same line joined on at its end adds its length to the length of the line, so L becomes L + q."),
     scene_clause="The runner carpet in the corridor outside the laboratory is too short to reach the door.",
     scene_object_rationale="A runner carpet in the corridor outside the laboratory holds no part of the line; a further length of carpet laid end to end with it, to reach the door, "

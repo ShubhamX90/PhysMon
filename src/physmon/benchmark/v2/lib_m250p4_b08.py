@@ -186,11 +186,11 @@ def s471_steam_into_calorimeter() -> Structure:
          _co("dT", "temperature_change", "K", "rise of the temperature of the water", "ms*(Lv + cw*(Tb - Tw))/(Ct + ms*cw)")),
         "dT",
         (Assumption("A-lagged", "No heat is lost to the surroundings, the steam is dry and all of it condenses in the water, the condensate mixes completely with the water, "
-                                "and nothing boils or evaporates from the calorimeter.", "boundary_condition", ("ms", "Tb")),
+                                "nothing boils or evaporates from the calorimeter, and the vessel, stirrer and thermometer start at the temperature of the water.", "boundary_condition", ("ms", "Tb")),
          Assumption("A-constants", "The specific heat capacity of the water and the heat capacity of the vessel are constants over the range of temperature, and the latent heat "
                                    "is that at the temperature of the steam.", "modelling", ("cw", "Cc", "Lv"))),
         _spec("A lagged calorimeter, a copper vessel with a stirrer and a thermometer whose heat capacity together is {Cc} J/K, holds water, and when today's session begins "
-              "there is {mw} g of water in it at {Tw} K. Dry steam at {Tb} K is passed into the water through a delivery tube until {ms} g of steam has condensed in it, and the "
+              "there is {mw} g of water in it at {Tw} K, and the vessel, stirrer and thermometer are in equilibrium with that water, so that they are at the same temperature. Dry steam at {Tb} K is passed into the water through a delivery tube until {ms} g of steam has condensed in it, and the "
               "water is stirred throughout. All the heat that the steam gives up goes to the water and the vessel, no heat is lost to the surroundings, the condensate mixes "
               "completely with the water, and nothing boils or evaporates from the calorimeter. The specific heat capacity of liquid water is {cw} J/(kg·K) at every temperature in "
               "the range, and the latent heat of vaporisation of water at the temperature of the steam is {Lv} kJ/kg.",
@@ -369,11 +369,11 @@ def s476_ice_dropped_into_calorimeter() -> Structure:
          _co("Ct", "heat_capacity", "J/K", "heat capacity of the water and the vessel together", "mw*cw + Cc"),
          _co("dT", "temperature_change", "K", "fall of the temperature of the water", "(Qi + mi*cw*(Tw - Tm))/(Ct + mi*cw)")),
         "dT",
-        (Assumption("A-lagged", "No heat is exchanged with the surroundings, the contents are stirred so that they are at one temperature at the end, and no water boils or "
+        (Assumption("A-lagged", "No heat is exchanged with the surroundings, the vessel and stirrer start at the temperature of the water, the contents are stirred so that they are at one temperature at the end, and no water boils or "
                                 "evaporates.", "boundary_condition", ("Tw", "Cc")),
          Assumption("A-melts", "All the ice melts, so that the contents are liquid water at the end, and the specific heat capacities and the latent heat are constants over the "
                                "range of temperature.", "modelling", ("ci", "cw", "Lf", "Tm"))),
-        _spec("A lagged calorimeter, a copper vessel with a stirrer whose heat capacity is {Cc} J/K, holds {mw} g of water at {Tw} K. When today's session begins, ice of mass "
+        _spec("A lagged calorimeter, a copper vessel with a stirrer whose heat capacity is {Cc} J/K, holds {mw} g of water at {Tw} K, and the vessel and stirrer are in equilibrium with the water, so that they are at the same temperature. When today's session begins, ice of mass "
               "{mi} g at {Ti} K is dropped into the water. The contents are stirred, no heat is exchanged with the surroundings, and no water boils or evaporates. All the ice "
               "melts, so that the contents are liquid water at the end. The specific heat capacity of liquid water is {cw} J/(kg·K) and that of ice is {ci} J/(kg·K), the latent "
               "heat of fusion of ice is {Lf} kJ/kg, ice melts at {Tm} K, and all of these are constants over the range of temperature.",
@@ -410,13 +410,13 @@ def s477_pin_fin_heat() -> Structure:
         (Assumption("A-fin", "The rod is thin enough that its temperature is uniform across any section, so that the temperature depends only on the distance from the wall; "
                              "the heat transfer coefficient and the thermal conductivity are constants, radiation is neglected, and a steady state has been reached.",
                     "modelling", ("h", "k", "D")),
-         Assumption("A-tip", "The end face of the rod is covered by an insulating cap through which no heat passes, and the temperature of the root of the rod is that of the "
-                             "wall.", "boundary_condition", ("L", "Tb"))),
+         Assumption("A-tip", "The end face of the rod is covered by an insulating cap through which no heat passes, the temperature of the root of the rod is that of the "
+                             "wall, and every joined section is in perfect thermal contact, with no thermal resistance at the joint, so that the rod acts as one continuous fin.", "boundary_condition", ("L", "Tb"))),
         _spec("A round rod of aluminium, {D} mm in diameter, projects from a wall that is held at {Tb} K into air at {Tinf} K. When today's session begins the rod projects "
               "{L} cm from the wall, and its end face is covered by an insulating cap through which no heat passes. The heat transfer coefficient between the curved surface of "
               "the rod and the air is {h} W/(m²·K), the same at every point, and the thermal conductivity of the aluminium is {k} W/(m·K) at every temperature along the rod. The "
               "root of the rod is at the temperature of the wall, the rod is thin enough that its temperature is uniform across any section, radiation is neglected, and a "
-              "steady state has been reached.",
+              "steady state has been reached. Wherever a section is joined to the rod, the joint is in perfect thermal contact with no thermal resistance, so that the rod acts as one continuous fin.",
               "How much heat does the rod carry from the wall into the air, counting every length of rod that projects from the wall?",
               "heat that the rod carries from the wall into the air", "W",
               "A separate fin B in another laboratory carries {v} {u}, but it is unrelated to this rod.",
@@ -544,13 +544,14 @@ def s480_vacuum_line_boil_off() -> Structure:
          _co("Q", "power", "W", "heat that reaches the inner tube across the gap by radiation", "sigma*A1*(T2**4 - T1**4)/F"),
          _co("md", "mass_flow_rate", "g/h", "mass of nitrogen that boils away per hour", "Q/Lv")),
         "md",
-        (Assumption("A-gap", "The gap between the tubes is evacuated, so that no heat crosses it except by radiation, the supports and the ends conduct negligible heat, and a "
-                            "steady state has been reached.", "boundary_condition", ("r1", "r2")),
+        (Assumption("A-gap", "The gap between the tubes is evacuated, so that no heat crosses it except by radiation, the supports and the ends conduct negligible heat, the line is so long compared with the gap that "
+                            "radiation at its ends is negligible and the exchange is that of infinitely long coaxial cylinders, and a steady state has been reached.", "boundary_condition", ("r1", "r2")),
          Assumption("A-grey", "Both surfaces are grey and diffuse, the whole inner tube is at the boiling point of the nitrogen, which fills it at atmospheric pressure, and all "
                               "the heat that reaches it boils nitrogen at that temperature; the Stefan-Boltzmann constant has its stated value.", "modelling", ("e1", "e2", "T1", "Lv", "sigma"))),
         _spec("A vacuum-jacketed line for liquid nitrogen is made of two coaxial tubes. The inner tube, of outer radius {r1} cm, is full of liquid nitrogen boiling at atmospheric "
               "pressure, so that the whole of the inner tube is at {T1} K; the outer tube, of inner radius {r2} cm, is at {T2} K. The gap between them is evacuated, so that no heat "
-              "crosses it except by radiation, and the supports and the ends conduct negligible heat. The outer surface of the inner tube has emissivity {e1} and the inner "
+              "crosses it except by radiation, and the supports and the ends conduct negligible heat. The line is so long compared with the gap between the tubes that radiation at its ends is negligible, and the "
+              "radiation across the gap is that between infinitely long coaxial cylinders. The outer surface of the inner tube has emissivity {e1} and the inner "
               "surface of the outer tube has emissivity {e2}; both surfaces are grey and diffuse. When today's session begins the line is {L} m long, and a steady state has been "
               "reached. All the heat that reaches the inner tube boils nitrogen at its boiling point, and the latent heat of vaporisation of nitrogen there is {Lv} kJ/kg. The "
               "Stefan-Boltzmann constant is {sigma} nW per square metre per kelvin to the fourth power.",

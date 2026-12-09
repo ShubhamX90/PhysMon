@@ -366,13 +366,13 @@ def s486_saturated_vapour_mass() -> Structure:
         "mv",
         (Assumption("A-vapour", "The pressure of the saturated vapour is A exp(-eps/(kB T)) over the range of temperature, the vapour is an ideal gas at the temperature of the bath, only water vapour is above "
                                 "the liquid, and the volume of the liquid is small compared with the flask.", "modelling", ("A0", "eps", "mu", "kB")),
-         Assumption("A-liquid", "There is enough liquid for some of it to remain at every temperature that the flask reaches, and the flask and its contents are in equilibrium at the temperature of the bath.",
+         Assumption("A-liquid", "There is enough liquid for some of it to remain at every temperature that the flask reaches, and the flask and its contents are in equilibrium at the temperature of the bath, which holds them at the stated temperature throughout unless the bath is reset.",
                     "boundary_condition", ("T", "V"))),
         _spec("A sealed flask of volume {V} L has had all the air removed, and it holds liquid water with only water vapour above it. The flask stands in a water bath that holds it, with its contents, at "
-              "{T} K when today's session begins, and the vapour is in equilibrium with the liquid. The pressure of the saturated vapour is p = A exp(−ε/(kB T)) over the range of temperature of this "
+              "{T} K when today's session begins and keeps it at that temperature throughout unless the bath is reset, and the vapour is in equilibrium with the liquid. The pressure of the saturated vapour is p = A exp(−ε/(kB T)) over the range of temperature of this "
               "problem, where A = {A0} GPa, ε = {eps} eV is the energy that a molecule needs to leave the liquid, and kB = {kB} J/K. The vapour is an ideal gas whose molecules have a mass of {mu} u. The "
               "volume of the liquid is small compared with the flask, and there is enough liquid for some of it to remain at every temperature that the flask reaches.",
-              "What mass of water vapour does the flask hold when the vapour is in equilibrium with the liquid at the temperature at which the bath finally holds the flask?",
+              "What mass of water vapour does the flask hold when the vapour is in equilibrium with the liquid at the temperature at which the bath is holding the flask when the vapour mass is found?",
               "mass of the water vapour in the flask", "mg",
               "A separate flask B in another laboratory holds {v} {u} of vapour, but it is unrelated to this flask.",
               "A reference flask B holds {v} {u} of vapour.",
@@ -515,13 +515,13 @@ def s490_centrifuge_enrichment() -> Structure:
          _in("dm", "mass", "u", "excess of the mass of a heavier molecule over that of a lighter molecule", 3.0, (2.5, 3.5)),
          _in("kB", "boltzmann_constant", "J/K", "Boltzmann constant, a stated constant", 1.381e-23, (1.3e-23, 1.4e-23), provenance="assumed"),
          _co("v", "speed", "m/s", "speed of the wall of the rotor", "N*r"),
-         _co("dE", "energy", "J", "excess of the energy of rotation of a heavier molecule over that of a lighter molecule at the wall", "dm*v**2/2"),
+         _co("dE", "energy", "J", "excess of the magnitude of the centrifugal potential energy (minus m v^2/2) of a heavier molecule over that of a lighter molecule at the wall", "dm*v**2/2"),
          _co("x", "ratio", "1", "that energy in units of kB T", "dE/(kB*T)"),
          _co("alpha", "ratio", "1", "ratio of lighter to heavier molecules on the axis over that at the wall", "exp(x)"),
          _co("ex", "ratio", "%", "excess of the ratio on the axis over the ratio at the wall", "alpha - 1")),
         "ex",
         (Assumption("A-rotating-gas", "The gas is an ideal gas in equilibrium that turns as a solid body with the rotor at a uniform temperature, so that in the rotating frame the number density of each kind of molecule "
-                                      "follows the Boltzmann factor of its centrifugal potential energy, m w^2 r^2/2, and the molecules of the two kinds do not affect one another's distribution.",
+                                      "follows the Boltzmann factor of its centrifugal potential energy, which is minus m w^2 r^2/2 (the lowest energy is at the wall), so that the density of each kind goes as exp(+m w^2 r^2/(2 kB T)) and the heavier kind is the more strongly concentrated towards the wall, and the molecules of the two kinds do not affect one another's distribution.",
                     "modelling", ("T", "dm", "kB")),
          Assumption("A-speed", "The stated speed is the speed at which the rotor turns when the ratios are measured, the gas has settled to equilibrium at it, and the wall is at the stated radius from the axis.",
                     "boundary_condition", ("N", "r"))),
@@ -642,8 +642,8 @@ PLANS: dict[str, Plan] = {
         "A deeper tip is reached by less dye, so the concentration falls with depth, from the surface value at zero depth towards zero."),
     "S490": _plan(
         "S490",
-        "In the rotating frame each kind of molecule has the Boltzmann factor exp(m w^2 r^2/2 kB T), so the ratio of the lighter to the heavier number density falls from the axis to the wall by exp(-dm w^2 R^2/2 kB T); "
-        "the ratio on the axis over that at the wall is the exponential of the heavier-minus-lighter energy of rotation at the wall in units of kB T. Find the speed of the wall, the energy, the exponent, the factor, then its excess over one.",
+        "In the rotating frame each kind of molecule has the centrifugal potential energy -m w^2 r^2/2, lowest at the wall, and so the Boltzmann factor exp(+m w^2 r^2/(2 kB T)), so the ratio of the lighter to the heavier number density falls from the axis to the wall by exp(-dm w^2 R^2/2 kB T); "
+        "the ratio on the axis over that at the wall is the exponential of the excess of the heavier kind's centrifugal potential-energy magnitude (m w^2 R^2/2) over the lighter kind's, at the wall, in units of kB T. Find the speed of the wall, the energy, the exponent, the factor, then its excess over one.",
         {"v": ("Speed of the wall, v = w r", "The rotor turns at angular speed w, so its wall moves at w times the radius."),
          "dE": ("Energy difference, dE = dm v^2/2", "A molecule at the wall has a centrifugal potential energy of minus its mass times v^2/2 relative to the axis, and the two kinds differ in mass by dm."),
          "x": ("Boltzmann exponent, x = dE/(kB T)", "The Boltzmann factor compares the energy difference with the thermal energy."),

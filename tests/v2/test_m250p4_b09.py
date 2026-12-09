@@ -284,7 +284,7 @@ def _mv_si(i: dict) -> float:  # mass of saturated vapour in the base problem of
 K_HOLDS = {
     "S484": lambda i, q: q * 1e-9 < i["d"] * 1e-3 / 10.0,  # the mean free path is less than a tenth of the bore: ordinary diffusion
     "S485": lambda i, q: q * 1e-6 > 10.0 * i["d"] * 1e-6,  # the mean free path is more than ten hole diameters: effusion
-    "S486": lambda i, q: q * 1e-6 > 3.0 * _mv_si(i),  # at least three times as much water as the saturated vapour holds: liquid remains
+    "S486": lambda i, q: q * 1e-6 > _mv_si(i),  # more water than the saturated vapour holds: liquid remains (the exact boundary)
 }
 
 
@@ -398,7 +398,7 @@ def test_the_panel_wording_rules(sid):
                 "S483": "a further length of lead has been wound out through the tip of the mechanical pencil beside the log book to add",
                 "S484": "a further strip of backing paper has been taped along the lower edge of the wall chart beside the door to add",
                 "S485": "a further quantity of water has been poured into the watering can by the door of the laboratory from the tap to add",
-                "S486": "the thermostat of the heater in the corridor outside the laboratory has been turned up to add",
+                "S486": "the thermostat of the heater in the corridor outside the laboratory has been turned up by",
                 "S487": "a further length of bench paper has been rolled out along the side bench of the laboratory from the roll to add",
                 "S488": "a further quantity of water has been poured into the electric kettle on the side bench from the tap to add",
                 "S489": "the hole in the wooden stand has been drilled deeper with the drill press to add",

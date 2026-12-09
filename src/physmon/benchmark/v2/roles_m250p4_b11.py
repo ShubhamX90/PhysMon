@@ -64,7 +64,7 @@ def _pair0(before: str, r0: str, d0: str, noun: str, d0_reason: str, preserved: 
 # --- S501 --------------------------------------------------------------------------------------------------------------------------
 
 S501 = _spec(
-    "S501", quantity_phrase="a further length of pipe", quantity_type="length", unit="m", values=(4.5, 7.5, 11.0), heldout_values=(6.5, 9.5),
+    "S501", quantity_phrase="a further length", quantity_type="length", unit="m", values=(4.5, 7.5, 11.0), heldout_values=(6.5, 9.5),
     relevant=rv.RelevantWiring("L", "add", "A further length of the same pipe, joined end to end to the outlet end of the line with no step in the bore, adds its length to the length of the line, so L becomes L + q."),
     scene_clause="A hazard-tape cordon round a skip in the yard behind the building falls short of its last post.",
     scene_object_rationale="A hazard-tape cordon round a skip in the yard behind the building holds no oil and joins no pipe of the experiment; running a further length of tape out to the last post changes only the cordon, "
@@ -97,7 +97,7 @@ S502_K = r2.ConditionalV2(
     (1.1, 1.5))
 
 S502 = _spec(
-    "S502", quantity_phrase="a further layer of sleeving", quantity_type="length", unit="cm", values=(1.5, 2.5, 3.5), heldout_values=(2.0, 3.0),
+    "S502", quantity_phrase="a further thickness", quantity_type="length", unit="cm", values=(1.5, 2.5, 3.5), heldout_values=(2.0, 3.0),
     relevant=rv.RelevantWiring("r", "add", "A further layer of foam sleeving fitted all round the buoy, which stays a smooth sphere, adds its thickness to the radius of the buoy, so r becomes r + q."),
     conditional=S502_K,
     scene_clause="The exercise mat on the floor of the hall is too thin for the people who use it.",
@@ -120,7 +120,7 @@ S502 = _spec(
 # --- S503 --------------------------------------------------------------------------------------------------------------------------
 
 S503 = _spec(
-    "S503", quantity_phrase="a further depth of water", quantity_type="length", unit="cm", values=(25.0, 40.0, 55.0), heldout_values=(30.0, 45.0),
+    "S503", quantity_phrase="a further depth", quantity_type="length", unit="cm", values=(25.0, 40.0, 55.0), heldout_values=(30.0, 45.0),
     relevant=rv.RelevantWiring("h", "add", "A further depth of the same water at the same temperature, run into the tank and coming to rest, adds its depth to the depth of the water in the tank, so h becomes h + q."),
     scene_clause="A raised bed on the terrace holds too shallow a layer of compost for the beans.",
     scene_object_rationale="A raised bed on the terrace holds no part of the tank or its water; tipping a further depth of compost into it changes only the bed, which has no connection with the tank or its water supply.",
@@ -151,7 +151,7 @@ S504_K = r2.ConditionalV2(
     (0.9, 1.5))
 
 S504 = _spec(
-    "S504", quantity_phrase="a further length of pipe", quantity_type="length", unit="m", values=(6.0, 9.5, 19.5), heldout_values=(7.5, 13.5),
+    "S504", quantity_phrase="a further length", quantity_type="length", unit="m", values=(6.0, 9.5, 19.5), heldout_values=(7.5, 13.5),
     relevant=rv.RelevantWiring("L", "add", "A further length of the same pipe, of the same bore and wall, joined end to end to the outlet end with no step and carrying the same flow rate, adds its length to the length of the pipe, so L becomes L + q."),
     conditional=S504_K,
     scene_clause="The cable trunking along the wall of the corridor stops short of the last door.",
@@ -185,7 +185,7 @@ S505_C = r2.CancellingV2(
                 "system is proportional to the density, and the head is the pressure divided by the density times g.", (860.0, 1100.0))
 
 S505 = _spec(
-    "S505", quantity_phrase="a further length of pipe", quantity_type="length", unit="m", values=(30.0, 55.0, 90.0), heldout_values=(40.0, 70.0),
+    "S505", quantity_phrase="a further length", quantity_type="length", unit="m", values=(30.0, 55.0, 90.0), heldout_values=(40.0, 70.0),
     relevant=rv.RelevantWiring("L", "add", "A further length of the same level pipe, of the same bore and with the same friction factor, joined end to end to the outlet end with no step, adds its length to the length of the pipe, so L becomes L + q."),
     cancelling=S505_C,
     scene_clause="A washing line across the yard behind the shed falls short of the fence post.",
@@ -219,7 +219,7 @@ S506_K = r2.ConditionalV2(
     (1.0, 1.2))
 
 S506 = _spec(
-    "S506", quantity_phrase="a further discharge from a tributary", quantity_type="volume_flow_rate", unit="m^3/s", values=(3.5, 5.5, 7.5), heldout_values=(4.5, 6.5),
+    "S506", quantity_phrase="a further flow", quantity_type="volume_flow_rate", unit="m^3/s", values=(3.5, 5.5, 7.5), heldout_values=(4.5, 6.5),
     relevant=rv.RelevantWiring("Qm", "add", "A tributary that joins the channel upstream of the reach adds its discharge to the discharge of the channel, the flow settling to uniform flow, so Qm becomes Qm + q."),
     conditional=S506_K,
     scene_clause="The extractor fan of the vehicle workshop beside the yard is too weak to clear the exhaust fumes from the bays.",
@@ -242,7 +242,7 @@ S506 = _spec(
 # --- S507 --------------------------------------------------------------------------------------------------------------------------
 
 S507 = _spec(
-    "S507", quantity_phrase="a further raising of the gate", quantity_type="length", unit="cm", values=(4.0, 7.0, 9.0), heldout_values=(5.5, 8.5),
+    "S507", quantity_phrase="a further raising", quantity_type="length", unit="cm", values=(4.0, 7.0, 9.0), heldout_values=(5.5, 8.5),
     relevant=rv.RelevantWiring("a", "add", "The gate is raised a further stage while the supply holds the level upstream, which adds that height to the gap at the foot of the gate, so a becomes a + q."),
     scene_clause="A bicycle in the shed beside the yard has its saddle set too low for the person who rides it.",
     scene_object_rationale="A bicycle in the shed beside the yard holds no water and has no connection with the channel; raising its saddle on the seat post changes only the bicycle, which is far from the gate and its "
@@ -263,7 +263,7 @@ S507 = _spec(
 # --- S508 --------------------------------------------------------------------------------------------------------------------------
 
 S508 = _spec(
-    "S508", quantity_phrase="a further length of passage", quantity_type="length", unit="cm", values=(22.0, 33.0, 47.0), heldout_values=(26.0, 38.0),
+    "S508", quantity_phrase="a further length", quantity_type="length", unit="cm", values=(22.0, 33.0, 47.0), heldout_values=(26.0, 38.0),
     relevant=rv.RelevantWiring("L", "add", "A further length of the same tube, with the rod running on through it at the same radius, joined end to end to the outlet end with no step, adds its length to the passage, so L becomes L + q."),
     scene_clause="A bookshelf in the corridor is too short for the manuals of the instruments.",
     scene_object_rationale="A bookshelf in the corridor holds manuals and no oil, and has no connection with the passage or its pump; fitting a further length of board to it changes only the bookshelf.",
@@ -283,7 +283,7 @@ S508 = _spec(
 # --- S509 --------------------------------------------------------------------------------------------------------------------------
 
 S509 = _spec(
-    "S509", quantity_phrase="a further depth of oil", quantity_type="length", unit="cm", values=(13.0, 19.0, 36.0), heldout_values=(17.0, 23.0),
+    "S509", quantity_phrase="a further depth", quantity_type="length", unit="cm", values=(13.0, 19.0, 36.0), heldout_values=(17.0, 23.0),
     relevant=rv.RelevantWiring("h1", "add", "A further depth of the same upper oil, at the same temperature, poured on top and coming to rest, adds its depth to the depth of the upper oil, so h1 becomes h1 + q."),
     scene_clause="A fire bucket of sand in the corridor is nearly empty.",
     scene_object_rationale="A fire bucket of sand in the corridor holds no oil of the experiment and has no connection with the cylinder; tipping a further depth of sand into it changes only the bucket.",
@@ -303,7 +303,7 @@ S509 = _spec(
 # --- S510 --------------------------------------------------------------------------------------------------------------------------
 
 S510 = _spec(
-    "S510", quantity_phrase="a further layer of oil", quantity_type="length", unit="mm", values=(2.0, 4.0, 5.5), heldout_values=(3.0, 4.5),
+    "S510", quantity_phrase="a further thickness", quantity_type="length", unit="mm", values=(2.0, 4.0, 5.5), heldout_values=(3.0, 4.5),
     relevant=rv.RelevantWiring("h", "add", "A further layer of the same oil, at the same temperature, run onto the top of the film joins it and the film settles to a steady flow of the greater thickness, so h becomes h + q."),
     scene_clause="A parcel for the courier on the packing bench is wrapped in bubble wrap that is too thin to protect its contents.",
     scene_object_rationale="A parcel on the packing bench holds no oil and has no connection with the plate; winding a further turn of bubble wrap round it changes only the parcel.",
