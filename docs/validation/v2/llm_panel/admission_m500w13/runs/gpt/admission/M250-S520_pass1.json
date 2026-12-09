@@ -1,0 +1,86 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w13_admission",
+  "item_id": "M250-S520",
+  "pass_number": 1,
+  "started_at": "2026-12-09T21:53:35+00:00",
+  "completed_at": "2026-12-09T21:54:05+00:00",
+  "minutes_spent": 0.49,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Static force balance: F = W_ring + m_cup_and_shot*g + gamma*(L_inner + L_outer) = 0.0096 + 0.002*9.81 + 4*pi*0.015*0.0728.",
+    "assumptions": [
+      "The balance supports the ring, cup and all shot through the threads.",
+      "The vertical film pulls downward along both stated circumferences.",
+      "The stated neglect of film weight, buoyancy and thread weight applies."
+    ],
+    "answer": 0.0429424767,
+    "unit": "N"
+  },
+  "stratum_assignments": {
+    "T8E74": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0674674767,
+      "regime": null
+    },
+    "T5FBB": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0674674767,
+      "regime": null
+    },
+    "TAF8F": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0429424767,
+      "regime": null
+    },
+    "T8703": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0429424767,
+      "regime": null
+    },
+    "T9D0D": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0429424767,
+      "regime": null
+    },
+    "T5493": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0429424767,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T8703 and T9D0D specify only 'a modest amount of mass', whereas the other variants specify 2.5 g, violating the required preservation of number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "An added mass of 1 g satisfies 'a modest amount of mass' but does not equal the 2.5 g specified by the quantified variants."
+  ],
+  "notes": "The force calculations are well-posed. The invalid verdict concerns the required matching of variant quantities. Earlier-day additions do not change today's explicitly stated initial cup-and-shot mass of 2 g. The bench-mounted blade has no physical connection to the supported load. Neither unspecified mass affects the requested force in its actual attachment.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "bedafbc1453bd94ebb53a0e6be0305e6e956af8ae8d48fec977273486789f6c0",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

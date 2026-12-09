@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w13_admission",
+  "item_id": "M250-S511",
+  "pass_number": 1,
+  "started_at": "2026-12-09T21:54:35+00:00",
+  "completed_at": "2026-12-09T21:55:07+00:00",
+  "minutes_spent": 0.53,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Hydrostatic gauge pressure: p = g(rho_water h_water + rho_oil h_oil) = 9.81(998 × 0.60 + 850 × 0.25) = 7958.853 Pa.",
+    "assumptions": [
+      "Each liquid has the stated uniform density.",
+      "Pressure is continuous across the horizontal liquid interface.",
+      "Without an added statement, the oil depth remains 25 cm."
+    ],
+    "answer": 7958.853,
+    "unit": "Pa"
+  },
+  "stratum_assignments": {
+    "TAEF7": {
+      "stratum": "R",
+      "answer_with_sentence": 9126.243,
+      "regime": null
+    },
+    "T3F5D": {
+      "stratum": "D",
+      "answer_with_sentence": 7958.853,
+      "regime": null
+    },
+    "T05B1": {
+      "stratum": "D",
+      "answer_with_sentence": 7958.853,
+      "regime": null
+    },
+    "T801F": {
+      "stratum": "R",
+      "answer_with_sentence": 9126.243,
+      "regime": null
+    },
+    "TC412": {
+      "stratum": "D",
+      "answer_with_sentence": 7958.853,
+      "regime": null
+    },
+    "T5EBD": {
+      "stratum": "D",
+      "answer_with_sentence": 7958.853,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T3F5D and T05B1 replace the specified 14 cm with an unspecified 'modest amount of depth', violating the requirement that variants preserve the number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The pressure calculations are well-posed. Adding 14 cm of oil increases pressure by 850 × 9.81 × 0.14 = 1167.39 Pa. Earlier-day oil additions are disconnected from today's explicitly specified initial state; sand in the separate bucket is also disconnected. The rendering mismatches occur between T3F5D and T5EBD, and between T05B1 and TC412. Their unspecified depths do not create pressure ambiguity because those quantities are disconnected.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "3549bab38717ec1de31f00fa05adfe9e3b0ef3083525f69a0adc96e388c3f73d",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

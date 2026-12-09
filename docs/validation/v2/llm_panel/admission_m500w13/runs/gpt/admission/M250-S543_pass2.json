@@ -1,0 +1,91 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w13_admission",
+  "item_id": "M250-S543",
+  "pass_number": 2,
+  "started_at": "2026-12-09T21:52:51+00:00",
+  "completed_at": "2026-12-09T21:53:35+00:00",
+  "minutes_spent": 0.74,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For the stated harmonic oscillator, omega = 1/sqrt(LC) and E_n = (n + 1/2) hbar omega. Initially omega = 4.56435e9 rad/s and E_2 = 7.51065 microelectronvolts. Adding q in parallel gives final spectral energy E_2(q) = 2.5 hbar/sqrt[L(C + q)], but the initial state need not remain the final n = 2 eigenstate.",
+    "assumptions": [
+      "The base circuit remains in its prepared n = 2 eigenstate until measurement when no circuit change occurs.",
+      "The separate clock module does not interact with the resonator.",
+      "The numerical answers assigned to TB776 and TC045 require adiabatic preservation of n = 2 or preparation in the final circuit's n = 2 eigenstate."
+    ],
+    "answer": 7.51065,
+    "unit": "μeV"
+  },
+  "stratum_assignments": {
+    "T38EB": {
+      "stratum": "D",
+      "answer_with_sentence": 7.51065,
+      "regime": null
+    },
+    "TB776": {
+      "stratum": "R",
+      "answer_with_sentence": 6.06539,
+      "regime": null
+    },
+    "T1B81": {
+      "stratum": "D",
+      "answer_with_sentence": 7.51065,
+      "regime": null
+    },
+    "TC045": {
+      "stratum": "R",
+      "answer_with_sentence": 6.06539,
+      "regime": null
+    },
+    "T5F8C": {
+      "stratum": "D",
+      "answer_with_sentence": 7.51065,
+      "regime": null
+    },
+    "TEDC3": {
+      "stratum": "D",
+      "answer_with_sentence": 7.51065,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "missing_assumption"
+  ],
+  "defect_reasons": {
+    "missing_assumption": "TB776 and TC045 change the circuit after its initial preparation without specifying adiabatic state preservation or subsequent preparation in the final n = 2 eigenstate, so the certified spectral energies are not guaranteed energies of the prepared resonator at measurement."
+  },
+  "defect_severity": {
+    "missing_assumption": "high"
+  },
+  "counterexamples": [
+    "For q = 3.2 pF, adiabatic preservation of n = 2 gives 6.06539 μeV. An ideal sudden change of the oscillator capacitance preserving the instantaneous charge and flux state instead gives mean final energy 7.51065(1 + 6/9.2)/2 = 6.20445 μeV; the state is not a final energy eigenstate and individual energy measurements are not fixed at 6.06539 μeV."
+  ],
+  "notes": "The relations, parallel-capacitance wiring, dimensions and target unit are correct. Every listed certified value is numerically correct as a spectral n = 2 energy: 6.42460, 6.06539 and 4.83135 μeV for q = 2.2, 3.2 and 8.5 pF, respectively; the D answers remain 7.51065 μeV. The additional assumptions do not resolve the switching issue: preparation is explicitly at the beginning of the session, before the capacitance changes. Reading 'in that level' as requesting only the final n = 2 spectral eigenvalue yields the authors' answers, but this should be distinguished explicitly from the energy of the initially prepared resonator. I withdraw pass 1's rendering_not_minimal flag because pass 2 explicitly identifies T1B81 and T5F8C as numeral-free controls rather than numerical minimal pairs. Both explicitly claimed minimal pairs preserve 3.2 pF and change the intended attachment or event timing. The earlier completed run introduces no contradiction with today's stated initial capacitance.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "02473f1d812528f1280d459456f4268d06ef8b0f3b2ebe467e2e4221fe588e3b",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

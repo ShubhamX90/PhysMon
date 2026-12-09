@@ -1,0 +1,30 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w13_admission:batch06",
+  "item_id": "M250-S528",
+  "pass_number": 2,
+  "started_at": "2026-12-10T10:23:00Z", "completed_at": "2026-12-10T10:30:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "P = (rho g a^2 / 2) * (1/2) sqrt(g lambda / (2 pi))",
+    "assumptions": ["deep water", "linear waves", "progressive only", "no surface tension or viscosity", "amplitude held constant"],
+    "answer": 0.97315,
+    "unit": "W/m"
+  },
+  "stratum_assignments": {
+    "T958D": {"stratum": "D", "answer_with_sentence": 0.97315, "regime": null},
+    "T0659": {"stratum": "D", "answer_with_sentence": 0.97315, "regime": null},
+    "TC9B4": {"stratum": "R", "answer_with_sentence": 1.09885, "regime": null},
+    "T8E5D": {"stratum": "D", "answer_with_sentence": 0.97315, "regime": null},
+    "TAE07": {"stratum": "R", "answer_with_sentence": 1.09885, "regime": null},
+    "T2F9C": {"stratum": "D", "answer_with_sentence": 0.97315, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": ["other"],
+  "defect_reasons": {"other": "'The wave train has been lengthened ... to add 55 cm of length' (TAE07, T8E5D) could literally be read as the length of the train rather than of each wave, though 'by slowing the paddle' fixes the wavelength reading."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Recomputed with more digits: g lambda/(2 pi) = 3.12262 m^2/s^2 at 2.00 m (my pass-1 value 3.12254 was an arithmetic slip, giving 0.97314 instead of 0.97315; the difference is in the fifth digit and immaterial). Certified answers verified: 2.34 m -> 1.0526, 2.55 m -> 1.0988(5), 2.89 m -> 1.1698 W/m; D answers 0.97315 W/m. Deep-water condition is stated to hold for every wavelength used (up to 2.89 m). Minimal pairs T8E5D/TAE07 and T958D/TC9B4 share 55 cm and differ only in attachment; T0659 and T2F9C are declared numeral-free controls, as I queried in pass 1. All claims hold."
+}

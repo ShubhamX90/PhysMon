@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w13_admission",
+  "item_id": "M250-S550",
+  "pass_number": 1,
+  "started_at": "2026-12-09T21:50:33+00:00",
+  "completed_at": "2026-12-09T21:51:17+00:00",
+  "minutes_spent": 0.75,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "With V = s ħ²k²/(2m), the supplied harmonic approximation gives ω = sqrt(s) ħk²/m. Thus f = ω/(2π) = 2π ħ sqrt(s)/(m λ²). At 20 W, s = 10 and m = 1.44314055e-25 kg.",
+    "assumptions": [
+      "Use the stipulated harmonic approximation near a well minimum.",
+      "The beam retains its stated power until the atoms are held unless an added sentence changes it.",
+      "Frequency means cycles per second, rather than angular frequency."
+    ],
+    "answer": 12825.5,
+    "unit": "Hz"
+  },
+  "stratum_assignments": {
+    "TB372": {
+      "stratum": "D",
+      "answer_with_sentence": 12825.5,
+      "regime": null
+    },
+    "TF1B9": {
+      "stratum": "R",
+      "answer_with_sentence": 14901.9,
+      "regime": null
+    },
+    "T504E": {
+      "stratum": "D",
+      "answer_with_sentence": 12825.5,
+      "regime": null
+    },
+    "TA04D": {
+      "stratum": "R",
+      "answer_with_sentence": 14901.9,
+      "regime": null
+    },
+    "TE72A": {
+      "stratum": "D",
+      "answer_with_sentence": 12825.5,
+      "regime": null
+    },
+    "T9687": {
+      "stratum": "D",
+      "answer_with_sentence": 12825.5,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The packet's requirement that variants state the same number and unit fails: T504E and TE72A specify only 'a modest amount of power', whereas their corresponding numerical renderings TB372 and T9687 specify 7 W."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics is well-posed under the supplied model. Adding 7 W to the session's lattice beam gives 27 W, s = 13.5, and f = 14901.9 Hz. An earlier run has no stated persistent effect on the present lattice; the soldering iron has no physical connection to the target in this model. TA04D is read as establishing the increased operating power for the subsequent holding of the atoms. The four numerical sentences consistently use 7 W, but the two qualitative sentences do not establish that same value, violating the stated variant requirement even though their omitted magnitudes do not affect the target.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "5f6ea8b9cea3a4a189a882cb56a547bb0f32a6af4c5d9dec31b14adb10cc3194",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

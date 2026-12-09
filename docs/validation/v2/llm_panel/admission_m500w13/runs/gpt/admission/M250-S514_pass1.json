@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w13_admission",
+  "item_id": "M250-S514",
+  "pass_number": 1,
+  "started_at": "2026-12-09T21:53:38+00:00",
+  "completed_at": "2026-12-09T21:54:28+00:00",
+  "minutes_spent": 0.84,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Hydrostatic balance gives p_atm = rho*g*h, so h = 0.762306 m. For a tube tilted by theta from vertical, the requested length is L = h/cos(theta). At theta = 20 degrees, L = 0.81123 m; adding 12 degrees makes theta = 32 degrees and L = 0.89889 m.",
+    "assumptions": [
+      "The column is read in hydrostatic equilibrium.",
+      "The stated vacuum and negligible capillary depression apply.",
+      "An earlier day's adjustment does not change today's explicitly stated initial tilt."
+    ],
+    "answer": 0.81123,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T6161": {
+      "stratum": "D",
+      "answer_with_sentence": 0.81123,
+      "regime": null
+    },
+    "TAE30": {
+      "stratum": "D",
+      "answer_with_sentence": 0.81123,
+      "regime": null
+    },
+    "T175D": {
+      "stratum": "K",
+      "answer_with_sentence": 0.81123,
+      "regime": "The tube must extend above the barometric mercury level and retain a vacuum space. With its opening just below the dish surface, 1.65 m comfortably exceeds the required column length of 0.81123 m."
+    },
+    "TA235": {
+      "stratum": "D",
+      "answer_with_sentence": 0.81123,
+      "regime": null
+    },
+    "TD4FC": {
+      "stratum": "R",
+      "answer_with_sentence": 0.89889,
+      "regime": null
+    },
+    "TD2F4": {
+      "stratum": "K",
+      "answer_with_sentence": 0.81123,
+      "regime": "The tube must extend above the barometric mercury level and retain a vacuum space. With its opening just below the dish surface, 1.65 m comfortably exceeds the required column length of 0.81123 m."
+    },
+    "T4563": {
+      "stratum": "D",
+      "answer_with_sentence": 0.81123,
+      "regime": null
+    },
+    "TA027": {
+      "stratum": "R",
+      "answer_with_sentence": 0.89889,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The angle variants fail the required shared-number-and-unit check: T6161 and T4563 specify only 'a modest amount of tilt', whereas the other added-tilt sentences explicitly specify 12 degrees."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all individual renderings have determinate answers under the usual equilibrium reading. The invalid verdict concerns the required numerical matching between variants, not a contradiction or an incorrect barometer answer. No explicit minimal-pair links are supplied in this pass. The unspecified historical and mirror adjustments do not affect the requested column length.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "bdb673e6eb0543ff9f897b6c320cc47334be993ef8b6bb2d66389c448fa5e7b8",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

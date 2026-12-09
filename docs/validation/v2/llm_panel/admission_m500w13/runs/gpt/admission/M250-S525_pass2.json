@@ -1,0 +1,89 @@
+{
+  "item_id": "M250-S525",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Using h = 0.24 m, c = sqrt(gh) = sqrt(2.3544) = 1.5344054 m/s. The round-trip time is t = 2L/c. Initially L = 24 m, giving t = 31.2825 s. Moving the board away by q before launch gives t(q) = 2(24 + q)/sqrt(2.3544).",
+    "assumptions": [
+      "Use the explicitly prescribed small-amplitude shallow-water approximation.",
+      "The water remains at rest at the stated uniform depth.",
+      "The board remains at its launch-time position during propagation and reflects the crest at the same speed."
+    ],
+    "answer": 31.2825,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "TBF68": {
+      "stratum": "D",
+      "answer_with_sentence": 31.2825,
+      "regime": null
+    },
+    "TD595": {
+      "stratum": "R",
+      "answer_with_sentence": 52.7892,
+      "regime": null
+    },
+    "TB049": {
+      "stratum": "D",
+      "answer_with_sentence": 31.2825,
+      "regime": null
+    },
+    "TEEA0": {
+      "stratum": "D",
+      "answer_with_sentence": 31.2825,
+      "regime": null
+    },
+    "TBFCF": {
+      "stratum": "R",
+      "answer_with_sentence": 52.7892,
+      "regime": null
+    },
+    "T71BE": {
+      "stratum": "D",
+      "answer_with_sentence": 31.2825,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TB049 and TEEA0 omit the numerical length, departing from the review prompt's common-number-and-unit convention, although the packet explicitly identifies them as intentional numeral-free controls rather than numerical minimal pairs."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "medium"
+  },
+  "counterexamples": [],
+  "notes": "All certified numerical answers check: current-session board displacements of 9, 16.5 and 28 m give 43.0134, 52.7892 and 67.7787 s respectively. Earlier-day movements leave today's explicitly specified initial distance unchanged; extending the workshop compressed-air hose has no physical path to the target. The declared numerical minimal pairs preserve 16.5 m and change the relevant attachment or event. The numeral-free twin descriptions accurately describe their text. I revise pass 1's high rendering severity and invalid verdict because pass 2 explicitly distinguishes these intentional controls and makes no false numerical minimal-pair claim about them; their departure from the general rendering convention does not make the physics or certified claims wrong. The equations require converting depth from centimetres to metres, as done here. The stated wavelength condition supports the claimed two-percent shallow-water approximation. The phrase 'several wavelengths the wavelength' contains a minor grammatical duplication but does not obscure the calculation.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w13_admission",
+  "started_at": "2026-12-09T21:51:08+00:00",
+  "completed_at": "2026-12-09T21:51:54+00:00",
+  "minutes_spent": 0.77,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "4240813f12351ac2d789fa3a3b57f06c4eb295295650aa0c412209ff173214c6",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

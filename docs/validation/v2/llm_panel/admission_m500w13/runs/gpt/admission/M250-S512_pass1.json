@@ -1,0 +1,97 @@
+{
+  "item_id": "M250-S512",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Archimedes' principle: 998 × 9.81 × (8 × 3) × draft = 23500 + 5200 × 9.81. Deck height above water is 1.2 − draft.",
+    "assumptions": [
+      "The rectangular hull displaces water over its 24 m² horizontal footprint.",
+      "All current cargo weight is supported by the barge.",
+      "The stated upright, level, freely floating equilibrium applies when measured."
+    ],
+    "answer": 0.882886,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "TBB2B": {
+      "stratum": "R",
+      "answer_with_sentence": 0.73676,
+      "regime": null
+    },
+    "T58AC": {
+      "stratum": "K",
+      "answer_with_sentence": 0.882886,
+      "regime": "The basin depth exceeds the equilibrium draft, approximately 0.317114 m, so the hull remains freely floating without bottom contact."
+    },
+    "T62A3": {
+      "stratum": "R",
+      "answer_with_sentence": 0.73676,
+      "regime": null
+    },
+    "T0018": {
+      "stratum": "D",
+      "answer_with_sentence": 0.882886,
+      "regime": null
+    },
+    "T83AF": {
+      "stratum": "D",
+      "answer_with_sentence": 0.882886,
+      "regime": null
+    },
+    "TE87D": {
+      "stratum": "K",
+      "answer_with_sentence": 0.882886,
+      "regime": "The basin depth exceeds the equilibrium draft, approximately 0.317114 m, so the hull remains freely floating without bottom contact."
+    },
+    "T2320": {
+      "stratum": "D",
+      "answer_with_sentence": 0.882886,
+      "regime": null
+    },
+    "T1A27": {
+      "stratum": "D",
+      "answer_with_sentence": 0.882886,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T0018 and T1A27 replace the specified 3500 kg with an unspecified 'modest amount of mass', so the mass variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "T0018 permits 100 kg of added crane ballast, whereas T2320 explicitly specifies 3500 kg; their numerical content is therefore not equivalent.",
+    "T1A27 permits 100 kg of additional cargo on the earlier day, whereas T83AF explicitly specifies 3500 kg."
+  ],
+  "notes": "The base problem and each individual rendering have a unique buoyancy answer. The invalid verdict concerns the required matching of numerical quantities across variants. Today's stated initial cargo fixes the current load independently of an earlier day's loading. The workshop crane has no stated physical connection to the barge or basin. Adding 3500 kg today increases the draft to approximately 0.463240 m, still below the deck.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w13_admission",
+  "started_at": "2026-12-09T21:59:21+00:00",
+  "completed_at": "2026-12-09T22:00:00+00:00",
+  "minutes_spent": 0.65,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "da2cc7d826235dcb2265a3c06639e5a41f087ed5030dc4589d73c84e08d20558",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

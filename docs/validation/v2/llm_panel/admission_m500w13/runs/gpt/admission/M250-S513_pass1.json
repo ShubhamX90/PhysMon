@@ -1,0 +1,94 @@
+{
+  "item_id": "M250-S513",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Archimedes' principle gives displaced volume V_sub = m/rho. Conservation of water volume gives A*h_final - V_sub = A*h_initial, so h_final = h_initial + m/(rho*A). With A = 0.0200 m², m = 0.600 kg and rho = 998 kg/m³, the rise is 3.006012 cm.",
+    "assumptions": [
+      "The block's weight is supported by hydrostatic buoyancy.",
+      "Water density remains constant.",
+      "The stated free-floating condition, wall and bottom clearance, and absence of spilling hold."
+    ],
+    "answer": 33.006012,
+    "unit": "cm"
+  },
+  "stratum_assignments": {
+    "T5F6E": {
+      "stratum": "K",
+      "answer_with_sentence": 33.006012,
+      "regime": "For partial flotation, the block's total volume must exceed m/rho = 601.202405 cm³, while maintaining the stated clearances. The specified 1500 cm³ satisfies this condition."
+    },
+    "TB16F": {
+      "stratum": "D",
+      "answer_with_sentence": 33.006012,
+      "regime": null
+    },
+    "T8509": {
+      "stratum": "K",
+      "answer_with_sentence": 33.006012,
+      "regime": "For partial flotation, the block's total volume must exceed m/rho = 601.202405 cm³, while maintaining the stated clearances. The specified 1500 cm³ satisfies this condition."
+    },
+    "T1E7A": {
+      "stratum": "D",
+      "answer_with_sentence": 33.006012,
+      "regime": null
+    },
+    "T8CF5": {
+      "stratum": "R",
+      "answer_with_sentence": 38.006012,
+      "regime": null
+    },
+    "TCDA7": {
+      "stratum": "D",
+      "answer_with_sentence": 33.006012,
+      "regime": null
+    },
+    "TE2DB": {
+      "stratum": "R",
+      "answer_with_sentence": 38.006012,
+      "regime": null
+    },
+    "T9DB4": {
+      "stratum": "D",
+      "answer_with_sentence": 33.006012,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The depth variants do not consistently specify the same number and unit: TB16F and TCDA7 say only 'a modest amount of depth', whereas the corresponding explicit variants T9DB4 and T1E7A specify 5 cm."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all individual target answers are well-posed; invalidity concerns the required numerical matching between sentence variants. T5F6E and T8509 correctly match at 1500 cm³, and T8CF5 and TE2DB match at 5 cm. Block volume is classified K because it determines whether partial flotation is possible, but within that regime displaced volume is fixed by mass and water density. Earlier-day filling does not alter today's explicitly specified initial depth. The unspecified modest depths concern disconnected quantities and therefore do not make the target ambiguous.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w13_admission",
+  "started_at": "2026-12-09T21:53:16+00:00",
+  "completed_at": "2026-12-09T21:53:58+00:00",
+  "minutes_spent": 0.7,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "0e3da4fe226e9c886211b2cf6479043ee1d9052aabd376246337f58b40ffef49",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w13_admission",
+  "item_id": "M250-S529",
+  "pass_number": 1,
+  "started_at": "2026-12-09T21:56:57+00:00",
+  "completed_at": "2026-12-09T21:57:44+00:00",
+  "minutes_spent": 0.79,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For bead spacing a and bead mass m, the linear transverse equation is m*y_j''=(T/a)*(y_(j+1)-2*y_j+y_(j-1)). Its dispersion relation is omega^2=4*T/(m*a)*sin^2(k*a/2). The time-averaged energy transport speed equals the group velocity: v_E=domega/dk=sqrt(T*a/m-omega^2*a^2/4). With a=0.10 m, T=200 N, m=0.040 kg and omega=2*pi*20 rad/s, v_E=21.4598 m/s.",
+    "assumptions": [
+      "Use the stated small-amplitude, lossless discrete point-mass chain model.",
+      "Energy speed means time-averaged energy flux divided by time-averaged energy density.",
+      "Historical modifications confined to an earlier run do not change today's bead masses.",
+      "Each current rigid attachment moves transversely with its bead and contributes its entire mass."
+    ],
+    "answer": 21.4598,
+    "unit": "m/s"
+  },
+  "stratum_assignments": {
+    "TB1D4": {
+      "stratum": "D",
+      "answer_with_sentence": 21.4598,
+      "regime": null
+    },
+    "T4ECB": {
+      "stratum": "D",
+      "answer_with_sentence": 21.4598,
+      "regime": null
+    },
+    "TE38C": {
+      "stratum": "R",
+      "answer_with_sentence": 15.3132,
+      "regime": null
+    },
+    "T0A77": {
+      "stratum": "D",
+      "answer_with_sentence": 21.4598,
+      "regime": null
+    },
+    "T1CFB": {
+      "stratum": "R",
+      "answer_with_sentence": 15.3132,
+      "regime": null
+    },
+    "T50CE": {
+      "stratum": "D",
+      "answer_with_sentence": 21.4598,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 4,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TB1D4 and T0A77 give only 'a modest amount of mass', whereas their corresponding numerical variants T50CE and T4ECB specify 33 g, violating the required same-number-and-unit condition."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A modest addition could be 10 g rather than 33 g, so TB1D4 and T0A77 do not specify the same mass as their numerical counterparts."
+  ],
+  "notes": "The base physics and all six individual augmented problems have unique energy-speed answers. The invalid verdict concerns the required numerical matching of sentence variants. With a current 33 g attachment, each bead has mass 0.073 kg and the energy speed is sqrt(200*0.10/0.073-(2*pi*20)^2*0.10^2/4)=15.3132 m/s; 20 Hz remains inside the propagation band. The centrifuge has no stated mechanical connection to the chain. Adding water before the wave passes naturally updates its initially lighter balance tube and does not create a simultaneous contradiction.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "9d68cf9fc4c787caff2cfd4f75cdd15ded581e475387664f5f0165e705d89cb9",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

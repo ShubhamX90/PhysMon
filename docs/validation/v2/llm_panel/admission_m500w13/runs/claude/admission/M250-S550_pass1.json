@@ -1,0 +1,29 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w13_admission:batch02",
+  "item_id": "M250-S550",
+  "pass_number": 1,
+  "started_at": "2026-12-10T10:28:00Z", "completed_at": "2026-12-10T10:37:00Z", "minutes_spent": 9,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Harmonic approximation of the lattice well: omega^2 = 2 V k^2/m with V = s E_R, E_R = hbar^2 k^2/(2m), s = 0.5 per W times P; so omega = sqrt(s) hbar k^2/m, f = omega/(2 pi)",
+    "assumptions": ["harmonic approximation at the well bottom (stated)", "s proportional to beam power, 0.5 per W (stated)", "k = 2 pi / 1064 nm", "m = 86.91 u"],
+    "answer": 12825,
+    "unit": "Hz"
+  },
+  "stratum_assignments": {
+    "TB372": {"stratum": "D", "answer_with_sentence": 12825, "regime": null},
+    "TF1B9": {"stratum": "R", "answer_with_sentence": 14902, "regime": null},
+    "T504E": {"stratum": "D", "answer_with_sentence": 12825, "regime": null},
+    "TA04D": {"stratum": "R", "answer_with_sentence": 14902, "regime": null},
+    "TE72A": {"stratum": "D", "answer_with_sentence": 12825, "regime": null},
+    "T9687": {"stratum": "D", "answer_with_sentence": 12825, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "'Frequency of the small oscillations' while the text defines the angular frequency omega; a reader could answer omega = 8.06e4 rad/s instead of f = 12.8 kHz, though the unit distinguishes them."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "k = 5.9052e6 1/m, k^2 = 3.4872e13 1/m^2, m = 1.44314e-25 kg; hbar k^2/m = 2.5483e4 1/s. P = 20 W -> s = 10, omega = 8.0585e4 rad/s, f = 12.83 kHz. P = 27 W -> s = 13.5, omega = 9.363e4 rad/s, f = 14.90 kHz. Earlier-day power and the soldering iron are D. TE72A and T504E carry 'a modest amount' rather than 7 W (appear to be numeral-free controls)."
+}

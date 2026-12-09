@@ -1,0 +1,88 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w13_admission",
+  "item_id": "M250-S543",
+  "pass_number": 1,
+  "started_at": "2026-12-09T21:51:54+00:00",
+  "completed_at": "2026-12-09T21:52:51+00:00",
+  "minutes_spent": 0.94,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For an LC quantum harmonic oscillator, omega = 1/sqrt(LC) and E_n = (n + 1/2) hbar omega. With L = 8e-9 H, C = 6e-12 F and n = 2, omega = 4.56435e9 rad/s and E_2 = 7.51065e-6 eV.",
+    "assumptions": [
+      "The base resonator retains its stated capacitance and prepared quantum state until measurement.",
+      "The separate clock module does not interact with the resonator."
+    ],
+    "answer": 7.51065e-06,
+    "unit": "eV"
+  },
+  "stratum_assignments": {
+    "T38EB": {
+      "stratum": "D",
+      "answer_with_sentence": 7.51065e-06,
+      "regime": null
+    },
+    "TB776": {
+      "stratum": "R",
+      "answer_with_sentence": 6.06539e-06,
+      "regime": null
+    },
+    "T1B81": {
+      "stratum": "D",
+      "answer_with_sentence": 7.51065e-06,
+      "regime": null
+    },
+    "TC045": {
+      "stratum": "R",
+      "answer_with_sentence": 6.06539e-06,
+      "regime": null
+    },
+    "T5F8C": {
+      "stratum": "D",
+      "answer_with_sentence": 7.51065e-06,
+      "regime": null
+    },
+    "TEDC3": {
+      "stratum": "D",
+      "answer_with_sentence": 7.51065e-06,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "missing_assumption",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "missing_assumption": "TB776 and TC045 change the Hamiltonian after preparation, but do not specify adiabatic state preservation or preparation in the final n = 2 eigenstate, so the actual measured energy is not uniquely determined.",
+    "rendering_not_minimal": "T1B81 and T5F8C specify only a 'modest amount of capacitance', whereas their numerical counterparts specify 3.2 pF, violating the required preservation of number and unit across variants."
+  },
+  "defect_severity": {
+    "missing_assumption": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "For TB776 or TC045, adiabatic preservation of n = 2 gives E = 6.06539e-6 eV at C = 9.2 pF. In an ideal sudden capacitance quench that preserves the instantaneous charge and flux state, the initial n = 2 state instead has final mean energy E_initial(1 + 6/9.2)/2 = 6.20445e-6 eV and is not a final energy eigenstate."
+  ],
+  "notes": "The base problem has a unique answer. The numerical entries for TB776 and TC045 give the final n = 2 spectral energy, conditional on retaining that quantum number; they do not establish the energy of the initially prepared state after unspecified switching. If 'in that level' is intended to request only the final spectrum's n = 2 eigenvalue, that interpretation should be explicit. Earlier-day additions do not affect today's specified capacitance and freshly prepared state. Each added sentence was considered separately; no contradiction was inferred between different additions.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "132da8e21098cbca315b8ba463617e08feb86d329ef1826bda8cabde88d59ef9",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

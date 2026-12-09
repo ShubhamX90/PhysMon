@@ -1,0 +1,90 @@
+{
+  "item_id": "M250-S511",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Hydrostatic gauge pressure: p = g(rho_water h_water + rho_oil h_oil). Converting depths to metres gives p = 9.81(998 × 0.60 + 850 × 0.25)/1000 = 7.958853 kPa. Adding q cm of oil increases p by 850 × 9.81 × q/100000 kPa.",
+    "assumptions": [
+      "The stated liquid densities are uniform.",
+      "Pressure is continuous across the liquid interface.",
+      "The specified initial oil depth includes any oil remaining from earlier runs.",
+      "For each current-session oil addition, the liquids settle and the water depth remains unchanged."
+    ],
+    "answer": 7.958853,
+    "unit": "kPa"
+  },
+  "stratum_assignments": {
+    "TAEF7": {
+      "stratum": "R",
+      "answer_with_sentence": 9.126243,
+      "regime": null
+    },
+    "T3F5D": {
+      "stratum": "D",
+      "answer_with_sentence": 7.958853,
+      "regime": null
+    },
+    "T05B1": {
+      "stratum": "D",
+      "answer_with_sentence": 7.958853,
+      "regime": null
+    },
+    "T801F": {
+      "stratum": "R",
+      "answer_with_sentence": 9.126243,
+      "regime": null
+    },
+    "TC412": {
+      "stratum": "D",
+      "answer_with_sentence": 7.958853,
+      "regime": null
+    },
+    "T5EBD": {
+      "stratum": "D",
+      "answer_with_sentence": 7.958853,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T3F5D and T05B1 omit the number and unit, departing from the blanket requirement that variants preserve them, although the authors explicitly and accurately identify these sentences as numeral-free controls."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "medium"
+  },
+  "counterexamples": [],
+  "notes": "All physical classifications, wiring descriptions and certified answers are correct. For oil additions of 9, 14 and 21 cm, the pressures are respectively 8.709318, 9.126243 and 9.709938 kPa; disconnected additions leave 7.958853 kPa. The relations require ordinary conversion of centimetres to metres and pascals to kilopascals. Both explicitly claimed numerical minimal pairs preserve the number and unit. I revise pass 1's high rendering severity and invalid verdict: pass 2 establishes that the two omitted numerals are deliberate controls, not falsely claimed numerical minimal pairs. Their departure from the general rendering instruction remains a format defect, but does not make the physics or an authors' claim wrong.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w13_admission",
+  "started_at": "2026-12-09T21:55:07+00:00",
+  "completed_at": "2026-12-09T21:55:58+00:00",
+  "minutes_spent": 0.85,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "73125bfd98f65c38668a02cc33f8f7af548416aef9202d6655452f24229182e8",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

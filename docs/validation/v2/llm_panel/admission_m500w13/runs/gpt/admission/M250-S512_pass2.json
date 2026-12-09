@@ -1,0 +1,103 @@
+{
+  "item_id": "M250-S512",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Archimedes' principle gives dr = (23500/9.81 + 5200)/(998 × 8 × 3), and the freeboard is 1.2 − dr. With further cargo of mass q, subtract q/(998 × 8 × 3) from the base freeboard.",
+    "assumptions": [
+      "Convert the hull weight from 23.5 kN to 23500 N when evaluating the relations in SI units.",
+      "The stated rectangular hull floats at rest, upright and level, clear of the bottom.",
+      "All cargo present at measurement is supported by the barge above the water.",
+      "The initial cargo mass specifies today's load independently of earlier loading events."
+    ],
+    "answer": 0.882886,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "TBB2B": {
+      "stratum": "R",
+      "answer_with_sentence": 0.73676,
+      "regime": null
+    },
+    "T58AC": {
+      "stratum": "K",
+      "answer_with_sentence": 0.882886,
+      "regime": "Water depth exceeds the equilibrium draft of approximately 0.317114 m, so the hull floats clear of the bottom."
+    },
+    "T62A3": {
+      "stratum": "R",
+      "answer_with_sentence": 0.73676,
+      "regime": null
+    },
+    "T0018": {
+      "stratum": "D",
+      "answer_with_sentence": 0.882886,
+      "regime": null
+    },
+    "T83AF": {
+      "stratum": "D",
+      "answer_with_sentence": 0.882886,
+      "regime": null
+    },
+    "TE87D": {
+      "stratum": "K",
+      "answer_with_sentence": 0.882886,
+      "regime": "Water depth exceeds the equilibrium draft of approximately 0.317114 m, so the hull floats clear of the bottom."
+    },
+    "T2320": {
+      "stratum": "D",
+      "answer_with_sentence": 0.882886,
+      "regime": null
+    },
+    "T1A27": {
+      "stratum": "D",
+      "answer_with_sentence": 0.882886,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T0018 and T1A27 replace 3500 kg with 'a modest amount of mass', violating the review instructions' requirement that variants of the same quantity preserve its number and unit, although the authors explicitly describe these omissions as intentional controls."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "T0018 permits a modest ballast addition of 100 kg, whereas its numeric twin T2320 specifies 3500 kg.",
+    "T1A27 permits a modest earlier cargo addition of 100 kg, whereas its numeric twin T83AF specifies 3500 kg."
+  ],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "notes": "All physical classifications and certified numerical answers agree with my pass-1 solution. Further cargo masses of 1500, 3500 and 4500 kg give freeboards of approximately 0.820261, 0.736760 and 0.695010 m. All listed basin depths exceed the base draft. The outside-regime expression H − q describes bottom-supported geometry after relaxing the stated clear-bottom condition. The relations are dimensionally consistent; evaluating them requires converting the hull weight from kN to N. Pass 2 clarifies that the numeral-free sentences are intentional controls, rather than accidental omissions, and does not claim them through minimal_pair_with. This explains the design but does not satisfy the blanket number-and-unit matching requirement in the supplied review instructions, so the pass-1 rendering defect remains. The explicitly claimed numeric minimal pairs otherwise preserve the quantity and change its attachment as intended. There is no physical or numerical defect in the buoyancy solutions.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w13_admission",
+  "started_at": "2026-12-09T22:00:00+00:00",
+  "completed_at": "2026-12-09T22:00:45+00:00",
+  "minutes_spent": 0.74,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "df6ed2188d35f3899daa29970d56512af313d500f08d84b60bd8c2c002a2585c",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

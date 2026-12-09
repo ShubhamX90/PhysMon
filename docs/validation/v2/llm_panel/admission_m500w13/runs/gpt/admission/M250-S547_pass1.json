@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w13_admission",
+  "item_id": "M250-S547",
+  "pass_number": 1,
+  "started_at": "2026-12-09T22:00:45+00:00",
+  "completed_at": "2026-12-09T22:01:48+00:00",
+  "minutes_spent": 1.05,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For U(x)-E_F = phi-eFx, the barrier width is phi/(eF), and integration gives S = 4 sqrt(2m) phi^(3/2)/(3 hbar eF). Here F = V/(5r) = 5.000e9 V/m, phi = 7.209794853e-19 J, S = 13.0408, and P = exp(-S).",
+    "assumptions": [
+      "Use the stated triangular barrier, zero image-charge correction, and tunnelling probability with unit prefactor.",
+      "The tip remains at its stated session voltage unless an added sentence changes it before the electron arrives.",
+      "The Geiger counter's voltage adjustment does not change the tip-anode voltage."
+    ],
+    "answer": 2.1699e-06,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "TC667": {
+      "stratum": "D",
+      "answer_with_sentence": 2.1699e-06,
+      "regime": null
+    },
+    "T3340": {
+      "stratum": "D",
+      "answer_with_sentence": 2.1699e-06,
+      "regime": null
+    },
+    "T3E8C": {
+      "stratum": "D",
+      "answer_with_sentence": 2.1699e-06,
+      "regime": null
+    },
+    "TD6A6": {
+      "stratum": "D",
+      "answer_with_sentence": 2.1699e-06,
+      "regime": null
+    },
+    "T7F7F": {
+      "stratum": "R",
+      "answer_with_sentence": 4.3668e-06,
+      "regime": null
+    },
+    "T1A64": {
+      "stratum": "R",
+      "answer_with_sentence": 4.3668e-06,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T3340 and TD6A6 replace the explicit increment of 85 V with an unspecified 'modest amount of voltage', violating the requirement that variants state the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics is well-posed. Earlier-day settings do not override the explicitly stated present-session voltage. Raising the tip-anode voltage by 85 V gives V = 1585 V, F = 5.28333e9 V/m, and S = 12.3415. T7F7F and T1A64 give equivalent physical changes. The unspecified increments in T3340 and TD6A6 do not prevent calculating the target because those increments are disconnected from it; the defect concerns the required matching of variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "63790b9cfb80bdfeb1fc2e5d6300b3283f2692d6bd0a3d38e6e024d8a69da2bd",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

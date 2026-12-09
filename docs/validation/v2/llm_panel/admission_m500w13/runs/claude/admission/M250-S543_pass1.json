@@ -1,0 +1,27 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w13_admission:batch01",
+  "item_id": "M250-S543",
+  "pass_number": 1,
+  "started_at": "2026-12-10T10:10:00Z", "completed_at": "2026-12-10T10:20:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Quantum LC oscillator: omega = 1/sqrt(LC), E_n = (n + 1/2) hbar omega", "assumptions": ["L = 8 nH, C = 6 pF, n = 2", "hbar = 6.582e-16 eV s", "the resonator is still in level 2 when the energy is measured"], "answer": 7.5106e-6, "unit": "eV"},
+  "stratum_assignments": {
+    "T38EB": {"stratum": "D", "answer_with_sentence": 7.5106e-6, "regime": null},
+    "TB776": {"stratum": "R", "answer_with_sentence": 6.0654e-6, "regime": null},
+    "T1B81": {"stratum": "D", "answer_with_sentence": 7.5106e-6, "regime": null},
+    "TC045": {"stratum": "R", "answer_with_sentence": 6.0654e-6, "regime": null},
+    "T5F8C": {"stratum": "D", "answer_with_sentence": 7.5106e-6, "regime": null},
+    "TEDC3": {"stratum": "D", "answer_with_sentence": 7.5106e-6, "regime": null}
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 3,
+  "uncertain_fields": [],
+  "defect_flags": ["missing_assumption", "other"],
+  "defect_reasons": {
+    "missing_assumption": "The resonator is prepared in level 2 of the 6 pF circuit and the capacitance is then changed to 9.2 pF (R sentences); whether it is still in level 2 of the new circuit (adiabatic change) or in a superposition with no definite energy (sudden change) is not stated, so the energy for the R sentences is not determined by the text.",
+    "other": "The quantum number is written as '2.0', which reads oddly for an integer quantum number."
+  },
+  "defect_severity": {"missing_assumption": "high", "other": "low"},
+  "counterexamples": ["Sudden connection of 3.2 pF: the n=2 state of the 6 pF oscillator projected onto the 9.2 pF oscillator is a superposition of even levels 0, 2, 4, ...; the expectation energy differs from 2.5 hbar omega' and a measurement gives no unique value, whereas an adiabatic change gives 6.065e-6 eV."],
+  "notes": "Base: omega = 1/sqrt(8e-9*6e-12) = 4.5644e9 rad/s, hbar omega = 3.0043e-6 eV, E_2 = 7.511e-6 eV (7.51 micro-eV). With 9.2 pF: omega = 3.6861e9 rad/s, E_2 = 6.065e-6 eV, taking the intended reading that the resonator remains in level 2 of the circuit as it stands at measurement. Earlier-day changes are superseded by the 6 pF stated at session start; the quartz clock trimmer is a different circuit. T38EB, TB776, TC045, TEDC3 carry the same 3.2 pF; T1B81 and T5F8C carry no number. Without the R sentences the base item is fine; the defect arises only when the capacitance is changed after the state is prepared."
+}

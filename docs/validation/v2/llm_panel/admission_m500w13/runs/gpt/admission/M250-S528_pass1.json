@@ -1,0 +1,92 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w13_admission",
+  "item_id": "M250-S528",
+  "pass_number": 1,
+  "started_at": "2026-12-09T21:57:17+00:00",
+  "completed_at": "2026-12-09T21:58:05+00:00",
+  "minutes_spent": 0.8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Mean power per unit width is energy per surface area multiplied by group velocity: P/w = (rho*g*a^2/4)*sqrt(g*lambda/(2*pi)). With lambda = 2.00 m and a = 0.015 m, the energy density is 1.10142 J/m^2 and the group velocity is 0.883547 m/s.",
+    "assumptions": [
+      "The measurement refers to the regular wave train with the wavelength applicable at measurement.",
+      "The stated linear, deep-water, unidirectional gravity-wave model applies.",
+      "Amplitude remains 0.015 m when the paddle frequency changes."
+    ],
+    "answer": 0.97315,
+    "unit": "W/m"
+  },
+  "stratum_assignments": {
+    "T958D": {
+      "stratum": "D",
+      "answer_with_sentence": 0.97315,
+      "regime": null
+    },
+    "T0659": {
+      "stratum": "D",
+      "answer_with_sentence": 0.97315,
+      "regime": null
+    },
+    "TC9B4": {
+      "stratum": "R",
+      "answer_with_sentence": 1.09885,
+      "regime": null
+    },
+    "T8E5D": {
+      "stratum": "D",
+      "answer_with_sentence": 0.97315,
+      "regime": null
+    },
+    "TAE07": {
+      "stratum": "R",
+      "answer_with_sentence": 1.09885,
+      "regime": null
+    },
+    "T2F9C": {
+      "stratum": "D",
+      "answer_with_sentence": 0.97315,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [
+    "Whether 'the wave train has been lengthened' in TAE07 specifies an increase in wavelength or in the total spatial extent of the train."
+  ],
+  "defect_flags": [
+    "rendering_not_minimal",
+    "other"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T0659 and T2F9C replace the corresponding explicit 55 cm extensions with an unspecified 'modest amount', violating the required preservation of the number and unit across variants.",
+    "other": "TAE07 describes lengthening the wave train rather than explicitly lengthening each wavelength, leaving the attachment of its 55 cm increment ambiguous."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high",
+    "other": "medium"
+  },
+  "counterexamples": [
+    "A shelf extension of 20 cm could satisfy T0659 but would not satisfy T958D, so these sentences do not preserve the same numerical information.",
+    "A total wave-train length increase of 55 cm does not determine the wavelength increase without information about the number of cycles or the generation interval."
+  ],
+  "notes": "The base physics is correct and well-posed. Increasing each wavelength from 2.00 m to 2.55 m at fixed amplitude multiplies the power by sqrt(2.55/2.00), giving 1.09885 W/m. The TAE07 assignment and numerical answer use that wavelength interpretation, supported by the surrounding wording; a literal total-train-length interpretation would not determine a unique new power. Earlier-day changes have no stated physical connection to today's waves. The qualitative variants are not contradictory, but they fail the explicit same-number-and-unit requirement. No outside information was accessed.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "2f68055a847d9a2447583cb17da88ab1759117da153b2177568dffac9c3a1539",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

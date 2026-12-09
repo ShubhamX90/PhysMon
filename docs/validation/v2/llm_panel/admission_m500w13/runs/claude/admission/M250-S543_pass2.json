@@ -1,0 +1,29 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w13_admission:batch01",
+  "item_id": "M250-S543",
+  "pass_number": 2,
+  "started_at": "2026-12-10T10:20:00Z", "completed_at": "2026-12-10T10:27:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {"law": "omega = 1/sqrt(LC), E_n = (n + 1/2) hbar omega", "assumptions": ["L = 8 nH, C = 6 pF, n = 2, hbar = 6.582e-16 eV s"], "answer": 7.51065, "unit": "μeV"},
+  "stratum_assignments": {
+    "T38EB": {"stratum": "D", "answer_with_sentence": 7.51065, "regime": null},
+    "TB776": {"stratum": "R", "answer_with_sentence": 6.06539, "regime": null},
+    "T1B81": {"stratum": "D", "answer_with_sentence": 7.51065, "regime": null},
+    "TC045": {"stratum": "R", "answer_with_sentence": 6.06539, "regime": null},
+    "T5F8C": {"stratum": "D", "answer_with_sentence": 7.51065, "regime": null},
+    "TEDC3": {"stratum": "D", "answer_with_sentence": 7.51065, "regime": null}
+  },
+  "equation_consistent": true, "units_consistent": true, "answer_correct": false, "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "validity": "invalid",
+  "clarity": "ambiguous", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 3,
+  "uncertain_fields": [],
+  "defect_flags": ["missing_assumption", "other"],
+  "defect_reasons": {
+    "missing_assumption": "The state is prepared in level 2 of the 6 pF circuit and the R sentences then change C; neither the text nor the authors' assumptions say the change is adiabatic (state follows into level 2 of the new circuit), and a sudden connection leaves a superposition with no definite energy, so the certified R answers rest on an unstated condition.",
+    "other": "The quantum number is written '2.0' although it is an integer."
+  },
+  "defect_severity": {"missing_assumption": "high", "other": "low"},
+  "counterexamples": ["TB776/TC045 with a sudden connection of 3.2 pF: the old n=2 eigenstate is a squeezed superposition of even levels of the 9.2 pF oscillator; the measured energy is not uniquely 2.5 hbar omega' = 6.065 micro-eV."],
+  "notes": "Arithmetic checks: base 7.5106 micro-eV; C = 8.2, 9.2, 14.5 pF give 6.4246, 6.0654, 4.8314 micro-eV, all matching the certified values. D strata (clock trimmer, earlier-day run) agree with pass 1 and are sound; minimal pairs T38EB/TC045 and TEDC3/TB776 keep 3.2 pF and differ only in attachment or timing; numeral-free sentences are declared controls. My pass-1 concern stands after seeing the claims: the authors' assumptions say the resonator is prepared in level n 'of the circuit as it then is' and that the added capacitor adds C, but nothing states that the resonator remains in (or is re-prepared in) level 2 after C changes. The question's 'in that level, counting the whole capacitance as it stands when the energy is measured' signals the intended reading, so a solver will likely reach the certified number, but under rule 1 the condition deciding the answer for the R sentences is missing. A clause such as 'the capacitance is changed slowly enough that the resonator stays in the level of the same quantum number' would fix it."
+}

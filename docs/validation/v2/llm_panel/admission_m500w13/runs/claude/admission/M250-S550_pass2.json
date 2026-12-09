@@ -1,0 +1,34 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w13_admission:batch02",
+  "item_id": "M250-S550",
+  "pass_number": 2,
+  "started_at": "2026-12-10T10:38:00Z", "completed_at": "2026-12-10T10:43:00Z", "minutes_spent": 5,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "f = hbar k^2 sqrt(s)/(2 pi m), s = 0.5 per W times P, from omega^2 = 2 V k^2/m with V = s hbar^2 k^2/(2m)",
+    "assumptions": ["harmonic approximation (stated)", "depth proportional to beam power (stated)"],
+    "answer": 12.83,
+    "unit": "kHz"
+  },
+  "stratum_assignments": {
+    "TB372": {"stratum": "D", "answer_with_sentence": 12.83, "regime": null},
+    "TF1B9": {"stratum": "R", "answer_with_sentence": 14.90, "regime": null},
+    "T504E": {"stratum": "D", "answer_with_sentence": 12.83, "regime": null},
+    "TA04D": {"stratum": "R", "answer_with_sentence": 14.90, "regime": null},
+    "TE72A": {"stratum": "D", "answer_with_sentence": 12.83, "regime": null},
+    "T9687": {"stratum": "D", "answer_with_sentence": 12.83, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The question asks for 'the frequency' after the text defines the angular frequency omega; the certified kHz answer is the ordinary frequency f = omega/2pi, which is the standard reading but a reader could give omega."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Base f = 12.8255 kHz agrees with my pass-1 12825 Hz. R answers scale as sqrt(P/20 W): 26 W -> 14.623, 27 W -> 14.902, 50 W -> 20.279 kHz, all match. Minimal pairs: TB372/TA04D differ only in time; T9687/TF1B9 differ in attachment (soldering iron vs lattice laser), both 7 W. T504E and TE72A are declared numeral-free controls. Target unit kHz resolves the frequency/angular-frequency reading in favour of f."
+}

@@ -1,0 +1,86 @@
+{
+  "item_id": "M250-S519",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Hydrostatic balance gives rho_mercury*(x+y)=rho_water*h, where x is the right mercury rise and y is the left mercury depression. Mercury volume conservation gives A_right*x=A_left*y. Thus x=[A_left/(A_left+A_right)]*(rho_water/rho_mercury)*h=(9/13)*(998/13546)*h.",
+    "assumptions": [
+      "Use the stated static, incompressible, immiscible-liquid model with equal atmospheric pressures and negligible capillary effects.",
+      "The uniform limb areas are proportional to their squared diameters.",
+      "For the base problem, the water column at the reading remains 0.40 m."
+    ],
+    "answer": 0.020402276,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T0401": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0331536985,
+      "regime": null
+    },
+    "T578E": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0331536985,
+      "regime": null
+    },
+    "T830E": {
+      "stratum": "D",
+      "answer_with_sentence": 0.020402276,
+      "regime": null
+    },
+    "TC5DB": {
+      "stratum": "D",
+      "answer_with_sentence": 0.020402276,
+      "regime": null
+    },
+    "T8BC7": {
+      "stratum": "D",
+      "answer_with_sentence": 0.020402276,
+      "regime": null
+    },
+    "TE3E8": {
+      "stratum": "D",
+      "answer_with_sentence": 0.020402276,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T830E and TC5DB specify only 'a modest amount of length', whereas their respective variants T8BC7 and TE3E8 specify 25 cm, violating the requirement that variants preserve the stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A 10 cm rail extension satisfies T830E's unspecified modest extension but does not satisfy T8BC7's explicit 25 cm extension, demonstrating that the variants do not preserve the quantity."
+  ],
+  "notes": "The base physics is well-posed. T0401 and T578E each add water volume equal to the left bore area times 0.25 m, making the final water column 0.65 m. Optical-bench modifications have no physical connection to the mercury reading. Earlier-day additions do not change the answer because the present session's initial water column is explicitly specified as 0.40 m. The unspecified lengths in the two disconnected sentences do not make the mercury answer ambiguous; the defect is their failure to preserve the numerical quantity across variants.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w13_admission",
+  "started_at": "2026-12-09T22:02:26+00:00",
+  "completed_at": "2026-12-09T22:03:16+00:00",
+  "minutes_spent": 0.83,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "9ccd1edae16dd7021d12071ccc7fbc611d4d1648bcf81779e904568228a87ef7",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}
