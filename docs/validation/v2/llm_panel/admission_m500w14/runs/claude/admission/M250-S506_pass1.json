@@ -1,0 +1,28 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w14_admission:batch05",
+  "item_id": "M250-S506",
+  "pass_number": 1,
+  "started_at": "2026-12-10T10:16:00Z", "completed_at": "2026-12-10T10:25:00Z", "minutes_spent": 9,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Manning: q = y^(5/3) S^(1/2)/n with R_h = y; specific energy E = y + V^2/(2g), V = q/y, q = Q/b",
+    "assumptions": ["wide channel R_h = y (stated)", "steady uniform flow (stated)", "q = 9/30 = 0.3 m^2/s"],
+    "answer": 0.5051,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T8FC3": {"stratum": "R", "answer_with_sentence": 0.6750, "regime": null},
+    "TB7A7": {"stratum": "D", "answer_with_sentence": 0.5051, "regime": null},
+    "TFD1E": {"stratum": "D", "answer_with_sentence": 0.5051, "regime": null},
+    "TAACF": {"stratum": "R", "answer_with_sentence": 0.6750, "regime": null},
+    "TA8B6": {"stratum": "D", "answer_with_sentence": 0.5051, "regime": null},
+    "T163C": {"stratum": "K", "answer_with_sentence": 0.5051, "regime": "Manning's law holds for fully rough turbulent flow; Re = V R/nu ~ 0.62*0.49/1.1e-6 ~ 2.7e5, well inside the turbulent rough regime, so viscosity does not enter"},
+    "T5191": {"stratum": "K", "answer_with_sentence": 0.5051, "regime": "same as T163C: fully rough turbulent flow, Re ~ 3e5"},
+    "T34B7": {"stratum": "D", "answer_with_sentence": 0.5051, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Base: y^(5/3) = q n/sqrt(S) = 0.3*0.03/0.03 = 0.3, y = 0.3^0.6 = 0.48559 m, V = 0.6178 m/s, V^2/2g = 0.01945 m, E = 0.50505 m. With 5.5 m^3/s added (T8FC3, TAACF): q = 0.48333, y = 0.48333^0.6 = 0.64647 m, V = 0.74765 m/s, V^2/2g = 0.02849 m, E = 0.67496 m. Earlier-day sentences (TA8B6, TB7A7) and the mill leat sentences (TFD1E, T34B7; the leat is fed from and returns to its own stream) have no path to the channel. Viscosity: Manning's relation is for rough turbulent flow and the flow is stated turbulent over a rough bed; it could be read as C or K; I classify K. Froude ~0.28, subcritical, wide-channel approximation holds (b/y ~ 46-62). TB7A7 and T34B7 say 'a modest amount' rather than 5.5 m^3/s, so they are not number-matched variants of TA8B6/TFD1E; harmless since they are D."
+}

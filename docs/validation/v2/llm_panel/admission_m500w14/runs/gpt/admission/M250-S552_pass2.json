@@ -1,0 +1,83 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w14_admission",
+  "item_id": "M250-S552",
+  "pass_number": 2,
+  "started_at": "2026-12-09T22:34:02+00:00",
+  "completed_at": "2026-12-09T22:34:39+00:00",
+  "minutes_spent": 0.62,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "P = fR²/(fR²+d²) sin²(πt√(fR²+d²)), using frequencies in Hz and time in seconds. With fR = 25000 Hz, d = 8000 Hz and t = 0.000020 s, P = 0.901538. Raising today's drive frequency by q changes d to d+q.",
+    "assumptions": [
+      "The stated coherent two-level Rabi model applies throughout the pulse.",
+      "Today's stated detuning fixes the starting frequency independently of the earlier completed run.",
+      "The separate audio oscillator does not couple to the atomic experiment."
+    ],
+    "answer": 0.901538,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "T7BFC": {
+      "stratum": "D",
+      "answer_with_sentence": 0.901538,
+      "regime": null
+    },
+    "T859B": {
+      "stratum": "R",
+      "answer_with_sentence": 0.686313,
+      "regime": null
+    },
+    "TEC0F": {
+      "stratum": "D",
+      "answer_with_sentence": 0.901538,
+      "regime": null
+    },
+    "T07C7": {
+      "stratum": "D",
+      "answer_with_sentence": 0.901538,
+      "regime": null
+    },
+    "T11D7": {
+      "stratum": "D",
+      "answer_with_sentence": 0.901538,
+      "regime": null
+    },
+    "TDA90": {
+      "stratum": "R",
+      "answer_with_sentence": 0.686313,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "I revise pass 1's rendering verdict because pass 2 explicitly identifies T7BFC and TEC0F as numeral-free controls, rather than claiming that they preserve their twins' number and unit. The explicitly claimed minimal pairs T07C7/TDA90 and T11D7/T859B both preserve 7 kHz and change the intended temporal or object attachment. All certified answers agree with the supplied Rabi relation: for relevant increments q = 3, 7 and 14 kHz, the detunings are 11, 15 and 22 kHz and the probabilities are respectively 0.820231, 0.686313 and 0.423649. Every disconnected variant retains 0.901538. Frequency and time units require the ordinary conversion to compatible units; the resulting probability has target unit 1. No K regime is claimed or needed.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "51c0aedd77c2b6654a3e91434804327850bf589bfed54145e93cfd2408db852b",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

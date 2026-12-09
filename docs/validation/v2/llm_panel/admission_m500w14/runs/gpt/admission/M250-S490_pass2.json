@@ -1,0 +1,89 @@
+{
+  "item_id": "M250-S490",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Rotating-frame equilibrium gives n_i(r)=n_i(0)exp[m_i*omega^2*r^2/(2*kB*T)]. Consequently, the requested percentage is 100[exp(delta_m*omega^2*R^2/(2*kB*T))-1], with omega=2*pi*N/60 for numerical N in rpm and R=0.10 m.",
+    "assumptions": [
+      "The ratios are local number-density ratios.",
+      "The stated ideal-gas, uniform-temperature, solid-body equilibrium model applies when measurements are made.",
+      "Each current-session rotor increment is added to the initial 50000 rpm before equilibrium is established."
+    ],
+    "answer": 16.7101,
+    "unit": "%"
+  },
+  "stratum_assignments": {
+    "TE841": {
+      "stratum": "R",
+      "answer_with_sentence": 20.9719,
+      "regime": null
+    },
+    "TE157": {
+      "stratum": "D",
+      "answer_with_sentence": 16.7101,
+      "regime": null
+    },
+    "T2B05": {
+      "stratum": "D",
+      "answer_with_sentence": 16.7101,
+      "regime": null
+    },
+    "TE297": {
+      "stratum": "D",
+      "answer_with_sentence": 16.7101,
+      "regime": null
+    },
+    "TF968": {
+      "stratum": "R",
+      "answer_with_sentence": 20.9719,
+      "regime": null
+    },
+    "T7B34": {
+      "stratum": "D",
+      "answer_with_sentence": 16.7101,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TE157 and TE297 replace the numerical variants' 5500 rpm with 'a modest amount of speed', violating the review instructions' requirement that variants of the same quantity preserve its number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The physics, strata, wiring and every certified numerical answer agree with my independent solution. For either relevant sentence, increments of 2500, 5500 and 8500 rpm give 18.5734%, 20.9719% and 23.5563%, respectively. The drill is disconnected, and the earlier run leaves no dependency after today's specified equilibrium is established. The explicitly named numerical minimal pairs preserve 5500 rpm. Pass 2 explains that TE157 and TE297 deliberately omit numerals; this establishes author intent but does not satisfy the assignment's uniform numerical-matching requirement, so I retain the pass-1 defect. The displayed relations are consistent as physical-quantity equations: N must be interpreted as angular speed with rpm converted appropriately, radius units must be converted consistently, and the dimensionless ex must be expressed in percent. In terms of the listed numerical inputs, v=(2*pi/60)*N*(r/100).",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w14_admission",
+  "started_at": "2026-12-09T22:31:01+00:00",
+  "completed_at": "2026-12-09T22:32:19+00:00",
+  "minutes_spent": 1.29,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "5434311469da5663c8dbd9b2aa8a37d1b2ed8d3688212f671d191358a418b1b8",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

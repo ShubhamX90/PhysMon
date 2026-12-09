@@ -1,0 +1,85 @@
+{
+  "item_id": "M250-S533",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "L_transmitted = 86 - 10 log10(1 + x²), where x = π f ρ_board h/(ρ_air c). With h = 0.020 m, x = 53.4284 and L_transmitted = 51.44 dB. With h = 0.035 m, x = 93.4998 and L_transmitted = 46.58 dB.",
+    "assumptions": [
+      "Use the explicitly supplied mass-only transmission model.",
+      "The base partition is 0.020 m thick when the sound arrives.",
+      "A bonded layer added during the session contributes its full thickness and mass per area.",
+      "Changes confined to an earlier run do not change today's stated initial thickness."
+    ],
+    "answer": 51.44,
+    "unit": "dB"
+  },
+  "stratum_assignments": {
+    "TC510": {
+      "stratum": "D",
+      "answer_with_sentence": 51.44,
+      "regime": null
+    },
+    "TA2F8": {
+      "stratum": "D",
+      "answer_with_sentence": 51.44,
+      "regime": null
+    },
+    "TDD95": {
+      "stratum": "R",
+      "answer_with_sentence": 46.58,
+      "regime": null
+    },
+    "T3079": {
+      "stratum": "D",
+      "answer_with_sentence": 51.44,
+      "regime": null
+    },
+    "TE4E6": {
+      "stratum": "D",
+      "answer_with_sentence": 51.44,
+      "regime": null
+    },
+    "T0E67": {
+      "stratum": "R",
+      "answer_with_sentence": 46.58,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TC510 and T3079 specify only a 'modest amount' of thickness, whereas the other thickness variants specify 1.5 cm, violating the requirement that variants preserve the same stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The physical problems have unique answers under the supplied model. The defect concerns the required variant construction: TC510 versus TE4E6 and T3079 versus TA2F8 change numerical specificity while preserving attachment. The stand has no physical connection to the acoustic target, and the earlier-run modifications do not affect today's partition.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w14_admission",
+  "started_at": "2026-12-09T22:28:42+00:00",
+  "completed_at": "2026-12-09T22:29:13+00:00",
+  "minutes_spent": 0.51,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "83da1e52357085acf69542ed75ca06edca6f93156dd7ade50733ccea19293857",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

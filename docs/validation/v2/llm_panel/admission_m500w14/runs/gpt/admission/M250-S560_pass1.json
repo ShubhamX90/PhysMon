@@ -1,0 +1,86 @@
+{
+  "item_id": "M250-S560",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "R_H = R_infinity/(1 + m_e/m_p); lambda_0 = 1/[R_H(1/4 - 1/9)]; FWHM = (lambda_0/c)sqrt(8 ln(2) k T/(m_p + m_e)).",
+    "assumptions": [
+      "The gas remains at its stated session temperature unless an added sentence specifies a subsequent change.",
+      "The printer has no appreciable thermal coupling to the lamp.",
+      "An earlier run does not change the explicitly stated initial temperature of today's session."
+    ],
+    "answer": 9.367e-12,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T63A6": {
+      "stratum": "D",
+      "answer_with_sentence": 9.367e-12,
+      "regime": null
+    },
+    "TFF59": {
+      "stratum": "D",
+      "answer_with_sentence": 9.367e-12,
+      "regime": null
+    },
+    "T2323": {
+      "stratum": "R",
+      "answer_with_sentence": 9.88e-12,
+      "regime": null
+    },
+    "T2442": {
+      "stratum": "R",
+      "answer_with_sentence": 9.88e-12,
+      "regime": null
+    },
+    "T53F6": {
+      "stratum": "D",
+      "answer_with_sentence": 9.367e-12,
+      "regime": null
+    },
+    "T714C": {
+      "stratum": "D",
+      "answer_with_sentence": 9.367e-12,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T53F6 and T714C replace the explicit 45 K increment in their corresponding numerical renderings with an unspecified 'modest amount', so the variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A 10 K increment is compatible with 'a modest amount of temperature' in T53F6 or T714C, whereas T63A6 and TFF59 explicitly require 45 K."
+  ],
+  "notes": "The rest wavelength is approximately 656.471 nm. At 400 K the Doppler FWHM is approximately 0.009367 nm. Either current-session gas-heating sentence raises the observation temperature to 445 K, giving approximately 0.009880 nm. Heating the unrelated printer or changing the temperature during an earlier run does not change today's specified gas temperature. The numerical physics is consistent; the invalid verdict concerns the required matching of sentence variants.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w14_admission",
+  "started_at": "2026-12-09T22:30:44+00:00",
+  "completed_at": "2026-12-09T22:31:31+00:00",
+  "minutes_spent": 0.77,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "56d73c356bb7675dc66d0d322ce1d8080ddac576f7f550c06d684ddc32cf577c",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

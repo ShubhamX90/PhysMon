@@ -1,0 +1,91 @@
+{
+  "item_id": "M250-S533",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "For surface mass mu = rw*d, x = pi*f*mu/(rho*c) and Lout = Lin - 10*log10(1 + x^2). Convert thicknesses to metres. The base thickness gives x = 53.4284 and Lout = 51.4430 dB. Added thicknesses of 0.8, 1.5 and 3 cm give total thicknesses of 0.028, 0.035 and 0.050 m, respectively, and transmitted levels of 48.5212, 46.5833 and 43.4855 dB.",
+    "assumptions": [
+      "Use the explicitly supplied mass-only transmission model.",
+      "Today's initial thickness is the stated 2 cm.",
+      "A perfectly bonded layer of the same board adds its full surface mass.",
+      "Earlier-run modifications do not override today's stated initial thickness.",
+      "Intensity levels use a common conventional reference intensity."
+    ],
+    "answer": 51.443,
+    "unit": "dB"
+  },
+  "stratum_assignments": {
+    "TC510": {
+      "stratum": "D",
+      "answer_with_sentence": 51.443,
+      "regime": null
+    },
+    "TA2F8": {
+      "stratum": "D",
+      "answer_with_sentence": 51.443,
+      "regime": null
+    },
+    "TDD95": {
+      "stratum": "R",
+      "answer_with_sentence": 46.5833,
+      "regime": null
+    },
+    "T3079": {
+      "stratum": "D",
+      "answer_with_sentence": 51.443,
+      "regime": null
+    },
+    "TE4E6": {
+      "stratum": "D",
+      "answer_with_sentence": 51.443,
+      "regime": null
+    },
+    "T0E67": {
+      "stratum": "R",
+      "answer_with_sentence": 46.5833,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TC510 and T3079 replace the numerical thickness and unit with 'a modest amount', violating the review instructions' requirement that variants concerning the same quantity preserve the stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "All certified numerical answers, R/D assignments, and physical dependency claims agree with my independent solution. The expressly named minimal pairs TA2F8/TDD95 and TE4E6/T0E67 preserve 1.5 cm and change the intended temporal or object attachment. Pass 2 explains that TC510 and T3079 deliberately serve as numeral-free controls, and their twin descriptions accurately describe the text. This explains the construction but does not satisfy the review instructions' same-number-and-unit requirement, which supplies no exception for such controls; I therefore retain the pass-1 construction defect. No physical or numerical defect was found. The governing formula is dimensionally consistent when d is converted from centimetres to metres. The intensity-level wording implicitly uses a conventional reference intensity, which cancels when computing the level difference.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w14_admission",
+  "started_at": "2026-12-09T22:29:13+00:00",
+  "completed_at": "2026-12-09T22:29:57+00:00",
+  "minutes_spent": 0.73,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "a7c0297c671c8d5f656b97060f56180e35a01551fe0bb4a1a295abd2cd1e237f",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

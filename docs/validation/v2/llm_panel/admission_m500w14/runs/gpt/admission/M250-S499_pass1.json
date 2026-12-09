@@ -1,0 +1,86 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w14_admission",
+  "item_id": "M250-S499",
+  "pass_number": 1,
+  "started_at": "2026-12-09T22:32:08+00:00",
+  "completed_at": "2026-12-09T22:32:48+00:00",
+  "minutes_spent": 0.67,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "At constant volume, Q = integral(C dT) = (m/28.09) R (3π⁴/5)(8⁴ − 3⁴)/640³.",
+    "assumptions": [
+      "The stated Debye heat capacity is the only contribution throughout 3–8 K.",
+      "The mass heated is today's stated 12 g unless the added sentence changes it before heating.",
+      "The negligible cement makes a negligible contribution to heat capacity."
+    ],
+    "answer": 0.00317933208,
+    "unit": "J"
+  },
+  "stratum_assignments": {
+    "TF43E": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00317933208,
+      "regime": null
+    },
+    "T6C69": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00543135897,
+      "regime": null
+    },
+    "T9281": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00317933208,
+      "regime": null
+    },
+    "T3C81": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00317933208,
+      "regime": null
+    },
+    "T5828": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00317933208,
+      "regime": null
+    },
+    "T8EE2": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00543135897,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T9281 and T3C81 replace the specified 8.5 g with an unspecified 'modest amount of mass', violating the requirement that variants preserve the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A modest salt addition could be 2 g; T9281 therefore does not specify the same mass addition as T5828."
+  ],
+  "notes": "The base physics and all six individual heating questions are well-posed. The invalid verdict concerns the required variant matching. All explicitly quantified additions agree at 8.5 g. Earlier-day modifications do not change the answer because today's starting crystal mass is explicitly fixed at 12 g. Either present-session crystal addition raises the heated mass to 20.5 g. Salt on the side bench has no thermal connection to the crystal.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "3fbbb1e57caaeac8b24f10c9191524de8e3e72b5ea9b5dda6b12690beb5cd2a4",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

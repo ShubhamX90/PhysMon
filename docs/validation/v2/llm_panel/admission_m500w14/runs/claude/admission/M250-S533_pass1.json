@@ -1,0 +1,29 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w14_admission:batch01",
+  "item_id": "M250-S533",
+  "pass_number": 1,
+  "started_at": "2026-12-10T10:00:00Z", "completed_at": "2026-12-10T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Limp-panel mass law at normal incidence: I_t/I_i = 1/(1+x^2), x = pi f rho_b t/(rho_a c); L_t = L_i - 10 log10(1+x^2)",
+    "assumptions": ["limp, large panel moving as one sheet", "no flanking", "only surface mass matters", "normal incidence plane wave", "same air on both sides"],
+    "answer": 51.44,
+    "unit": "dB"
+  },
+  "stratum_assignments": {
+    "TC510": {"stratum": "D", "answer_with_sentence": 51.44, "regime": null},
+    "TA2F8": {"stratum": "D", "answer_with_sentence": 51.44, "regime": null},
+    "TDD95": {"stratum": "R", "answer_with_sentence": 46.58, "regime": null},
+    "T3079": {"stratum": "D", "answer_with_sentence": 51.44, "regime": null},
+    "TE4E6": {"stratum": "D", "answer_with_sentence": 51.44, "regime": null},
+    "T0E67": {"stratum": "R", "answer_with_sentence": 46.58, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["rendering_not_minimal"],
+  "defect_reasons": {"rendering_not_minimal": "TC510 and T3079 say 'a modest amount of thickness' while their apparent counterparts state 1.5 cm, so these sentences do not state the same number and unit; harmless for the answer since both are D, but the variants are not strictly minimal."},
+  "defect_severity": {"rendering_not_minimal": "low"},
+  "counterexamples": [],
+  "notes": "Base: x = pi*500*700*0.02/(1.2*343) = 53.428, 1+x^2 = 2855.6, 10 log10 = 34.557 dB, so L_t = 86 - 34.557 = 51.44 dB. With 3.5 cm total: x = 93.500, 1+x^2 = 8743.2, 10 log10 = 39.417 dB, L_t = 46.58 dB. TA2F8 and T3079 refer to an earlier day's run, not the board as it stands; TC510/TE4E6 thicken a spectrometer stand, which has no path to the transmission. The unquantified 'modest amount' wording may be an intentional vague-magnitude variant; I flag it only low pending the authors' claims."
+}

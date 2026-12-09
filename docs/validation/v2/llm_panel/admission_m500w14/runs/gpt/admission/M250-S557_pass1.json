@@ -1,0 +1,88 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w14_admission",
+  "item_id": "M250-S557",
+  "pass_number": 1,
+  "started_at": "2026-12-09T22:35:47+00:00",
+  "completed_at": "2026-12-09T22:36:30+00:00",
+  "minutes_spent": 0.73,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For incident helicity sign σ, each transmitted photon transfers 2σħ to the plate. The photon rate is P/(ħω), giving τ = 2σP/ω = σPλ/(πc). At 80 W, the torque magnitude is 9.0375e-14 N m; its sign follows the incident helicity.",
+    "assumptions": [
+      "The mounted plate is stationary, so the transmitted photon frequency is unchanged.",
+      "The numerical answer reports torque magnitude because the incident helicity sign is unspecified."
+    ],
+    "answer": 9.0375e-14,
+    "unit": "N m"
+  },
+  "stratum_assignments": {
+    "T7B9D": {
+      "stratum": "D",
+      "answer_with_sentence": 9.0375e-14,
+      "regime": null
+    },
+    "TC9B3": {
+      "stratum": "R",
+      "answer_with_sentence": 2.3159e-13,
+      "regime": null
+    },
+    "T93AA": {
+      "stratum": "R",
+      "answer_with_sentence": 2.3159e-13,
+      "regime": null
+    },
+    "T02B3": {
+      "stratum": "D",
+      "answer_with_sentence": 9.0375e-14,
+      "regime": null
+    },
+    "T43FB": {
+      "stratum": "D",
+      "answer_with_sentence": 9.0375e-14,
+      "regime": null
+    },
+    "T7BE1": {
+      "stratum": "D",
+      "answer_with_sentence": 9.0375e-14,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "The question asks for axial torque without specifying the incident helicity sign or explicitly requesting magnitude, leaving two opposite signed answers.",
+    "rendering_not_minimal": "T02B3 versus T43FB and T7BE1 versus T7B9D replace the specified increase of 125 W with an unspecified modest amount, violating the required numerical and unit matching."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "At 80 W, incident photon angular momentum +ħ gives torque +9.0375e-14 N m, while incident angular momentum -ħ gives -9.0375e-14 N m; both satisfy the stated problem."
+  ],
+  "notes": "All numerical answers above are magnitudes. The two current laser increases yield 205 W. Earlier-day changes do not change today's specified power, and the side-bench lamp has no stated physical connection to the beam or plate. The four quantitative sentences consistently use 125 W, but the two qualitative sentences specify neither that number nor its unit. No external information was accessed.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "d5fd807de174cacc47af40fd083044d1170d0934d7922172a4a69a28e5e2c90e",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

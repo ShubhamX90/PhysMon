@@ -1,0 +1,107 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w14_admission",
+  "item_id": "M250-S534",
+  "pass_number": 1,
+  "started_at": "2026-12-09T22:34:57+00:00",
+  "completed_at": "2026-12-09T22:35:56+00:00",
+  "minutes_spent": 0.98,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For uniform approach, f_echo = f_sent(c+v)/(c-v). Consequently, lambda_sent - lambda_echo = 2cv/[f_sent(c+v)]. With f_sent = 5e6 Hz, c = 1480 m/s and v = 0.060 m/s, the wavelength reduction is 2.39990270665e-8 m.",
+    "assumptions": [
+      "The water is stationary and its sound speed is constant.",
+      "The bead approaches along the acoustic propagation line.",
+      "For the base problem, the stated steady speed persists through emission, reflection and reception.",
+      "For a changing speed, the physical echo frequency depends on bead velocity at reflection; evaluating it using reception-time velocity requires an additional timing condition."
+    ],
+    "answer": 2.39990270665e-08,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "TBBE2": {
+      "stratum": "D",
+      "answer_with_sentence": 2.39990270665e-08,
+      "regime": null
+    },
+    "T2BD5": {
+      "stratum": "D",
+      "answer_with_sentence": 2.39990270665e-08,
+      "regime": null
+    },
+    "TF126": {
+      "stratum": "D",
+      "answer_with_sentence": 2.39990270665e-08,
+      "regime": null
+    },
+    "T0AF1": {
+      "stratum": "R",
+      "answer_with_sentence": 3.03984389991e-08,
+      "regime": null
+    },
+    "T12E1": {
+      "stratum": "R",
+      "answer_with_sentence": 3.03984389991e-08,
+      "regime": null
+    },
+    "TE38E": {
+      "stratum": "C",
+      "answer_with_sentence": 2.39990270665e-08,
+      "regime": null
+    },
+    "TEB01": {
+      "stratum": "C",
+      "answer_with_sentence": 2.39990270665e-08,
+      "regime": null
+    },
+    "TFB2C": {
+      "stratum": "D",
+      "answer_with_sentence": 2.39990270665e-08,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "T0AF1 and T12E1 place the speed increase before reception but do not specify whether it precedes the reflection producing that echo, which determines its physical frequency.",
+    "rendering_not_minimal": "T2BD5 and TFB2C specify only a 'modest amount' of additional speed, whereas their numerical counterparts specify 16 mm/s, so the variants do not consistently state the required same number and unit."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    {
+      "sentences": [
+        "T0AF1",
+        "T12E1"
+      ],
+      "case": "Suppose the bead is approximately 7 mm away and the speed increases from 60 to 76 mm/s one microsecond before reception. The sound arriving at that instant reflected several microseconds earlier, while the bead still moved at 60 mm/s.",
+      "result": "The received wavelength reduction is 2.39990270665e-8 m, although the reception-time speed prescription gives 3.03984389991e-8 m. If the increase instead precedes reflection and the bead thereafter moves steadily at 76 mm/s, the latter reduction applies."
+    }
+  ],
+  "notes": "The base problem is solvable and its numerical answer is correct under its stated steady motion. The R entries give the answers obtained by following the explicit instruction to insert the belt speed at reception, namely 76 mm/s; they are not guaranteed physical echo wavelengths under the permitted timing of the speed change. That instruction supplies a computational prescription but does not remove acoustic propagation delay. The distance sentences both specify 7 mm: distance enters the travel-time and phase relations but cancels from the frequency shift for uniform motion. Earlier-day belt settings have no stated connection to today's motion, and the recorder paper drive has no physical coupling to the acoustic target. T0AF1 and T12E1 consistently specify the same 16 mm/s increase.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "a8ff607b81b66f479cd942554a47975864d5a47725c26857c2a5d667c989687b",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

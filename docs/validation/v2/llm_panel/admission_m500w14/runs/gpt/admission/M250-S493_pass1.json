@@ -1,0 +1,85 @@
+{
+  "item_id": "M250-S493",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "With epsilon = 12(1.602176634e-22) J and q = Q/epsilon, Stirling's approximation gives S = kB[(q+N)ln(q+N) - q ln(q) - N ln(N)] = NkB[(1+x)ln(1+x) - x ln(x)], where x = Q/(N epsilon). For N = 3e24 and Q = 4000 J, x = 0.693501 and S = 47.477 J/K.",
+    "assumptions": [
+      "Septillion means 10^24.",
+      "The supplied equilibrium counting rule applies.",
+      "Replacing N−1 by N is negligible at the stated precision.",
+      "The daily ground-state reset removes the effects of earlier heating."
+    ],
+    "answer": 47.48,
+    "unit": "J/K"
+  },
+  "stratum_assignments": {
+    "TC521": {
+      "stratum": "D",
+      "answer_with_sentence": 47.48,
+      "regime": null
+    },
+    "TA5C9": {
+      "stratum": "D",
+      "answer_with_sentence": 47.48,
+      "regime": null
+    },
+    "T02C8": {
+      "stratum": "D",
+      "answer_with_sentence": 47.48,
+      "regime": null
+    },
+    "TC7DA": {
+      "stratum": "D",
+      "answer_with_sentence": 47.48,
+      "regime": null
+    },
+    "T3CDE": {
+      "stratum": "R",
+      "answer_with_sentence": 52.86,
+      "regime": null
+    },
+    "T3AEE": {
+      "stratum": "R",
+      "answer_with_sentence": 52.86,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TA5C9 and TC7DA replace the specified 0.9 kJ with an unspecified 'modest amount of heat', so the variants do not preserve the required numerical value and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The individual physics problems have unique answers. Heating the water has no path to the thermally insulated crystal, and heating on an earlier day is erased by today's ground-state reset. Either additional-heating sentence about today's crystal changes its total energy to 4900 J and its entropy to 52.860 J/K. The invalid verdict concerns the required numerical consistency between renderings.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w14_admission",
+  "started_at": "2026-12-09T22:27:35+00:00",
+  "completed_at": "2026-12-09T22:28:24+00:00",
+  "minutes_spent": 0.82,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "85760d5f386acc854f29342b6dd12c368524d30f3aa89f84adaaf75490b4d0c7",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

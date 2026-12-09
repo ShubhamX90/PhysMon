@@ -1,0 +1,29 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w14_admission:batch01",
+  "item_id": "M250-S508",
+  "pass_number": 1,
+  "started_at": "2026-12-10T10:16:00Z", "completed_at": "2026-12-10T10:25:00Z", "minutes_spent": 9,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Laminar fully developed flow in a concentric annulus: Q = (pi dP/(8 mu L)) [ (b^4 - a^4) - (b^2 - a^2)^2 / ln(b/a) ]",
+    "assumptions": ["Newtonian, steady, laminar, fully developed", "no slip on both walls", "rod stationary and concentric", "entrance and kinetic-energy effects neglected", "level passage"],
+    "answer": 1.4958e-4,
+    "unit": "m^3/s"
+  },
+  "stratum_assignments": {
+    "T2B54": {"stratum": "D", "answer_with_sentence": 1.4958e-4, "regime": null},
+    "T1B98": {"stratum": "D", "answer_with_sentence": 1.4958e-4, "regime": null},
+    "T2416": {"stratum": "R", "answer_with_sentence": 9.650e-5, "regime": null},
+    "T16A3": {"stratum": "D", "answer_with_sentence": 1.4958e-4, "regime": null},
+    "TFC29": {"stratum": "R", "answer_with_sentence": 9.650e-5, "regime": null},
+    "T0AB3": {"stratum": "D", "answer_with_sentence": 1.4958e-4, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["rendering_not_minimal"],
+  "defect_reasons": {"rendering_not_minimal": "T2B54 and T16A3 say 'a modest amount of length' rather than 33 cm, so they do not state the same number and unit as their apparent variants; this does not affect the answer as both are D."},
+  "defect_severity": {"rendering_not_minimal": "low"},
+  "counterexamples": [],
+  "notes": "a=6 mm, b=10 mm: b^4-a^4 = 8.704e-9 m^4; (b^2-a^2)^2/ln(b/a) = 4.096e-9/0.510826 = 8.0184e-9; bracket = 6.8561e-10 m^4. pi*40000/(8*0.12*0.6) = 2.18166e5. Q = 1.4958e-4 m^3/s (0.1496 L/s). With L = 0.93 m (same dP over the whole passage), Q = 9.650e-5 m^3/s. Mean speed ~0.74 m/s, Dh = 8 mm, so Re ~45 for an oil of ~900 kg/m^3: laminar as stated. T1B98/T16A3 concern an earlier day's run; T2B54/T0AB3 concern the bench lamp. The numeral-free sentences may be deliberate controls; flagged low only."
+}

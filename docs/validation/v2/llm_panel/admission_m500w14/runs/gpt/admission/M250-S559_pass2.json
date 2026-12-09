@@ -1,0 +1,83 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w14_admission",
+  "item_id": "M250-S559",
+  "pass_number": 2,
+  "started_at": "2026-12-09T22:30:43+00:00",
+  "completed_at": "2026-12-09T22:31:33+00:00",
+  "minutes_spent": 0.84,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Minimize E_m = hbar^2(m - Phi/Phi0)^2/(2me r^2) over integer m, with Phi = kc I pi r^2 and Phi0 = h/qe. The flux ratio is approximately 0.10939 initially and remains below 0.5 for every listed current, so m = 0 minimizes the energy. Thus E is proportional to I^2. Convert joules to neV using 1 neV = 1.602176634e-28 J.",
+    "assumptions": [
+      "Use the explicitly supplied free-particle spectrum, neglecting spin and electron interactions.",
+      "The stated initial coil current persists unless a sentence specifies a present-session increase.",
+      "The separate charger and the completed earlier-day run do not change the present coil current."
+    ],
+    "answer": 126.6498,
+    "unit": "neV"
+  },
+  "stratum_assignments": {
+    "T0E5A": {
+      "stratum": "D",
+      "answer_with_sentence": 126.6498,
+      "regime": null
+    },
+    "T0E43": {
+      "stratum": "R",
+      "answer_with_sentence": 324.2236,
+      "regime": null
+    },
+    "T5D20": {
+      "stratum": "D",
+      "answer_with_sentence": 126.6498,
+      "regime": null
+    },
+    "T6C08": {
+      "stratum": "D",
+      "answer_with_sentence": 126.6498,
+      "regime": null
+    },
+    "T35D9": {
+      "stratum": "R",
+      "answer_with_sentence": 324.2236,
+      "regime": null
+    },
+    "T9173": {
+      "stratum": "D",
+      "answer_with_sentence": 126.6498,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "All certified answers agree with the supplied constants and rounding. Coil increases of 150, 300 and 700 mA give approximately 214.0382, 324.2236 and 729.5030 neV. The maximum flux ratio is approximately 0.26254, validating the m = 0 relation throughout. The input units require conversion from mA, mT/A and nm to SI before evaluating the relations. My pass-1 rendering_not_minimal flag is withdrawn because pass 2 explicitly identifies T0E5A and T9173 as numeral-free controls, rather than numerical minimal pairs. Both explicitly declared minimal pairs preserve 300 mA and change its attachment as intended. The pass-1 answers in joules agree with these answers after conversion.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "0a1fbbe9f604949119a6b73afa9af3648412cd0b7f2859831fb3ae96686a7fb5",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

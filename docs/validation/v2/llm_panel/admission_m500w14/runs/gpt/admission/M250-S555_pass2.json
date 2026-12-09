@@ -1,0 +1,93 @@
+{
+  "item_id": "M250-S555",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "The reduced mass is μ=MD*MH*u/(MD+MH), the moment of inertia is I=μr², and ε=ħ²/(2I). The equilibrium population ratio is N₂/N₁=(5/3)exp[-4ε/(kB*T_count)], with ε/kB≈65.6953 K.",
+    "assumptions": [
+      "The stated rigid-rotor model and equilibrium population law apply.",
+      "The common nuclear-spin degeneracy cancels.",
+      "The numerical base answer assumes that the gas remains at 300 K until counting.",
+      "The numerical heated answers assume that the stated temperature increase determines the temperature at counting, with no subsequent temperature change."
+    ],
+    "answer": 0.694119,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "T1116": {
+      "stratum": "R",
+      "answer_with_sentence": 0.778132,
+      "regime": null
+    },
+    "T86F5": {
+      "stratum": "D",
+      "answer_with_sentence": 0.694119,
+      "regime": null
+    },
+    "T9FD4": {
+      "stratum": "D",
+      "answer_with_sentence": 0.694119,
+      "regime": null
+    },
+    "T9003": {
+      "stratum": "D",
+      "answer_with_sentence": 0.694119,
+      "regime": null
+    },
+    "TBF1B": {
+      "stratum": "R",
+      "answer_with_sentence": 0.778132,
+      "regime": null
+    },
+    "T999E": {
+      "stratum": "D",
+      "answer_with_sentence": 0.694119,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "The problem specifies the gas temperature at the session's beginning but asks for populations at a later counting time without specifying the temperature then or conditions that preserve the initial or heated temperature until counting."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high"
+  },
+  "counterexamples": [
+    "The base description permits counting after the gas remains at 300 K, giving 0.694119, or after it reaches equilibrium at 345 K through an unspecified intervening thermal process, giving 0.778132.",
+    "For T1116, counting immediately after the stated warming gives 0.778132, whereas counting after subsequent cooling back to equilibrium at 300 K gives 0.694119; both histories satisfy warming before counting."
+  ],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "notes": "The governing equations are physically correct when T denotes the temperature at counting; r must be converted from pm to m. Every certified numerical value agrees with those equations under the assumed counting temperatures: 300 K gives 0.694119, and temperature increases of 25, 45 and 70 K give approximately 0.742500, 0.778132 and 0.819227. answer_correct is false because these are conditional answers, not uniquely determined by the stated temperature history. The authors' thermal-equilibrium assumptions do not specify persistence of temperature until counting. The disconnected attachments and their claimed invariances are otherwise sound within the stated model. I withdraw the pass-1 rendering_not_minimal flag: pass 2 explicitly identifies T9FD4 and T999E as numeral-free controls, not quantitative minimal pairs. Their wording matches their designated twins after replacing the number and unit. The quantitative minimal pairs retain 45 K. No tools, files, web sources or other information were accessed.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w14_admission",
+  "started_at": "2026-12-09T22:34:16+00:00",
+  "completed_at": "2026-12-09T22:34:57+00:00",
+  "minutes_spent": 0.69,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "de445160bcc4aeabdbf8477e8911d5e443d0df1fb24fb038dbf5b90e954d6f72",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

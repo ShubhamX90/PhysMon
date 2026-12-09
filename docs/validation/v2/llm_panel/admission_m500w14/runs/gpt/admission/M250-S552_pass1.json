@@ -1,0 +1,83 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w14_admission",
+  "item_id": "M250-S552",
+  "pass_number": 1,
+  "started_at": "2026-12-09T22:33:24+00:00",
+  "completed_at": "2026-12-09T22:34:02+00:00",
+  "minutes_spent": 0.63,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "P = [Ω²/(Ω² + Δ²)] sin²[(t/2)√(Ω² + Δ²)], with Ω = 2π(25000) s⁻¹, Δ = 2π(8000) s⁻¹, and t = 20×10⁻⁶ s. This gives P ≈ 0.9015.",
+    "assumptions": [
+      "The stated initial detuning remains unchanged until the pulse unless the added sentence specifies a change during today's session.",
+      "The supplied coherent two-level Rabi formula governs the entire pulse."
+    ],
+    "answer": 0.9015,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "T7BFC": {
+      "stratum": "D",
+      "answer_with_sentence": 0.9015,
+      "regime": null
+    },
+    "T859B": {
+      "stratum": "R",
+      "answer_with_sentence": 0.6863,
+      "regime": null
+    },
+    "TEC0F": {
+      "stratum": "D",
+      "answer_with_sentence": 0.9015,
+      "regime": null
+    },
+    "T07C7": {
+      "stratum": "D",
+      "answer_with_sentence": 0.9015,
+      "regime": null
+    },
+    "T11D7": {
+      "stratum": "D",
+      "answer_with_sentence": 0.9015,
+      "regime": null
+    },
+    "TDA90": {
+      "stratum": "R",
+      "answer_with_sentence": 0.6863,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T7BFC and TEC0F specify only 'a modest amount of frequency', whereas their corresponding variants T11D7 and T07C7 specify 7 kHz, so the variants fail the required preservation of the stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics is well-posed. Raising today's drive frequency by 7 kHz changes the detuning from +8 kHz to +15 kHz, giving P ≈ 0.6863. The separate audio oscillator has no specified coupling to the atoms. Changes confined to an earlier day's run do not alter today's explicitly stated initial detuning. The invalid verdict concerns the required numerical equivalence of sentence variants; the missing numerical amounts occur in disconnected sentences and do not prevent computing their target probabilities.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "2b56e1d8f12fc8cb26d7ecf11f8e9d291908c4be77892871c6b1221e05bbc9dc",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

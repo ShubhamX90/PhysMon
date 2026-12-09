@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w14_admission",
+  "item_id": "M250-S558",
+  "pass_number": 1,
+  "started_at": "2026-12-09T22:32:19+00:00",
+  "completed_at": "2026-12-09T22:32:47+00:00",
+  "minutes_spent": 0.48,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The first magnet and diaphragm transmit 3200/2 = 1600 atoms/s. The requested rate is 1600 cos²(θ/2); at θ = 40°, this gives 1412.84 atoms/s. An additional same-sense rotation of 35° makes θ = 75°, giving 1007.06 atoms/s.",
+    "assumptions": [
+      "Without an added current-session rotation, the second magnet retains its stated 40° orientation.",
+      "The stated spin-measurement probability applies to the atoms reaching the second magnet."
+    ],
+    "answer": 1412.84,
+    "unit": "atoms/s"
+  },
+  "stratum_assignments": {
+    "T7950": {
+      "stratum": "R",
+      "answer_with_sentence": 1007.06,
+      "regime": null
+    },
+    "TD090": {
+      "stratum": "D",
+      "answer_with_sentence": 1412.84,
+      "regime": null
+    },
+    "T1A3E": {
+      "stratum": "R",
+      "answer_with_sentence": 1007.06,
+      "regime": null
+    },
+    "TA0ED": {
+      "stratum": "D",
+      "answer_with_sentence": 1412.84,
+      "regime": null
+    },
+    "T6D10": {
+      "stratum": "D",
+      "answer_with_sentence": 1412.84,
+      "regime": null
+    },
+    "T30DA": {
+      "stratum": "D",
+      "answer_with_sentence": 1412.84,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TD090 and T6D10 specify only 'a modest amount of angle', whereas their corresponding numerical variants TA0ED and T30DA specify 35°, so the variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A 10° lectern tilt satisfies TD090's unspecified 'modest amount' but does not satisfy TA0ED's 35° statement; the two statements therefore need not describe the same numerical increment."
+  ],
+  "notes": "The base physics and all six individually augmented problems have unique answers. Lectern adjustments have no physical path to the spin measurement. Earlier-day rotations do not determine today's orientation, which is explicitly reset by the stated 40° starting condition. The invalid verdict concerns the required numerical matching of sentence variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "8c274724f65daf46141b6c24242a06252a9748aecdc9432da4f2471f2c5f2f18",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

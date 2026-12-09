@@ -1,0 +1,84 @@
+{
+  "item_id": "M250-S490",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Rotating-frame equilibrium gives n_i(r)=n_i(0)exp[m_i*omega^2*r^2/(2*k_B*T)]. Therefore the requested percentage is 100{exp[delta_m*omega^2*R^2/(2*k_B*T)]-1}, with omega=2*pi*(rpm)/60. At 50000 rpm the exponent is approximately 0.1545233; at 55500 rpm it is approximately 0.1903881.",
+    "assumptions": [
+      "The ratios refer to local number densities at the axis and wall.",
+      "The stated equilibrium, uniform temperature, ideal-gas model and independent molecular distributions apply at measurement.",
+      "For the base problem, the rotor remains at its stated speed."
+    ],
+    "answer": 16.71,
+    "unit": "%"
+  },
+  "stratum_assignments": {
+    "TE841": {
+      "stratum": "R",
+      "answer_with_sentence": 20.97,
+      "regime": null
+    },
+    "TE157": {
+      "stratum": "D",
+      "answer_with_sentence": 16.71,
+      "regime": null
+    },
+    "T2B05": {
+      "stratum": "D",
+      "answer_with_sentence": 16.71,
+      "regime": null
+    },
+    "TE297": {
+      "stratum": "D",
+      "answer_with_sentence": 16.71,
+      "regime": null
+    },
+    "TF968": {
+      "stratum": "R",
+      "answer_with_sentence": 20.97,
+      "regime": null
+    },
+    "T7B34": {
+      "stratum": "D",
+      "answer_with_sentence": 16.71,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TE157 and TE297 specify only a 'modest amount of speed', whereas the numerical variants specify 5500 rpm, so the variants fail the required preservation of number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all six individual additions permit unique answers. The invalid verdict concerns the required numerical matching between variants. The drill has no stated physical connection to the gas. Earlier-day rotor speeds do not affect today's equilibrium distribution at the stated current speed. The two current-session rotor additions each increase the full speed to 55500 rpm; the centrifugal exponent depends on the square of that full speed.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w14_admission",
+  "started_at": "2026-12-09T22:30:18+00:00",
+  "completed_at": "2026-12-09T22:31:01+00:00",
+  "minutes_spent": 0.71,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "346ae28391453f2651c82aaa59d100d1194e2f49a7169edbfc4c00ced8836eda",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w14_admission:batch05",
+  "item_id": "M250-S552",
+  "pass_number": 1,
+  "started_at": "2026-12-10T10:35:00Z", "completed_at": "2026-12-10T10:43:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Rabi formula P = Omega^2/(Omega^2+Delta^2) sin^2(sqrt(Omega^2+Delta^2) t/2), Omega = 2 pi * 25 kHz, Delta = 2 pi * 8 kHz, t = 20 us",
+    "assumptions": ["atoms start in lower level (stated)", "no decay or dephasing, RWA (stated)", "square pulse (stated)"],
+    "answer": 0.9015,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "T7BFC": {"stratum": "D", "answer_with_sentence": 0.9015, "regime": null},
+    "T859B": {"stratum": "R", "answer_with_sentence": 0.6863, "regime": null},
+    "TEC0F": {"stratum": "D", "answer_with_sentence": 0.9015, "regime": null},
+    "T07C7": {"stratum": "D", "answer_with_sentence": 0.9015, "regime": null},
+    "T11D7": {"stratum": "D", "answer_with_sentence": 0.9015, "regime": null},
+    "TDA90": {"stratum": "R", "answer_with_sentence": 0.6863, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Base: generalized Rabi frequency sqrt(25^2+8^2) = 26.2488 kHz; phase = pi*26.2488e3*20e-6 = 1.64926 rad; sin^2 = 0.99386; prefactor 625/689 = 0.90711; P = 0.90154. With detuning raised to 15 kHz (T859B, TDA90): sqrt(850) = 29.1548 kHz; phase = 1.83185 rad; sin^2 = 0.93338; prefactor 625/850 = 0.73529; P = 0.68631. Earlier-day sentences and audio-oscillator sentences have no path to the target. T7BFC and TEC0F give 'a modest amount' rather than 7 kHz, so they are not number-matched variants of T11D7/T07C7; harmless since all are D."
+}

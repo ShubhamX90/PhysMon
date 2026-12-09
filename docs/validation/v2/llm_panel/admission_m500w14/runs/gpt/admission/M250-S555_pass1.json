@@ -1,0 +1,89 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w14_admission",
+  "item_id": "M250-S555",
+  "pass_number": 1,
+  "started_at": "2026-12-09T22:33:12+00:00",
+  "completed_at": "2026-12-09T22:34:16+00:00",
+  "minutes_spent": 1.06,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "With reduced mass μ=m_D m_H/(m_D+m_H), I=μr² and ε=ħ²/(2I), the population ratio is N₂/N₁=(5/3)exp[-4ε/(kT)]. Here μ≈1.11538e-27 kg, I≈6.13095e-48 kg m² and ε/k≈65.6953 K.",
+    "assumptions": [
+      "The specified rigid-rotor energies and equilibrium population law apply.",
+      "The common nuclear-spin multiplicity cancels.",
+      "For the numerical base answer, the gas remains at its initial 300 K until counting; this temperature-history condition is not explicitly stated."
+    ],
+    "answer": 0.69412,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "T1116": {
+      "stratum": "R",
+      "answer_with_sentence": 0.77813,
+      "regime": null
+    },
+    "T86F5": {
+      "stratum": "D",
+      "answer_with_sentence": 0.69412,
+      "regime": null
+    },
+    "T9FD4": {
+      "stratum": "D",
+      "answer_with_sentence": 0.69412,
+      "regime": null
+    },
+    "T9003": {
+      "stratum": "D",
+      "answer_with_sentence": 0.69412,
+      "regime": null
+    },
+    "TBF1B": {
+      "stratum": "R",
+      "answer_with_sentence": 0.77813,
+      "regime": null
+    },
+    "T999E": {
+      "stratum": "D",
+      "answer_with_sentence": 0.69412,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "The base problem specifies 300 K only at the beginning of the session, without specifying that this temperature persists until the later counting time.",
+    "rendering_not_minimal": "T9FD4 and T999E replace the quantitative increment of 45 K with an unspecified 'modest amount', so the supplied variants do not consistently preserve the required number and unit."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "The base description permits the gas to remain at 300 K until counting, giving 0.69412, or to equilibrate at 345 K before counting, giving 0.77813; its stated initial temperature alone does not distinguish these histories."
+  ],
+  "notes": "Numerical assignments use the conventional interpretation that only the described current-session gas heating changes its temperature: T1116 and TBF1B then give 345 K. The other assignments assume the gas remains at 300 K. The side-bench bath has no specified thermal connection to the gas. Earlier-day heating supplies no present temperature change because today's initial temperature is separately specified. The quantitative variants all use 45 K, but the two qualitative variants do not establish that same increment. No external information or tools were used.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "165229e382750c6f9ad0bc2292b2b9e39c0afe1a42803905ad729cbf8401a86a",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

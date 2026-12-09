@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w14_admission",
+  "item_id": "M250-S537",
+  "pass_number": 1,
+  "started_at": "2026-12-09T22:28:56+00:00",
+  "completed_at": "2026-12-09T22:29:29+00:00",
+  "minutes_spent": 0.55,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "I(r) = [600/(4πr²)]10^(-0.012r/10), p_rms = sqrt(Iρc), and L_p = 20log10(p_rms/10^-6). Thus L_p(r) = 10log10[600(1025)(1500)/(4πr² × 10^-12)] - 0.012r, with r in metres.",
+    "assumptions": [
+      "The stated spherical spreading and absorption laws apply throughout the range.",
+      "The straight cable length determines the source-to-hydrophone range at recording.",
+      "The earlier run and the separate signal-cable reel do not change today's hydrophone range."
+    ],
+    "answer": 143.576,
+    "unit": "dB re 1 μPa"
+  },
+  "stratum_assignments": {
+    "T9125": {
+      "stratum": "D",
+      "answer_with_sentence": 143.576,
+      "regime": null
+    },
+    "TF76C": {
+      "stratum": "D",
+      "answer_with_sentence": 143.576,
+      "regime": null
+    },
+    "T81E6": {
+      "stratum": "D",
+      "answer_with_sentence": 143.576,
+      "regime": null
+    },
+    "T6CBC": {
+      "stratum": "D",
+      "answer_with_sentence": 143.576,
+      "regime": null
+    },
+    "T55CC": {
+      "stratum": "R",
+      "answer_with_sentence": 128.557,
+      "regime": null
+    },
+    "TFE8F": {
+      "stratum": "R",
+      "answer_with_sentence": 128.557,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T9125 and T6CBC specify only 'a modest amount of length', whereas the other variants specify 560 m, violating the requirement that variants preserve the same stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The acoustic calculation and each individual rendering are well-posed; the invalid verdict concerns the required numerical matching between variants. Today's base range is 350 m, giving 4.20 dB absorption. T55CC and TFE8F increase today's range to 910 m, giving 10.92 dB absorption. The earlier-day additions do not override the explicitly stated starting range for today's session. The qualitative additions in T9125 and T6CBC remain disconnected despite lacking numerical lengths.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "5654ab8c158749967828334811ecdb273dbdf7e51a40b208cf761540693ab08f",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

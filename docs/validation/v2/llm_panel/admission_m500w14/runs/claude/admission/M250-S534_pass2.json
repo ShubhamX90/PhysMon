@@ -1,0 +1,33 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w14_admission:batch01",
+  "item_id": "M250-S534",
+  "pass_number": 2,
+  "started_at": "2026-12-10T10:43:00Z", "completed_at": "2026-12-10T10:52:00Z", "minutes_spent": 9,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Double Doppler shift from a moving reflector with fixed source/receiver: f_e = f (c+v)/(c-v); lambda = c/f; delta lambda = (c/f) * 2v/(c+v)",
+    "assumptions": ["still water, fixed probe", "point reflector moving along the line of sight towards the probe", "steady speed", "v << c"],
+    "answer": 23.999,
+    "unit": "nm"
+  },
+  "stratum_assignments": {
+    "TBBE2": {"stratum": "D", "answer_with_sentence": 23.999, "regime": null},
+    "T2BD5": {"stratum": "D", "answer_with_sentence": 23.999, "regime": null},
+    "TF126": {"stratum": "D", "answer_with_sentence": 23.999, "regime": null},
+    "T0AF1": {"stratum": "R", "answer_with_sentence": 30.398, "regime": null},
+    "T12E1": {"stratum": "R", "answer_with_sentence": 30.398, "regime": null},
+    "TE38E": {"stratum": "C", "answer_with_sentence": 23.999, "regime": null},
+    "TEB01": {"stratum": "C", "answer_with_sentence": 23.999, "regime": null},
+    "TFB2C": {"stratum": "D", "answer_with_sentence": 23.999, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Certified answers check: v=72 mm/s -> 296e-6*0.144/1480.072 = 28.799 nm; v=76 -> 30.398 nm; v=94 -> 37.598 nm; base 23.999 nm. The C derivation for the bead distance q is correct: meeting time (q+ct)/(c+v), arrival time t_meet(1-v/c)+q/c = t(c-v)/(c+v) + 2q/(c+v); the spacing of arrivals for fronts 1/f0 apart is (c-v)/((c+v)f0), independent of q, and the expression_with_q evaluates to c/f0 - c(c-v)/((c+v)f0). In pass 1 I marked TE38E/TEB01 D; on reflection C is the better label, since q is a property of the bead's kinematics that enters the first-principles arrival-time relation and cancels from the wavelength. Either label gives the same invariant answer, so this is not a defect of the item. Minimal pairs TBBE2/T12E1 (earlier day vs this session) and TF126/T0AF1 (recorder paper vs belt) carry the same 16 mm/s; TE38E/TEB01 carry the same 7 mm. Numeral-free controls T2BD5/TFB2C are declared by design. Pass 1 is unchanged."
+}

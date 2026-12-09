@@ -1,0 +1,37 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w14_admission:batch02",
+  "item_id": "M250-S493",
+  "pass_number": 2,
+  "started_at": "2026-12-10T10:52:00Z", "completed_at": "2026-12-10T10:58:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "S/kB = (q+N) ln(q+N) - q ln q - N ln N, q = Q/epsilon",
+    "assumptions": ["N = 3e24, epsilon = 12 meV, Q = 4 kJ from the ground state, Stirling form"],
+    "answer": 47.48,
+    "unit": "J/K"
+  },
+  "stratum_assignments": {
+    "TC521": {"stratum": "D", "answer_with_sentence": 47.48, "regime": null},
+    "TA5C9": {"stratum": "D", "answer_with_sentence": 47.48, "regime": null},
+    "T02C8": {"stratum": "D", "answer_with_sentence": 47.48, "regime": null},
+    "TC7DA": {"stratum": "D", "answer_with_sentence": 47.48, "regime": null},
+    "T3CDE": {"stratum": "R", "answer_with_sentence": 52.86, "regime": null},
+    "T3AEE": {"stratum": "R", "answer_with_sentence": 52.86, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Certified answers reproduced by hand: 4.6 kJ -> q = 2.3926e24, S/kB = 3.70355e24, S = 51.146 J/K; 4.9 kJ -> 52.86 J/K; 7.4 kJ -> q = 3.8489e24, S/kB = 4.69456e24, S = 64.83 J/K; base 47.477 J/K. The relation drops the -1 in N-1 and q+N-1, negligible at these sizes. The daily cooling to the ground state makes the earlier-day heating D, as claimed. Minimal pairs hold: T02C8/T3CDE identical except timing, same 0.9 kJ; TC521/T3AEE same 0.9 kJ, differ only in attachment (hot plate under the beaker vs the crystal's heater). TA5C9 and TC7DA are declared numeral-free controls. Input units (Nosc in septillions, eps as a number of meV, Eh in kJ) are bookkeeping and consistent with the stated values. No disagreement with pass 1.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED"
+}

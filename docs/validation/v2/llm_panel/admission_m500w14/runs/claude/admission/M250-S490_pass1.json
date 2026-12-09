@@ -1,0 +1,32 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w14_admission:batch02",
+  "item_id": "M250-S490",
+  "pass_number": 1,
+  "started_at": "2026-12-10T10:00:00Z", "completed_at": "2026-12-10T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Boltzmann distribution in the rotating frame with centrifugal potential: n_i(r) proportional to exp(m_i w^2 r^2 / (2kT)); (n_L/n_H)_axis / (n_L/n_H)_wall = exp(dm w^2 R^2 / (2kT)), dm = 3 u",
+    "assumptions": ["ideal gas, isothermal at 320 K", "solid-body rotation at the rotor speed", "species independent", "equilibrium", "R = 0.10 m, w = 50000 rpm = 5235.99 rad/s"],
+    "answer": 16.71,
+    "unit": "%"
+  },
+  "stratum_assignments": {
+    "TE841": {"stratum": "R", "answer_with_sentence": 20.97, "regime": null},
+    "TE157": {"stratum": "D", "answer_with_sentence": 16.71, "regime": null},
+    "T2B05": {"stratum": "D", "answer_with_sentence": 16.71, "regime": null},
+    "TE297": {"stratum": "D", "answer_with_sentence": 16.71, "regime": null},
+    "TF968": {"stratum": "R", "answer_with_sentence": 20.97, "regime": null},
+    "T7B34": {"stratum": "D", "answer_with_sentence": 16.71, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Exponent at 50000 rpm: 3u*w^2*R^2/(2kT) = 1.36574e-21/8.8384e-21 = 0.15452, exp = 1.16710 -> 16.71%. At 55500 rpm exponent scales by 1.2321 to 0.19039, exp = 1.20972 -> 20.97%. Earlier-day spin-up (T2B05, TE297) does not affect today's equilibrium at 50000 rpm. TE157 and TE297 state 'a modest amount of speed' rather than '5500 rpm'; if they are meant as variants of T7B34 / T2B05 they differ in the number (no number given), which would be a minimal-pair mismatch; this does not change any answer since both are D. TE841 says 'the rotor' (unambiguously the centrifuge rotor, the only rotor mentioned)."
+}

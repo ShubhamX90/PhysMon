@@ -1,0 +1,95 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w14_admission",
+  "item_id": "M250-S506",
+  "pass_number": 1,
+  "started_at": "2026-12-09T22:34:21+00:00",
+  "completed_at": "2026-12-09T22:35:03+00:00",
+  "minutes_spent": 0.71,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "With b = 30 m and S = 0.0009, Manning's law gives h = [nQ/(b sqrt(S))]^(3/5). The mean speed is v = Q/(bh), and the specific energy is E = h + v^2/(2g). For Q = 9 m³/s, h = 0.485593 m and E = 0.505047 m. Adding 5.5 m³/s gives Q = 14.5 m³/s and E approximately 0.67496 m.",
+    "assumptions": [
+      "Use the stipulated wide-channel approximation and fixed Manning coefficient.",
+      "The measured flow is steady and uniform, including after either explicitly stated current-session channel addition.",
+      "An earlier day's temporary run does not alter today's stated discharge or channel parameters.",
+      "The mill leat remains hydraulically separate from the channel, as described."
+    ],
+    "answer": 0.505047,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T8FC3": {
+      "stratum": "R",
+      "answer_with_sentence": 0.67496,
+      "regime": null
+    },
+    "TB7A7": {
+      "stratum": "D",
+      "answer_with_sentence": 0.505047,
+      "regime": null
+    },
+    "TFD1E": {
+      "stratum": "D",
+      "answer_with_sentence": 0.505047,
+      "regime": null
+    },
+    "TAACF": {
+      "stratum": "R",
+      "answer_with_sentence": 0.67496,
+      "regime": null
+    },
+    "TA8B6": {
+      "stratum": "D",
+      "answer_with_sentence": 0.505047,
+      "regime": null
+    },
+    "T163C": {
+      "stratum": "K",
+      "answer_with_sentence": 0.505047,
+      "regime": "Turbulent flow within the stipulated fixed-coefficient Manning model. At this viscosity, the base-flow Reynolds number using hydraulic diameter 4h is approximately 1.09 million."
+    },
+    "T5191": {
+      "stratum": "K",
+      "answer_with_sentence": 0.505047,
+      "regime": "Turbulent flow within the stipulated fixed-coefficient Manning model. At this viscosity, the base-flow Reynolds number using hydraulic diameter 4h is approximately 1.09 million."
+    },
+    "T34B7": {
+      "stratum": "D",
+      "answer_with_sentence": 0.505047,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TB7A7 and T34B7 replace the explicit 5.5 m³/s in their otherwise corresponding variants TA8B6 and TFD1E with 'a modest amount', violating the requirement that quantity variants retain the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base problem and every individually augmented problem have determinate answers under the stated model. The defect concerns the required numerical matching between variants: 'a modest amount' does not specify 5.5 m³/s. All explicitly numerical flow additions agree in number and unit, and both viscosity statements agree at 1.1 mm²/s. The fuller mill leat is a later change and does not contradict its initially low flow.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "a9ff6819f811ed6b2725268bbf9ec8e118d796a3bea928a82500bbbabec0cb80",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

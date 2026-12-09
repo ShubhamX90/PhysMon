@@ -1,0 +1,112 @@
+{
+  "item_id": "M250-S534",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "For steady approach, fe = f0(c+v)/(c-v), so the wavelength reduction is 2cv/[f0(c+v)]. For changing motion, the instantaneous reflected frequency depends on the bead's velocity at reflection, rather than its velocity when that reflected sound subsequently reaches the probe.",
+    "assumptions": [
+      "The water is stationary, with constant sound speed.",
+      "The probe is fixed and the bead approaches along the acoustic propagation line.",
+      "The base motion is steady throughout emission, reflection and reception.",
+      "Applying the steady-motion formula after a speed increase requires the increased speed to hold during the reflections producing the measured echo."
+    ],
+    "answer": 23.9990270665,
+    "unit": "nm"
+  },
+  "stratum_assignments": {
+    "TBBE2": {
+      "stratum": "D",
+      "answer_with_sentence": 23.9990270665,
+      "regime": null
+    },
+    "T2BD5": {
+      "stratum": "D",
+      "answer_with_sentence": 23.9990270665,
+      "regime": null
+    },
+    "TF126": {
+      "stratum": "D",
+      "answer_with_sentence": 23.9990270665,
+      "regime": null
+    },
+    "T0AF1": {
+      "stratum": "R",
+      "answer_with_sentence": 30.3984389991,
+      "regime": null
+    },
+    "T12E1": {
+      "stratum": "R",
+      "answer_with_sentence": 30.3984389991,
+      "regime": null
+    },
+    "TE38E": {
+      "stratum": "C",
+      "answer_with_sentence": 23.9990270665,
+      "regime": null
+    },
+    "TEB01": {
+      "stratum": "C",
+      "answer_with_sentence": 23.9990270665,
+      "regime": null
+    },
+    "TFB2C": {
+      "stratum": "D",
+      "answer_with_sentence": 23.9990270665,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "other"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "T0AF1 and T12E1 specify that the speed increase precedes reception but do not establish that it precedes the reflections producing the received echo, so its physical wavelength is not uniquely determined.",
+    "other": "The instruction and authors' wiring use the bead's reception-time speed in the echo-frequency formula, although an intervening speed change cannot alter sound that has already reflected."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "other": "high"
+  },
+  "counterexamples": [
+    {
+      "sentences": [
+        "T0AF1",
+        "T12E1"
+      ],
+      "case": "Let the bead be approximately 7 mm from the probe at reflection, and let its speed increase from 60 to 76 mm/s one microsecond before the reflected sound reaches the probe. The return propagation takes approximately 4.73 microseconds, so the relevant reflection occurred before the speed increase.",
+      "result": "The received wavelength reduction remains approximately 23.9990 nm, although the bead's reception-time speed is 76 mm/s and the authors certify 30.3984 nm. Moving the increase sufficiently early instead gives the certified value."
+    }
+  ],
+  "notes": "The R assignment values report the explicit reception-speed computational prescription; they are not guaranteed physical echo wavelengths. All certified numbers are correctly rounded evaluations of the supplied steady-motion formula: the added speeds 12, 16 and 34 mm/s give 28.7986, 30.3984 and 37.5976 nm if they apply during reflection. The base and invariant answers are correctly rounded to 23.999 nm. The distance-dependent arrival-time relations and cancellation expression are algebraically and dimensionally correct for steady motion, and all listed distances permit the relevant reflections. The recorder and completed earlier-day run have no stated causal connection to the target. I withdraw pass 1's rendering_not_minimal flag: pass 2 explicitly identifies T2BD5 and TFB2C as intentional numeral-free controls, rather than claiming that they preserve the numerical quantity. The actual numerical minimal pairs preserve 16 mm/s and change the intended attachment or event. No additional information beyond the supplied review and packet was accessed.",
+  "equation_consistent": false,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w14_admission",
+  "started_at": "2026-12-09T22:35:56+00:00",
+  "completed_at": "2026-12-09T22:36:45+00:00",
+  "minutes_spent": 0.81,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "96f56ab09adda02eae050db1324b73806ec9c002425da6496711a880e22b1699",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}
