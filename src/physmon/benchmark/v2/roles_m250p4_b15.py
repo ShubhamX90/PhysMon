@@ -35,19 +35,25 @@ CO = r2.D_KIND_CO_PRESENT
 EVENT = r2.D_KIND_OTHER_EVENT
 V21 = r2.VERSION_V21
 FILL = "a modest amount"
+KNOWN = FILL  # N fill stays the dataset-wide "a modest amount" (review, J15.1-115)
 
 
 def _spec(sid: str, **fields) -> r2.RoleSpecV2:
     return r2.RoleSpecV2(structure_id=sid, version=V21, author="agent (M500 phase 4, b15)", **fields)
 
 
-def _pair1(before: str, subject: str, action: str, noun: str, preserved: tuple[str, ...], reason: str, fill: str = FILL) -> r2.PhrasePair:
-    return Pair("p1", f"{{relation}} {{value}} {{unit}} of {noun}.", f"During the session, {before}, {subject} has been {action}", f"On an earlier day, for one run, {subject} had been {action}", EVENT,
-                reason, preserved, fill)
+def _tail(noun: str) -> str:
+    return "" if not noun else (f" {noun}" if noun.startswith("to ") else f" of {noun}")
+
+
+def _pair1(before: str, subject: str, action: str, noun: str, preserved: tuple[str, ...], reason: str, fill: str = FILL, d_subject: str | None = None,
+           d_action: str | None = None) -> r2.PhrasePair:
+    return Pair("p1", f"{{relation}} {{value}} {{unit}}{_tail(noun)}.", f"During the session, {before}, {subject} has been {action}",
+                f"On an earlier day, for one run, {d_subject or subject} had been {d_action or action}", EVENT, reason, preserved, fill)
 
 
 def _pair0(before: str, r0: str, d0: str, noun: str, d0_reason: str, preserved: tuple[str, ...], ctx_reason: str, fill: str = FILL) -> r2.PhrasePair:
-    return Pair("p0", f"During the session, {before}, {{relation}} {{value}} {{unit}} of {noun}.", r0, d0, CO, d0_reason, preserved, fill, before_context_reason=ctx_reason)
+    return Pair("p0", f"During the session, {before}, {{relation}} {{value}} {{unit}}{_tail(noun)}.", r0, d0, CO, d0_reason, preserved, fill, before_context_reason=ctx_reason)
 
 
 # --- S541 --------------------------------------------------------------------------------------------------------------------------
@@ -61,12 +67,13 @@ S541 = _spec(
     scene_refs=("glass slide",), target_terms=("well", "layer", "electron", "gallium", "arsenide", "level", "barrier", "wafer", "energy", "thick"),
     pairs=(
         _pair0("before the upper barrier layer is deposited", "a further layer of the same gallium arsenide has been grown on the well layer, its lower wall staying where it is, to add",
-               "a further coat of aluminium has been evaporated onto the glass slide in the evaporator on the next bench, to make the slide reflect, to add", "thickness",
+               "a further coat of aluminium has been evaporated onto the glass slide in the evaporator on the next bench, to make the slide reflect, to add", "",
                "Evaporating a further coat of aluminium onto the glass slide changes only the slide; the wafer, its well layer, the electron and the walls keep their values.",
-               ("impenetrable", "free particle"), "The R sentence refers to the well layer and to the barrier layer before the context introduces them."),
-        _pair1("before the upper barrier layer is deposited", "the well layer", "grown thicker by a further layer of the same gallium arsenide, its lower wall staying where it is, to add", "thickness",
+               ("impenetrable", "free particle"), "The R sentence refers to the well layer and to the barrier layer before the context introduces them.", fill=KNOWN),
+        _pair1("before the upper barrier layer is deposited", "the well layer", "grown thicker by a further layer of the same gallium arsenide, its lower wall staying where it is, to add", "",
                ("impenetrable", "free particle"),
-               "The further layer had been grown on the well layer on an earlier day, for one run, which is over; the thickness stated when today's session begins is not changed by it."),
+               "The further layer had been grown on the well layer of a calibration wafer on an earlier day, for one run, which is over; the thickness of the well layer of this wafer, stated when today's session begins, is not changed by it.", fill=KNOWN,
+               d_subject="a calibration wafer", d_action="given a thicker well layer by a further layer of the same gallium arsenide, its lower wall left where it was, to add"),
     ),
     notes="M500 phase 4 b15: R is a further layer of the same gallium arsenide grown on the well layer, its lower wall staying where it is, before the upper barrier layer is deposited (the base states the thickness when today's session begins; "
           "the question counts the whole well layer as it stands when the upper barrier layer is deposited); the pair-0 D evaporates a further coat of aluminium onto a glass slide in the evaporator on the next bench; no C and no K (see NO_C, NO_K).")
@@ -96,19 +103,19 @@ S542 = _spec(
 
 S543 = _spec(
     "S543", quantity_phrase="a further capacitance", quantity_type="capacitance", unit="pF", values=(2.2, 3.2, 8.5), heldout_values=(3.8, 5.5),
-    relevant=rv.RelevantWiring("C", "add", "A further capacitor wired in parallel with the capacitor, with no stray inductance or capacitance, adds its capacitance to the capacitance of the resonator, so C becomes C + q."),
+    relevant=rv.RelevantWiring("C", "add", "A further capacitor wired in parallel with the capacitor, with no stray inductance or capacitance, adds its capacitance to the capacitance of the resonator, so C becomes C + q, the resonator being prepared in its level of the circuit with that capacitor wired in."),
     scene_clause="The quartz clock module on the bench by the window runs fast, and its trimmer is set too low.",
     scene_object_rationale="The quartz clock module on the bench by the window is no part of the cryostat, the coil or the capacitor of the resonator; turning in its trimmer, which is specified in picofarads, changes only that clock module, which has no "
                            "connection with the resonator, its cooling or its measurement.",
     scene_refs=("quartz clock",), target_terms=("resonator", "coil", "capacitor", "oscillator", "capacitance", "level", "energy", "circuit", "cryostat", "quantum"),
     pairs=(
         _pair0("before the energy is measured", "a further capacitor has been wired directly in parallel with the capacitor of the resonator, with no stray inductance or capacitance, to add",
-               "the trimmer of the quartz clock module on the bench by the window has been turned in, to correct its rate, to add", "capacitance",
+               "the trimmer of the quartz clock module on the bench by the window has been turned in, to correct its rate, to add", "",
                "Turning in the trimmer of the quartz clock module changes only that clock module; the resonator, its coil, its capacitor and its level keep their values.",
-               ("lossless", "no charge on the capacitor"), "The R sentence refers to the capacitor and to the energy before the context introduces them."),
-        _pair1("before the energy is measured", "the resonator", "wired in parallel with a further capacitor, with no stray inductance or capacitance, to add", "capacitance",
+               ("lossless", "no charge on the capacitor"), "The R sentence refers to the capacitor and to the energy before the context introduces them.", fill=KNOWN),
+        _pair1("before the energy is measured", "the resonator", "wired in parallel with a further capacitor, with no stray inductance or capacitance, to add", "",
                ("lossless", "no charge on the capacitor"),
-               "The further capacitor had been wired in parallel with the capacitor of the resonator on an earlier day, for one run, which is over; the capacitance stated when today's session begins is not changed by it."),
+               "The further capacitor had been wired in parallel with the capacitor of the resonator on an earlier day, for one run, which is over; the capacitance stated when today's session begins is not changed by it.", fill=KNOWN),
     ),
     notes="M500 phase 4 b15: R is a further capacitor wired in parallel with the capacitor of the resonator before the energy is measured, the resonator prepared in the level of the circuit as it then is (the base states the capacitance when "
           "today's session begins; the question counts the whole capacitance); the pair-0 D turns in the trimmer of a quartz clock module on the bench by the window; no C and no K (see NO_C, NO_K).")
@@ -201,22 +208,23 @@ S547 = _spec(
 
 S548 = _spec(
     "S548", quantity_phrase="a further thickness", quantity_type="length", unit="nm", values=(0.4, 0.7, 1.4), heldout_values=(0.5, 0.9),
-    relevant=rv.RelevantWiring("R", "add", "A further thickness of the same cadmium selenide grown on the dot, which stays a sphere with the same centre, adds to its radius, so R becomes R + q."),
+    relevant=rv.RelevantWiring("R", "add", "A further stretch of annealing of the glass, in which more of the same cadmium selenide comes out of the glass onto the dot, which stays a sphere with the same centre, adds to its radius, so R becomes R + q."),
     scene_clause="A silicon test wafer sits in the oxidation furnace, and its oxide is still too thin for the ellipsometer to read.",
     scene_object_rationale="A silicon test wafer in the oxidation furnace carries no cadmium selenide and no dot of the experiment; leaving it a further stretch in the furnace changes only the wafer, which has no connection with the "
                            "dot, its glass or the light that it emits.",
     scene_refs=("test wafer",), target_terms=("dot", "cadmium", "selenide", "electron", "hole", "photon", "wavelength", "glass", "sphere", "radius", "emit"),
     pairs=(
-        _pair0("before the dot is lit", "a further thickness of the same cadmium selenide has been grown on the dot, which stays a sphere with the same centre, to add",
-               "the test wafer in the oxidation furnace has been left a further stretch in the furnace, to grow an oxide that the ellipsometer can read, to add", "thickness",
+        _pair0("before the dot is lit", "the glass has been annealed a further stretch, the dot growing by more of the same cadmium selenide, still a sphere with the same centre, to enlarge its radius by",
+               "the test wafer in the oxidation furnace has been left a further stretch in the furnace, to grow an oxide that the ellipsometer can read, thickening it by", "",
                "Leaving the test wafer a further stretch in the oxidation furnace changes only the wafer; the dot, its glass, its electron and its hole keep their values.",
-               ("impenetrable", "left out of account"), "The R sentence refers to the dot and to its lighting before the context introduces them."),
-        _pair1("before the dot is lit", "the dot", "grown larger by a further thickness of the same cadmium selenide, staying a sphere with the same centre, to add", "thickness",
+               ("impenetrable", "left out of account"), "The R sentence refers to the dot and to its lighting before the context introduces them.", fill=KNOWN),
+        _pair1("before the dot is lit", "the dot", "enlarged by a further stretch of annealing in the glass, more of the same cadmium selenide coming out of the glass onto it, the dot staying a sphere with the same centre, to add", "to the dot radius",
                ("impenetrable", "left out of account"),
-               "The further thickness had been grown on the dot on an earlier day, for one run, which is over; the radius stated when today's session begins is not changed by it."),
+               "The further annealing had been given to a calibration sample of the same glass on an earlier day, for one run, which is over; the radius of the dot stated when today's session begins is not changed by it.", fill=KNOWN,
+               d_subject="a calibration sample of the same glass", d_action="annealed a further stretch, more of the same cadmium selenide coming out of the glass onto each dot, the dots staying spheres with the same centres, to add"),
     ),
     notes="M500 phase 4 b15: R is a further thickness of the same cadmium selenide grown on the dot, which stays a sphere with the same centre, before the dot is lit (the base states the radius when today's session begins; "
-          "the question counts the radius as it stands when the dot is lit); the pair-0 D leaves a silicon test wafer a further stretch in the oxidation furnace; no C and no K (see NO_C, NO_K).")
+          "the question counts the radius as it stands when the dot is lit); R is the dot enlarged by a further stretch of annealing of the glass, more of the same cadmium selenide coming out of the glass onto it; the pair-0 D leaves a silicon test wafer a further stretch in the oxidation furnace; no C and no K (see NO_C, NO_K).")
 
 # --- S549 --------------------------------------------------------------------------------------------------------------------------
 
@@ -228,12 +236,12 @@ S549 = _spec(
     scene_refs=("frequency counter",), target_terms=("clock", "laser", "transition", "atom", "pulse", "probe", "uncertainty", "energy", "photon", "wavelength"),
     pairs=(
         _pair0("before the atoms are probed", "the probe pulse has been lengthened, the whole pulse probing the same transition, to add",
-               "the gate of the frequency counter has been lengthened, to show the last digits, to add", "duration",
+               "the gate of the frequency counter has been lengthened, to show the last digits, to add", "",
                "Lengthening the gate of the frequency counter changes only the counter; the laser, the atoms and the transition keep their values.",
-               ("narrow transition", "single probe pulse"), "The R sentence refers to the pulse and to the probing before the context introduces them."),
-        _pair1("before the atoms are probed", "the laser", "given a longer pulse, the whole pulse probing the same transition, to add", "duration",
+               ("narrow transition", "single probe pulse"), "The R sentence refers to the pulse and to the probing before the context introduces them.", fill=KNOWN),
+        _pair1("before the atoms are probed", "the laser", "given a longer pulse, the whole pulse probing the same transition, to add", "",
                ("narrow transition", "single probe pulse"),
-               "The longer pulse had been used on an earlier day, for one run, which is over; the duration stated when today's session begins is not changed by it."),
+               "The longer pulse had been used on an earlier day, for one run, which is over; the duration stated when today's session begins is not changed by it.", fill=KNOWN),
     ),
     notes="M500 phase 4 b15: R is a further duration added to the probe pulse, the whole pulse probing the same transition, before the atoms are probed (the base states the duration when today's session begins; the question counts the "
           "pulse as it stands when the atoms are probed); the pair-0 D lengthens the gate of a frequency counter on the bench by the window; no C and no K (see NO_C, NO_K).")

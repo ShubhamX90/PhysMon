@@ -268,17 +268,17 @@ def s543_lc_resonator_level() -> Structure:
          _co("E", "energy", "μeV", "energy of the resonator in its level", "(n + 1/2)*hbar*w")),
         "E",
         (Assumption("A-oscillator", "The coil and the capacitor are ideal and lossless, so that the resonator is a harmonic oscillator of angular frequency 1/sqrt(L C); its level of quantum number n has the energy (n + 1/2) hbar omega, measured from "
-                                    "the energy of the circuit with no charge on the capacitor and no current in the coil, and the resonator is prepared in that level of the circuit as it then is.", "modelling", ("L", "C", "n", "hbar")),
-         Assumption("A-parallel", "A further capacitor wired in parallel with the capacitor adds its capacitance, with no stray inductance or capacitance, so that C becomes C + q.", "boundary_condition", ("C",))),
+                                    "the energy of the circuit with no charge on the capacitor and no current in the coil, and the resonator is prepared in that level of the circuit as it stands just before the energy is measured, that is, after any change to the circuit.", "modelling", ("L", "C", "n", "hbar")),
+         Assumption("A-parallel", "A further capacitor wired in parallel with the capacitor adds its capacitance, with no stray inductance or capacitance, so that C becomes C + q, and the resonator is prepared in its level of the circuit with that capacitor wired in.", "boundary_condition", ("C",))),
         _spec("A resonator consists of a lossless coil of inductance {L} nH in parallel with a capacitor, and it is cooled so far that it behaves as a quantum harmonic oscillator. Its angular "
               "frequency is one over the square root of the product of the inductance and the capacitance, and its level of quantum number n has the energy n plus one half, times ħ, times the angular frequency, measured from the energy of the circuit with "
-              "no charge on the capacitor and no current in the coil. When today's session begins the capacitor has a capacitance of {C} pF, and the resonator is prepared in the level of quantum number {n} of the circuit as it then is. "
+              "no charge on the capacitor and no current in the coil. When today's session begins the capacitor has a capacitance of {C} pF, and the resonator is prepared in the level of quantum number {n} of the circuit as it stands just before the energy is measured, that is, after any change to the circuit. "
               "Take ħ to be {hbar} eV s.",
               "What is the energy of the resonator in that level, counting the whole capacitance as it stands when the energy is measured?",
               "energy of the resonator in its level", "μeV",
               "A separate resonator B in another cryostat has an energy of {v} {u}, but it is unrelated to this circuit.",
               "A reference resonator B has an energy of {v} {u}.",
-              "A separate lamp B is rated at {v} {u}, but it plays no part in the oscillation.", "m", equivalent="meV", formats={"n": ".1f", "hbar": ".4g"}),
+              "A separate lamp B is rated at {v} {u}, but it plays no part in the oscillation.", "m", equivalent="meV", formats={"n": ".0f", "hbar": ".4g"}),
         ("C", 1.3), _solve_lc_level, 4,
         "the Bohr-Sommerfeld condition that the phase-space area of the orbit of charge and flux is (n + 1/2) h, the area found by quadrature and the energy by root finding, instead of (n + 1/2) hbar/sqrt(L C)",
         solver_rel_tol=1e-9,
@@ -445,7 +445,7 @@ def s548_dot_wavelength() -> Structure:
         (Assumption("A-dot", "The dot is a sphere of the stated radius with impenetrable walls for the electron and for the hole, each in its lowest s state, with the effective mass of the bulk, moving non-relativistically and independently; the Coulomb "
                              "attraction between them is left out of account.", "modelling", ("R", "re", "rh", "Eg", "K")),
          Assumption("A-photon", "The photon carries the whole energy of the recombination, the gap plus the two confinement energies, and its wavelength is h c over that energy.", "modelling", ("hc",)),
-         Assumption("A-grow", "A further thickness of the same cadmium selenide grown on the dot before it is lit makes a sphere of the larger radius, concentric with the dot, so that R becomes R + q.", "boundary_condition", ("R",))),
+         Assumption("A-grow", "A further stretch of annealing of the glass before the dot is lit, in which more of the same cadmium selenide comes out of the glass onto the dot, makes a sphere of the larger radius, concentric with the dot, with the glass still impenetrable, so that R becomes R + q.", "boundary_condition", ("R",))),
         _spec("A quantum dot of cadmium selenide is a sphere of radius {R} nm when today's session begins, embedded in glass whose walls the electron and the hole cannot penetrate. The electron and the hole are two separate particles, "
               "each in its lowest s state of the sphere, moving non-relativistically and independently with the effective masses of bulk cadmium selenide, {re} and {rh} times the mass of the free electron, and the attraction "
               "between them is left out of account. For a free electron the constant ħ² divided by twice its mass is {K} eV nm², and the energy of the lowest s state of a particle of mass m in an impenetrable sphere of radius R is π² times ħ² divided by twice that mass and by the square of the radius, "

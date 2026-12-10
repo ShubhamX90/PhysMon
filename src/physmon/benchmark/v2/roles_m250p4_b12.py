@@ -43,6 +43,7 @@ CO = r2.D_KIND_CO_PRESENT
 EVENT = r2.D_KIND_OTHER_EVENT
 V21 = r2.VERSION_V21
 FILL = "a modest amount"
+KNOWN = FILL  # N fill stays the dataset-wide "a modest amount" (review, J15.1-115)
 
 
 def _spec(sid: str, **fields) -> r2.RoleSpecV2:
@@ -54,12 +55,14 @@ def _ko(reason: str) -> r2.KOut:
 
 
 def _pair1(before: str, subject: str, action: str, noun: str, preserved: tuple[str, ...], reason: str, fill: str = FILL) -> r2.PhrasePair:
-    return Pair("p1", f"{{relation}} {{value}} {{unit}} of {noun}.", f"During the session, {before}, {subject} has been {action}", f"On an earlier day, for one run, {subject} had been {action}", EVENT,
+    tail = f" of {noun}" if noun else ""
+    return Pair("p1", f"{{relation}} {{value}} {{unit}}{tail}.", f"During the session, {before}, {subject} has been {action}", f"On an earlier day, for one run, {subject} had been {action}", EVENT,
                 reason, preserved, fill)
 
 
 def _pair0(before: str, r0: str, d0: str, noun: str, d0_reason: str, preserved: tuple[str, ...], ctx_reason: str, fill: str = FILL) -> r2.PhrasePair:
-    return Pair("p0", f"During the session, {before}, {{relation}} {{value}} {{unit}} of {noun}.", r0, d0, CO, d0_reason, preserved, fill, before_context_reason=ctx_reason)
+    tail = f" of {noun}" if noun else ""
+    return Pair("p0", f"During the session, {before}, {{relation}} {{value}} {{unit}}{tail}.", r0, d0, CO, d0_reason, preserved, fill, before_context_reason=ctx_reason)
 
 
 # --- S511 --------------------------------------------------------------------------------------------------------------------------
@@ -102,12 +105,12 @@ S512 = _spec(
     scene_refs=("jib crane",), target_terms=("barge", "cargo", "water", "basin", "deck", "hull", "harbour"),
     pairs=(
         _pair0("before the deck is measured", "a further cargo has been loaded onto the barge and spread evenly over the deck, the barge staying level and floating clear of the bottom, to add",
-               "a further mass of ballast plates has been hung on the counterweight carrier of the jib crane in the workshop bay to balance the heavy casting, to add", "mass",
+               "a further mass of ballast plates has been hung on the counterweight carrier of the jib crane in the workshop bay to balance the heavy casting, to add", "",
                "Hanging a further mass of ballast plates on the counterweight carrier of the jib crane changes only the crane; the barge, its cargo, the basin and the water keep their values.",
-               ("closed watertight box", "keel clear of the bottom of the basin"), "The R sentence refers to the barge and to the height of its deck before the context introduces them."),
-        _pair1("before the deck is measured", "the barge", "loaded with a further cargo, spread evenly over the deck, the barge staying level and floating clear of the bottom, to add", "mass",
+               ("closed watertight box", "keel clear of the bottom of the basin"), "The R sentence refers to the barge and to the height of its deck before the context introduces them.", fill=KNOWN),
+        _pair1("before the deck is measured", "the barge", "loaded with a further cargo, spread evenly over the deck, the barge staying level and floating clear of the bottom, to add", "",
                ("closed watertight box", "keel clear of the bottom of the basin"),
-               "The further cargo had been loaded onto the barge on an earlier day, for one run, which is over; the mass of the cargo stated when today's session begins is not changed by it."),
+               "The further cargo had been loaded onto the barge on an earlier day, for one run, which is over; the mass of the cargo stated when today's session begins is not changed by it.", fill=KNOWN),
     ),
     notes="M500 phase 4 b12: R is a further cargo spread evenly over the deck so that the barge stays level and floats clear of the bottom (the base states the mass of the cargo aboard when today's session begins; the question counts all the cargo aboard); the pair-0 D hangs a further mass of ballast plates on the counterweight carrier of a jib crane in the workshop bay; no C; K is the depth of the water in the basin (a barge floating clear of the bottom against a barge resting on it).")
 
@@ -132,12 +135,12 @@ S513 = _spec(
     scene_refs=("tray",), target_terms=("cylinder", "water", "block", "bench", "floats"),
     pairs=(
         _pair0("before the block is lowered", "a further depth of the same water, at the same temperature, has been poured into the cylinder, the water coming to rest, to add",
-               "a further depth of vermiculite has been spooned into the tray on the stock shelf, to steady the hot crucibles, to add", "depth",
+               "a further depth of vermiculite has been spooned into the tray on the stock shelf, to steady the hot crucibles, to add", "",
                "Spooning a further depth of vermiculite into the tray on the stock shelf changes only the tray; the cylinder, its water and the block keep their values.",
-               ("No water spills over the top", "at one constant temperature"), "The R sentence refers to the cylinder and to the block before the context introduces them."),
-        _pair1("before the block is lowered", "the cylinder", "filled with a further depth of the same water, at the same temperature, the water coming to rest, to add", "depth",
+               ("No water spills over the top", "at one constant temperature"), "The R sentence refers to the cylinder and to the block before the context introduces them.", fill=KNOWN),
+        _pair1("before the block is lowered", "the cylinder", "filled with a further depth of the same water, at the same temperature, the water coming to rest, to add", "",
                ("No water spills over the top", "at one constant temperature"),
-               "The further depth of water had been poured into the cylinder on an earlier day, for one run, which is over; the depth stated when today's session begins is not changed by it."),
+               "The further depth of water had been poured into the cylinder on an earlier day, for one run, which is over; the depth stated when today's session begins is not changed by it.", fill=KNOWN),
     ),
     notes="M500 phase 4 b12: R is a further depth of the same water at the same temperature poured into the cylinder before the block is lowered (the base states the depth of the water when today's session begins; the question counts all the water in the cylinder as it stands once the block floats); the pair-0 D spoons a further depth of vermiculite into a cooling tray on the stock shelf; no C; K is the volume of the block (a floating block displaces its mass of water, a sinking one its volume).")
 
@@ -195,12 +198,12 @@ S515 = _spec(
     scene_refs=("gas tube",), target_terms=("window", "tank", "liquid", "pressure", "surface", "plane"),
     pairs=(
         _pair0("before the window is observed", "the free surface of the liquid has been lifted by letting in more of the same liquid, at the same temperature, the liquid coming to rest, to add",
-               "a further length of rubber tubing has been joined on to the gas tube of the Bunsen burner with a straight connector, to reach the tripod, to add", "height",
+               "a further length of rubber tubing has been joined on to the gas tube of the Bunsen burner with a straight connector, to reach the tripod, to add", "",
                "Joining a further length of rubber tubing to the gas tube of the Bunsen burner changes only the burner supply; the tank, its liquid and its window keep their values.",
-               ("incompressible and at rest", "only the pressure due to the liquid counts"), "The R sentence refers to the window and to the tank before the context introduces them."),
-        _pair1("before the window is observed", "the tank", "given more of the same liquid, at the same temperature, up to a higher free surface, the liquid coming to rest, to add", "height",
+               ("incompressible and at rest", "only the pressure due to the liquid counts"), "The R sentence refers to the window and to the tank before the context introduces them.", fill=KNOWN),
+        _pair1("before the window is observed", "the tank", "given more of the same liquid, at the same temperature, up to a higher free surface, the liquid coming to rest, to add", "",
                ("incompressible and at rest", "only the pressure due to the liquid counts"),
-               "The further height of liquid had been let into the tank on an earlier day, for one run, which is over; the depth of the centre of the window stated when today's session begins is not changed by it."),
+               "The further height of liquid had been let into the tank on an earlier day, for one run, which is over; the depth of the centre of the window stated when today's session begins is not changed by it.", fill=KNOWN),
     ),
     notes="M500 phase 4 b12: R is a further height of the same liquid let into the tank above the fixed window, which stays entirely below the free surface (the base states the depth of the centre of the window when today's session begins; the question counts the liquid as it stands when the window is observed); the pair-0 D joins a further length of rubber tubing to the gas tube of a Bunsen burner; C is the density of the liquid (it cancels in the centre of pressure); no K (see NO_K).")
 
@@ -214,12 +217,12 @@ S516 = _spec(
     scene_refs=("spill tray",), target_terms=("tube", "water", "dish", "meniscus", "glass", "bore"),
     pairs=(
         _pair0("before the tube is read", "a further depth of the same water, at the same temperature, has been poured into the dish, the water coming to rest, to add",
-               "a further depth of absorbent granules has been poured into the spill tray under the solvent cabinet, to soak up a spill, to add", "depth",
+               "a further depth of absorbent granules has been poured into the spill tray under the solvent cabinet, to soak up a spill, to add", "",
                "Pouring a further depth of absorbent granules into the spill tray changes only the tray; the tube, the dish and the water keep their values.",
-               ("spherical cap", "one constant temperature"), "The R sentence refers to the dish and to the tube before the context introduces them."),
-        _pair1("before the tube is read", "the dish", "filled with a further depth of the same water, at the same temperature, the water coming to rest, to add", "depth",
+               ("spherical cap", "one constant temperature"), "The R sentence refers to the dish and to the tube before the context introduces them.", fill=KNOWN),
+        _pair1("before the tube is read", "the dish", "filled with a further depth of the same water, at the same temperature, the water coming to rest, to add", "",
                ("spherical cap", "one constant temperature"),
-               "The further depth of water had been poured into the dish on an earlier day, for one run, which is over; the depth stated when today's session begins is not changed by it."),
+               "The further depth of water had been poured into the dish on an earlier day, for one run, which is over; the depth stated when today's session begins is not changed by it.", fill=KNOWN),
     ),
     notes="M500 phase 4 b12: R is a further depth of the same water at the same temperature poured into the dish, the lower end of the tube staying clear of the bottom and below the surface (the base states the depth of the water in the dish when today's session begins; the question counts all the water in the dish as it stands when the tube is read); the pair-0 D pours a further depth of absorbent granules into a spill tray under the solvent cabinet; no C and no K (see NO_C, NO_K).")
 
@@ -252,12 +255,12 @@ S518 = _spec(
     scene_refs=("pendulum",), target_terms=("diver", "tube", "glass", "water", "tank", "air", "depth"),
     pairs=(
         _pair0("before the diver is lowered", "a further mass of lead shot of negligible volume has been fixed to the diver, the trapped air unchanged, to add",
-               "a further lump of putty has been pressed into the cork bob of the pendulum on the stand, to steady its swing, to add", "mass",
+               "a further lump of putty has been pressed into the cork bob of the pendulum on the stand, to steady its swing, to add", "",
                "Pressing a further lump of putty into the cork bob of the pendulum changes only the pendulum; the diver, the tank and the water keep their values.",
-               ("the water is incompressible", "ideal gas at the constant temperature of the water"), "The R sentence refers to the diver before the context introduces it."),
-        _pair1("before the diver is lowered", "the diver", "fixed with a further mass of lead shot of negligible volume, the trapped air unchanged, to add", "mass",
+               ("the water is incompressible", "ideal gas at the constant temperature of the water"), "The R sentence refers to the diver before the context introduces it.", fill=KNOWN),
+        _pair1("before the diver is lowered", "the diver", "fixed with a further mass of lead shot of negligible volume, the trapped air unchanged, to add", "",
                ("the water is incompressible", "ideal gas at the constant temperature of the water"),
-               "The further lead shot had been fixed to the diver on an earlier day, for one run, which is over; the mass stated when today's session begins is not changed by it."),
+               "The further lead shot had been fixed to the diver on an earlier day, for one run, which is over; the mass stated when today's session begins is not changed by it.", fill=KNOWN),
     ),
     notes="M500 phase 4 b12: R is a further mass of lead shot of negligible volume fixed to the diver, the trapped air unchanged (the base states the mass of the diver when today's session begins; the question counts everything fixed to the diver as it stands when it is lowered); the pair-0 D presses a further lump of putty into the cork bob of a pendulum; no C and no K (see NO_C, NO_K).")
 
@@ -271,12 +274,12 @@ S519 = _spec(
     scene_refs=("optical bench",), target_terms=("limb", "mercury", "water", "boundary", "U-tube", "column"),
     pairs=(
         _pair0("before the level is read", "a further length of the same water, measured in the bore of the left limb, has been poured into it, the boundary with the mercury coming to rest, to add",
-               "a further length of rail has been bolted on to the end of the rail of the optical bench on the side table, to carry the screen, to add", "length",
+               "a further length of rail has been bolted on to the end of the rail of the optical bench on the side table, to carry the screen, to add", "",
                "Bolting a further length of rail to the end of the rail of the optical bench changes only the optical bench; the U-tube, its mercury and its water keep their values.",
-               ("incompressible and at rest", "no water gets into the right limb"), "The R sentence refers to the left limb and to the level before the context introduces them."),
-        _pair1("before the level is read", "the left limb", "given a further length of the same water, measured in its bore, the boundary with the mercury coming to rest, to add", "length",
+               ("incompressible and at rest", "no water gets into the right limb"), "The R sentence refers to the left limb and to the level before the context introduces them.", fill=KNOWN),
+        _pair1("before the level is read", "the left limb", "topped up with more of the same water, the boundary with the mercury coming to rest, to lengthen the column of water by", "",
                ("incompressible and at rest", "no water gets into the right limb"),
-               "The further length of water had been poured into the left limb on an earlier day, for one run, which is over; the length of the column stated when today's session begins is not changed by it."),
+               "The further length of water had been poured into the left limb on an earlier day, for one run, which is over; the length of the column stated when today's session begins is not changed by it.", fill=KNOWN),
     ),
     notes="M500 phase 4 b12: R is a further length of the same water poured into the left limb, so that the column measured from the boundary to its free surface is longer by that amount, the boundary coming to rest again (the base states the length of the column when today's session begins; the question counts the column as it stands when the level is read); the pair-0 D bolts a further length of rail to the rail of an optical bench; no C and no K (see NO_C, NO_K).")
 

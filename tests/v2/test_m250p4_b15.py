@@ -456,7 +456,7 @@ def test_the_panel_wording_rules(sid):
         "S545": "a shelf of the reagent rack at the end of the bench has been raised, to take the tall bottles, to add",
         "S546": "the trigger offset of the pulse generator on the electronics bench has been lengthened, to show the whole pulse train, to add",
         "S547": "the high-voltage dial of the Geiger counter on the bench has been turned up, to reach the plateau, to add",
-        "S548": "the test wafer in the oxidation furnace has been left a further stretch in the furnace, to grow an oxide that the ellipsometer can read, to add",
+        "S548": "the test wafer in the oxidation furnace has been left a further stretch in the furnace, to grow an oxide that the ellipsometer can read, thickening it by",
         "S549": "the gate of the frequency counter has been lengthened, to show the last digits, to add",
         "S550": "the soldering iron on the electronics bench has been exchanged for a stronger one, to melt the solder, to add"}
     assert p0.d_attach == ordinary[sid]

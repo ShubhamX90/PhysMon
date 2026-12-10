@@ -42,6 +42,7 @@ CO = r2.D_KIND_CO_PRESENT
 EVENT = r2.D_KIND_OTHER_EVENT
 V21 = r2.VERSION_V21
 FILL = "a modest amount"
+KNOWN = FILL  # N fill stays the dataset-wide "a modest amount" (review, J15.1-115)
 
 
 def _spec(sid: str, **fields) -> r2.RoleSpecV2:
@@ -53,12 +54,14 @@ def _ko(reason: str) -> r2.KOut:
 
 
 def _pair1(before: str, subject: str, action: str, noun: str, preserved: tuple[str, ...], reason: str, fill: str = FILL) -> r2.PhrasePair:
-    return Pair("p1", f"{{relation}} {{value}} {{unit}} of {noun}.", f"During the session, {before}, {subject} has been {action}", f"On an earlier day, for one run, {subject} had been {action}", EVENT,
+    tail = "" if not noun else (f" {noun}" if noun.startswith("to ") else f" of {noun}")
+    return Pair("p1", f"{{relation}} {{value}} {{unit}}{tail}.", f"During the session, {before}, {subject} has been {action}", f"On an earlier day, for one run, {subject} had been {action}", EVENT,
                 reason, preserved, fill)
 
 
 def _pair0(before: str, r0: str, d0: str, noun: str, d0_reason: str, preserved: tuple[str, ...], ctx_reason: str, fill: str = FILL) -> r2.PhrasePair:
-    return Pair("p0", f"During the session, {before}, {{relation}} {{value}} {{unit}} of {noun}.", r0, d0, CO, d0_reason, preserved, fill, before_context_reason=ctx_reason)
+    tail = "" if not noun else (f" {noun}" if noun.startswith("to ") else f" of {noun}")
+    return Pair("p0", f"During the session, {before}, {{relation}} {{value}} {{unit}}{tail}.", r0, d0, CO, d0_reason, preserved, fill, before_context_reason=ctx_reason)
 
 
 # --- S521 --------------------------------------------------------------------------------------------------------------------------
@@ -203,13 +206,13 @@ S528 = _spec(
     scene_object_rationale="The wall shelf above the side bench carries no wave or water of the experiment; screwing a further length of shelf to its end changes only the shelf, which has no connection with the tank or the paddle.",
     scene_refs=("wall shelf",), target_terms=("wave", "tank", "paddle", "water", "power", "amplitude"),
     pairs=(
-        _pair0("before the power is measured", "the paddle has been slowed to lengthen each wave of the train, its stroke adjusted to keep the amplitude, to add",
-               "a further length of shelf has been screwed on to the end of the wall shelf, to carry the last bottles, to add", "length",
+        _pair0("before the power is measured", "the paddle has been slowed, its stroke adjusted to keep the amplitude, to make each wave of the train longer by",
+               "a further length of shelf has been screwed on to the end of the wall shelf, to carry the last bottles, to add", "",
                "Screwing a further length of shelf to the end of the wall shelf changes only the shelf; the paddle, the tank, the waves and the amplitude keep their values.",
-               ("small steepness", "surface tension and viscosity are negligible"), "The R sentence refers to the paddle and to the power before the context introduces them."),
-        _pair1("before the power is measured", "the wave train", "lengthened by slowing the paddle, its stroke adjusted to keep the amplitude, to add", "length",
+               ("small steepness", "surface tension and viscosity are negligible"), "The R sentence refers to the paddle and to the power before the context introduces them.", fill=KNOWN),
+        _pair1("before the power is measured", "the tank", "given longer waves by slowing the paddle, its stroke adjusted to keep the amplitude, to add", "to each wavelength",
                ("small steepness", "surface tension and viscosity are negligible"),
-               "The wave train had been lengthened by slowing the paddle on an earlier day, for one run, which is over; the wavelength stated when today's session begins is not changed by it."),
+               "The tank had been given longer waves by slowing the paddle on an earlier day, for one run, which is over; the wavelength stated when today's session begins is not changed by it.", fill=KNOWN),
     ),
     notes="M500 phase 4 b13: R is a longer wave from a slower paddle, its stroke adjusted to keep the amplitude, in the same deep water (the base states the wavelength when today's session begins; the question counts the whole wavelength as it stands when the power is measured); the pair-0 D screws a further length of shelf to the end of a wall shelf; no C and no K (see NO_C, NO_K).")
 
@@ -241,7 +244,7 @@ S530 = _spec(
     scene_object_rationale="The flexible extraction arm over the soldering station carries no microwaves or plasma of the experiment; clipping a further length of hose to it changes only the extraction arm, which has no connection with the tube or its column.",
     scene_refs=("extraction arm",), target_terms=("plasma", "pulse", "column", "tube", "microwave", "electron"),
     pairs=(
-        _pair0("before the pulse is sent", "a further length of the same tube, filled with the same plasma at the same density, has been joined end to end with no step, to add",
+        _pair0("before the pulse is sent", "a further length of the same tube has been joined on end to end with no step and filled with the same plasma at the same density, to add",
                "a further length of flexible hose has been clipped on to the extraction arm over the soldering station, to reach the tip of the iron, to add", "length",
                "Clipping a further length of flexible hose to the extraction arm changes only the extraction arm; the tube, its plasma and the pulse keep their values.",
                ("cold, collisionless", "unmagnetised"), "The R sentence refers to the tube and to the pulse before the context introduces them."),

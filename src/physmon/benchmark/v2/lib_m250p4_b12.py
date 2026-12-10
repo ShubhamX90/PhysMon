@@ -372,11 +372,11 @@ def s518_cartesian_diver_neutral_depth() -> Structure:
          _co("pst", "pressure", "kPa", "pressure on the trapped air at neutral buoyancy", "p0*kr"),
          _co("hs", "length", "m", "depth of the diver at neutral buoyancy", "(pst - p0)/(rho*g)")),
         "hs",
-        (A_G, Assumption("A-diver", "The diver is neutrally buoyant when the weight of the water displaced by its glass and trapped air equals its weight, the mass of the trapped air being negligible; the water is incompressible and the trapped air is an "
+        (A_G, Assumption("A-diver", "The diver is neutrally buoyant when the weight of the water displaced by its glass and trapped air equals its weight, the fittings being small and dense with a negligible volume and the mass of the trapped air being negligible; the water is incompressible and the trapped air is an "
                                     "ideal gas at the constant temperature of the water, with none escaping or dissolving, so its volume is V0 p0/(p0 + rho g h) at the depth h, the diver being small compared with its depth.", "modelling", ("rho", "p0", "V0", "Vg")),
          Assumption("A-mass", "A further mass of lead shot, of negligible volume, fixed to the diver adds its mass to the mass of the diver, which still floats at the surface with the same trapped air.", "boundary_condition", ("m",))),
         _spec("A Cartesian diver, a small inverted glass tube that is open at its lower end and holds some air, floats in a deep tank of water of density {rho} kg/m³. The glass of the tube has a volume of {Vg} cm³, and when today's "
-              "session begins the diver, with its fittings, has a mass of {m} g, the mass of the trapped air being negligible. At the surface of the water, where the air pressure is {p0} kPa, the trapped air has a volume of "
+              "session begins the diver, with its fittings, has a mass of {m} g; the fittings are small and dense, and their volume is negligible, as is the mass of the trapped air. At the surface of the water, where the air pressure is {p0} kPa, the trapped air has a volume of "
               "{V0} cm³ and the diver floats. The diver stays upright when it is lowered into the water, the water is incompressible, and the trapped air is an ideal gas at the constant temperature of the water, "
               "none of it escaping or dissolving. The diver is small compared with its depth, so the pressure on the trapped air is the air pressure plus the pressure of the water at the depth of the diver. Take g = {g} m/s².",
               "At what depth below the surface is the diver neutrally buoyant, so that it sinks if it is taken deeper, counting everything fixed to the diver as it stands when it is lowered?",
@@ -544,7 +544,7 @@ PLANS: dict[str, Plan] = {
         "S518",
         "The diver is neutrally buoyant when the water displaced by its glass and its air weighs as much as the diver, which fixes the volume of the air; Boyle's law gives the pressure on the air for that volume, and the excess over the surface pressure is "
         "rho g times the depth. Find the volume of the air, the ratio to its surface volume, the pressure, then the depth.",
-        {"Vn": ("Air volume for neutral buoyancy, Vn = m/rho - Vg", "Archimedes' principle: the displaced volume of water, glass plus air, is the mass over the density."),
+        {"Vn": ("Air volume for neutral buoyancy, Vn = m/rho - Vg", "Archimedes' principle: the displaced volume of water, glass plus air (the fittings have a negligible volume), is the mass over the density."),
          "kr": ("Compression ratio, kr = V0/Vn", "The air has to shrink from its volume at the surface to Vn."),
          "pst": ("Pressure on the air, pst = p0 kr", "Boyle's law for the trapped air at constant temperature: pressure times volume is constant."),
          "hs": ("Depth, hs = (pst - p0)/(rho g)", "The pressure on the air exceeds the air pressure by the hydrostatic pressure of the water above the diver.")},
