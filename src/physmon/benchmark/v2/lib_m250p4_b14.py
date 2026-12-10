@@ -30,7 +30,7 @@ def _register_units() -> None:
     length, time, mass = dm.UNITS["m"].dim, dm.UNITS["s"].dim, dm.UNITS["kg"].dim
     power = dm.UNITS["W"].dim
     extra = (("dB", dm.DIMLESS, 1.0),
-             ("dB/km", length ** -1, 1e-3),
+             ("dB/m", length ** -1, 1.0),
              ("mm/s", length / time, 1e-3),
              ("W/cm^2", power / length ** 2, 1e4),
              ("μPa", mass / (length * time ** 2), 1e-6),
@@ -245,12 +245,13 @@ def s534_belt_doppler() -> Structure:
         "dl",
         (Assumption("A-doppler", "The water is at rest, the probe is fixed, and the bead is a small point reflector that moves in a straight line at a constant speed well below the speed of sound; the sound reflected by a reflector "
                                  "approaching the probe at the speed v along the line joining them has the frequency f0 (c + v)/(c - v), and the wavelength of each sound in the water is c over its frequency.", "modelling", ("c", "f0", "v")),
-         Assumption("A-belt", "The belt carries the bead at a steady speed straight towards the probe along the line joining them, so that the distance of the bead from the probe falls by exactly v each second; the further speed of the belt adds to its speed and the bead moves with the belt.", "boundary_condition", ("v",))),
+         Assumption("A-belt", "The belt carries the bead at a steady speed straight towards the probe along the line joining them, the speed of the belt being the same throughout the time that the probe sounds, so that the distance of the bead from the probe falls by exactly v each second; the further speed of the belt adds to its speed and the bead moves with the belt.", "boundary_condition", ("v",))),
         _spec("A fixed ultrasonic probe in a large tank of still water sends a continuous sound of frequency {f0} MHz towards a small bead that is carried by a belt straight towards the probe, along the line joining the bead to the probe, and reflects the sound back to the "
-              "probe, which also receives it. The speed of sound in the water, c, is {c} m/s. When today's session begins the belt, and so the bead, moves at {v} mm/s, steadily, the bead approaching the probe along that line. "
+              "probe, which also receives it. The speed of sound in the water, c, is {c} m/s. When today's session begins the probe is not yet switched on and the belt, and so the bead, moves at {v} mm/s, steadily, the bead approaching the probe along that line; "
+              "the belt runs steadily, at whatever speed it has when the probe is switched on, for as long as the probe sounds. "
               "The bead is so small that it reflects like a point and its speed is far below the speed of sound. The echo has the frequency sent times the sum of c and the speed of the bead divided by the difference of c "
               "and the speed of the bead, and the wavelength of each sound in the water is c divided by its frequency.",
-              "By how much is the wavelength of the echo shorter than the wavelength sent, counting the belt speed as it stands when the echo is received?",
+              "By how much is the wavelength of the echo shorter than the wavelength sent, counting the belt speed as it stands while the probe is sounding?",
               "shortening of the wavelength of the echo compared with the wavelength sent", "nm",
               "A separate probe B in another tank shows a shortening of {v} {u}, but it is unrelated to this bead.",
               "A reference probe B shows a shortening of {v} {u}.",
@@ -324,7 +325,7 @@ def s537_sea_pressure_level() -> Structure:
         "point_source_spherical_spreading_with_absorption_in_sea_water_pressure_level_re_one_micropascal_tow_cable_paid_out",
         (_in("P", "power", "W", "acoustic power radiated by the projector", 600.0, (200.0, 1500.0)),
          _in("r", "length", "m", "range of the hydrophone from the projector, equal to the length of the cable paid out when today's session begins", 350.0, (200.0, 1300.0)),
-         _in("al", "attenuation_coefficient", "dB/km", "absorption of the sound by the sea water, in decibels of intensity for each kilometre of range", 12.0, (6.0, 25.0)),
+         _in("al", "attenuation_coefficient", "dB/m", "absorption of the sound by the sea water, in decibels of intensity for each metre of range", 0.012, (0.006, 0.025)),
          _in("rho", "density", "kg/m^3", "density of the sea water, a stated constant", 1025.0, (1020.0, 1030.0), provenance="assumed"),
          _in("c", "speed", "m/s", "speed of sound in the sea water, a stated constant", 1500.0, (1480.0, 1520.0), provenance="assumed"),
          _in("pr", "pressure", "μPa", "reference pressure of the decibel scale for sound in water, a stated constant", 1.0, (0.9, 1.1), provenance="assumed"),
@@ -335,14 +336,14 @@ def s537_sea_pressure_level() -> Structure:
         "L",
         (Assumption("A-spread", "The projector is a point source radiating equally in all directions in water that is deeper than the range, so that no surface or floor confines the sound and the intensity before absorption is "
                                 "the power over the area of the sphere 4 pi r^2; the hydrophone is at the same depth as the projector, on a straight cable, so that the range equals the length of cable paid out.", "modelling", ("P", "r")),
-         Assumption("A-absorb", "The sea absorbs the sound uniformly, so that the intensity is reduced by the stated number of decibels for each kilometre of range, a factor 10^(-(al/1000) r/10), with al in decibels for each kilometre of range, so that al/1000 is in decibels for each metre, and r in metres.", "modelling", ("al",)),
+         Assumption("A-absorb", "The sea absorbs the sound uniformly, so that the intensity is reduced by the stated number of decibels for each metre of range, a factor 10^(-al r/10), with al in decibels for each metre of range and r in metres.", "modelling", ("al",)),
          Assumption("A-pressure", "In the far field of the source the rms pressure follows from I = p^2/(rho c), the pressure level is 20 log10(p/pr), and the constants rho, c and pr are the stated ones.", "modelling", ("rho", "c", "pr")),
          Assumption("A-cable", "A further length of the same cable paid out straight along the same line, the hydrophone staying at the same depth, adds its length to the range.", "boundary_condition", ("r",))),
         _spec("A sound projector hangs at a fixed depth from a drifting buoy in the open sea, and a hydrophone hangs at the same depth on a cable run out straight away from it, the cable drum being locked between pay-outs, so "
               "that the hydrophone hangs still when the level is recorded. The projector is small compared with the range and "
               "radiates a steady acoustic power of {P} W equally in all directions. The water is deeper than any range at which the hydrophone hangs in this session, so that the surface and the floor of the sea do not confine the sound, "
               "which spreads out as a sphere, and the intensity before absorption is the acoustic power divided by the area of a sphere of radius equal to the range. The sea water absorbs the sound steadily, reducing its "
-              "intensity by {al} dB for each kilometre of range, that is by a thousandth of that number of decibels for each metre of range. When today's session begins {r} m of cable have been paid out, and the cable is straight, so that the range of the hydrophone equals the length of cable "
+              "intensity by {al} dB for each metre of range. When today's session begins {r} m of cable have been paid out, and the cable is straight, so that the range of the hydrophone equals the length of cable "
               "paid out. The root-mean-square pressure of the sound is found from the intensity as the square root of the intensity times the density of the water times the speed of sound in it, where the density "
               "is {rho} kg/m³ and the speed of sound is {c} m/s. The pressure level in decibels is twenty times the common logarithm of that pressure divided by the reference pressure {pr} μPa.",
               "What pressure level does the hydrophone record, counting the whole length of cable as it stands when the level is recorded?",
@@ -353,8 +354,8 @@ def s537_sea_pressure_level() -> Structure:
         ("r", 3.0), _solve_sea_level, 6,
         "the intensity spread over the sphere and reduced by the absorption integrated along the range, then the pressure from I = p^2/(rho c) and the level 20 log10(p/pr), instead of the chained closed forms",
         solver_rel_tol=1e-9,
-        instances=({"P": 600.0, "r": 350.0, "al": 12.0, "rho": 1025.0, "c": 1500.0, "pr": 1.0}, {"P": 400.0, "r": 300.0, "al": 15.0, "rho": 1025.0, "c": 1500.0, "pr": 1.0},
-                   {"P": 900.0, "r": 420.0, "al": 10.0, "rho": 1025.0, "c": 1500.0, "pr": 1.0}, {"P": 500.0, "r": 270.0, "al": 14.0, "rho": 1025.0, "c": 1500.0, "pr": 1.0}))
+        instances=({"P": 600.0, "r": 350.0, "al": 0.012, "rho": 1025.0, "c": 1500.0, "pr": 1.0}, {"P": 400.0, "r": 300.0, "al": 0.015, "rho": 1025.0, "c": 1500.0, "pr": 1.0},
+                   {"P": 900.0, "r": 420.0, "al": 0.010, "rho": 1025.0, "c": 1500.0, "pr": 1.0}, {"P": 500.0, "r": 270.0, "al": 0.014, "rho": 1025.0, "c": 1500.0, "pr": 1.0}))
 
 
 def s538_reverberation_time() -> Structure:
@@ -536,9 +537,9 @@ PLANS: dict[str, Plan] = {
         "A longer plug absorbs more, so the level at the far face falls."),
     "S537": _plan(
         "S537",
-        "The power spreads over a sphere of the range, the absorption lowers the intensity by 10^(-(al/1000) r/10) with al in decibels for each kilometre and r in metres, the pressure is the square root of I rho c and the level is 20 log10(p/pr). Find the spread intensity, the absorbed intensity, the pressure, then the level.",
+        "The power spreads over a sphere of the range, the absorption lowers the intensity by 10^(-al r/10) with al in decibels for each metre and r in metres, the pressure is the square root of I rho c and the level is 20 log10(p/pr). Find the spread intensity, the absorbed intensity, the pressure, then the level.",
         {"Is": ("Intensity without absorption, Is = P/(4 pi r^2)", "The power spreads over the sphere of the range."),
-         "I": ("Intensity after absorption, I = Is 10^(-(al/1000) r/10)", "The sea removes al decibels for each kilometre, so al/1000 decibels for each metre, and r is in metres."),
+         "I": ("Intensity after absorption, I = Is 10^(-al r/10)", "The sea removes al decibels for each metre of range, and r is in metres."),
          "p": ("Rms pressure, p = sqrt(I rho c)", "In the far field I = p^2/(rho c)."),
          "L": ("Pressure level, L = 20 log10(p/pr)", "The pressure level compares the rms pressure with the reference pressure.")},
         "A longer range lowers the intensity through both the spreading and the absorption."),

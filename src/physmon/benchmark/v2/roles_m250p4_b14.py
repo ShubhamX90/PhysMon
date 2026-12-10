@@ -56,6 +56,13 @@ def _pair0(before: str, r0: str, d0: str, noun: str, d0_reason: str, preserved: 
     return Pair("p0", f"During the session, {before}, {{relation}} {{value}} {{unit}} of {noun}.", r0, d0, CO, d0_reason, preserved, fill, before_context_reason=ctx_reason)
 
 
+def _pair1_by(before: str, subject: str, action: str, preserved: tuple[str, ...], reason: str, fill: str = FILL) -> r2.PhrasePair:
+    """A pair-1 pair whose frame ends with the value and the unit (the action ends with "by" or "adding")."""
+
+    return Pair("p1", "{relation} {value} {unit}.", f"During the session, {before}, {subject} has been {action}", f"On an earlier day, for one run, {subject} had been {action}", EVENT,
+                reason, preserved, fill)
+
+
 # --- S531 --------------------------------------------------------------------------------------------------------------------------
 
 S531 = _spec(
@@ -142,16 +149,16 @@ S534 = _spec(
                            "connection with the probe, the belt or the bead.",
     scene_refs=("chart recorder",), target_terms=("belt", "bead", "echo", "probe", "ultrasound", "water", "tank", "frequency"),
     pairs=(
-        _pair0("before the echo is received", "the speed control of the belt has been turned up, the bead moving with the belt along the same line, to add",
+        _pair0("before the probe is switched on", "the speed control of the belt has been turned up, the bead moving with the belt along the same line, to add",
                "the paper drive of the chart recorder has been set to run faster, to resolve the traces, to add", "speed",
                "Setting the paper drive of the chart recorder to run faster changes only the recorder; the probe, the belt and the bead keep their values.",
                ("far below the speed of sound", "still water"), "The R sentence refers to the belt and to the echo before the context introduces them."),
-        _pair1("before the echo is received", "the belt", "run faster by a turn of its speed control, the bead still moving with it along the same line, to add", "speed",
+        _pair1("before the probe is switched on", "the belt", "run faster by a turn of its speed control, the bead still moving with it along the same line, to add", "speed",
                ("far below the speed of sound", "still water"),
                "The belt had been run faster on an earlier day, for one run, which is over; the speed stated when today's session begins is not changed by it."),
     ),
-    notes="M500 phase 4 b14: R is a further speed given to the belt by a turn of its speed control, the bead moving with it along the same line, before the echo is received (the base states the speed when today's session begins; the "
-          "question counts the speed as it stands when the echo is received); the pair-0 D runs the paper drive of a chart recorder faster; C is the distance of the bead from the probe (it cancels in the frequency of the echo); no K.")
+    notes="M500 phase 4 b14: R is a further speed given to the belt by a turn of its speed control, the bead moving with it along the same line, before the probe is switched on (the base states the speed when today's session begins and that the belt runs steadily while the probe sounds; the "
+          "question counts the speed as it stands while the probe is sounding; wave-14 repair, GPT: the old anchor 'before the echo is received' did not settle whether the speed changed before the sound was reflected); the pair-0 D runs the paper drive of a chart recorder faster; C is the distance of the bead from the probe (it cancels in the frequency of the echo); no K.")
 
 # --- S535 --------------------------------------------------------------------------------------------------------------------------
 
@@ -209,9 +216,9 @@ S537 = _spec(
                "a further length of cable has been spliced onto the end of the reel of signal cable in the instrument hut, to reach the mast, to add", "length",
                "Splicing a further length of cable onto the reel of signal cable changes only the reel; the projector, the tow cable and the hydrophone keep their values.",
                ("radiates a steady acoustic power", "absorbs the sound steadily"), "The R sentence refers to the tow cable and to the level before the context introduces them."),
-        _pair1("before the level is recorded", "the hydrophone", "let out on a further length of the same cable, still straight, the hydrophone hanging still at the same depth, to add", "length",
-               ("radiates a steady acoustic power", "absorbs the sound steadily"),
-               "The further length of cable had been paid out on an earlier day, for one run, which is over; the length paid out stated when today's session begins is not changed by it."),
+        _pair1_by("before the level is recorded", "the hydrophone", "let out further on the same cable, still straight and the hydrophone hanging still at the same depth, lengthening the cable paid out by",
+                  ("radiates a steady acoustic power", "absorbs the sound steadily"),
+                  "The hydrophone had been let out further on the cable on an earlier day, for one run, which is over; the length paid out stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b14: R is a further length of the same tow cable paid out straight along the same line before the level is recorded (the base states the length paid out, which is the range, when today's session begins; the "
           "question counts the whole length as it stands when the level is recorded); the pair-0 D splices a length onto a reel of signal cable; no C and no K (see NO_C, NO_K).")

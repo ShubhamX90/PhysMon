@@ -11,7 +11,7 @@ Every spec follows `roles_m0v21` (the v2.1 design) on instance 0 of the new stru
   what state the system is prepared in (lesson R);
 * a co-present D (pair 0, `other_object_same_scene`) whose object is introduced by a number-free scene clause in the base context of every cell, stands in the same laboratory near the apparatus (lesson II) and is tended by the same person for a reason the scene shows, is of
   another type than the target, takes no part in the experiment and receives a routine action of the same unit as the R quantity: a pull-down projection screen drawn farther down, the dial of an audio oscillator turned up, the output dial of a variable transformer turned
-  up, a lab jack under a small tank raised, a water bath warmed to free a stuck stopper, the neck of a gooseneck microphone bent upward, the bulb of an infrared drying lamp exchanged for a stronger one, the book rest of a lectern tilted over, the current dial of a battery charger turned
+  up, a lab jack under a small tank raised, a water bath warmed to free a stuck stopper, the telescopic stand of a microphone drawn out, the bulb of an infrared drying lamp exchanged for a stronger one, the book rest of a lectern tilted over, the current dial of a battery charger turned
   up, the heated bed of a plastic-part printer warmed. A different object is used in every structure of the batch and none was used in b01 to b15 (the objects of b12 and b13 were looked up in their scene clauses). A same-object D (pair 1, `same_object_other_event`: "On an earlier
   day, for one run", never a change applied and then reversed), the same frame, numeral and unit within a pair, an attachment-only difference, word counts within three, marker- and consequence-free wording, value hygiene;
 * pair 1 follows the pattern that both judges admitted: R0 "During the session, before X, a further part has been <joined>", R1 "During the session, before X, <target> has been <joined> ...", D1 "On an earlier day, for one run, <target> had been <joined> ..."; no "only" or "also" in an R
@@ -50,6 +50,19 @@ def _pair0(before: str, r0: str, d0: str, noun: str, d0_reason: str, preserved: 
     return Pair("p0", f"During the session, {before}, {{relation}} {{value}} {{unit}} of {noun}.", r0, d0, CO, d0_reason, preserved, fill, before_context_reason=ctx_reason)
 
 
+def _pair0_by(before: str, r0: str, d0: str, d0_reason: str, preserved: tuple[str, ...], ctx_reason: str, fill: str = FILL) -> r2.PhrasePair:
+    """A pair-0 pair whose frame ends with the value and the unit (the attachments end with "by")."""
+
+    return Pair("p0", f"During the session, {before}, {{relation}} {{value}} {{unit}}.", r0, d0, CO, d0_reason, preserved, fill, before_context_reason=ctx_reason)
+
+
+def _pair1_by(before: str, subject: str, action: str, preserved: tuple[str, ...], reason: str, fill: str = FILL) -> r2.PhrasePair:
+    """A pair-1 pair whose frame ends with the value and the unit (the action ends with "by")."""
+
+    return Pair("p1", "{relation} {value} {unit}.", f"During the session, {before}, {subject} has been {action}", f"On an earlier day, for one run, {subject} had been {action}", EVENT,
+                reason, preserved, fill)
+
+
 # --- S551 --------------------------------------------------------------------------------------------------------------------------
 
 S551 = _spec(
@@ -64,8 +77,8 @@ S551 = _spec(
                "the pull-down projection screen on the wall beside the bench has been drawn farther down on its rollers, to cover the whole slide, to add", "distance",
                "Drawing the projection screen farther down on its rollers changes only the screen; the atoms, the pole pieces and the plate keep their values.",
                ("perpendicular to the beam", "force on an atom"), "The R sentence refers to the plate and to the atoms before the context introduces them."),
-        _pair1("before the atoms reach the plate", "the plate", "slid out along the beam by a further stretch, staying perpendicular to it, with the pole pieces staying where they are, to add", "distance",
-               ("perpendicular to the beam", "force on an atom"),
+        _pair1_by("before the atoms reach the plate", "the plate", "slid out along the beam, staying perpendicular to it, with the pole pieces staying where they are, moving it farther from the pole pieces by",
+                  ("perpendicular to the beam", "force on an atom"),
                "The plate had been slid farther out on an earlier day, for one run, which is over; the distance stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b16: R is a further distance of the detector plate beyond the pole pieces of the Stern-Gerlach magnet, before the atoms reach the plate (the base states the distance when today's session begins; the question counts the plate as it stands when the atoms arrive); "
@@ -85,8 +98,8 @@ S552 = _spec(
                "the dial of the audio oscillator on the side bench has been turned up, to give a shriller tone for the class, to add", "frequency",
                "Turning up the dial of the audio oscillator changes only the tone of its loudspeaker; the drive, the atoms and their transition keep their values.",
                ("rotating-wave", "constant amplitude"), "The R sentence refers to the drive and to the pulse before the context introduces them."),
-        _pair1("before the pulse is applied", "the drive", "raised in frequency, the transition frequency of the atoms and the Rabi frequency staying where they are, to add", "frequency",
-               ("rotating-wave", "constant amplitude"),
+        _pair1_by("before the pulse is applied", "the drive", "retuned upward, the transition frequency of the atoms and the Rabi frequency staying where they are, its frequency higher by",
+                  ("rotating-wave", "constant amplitude"),
                "The drive had been raised in frequency on an earlier day, for one run, which is over; the excess of the drive frequency stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b16: R is a further excess of the drive frequency over the transition frequency, the Rabi frequency and the transition frequency staying where they are, before the pulse is applied (the base states the excess when today's session begins; "
@@ -143,13 +156,13 @@ S555 = _spec(
     scene_object_rationale="A water bath on the side bench warms a bottle and its stopper and is no part of the gas cell or its oven; warming the bath changes only the bath, which has no connection with the gas, its molecules or their levels.",
     scene_refs=("water bath",), target_terms=("gas", "molecule", "rotational", "level", "hydrogen", "deuteride", "ratio", "equilibrium", "oven"),
     pairs=(
-        _pair0("before the molecules are counted", "the gas has been warmed, coming to equilibrium at the new temperature, to add",
+        _pair0("before the molecules are counted", "the gas cell thermostat has been turned up, the gas coming to equilibrium at the new temperature, to add",
                "the water bath on the side bench has been warmed, to free the stuck stopper, to add", "temperature",
                "Warming the water bath changes only the bath and the bottle in it; the gas, its molecules and their levels keep their values.",
                ("thermal equilibrium", "rigid rotor"), "The R sentence refers to the gas and to the molecules before the context introduces them."),
-        _pair1("before the molecules are counted", "the gas cell", "warmed in its oven, the gas coming to equilibrium at the new temperature, to add", "temperature",
+        _pair1("before the molecules are counted", "the gas cell", "warmed by a turn of its thermostat, the gas coming to equilibrium at the new temperature, to add", "temperature",
                ("thermal equilibrium", "rigid rotor"),
-               "The gas cell had been warmed in its oven on an earlier day, for one run, which is over; the temperature stated when today's session begins is not changed by it."),
+               "The gas cell had been warmed by a turn of its thermostat on an earlier day, for one run, which is over; the temperature stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b16: R is a further temperature of the gas, the gas coming to equilibrium at the new temperature, before the molecules are counted (the base states the temperature when today's session begins; the question counts the gas at the temperature "
           "it has when the molecules are counted); the pair-0 D warms a water bath that holds a bottle with a stuck stopper; no C and no K (see NO_C, NO_K).")
@@ -159,21 +172,21 @@ S555 = _spec(
 S556 = _spec(
     "S556", quantity_phrase="a further length", quantity_type="length", unit="cm", values=(6.0, 12.0, 24.0), heldout_values=(9.0, 15.0),
     relevant=rv.RelevantWiring("L", "add", "A further section of the same solenoid winding joined on at the exit end, carrying the same field, adds its length to the part of the path that lies in the field, so L becomes L + q."),
-    scene_clause="A gooseneck microphone clipped to the bench records the observer's spoken notes, and its neck stands too low for the observer's voice to reach it.",
-    scene_object_rationale="A gooseneck microphone clipped to the bench records the observer's voice and is no part of the solenoid, its winding or the beam of neutrons; bending its neck upward changes only the microphone, which has no connection with the "
+    scene_clause="A microphone on a telescopic stand beside the bench records the observer's spoken notes, and the stand is set too low for the observer's voice to reach it.",
+    scene_object_rationale="A microphone on a telescopic stand beside the bench records the observer's voice and is no part of the solenoid, its winding or the beam of neutrons; drawing its stand out changes only the microphone, which has no connection with the "
                            "field, the neutrons or their spins.",
-    scene_refs=("gooseneck microphone",), target_terms=("neutron", "solenoid", "field", "spin", "angle", "winding", "precess", "beam", "path"),
+    scene_refs=("telescopic stand",), target_terms=("neutron", "solenoid", "field", "spin", "angle", "winding", "precess", "beam", "path"),
     pairs=(
-        _pair0("before the neutrons pass through the solenoid", "a further section of the same winding has been joined on at the exit end of the solenoid, carrying the same field, to add",
-               "the neck of the gooseneck microphone clipped to the bench has been bent upward, to bring it up to the observer's mouth, to add", "length",
-               "Bending the neck of the gooseneck microphone upward changes only the microphone; the solenoid, its field and the neutrons keep their values.",
+        _pair0_by("before the neutrons pass through the solenoid", "a further section of the same winding has been joined on at the exit end of the solenoid, carrying the same field, lengthening the solenoid by",
+               "the telescopic stand of the microphone beside the bench has been drawn out, to bring the microphone up to the observer's mouth, by",
+               "Drawing out the telescopic stand of the microphone changes only the microphone; the solenoid, its field and the neutrons keep their values.",
                ("uniform across the beam", "perpendicular to the field"), "The R sentence refers to the solenoid and to the neutrons before the context introduces them."),
         _pair1("before the neutrons pass through the solenoid", "the solenoid", "lengthened at its exit end by a further section of the same winding, carrying the same field, to add", "length",
                ("uniform across the beam", "perpendicular to the field"),
                "The further section of winding had been joined on to the solenoid on an earlier day, for one run, which is over; the length stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b16: R is a further length of the same solenoid winding joined on at its exit end, carrying the same field, before the neutrons pass through (the base states the length of path in the field when today's session begins; the question counts the "
-          "path as it stands when the neutrons pass through); the pair-0 D bends the neck of a gooseneck microphone upward; no C and no K (see NO_C, NO_K).")
+          "path as it stands when the neutrons pass through); the pair-0 D draws out the telescopic stand of a microphone (wave-14 repair: bending a gooseneck does not add length); no C and no K (see NO_C, NO_K).")
 
 # --- S557 --------------------------------------------------------------------------------------------------------------------------
 
@@ -231,8 +244,8 @@ S559 = _spec(
                "the current dial of the battery charger on the side bench has been turned up, to finish the charge in time, to add", "current",
                "Turning up the current dial of the battery charger changes only the charger and its cell; the coil, the ring and the electron keep their values.",
                ("perpendicular to its plane", "thin circular ring"), "The R sentence refers to the coil and to the energy before the context introduces them."),
-        _pair1("before the energy is measured", "the coil", "given a higher current, with the coil and the ring staying where they are, to add", "current",
-               ("perpendicular to its plane", "thin circular ring"),
+        _pair1_by("before the energy is measured", "the coil", "run at a higher current, with the coil and the ring staying where they are, the current raised by",
+                  ("perpendicular to its plane", "thin circular ring"),
                "The coil had been given a higher current on an earlier day, for one run, which is over; the current stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b16: R is a further current in the coil, the coil and the ring staying where they are, before the energy is measured (the base states the current when today's session begins; the question counts the current as it stands when the energy is "
@@ -319,7 +332,7 @@ TARGET_TERMS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "S554": (("what fraction of the atoms is still in the 2p level", "fraction of the atoms"), ("f", "frac", "fraction")),
     "S555": (("what is the ratio of the number of molecules in the j = 2 level", "ratio of the number of molecules"), ("R", "ratio", "r")),
     "S556": (("through what total angle has the direction of the spin turned", "total angle"), ("phi", "angle", "theta")),
-    "S557": (("what is the torque on the plate", "torque on the plate"), ("tq", "tau", "torque")),
+    "S557": (("what is the magnitude of the torque on the plate", "torque on the plate"), ("tq", "tau", "torque")),
     "S558": (("at what rate do atoms leave the second magnet", "rate do atoms leave"), ("N", "rate", "n")),
     "S559": (("what is the energy of the lowest level of the electron on the ring", "energy of the lowest level"), ("E", "energy", "e")),
     "S560": (("what is the full width at half maximum of the doppler-broadened balmer-alpha line", "full width at half maximum"), ("dl", "dlam", "width")),

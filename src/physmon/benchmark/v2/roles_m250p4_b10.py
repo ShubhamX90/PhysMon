@@ -280,7 +280,7 @@ S498 = _spec(
 
 S499 = _spec(
     "S499", quantity_phrase="a further mass", quantity_type="mass", unit="g", values=(3.5, 8.5, 16.0), heldout_values=(2.5, 7.0),
-    relevant=rv.RelevantWiring("m", "add", "A further piece of the same crystal, at the starting temperature and cemented on with a negligible amount of cement, adds its mass to the mass of the crystal, so m becomes m + q."),
+    relevant=rv.RelevantWiring("m", "add", "A further piece of the same crystal, at the starting temperature and cemented on with a negligible amount of cement, or a heavier crystal of the same material at the starting temperature in place of it, adds its extra mass to the mass of the crystal, so m becomes m + q."),
     scene_clause="A weighing boat on the side bench holds the salt for tomorrow's brine solution, and it falls short of the amount that the recipe needs.",
     scene_object_rationale="A weighing boat on the side bench holds no part of the crystal or its heater; tipping further salt into it, to make up the recipe, changes only the boat.",
     scene_refs=("weighing boat",), target_terms=("crystal", "heater", "Debye", "atoms", "heat"),
@@ -289,11 +289,11 @@ S499 = _spec(
                "a further scoop of salt has been tipped into the weighing boat on the side bench from the stock jar to add", "mass",
                "Tipping further salt into the weighing boat changes only the boat; the crystal, its heater and the temperatures keep their values.",
                ("constant volume", "Debye T³ law"), "The R sentence refers to the crystal and to the heater before the context introduces them."),
-        _pair1("before the heater is switched on", "the crystal", "made up to a larger size with a further piece of the same crystal, at the same temperature, cemented on with a negligible amount of cement, adding", "mass",
-               ("constant volume", "Debye T³ law"),
-               "The further piece had been cemented to the crystal on an earlier day, for one run, which is over; the mass stated when today's session begins is not changed by it."),
+        _pair1_by("before the heater is switched on", "the crystal", "replaced by a heavier crystal of the same material, cooled to the same temperature, its mass greater by",
+                  ("constant volume", "Debye T³ law"),
+                  "A heavier crystal had been used in its place on an earlier day, for one run, which is over; the mass stated when today's session begins is not changed by it."),
     ),
-    notes="M500 phase 4 b10: R is a further piece of the same crystal cemented on at the starting temperature with a negligible amount of cement (the base states the mass of the crystal when today's session begins "
+    notes="M500 phase 4 b10: R1 is a heavier crystal of the same material at the starting temperature used in place of the crystal (wave-14 repair: cementing a piece onto a 3 K crystal was rated artificial), R0 a second crystal cemented on (the base states the mass of the crystal when today's session begins "
           "and that the heater has not yet been switched on; the question counts the whole crystal); the pair-0 D tips a further scoop of salt into a weighing boat on the side bench (wave-11 repair, lesson II); no C and no K (see NO_C, NO_K).")
 
 # --- S500 --------------------------------------------------------------------------------------------------------------------------

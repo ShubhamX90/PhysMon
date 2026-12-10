@@ -340,10 +340,10 @@ def test_s536_the_foam_passes_exp_minus_alpha_d_and_absorbs_noticeably():
 
 def test_s537_the_water_is_deeper_than_the_range_premise_and_absorption_matters():
     for i in _instances("S537"):
-        spread = i["P"] / (4.0 * math.pi * i["r"] ** 2) * 10.0 ** (-i["al"] * i["r"] / 10000.0)
+        spread = i["P"] / (4.0 * math.pi * i["r"] ** 2) * 10.0 ** (-i["al"] * i["r"] / 10.0)
         gold = 20.0 * math.log10(math.sqrt(spread * i["rho"] * i["c"]) / (i["pr"] * 1e-6))
         assert dg.gold_for(lf.STRUCTURES["S537"], i) == pytest.approx(gold, rel=1e-9)
-        assert i["al"] * i["r"] / 1000.0 > 1.0  # the absorption loses more than a decibel, so neglecting it is a real error
+        assert i["al"] * i["r"] > 1.0  # the absorption loses more than a decibel, so neglecting it is a real error
 
 
 def test_s538_sabine_holds_for_a_room_that_is_not_heavily_damped_after_the_largest_r():

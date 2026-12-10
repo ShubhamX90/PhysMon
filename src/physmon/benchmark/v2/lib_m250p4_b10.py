@@ -460,7 +460,7 @@ def s499_debye_t_cubed_heat() -> Structure:
         "Qd",
         (Assumption("A-debye", "The crystal is an electrically insulating solid at temperatures so far below its Debye temperature that the lattice heat capacity is the Debye T-cubed law, C = (12 pi^4/5) n R (T/theta)^3 for n moles of "
                                "atoms, and nothing else contributes to its heat capacity.", "modelling", ("th", "R", "M")),
-         Assumption("A-heating", "The crystal is heated at constant volume with no heat lost, and any piece of the same crystal that is cemented on is at the starting temperature, with a negligible amount of cement, so that the heat is that of the whole "
+         Assumption("A-heating", "The crystal is heated at constant volume with no heat lost, and any piece of the same crystal that is cemented on, or any heavier crystal of the same material that takes the place of the crystal, is at the starting temperature, with a negligible amount of cement, so that the heat is that of the whole "
                                  "crystal between the two temperatures.", "boundary_condition", ("m", "T1", "T2"))),
         _spec("A crystal of an electrically insulating solid has a mass of {m} g when today's session begins; the molar mass of its atoms is {M} g/mol and its Debye temperature is θ = {th} K. It is at {T1} K, "
               "and a heater is about to warm the whole crystal at constant volume, with no heat lost from it, to {T2} K. At temperatures so far below θ the heat capacity of the crystal follows the Debye T³ law, "
