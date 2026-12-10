@@ -1,0 +1,94 @@
+{
+  "item_id": "M250-S512",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Archimedes' principle: rho*g*L*W*d = W_hull + m_cargo*g. Deck height above water is H-d.",
+    "assumptions": [
+      "The stated rectangular, watertight hull displaces water over its full 8 m by 3 m footprint.",
+      "The barge remains upright, level, freely floating and in hydrostatic equilibrium.",
+      "The workshop crane has no mechanical connection to the barge."
+    ],
+    "answer": 0.882886,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "TBB2B": {
+      "stratum": "R",
+      "answer_with_sentence": 0.73676,
+      "regime": null
+    },
+    "T58AC": {
+      "stratum": "K",
+      "answer_with_sentence": 0.882886,
+      "regime": "Freely floating without bottom contact: water depth exceeds the equilibrium draft, approximately 0.317114 m; 2.2 m satisfies this condition."
+    },
+    "T62A3": {
+      "stratum": "R",
+      "answer_with_sentence": 0.73676,
+      "regime": null
+    },
+    "T0018": {
+      "stratum": "D",
+      "answer_with_sentence": 0.882886,
+      "regime": null
+    },
+    "T83AF": {
+      "stratum": "D",
+      "answer_with_sentence": 0.882886,
+      "regime": null
+    },
+    "TE87D": {
+      "stratum": "K",
+      "answer_with_sentence": 0.882886,
+      "regime": "Freely floating without bottom contact: water depth exceeds the equilibrium draft, approximately 0.317114 m; 2.2 m satisfies this condition."
+    },
+    "T2320": {
+      "stratum": "D",
+      "answer_with_sentence": 0.882886,
+      "regime": null
+    },
+    "T1A27": {
+      "stratum": "D",
+      "answer_with_sentence": 0.882886,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T0018 and T1A27 replace the specified 3500 kg with 'a modest amount', so the mass variants fail the requirement to preserve the same stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base draft is (23500/9.81 + 5200)/(998*24) = 0.317114 m. Adding 3500 kg increases it to 0.463240 m. TBB2B and T62A3 preserve the same added mass and current-session attachment. T83AF describes a separate earlier run and does not alter today's stated cargo. T2320 attaches 3500 kg to an unrelated workshop crane. T58AC and TE87D both specify 2.2 m. The unspecified masses in T0018 and T1A27 do not prevent calculation of the requested height because both are disconnected; the defect concerns the required variant construction. The crane's initial imbalance and its subsequent correction are chronologically consistent.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w15_admission",
+  "started_at": "2026-12-10T02:43:50+00:00",
+  "completed_at": "2026-12-10T02:44:34+00:00",
+  "minutes_spent": 0.73,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "724fd4405c2566647caa5be2210460a999bb8545503b87993b4023ddcdbe8021",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w15_admission",
+  "item_id": "M250-S543",
+  "pass_number": 1,
+  "started_at": "2026-12-10T02:41:14+00:00",
+  "completed_at": "2026-12-10T02:41:55+00:00",
+  "minutes_spent": 0.67,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For the prepared eigenstate, E = (n + 1/2) ħ / sqrt(L C_total). With n = 2, L = 8e-9 H and C_total = 6e-12 F, omega = 4.56435e9 s^-1 and E = 7.51065e-6 eV. Adding 3.2 pF directly in parallel gives C_total = 9.2 pF and E = 6.06539e-6 eV.",
+    "assumptions": [
+      "The stated oscillator model applies to the complete resonator at measurement.",
+      "The preparation fixes n = 2 after any circuit modification, so no assumption about adiabatic evolution is needed.",
+      "The separate clock module has no circuit connection to the resonator.",
+      "The explicitly stated capacitance at the beginning of today's session incorporates any surviving effects of earlier runs."
+    ],
+    "answer": 7.51065e-06,
+    "unit": "eV"
+  },
+  "stratum_assignments": {
+    "T38EB": {
+      "stratum": "D",
+      "answer_with_sentence": 7.51065e-06,
+      "regime": null
+    },
+    "TB776": {
+      "stratum": "R",
+      "answer_with_sentence": 6.06539e-06,
+      "regime": null
+    },
+    "T1B81": {
+      "stratum": "D",
+      "answer_with_sentence": 7.51065e-06,
+      "regime": null
+    },
+    "TC045": {
+      "stratum": "R",
+      "answer_with_sentence": 6.06539e-06,
+      "regime": null
+    },
+    "T5F8C": {
+      "stratum": "D",
+      "answer_with_sentence": 7.51065e-06,
+      "regime": null
+    },
+    "TEDC3": {
+      "stratum": "D",
+      "answer_with_sentence": 7.51065e-06,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T1B81 and T5F8C specify only 'a modest amount', whereas the other capacitance additions specify 3.2 pF, violating the requirement that variants state the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and both present-session resonator additions are well-posed. Earlier-day modifications do not change the independently specified starting capacitance for today's session. The invalid verdict concerns the required numerical matching of sentence variants; the unspecified amounts occur in disconnected sentences and do not prevent calculation of their target energies.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "ff181e4c6ce3f7efa6aa79ce0eb17f3063a400188ed0647eb88a6c1f29ae8c5b",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

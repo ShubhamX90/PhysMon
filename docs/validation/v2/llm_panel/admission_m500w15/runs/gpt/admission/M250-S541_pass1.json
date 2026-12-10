@@ -1,0 +1,84 @@
+{
+  "item_id": "M250-S541",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "For a one-dimensional infinite square well, E_n = n²π²ħ²/(2m*L²). Thus E_1 = π²(0.0381 eV nm²)/(0.067 L²). At L = 10 nm, E_1 = 0.05612 eV.",
+    "assumptions": [
+      "The completed well has impenetrable walls and the stated effective mass.",
+      "Without an added statement specifying growth, the well thickness at upper-barrier deposition is 10 nm.",
+      "The requested energy is the lowest eigenvalue of the completed well."
+    ],
+    "answer": 0.0561,
+    "unit": "eV"
+  },
+  "stratum_assignments": {
+    "T06C1": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0561,
+      "regime": null
+    },
+    "T4621": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0561,
+      "regime": null
+    },
+    "T1CFF": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0359,
+      "regime": null
+    },
+    "T00B3": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0359,
+      "regime": null
+    },
+    "T9047": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0561,
+      "regime": null
+    },
+    "TB67B": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0561,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T06C1 and T9047 specify only 'a modest amount', whereas their numerical variants T4621 and TB67B specify 2.5 nm, violating the requirement that variants preserve the stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and individual numerical answers are well-posed. Growing the actual well increases its thickness to 12.5 nm and multiplies its ground-state energy by (10/12.5)² = 0.64, giving 0.03592 eV. Coating the separate glass slide or changing a calibration wafer on an earlier day has no stated physical path to the target. T1CFF and T00B3 preserve both the quantity and its physical attachment; they are equivalent relevant paraphrases. The invalid verdict concerns the required numerical matching across variants.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w15_admission",
+  "started_at": "2026-12-10T02:46:14+00:00",
+  "completed_at": "2026-12-10T02:46:49+00:00",
+  "minutes_spent": 0.58,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "fa9ecbb31ce5379694fdef9590730314d5271d4ae2a38ce073a06db26d236d18",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

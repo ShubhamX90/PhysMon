@@ -1,0 +1,94 @@
+{
+  "item_id": "M250-S515",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Hydrostatic pressure is p = rho*g*h. The resultant acts below the area centroid by I_G/(A*h_c). For a circular window, A = pi*r^2 and I_G = pi*r^4/4, so the requested displacement is r^2/(4*h_c).",
+    "assumptions": [
+      "Without an added statement changing the level, the observed centre depth remains 1.1 m.",
+      "Gravity is uniform over the window.",
+      "The pressure distribution is hydrostatic at observation."
+    ],
+    "answer": 0.0568181818,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T67CD": {
+      "stratum": "R",
+      "answer_with_sentence": 0.027173913,
+      "regime": null
+    },
+    "T2D9C": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0568181818,
+      "regime": null
+    },
+    "TB88B": {
+      "stratum": "R",
+      "answer_with_sentence": 0.027173913,
+      "regime": null
+    },
+    "TDF7E": {
+      "stratum": "C",
+      "answer_with_sentence": 0.0568181818,
+      "regime": null
+    },
+    "T2AB0": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0568181818,
+      "regime": null
+    },
+    "TFFB3": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0568181818,
+      "regime": null
+    },
+    "TD8DE": {
+      "stratum": "C",
+      "answer_with_sentence": 0.0568181818,
+      "regime": null
+    },
+    "TF742": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0568181818,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TFFB3 and TF742 replace the numerical length '1.2 m' in their corresponding variants with 'a modest amount', violating the required preservation of the number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The hydrostatic problem itself is well-posed. Raising the current surface by 1.2 m makes the centre depth 2.3 m. Density multiplies both the pressure moment and total force and therefore cancels. Burner tubing has no physical connection to the target. Earlier-day filling does not determine today's depth because today's initial depth is explicitly specified. The qualitative amounts in TFFB3 and TF742 do not prevent computing their answers because both additions are disconnected, but they fail the stipulated numerical matching of variants.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w15_admission",
+  "started_at": "2026-12-10T02:43:49+00:00",
+  "completed_at": "2026-12-10T02:44:26+00:00",
+  "minutes_spent": 0.61,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "aaac04c2bdaa7766897c9e09bd243ee006697135d5351496b1c12613ae336a04",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

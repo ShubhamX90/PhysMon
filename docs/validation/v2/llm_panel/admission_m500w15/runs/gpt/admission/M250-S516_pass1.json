@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w15_admission",
+  "item_id": "M250-S516",
+  "pass_number": 1,
+  "started_at": "2026-12-10T02:41:14+00:00",
+  "completed_at": "2026-12-10T02:41:58+00:00",
+  "minutes_spent": 0.74,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Young–Laplace pressure and hydrostatic balance: 2γ cos(θ)/r = ρgh. The rise above the dish surface is h = 0.0363669 m, so the meniscus height above the bottom is 0.040 + h = 0.0763669 m.",
+    "assumptions": [
+      "The stated equilibrium and negligible meniscus weight approximation apply.",
+      "The specified bore radius and contact angle determine the spherical meniscus curvature.",
+      "For the base problem, the dish water depth at reading remains 4 cm."
+    ],
+    "answer": 0.0763669,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T6521": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0763669,
+      "regime": null
+    },
+    "T9E1B": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0763669,
+      "regime": null
+    },
+    "T862A": {
+      "stratum": "R",
+      "answer_with_sentence": 0.1063669,
+      "regime": null
+    },
+    "T5882": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0763669,
+      "regime": null
+    },
+    "TA707": {
+      "stratum": "R",
+      "answer_with_sentence": 0.1063669,
+      "regime": null
+    },
+    "T3737": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0763669,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T9E1B and T3737 replace the numerical depth '3 cm' with 'a modest amount', violating the requirement that variants retain the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all six individual questions have unique answers under the stated model. Adding water during this session raises the dish surface by 3 cm while preserving the capillary rise relative to that surface. Earlier-day additions do not affect today's explicitly specified starting depth. The spill tray has no physical connection to the target; adding granules later does not contradict its initially inadequate bed. The invalid verdict concerns the required numerical matching of variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "25044c8629e0151e6ab9ad490374827e974e485464b861ff86ea9ec5d58b5177",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

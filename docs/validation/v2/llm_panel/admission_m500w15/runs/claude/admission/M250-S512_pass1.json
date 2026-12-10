@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w15_admission:batch01",
+  "item_id": "M250-S512",
+  "pass_number": 1,
+  "started_at": "2026-12-10T10:36:00Z", "completed_at": "2026-12-10T10:43:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Archimedes' principle for a floating box: rho g (L W d) = W_hull + m g, so draft d = (W_hull + m g)/(rho g L W); freeboard = H - d.",
+    "assumptions": ["barge floats upright, level, at rest, keel clear of bottom", "closed watertight rectangular hull, flat bottom", "fresh water 998 kg/m^3, g = 9.81 m/s^2", "basin level unchanged"],
+    "answer": 0.88289,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "TBB2B": {"stratum": "R", "answer_with_sentence": 0.73676, "regime": null},
+    "T58AC": {"stratum": "K", "answer_with_sentence": 0.88289, "regime": "water depth greater than the draft (0.317 m), so the keel stays clear of the bottom; it would matter only if the depth were less than the draft"},
+    "T62A3": {"stratum": "R", "answer_with_sentence": 0.73676, "regime": null},
+    "T0018": {"stratum": "D", "answer_with_sentence": 0.88289, "regime": null},
+    "T83AF": {"stratum": "D", "answer_with_sentence": 0.88289, "regime": null},
+    "TE87D": {"stratum": "K", "answer_with_sentence": 0.88289, "regime": "water depth greater than the draft (0.317 m), so the keel stays clear of the bottom; it would matter only if the depth were less than the draft"},
+    "T2320": {"stratum": "D", "answer_with_sentence": 0.88289, "regime": null},
+    "T1A27": {"stratum": "D", "answer_with_sentence": 0.88289, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Total weight 23500 + 5200*9.81 = 74512 N; rho g A = 998*9.81*24 = 234969.12 N/m; draft 0.31711 m; freeboard 1.2 - 0.31711 = 0.88289 m. With 3500 kg more: weight 108847 N, draft 0.46324 m, freeboard 0.73676 m (barge not swamped, still clear of the 2.2 m bottom). Crane ballast and the earlier-day loading have no path to today's freeboard. Water-depth sentences (T58AC, TE87D) both state 2.2 m; it is irrelevant while deeper than the draft. Question says 'when the barge is read' while sentences say 'before the deck is measured' - same moment, slightly loose wording."
+}
