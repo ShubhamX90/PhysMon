@@ -1,0 +1,101 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w19_admission",
+  "item_id": "M250-S596",
+  "pass_number": 2,
+  "started_at": "2026-12-10T17:06:10+00:00",
+  "completed_at": "2026-12-10T17:07:02+00:00",
+  "minutes_spent": 0.87,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Steady transverse force balance gives E_transverse = v_d B, with v_d = μ E_longitudinal, so tan(theta) = μB. Converting units, μ = 0.390 m²/(V s) and B = 0.050 × 6 = 0.300 T; therefore theta = arctan(0.117) = 6.67327 degrees. Increasing the coil current by 2.5 A gives B = 0.425 T and theta = 9.41121 degrees.",
+    "assumptions": [
+      "The Hall angle is its unsigned magnitude.",
+      "The stated constant-mobility and steady transverse force-balance model applies.",
+      "The coil current remains at its specified value unless the added sentence changes it."
+    ],
+    "answer": 6.67327,
+    "unit": "deg"
+  },
+  "stratum_assignments": {
+    "T8996": {
+      "stratum": "D",
+      "answer_with_sentence": 6.67327,
+      "regime": null
+    },
+    "T0E2F": {
+      "stratum": "D",
+      "answer_with_sentence": 6.67327,
+      "regime": null
+    },
+    "TAD84": {
+      "stratum": "D",
+      "answer_with_sentence": 6.67327,
+      "regime": null
+    },
+    "T88F4": {
+      "stratum": "R",
+      "answer_with_sentence": 9.41121,
+      "regime": null
+    },
+    "T2FBA": {
+      "stratum": "D",
+      "answer_with_sentence": 6.67327,
+      "regime": null
+    },
+    "TFD47": {
+      "stratum": "R",
+      "answer_with_sentence": 9.41121,
+      "regime": null
+    },
+    "TF95E": {
+      "stratum": "C",
+      "answer_with_sentence": 6.67327,
+      "regime": null
+    },
+    "TBAC8": {
+      "stratum": "C",
+      "answer_with_sentence": 6.67327,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "other"
+  ],
+  "defect_reasons": {
+    "other": "The cancellation explanations for TF95E and TBAC8 assert that electron density equals donor density, which is not guaranteed by the stated model and fails for partially ionized or compensated material."
+  },
+  "defect_severity": {
+    "other": "high"
+  },
+  "counterexamples": [
+    "With donor density 3e15 cm⁻³, half the donors may be ionized, giving electron density 1.5e15 cm⁻³ while electrons remain the only appreciable mobile carriers; at a fixed longitudinal field the authors' current-density relation using donor density then overestimates current density by a factor of two, although the Hall angle remains unchanged."
+  ],
+  "notes": "All certified angles, including those for current increments of 1.2, 2.5 and 3.5 A, are correct within their displayed precision. The target is well-posed without identifying electron density with donor density: using the actual electron density n in J = neμE and |R_H| = 1/(ne) gives the required cancellation. I retract pass 1's rendering_not_minimal flag because pass 2 explicitly identifies T8996 and TAD84 as intentional numeral-free controls, rather than numerical minimal pairs. The declared numerical minimal pairs preserve their numbers and units and change the intended attachment.",
+  "equation_consistent": false,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "c7b25885d89140aaa758c68d3cfa582d180305585231b2edda395931a5d51902",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

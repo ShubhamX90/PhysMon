@@ -1,0 +1,25 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w19_admission:batch01",
+  "item_id": "M250-S582",
+  "pass_number": 2,
+  "started_at": "2026-12-10T10:46:00Z", "completed_at": "2026-12-10T10:51:00Z", "minutes_spent": 5,
+  "blinding_attestation": true,
+  "own_solution": {"law": "P_X = k Z V * V I", "assumptions": ["stated efficiency law", "steady 70 kV, 8 mA while running", "tube current = beam current"], "answer": 3.19088, "unit": "W"},
+  "stratum_assignments": {
+    "T4DAD": {"stratum": "D", "answer_with_sentence": 3.19088, "regime": null},
+    "T76AD": {"stratum": "R", "answer_with_sentence": 5.58404, "regime": null},
+    "TA710": {"stratum": "R", "answer_with_sentence": 5.58404, "regime": null},
+    "T0F8D": {"stratum": "D", "answer_with_sentence": 3.19088, "regime": null},
+    "T058C": {"stratum": "D", "answer_with_sentence": 3.19088, "regime": null},
+    "T7C1E": {"stratum": "D", "answer_with_sentence": 3.19088, "regime": null}
+  },
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": ["other"],
+  "defect_reasons": {"other": "The authors' assumption text says 'V being in volts' while the problem defines V in gigavolts with k in GV^-1; dimensionally the product k Z V is the same either way, so this is only loose wording in the claim, not an error in any answer."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Verified: efficiency 1.1*74*7e-5 = 0.005698; base 560 W -> 3.19088 W; R at q = 3.5, 6, 12 mA gives 805, 980, 1400 W -> 4.58689, 5.58404, 7.9772 W, all matching. D rationales hold (lamp on its own small supply; earlier-day run leaves no state). Minimal pairs T0F8D/TA710 and T4DAD/T76AD share 6 mA and differ in attachment; T76AD says 'adjusted' while TA710 says 'turned up', both with 'higher by', which is fine. Numeral-free twins match. Agrees with pass 1."
+}

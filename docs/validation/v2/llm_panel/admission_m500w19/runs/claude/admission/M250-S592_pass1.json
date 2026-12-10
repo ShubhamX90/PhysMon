@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w19_admission:batch02",
+  "item_id": "M250-S592",
+  "pass_number": 1,
+  "started_at": "2026-12-10T10:43:00Z", "completed_at": "2026-12-10T10:50:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Ideal (Shockley) diode law I = Is (exp(eV/(kB T)) - 1) with the whole supply voltage across the junction",
+    "assumptions": ["diode held at 300 K", "negligible series resistance", "forward bias equal to supply setting 0.55 V"],
+    "answer": 34.455,
+    "unit": "μA"
+  },
+  "stratum_assignments": {
+    "T5420": {"stratum": "D", "answer_with_sentence": 34.455, "regime": null},
+    "T09EE": {"stratum": "D", "answer_with_sentence": 34.455, "regime": null},
+    "TFACE": {"stratum": "D", "answer_with_sentence": 34.455, "regime": null},
+    "T09D4": {"stratum": "R", "answer_with_sentence": 161.80, "regime": null},
+    "T1F29": {"stratum": "R", "answer_with_sentence": 161.80, "regime": null},
+    "T819D": {"stratum": "D", "answer_with_sentence": 34.455, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "kB T/e = 0.0258614 V; eV/kBT = 21.2672; exp = 1.72277e9; I = 20e-15 * 1.72277e9 = 3.4455e-5 A = 34.455 uA. At 0.59 V, factor exp(0.04/0.0258614) = 4.69596, I = 161.80 uA. pH meter offset is D; the earlier-day supply change is over, D. TFACE and T819D say 'a modest amount' rather than 40 mV, so they are not exact numerical variants of T5420/T09EE; harmless for D. Target unit not specified in the problem; answers given in uA."
+}

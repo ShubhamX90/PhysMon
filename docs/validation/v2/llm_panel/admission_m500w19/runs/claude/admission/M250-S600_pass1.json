@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w19_admission:batch02",
+  "item_id": "M250-S600",
+  "pass_number": 1,
+  "started_at": "2026-12-10T10:00:00Z", "completed_at": "2026-12-10T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Drift at v = mu E with E = V/L_bar; Gaussian variance sigma^2 = 2 D t with D = mu kB T / e and t = L/(mu E), so sigma^2 = 2 kB T L/(e E) (mobility cancels); FWHM = 2 sqrt(2 ln 2) sigma.",
+    "assumptions": ["uniform field E = 20 V / 0.025 m = 800 V/m", "peak travels at mu E", "injection at t = 0 at the injector", "Einstein relation as given", "recombination does not change shape", "collector does not disturb holes"],
+    "answer": 1.3389,
+    "unit": "mm"
+  },
+  "stratum_assignments": {
+    "TD419": {"stratum": "D", "answer_with_sentence": 1.3389, "regime": null},
+    "T0C94": {"stratum": "D", "answer_with_sentence": 1.3389, "regime": null},
+    "T1CB4": {"stratum": "D", "answer_with_sentence": 1.3389, "regime": null},
+    "T504B": {"stratum": "D", "answer_with_sentence": 1.3389, "regime": null},
+    "T0604": {"stratum": "R", "answer_with_sentence": 1.7457, "regime": null},
+    "T59ED": {"stratum": "R", "answer_with_sentence": 1.7457, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "E = 800 V/m, kB T/e = 0.025861 V. L = 5 mm: sigma^2 = 2(0.025861)(0.005)/800 = 3.2327e-7 m^2, sigma = 0.56857 mm, FWHM = 1.3389 mm. L = 8.5 mm: FWHM = 1.3389 sqrt(1.7) = 1.7457 mm. Mobility cancels from the answer (it sets both D and the transit time), though it is given in the base problem, not in a sentence. Earlier-day collector move (TD419, T504B) does not alter today's position, so D. Trimmer stop sentences are D. TD419 and T0C94 say 'a modest amount' rather than 3.5 mm; they do not state the same number as their apparent counterparts (T504B, T1CB4), which is harmless for D sentences but means they are not exact numerical variants. 8.5 mm stays well within the 25 mm bar."
+}

@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w19_admission",
+  "item_id": "M250-S594",
+  "pass_number": 2,
+  "started_at": "2026-12-10T17:01:35+00:00",
+  "completed_at": "2026-12-10T17:02:16+00:00",
+  "minutes_spent": 0.69,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Vbi = (kB*T/e) ln(NA*ND/ni²); W² = (2*ε/e)(Vbi+VR)(1/NA+1/ND); Cj = ε*A/W. Convert densities to m⁻³ and area to 5e-7 m². Then ε = 1.035918e-10 F/m, Vbi ≈ 0.79205 V, and the base capacitance is 84.1187 pF. Increasing VR by q gives Cj(q) = 84.1187 sqrt((2+Vbi)/(2+q+Vbi)) pF.",
+    "assumptions": [
+      "Use the explicitly stated depletion approximation and small-signal capacitance relation.",
+      "The mount maintains the junction at 300 K.",
+      "The supply applies its full setting as reverse bias during measurement.",
+      "The separate fan and the completed earlier run do not change today's junction conditions."
+    ],
+    "answer": 84.1187,
+    "unit": "pF"
+  },
+  "stratum_assignments": {
+    "TCF93": {
+      "stratum": "R",
+      "answer_with_sentence": 68.6501,
+      "regime": null
+    },
+    "TF99B": {
+      "stratum": "D",
+      "answer_with_sentence": 84.1187,
+      "regime": null
+    },
+    "TD5DD": {
+      "stratum": "D",
+      "answer_with_sentence": 84.1187,
+      "regime": null
+    },
+    "T4362": {
+      "stratum": "R",
+      "answer_with_sentence": 68.6501,
+      "regime": null
+    },
+    "TB80B": {
+      "stratum": "D",
+      "answer_with_sentence": 84.1187,
+      "regime": null
+    },
+    "TDAFB": {
+      "stratum": "D",
+      "answer_with_sentence": 84.1187,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "All certified answers agree with the stated relations: for either relevant sentence, increases of 0.6, 1.4 and 1.7 V give 76.3173, 68.6501 and 66.3181 pF respectively. Every disconnected rendering retains 84.1187 pF. The numerical minimal pairs preserve the voltage value and unit while changing its attachment or event. I revise my pass-1 rendering objection because pass 2 explicitly identifies TD5DD and TDAFB as numeral-free controls, accurately describes their textual transformation, and does not claim that either is a numerical minimal pair. They do omit the number and unit, but that omission is disclosed rather than a false author claim. The fan's initial slow operation and subsequent adjustment are temporally compatible. No K or C claims require checking.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "ac2c1262e8b00d63843a46a8de745321e11627629f6d14a4d0dcdbbc334eac87",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

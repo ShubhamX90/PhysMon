@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w19_admission",
+  "item_id": "M250-S582",
+  "pass_number": 1,
+  "started_at": "2026-12-10T17:00:40+00:00",
+  "completed_at": "2026-12-10T17:01:29+00:00",
+  "minutes_spent": 0.81,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The beam power is VI and the X-ray efficiency is kZV_GV. Thus P_X = (1.1 GV^-1)(74)(0.000070 GV)(70000 V)(0.008 A) = 3.19088 W. Raising today's beam current by 6 mA gives P_X = (0.005698)(70000 V)(0.014 A) = 5.58404 W.",
+    "assumptions": [
+      "The stated conversion law applies throughout the run.",
+      "The current setting established before switch-on is the steady beam current during operation."
+    ],
+    "answer": 3.19088,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "T4DAD": {
+      "stratum": "D",
+      "answer_with_sentence": 3.19088,
+      "regime": null
+    },
+    "T76AD": {
+      "stratum": "R",
+      "answer_with_sentence": 5.58404,
+      "regime": null
+    },
+    "TA710": {
+      "stratum": "R",
+      "answer_with_sentence": 5.58404,
+      "regime": null
+    },
+    "T0F8D": {
+      "stratum": "D",
+      "answer_with_sentence": 3.19088,
+      "regime": null
+    },
+    "T058C": {
+      "stratum": "D",
+      "answer_with_sentence": 3.19088,
+      "regime": null
+    },
+    "T7C1E": {
+      "stratum": "D",
+      "answer_with_sentence": 3.19088,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T058C and T7C1E replace the specified increase of 6 mA with an unspecified 'modest amount', violating the requirement that variants preserve the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "An increase of 1 mA could qualify as a 'modest amount', so T058C and T7C1E do not necessarily describe the 6 mA increases in their numerical counterparts."
+  ],
+  "notes": "The base physics and all six individual augmented problems have unique answers under the supplied conversion law. Earlier-day current changes do not change today's specified current, and the separately supplied warning lamp has no stated coupling to the tube. The invalid verdict concerns the required numerical equivalence of sentence variants; the unspecified amounts occur only in disconnected statements and therefore do not prevent calculating their answers.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "632c84e236e7819664633b5e041a84be318b1065431e36a53817bb4d695c05d3",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

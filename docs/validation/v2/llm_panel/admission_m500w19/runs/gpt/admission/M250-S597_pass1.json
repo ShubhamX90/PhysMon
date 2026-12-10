@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w19_admission",
+  "item_id": "M250-S597",
+  "pass_number": 1,
+  "started_at": "2026-12-10T17:00:40+00:00",
+  "completed_at": "2026-12-10T17:01:40+00:00",
+  "minutes_spent": 1.01,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Nc Nv = (2.8e19)(1.04e19)(T/300)^3 cm^-6, so Vbi = 1.12 V + (kB T/e) ln[1e33/(2.912e38(T/300)^3)]. At T = 320 K this gives 0.7675845 V. Raising the measurement temperature by 55 K gives T = 375 K and Vbi = 0.6916315 V.",
+    "assumptions": [
+      "The junction is at the controlled stage temperature during measurement, as implied by the temperature instruction.",
+      "The supplied equilibrium relations apply, with complete dopant ionisation, fixed band gap, and the stated temperature dependence of the densities of states."
+    ],
+    "answer": 0.7675845,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "TE304": {
+      "stratum": "R",
+      "answer_with_sentence": 0.6916315,
+      "regime": null
+    },
+    "TAFA8": {
+      "stratum": "R",
+      "answer_with_sentence": 0.6916315,
+      "regime": null
+    },
+    "TD8D9": {
+      "stratum": "D",
+      "answer_with_sentence": 0.7675845,
+      "regime": null
+    },
+    "T488D": {
+      "stratum": "D",
+      "answer_with_sentence": 0.7675845,
+      "regime": null
+    },
+    "T5741": {
+      "stratum": "D",
+      "answer_with_sentence": 0.7675845,
+      "regime": null
+    },
+    "TAB79": {
+      "stratum": "D",
+      "answer_with_sentence": 0.7675845,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T488D and TAB79 replace the specified 55 K increase with 'a modest amount', so the variants do not preserve the required common numerical value and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "TAB79 permits a work-holder increase of 10 K, whereas TD8D9 specifies 55 K; thus these renderings need not describe the same numerical increase."
+  ],
+  "notes": "The base problem and each individually augmented problem have a determinate answer under the supplied model. The invalid verdict concerns the required numerical matching between variants. Earlier-day stage settings do not determine today's measurement temperature because today's controller setting is explicitly specified. The independently heated wire-bonder holder has no stated coupling to the controlled junction temperature.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "ec7786689201a35e8ff5c6bf0b998cb0381de05977712685919b7923c7700d01",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

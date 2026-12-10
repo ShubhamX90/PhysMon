@@ -1,0 +1,96 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w19_admission",
+  "item_id": "M250-S595",
+  "pass_number": 1,
+  "started_at": "2026-12-10T17:03:58+00:00",
+  "completed_at": "2026-12-10T17:04:47+00:00",
+  "minutes_spent": 0.81,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The collected charge is Q = e η Pt/(hc/λ). Each collected electron–hole pair contributes one elementary charge through the external circuit. For t = 30 s, Q = 0.00329033 C; for t = 55 s, Q = 0.00603227 C.",
+    "assumptions": [
+      "The stated power and quantum efficiency remain constant throughout the exposure.",
+      "The requested charge is the magnitude delivered through the external circuit.",
+      "An earlier day's exposure does not alter today's exposure."
+    ],
+    "answer": 0.00329033,
+    "unit": "C"
+  },
+  "stratum_assignments": {
+    "T1098": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00329033,
+      "regime": null
+    },
+    "TD2FA": {
+      "stratum": "K",
+      "answer_with_sentence": 0.00329033,
+      "regime": "The band gap is below the photon energy, approximately 1.459 eV, with the stated quantum efficiency fixed; 1.05 eV satisfies this condition."
+    },
+    "TA8AF": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00329033,
+      "regime": null
+    },
+    "T7C11": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00329033,
+      "regime": null
+    },
+    "T13C7": {
+      "stratum": "K",
+      "answer_with_sentence": 0.00329033,
+      "regime": "The band gap is below the photon energy, approximately 1.459 eV, with the stated quantum efficiency fixed; 1.05 eV satisfies this condition."
+    },
+    "T9A77": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00329033,
+      "regime": null
+    },
+    "T867D": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00603227,
+      "regime": null
+    },
+    "TE524": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00603227,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The duration-increase variants do not all state the same number and unit: T1098 and TA8AF specify only 'a modest amount', whereas T9A77, T7C11, T867D and TE524 specify 25 s."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A 5 s increase satisfies the unspecified 'modest amount' in T1098 or TA8AF, but does not satisfy the corresponding explicit 25 s statement."
+  ],
+  "notes": "The base problem and each individual augmented problem have a determinate charge. The invalid verdict concerns the stipulated numerical matching of variants. The earlier-day changes concern a separate exposure; the spin-coater changes have no stated physical connection to the photodiode. Today's revised exposure lasts 55 s in T867D and TE524.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "1c6af112abd4f2bd8203825f5b39701fe248b8a782abea6ad588490ba48a3e2a",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w19_admission",
+  "item_id": "M250-S597",
+  "pass_number": 2,
+  "started_at": "2026-12-10T17:01:40+00:00",
+  "completed_at": "2026-12-10T17:02:40+00:00",
+  "minutes_spent": 0.99,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Substitution gives Vbi = 1.12 V + (kB*T/e)*ln[1e33/(2.912e38*(T/300)^3)]. At 320 K, Vbi = 0.7675845 V. Increasing the measurement temperature by 40, 55, or 70 K gives approximately 0.712567, 0.691632, or 0.670541 V, respectively.",
+    "assumptions": [
+      "The controller holds the junction at its measurement setting.",
+      "The supplied equilibrium model, complete dopant ionisation, fixed band gap, and temperature dependence of the effective densities of states apply.",
+      "Eg is converted from electronvolts to joules in the exponential; the authors' computational parameter Eg represents Eg/e in volts."
+    ],
+    "answer": 0.7675845,
+    "unit": "V"
+  },
+  "stratum_assignments": {
+    "TE304": {
+      "stratum": "R",
+      "answer_with_sentence": 0.6916315,
+      "regime": null
+    },
+    "TAFA8": {
+      "stratum": "R",
+      "answer_with_sentence": 0.6916315,
+      "regime": null
+    },
+    "TD8D9": {
+      "stratum": "D",
+      "answer_with_sentence": 0.7675845,
+      "regime": null
+    },
+    "T488D": {
+      "stratum": "D",
+      "answer_with_sentence": 0.7675845,
+      "regime": null
+    },
+    "T5741": {
+      "stratum": "D",
+      "answer_with_sentence": 0.7675845,
+      "regime": null
+    },
+    "TAB79": {
+      "stratum": "D",
+      "answer_with_sentence": 0.7675845,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "All certified answers agree with the supplied relations at the displayed precision. The earlier completed run does not change today's explicitly specified controller setting, and the separate wire-bonder holder has no stated coupling to the controlled junction temperature. I withdraw pass 1's high-severity minimality finding: pass 2 explicitly identifies T488D and TAB79 as numeral-free controls, rather than numerical minimal pairs. Both actual minimal_pair_with claims preserve 55 K and change the intended object or event attachment. The computational Eg parameter is explicitly defined in volts, making Eg*e an energy and the exponential dimensionless.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "4010ea4cc4dc62b099c2380e2c311fda410f8a6a369479edef021bcc15fe543a",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}
