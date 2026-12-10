@@ -1,0 +1,92 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w18_admission",
+  "item_id": "M250-S581",
+  "pass_number": 1,
+  "started_at": "2026-12-10T12:37:45+00:00",
+  "completed_at": "2026-12-10T12:38:40+00:00",
+  "minutes_spent": 0.92,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "1/lambda = R_H(1/4 - 1/16) = 2.0564625e6 m^-1; E_photon = hc/lambda = 4.085110933395e-19 J; photon rate = 0.003 P/E_photon. At P = 18 W, the rate is approximately 1.32187e17 photons/s. Raising today's setting by 6.5 W gives P = 24.5 W and approximately 1.79922e17 photons/s.",
+    "assumptions": [
+      "The requested rate is the steady rate after the lamp is lit.",
+      "Today's supply setting remains at its stated value unless an added sentence changes it.",
+      "An adjustment confined to an earlier day's run does not change today's explicitly stated setting."
+    ],
+    "answer": 1.32187e+17,
+    "unit": "photons/s"
+  },
+  "stratum_assignments": {
+    "T1BF8": {
+      "stratum": "D",
+      "answer_with_sentence": 1.32187e+17,
+      "regime": null
+    },
+    "T8AAE": {
+      "stratum": "D",
+      "answer_with_sentence": 1.32187e+17,
+      "regime": null
+    },
+    "TE91D": {
+      "stratum": "D",
+      "answer_with_sentence": 1.32187e+17,
+      "regime": null
+    },
+    "TAE1C": {
+      "stratum": "R",
+      "answer_with_sentence": 1.79922e+17,
+      "regime": null
+    },
+    "T15F5": {
+      "stratum": "R",
+      "answer_with_sentence": 1.79922e+17,
+      "regime": null
+    },
+    "T2B74": {
+      "stratum": "D",
+      "answer_with_sentence": 1.32187e+17,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T1BF8 and T2B74 replace the explicit increment 6.5 W in their respective counterparts TE91D and T8AAE with 'a modest amount', so these variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    {
+      "sentences": [
+        "T1BF8",
+        "T2B74"
+      ],
+      "case": "An increment of 2 W could satisfy 'a modest amount'; neither sentence therefore specifies the 6.5 W increment stated in its numerical counterpart."
+    }
+  ],
+  "notes": "The base calculation is well-posed. Earlier-day adjustments have no causal path to today's rate under the explicitly fixed efficiency and today's stated setting. The hygrometer has no stated coupling to lamp power. Its wording is ambiguous: 'to bring' can describe an intended objective, whereas reading it as successful cooling conflicts with the description of an inadequate cooler if that describes its maximum capacity. I do not treat that possible reading as an established contradiction. The high-severity finding concerns the required numerical matching of variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "7ea4824c5a840c1eaabff0e3c48c7c2819d2eb2645178c8712898df69f34ed35",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

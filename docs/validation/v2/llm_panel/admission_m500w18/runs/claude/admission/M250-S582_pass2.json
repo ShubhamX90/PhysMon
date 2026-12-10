@@ -1,0 +1,34 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w18_admission:batch03",
+  "item_id": "M250-S582",
+  "pass_number": 2,
+  "started_at": "2026-12-10T10:08:30Z", "completed_at": "2026-12-10T10:15:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "P_X = k Z V * V * I; eta = 1.1 GV^-1 * 74 * 7.0e-5 GV = 5.698e-3; P_X = 5.698e-3 * 70e3 V * 8e-3 A",
+    "assumptions": ["Beam current while running equals the set 8 mA unless changed before switch-on", "Tube voltage 70 kV constant", "Efficiency given by stated formula k Z V"],
+    "answer": 3.19088,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "T4DAD": {"stratum": "D", "answer_with_sentence": 3.19088, "regime": null},
+    "T76AD": {"stratum": "R", "answer_with_sentence": 5.58404, "regime": null},
+    "TA710": {"stratum": "R", "answer_with_sentence": 5.58404, "regime": null},
+    "T0F8D": {"stratum": "D", "answer_with_sentence": 3.19088, "regime": null},
+    "T058C": {"stratum": "D", "answer_with_sentence": 3.19088, "regime": null},
+    "T7C1E": {"stratum": "D", "answer_with_sentence": 3.19088, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The authors' assumption text says 'V being in volts' while the problem (correctly) says V is in gigavolts with k = 1.1 GV^-1; the item text and all answers are right, only this side description is loosely worded."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Verified all certified answers: I = 11.5, 14, 20 mA give P_beam = 805, 980, 1400 W and P_X = 4.58689, 5.58404, 7.9772 W; base 560 W -> 3.19088 W. R strata (T76AD, TA710) and D strata (earlier-day run, fan cut-out) agree with my pass 1. Minimal pairs T4DAD/T76AD and T0F8D/TA710 share 6 mA and differ only in timing or attachment. T058C and T7C1E are declared numeral-free twins, which resolves my pass-1 remark about their lacking a number. Efficiency formula matches the standard Kramers-type estimate (~1.1e-9 Z V with V in volts)."
+}

@@ -1,0 +1,34 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w18_admission:batch03",
+  "item_id": "M250-S586",
+  "pass_number": 2,
+  "started_at": "2026-12-10T10:26:30Z", "completed_at": "2026-12-10T10:34:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "N2/N1 = (8/2) exp(-(3/4) Ry / (kB T)); at 9000 K x = 13.15810, ratio 7.7192e-6",
+    "assumptions": ["Thermal equilibrium at the held temperature", "Only n=1 and n=2 compared, fine structure ignored", "Degeneracy 2n^2"],
+    "answer": 7.71917,
+    "unit": "atoms per million ground-state atoms"
+  },
+  "stratum_assignments": {
+    "T53D9": {"stratum": "R", "answer_with_sentence": 15.4288, "regime": null},
+    "T24A1": {"stratum": "R", "answer_with_sentence": 15.4288, "regime": null},
+    "T6F6F": {"stratum": "D", "answer_with_sentence": 7.71917, "regime": null},
+    "T4F05": {"stratum": "D", "answer_with_sentence": 7.71917, "regime": null},
+    "TF32C": {"stratum": "D", "answer_with_sentence": 7.71917, "regime": null},
+    "TB84C": {"stratum": "D", "answer_with_sentence": 7.71917, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "Target unit is labelled 'ppm', but the quantity is atoms in n=2 per million atoms in n=1 (a ratio to the ground level, not to the total), so the label is loose though the numbers match the question."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Recomputed certified answers: T = 9300 K gives x = 12.7336 and 11.8008 per million; 9500 K gives x = 12.4656 and 15.4288; 9700 K gives x = 12.2085 and 19.9507; all agree with the claims to rounding. Strata agree with pass 1. Minimal pairs T4F05/T53D9 (timing only) and TB84C/T24A1 (attachment to oven vs gas) share 500 K. T6F6F and TF32C are declared numeral-free twins, consistent with my pass-1 remark. Ionisation of hydrogen at 9000 K does not affect the n=2/n=1 Boltzmann ratio asked for."
+}
