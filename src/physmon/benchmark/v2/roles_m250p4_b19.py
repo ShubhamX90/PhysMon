@@ -10,7 +10,7 @@ Every spec follows `roles_m0v21` (the v2.1 design) on instance 0 of the new stru
   the counter following the reflected beam, the temperature then held steady, the same current in both coils, the crystal staying where it is, the grating staying where it is, the foil staying where it is: lesson GG), and every question counts the quantity as it stands while the measured process lasts;
 * a co-present D (pair 0, `other_object_same_scene`) whose object is introduced by a number-free scene clause in the base context, stands in the same laboratory near the apparatus (lesson II) and is tended by the same person for a reason the scene shows, is of another type than
   the target, takes no part in the experiment and receives a routine action of the same unit as the R quantity: the cooler of a dew-point hygrometer, the cut-out of the supply of an extractor fan, the ring light of a camera, the rest of a log book stand, the lid of a laptop, an annealing oven,
-  a plating supply, the clamp of a retort stand, the sash of a fume cupboard, a drop-leaf of the bench. A different object is used in every structure of the batch and none was used in b01 to b18. In every R0, D0, N0 sentence the amount is attached to a plain participle after the reason clause
+  a plating supply, the clamp of a retort stand, the sash of a fume cupboard, the focusing tube of an alignment telescope. A different object is used in every structure of the batch and none was used in b01 to b18. In every R0, D0, N0 sentence the amount is attached to a plain participle after the reason clause
   ("..., to bring its mirror down to the dew point, its draw higher by 4.5 W", "..., lengthening the arm by 12 cm", "... by a modest amount"). A same-object D (pair 1, `same_object_other_event`: "On an earlier day, for one run",
   never a change applied and then reversed), the same frame, numeral and unit within a pair, an attachment-only difference, word counts within three, marker- and consequence-free wording, value hygiene;
 * pair 1 follows the pattern that both judges admitted: R0 "During the session, before X, <part> has been <changed> ...", R1 "During the session, before X, <target> has been <changed> ...", D1 "On an earlier day, for one run, <target> had been <changed> ..."; no "only" or "also" in an R
@@ -73,19 +73,19 @@ S581 = _spec(
 S582 = _spec(
     "S582", quantity_phrase='a further current', quantity_type='current', unit='mA', values=(3.5, 6.0, 12.0), heldout_values=(5.0, 9.5),
     relevant=rv.RelevantWiring('I', "add", 'A beam current turned up by a further current, with the voltage staying at its value, adds that current to the beam current, so I becomes I + q.'),
-    scene_clause='A fume extractor fan stands on the side bench and runs slowly, held back by the cut-out of its supply.',
-    scene_object_rationale='A fume extractor fan on the side bench draws air away from the bench and is no part of the X-ray tube, its anode or its beam; widening the cut-out of the supply of the fan changes only how fast the fan runs, which has no connection with the X-rays.',
-    scene_refs=('extractor fan',), target_terms=('tube', 'x-ray', 'anode', 'voltage', 'efficiency', 'current', 'power', 'electron', 'beam', 'atomic', 'heat'),
+    scene_clause='A warning lamp on the door of the bay, a single LED fed from a small supply, glows too dimly to be seen from the bench.',
+    scene_object_rationale='The warning lamp on the door of the bay is a single LED fed from a small supply and is no part of the X-ray tube, its anode or its electrons; turning up the drive of the LED changes only how brightly it glows, which has no connection with the X-rays.',
+    scene_refs=('warning lamp',), target_terms=('tube', 'x-ray', 'anode', 'voltage', 'efficiency', 'current', 'power', 'electron', 'beam', 'atomic', 'heat'),
     pairs=(
         _pair0('before the tube is switched on', 'the beam current of the tube has been turned up, with the voltage of the tube staying at its value, its current higher by',
-               'the cut-out setting of the supply of the extractor fan has been widened, to let the fan run at full speed, its limit higher by',
-               'Widening the cut-out setting of the supply of the extractor fan changes only the fan; the tube, its voltage and its X-rays keep their values.',
+               'the warning lamp on the door of the bay has been turned up, to be seen from the bench, its drive higher by',
+               'Turning up the warning lamp on the door of the bay changes only the lamp; the tube, its voltage and its X-rays keep their values.',
                ('the same for every electron', 'the rest of the power becomes heat'), 'The R sentence refers to the tube and to its voltage before the context introduces them.'),
         _pair1('before the tube is switched on', 'the tube current', 'adjusted, with the voltage of the tube staying at its value, its current higher by',
                ('the same for every electron', 'the rest of the power becomes heat'),
                "The tube current had been adjusted on an earlier day, for one run, which is over; the beam current stated when today's session begins is not changed by it."),
     ),
-    notes="M500 phase 4 b19: " + "R is a further beam current of an X-ray tube at a steady voltage, before the tube is switched on (the base states the current when today's session begins); the pair-0 D widens the cut-out setting of the supply of an extractor fan." + " No C and no K (see NO_C, NO_K).")
+    notes="M500 phase 4 b19: " + "R is a further beam current of an X-ray tube at a steady voltage, before the tube is switched on (the base states the current when today's session begins); the pair-0 D turns up a warning LED on the bay door (wave-18 review)." + " No C and no K (see NO_C, NO_K).")
 
 # --- S583 ----------------------------------------------------------------------------------------------------
 
@@ -225,19 +225,19 @@ S589 = _spec(
 S590 = _spec(
     "S590", quantity_phrase='a further distance', quantity_type='length', unit='cm', values=(1.8, 2.1, 4.3), heldout_values=(0.7, 4.2),
     relevant=rv.RelevantWiring('x', "add", 'The viewing slot moved farther downstream along the beam, with the foil staying where it is, adds the stretch to the distance of the slot from the foil, so x becomes x + q.'),
-    scene_clause='A drop-leaf at the end of the bench is folded down, and there is too little room on the bench for the run files.',
-    scene_object_rationale='A drop-leaf at the end of the bench is a piece of furniture and is no part of the foil, the ions or the viewing slot; pulling it out changes only the size of the bench, which has no connection with the beat of the light.',
-    scene_refs=('drop-leaf',), target_terms=('ion', 'foil', 'beam', 'beat', 'cycle', 'level', 'slot', 'fine', 'structure', 'phase', 'splitting', 'distance', 'flight', 'hydrogen'),
+    scene_clause='An alignment telescope stands on a stand beside the bench, and its cross-hairs are out of focus.',
+    scene_object_rationale='The alignment telescope on its stand beside the bench is no part of the foil, the ions or the viewing slot; drawing out its focusing tube changes only the focus of the telescope, which has no connection with the beat of the light.',
+    scene_refs=('alignment telescope',), target_terms=('ion', 'foil', 'beam', 'beat', 'cycle', 'level', 'slot', 'fine', 'structure', 'phase', 'splitting', 'distance', 'flight', 'hydrogen'),
     pairs=(
         _pair0('before the beam is switched on', 'the viewing slot has been moved farther downstream along the beam, the foil staying where it is, lengthening the flight by',
-               'the drop-leaf of the bench has been pulled out, to take the run files, lengthening the bench by',
-               'Pulling out the drop-leaf of the bench changes only the bench; the foil, the ions and the viewing slot keep their values.',
+               'the focusing tube of the alignment telescope beside the bench has been drawn out, to bring its cross-hairs into focus, lengthening it by',
+               'Drawing out the focusing tube of the alignment telescope changes only the telescope; the foil, the ions and the viewing slot keep their values.',
                ('infinitely heavy nuclei', 'with no force on them'), 'The R sentence refers to the viewing slot and to the foil before the context introduces them.'),
         _pair1('before the beam is switched on', 'the viewing slot', 'shifted farther downstream along the beam, the foil staying where it is, lengthening the flight by',
                ('infinitely heavy nuclei', 'with no force on them'),
                "The viewing slot had been shifted farther downstream on an earlier day, for one run, which is over; the distance stated when today's session begins is not changed by it."),
     ),
-    notes="M500 phase 4 b19: " + "R is a further distance of the viewing slot from the foil in a beam-foil experiment, before the beam is switched on (the base states the distance when today's session begins); the pair-0 D pulls out the drop-leaf of a bench." + " No C and no K (see NO_C, NO_K).")
+    notes="M500 phase 4 b19: " + "R is a further distance of the viewing slot from the foil in a beam-foil experiment, before the beam is switched on (the base states the distance when today's session begins); the pair-0 D draws out the focusing tube of an alignment telescope (wave-18 review; base now states the flight path is free of any electric or magnetic field)." + " No C and no K (see NO_C, NO_K).")
 
 ROLE_SPECS: dict[str, r2.RoleSpecV2] = {s.structure_id: s for s in (S581, S582, S583, S584, S585, S586, S587, S588, S589, S590)}
 SPECS = ROLE_SPECS
