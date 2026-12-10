@@ -144,8 +144,8 @@ ME = 9.109e-31
 AMU = 1.6605e-27
 
 
-def _s541(q: float) -> float:  # q nm more gallium arsenide: lowest level of the electron, meV
-    return 1e3 * math.pi ** 2 * (0.0381 / 0.067) / (10.0 + q) ** 2
+def _s541(q: float) -> float:  # q nm more length of the nanowire well: lowest level of the electron, meV
+    return 1e3 * math.pi ** 2 * (0.0381 / 0.023) / (100.0 + q) ** 2
 
 
 def _s542(q: float) -> float:  # q V more on the supply of the gun: spread of direction, microradians
@@ -182,9 +182,9 @@ def _s547(q: float) -> float:  # q V more on the tip: probability that the elect
     return math.exp(-4.0 * math.sqrt(2.0 * ME * 4.5 * QE) * turning / (3.0 * HBAR))
 
 
-def _s548(q: float) -> float:  # q nm more radius: wavelength of the photon, nm
-    confinement = math.pi ** 2 * 0.0381 * (1.0 / 0.13 + 1.0 / 0.45) / (2.5 + q) ** 2
-    return 1239.8 / (1.74 + confinement)
+def _s548(q: float) -> float:  # q um more radius of the trap: frequency of the resonant modulation, Hz
+    energy = math.pi ** 2 * HBAR ** 2 / (2.0 * 87.0 * AMU * ((5.0 + q) * 1e-6) ** 2)  # lowest s state, J
+    return 3.0 * energy / (2.0 * math.pi * HBAR)  # the second s state is four times higher
 
 
 def _s549(q: float) -> float:  # q ms more probe time: fractional uncertainty, parts per 10^15
@@ -269,13 +269,15 @@ def _instances(sid: str) -> list[dict]:
     return [dict(i) for i in lf.STRUCTURES[sid].instances]
 
 
-def test_s541_the_free_electron_constant_is_hbar_squared_over_twice_the_mass_and_the_walls_stay_high():
+def test_s541_the_free_electron_constant_is_hbar_squared_over_twice_the_mass_and_the_well_is_a_few_hundred_nanometres_at_most():
     for i in _instances("S541"):
         assert i["K"] == pytest.approx(HBAR ** 2 / (2.0 * ME) / QE * 1e18, rel=3e-3)  # eV nm^2
         gold = dg.gold_for(lf.STRUCTURES["S541"], i)
         assert gold == pytest.approx(1e3 * math.pi ** 2 * i["K"] / (i["r"] * i["L"] ** 2), rel=1e-12)
-        assert gold < 130.0  # far below the 200 meV and more of a real barrier layer, so that the wall is high compared with the level
-        k = math.pi / (i["L"] * 1e-9)  # half a wavelength across the layer
+        longest = max(m.S541.values + m.S541.heldout_values)
+        assert i["L"] + longest < 250.0  # a gate-defined well of a nanowire is some hundreds of nanometres long at most
+        assert gold < 10.0  # a few meV, far below the tens of meV of a gate barrier, so that the wall is high compared with the level
+        k = math.pi / (i["L"] * 1e-9)  # half a wavelength along the well
         assert HBAR ** 2 * k ** 2 / (2.0 * i["r"] * ME) / QE * 1e3 == pytest.approx(gold, rel=3e-3)
 
 
@@ -358,16 +360,17 @@ def test_s547_the_barrier_ends_inside_the_gap_and_the_exponent_matches_the_textb
         assert dg.gold_for(lf.STRUCTURES["S547"], i) == pytest.approx(math.exp(-exponent), rel=1e-9)
 
 
-def test_s548_the_dot_energy_is_the_gap_plus_two_confinement_energies_of_an_infinite_sphere():
+def test_s548_the_resonant_frequency_is_three_lowest_energies_over_h_and_the_trap_is_micrometre_sized():
     for i in _instances("S548"):
         longest = max(m.S548.values + m.S548.heldout_values)
         for q in (0.0, longest):
-            radius = i["R"] + q
-            confinement = math.pi ** 2 * i["K"] * (1.0 / i["re"] + 1.0 / i["rh"]) / radius ** 2
-            assert 0.05 < confinement < 1.0  # a few tenths of an electronvolt on top of the gap, the dot being of nanometre size
+            radius = (i["R"] + q) * 1e-6
+            lowest = math.pi ** 2 * i["hbar"] ** 2 / (2.0 * i["M"] * i["u"] * radius ** 2)  # J, lowest s state
+            assert 1.0 < lowest / (2.0 * math.pi * i["hbar"]) < 200.0  # tens of hertz: an ultracold atom in a trap some micrometres across
             if q == 0.0:
-                assert dg.gold_for(lf.STRUCTURES["S548"], i) == pytest.approx(i["hc"] / (i["Eg"] + confinement), rel=1e-12)
-        assert radius > 2.0  # the largest radius is still a quantum dot of a few nanometres
+                second = 4.0 * lowest  # n = 2: the radial function sin(2 pi r/R)/r has two half-wavelengths across the radius
+                assert dg.gold_for(lf.STRUCTURES["S548"], i) == pytest.approx((second - lowest) / (2.0 * math.pi * i["hbar"]), rel=1e-12)
+        assert i["R"] + longest < 12.0  # the largest radius is still a trap of some micrometres
 
 
 def test_s549_the_energy_time_product_is_hbar_over_two_and_the_fraction_is_tiny():
@@ -449,14 +452,14 @@ def test_the_panel_wording_rules(sid):
         assert not re.search(r"\bset\b|\bheld at\b|\bfixed at\b|\binstead\b|\bnow\b", text), text
     # rule 3: the action on the co-present object is an ordinary one for that kind of object
     ordinary = {
-        "S541": "a further coat of aluminium has been evaporated onto the glass slide in the evaporator on the next bench, to make the slide reflect, to add",
+        "S541": "the dial of the monochromator on the bench has been turned, to bring the picture up on the camera, lengthening the wavelength it passes by",
         "S542": "the dimmer of the bench lamp over the log book has been turned up, to make the page readable, to add",
-        "S543": "the trimmer of the quartz clock module on the bench by the window has been turned in, to correct its rate, to add",
+        "S543": "the trimmer of the quartz clock module on the bench by the window has been turned in, to correct its rate, adding",
         "S544": "the knob of the variable supply of the diaphragm pump has been turned up, to speed the pump, to add",
         "S545": "a shelf of the reagent rack at the end of the bench has been raised, to take the tall bottles, to add",
         "S546": "the trigger offset of the pulse generator on the electronics bench has been lengthened, to show the whole pulse train, to add",
         "S547": "the high-voltage dial of the Geiger counter on the bench has been turned up, to reach the plateau, to add",
-        "S548": "the test wafer in the oxidation furnace has been left a further stretch in the furnace, to grow an oxide that the ellipsometer can read, thickening it by",
+        "S548": "the stage of the profiling camera has been advanced, to bring the focus onto its sensor, advancing the stage by",
         "S549": "the gate of the frequency counter has been lengthened, to show the last digits, to add",
         "S550": "the soldering iron on the electronics bench has been exchanged for a stronger one, to melt the solder, to add"}
     assert p0.d_attach == ordinary[sid]
@@ -517,22 +520,29 @@ def test_scene_clause_is_the_only_change_to_the_base_problem_and_the_gold_is_unc
 
 def test_a_reversal_a_consequence_clause_a_marker_and_a_remote_d_are_rejected():
     spec = SPECS["S541"]
-    assert "reversal_free" in spec_cert("S541", with_pair(spec, 1, d_attach="On an earlier day, for one run, the well layer had been grown thicker by a further layer of the same gallium arsenide and then etched back, to add"))["failed"]
-    assert "consequence_free" in spec_cert("S541", with_pair(spec, 0, r_attach="a further layer of the same gallium arsenide has been grown, so that the level is lower, to add"))["failed"]
-    assert "marker_free" in spec_cert("S541", with_pair(spec, 0, d_attach="a further coat of aluminium that is idle has been evaporated onto the glass slide to add"))["failed"]
-    assert "remoteness_free_d" in spec_cert("S541", with_pair(spec, 0, d_attach="a further coat of aluminium has been evaporated onto the glass slide in the next room to add"))["failed"]
+    assert "reversal_free" in spec_cert("S541", with_pair(spec, 1, d_attach="On an earlier day, for one run, the right-hand gate voltage had been adjusted to lengthen the same well and then returned, by"))["failed"]
+    assert "consequence_free" in spec_cert("S541", with_pair(spec, 0, r_attach="the right-hand gate voltage has been adjusted, so that the level is lower, lengthening the well by"))["failed"]
+    assert "marker_free" in spec_cert("S541", with_pair(spec, 0, d_attach="the dial of the monochromator that is idle has been turned, lengthening the wavelength it passes by"))["failed"]
+    assert "remoteness_free_d" in spec_cert("S541", with_pair(spec, 0, d_attach="the dial of the monochromator in the next room has been turned, lengthening the wavelength it passes by"))["failed"]
 
 
 def test_a_co_present_d_on_the_target_and_a_same_object_d_without_a_time_anchor_are_rejected():
     spec = SPECS["S541"]
-    assert "d_not_on_target" in spec_cert("S541", with_pair(spec, 0, d_attach="a further layer of gallium arsenide has been grown on the wafer to add"))["failed"]
-    assert "d_not_on_target" in spec_cert("S541", with_pair(spec, 1, d_attach="Before the upper barrier layer is deposited, the well layer had been grown thicker to add"))["failed"]
+    assert "d_not_on_target" in spec_cert("S541", with_pair(spec, 0, d_attach="the right-hand gate voltage of the nanowire has been adjusted, lengthening the wire by"))["failed"]
+    assert "d_not_on_target" in spec_cert("S541", with_pair(spec, 1, d_attach="Before the level is measured, the right-hand gate voltage had been adjusted, to lengthen the same well by"))["failed"]
     assert "d0_refers_to_scene_object" in spec_cert("S541", dataclasses.replace(spec, scene_refs=("sofa",)))["failed"]
+
+
+def test_the_pair_one_d_of_the_wave_15_repairs_is_an_earlier_event_of_the_same_object_and_not_of_a_calibration_copy():
+    for sid in ("S541", "S548"):
+        d1 = SPECS[sid].pairs[1].d_attach
+        assert not re.search(r"calibration|separate|another|reference|sample|wafer", d1), d1
+        assert "same" in d1 or "well" in d1
 
 
 def test_a_changed_value_set_breaks_hygiene():
     s541 = SPECS["S541"]
-    assert "value_hygiene" in spec_cert("S541", dataclasses.replace(s541, values=(1.5, 2.5, 10.0)))["failed"]  # 10 nm is the thickness stated in the base text
+    assert "value_hygiene" in spec_cert("S541", dataclasses.replace(s541, values=(15.0, 25.0, 100.0)))["failed"]  # 100 nm is the length stated in the base text
 
 
 # --- (g) wording rules 6-8, article agreement and the N fill grammar ------------------------------------------------------------------------

@@ -437,7 +437,7 @@ def test_the_panel_wording_rules(sid):
     ordinary = {
         "S511": "a further depth of sand has been poured into the fire bucket by the door from the sack in the stock cupboard, to smother a spill fire, to add",
         "S512": "a further mass of ballast plates has been hung on the counterweight carrier of the jib crane in the workshop bay to balance the heavy casting, to add",
-        "S513": "a further depth of vermiculite has been spooned into the tray on the stock shelf, to steady the hot crucibles, to add",
+        "S513": "a further depth of vermiculite has been spooned into the tray on the stock shelf, to steady the hot crucibles, deepening it by",
         "S514": "the inspection mirror on the stand has been tilted up a further stage on its pivot, to show the rear panel, to add",
         "S515": "a further length of rubber tubing has been joined on to the gas tube of the Bunsen burner with a straight connector, to reach the tripod, to add",
         "S516": "a further depth of absorbent granules has been poured into the spill tray under the solvent cabinet, to soak up a spill, to add",

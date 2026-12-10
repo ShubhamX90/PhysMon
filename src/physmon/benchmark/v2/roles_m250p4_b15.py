@@ -3,15 +3,15 @@ section G, the wording rules 1-8 of the M0 v2.1/v2.2 panel review, the lessons A
 
 Every spec follows `roles_m0v21` (the v2.1 design) on instance 0 of the new structure:
 
-* one R/D quantity with three study values and two held-out values. The R quantity always ADDS something to a quantity that the base gives for a NAMED part at the start of today's session (a further thickness of the same gallium arsenide
-  grown on the well layer, a further voltage added to the supply of the electron gun or of the tip, a further capacitance wired in parallel, a further height of the mouth of the neutron source, a further delay before the cloud is imaged, a further
-  thickness of the same cadmium selenide grown on the dot, a further length of the probe pulse, a further power from turning up the single lattice laser). The base states the value of the part as it is WHEN TODAY'S SESSION BEGINS (lessons
-  AA and EE) and does not name the added piece, so that each R sentence is a change made during the run with one reading (lessons N, W and X); every R sentence says how the addition enters (the lower wall staying where it is, the electrons still
-  accelerated from rest through the whole of the supply, the capacitor wired in parallel with no stray inductance, the neutrons still leaving the mouth downward with the same energy, the dot still spherical and concentric, the second laser joined into
+* one R/D quantity with three study values and two held-out values. The R quantity always ADDS something to a quantity that the base gives for a NAMED part at the start of today's session (a further length of the well from moving
+  a wall out, a further voltage added to the supply of the electron gun or of the tip, a further capacitance wired in parallel, a further height of the mouth of the neutron source, a further delay before the cloud is imaged, a further
+  radius of the trap from turning a dial, a further length of the probe pulse, a further power from turning up the single lattice laser). The base states the value of the part as it is WHEN TODAY'S SESSION BEGINS (lessons
+  AA and EE) and does not name the added piece, so that each R sentence is a change made during the run with one reading (lessons N, W and X); every R sentence says how the addition enters (the left-hand wall staying where it is, the electrons still
+  accelerated from rest through the whole of the supply, the capacitor wired in parallel with no stray inductance, the neutrons still leaving the mouth downward with the same energy, the trap still a sphere about the same centre, the second laser joined into
   the same beam: lesson GG); for quantum systems the base says what state the system is prepared in (lesson R);
 * a co-present D (pair 0, `other_object_same_scene`) whose object is introduced by a number-free scene clause in the base context of every cell, stands in the same laboratory or workshop near the apparatus (lesson II) and is tended by the same
-  person for a reason the scene shows, is of another type than the target, takes no part in the experiment and receives a routine action of the same unit as the R quantity: a glass slide aluminised in an evaporator, the dimmer of a bench lamp, the trimmer
-  trimmer of a quartz clock module, the knob of a diaphragm pump, a shelf of a reagent rack, the trigger offset of a pulse generator, the high-voltage dial of a Geiger counter, a test wafer left in an oxidation furnace, the gate of a frequency counter, a soldering
+  person for a reason the scene shows, is of another type than the target, takes no part in the experiment and receives a routine action of the same unit as the R quantity: the dial of a monochromator, the dimmer of a bench lamp, the trimmer
+  trimmer of a quartz clock module, the knob of a diaphragm pump, a shelf of a reagent rack, the trigger offset of a pulse generator, the high-voltage dial of a Geiger counter, the stage of a spare profiling camera, the gate of a frequency counter, a soldering
   iron exchanged for a stronger one. A different object is used in every structure of the batch and none was used in b01 to b11 or b14 (b12 and b13 were not read). A same-object D (pair 1, `same_object_other_event`: "On an earlier day, for one run",
   never a change applied and then reversed), the same frame, numeral and unit within a pair, an attachment-only difference, word counts within three, marker- and consequence-free wording, value hygiene;
 * pair 1 follows the pattern that both judges admitted: R0 "During the session, before X, a further part has been <joined>", R1 "During the session, before X, <target> has been <joined> ...", D1 "On an earlier day, for one
@@ -59,24 +59,25 @@ def _pair0(before: str, r0: str, d0: str, noun: str, d0_reason: str, preserved: 
 # --- S541 --------------------------------------------------------------------------------------------------------------------------
 
 S541 = _spec(
-    "S541", quantity_phrase="a further thickness", quantity_type="length", unit="nm", values=(1.5, 2.5, 4.5), heldout_values=(1.8, 2.8),
-    relevant=rv.RelevantWiring("L", "add", "A further layer of the same gallium arsenide grown on the well layer, its lower wall staying where it is, adds its thickness to the thickness of the well layer, so L becomes L + q."),
-    scene_clause="A glass slide that is to become a mirror for the alignment optics is being aluminised in the evaporator on the next bench, and its coat is too thin to reflect.",
-    scene_object_rationale="A glass slide being aluminised in the evaporator on the next bench is no part of the wafer, its well layer or its barrier layers; coating the slide with a further stretch of aluminium changes only the slide, which has "
-                           "no connection with the electron, the gallium arsenide or the growth of the wafer.",
-    scene_refs=("glass slide",), target_terms=("well", "layer", "electron", "gallium", "arsenide", "level", "barrier", "wafer", "energy", "thick"),
+    "S541", quantity_phrase="a further length", quantity_type="length", unit="nm", values=(15.0, 25.0, 45.0), heldout_values=(18.0, 28.0),
+    relevant=rv.RelevantWiring("L", "add", "Adjusting the gate voltages to move the right-hand wall out by a further length, the left-hand wall staying where it is and both walls still impenetrable, adds that length to the length of the well, so L becomes L + q."),
+    scene_clause="A monochromator on the bench filters the lamp of the inspection microscope, and it is tuned to a wavelength at which the camera shows nothing.",
+    scene_object_rationale="A monochromator on the bench that filters the lamp of the inspection microscope is no part of the nanowire, its gates or the electron; turning its dial changes only the wavelength that it passes, which has no connection with the "
+                           "well, the electron or the gate voltages.",
+    scene_refs=("monochromator",), target_terms=("well", "wire", "electron", "gate", "level", "energy", "wall", "confine"),
     pairs=(
-        _pair0("before the upper barrier layer is deposited", "a further layer of the same gallium arsenide has been grown on the well layer, its lower wall staying where it is, to add",
-               "a further coat of aluminium has been evaporated onto the glass slide in the evaporator on the next bench, to make the slide reflect, to add", "",
-               "Evaporating a further coat of aluminium onto the glass slide changes only the slide; the wafer, its well layer, the electron and the walls keep their values.",
-               ("impenetrable", "free particle"), "The R sentence refers to the well layer and to the barrier layer before the context introduces them.", fill=KNOWN),
-        _pair1("before the upper barrier layer is deposited", "the well layer", "grown thicker by a further layer of the same gallium arsenide, its lower wall staying where it is, to add", "",
+        _pair0("before the level is measured", "the right-hand gate voltage has been adjusted, the left-hand wall staying where it is and both walls still impenetrable, lengthening the well by",
+               "the dial of the monochromator on the bench has been turned, to bring the picture up on the camera, lengthening the wavelength it passes by", "",
+               "Turning the dial of the monochromator changes only the wavelength that it passes; the nanowire, its gates, the well and the electron keep their values.",
+               ("impenetrable", "free particle"), "The R sentence refers to the well and to the level before the context introduces them.", fill=KNOWN),
+        _pair1("before the level is measured", "the right-hand gate voltage", "adjusted, the left-hand wall staying where it is and both walls still impenetrable, to lengthen the well by", "",
                ("impenetrable", "free particle"),
-               "The further layer had been grown on the well layer of a calibration wafer on an earlier day, for one run, which is over; the thickness of the well layer of this wafer, stated when today's session begins, is not changed by it.", fill=KNOWN,
-               d_subject="a calibration wafer", d_action="given a thicker well layer by a further layer of the same gallium arsenide, its lower wall left where it was, to add"),
+               "The right-hand gate voltage had been adjusted on an earlier day, for one run, to lengthen this same well, which is over; the length of the well stated when today's session begins already includes whatever that run left behind and is not changed by it.", fill=KNOWN,
+               d_action="adjusted, the left-hand wall staying where it was and both walls still impenetrable, to lengthen the same well by"),
     ),
-    notes="M500 phase 4 b15: R is a further layer of the same gallium arsenide grown on the well layer, its lower wall staying where it is, before the upper barrier layer is deposited (the base states the thickness when today's session begins; "
-          "the question counts the whole well layer as it stands when the upper barrier layer is deposited); the pair-0 D evaporates a further coat of aluminium onto a glass slide in the evaporator on the next bench; no C and no K (see NO_C, NO_K).")
+    notes="M500 phase 4 b15 (wave-15 repair): the first design grew a further layer of gallium arsenide, which cannot be undone, and the pair-1 D was about a separate calibration wafer (GPT: 'other', rejected). R is now the right-hand wall of a "
+          "gate-defined well in a nanowire moved out by adjusting a gate voltage, the left-hand wall staying where it is, before the level is measured (the base states the length when today's session begins); the pair-1 D is an earlier run in which the "
+          "same well had been lengthened by the same gate, which leaves no state behind; the pair-0 D turns the dial of a monochromator on the bench by the same number of nanometres; no C and no K (see NO_C, NO_K).")
 
 # --- S542 --------------------------------------------------------------------------------------------------------------------------
 
@@ -109,8 +110,8 @@ S543 = _spec(
                            "connection with the resonator, its cooling or its measurement.",
     scene_refs=("quartz clock",), target_terms=("resonator", "coil", "capacitor", "oscillator", "capacitance", "level", "energy", "circuit", "cryostat", "quantum"),
     pairs=(
-        _pair0("before the energy is measured", "a further capacitor has been wired directly in parallel with the capacitor of the resonator, with no stray inductance or capacitance, to add",
-               "the trimmer of the quartz clock module on the bench by the window has been turned in, to correct its rate, to add", "",
+        _pair0("before the energy is measured", "a further capacitor has been wired directly in parallel with the capacitor of the resonator, with no stray inductance or capacitance, adding",
+               "the trimmer of the quartz clock module on the bench by the window has been turned in, to correct its rate, adding", "",
                "Turning in the trimmer of the quartz clock module changes only that clock module; the resonator, its coil, its capacitor and its level keep their values.",
                ("lossless", "no charge on the capacitor"), "The R sentence refers to the capacitor and to the energy before the context introduces them.", fill=KNOWN),
         _pair1("before the energy is measured", "the resonator", "wired in parallel with a further capacitor, with no stray inductance or capacitance, to add", "",
@@ -207,24 +208,25 @@ S547 = _spec(
 # --- S548 --------------------------------------------------------------------------------------------------------------------------
 
 S548 = _spec(
-    "S548", quantity_phrase="a further thickness", quantity_type="length", unit="nm", values=(0.4, 0.7, 1.4), heldout_values=(0.5, 0.9),
-    relevant=rv.RelevantWiring("R", "add", "A further stretch of annealing of the glass, in which more of the same cadmium selenide comes out of the glass onto the dot, which stays a sphere with the same centre, adds to its radius, so R becomes R + q."),
-    scene_clause="A silicon test wafer sits in the oxidation furnace, and its oxide is still too thin for the ellipsometer to read.",
-    scene_object_rationale="A silicon test wafer in the oxidation furnace carries no cadmium selenide and no dot of the experiment; leaving it a further stretch in the furnace changes only the wafer, which has no connection with the "
-                           "dot, its glass or the light that it emits.",
-    scene_refs=("test wafer",), target_terms=("dot", "cadmium", "selenide", "electron", "hole", "photon", "wavelength", "glass", "sphere", "radius", "emit"),
+    "S548", quantity_phrase="a further radius", quantity_type="length", unit="μm", values=(1.2, 2.0, 2.6), heldout_values=(1.5, 2.8),
+    relevant=rv.RelevantWiring("R", "add", "Turning the dial of the beam-shaping optics to open the trap to a larger radius, the trap staying a sphere about the same centre and its walls still impenetrable, adds the increase to the radius, so R becomes R + q."),
+    scene_clause="A profiling camera on the optical table checks a test laser, and its sensor sits a little short of the focus.",
+    scene_object_rationale="A profiling camera on the optical table that checks a test laser holds no atom and is no part of the trap or its beam-shaping optics; advancing its stage changes only the camera, which has no connection with the atom, "
+                           "the trap or the modulation.",
+    scene_refs=("profiling camera",), target_terms=("atom", "trap", "radius", "sphere", "state", "frequency", "modulat", "drive", "energy"),
     pairs=(
-        _pair0("before the dot is lit", "the glass has been annealed a further stretch, the dot growing by more of the same cadmium selenide, still a sphere with the same centre, to enlarge its radius by",
-               "the test wafer in the oxidation furnace has been left a further stretch in the furnace, to grow an oxide that the ellipsometer can read, thickening it by", "",
-               "Leaving the test wafer a further stretch in the oxidation furnace changes only the wafer; the dot, its glass, its electron and its hole keep their values.",
-               ("impenetrable", "left out of account"), "The R sentence refers to the dot and to its lighting before the context introduces them.", fill=KNOWN),
-        _pair1("before the dot is lit", "the dot", "enlarged by a further stretch of annealing in the glass, more of the same cadmium selenide coming out of the glass onto it, the dot staying a sphere with the same centre, to add", "to the dot radius",
-               ("impenetrable", "left out of account"),
-               "The further annealing had been given to a calibration sample of the same glass on an earlier day, for one run, which is over; the radius of the dot stated when today's session begins is not changed by it.", fill=KNOWN,
-               d_subject="a calibration sample of the same glass", d_action="annealed a further stretch, more of the same cadmium selenide coming out of the glass onto each dot, the dots staying spheres with the same centres, to add"),
+        _pair0("before the atom is loaded", "the dial of the beam-shaping optics has been turned, the trap staying a sphere about the same centre, enlarging its radius by",
+               "the stage of the profiling camera has been advanced, to bring the focus onto its sensor, advancing the stage by", "",
+               "Advancing the stage of the profiling camera changes only the camera; the atom, the trap and its radius keep their values.",
+               ("cannot penetrate", "free particle"), "The R sentence refers to the trap and to the atom before the context introduces them.", fill=KNOWN),
+        _pair1("before the atom is loaded", "the dial of the beam-shaping optics", "turned, the trap staying a sphere about the same centre, to enlarge its radius by", "",
+               ("cannot penetrate", "free particle"),
+               "The dial had been turned to open the same trap to a larger radius on an earlier day, for one run, which is over; the radius stated when today's session begins already includes whatever that run left behind and is not changed by it.", fill=KNOWN,
+               d_action="turned, the same trap staying a sphere about the same centre, to enlarge its radius by"),
     ),
-    notes="M500 phase 4 b15: R is a further thickness of the same cadmium selenide grown on the dot, which stays a sphere with the same centre, before the dot is lit (the base states the radius when today's session begins; "
-          "the question counts the radius as it stands when the dot is lit); R is the dot enlarged by a further stretch of annealing of the glass, more of the same cadmium selenide coming out of the glass onto it; the pair-0 D leaves a silicon test wafer a further stretch in the oxidation furnace; no C and no K (see NO_C, NO_K).")
+    notes="M500 phase 4 b15 (wave-15 repair): the first design (a cadmium selenide dot grown by annealing) could not be undone, and its pair-1 D was about a calibration sample of the glass (GPT: 'other', rejected). R is now the dial of the "
+          "beam-shaping optics of a spherical hard-walled optical trap turned to open it to a larger radius before the atom is loaded (the base states the radius when today's session begins); the pair-1 D is an earlier run in which the same trap had been "
+          "opened; the pair-0 D advances the stage of a profiling camera on the optical table; no C and no K (see NO_C, NO_K).")
 
 # --- S549 --------------------------------------------------------------------------------------------------------------------------
 
@@ -278,8 +280,8 @@ K_KINDS: dict[str, str] = {}
 INFEASIBLE: dict[str, str] = {}
 
 NO_C: dict[str, str] = {
-    "S541": "The level follows from the thickness of the layer, the effective mass and the constant hbar^2/(2 m), all of which survive; the height of the barrier layers does not enter a relation for impenetrable walls, but it is not carried through a "
-            "relation and then cancelled, so that a C built on it would be an assumption written as a quantity.",
+    "S541": "The level follows from the length of the well, the effective mass and the constant hbar^2/(2 m), all of which survive; the gate voltages that make the walls high do not enter a relation for impenetrable walls, but they are not carried through a "
+            "relation and then cancelled, so that a C built on them would be an assumption written as a quantity.",
     "S542": "The spread of direction follows from the slit width, the potential difference and the constants, all of which survive; no further quantity enters a relation and then cancels for a physical reason.",
     "S543": "The energy follows from the inductance, the capacitance, the quantum number and hbar, all of which survive; the resistance of the circuit is zero by the statement of the base, and no quantity is carried through a relation and then cancelled.",
     "S544": "The fraction follows from the potential difference, the height and thickness of the barrier and the constants, all of which survive; no further quantity enters a relation and then cancels for a physical reason.",
@@ -287,13 +289,13 @@ NO_C: dict[str, str] = {
             "that the neutrons move vertically downward, so that a sentence giving them a sideways speed would contradict it.",
     "S546": "The width follows from the initial width, the delay, the mass and hbar, all of which survive; the fall of the whole cloud under gravity cancels, but it is stated in the base as not changing the width, so that it is not an independent quantity.",
     "S547": "The probability follows from the work function, the voltage, the radius of the apex and the constants, all of which survive; no further quantity enters a relation and then cancels for a physical reason.",
-    "S548": "The wavelength follows from the radius, the two effective masses, the gap and the constants, all of which survive; no further quantity enters a relation and then cancels for a physical reason.",
+    "S548": "The frequency follows from the radius, the mass of the atom and the constants, all of which survive; no further quantity enters a relation and then cancels for a physical reason.",
     "S549": "The fractional uncertainty follows from the wavelength and the probe time, and Planck's constant cancels algebraically between the energy uncertainty and the photon energy, but it is an input of the problem stated with its value and "
             "not a quantity that a sentence could carry, so that no C quantity is added.",
     "S550": "The frequency follows from the power, the depth per watt, the wavelength, the mass and hbar, all of which survive; no further quantity enters a relation and then cancels for a physical reason.",
 }
 NO_K: dict[str, str] = {
-    "S541": "The infinite-wall level is the limit of the finite well as the barrier height goes to infinity, and the finite well has no closed form in the stated quantities (its level is the root of a transcendental equation); the laws are nested, "
+    "S541": "The infinite-wall level is the limit of the finite well as the wall height goes to infinity, and the finite well has no closed form in the stated quantities (its level is the root of a transcendental equation); the laws are nested, "
             "not alternatives with an exact complement, so that a K here would be fake.",
     "S542": "The relation Delta x Delta p = hbar/2 is the stated estimate; a slit whose width is comparable with the de Broglie wavelength of the electrons has a different law with no closed form in the stated quantities, and no independent "
             "quantity of the problem selects it with an exact complement.",
@@ -306,7 +308,7 @@ NO_K: dict[str, str] = {
     "S546": "The width of a free Gaussian packet is exact at every delay, so that there is no regime switch; the case of a cloud with interactions has another law with no closed form in the stated quantities, and the base states that the atoms do not interact.",
     "S547": "The triangular-barrier exponent is exact for a barrier that ends within the gap between the tip and the anode, which every state of this problem satisfies; the barrier of a trapezoid, for a voltage too low to end it, has another exact "
             "WKB exponent, but the voltage that selects it is the voltage of the base itself and not an independent quantity.",
-    "S548": "The infinite spherical well is the limit of a finite one, and the finite well has no closed form in the stated quantities; the laws are nested, and the Coulomb attraction that the base leaves out would be another model, "
+    "S548": "The infinite spherical well is the limit of a finite one, and the finite well has no closed form in the stated quantities; the laws are nested, and the lowest s state with the walls of finite height would be another model, "
             "not a regime of the same law.",
     "S549": "The estimate Delta E Delta t = hbar/2 is the stated law; a pulse of another shape gives another constant in place of one half, but the base states the relation to be used, and a K built on a different stated law would be a contradiction.",
     "S550": "The harmonic expansion of the sin^2 well is the stated approximation, valid for a deep lattice; the exact levels are the band edges of the Mathieu equation, with no closed form in the stated quantities, and the laws are nested, "
@@ -330,7 +332,7 @@ TARGET_TERMS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "S545": (("what fraction of the neutrons that reach the wall is reflected by it", "fraction of the neutrons"), ("Rf", "R", "reflection")),
     "S546": (("what is the standard deviation of the position of the atoms", "standard deviation of the position"), ("s", "sigma", "width")),
     "S547": (("what is the probability that the electron tunnels out", "probability that the electron tunnels out"), ("T", "P", "probability")),
-    "S548": (("what is the wavelength of the photon that the dot emits", "wavelength of the photon"), ("lam", "lambda", "wavelength")),
+    "S548": (("what is the frequency of the modulation", "frequency of the modulation"), ("f", "nu", "frequency")),
     "S549": (("what is the fractional uncertainty of the energy of the transition", "fractional uncertainty"), ("fr", "f", "fraction")),
     "S550": (("what is the frequency of the small oscillations", "frequency of the small oscillations"), ("f", "nu", "frequency")),
 }

@@ -134,8 +134,8 @@ S513 = _spec(
     scene_object_rationale="A tray of vermiculite on the stock shelf holds no water and is no part of the cylinder; spooning a further depth of vermiculite into the tray changes only the tray, which has no connection with the cylinder, its water or its block.",
     scene_refs=("tray",), target_terms=("cylinder", "water", "block", "bench", "floats"),
     pairs=(
-        _pair0("before the block is lowered", "a further depth of the same water, at the same temperature, has been poured into the cylinder, the water coming to rest, to add",
-               "a further depth of vermiculite has been spooned into the tray on the stock shelf, to steady the hot crucibles, to add", "",
+        _pair0("before the block is lowered", "a further depth of the same water, at the same temperature, has been poured into the cylinder, the water coming to rest, deepening it by",
+               "a further depth of vermiculite has been spooned into the tray on the stock shelf, to steady the hot crucibles, deepening it by", "",
                "Spooning a further depth of vermiculite into the tray on the stock shelf changes only the tray; the cylinder, its water and the block keep their values.",
                ("No water spills over the top", "at one constant temperature"), "The R sentence refers to the cylinder and to the block before the context introduces them.", fill=KNOWN),
         _pair1("before the block is lowered", "the cylinder", "filled with a further depth of the same water, at the same temperature, the water coming to rest, to add", "",

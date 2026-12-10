@@ -1,6 +1,6 @@
-"""M500 phase 4, batch b15: ten new DECOY-v2 structures S541 to S550 in quantum mechanics (the lowest level of an electron in a gallium arsenide quantum well, the spread of direction of electrons after a narrow slit, the level energy of a quantum LC resonator, the transmission of electrons through a thick rectangular barrier, the entry of ultracold neutrons into a wall, the width of a freely expanding cloud of atoms, field emission from a sharp tip, the emission wavelength of a quantum dot, the Fourier-limited fractional width of a clock transition and the trap frequency of atoms in an optical lattice), with gold solution plans.
+"""M500 phase 4, batch b15: ten new DECOY-v2 structures S541 to S550 in quantum mechanics (the lowest level of an electron in a gate-defined well in a semiconductor nanowire, the spread of direction of electrons after a narrow slit, the level energy of a quantum LC resonator, the transmission of electrons through a thick rectangular barrier, the entry of ultracold neutrons into a wall, the width of a freely expanding cloud of atoms, field emission from a sharp tip, the resonant modulation frequency of a spherical hard-walled optical trap, the Fourier-limited fractional width of a clock transition and the trap frequency of atoms in an optical lattice), with gold solution plans.
 
-Written for the M500 pool (plan of record v2.2, amendment A3). Same pattern as `lib_m250p4_b14.py`: a typed graph of input and computed nodes, an independently coded numeric solver (the lowest level of the well and of the dot from the shooting solution of the Schroedinger equation; the spread of direction from the momentum spread of a Gaussian wave packet found by quadrature; the energy of the resonator from the Bohr-Sommerfeld area of its phase-space ellipse; the transmission of the thick barrier from the matching of the wave function at the two faces; the entry of the neutrons from the matching at the wall; the width of the cloud from the free evolution of a Gaussian wave packet; the field emission exponent from the WKB integral across the barrier; the fractional width of the transition from the spectrum of a Gaussian pulse; the lattice frequency from the numerical curvature of the potential), four numeric instantiations and a relevant edit that moves the answer. Every answer-deciding condition (infinite walls and one dimension, effective mass, non-relativistic motion, the state of the system, the law that the problem asks to use for the barrier, the step, the exponent, the uncertainty relation and the lattice) and every constant with the value that the solver uses is stated in the problem text.
+Written for the M500 pool (plan of record v2.2, amendment A3). Same pattern as `lib_m250p4_b14.py`: a typed graph of input and computed nodes, an independently coded numeric solver (the lowest level of the well and the first two s states of the trap from the shooting solution of the Schroedinger equation; the spread of direction from the momentum spread of a Gaussian wave packet found by quadrature; the energy of the resonator from the Bohr-Sommerfeld area of its phase-space ellipse; the transmission of the thick barrier from the matching of the wave function at the two faces; the entry of the neutrons from the matching at the wall; the width of the cloud from the free evolution of a Gaussian wave packet; the field emission exponent from the WKB integral across the barrier; the fractional width of the transition from the spectrum of a Gaussian pulse; the lattice frequency from the numerical curvature of the potential), four numeric instantiations and a relevant edit that moves the answer. Every answer-deciding condition (infinite walls and one dimension, effective mass, non-relativistic motion, the state of the system, the law that the problem asks to use for the barrier, the step, the exponent, the uncertainty relation and the lattice) and every constant with the value that the solver uses is stated in the problem text.
 
 Quantum mechanics is the topic: wells, barriers and tunnelling, the harmonic oscillator and uncertainty estimates. The batch avoids the programs of S73 (a photon between levels of an infinite well), S76 (binding energy from the uncertainty principle), S77 (the barrier width for a given tunnelling probability), S78 (the vibrational level of a diatomic molecule), S275 (a slice of a box state), S276 (the proton and deuteron currents through a barrier), S361 (the depth of a finite well), S362 (the displacement of a trapped ion), S363 (the position spread in a box) and S364 (the exact transmission through an oxide layer), and of the other quantum structures of the earlier batches.
 
@@ -154,12 +154,23 @@ def _solve_field_emission(phi, u, radius, me, qe, hbar):
     return float(math.exp(-exponent))
 
 
-def _solve_dot_wavelength(radius, re, rh, gap, k_free, hc):
-    # Each particle in its lowest s state of the infinite spherical well: with u = r psi the radial equation is u'' = -eps u with u(0) = u(R) = 0, solved by shooting; the confinement energy of a particle of effective mass ratio r is
-    # eps (hbar^2/(2 m_e))/(r R^2), the two add to the gap, and the wavelength is h c over the photon energy.
-    eps = _lowest_eigenvalue_by_shooting()
-    energy = gap + eps * k_free / (re * radius ** 2) + eps * k_free / (rh * radius ** 2)
-    return float(hc / energy)
+def _solve_trap_modulation_frequency(radius, mass_number, u, hbar):
+    # The s states of the infinite spherical well: with u = r psi the radial equation is u'' = -eps u with u(0) = u(R) = 0, solved by shooting on the scaled interval (0, 1); the end value psi(1; eps) is scanned for its first two sign changes, which are
+    # refined by a root search, and the energy of a state is eps hbar^2/(2 m R^2). The frequency of the resonant modulation is the energy difference over h = 2 pi hbar.
+    def end_value(eps):
+        sol = solve_ivp(lambda x, y: (y[1], -eps * y[0]), (0.0, 1.0), (0.0, 1.0), rtol=1e-12, atol=1e-14, method="DOP853")
+        return float(sol.y[0, -1])
+
+    roots: list[float] = []
+    lo = 1.0
+    while len(roots) < 2:
+        hi = lo + 1.0
+        if end_value(lo) * end_value(hi) < 0.0:
+            roots.append(float(brentq(end_value, lo, hi, xtol=1e-12, rtol=1e-13)))
+        lo = hi
+    mass = mass_number * u
+    unit_energy = hbar ** 2 / (2.0 * mass * radius ** 2)
+    return float((roots[1] - roots[0]) * unit_energy / (2.0 * math.pi * hbar))
 
 
 def _solve_clock_fraction(wavelength, t, c, h):
@@ -195,33 +206,32 @@ def _solve_lattice_frequency(power, eta, wavelength, mass_number, u, hbar):
 # --- structures ---------------------------------------------------------------------------------------------------------------
 
 
-def s541_gaas_well_level() -> Structure:
+def s541_nanowire_well_level() -> Structure:
     return Structure(
-        "S541", "Lowest level of an electron in a gallium arsenide well layer between high barrier layers", "quantum mechanics",
-        "infinite_well_lowest_level_effective_mass_gallium_arsenide_layer_thickened",
-        (_in("L", "length", "nm", "thickness of the well layer when today's session begins", 10.0, (7.0, 16.0)),
-         _in("r", "ratio", "1", "effective mass of an electron in gallium arsenide as a multiple of the free-electron mass, a stated constant", 0.067, (0.06, 0.08), provenance="assumed"),
+        "S541", "Lowest level of an electron in a gate-defined one-dimensional well in a semiconductor nanowire", "quantum mechanics",
+        "infinite_well_lowest_level_effective_mass_nanowire_gate_defined_well_lengthened",
+        (_in("L", "length", "nm", "length of the well when today's session begins", 100.0, (70.0, 160.0)),
+         _in("r", "ratio", "1", "effective mass of an electron in the nanowire as a multiple of the free-electron mass, a stated constant", 0.023, (0.015, 0.03), provenance="assumed"),
          _in("K", "energy_area", "eV*nm^2", "the constant hbar squared over twice the mass of a free electron, a stated constant", 0.0381, (0.037, 0.039), provenance="assumed"),
-         _co("Kr", "energy_area", "eV*nm^2", "the constant hbar squared over twice the effective mass of the electron in the well layer", "K/r"),
+         _co("Kr", "energy_area", "eV*nm^2", "the constant hbar squared over twice the effective mass of the electron in the nanowire", "K/r"),
          _co("E1", "energy", "meV", "energy of the lowest level of the electron above the bottom of the well", "pi**2*Kr/L**2")),
         "E1",
-        (Assumption("A-well", "The barrier layers are so high that the walls of the well are impenetrable (the potential energy is infinite outside the well layer and constant inside it), the electron moves along the one direction across the "
-                              "layer, non-relativistically, as a free particle of the stated effective mass, and it is in the lowest level, whose wave function has no node.", "modelling", ("r", "K")),
-         Assumption("A-grow", "A further layer of the same gallium arsenide grown on the well layer, before the upper barrier layer is deposited, adds its thickness to the thickness of the well layer, whose lower wall stays where it is.",
-                    "boundary_condition", ("L",))),
-        _spec("A thin layer of gallium arsenide is grown between two barrier layers of an alloy with a wider gap, and for an electron in the conduction band the layer is a one-dimensional square well. The barrier layers are so high "
-              "that the walls of the well are taken as impenetrable, and the electron moves along the one direction across the layer, non-relativistically, like a free particle whose mass is {r} times the mass of the free electron. "
-              "For a free electron the constant ħ² divided by twice its mass is {K} eV nm². When today's session begins the well layer is {L} nm thick, and the upper barrier layer has not yet been deposited on it. The electron is in the lowest "
-              "level of the well, and energies are measured from the bottom of the well, the lowest energy of an electron in the gallium arsenide with no confinement.",
-              "What is the energy of the lowest level of the electron, counting the whole well layer as it stands when the upper barrier layer is deposited?",
+        (Assumption("A-well", "The gate voltages are so high that the walls of the well are impenetrable (the potential energy is infinite outside the well and constant inside it), the electron moves along the wire, non-relativistically, as a free "
+                              "particle of the stated effective mass, and it is in the lowest level, whose wave function has no node.", "modelling", ("r", "K")),
+         Assumption("A-gates", "Adjusting the gate voltages to move the right-hand wall out by a further length, the left-hand wall staying where it is and both walls still impenetrable, adds that length to the length of the well, and the electron is in the lowest "
+                    "level of the well as it then stands.", "boundary_condition", ("L",))),
+        _spec("A semiconductor nanowire holds an electron in a one-dimensional well that the voltages on a row of gates along the wire define. The gate voltages are so high that the walls of the well are taken as impenetrable, and the electron moves along "
+              "the wire, non-relativistically, like a free particle whose mass is {r} times the mass of the free electron. For a free electron the constant ħ² divided by twice its mass is {K} eV nm². When today's session begins the well is {L} nm long. "
+              "The electron is in the lowest level of the well as it stands just before the level is measured, that is, after any change to the gate voltages, and energies are measured from the bottom of the well, the lowest energy of an electron in the wire with no confinement. A meV is a thousandth of an eV.",
+              "What is the energy of the lowest level of the electron, counting the whole length of the well as it stands when the level is measured?",
               "energy of the lowest level of the electron", "meV",
-              "A separate well B in another wafer has a lowest level at {v} {u}, but it is unrelated to this electron.",
+              "A separate well B in another nanowire has a lowest level at {v} {u}, but it is unrelated to this electron.",
               "A reference well B has a lowest level at {v} {u}.",
               "A separate lamp B is rated at {v} {u}, but it plays no part in the confinement.", "m", equivalent="eV", formats={"r": ".3g", "K": ".4g"}),
         ("L", 1.3), _solve_well_level, 3,
         "the lowest eigenvalue of the Schroedinger equation with both walls at zero, found by shooting with an adaptive ODE solver and a root search, instead of the closed form pi^2 hbar^2/(2 m L^2)",
         solver_rel_tol=1e-8,
-        instances=({"L": 10.0, "r": 0.067, "K": 0.0381}, {"L": 8.0, "r": 0.067, "K": 0.0381}, {"L": 12.0, "r": 0.063, "K": 0.0381}, {"L": 14.0, "r": 0.075, "K": 0.038}))
+        instances=({"L": 100.0, "r": 0.023, "K": 0.0381}, {"L": 80.0, "r": 0.023, "K": 0.0381}, {"L": 120.0, "r": 0.026, "K": 0.0381}, {"L": 140.0, "r": 0.020, "K": 0.038}))
 
 
 def s542_slit_spread() -> Structure:
@@ -427,40 +437,40 @@ def s547_field_emission() -> Structure:
                    {"phi": 5.0, "U": 2000.0, "r": 70.0, "me": 9.109e-31, "qe": 1.602176634e-19, "hbar": 1.0546e-34}, {"phi": 4.6, "U": 1700.0, "r": 80.0, "me": 9.11e-31, "qe": 1.602176634e-19, "hbar": 1.055e-34}))
 
 
-def s548_dot_wavelength() -> Structure:
+def s548_trap_modulation_frequency() -> Structure:
     return Structure(
-        "S548", "Wavelength of the photon emitted by a cadmium selenide quantum dot of stated radius, with the Coulomb attraction left out", "quantum mechanics",
-        "infinite_spherical_well_ground_state_electron_and_hole_confinement_energy_emission_wavelength_dot_grown_larger",
-        (_in("R", "length", "nm", "radius of the dot when today's session begins", 2.5, (2.0, 4.0)),
-         _in("re", "ratio", "1", "effective mass of an electron in cadmium selenide as a multiple of the free-electron mass, a stated constant", 0.13, (0.1, 0.2), provenance="assumed"),
-         _in("rh", "ratio", "1", "effective mass of a hole in cadmium selenide as a multiple of the free-electron mass, a stated constant", 0.45, (0.3, 0.6), provenance="assumed"),
-         _in("Eg", "energy", "eV", "energy gap of bulk cadmium selenide, a stated constant", 1.74, (1.6, 1.9), provenance="assumed"),
-         _in("K", "energy_area", "eV*nm^2", "the constant hbar squared over twice the mass of a free electron, a stated constant", 0.0381, (0.037, 0.039), provenance="assumed"),
-         _in("hc", "energy_length", "eV*nm", "Planck's constant times the speed of light, a stated constant", 1239.8, (1239.0, 1240.5), provenance="assumed"),
-         _co("ir", "ratio", "1", "sum of the reciprocals of the effective masses of the electron and of the hole, as multiples of the free-electron mass", "1/re + 1/rh"),
-         _co("Ec", "energy", "eV", "sum of the confinement energies of the electron and of the hole", "pi**2*K*ir/R**2"),
-         _co("Et", "energy", "eV", "energy of the photon emitted when the electron and the hole recombine", "Eg + Ec"),
-         _co("lam", "length", "nm", "wavelength of the emitted photon", "hc/Et")),
-        "lam",
-        (Assumption("A-dot", "The dot is a sphere of the stated radius with impenetrable walls for the electron and for the hole, each in its lowest s state, with the effective mass of the bulk, moving non-relativistically and independently; the Coulomb "
-                             "attraction between them is left out of account.", "modelling", ("R", "re", "rh", "Eg", "K")),
-         Assumption("A-photon", "The photon carries the whole energy of the recombination, the gap plus the two confinement energies, and its wavelength is h c over that energy.", "modelling", ("hc",)),
-         Assumption("A-grow", "A further stretch of annealing of the glass before the dot is lit, in which more of the same cadmium selenide comes out of the glass onto the dot, makes a sphere of the larger radius, concentric with the dot, with the glass still impenetrable, so that R becomes R + q.", "boundary_condition", ("R",))),
-        _spec("A quantum dot of cadmium selenide is a sphere of radius {R} nm when today's session begins, embedded in glass whose walls the electron and the hole cannot penetrate. The electron and the hole are two separate particles, "
-              "each in its lowest s state of the sphere, moving non-relativistically and independently with the effective masses of bulk cadmium selenide, {re} and {rh} times the mass of the free electron, and the attraction "
-              "between them is left out of account. For a free electron the constant ħ² divided by twice its mass is {K} eV nm², and the energy of the lowest s state of a particle of mass m in an impenetrable sphere of radius R is π² times ħ² divided by twice that mass and by the square of the radius, "
-              "so that it is π² times that constant, divided by the mass as a multiple of the free-electron mass and by R². When the pair recombines, the photon carries the bulk energy gap, {Eg} eV, "
-              "plus the confinement energies of the electron and of the hole, and its wavelength is h c divided by its energy, where h c is {hc} eV nm.",
-              "What is the wavelength of the photon that the dot emits, counting the radius of the dot as it stands when it is lit?",
-              "wavelength of the photon emitted by the dot", "nm",
-              "A separate dot B in another sample emits at a wavelength of {v} {u}, but it is unrelated to this dot.",
-              "A reference dot B emits at a wavelength of {v} {u}.",
-              "A separate lamp B is rated at {v} {u}, but it plays no part in the emission.", "W", equivalent="μm", formats={"re": ".3g", "rh": ".3g", "K": ".4g", "hc": ".5g", "Eg": ".3g"}),
-        ("R", 1.3), _solve_dot_wavelength, 6,
-        "the lowest s eigenvalue of the radial equation u'' = -eps u with u = 0 at r = 0 and at R, found by shooting, for the electron and for the hole, instead of the closed form pi^2 K (1/re + 1/rh)/R^2",
+        "S548", "Frequency of the modulation of the radius of a spherical hard-walled optical trap that drives an ultracold atom from its lowest s state to the second", "quantum mechanics",
+        "infinite_spherical_well_s_state_gap_resonant_modulation_frequency_trap_opened_larger",
+        (_in("R", "length", "μm", "radius of the trap when today's session begins", 5.0, (3.0, 8.0)),
+         _in("M", "ratio", "1", "mass of the atom as a number of atomic mass units, a stated constant", 87.0, (30.0, 140.0), provenance="assumed"),
+         _in("u", "mass", "kg", "mass of one atomic mass unit, a stated constant", 1.6605e-27, (1.66e-27, 1.661e-27), provenance="assumed"),
+         _in("hbar", "action", "J*s", "Planck's constant over two pi, a stated constant", 1.0546e-34, (1.05e-34, 1.06e-34), provenance="assumed"),
+         _co("m", "mass", "kg", "mass of the atom", "M*u"),
+         _co("E1", "energy", "J", "energy of the lowest s state of the atom in the trap", "pi**2*hbar**2/(2*m*R**2)"),
+         _co("dE", "energy", "J", "energy of the second s state above that of the lowest s state", "(2**2 - 1)*E1"),
+         _co("f", "frequency", "Hz", "frequency of the modulation of the radius that is resonant with the transition", "dE/(2*pi*hbar)")),
+        "f",
+        (Assumption("A-trap", "The trap is a sphere of the stated radius with impenetrable walls at every setting of the dial, the atom moves inside non-relativistically as a free particle of the stated mass, and it is in its lowest s state, whose radial "
+                              "function is sin(pi r/R) over r.", "modelling", ("R", "M", "u", "hbar")),
+         Assumption("A-levels", "The s states have the energy n^2 pi^2 hbar^2/(2 m R^2) with n half-wavelengths across the radius; a modulation of the radius is spherically symmetric and so couples s states, and it is resonant when its frequency is the "
+                                "energy difference of the two states over 2 pi hbar.", "modelling", ("hbar",)),
+         Assumption("A-open", "Turning the dial of the beam-shaping optics to open the trap to a larger radius, the trap staying a sphere about the same centre and its walls still impenetrable, adds the increase to the radius, so that R becomes R + q, "
+                              "and the atom is loaded into the lowest s state of the trap as it then stands.", "boundary_condition", ("R",))),
+        _spec("An ultracold atom is held in a spherical optical trap whose walls are so steep, at every setting of the dial on the beam-shaping optics that sets the radius, that the atom cannot penetrate them, and it moves inside, non-relativistically, "
+              "as a free particle of mass {M} atomic mass units, where one atomic mass unit is {u} kg. When today's session begins the radius of the trap is {R} μm, a micrometre being a millionth of a metre. The atom is loaded into the lowest s state of the trap as it stands "
+              "when the atom is loaded, that is, after any change to the radius, and the radius is then left unchanged. The energy of the lowest s state is π² times ħ² divided by twice the mass and by the square of the radius, where ħ is {hbar} J s, "
+              "and the energy of the s state with n half-wavelengths across the radius is n² times that. The radius of the trap is then modulated at a single frequency to drive the atom to the second s state, n equal to two; a modulation of the radius "
+              "is spherically symmetric and so couples s states, and it is resonant when its frequency is the energy difference of the two states divided by twice π times ħ.",
+              "What is the frequency of the modulation that is resonant with the transition from the lowest s state to the second s state, counting the radius of the trap as it stands when the atom is loaded?",
+              "frequency of the resonant modulation of the radius", "Hz",
+              "A separate trap B in another apparatus has a resonant frequency of {v} {u}, but it is unrelated to this atom.",
+              "A reference trap B has a resonant frequency of {v} {u}.",
+              "A separate lamp B is rated at {v} {u}, but it plays no part in the trapping.", "W", formats={"M": ".4g", "u": ".5g", "hbar": ".5g"}),
+        ("R", 1.3), _solve_trap_modulation_frequency, 4,
+        "the first two eigenvalues of the radial equation u'' = -eps u with u = 0 at r = 0 and at R, found by shooting and a scan for the sign changes, and the frequency from their difference, instead of the closed form 3 pi^2 hbar/(4 pi m R^2)",
         solver_rel_tol=1e-8,
-        instances=({"R": 2.5, "re": 0.13, "rh": 0.45, "Eg": 1.74, "K": 0.0381, "hc": 1239.8}, {"R": 3.0, "re": 0.12, "rh": 0.40, "Eg": 1.75, "K": 0.0381, "hc": 1239.8},
-                   {"R": 2.2, "re": 0.13, "rh": 0.50, "Eg": 1.70, "K": 0.0381, "hc": 1239.8}, {"R": 3.4, "re": 0.15, "rh": 0.45, "Eg": 1.80, "K": 0.038, "hc": 1240.0}))
+        instances=({"R": 5.0, "M": 87.0, "u": 1.6605e-27, "hbar": 1.0546e-34}, {"R": 4.0, "M": 87.0, "u": 1.6605e-27, "hbar": 1.0546e-34},
+                   {"R": 6.0, "M": 39.0, "u": 1.6605e-27, "hbar": 1.0546e-34}, {"R": 7.0, "M": 133.0, "u": 1.66e-27, "hbar": 1.055e-34}))
 
 
 def s549_clock_fraction() -> Structure:
@@ -529,8 +539,8 @@ def s550_lattice_frequency() -> Structure:
                    {"P": 30.0, "eta": 0.45, "lam": 850.0, "M": 84.91, "u": 1.6605e-27, "hbar": 1.0546e-34}, {"P": 25.0, "eta": 0.50, "lam": 1000.0, "M": 86.91, "u": 1.66e-27, "hbar": 1.055e-34}))
 
 
-ALL = (s541_gaas_well_level, s542_slit_spread, s543_lc_resonator_level, s544_thick_barrier, s545_neutron_reflection, s546_cloud_width, s547_field_emission,
-       s548_dot_wavelength, s549_clock_fraction, s550_lattice_frequency)
+ALL = (s541_nanowire_well_level, s542_slit_spread, s543_lc_resonator_level, s544_thick_barrier, s545_neutron_reflection, s546_cloud_width, s547_field_emission,
+       s548_trap_modulation_frequency, s549_clock_fraction, s550_lattice_frequency)
 
 
 def all_structures() -> list[Structure]:
@@ -559,10 +569,10 @@ def _plan(sid: str, approach: str, steps: dict[str, tuple[str, str]], check: str
 PLANS: dict[str, Plan] = {
     "S541": _plan(
         "S541",
-        "The electron in the well layer moves as a free particle of the effective mass, and the lowest level of an infinite well of width L has the energy pi^2 hbar^2/(2 m L^2), that is pi^2 times the constant Kr over L^2. Find the constant for the effective mass, then the energy.",
+        "The electron in the well moves as a free particle of the effective mass, and the lowest level of an infinite well of length L has the energy pi^2 hbar^2/(2 m L^2), that is pi^2 times the constant Kr over L^2. Find the constant for the effective mass, then the energy.",
         {"Kr": ("Constant for the effective mass, Kr = K/r", "The constant hbar^2/(2 m) varies as the inverse of the mass, and the effective mass is r times the free-electron mass."),
-         "E1": ("Lowest level, E1 = pi^2 Kr/L^2", "The wave function has half a wavelength across the layer, k = pi/L, and the energy is hbar^2 k^2/(2 m) = Kr k^2.")},
-        "A thicker well layer lowers the level, as one over the square of the thickness."),
+         "E1": ("Lowest level, E1 = pi^2 Kr/L^2", "The wave function has half a wavelength along the well, k = pi/L, and the energy is hbar^2 k^2/(2 m) = Kr k^2.")},
+        "A longer well lowers the level, as one over the square of the length."),
     "S542": _plan(
         "S542",
         "The electrons gain the kinetic energy e U, so their momentum along the beam is sqrt(2 m e U); the smallest transverse momentum spread is hbar/(2 a), and the spread of direction is their ratio. Find the momentum, then the spread.",
@@ -606,12 +616,12 @@ PLANS: dict[str, Plan] = {
         "A higher voltage raises the field, narrows the barrier and so raises the probability steeply."),
     "S548": _plan(
         "S548",
-        "The electron and the hole are confined separately, so their confinement energies pi^2 K/(r R^2) add, which is pi^2 K (1/re + 1/rh)/R^2; the photon carries the gap plus that, and its wavelength is h c over its energy. Find the sum of reciprocals, the confinement energy, the photon energy, then the wavelength.",
-        {"ir": ("Sum of reciprocals, ir = 1/re + 1/rh", "Each particle has a confinement energy proportional to the reciprocal of its mass, and the two add."),
-         "Ec": ("Confinement energy, Ec = pi^2 K ir/R^2", "The sum of the lowest s energies of the electron and of the hole in the sphere."),
-         "Et": ("Photon energy, Et = Eg + Ec", "The gap plus the two confinement energies."),
-         "lam": ("Wavelength of the photon, lam = hc/Et", "For a photon the wavelength is h c over the energy.")},
-        "A larger dot confines less, so the photon energy falls towards the bulk gap and the wavelength lengthens."),
+        "The lowest s state of an atom of mass m in an impenetrable sphere of radius R has the energy pi^2 hbar^2/(2 m R^2), and the s state with n half-wavelengths has n^2 times that. The resonant frequency is the gap between n = 2 and n = 1 over 2 pi hbar. Find the mass, the lowest energy, the gap, then the frequency.",
+        {"m": ("Mass of the atom, m = M u", "The number of atomic mass units times the mass of one atomic mass unit."),
+         "E1": ("Lowest s state, E1 = pi^2 hbar^2/(2 m R^2)", "The radial function sin(pi r/R)/r has half a wavelength across the radius, so that k = pi/R and E = hbar^2 k^2/(2 m)."),
+         "dE": ("Gap to the second s state, dE = (2^2 - 1) E1", "The energy of the s state with n half-wavelengths is n^2 E1, so the gap from n = 1 to n = 2 is 3 E1."),
+         "f": ("Resonant frequency, f = dE/(2 pi hbar)", "The photon-like relation: the frequency of a drive that is resonant with a transition is the energy difference over h = 2 pi hbar.")},
+        "A larger trap confines less, so the gap falls as one over the square of the radius and the resonant frequency falls with it."),
     "S549": _plan(
         "S549",
         "The photon energy is h c/lam and the smallest energy uncertainty is hbar/(2 T) = h/(4 pi T); the fractional uncertainty is their ratio. Find the frequency, the photon energy, the energy uncertainty, then the fraction.",
