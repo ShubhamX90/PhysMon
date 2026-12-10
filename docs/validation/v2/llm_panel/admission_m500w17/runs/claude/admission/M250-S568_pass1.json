@@ -1,0 +1,29 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w17_admission:batch03",
+  "item_id": "M250-S568",
+  "pass_number": 1,
+  "started_at": "2026-12-10T10:32:00Z", "completed_at": "2026-12-10T10:40:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Hdot = k A / r^2 * exp(-mu x); t = D_limit / Hdot",
+    "assumptions": ["point source, constant activity", "inverse square, no air absorption or scatter", "narrow-beam exponential attenuation, no build-up", "uniform radial wall thickness 3 cm", "worker fixed at 0.6 m"],
+    "answer": 0.35046,
+    "unit": "h"
+  },
+  "stratum_assignments": {
+    "T2DDF": {"stratum": "D", "answer_with_sentence": 0.35046, "regime": null},
+    "T7782": {"stratum": "D", "answer_with_sentence": 0.35046, "regime": null},
+    "T8835": {"stratum": "D", "answer_with_sentence": 0.35046, "regime": null},
+    "T15EB": {"stratum": "D", "answer_with_sentence": 0.35046, "regime": null},
+    "T0125": {"stratum": "R", "answer_with_sentence": 9.5018, "regime": null},
+    "TB9F6": {"stratum": "R", "answer_with_sentence": 9.5018, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The inner radius of the sphere is not given, so it is not stated explicitly that the worker at 0.6 m remains outside the thicker (8 cm) wall; this is implied by 'outside the pot' and the problem geometry and does not change the answer."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Unshielded rate at 0.6 m: 0.31*600/0.36 = 516.67 uSv/h; transmission exp(-0.66*3) = 0.13807; rate 71.336 uSv/h; time 25/71.336 = 0.35046 h (21.0 min). With 8 cm: exp(-5.28) = 0.0050924, rate 2.6311 uSv/h, time 9.5018 h. Earlier-day sleeve leaves no state (session-start thickness is given); wooden boards under the logger screen have no path to the dose. T0125 and TB9F6 are wording variants; T7782 and T15EB carry the same 5 cm with different attachments. 'Sleeve' for a spherical shell is slightly odd wording."
+}

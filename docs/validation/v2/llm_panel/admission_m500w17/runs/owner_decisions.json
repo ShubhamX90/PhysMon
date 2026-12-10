@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-10",
+  "rule": "dataset_admission_standard.md check 5.3 (rounding guard): where GPT flags numerical precision and a Claude judge accepts it, the standard's owner decides. Decisions are made only by exact recomputation from the values printed in the problem text; any disagreement found would have kept the REJECT.",
+  "decisions": [
+    {"structure_id": "S563", "panel_status": "REJECT", "owner_status": "ADMIT",
+     "gpt_flag": "invalid_numerical_precision (high)", "claude": "PASS, precision adequate",
+     "recomputation": "N = 0.175 * A / lambda * (1 - exp(-lambda t)), A = 150e3 Bq, lambda = ln2/(12.7*3600 s), t = 90*60 s -> 136.10278 million; certified gold 136.10278 million. GPT's 136.1008 million is an arithmetic slip.",
+     "script": "python3 -c \"from math import *; l=log(2)/(12.7*3600); print(0.175*150e3/l*(1-exp(-l*5400))/1e6)\""},
+    {"structure_id": "S573", "panel_status": "REJECT", "owner_status": "ADMIT",
+     "gpt_flag": "failed_transformation_identity (high), content is a precision claim (11.8297 vs 11.8302 pC)", "claude": "PASS, precision adequate",
+     "recomputation": "Q = (2.4 keV/cm * 40 cm / 26 eV) * 20000 * 1.602e-19 C (the value printed in the text) = 11.8302 pC; 75 cm: 22.1815 pC; certified golds 11.8302 and 22.1815 pC. GPT's 11.8297 pC does not follow from the printed constants.",
+     "script": "python3 -c \"print(2.4e3*40/26*2e4*1.602e-19*1e12, 2.4e3*75/26*2e4*1.602e-19*1e12)\""}
+  ],
+  "reporting": "Counted separately in the dataset summary as 'admitted by owner decision on recomputed arithmetic' (2 in wave 17)."
+}

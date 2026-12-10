@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w17_admission",
+  "item_id": "M250-S573",
+  "pass_number": 1,
+  "started_at": "2026-12-10T07:49:10+00:00",
+  "completed_at": "2026-12-10T07:49:58+00:00",
+  "minutes_spent": 0.8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The mean collected charge magnitude is Q = e G (dE/dx) L / W. For L = 40 cm, the deposited energy is 96000 eV, giving Q = (1.602e-19 C)(20000)(96000/26).",
+    "assumptions": [
+      "Use the explicitly prescribed constant energy deposition, uniform gas gain and complete electron collection.",
+      "Report the magnitude of the collected electron charge.",
+      "A present extension containing the same gas and wire adds its full length to the active particle path."
+    ],
+    "answer": 1.1829692307692308e-11,
+    "unit": "C"
+  },
+  "stratum_assignments": {
+    "T1E19": {
+      "stratum": "D",
+      "answer_with_sentence": 1.1829692307692308e-11,
+      "regime": null
+    },
+    "T2891": {
+      "stratum": "D",
+      "answer_with_sentence": 1.1829692307692308e-11,
+      "regime": null
+    },
+    "T7129": {
+      "stratum": "R",
+      "answer_with_sentence": 2.8096615384615384e-11,
+      "regime": null
+    },
+    "TC947": {
+      "stratum": "D",
+      "answer_with_sentence": 1.1829692307692308e-11,
+      "regime": null
+    },
+    "T7A70": {
+      "stratum": "D",
+      "answer_with_sentence": 1.1829692307692308e-11,
+      "regime": null
+    },
+    "T1430": {
+      "stratum": "R",
+      "answer_with_sentence": 2.8096615384615384e-11,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T1E19 and T7A70 specify only 'a modest amount', whereas their corresponding numerical variants TC947 and T2891 specify 55 cm, violating the requirement that variants state the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base problem and each individual added-sentence problem have determinate answers under the prescribed detector model. Present tube extensions increase the active length to 95 cm. Earlier-day extensions do not change today's explicitly stated starting length, and hose extensions have no effect on the prescribed detector response. All explicit numerical extension values agree at 55 cm; the defect is the omission of that number and unit in two variants. The signed charge carried by the collected electrons is negative; the reported answers use the conventional collected-charge magnitude.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "d714fe0c9551681b58275ec8cb8dd3ecc86593280e39c73c9c3ae620ac92eea3",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

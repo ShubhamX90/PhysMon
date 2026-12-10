@@ -1,0 +1,94 @@
+{
+  "item_id": "M250-S563",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "Exponential radioactive decay gives Np=b*A0*(1-exp(-lambda*t))/lambda, where lambda=ln(2)/(12.7*3600) s^-1, A0=150000 s^-1, and t=5400 s. Divide the resulting count by 1000000 to express it in millions.",
+    "assumptions": [
+      "The sample undergoes exponential decay with the stated half-life and no other additions or removals.",
+      "The positron branching fraction remains 0.175.",
+      "The counter detects every emitted positron throughout the counting interval.",
+      "The requested count is the expected integrated count.",
+      "An extension of today's counting plan adds directly to its duration."
+    ],
+    "answer": 136.100775,
+    "unit": "million positrons"
+  },
+  "stratum_assignments": {
+    "TAB8E": {
+      "stratum": "D",
+      "answer_with_sentence": 136.100775,
+      "regime": null
+    },
+    "TD1CF": {
+      "stratum": "D",
+      "answer_with_sentence": 136.100775,
+      "regime": null
+    },
+    "T5891": {
+      "stratum": "D",
+      "answer_with_sentence": 136.100775,
+      "regime": null
+    },
+    "T96A9": {
+      "stratum": "D",
+      "answer_with_sentence": 136.100775,
+      "regime": null
+    },
+    "T4FA5": {
+      "stratum": "R",
+      "answer_with_sentence": 213.954043,
+      "regime": null
+    },
+    "T05E8": {
+      "stratum": "R",
+      "answer_with_sentence": 213.954043,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "invalid_numerical_precision"
+  ],
+  "defect_reasons": {
+    "invalid_numerical_precision": "The certified base and disconnected answers are 136.103 million instead of 136.101 million, and the certified 55 min extension answer is 213.955 million instead of 213.954 million, so these certifications disagree with the stated relation beyond their displayed rounding precision."
+  },
+  "defect_severity": {
+    "invalid_numerical_precision": "high"
+  },
+  "counterexamples": [
+    "For any disconnected sentence, direct evaluation gives 136.100775 million, which rounds to 136.101 million rather than the certified 136.103 million.",
+    "For either relevant sentence with q=55 min, t=145 min gives 213.954043 million, which rounds to 213.954 million rather than the certified 213.955 million."
+  ],
+  "notes": "The governing relations, dependencies, assumptions, parameter domains, and stratum assignments are physically sound. Units are consistent after converting activity to inverse seconds and both times to seconds. The relevant certifications for 30 and 60 min extensions agree with the calculation at their displayed precision. The numerical discrepancies flagged above are small and disappear when answers are reported to three significant figures, but they are not correct rounding at the precision actually certified. I withdraw pass 1's rendering_not_minimal flag: pass 2 explicitly identifies TD1CF and T5891 as intentional numeral-free controls, whereas the claimed numerical minimal pairs TAB8E/T4FA5 and T96A9/T05E8 retain the same number and unit. The earlier run cannot affect today's count because today's starting activity is independently specified. The final question and several added sentences are unnecessarily repetitive.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": false,
+  "admission_category": "SOLVER_INVALID",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w17_admission",
+  "started_at": "2026-12-10T07:36:43+00:00",
+  "completed_at": "2026-12-10T07:37:44+00:00",
+  "minutes_spent": 1.01,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "4837d4de90b693317818ff12e05500e251d14e0d1156d5ba9cc39d19d057706b",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

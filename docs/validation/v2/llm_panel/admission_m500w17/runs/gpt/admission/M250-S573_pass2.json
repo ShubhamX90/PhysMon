@@ -1,0 +1,93 @@
+{
+  "item_id": "M250-S573",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "The collected charge magnitude is Q = e G (dE/dx) L/W. Converting the energy loss to 2400 eV/cm and the charge to pC gives Q = (1.602e-19)(20000)(2400)L(1e12)/26 = 0.2957423076923077 L pC, with L in cm.",
+    "assumptions": [
+      "Use the stated constant energy loss, ion-pair production, uniform gain and complete collection.",
+      "Interpret collected charge as its magnitude.",
+      "A present extension adds its length to the active particle path.",
+      "Today's stated initial active length supersedes the earlier run's configuration."
+    ],
+    "answer": 11.829692307692309,
+    "unit": "pC"
+  },
+  "stratum_assignments": {
+    "T1E19": {
+      "stratum": "D",
+      "answer_with_sentence": 11.829692307692309,
+      "regime": null
+    },
+    "T2891": {
+      "stratum": "D",
+      "answer_with_sentence": 11.829692307692309,
+      "regime": null
+    },
+    "T7129": {
+      "stratum": "R",
+      "answer_with_sentence": 28.096615384615387,
+      "regime": null
+    },
+    "TC947": {
+      "stratum": "D",
+      "answer_with_sentence": 11.829692307692309,
+      "regime": null
+    },
+    "T7A70": {
+      "stratum": "D",
+      "answer_with_sentence": 11.829692307692309,
+      "regime": null
+    },
+    "T1430": {
+      "stratum": "R",
+      "answer_with_sentence": 28.096615384615387,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "failed_transformation_identity"
+  ],
+  "defect_reasons": {
+    "failed_transformation_identity": "The certified base and disconnected answers should round to 11.8297 pC, and the relevant answer at a 35 cm extension should round to 22.1807 pC; the supplied 11.8302 and 22.1815 pC do not follow from the stated relations and constants at their displayed precision."
+  },
+  "defect_severity": {
+    "failed_transformation_identity": "high"
+  },
+  "counterexamples": [
+    "For either relevant sentence with a 35 cm extension, L = 75 cm and Q = 22.180673076923077 pC, whereas the certified answer is 22.1815 pC.",
+    "For every disconnected sentence, L = 40 cm and Q = 11.829692307692308 pC, whereas the certified answer is 11.8302 pC."
+  ],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": false,
+  "admission_category": "SOLVER_INVALID",
+  "notes": "All stratum assignments and dependency claims agree with my pass-1 physics. Relevant extensions of 55 and 60 cm give 28.0966153846 and 29.5753846154 pC, respectively, correctly rounded in the packet. The other numerical discrepancies are small but exceed rounding at the displayed precision. The relations are dimensionally correct when keV and eV are converted consistently, and C is converted to pC. I withdraw the pass-1 rendering flag: the additional claims explicitly identify T1E19 and T7A70 as intentional numeral-free controls, rather than same-number minimal pairs. Both explicitly claimed minimal pairs retain the same number and unit and change the intended attachment or event. The collected electron charge is negative if signed; the positive answers conventionally report its magnitude.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w17_admission",
+  "started_at": "2026-12-10T07:49:58+00:00",
+  "completed_at": "2026-12-10T07:50:58+00:00",
+  "minutes_spent": 0.99,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "6f9bf2ea05f9b8b1e483e5f3d03223c38f9da3455e1b559e9a74228ef0c9cf59",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

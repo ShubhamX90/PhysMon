@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w17_admission",
+  "item_id": "M250-S577",
+  "pass_number": 1,
+  "started_at": "2026-12-10T07:45:19+00:00",
+  "completed_at": "2026-12-10T07:45:58+00:00",
+  "minutes_spent": 0.65,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The expected recorded count is N = [F × 6/(4πr²)] × [0.13M/m_p] × σ × ε × t. With r = 2500 cm and t = 432000 s, N = 77548.7. Lengthening the current exposure by 4 d gives t = 777600 s and N = 139587.7.",
+    "assumptions": [
+      "The requested count means the expected number of recorded interactions.",
+      "The stated reactor output, detector properties and recording efficiency remain constant throughout the exposure.",
+      "One day is 86400 seconds."
+    ],
+    "answer": 77548.7,
+    "unit": "recorded interactions"
+  },
+  "stratum_assignments": {
+    "T22D3": {
+      "stratum": "D",
+      "answer_with_sentence": 77548.7,
+      "regime": null
+    },
+    "TEB4D": {
+      "stratum": "R",
+      "answer_with_sentence": 139587.7,
+      "regime": null
+    },
+    "T983E": {
+      "stratum": "D",
+      "answer_with_sentence": 77548.7,
+      "regime": null
+    },
+    "TB275": {
+      "stratum": "R",
+      "answer_with_sentence": 139587.7,
+      "regime": null
+    },
+    "T5C5D": {
+      "stratum": "D",
+      "answer_with_sentence": 77548.7,
+      "regime": null
+    },
+    "T1781": {
+      "stratum": "D",
+      "answer_with_sentence": 77548.7,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T5C5D and T1781 replace the explicit duration increment of 4 d in the corresponding variants with an unspecified 'modest amount', violating the required matching number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The physics and expected counts are well-posed. An extension of an earlier run does not change today's explicitly stated plan, and the incubator has no physical path to the detector count. The unspecified increments in the two disconnected sentences do not themselves cause answer ambiguity; the defect is their failure to preserve the quantitative content required of the variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "f0ffae61ed4d3341e42e93061f1cdacaa1c0845ab3feba37aea12fc91a0b4dfa",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

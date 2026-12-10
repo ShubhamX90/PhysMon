@@ -1,0 +1,83 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w17_admission",
+  "item_id": "M250-S576",
+  "pass_number": 2,
+  "started_at": "2026-12-10T07:43:02+00:00",
+  "completed_at": "2026-12-10T07:43:40+00:00",
+  "minutes_spent": 0.63,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "With thickness x in mm, the deposited energy is 200x keV, the Poisson mean is lambda = 200x*10*0.0004 = 0.8x, and P0 = exp(-lambda). The base thickness of 4 mm gives lambda = 3.2.",
+    "assumptions": [
+      "The stated normal trajectory, energy deposition, photon yield, collection fraction and Poisson model apply.",
+      "A plate added to the paddle today increases its traversed scintillator thickness and follows the stated collection model.",
+      "Today's explicitly specified initial thickness determines the initial state regardless of earlier-run modifications."
+    ],
+    "answer": 0.04076220397836621,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "T901A": {
+      "stratum": "D",
+      "answer_with_sentence": 0.04076220397836621,
+      "regime": null
+    },
+    "TE5C0": {
+      "stratum": "D",
+      "answer_with_sentence": 0.04076220397836621,
+      "regime": null
+    },
+    "TA8C7": {
+      "stratum": "D",
+      "answer_with_sentence": 0.04076220397836621,
+      "regime": null
+    },
+    "T1A4A": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0007465858083766792,
+      "regime": null
+    },
+    "T573B": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0007465858083766792,
+      "regime": null
+    },
+    "T2D2C": {
+      "stratum": "D",
+      "answer_with_sentence": 0.04076220397836621,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "I withdraw pass 1's rendering_not_minimal flag: pass 2 explicitly identifies T901A and TE5C0 as numeral-free controls, not numerical minimal pairs. Their twin descriptions accurately describe the replacement of '5 mm' with 'a modest amount'. Both explicitly claimed numerical minimal pairs preserve 5 mm and change the attachment as intended. For either relevant sentence, added thicknesses of 1.5, 5 and 6 mm give exp(-4.4) = 0.0122773399, exp(-7.2) = 0.000746585808 and exp(-8) = 0.000335462628, respectively. All certified answers are correctly rounded. Disconnected sentences preserve exp(-3.2). The governing relations are consistent quantity equations; numerical substitution requires the ordinary conversions between millimetres and centimetres and between MeV and keV. No K regime is claimed or needed.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "d4cac74f32fad018619a1d097a7a01dc4f8e71e2317f97c5f97e495010718ef4",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

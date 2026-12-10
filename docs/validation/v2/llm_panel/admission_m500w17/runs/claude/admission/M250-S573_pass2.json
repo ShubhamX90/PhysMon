@@ -1,0 +1,34 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w17_admission:batch05",
+  "item_id": "M250-S573",
+  "pass_number": 2,
+  "started_at": "2026-12-10T10:06:30Z", "completed_at": "2026-12-10T10:12:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Q = G * e * (dE * x / W)",
+    "assumptions": ["constant mean loss rate over the whole active length", "all energy deposited", "W = 26 eV, one electron per pair", "uniform gain 20000, full collection", "active length 40 cm unless extended during the session before the beam"],
+    "answer": 11.8302,
+    "unit": "pC"
+  },
+  "stratum_assignments": {
+    "T1E19": {"stratum": "D", "answer_with_sentence": 11.8302, "regime": null},
+    "T2891": {"stratum": "D", "answer_with_sentence": 11.8302, "regime": null},
+    "T7129": {"stratum": "R", "answer_with_sentence": 28.0966, "regime": null},
+    "TC947": {"stratum": "D", "answer_with_sentence": 11.8302, "regime": null},
+    "T7A70": {"stratum": "D", "answer_with_sentence": 11.8302, "regime": null},
+    "T1430": {"stratum": "R", "answer_with_sentence": 28.0966, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The scene clause says the hose 'runs from the power supply to the tap' and is 'too short to reach the tap', which reads slightly self-contradictory; 'runs towards the tap' would be cleaner, and it concerns only a disconnected object."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Verified certified answers: x+q = 75, 95, 100 cm give 22.1815, 28.0966, 29.5754 pC; base 40 cm gives 11.8302 pC (agrees with my pass 1, 1.1830e-11 C). Strata agree with pass 1. Minimal pairs: T2891/T7129 differ only in the time attachment (earlier day vs during the session) with same 55 cm; TC947/T1430 both 55 cm, differing in the object (hose vs tube), with some extra wording difference ('to reach the tap', phrasing of the join) that is acceptable. Numeral-free twins T1E19/T7A70 are by design, resolving my pass-1 note. Unit conversion keV/cm * cm / eV handled correctly (factor 1000)."
+}

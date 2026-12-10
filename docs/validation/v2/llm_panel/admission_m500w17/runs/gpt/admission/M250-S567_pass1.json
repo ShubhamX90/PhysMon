@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w17_admission",
+  "item_id": "M250-S567",
+  "pass_number": 1,
+  "started_at": "2026-12-10T07:44:55+00:00",
+  "completed_at": "2026-12-10T07:46:02+00:00",
+  "minutes_spent": 1.12,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For sequential radioactive decay, let a=ln(2)/(2.611 h), b=ln(2)/(3.54 h), and N0=A0/a using consistent time units. Chemical separation gives NY(0)=NZr(0)=0. Conservation and the Bateman equations give NZr(t)=N0[1-(a exp(-bt)-b exp(-at))/(a-b)]. With A0=5e6 s^-1, N0=6.7804e10 atoms; at t=4 h, NZr=1.5644e10 atoms.",
+    "assumptions": [
+      "The stated half-lives govern constant first-order decay rates.",
+      "Separation initially removes all yttrium and zirconium decay products.",
+      "The requested atom count is the expected radioactive-decay population.",
+      "A postponement of today's count changes its specified age from 240 min to 310 min."
+    ],
+    "answer": 15644000000.0,
+    "unit": "atoms"
+  },
+  "stratum_assignments": {
+    "T52DA": {
+      "stratum": "R",
+      "answer_with_sentence": 22203000000.0,
+      "regime": null
+    },
+    "T5131": {
+      "stratum": "D",
+      "answer_with_sentence": 15644000000.0,
+      "regime": null
+    },
+    "T2C60": {
+      "stratum": "D",
+      "answer_with_sentence": 15644000000.0,
+      "regime": null
+    },
+    "T8A99": {
+      "stratum": "R",
+      "answer_with_sentence": 22203000000.0,
+      "regime": null
+    },
+    "T0120": {
+      "stratum": "D",
+      "answer_with_sentence": 15644000000.0,
+      "regime": null
+    },
+    "T46B6": {
+      "stratum": "D",
+      "answer_with_sentence": 15644000000.0,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T2C60 and T46B6 replace the explicit '70 min' used in their corresponding variants T5131 and T0120 with 'a modest amount', violating the required preservation of the number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics is well-posed. Today's postponement changes the counting age to 310 min; a postponement in an earlier run and either oven-timer extension have no physical path to today's zirconium population. The invalid verdict concerns the required variant construction, not the decay calculation.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "834460ea2399686ded270b24762e9cc40d107d0220f764be6e61d9031b5269b7",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

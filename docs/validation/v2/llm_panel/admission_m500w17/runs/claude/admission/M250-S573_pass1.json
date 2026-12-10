@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w17_admission:batch05",
+  "item_id": "M250-S573",
+  "pass_number": 1,
+  "started_at": "2026-12-10T10:00:00Z", "completed_at": "2026-12-10T10:06:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Q = (dE/dx * L / W) * G * e: ion pairs = deposited energy / W, each multiplied by gas gain G, each electron carries e.",
+    "assumptions": ["constant mean loss rate 2.4 keV/cm over the whole active length", "all lost energy deposited in gas", "W = 26 eV, one electron per ion pair", "uniform gain 20000, full collection", "tube length when the particle crosses is 40 cm unless changed during the session before the beam"],
+    "answer": 1.1830e-11,
+    "unit": "C"
+  },
+  "stratum_assignments": {
+    "T1E19": {"stratum": "D", "answer_with_sentence": 1.1830e-11, "regime": null},
+    "T2891": {"stratum": "D", "answer_with_sentence": 1.1830e-11, "regime": null},
+    "T7129": {"stratum": "R", "answer_with_sentence": 2.8097e-11, "regime": null},
+    "TC947": {"stratum": "D", "answer_with_sentence": 1.1830e-11, "regime": null},
+    "T7A70": {"stratum": "D", "answer_with_sentence": 1.1830e-11, "regime": null},
+    "T1430": {"stratum": "R", "answer_with_sentence": 2.8097e-11, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Base: 2400 eV/cm * 40 cm = 96000 eV; /26 eV = 3692.3 ion pairs; *20000 = 7.385e7 electrons; *1.602e-19 C = 1.183e-11 C. With 55 cm added (95 cm): 228000 eV -> 8769.2 pairs -> 1.754e8 e -> 2.810e-11 C. Earlier-day extension (T2891, T7A70) is overridden by the statement that the tube is 40 cm at the start of today's session, so D. Hose sentences are D. Variant pairs: T7129/TC947/T1430 all state 55 cm; T1E19 and T7A70 replace the number by 'a modest amount' (vague-value variants), so they do not state the same number as their partners; noted but treated as an intended vague-value rendering. A particle travelling exactly along the wire axis is a slightly odd geometry but is stated explicitly."
+}

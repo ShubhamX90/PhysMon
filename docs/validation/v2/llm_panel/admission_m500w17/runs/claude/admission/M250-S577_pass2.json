@@ -1,0 +1,34 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w17_admission:batch03",
+  "item_id": "M250-S577",
+  "pass_number": 2,
+  "started_at": "2026-12-10T10:08:00Z", "completed_at": "2026-12-10T10:14:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "N = eps * [F*nv / (4 pi d^2)] * sg * (M h / mp) * t",
+    "assumptions": ["isotropic point source", "no absorption or oscillation", "uniform flux, no attenuation in detector", "constant fission rate", "t = 5 d = 432000 s"],
+    "answer": 77549,
+    "unit": "interactions (count) = 77.5487 thousand"
+  },
+  "stratum_assignments": {
+    "T22D3": {"stratum": "D", "answer_with_sentence": 77549, "regime": null},
+    "TEB4D": {"stratum": "R", "answer_with_sentence": 139588, "regime": null},
+    "T983E": {"stratum": "D", "answer_with_sentence": 77549, "regime": null},
+    "TB275": {"stratum": "R", "answer_with_sentence": 139588, "regime": null},
+    "T5C5D": {"stratum": "D", "answer_with_sentence": 77549, "regime": null},
+    "T1781": {"stratum": "D", "answer_with_sentence": 77549, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "Target unit is 'thousand' interactions while the question simply asks 'how many'; a conventional scaling not written in the question, harmless for grading."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Recomputed: recorded rate 0.17951 /s; 5 d -> 77548.7 (77.5487 thousand); 8.5 d -> 131833; 9 d -> 139588; 15 d -> 232646. All certified answers match. Relations are dimensionally consistent (d must be converted to cm to match sg in cm^2; done correctly in the numbers). D rationales hold: past-run lengthening leaves no state; incubator timer has no path to the detector. Minimal pairs T22D3/TB275 and T983E/TEB4D share the same 4 d and differ only in attachment (time of the change, or object). Numeral-free controls T5C5D and T1781 are faithful twins. Pass-2 agrees with pass 1."
+}

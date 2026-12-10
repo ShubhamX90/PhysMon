@@ -1,0 +1,28 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w17_admission:batch02",
+  "item_id": "M250-S563",
+  "pass_number": 2,
+  "started_at": "2026-12-10T10:34:00Z", "completed_at": "2026-12-10T10:38:00Z", "minutes_spent": 4,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "N = f * A0 * tau * (1 - exp(-lambda t)), tau = T_half/ln 2",
+    "assumptions": ["exponential decay of a single nuclide", "counting starts when activity is A0 and runs continuously", "100% detection of positrons, nothing else counted"],
+    "answer": 136.10,
+    "unit": "million"
+  },
+  "stratum_assignments": {
+    "TAB8E": {"stratum": "D", "answer_with_sentence": 136.103, "regime": null},
+    "TD1CF": {"stratum": "D", "answer_with_sentence": 136.103, "regime": null},
+    "T5891": {"stratum": "D", "answer_with_sentence": 136.103, "regime": null},
+    "T96A9": {"stratum": "D", "answer_with_sentence": 136.103, "regime": null},
+    "T4FA5": {"stratum": "R", "answer_with_sentence": 213.955, "regime": null},
+    "T05E8": {"stratum": "R", "answer_with_sentence": 213.955, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Agrees with pass 1 (my 136.104 million vs certified 136.103 is hand-arithmetic rounding). Recomputed R answers: q=30 (t=2 h, 1-e^-0.10916=0.103412) -> 179.05 million; q=55 -> 213.955; q=60 (t=2.5 h, 1-e^-0.13645=0.127547) -> 220.84. All match. Pairs T96A9/T05E8 and TAB8E/T4FA5 share 55 min and differ only in attachment/time; numeral-free twins match their D twins. Today's planned length is stated explicitly, so the earlier-day plan change leaves no state."
+}

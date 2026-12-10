@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w17_admission:batch02",
+  "item_id": "M250-S566",
+  "pass_number": 1,
+  "started_at": "2026-12-10T10:15:00Z", "completed_at": "2026-12-10T10:21:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "D = phi * t * E * (mu_en/rho) * exp(-mu d)",
+    "assumptions": ["narrow-beam exponential attenuation, no scatter reaching the point", "charged-particle equilibrium", "constant fluence rate over the exposure", "stated flux density applies at the free surface as it stands during the exposure"],
+    "answer": 2.6961e-4,
+    "unit": "Gy"
+  },
+  "stratum_assignments": {
+    "TA8B0": {"stratum": "D", "answer_with_sentence": 2.6961e-4, "regime": null},
+    "T1FC0": {"stratum": "D", "answer_with_sentence": 2.6961e-4, "regime": null},
+    "TC33D": {"stratum": "D", "answer_with_sentence": 2.6961e-4, "regime": null},
+    "T66E4": {"stratum": "R", "answer_with_sentence": 1.6074e-4, "regime": null},
+    "T63BD": {"stratum": "R", "answer_with_sentence": 1.6074e-4, "regime": null},
+    "T2BFB": {"stratum": "D", "answer_with_sentence": 2.6961e-4, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Fluence at surface 2e5*600 = 1.2e8 cm^-2; energy fluence 1.2e8*0.662*1.602e-13 = 1.27263e-5 J/cm^2; times 0.0326 cm^2/g = 4.14877e-7 J/g = 4.14877e-4 Gy unattenuated. Depth 5 cm: exp(-0.431)=0.64986 -> 2.6961e-4 Gy (0.26961 mGy). Depth 11 cm: exp(-0.9482)=0.38744 -> 1.6074e-4 Gy. The stated surface flux density is read as applying at the free surface as it stands during the exposure (the beam 'enters the free surface'), so topping up adds 6 cm of attenuating water. Earlier-day top-ups do not change today's depth, stated explicitly at session start. Wash-basin sentences disconnected. All numeric sentences state 6 cm; numeral-free sentences both 'a modest amount'."
+}

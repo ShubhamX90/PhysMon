@@ -1,0 +1,23 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w17_admission:batch04",
+  "item_id": "M250-S578",
+  "pass_number": 2,
+  "started_at": "2026-12-10T11:02:00Z", "completed_at": "2026-12-10T11:08:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Nd = eps * Rs * T * (exp(-t0/tau) - exp(-(t0+w)/tau))", "assumptions": ["constant stop rate", "every muon followed to decay", "answer is the expected count"], "answer": 322.791, "unit": "thousand"},
+  "stratum_assignments": {
+    "T35E1": {"stratum": "D", "answer_with_sentence": 322.791, "regime": null},
+    "TF2AE": {"stratum": "D", "answer_with_sentence": 322.791, "regime": null},
+    "T09F3": {"stratum": "R", "answer_with_sentence": 495.952, "regime": null},
+    "TB500": {"stratum": "D", "answer_with_sentence": 322.791, "regime": null},
+    "T27AD": {"stratum": "D", "answer_with_sentence": 322.791, "regime": null},
+    "TEAE6": {"stratum": "R", "answer_with_sentence": 495.952, "regime": null}
+  },
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Base 322.791 thousand agrees with my pass-1 322,792 (last-digit hand rounding). Checked R answers: close at 3.6 us -> exp(-1.6386)=0.194252, 0.639294*648000 = 414,262; 5.9 us -> 495,952; 7.4 us -> exp(-3.36823)=0.034451, 0.799095*648000 = 517,814. Minimal pairs T27AD/T09F3 and TB500/TEAE6 share 3.5 us and differ only in attachment/timing; numeral-free twins match. The phrase 'register in all during the run' versus muons decaying just after the run ends is numerically immaterial (microsecond tail of a 2 h run) and the problem states every muon is followed to decay. No disagreement with pass 1."
+}

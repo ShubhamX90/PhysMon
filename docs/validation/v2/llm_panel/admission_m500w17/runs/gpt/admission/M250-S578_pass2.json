@@ -1,0 +1,89 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w17_admission",
+  "item_id": "M250-S578",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "The expected registered count is N = eps*Rs*T*[exp(-t0/tau)-exp(-(t0+w)/tau)], with T converted to seconds. Thus N = 0.6*150*7200*[exp(-0.4/2.197)-exp(-2.4/2.197)] = 322791.46 decays. Extending the closing time by q replaces w by w+q. For q = 1.2, 3.5 and 5 microseconds, the expected counts in thousands are respectively 414.262, 495.952 and 517.814 at the authors' precision.",
+    "assumptions": [
+      "The requested number is interpreted as the expected count.",
+      "The registration probability applies conditionally to decays inside the window.",
+      "The explicitly stated follow-up includes decays occurring after the stopping run ends."
+    ],
+    "answer": 322.79146,
+    "unit": "thousand"
+  },
+  "stratum_assignments": {
+    "T35E1": {
+      "stratum": "D",
+      "answer_with_sentence": 322.79146,
+      "regime": null
+    },
+    "TF2AE": {
+      "stratum": "D",
+      "answer_with_sentence": 322.79146,
+      "regime": null
+    },
+    "T09F3": {
+      "stratum": "R",
+      "answer_with_sentence": 495.95166,
+      "regime": null
+    },
+    "TB500": {
+      "stratum": "D",
+      "answer_with_sentence": 322.79146,
+      "regime": null
+    },
+    "T27AD": {
+      "stratum": "D",
+      "answer_with_sentence": 322.79146,
+      "regime": null
+    },
+    "TEAE6": {
+      "stratum": "R",
+      "answer_with_sentence": 495.95166,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "other"
+  ],
+  "defect_reasons": {
+    "other": "The question asks how many decays register without explicitly requesting the expected number, although its stochastic model determines an expectation rather than a realized count."
+  },
+  "defect_severity": {
+    "other": "medium"
+  },
+  "counterexamples": [],
+  "notes": "All certified answers agree with the exponential model after expressing counts in the specified target unit of thousands. The relations require converting the run duration from hours to seconds; this is an ordinary unit conversion. Historical window changes leave today's explicitly specified initial window unchanged, and the test-pulse oscilloscope has no stated causal path to registrations. The quantified minimal pairs preserve the number and unit and change the intended attachment. I withdraw the pass-1 rendering_not_minimal flag because the authors explicitly identify the two unquantified sentences as numeral-free controls, not as quantified minimal pairs. Their stated twin relationships accurately describe the wording changes. The expectation wording remains a medium clarity defect under the conventional expected-count interpretation. No external information was accessed.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_VALID_LANGUAGE_AMBIGUOUS",
+  "started_at": "2026-12-10T07:41:58+00:00",
+  "completed_at": "2026-12-10T07:42:35+00:00",
+  "minutes_spent": 0.6,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "7535194c8fcc47363e63731f6c325ead4b4ed8f368a85be0ecce7ec330a99f98",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

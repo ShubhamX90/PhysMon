@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w17_admission",
+  "item_id": "M250-S563",
+  "pass_number": 1,
+  "started_at": "2026-12-10T07:35:48+00:00",
+  "completed_at": "2026-12-10T07:36:43+00:00",
+  "minutes_spent": 0.93,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Radioactive decay gives A(t)=A0 exp(-lambda t), with lambda=ln(2)/(12.7*3600 s). The integrated positron count is N=0.175*A0*(1-exp(-lambda*T))/lambda. For A0=150000 s^-1 and T=5400 s, N is approximately 136100775 positrons.",
+    "assumptions": [
+      "The stated half-life governs exponential decay throughout counting.",
+      "The stated positron fraction applies throughout counting.",
+      "The base counting duration is 90 min.",
+      "The requested count is the ideal integrated count, without a statistical fluctuation calculation."
+    ],
+    "answer": 136100775,
+    "unit": "positrons"
+  },
+  "stratum_assignments": {
+    "TAB8E": {
+      "stratum": "D",
+      "answer_with_sentence": 136100775,
+      "regime": null
+    },
+    "TD1CF": {
+      "stratum": "D",
+      "answer_with_sentence": 136100775,
+      "regime": null
+    },
+    "T5891": {
+      "stratum": "D",
+      "answer_with_sentence": 136100775,
+      "regime": null
+    },
+    "T96A9": {
+      "stratum": "D",
+      "answer_with_sentence": 136100775,
+      "regime": null
+    },
+    "T4FA5": {
+      "stratum": "R",
+      "answer_with_sentence": 213954043,
+      "regime": null
+    },
+    "T05E8": {
+      "stratum": "R",
+      "answer_with_sentence": 213954043,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TD1CF and T5891 specify only 'a modest amount', whereas their numerical counterparts TAB8E and T96A9 specify 55 min, violating the requirement that variants retain the same stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics is well-posed. The side-bench stirrer and a counting extension restricted to an earlier day's run do not affect today's count. Both current-run extensions change the duration to 145 min, giving approximately 2.14e8 positrons; the base answer rounds to 1.36e8 positrons. The invalid verdict concerns the required numerical matching of sentence variants. The final question's repetitive wording is understandable but unnatural.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "e9d90d607acc96ce0d0131ce922c7b5654714ffcdcc392a0a31e77465559d31b",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

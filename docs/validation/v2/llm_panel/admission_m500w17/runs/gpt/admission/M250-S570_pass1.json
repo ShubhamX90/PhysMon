@@ -1,0 +1,86 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w17_admission",
+  "item_id": "M250-S570",
+  "pass_number": 1,
+  "started_at": "2026-12-10T07:47:55+00:00",
+  "completed_at": "2026-12-10T07:48:40+00:00",
+  "minutes_spent": 0.75,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Conservation of nonrelativistic momentum and kinetic energy gives E_out = E_in [(cos(theta) + sqrt(A^2 - sin(theta)^2))/(1 + A)]^2, where A = 1.996 and theta is the neutron's laboratory scattering angle. With E_in = 2 MeV and theta = 35 degrees, E_out = 1.66180 MeV.",
+    "assumptions": [
+      "The collision is a single elastic collision with the specified free deuteron initially at rest.",
+      "The detector line of sight specifies the outgoing neutron direction.",
+      "For the base problem, the detector has the specified 35-degree orientation, with no subsequent rotation described."
+    ],
+    "answer": 1.6618,
+    "unit": "MeV"
+  },
+  "stratum_assignments": {
+    "T4119": {
+      "stratum": "R",
+      "answer_with_sentence": 0.812672,
+      "regime": null
+    },
+    "T8D3E": {
+      "stratum": "D",
+      "answer_with_sentence": 1.6618,
+      "regime": null
+    },
+    "T6D37": {
+      "stratum": "R",
+      "answer_with_sentence": 0.812672,
+      "regime": null
+    },
+    "T424B": {
+      "stratum": "D",
+      "answer_with_sentence": 1.6618,
+      "regime": null
+    },
+    "T0229": {
+      "stratum": "D",
+      "answer_with_sentence": 1.6618,
+      "regime": null
+    },
+    "T0B41": {
+      "stratum": "D",
+      "answer_with_sentence": 1.6618,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T8D3E and T0229 replace the specified 45-degree rotation with 'a modest amount', so the variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "An earlier-day detector rotation of 5 degrees satisfies T8D3E's description of a modest amount but does not satisfy T0B41's specified 45-degree rotation."
+  ],
+  "notes": "The scattering physics and the individual numerical answers are well-posed. T4119 and T6D37 change the counting angle to 80 degrees. Earlier-day detector rotations cannot change today's explicitly specified starting orientation; cupboard-door rotations have no physical path to the scattering energy. The invalid verdict concerns the required numerical identity across sentence variants. The cupboard and historical details make the presentation artificial.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "86ee6777cc7bfe91d7d5272d40c05621a9793ea266e02fb46a20c63bfc2f8fdd",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

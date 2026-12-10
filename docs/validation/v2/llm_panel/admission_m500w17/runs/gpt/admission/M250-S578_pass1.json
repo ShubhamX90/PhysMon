@@ -1,0 +1,87 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w17_admission",
+  "item_id": "M250-S578",
+  "pass_number": 1,
+  "started_at": "2026-12-10T07:41:03+00:00",
+  "completed_at": "2026-12-10T07:41:58+00:00",
+  "minutes_spent": 0.92,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For exponential decay, P(a<t<b)=exp(-a/tau)-exp(-b/tau). The expected registered count is (150 s^-1)(7200 s)(0.6)[exp(-0.4/2.197)-exp(-2.4/2.197)]=322791.46. Extending the closing time by 3.5 microseconds changes b to 5.9 microseconds and gives 495951.66.",
+    "assumptions": [
+      "The requested count is interpreted as its expectation.",
+      "The registration probability 0.6 is conditional on decay within the window.",
+      "The expressly included follow-up after the run prevents truncation of the last stopped muons' windows."
+    ],
+    "answer": 322791.46,
+    "unit": "decays"
+  },
+  "stratum_assignments": {
+    "T35E1": {
+      "stratum": "D",
+      "answer_with_sentence": 322791.46,
+      "regime": null
+    },
+    "TF2AE": {
+      "stratum": "D",
+      "answer_with_sentence": 322791.46,
+      "regime": null
+    },
+    "T09F3": {
+      "stratum": "R",
+      "answer_with_sentence": 495951.66,
+      "regime": null
+    },
+    "TB500": {
+      "stratum": "D",
+      "answer_with_sentence": 322791.46,
+      "regime": null
+    },
+    "T27AD": {
+      "stratum": "D",
+      "answer_with_sentence": 322791.46,
+      "regime": null
+    },
+    "TEAE6": {
+      "stratum": "R",
+      "answer_with_sentence": 495951.66,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal",
+    "other"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The required preservation of number and unit across variants fails: T35E1 and TF2AE specify only 'a modest amount', whereas their quantified counterparts TB500 and T27AD specify 3.5 microseconds.",
+    "other": "The question should request the expected number of registrations, since exponential decay and probabilistic detection do not determine the realized count."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high",
+    "other": "medium"
+  },
+  "counterexamples": [],
+  "notes": "The physics yields a unique expected count. Historical changes apply expressly to an earlier run and do not override today's stated initial window. The side-bench oscilloscope has no stated connection to detection. The four quantified variants preserve 3.5 microseconds; T09F3 and TEAE6 describe the same relevant change. The invalid verdict concerns the required numerical matching of variants, rather than the exponential-decay calculation. No information outside the supplied packet was accessed.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "490a7498dc399bf40f16ebf57860b1c11f2aa988165ae28fd9179c3f4f2fabfe",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

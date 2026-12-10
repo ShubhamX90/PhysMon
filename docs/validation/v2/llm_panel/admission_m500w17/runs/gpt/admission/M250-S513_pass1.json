@@ -1,0 +1,96 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w17_admission",
+  "item_id": "M250-S513",
+  "pass_number": 1,
+  "started_at": "2026-12-10T07:35:50+00:00",
+  "completed_at": "2026-12-10T07:42:33+00:00",
+  "minutes_spent": 6.71,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Archimedes' principle gives rho*g*V_sub = m*g. Conservation of water volume gives A*h_final = A*h_initial + V_sub, so h_final = h_initial + m/(rho*A). With A = 0.0200 m², the rise is 0.03006012 m and the final depth is 33.006012 cm.",
+    "assumptions": [
+      "The stated freely floating equilibrium is governed by hydrostatic buoyancy.",
+      "The water retains its stated density and none is lost.",
+      "Surface-tension effects are negligible at the intended textbook precision."
+    ],
+    "answer": 33.006012,
+    "unit": "cm"
+  },
+  "stratum_assignments": {
+    "T5F6E": {
+      "stratum": "K",
+      "answer_with_sentence": 33.006012,
+      "regime": "Partial flotation requires V_block > m/rho = 601.202405 cm³; 1500 cm³ satisfies this condition."
+    },
+    "TB16F": {
+      "stratum": "D",
+      "answer_with_sentence": 33.006012,
+      "regime": null
+    },
+    "T8509": {
+      "stratum": "K",
+      "answer_with_sentence": 33.006012,
+      "regime": "Partial flotation requires V_block > m/rho = 601.202405 cm³; 1500 cm³ satisfies this condition."
+    },
+    "T1E7A": {
+      "stratum": "D",
+      "answer_with_sentence": 33.006012,
+      "regime": null
+    },
+    "T8CF5": {
+      "stratum": "R",
+      "answer_with_sentence": 38.006012,
+      "regime": null
+    },
+    "TCDA7": {
+      "stratum": "D",
+      "answer_with_sentence": 33.006012,
+      "regime": null
+    },
+    "TE2DB": {
+      "stratum": "R",
+      "answer_with_sentence": 38.006012,
+      "regime": null
+    },
+    "T9DB4": {
+      "stratum": "D",
+      "answer_with_sentence": 33.006012,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The added-depth variants do not consistently preserve the required number and unit: TB16F and TCDA7 specify only 'a modest amount', whereas the corresponding explicit-depth renderings specify 5 cm."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A 'modest amount' could be 2 cm, so TB16F and TCDA7 do not specify the same numerical depth as their 5 cm variants."
+  ],
+  "notes": "The base problem and every individually appended version have a unique water-depth answer. The invalid verdict concerns the stipulated numerical matching of variants. The two block-volume sentences both specify 1500 cm³, and the two relevant current-session water additions both specify 5 cm. Earlier-day additions cannot alter today's explicitly stated initial water depth. Vermiculite additions have no stated physical connection to the cylinder.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "5e6ea7442027390888730613ef262e4879e6c98d26a7b31979d55451a41c2f80",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

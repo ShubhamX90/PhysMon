@@ -1,0 +1,86 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w17_admission",
+  "item_id": "M250-S566",
+  "pass_number": 1,
+  "started_at": "2026-12-10T07:43:08+00:00",
+  "completed_at": "2026-12-10T07:43:50+00:00",
+  "minutes_spent": 0.7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "D = rate × exposure_time × photon_energy × exp(-attenuation_coefficient × depth) × mass_energy_absorption_coefficient. Converting J/g to Gy gives D = (2e5)(600)(0.662)(1.602e-13)exp(-0.0862×5)(0.0326)(1000).",
+    "assumptions": [
+      "The stated surface photon rate remains constant throughout the 600 s exposure.",
+      "The water depth remains constant during the exposure at its value after any stated addition.",
+      "Only unscattered photons contribute, and the stated local energy-absorption model applies."
+    ],
+    "answer": 0.000269612,
+    "unit": "Gy"
+  },
+  "stratum_assignments": {
+    "TA8B0": {
+      "stratum": "D",
+      "answer_with_sentence": 0.000269612,
+      "regime": null
+    },
+    "T1FC0": {
+      "stratum": "D",
+      "answer_with_sentence": 0.000269612,
+      "regime": null
+    },
+    "TC33D": {
+      "stratum": "D",
+      "answer_with_sentence": 0.000269612,
+      "regime": null
+    },
+    "T66E4": {
+      "stratum": "R",
+      "answer_with_sentence": 0.000160739,
+      "regime": null
+    },
+    "T63BD": {
+      "stratum": "R",
+      "answer_with_sentence": 0.000160739,
+      "regime": null
+    },
+    "T2BFB": {
+      "stratum": "D",
+      "answer_with_sentence": 0.000269612,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The depth-increase variants do not all state the same number and unit as required: TA8B0 and T2BFB give only 'a modest amount', whereas the other sentences specify 6 cm."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A 'modest amount' could be 2 cm, so TA8B0 and T1FC0 can describe different basin-depth increases despite having identical dose answers."
+  ],
+  "notes": "The dose physics is well-posed and the numerical answers are determinate. Today's tank additions increase the attenuation depth from 5 cm to 11 cm. Earlier-day additions do not modify today's explicitly stated starting depth; basin additions have no physical connection to the beam. All explicitly quantified variants agree on 6 cm. The invalid verdict concerns the stated requirement for numerical matching between variants, rather than the dose calculation.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "4b24ca588e7212620955f0d03a6f4c150ae7f90e5401e0dd97a7e81c50058b9a",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

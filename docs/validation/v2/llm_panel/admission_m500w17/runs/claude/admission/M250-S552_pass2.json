@@ -1,0 +1,34 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w17_admission:batch03",
+  "item_id": "M250-S552",
+  "pass_number": 2,
+  "started_at": "2026-12-10T10:24:00Z", "completed_at": "2026-12-10T10:31:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "P = (Om/Og)^2 sin^2(Og t/2), Og = sqrt(Om^2 + Dl^2)",
+    "assumptions": ["two-level atoms from lower level", "square pulse, no decay or dephasing", "RWA", "fR = 25 kHz, d = 8 kHz, t = 20 us"],
+    "answer": 0.901538,
+    "unit": "1"
+  },
+  "stratum_assignments": {
+    "T7BFC": {"stratum": "D", "answer_with_sentence": 0.901538, "regime": null},
+    "T859B": {"stratum": "R", "answer_with_sentence": 0.686313, "regime": null},
+    "TEC0F": {"stratum": "D", "answer_with_sentence": 0.901538, "regime": null},
+    "T07C7": {"stratum": "D", "answer_with_sentence": 0.901538, "regime": null},
+    "T11D7": {"stratum": "D", "answer_with_sentence": 0.901538, "regime": null},
+    "TDA90": {"stratum": "R", "answer_with_sentence": 0.686313, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "T859B phrases the change as the synthesiser that sets the drive being stepped up by 7 kHz, which equals a 7 kHz rise of the drive only if the synthesiser output is the drive frequency; natural reading, but slightly less direct than TDA90."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Recomputed all certified answers: d=8 -> 0.901538; d=11 -> 0.82023; d=15 -> 0.68631; d=22 -> 0.42365. All match. The problem states the Rabi formula explicitly, so the model is fully specified. D claims hold: earlier-day retune leaves no state (the session-start detuning is given), lock-in amplifier has no path to the drive. Minimal pairs share 7 kHz and differ in attachment; T11D7 vs T859B differ more in wording (lock-in reference vs synthesiser) but number and unit agree. Agrees with pass 1."
+}

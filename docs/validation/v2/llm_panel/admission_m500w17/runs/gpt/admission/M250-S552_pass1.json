@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w17_admission",
+  "item_id": "M250-S552",
+  "pass_number": 1,
+  "started_at": "2026-12-10T07:46:56+00:00",
+  "completed_at": "2026-12-10T07:47:38+00:00",
+  "minutes_spent": 0.7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "P = f_R^2/(f_R^2 + delta_f^2) * sin^2(pi*t*sqrt(f_R^2 + delta_f^2)). With f_R = 25000 Hz, delta_f = 8000 Hz and t = 0.000020 s, P = 0.901538.",
+    "assumptions": [
+      "The initial lower-level population is one.",
+      "The stated drive frequency remains constant during the pulse.",
+      "The supplied coherent, rotating-wave Rabi formula applies."
+    ],
+    "answer": 0.901538,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "T7BFC": {
+      "stratum": "D",
+      "answer_with_sentence": 0.901538,
+      "regime": null
+    },
+    "T859B": {
+      "stratum": "R",
+      "answer_with_sentence": 0.686313,
+      "regime": null
+    },
+    "TEC0F": {
+      "stratum": "D",
+      "answer_with_sentence": 0.901538,
+      "regime": null
+    },
+    "T07C7": {
+      "stratum": "D",
+      "answer_with_sentence": 0.901538,
+      "regime": null
+    },
+    "T11D7": {
+      "stratum": "D",
+      "answer_with_sentence": 0.901538,
+      "regime": null
+    },
+    "TDA90": {
+      "stratum": "R",
+      "answer_with_sentence": 0.686313,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T7BFC and TEC0F specify only 'a modest amount', whereas the corresponding frequency-increment variants explicitly specify 7 kHz, violating the required matching number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics is well-posed. T859B and TDA90 increase today's detuning from 8 kHz to 15 kHz while preserving the Rabi frequency. The separate lock-in has no physical connection to the atoms, and the earlier-day statements concern a different run whose settings do not override today's stated initial detuning. The invalid verdict concerns the required variant construction: the vague increments introduce an additional difference beyond attachment.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "2cfde39b25e8f07441bf65324430365aaef491c5360b8d1351dc3bb8088315b3",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

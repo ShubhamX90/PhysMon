@@ -1,0 +1,86 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w17_admission",
+  "item_id": "M250-S564",
+  "pass_number": 1,
+  "started_at": "2026-12-10T07:32:45+00:00",
+  "completed_at": "2026-12-10T07:33:50+00:00",
+  "minutes_spent": 1.07,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The capture fraction is 1-exp(-Σd), where Σ=(ρ/M)N_A f_6 σ=331.027 m^-1. Each capture releases Q=(6.015123+1.008665-3.016049-4.002603)×931.49=4.78413264 MeV. Thus P=I Q[1-exp(-Σd)]. For d=0.002 m, P=0.00185553 W.",
+    "assumptions": [
+      "The stated density and isotope fraction describe homogeneous lithium at measurement.",
+      "Each current added layer becomes part of the slab whose heat production is counted.",
+      "Earlier modifications do not override the explicit thickness at the beginning of today's session."
+    ],
+    "answer": 0.00185553,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "TB357": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00185553,
+      "regime": null
+    },
+    "T8B3F": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00296812,
+      "regime": null
+    },
+    "TD5E0": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00185553,
+      "regime": null
+    },
+    "TAE02": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00296812,
+      "regime": null
+    },
+    "TA824": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00185553,
+      "regime": null
+    },
+    "T1B27": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00185553,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TB357 and TD5E0 specify only 'a modest amount', whereas the corresponding numerical variants specify 2.5 mm, violating the required common number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A modest increase could be 1 mm, so TB357 and TD5E0 do not establish the same quantity value as the 2.5 mm variants."
+  ],
+  "notes": "The base physics and all individual augmented problems are solvable. The invalid verdict concerns the required matching of variant values. The bench vice is physically disconnected from the slab. The earlier-day modifications are temporally disconnected from today's measurement because today's starting thickness is explicitly 2 mm. Either current lithium addition increases the measured thickness to 4.5 mm.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "d6e66405b61c92295cad1316c7586aba65d5ae2cd13f1d542ab302b5bcf9b976",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

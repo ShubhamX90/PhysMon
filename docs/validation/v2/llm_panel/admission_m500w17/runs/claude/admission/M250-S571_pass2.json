@@ -1,0 +1,34 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w17_admission:batch03",
+  "item_id": "M250-S571",
+  "pass_number": 2,
+  "started_at": "2026-12-10T10:51:00Z", "completed_at": "2026-12-10T10:55:00Z", "minutes_spent": 4,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Nr = eps * L * sg * t",
+    "assumptions": ["constant luminosity", "uninterrupted data taking of 6 h", "efficiency 0.8"],
+    "answer": 86.4,
+    "unit": "thousand events"
+  },
+  "stratum_assignments": {
+    "TC735": {"stratum": "R", "answer_with_sentence": 230.4, "regime": null},
+    "T1D52": {"stratum": "R", "answer_with_sentence": 230.4, "regime": null},
+    "TB85C": {"stratum": "D", "answer_with_sentence": 86.4, "regime": null},
+    "T3259": {"stratum": "D", "answer_with_sentence": 86.4, "regime": null},
+    "T805F": {"stratum": "D", "answer_with_sentence": 86.4, "regime": null},
+    "TD8C9": {"stratum": "D", "answer_with_sentence": 86.4, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 1, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "Target unit is 'thousand' events while the question asks simply 'how many'; a reporting scale not written in the question, harmless."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Recomputed: recorded rate 4 /s; 6 h -> 86400; 11.5 h -> 165600; 16 h -> 230400; 18 h -> 259200. All certified answers match (in thousands). Units: (1/(nb s)) * nb * s is dimensionless, consistent once t is converted from h to s. D claims hold; minimal pairs share 10 h and differ only in attachment. Agrees with pass 1."
+}

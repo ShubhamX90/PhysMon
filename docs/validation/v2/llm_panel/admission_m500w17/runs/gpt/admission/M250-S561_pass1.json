@@ -1,0 +1,84 @@
+{
+  "item_id": "M250-S561",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Absorbed dose D = E_abs/m = f A t E_beta/m. For the base exposure, D = 0.3 × 10^6 × 600 × 0.2 × 1.602e-13 / 0.080 = 7.209e-5 Gy. A 14 min extension gives t = 1440 s and D = 1.73016e-4 Gy.",
+    "assumptions": [
+      "The stated mean beta energy determines the mean emitted energy per decay.",
+      "The stated activity and absorbed fraction apply throughout the exposure.",
+      "An extension of today's planned exposure is added to its original 10 min duration."
+    ],
+    "answer": 7.209e-05,
+    "unit": "Gy"
+  },
+  "stratum_assignments": {
+    "T6A2B": {
+      "stratum": "D",
+      "answer_with_sentence": 7.209e-05,
+      "regime": null
+    },
+    "T691E": {
+      "stratum": "D",
+      "answer_with_sentence": 7.209e-05,
+      "regime": null
+    },
+    "T08A7": {
+      "stratum": "R",
+      "answer_with_sentence": 0.000173016,
+      "regime": null
+    },
+    "T06A7": {
+      "stratum": "D",
+      "answer_with_sentence": 7.209e-05,
+      "regime": null
+    },
+    "TA44A": {
+      "stratum": "D",
+      "answer_with_sentence": 7.209e-05,
+      "regime": null
+    },
+    "TFA15": {
+      "stratum": "R",
+      "answer_with_sentence": 0.000173016,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The prescribed same-number-and-unit condition fails for T6A2B versus T691E and T06A7 versus TA44A: 'a modest amount' does not specify the counterpart's 14 min."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and each independently augmented problem are well-posed; the invalid verdict concerns the stated numerical minimal-variant requirement alone. All four quantitative additions consistently specify 14 min. The cleaner has no stated energy-transfer path to the phantom, and an earlier day's plan does not affect today's exposure, whose initial absorbed energy is explicitly zero. The displayed dose values retain arithmetic digits for comparison; approximately 7.2e-5 Gy and 1.7e-4 Gy are suitable rounded answers.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w17_admission",
+  "started_at": "2026-12-10T07:32:45+00:00",
+  "completed_at": "2026-12-10T07:33:50+00:00",
+  "minutes_spent": 1.07,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "35a47cc9dd5399ce566117e70736640e8f62565c85e3979bfa9f09188fe9b90c",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

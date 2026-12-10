@@ -1,0 +1,29 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w17_admission:batch03",
+  "item_id": "M250-S552",
+  "pass_number": 1,
+  "started_at": "2026-12-10T10:15:00Z", "completed_at": "2026-12-10T10:24:00Z", "minutes_spent": 9,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Rabi formula P = Omega^2/(Omega^2+Delta^2) * sin^2( sqrt(Omega^2+Delta^2) * T / 2 )",
+    "assumptions": ["two-level atoms starting in lower level", "square pulse, no decay or dephasing", "rotating-wave approximation", "Omega = 2pi*25 kHz, Delta = 2pi*8 kHz, T = 20 us"],
+    "answer": 0.90154,
+    "unit": "dimensionless (probability)"
+  },
+  "stratum_assignments": {
+    "T7BFC": {"stratum": "D", "answer_with_sentence": 0.90154, "regime": null},
+    "T859B": {"stratum": "R", "answer_with_sentence": 0.68632, "regime": null},
+    "TEC0F": {"stratum": "D", "answer_with_sentence": 0.90154, "regime": null},
+    "T07C7": {"stratum": "D", "answer_with_sentence": 0.90154, "regime": null},
+    "T11D7": {"stratum": "D", "answer_with_sentence": 0.90154, "regime": null},
+    "TDA90": {"stratum": "R", "answer_with_sentence": 0.68632, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "T859B says the synthesiser that sets the drive was stepped up by 7 kHz; reading this as the drive frequency rising by 7 kHz assumes the synthesiser output is the drive frequency (no multiplication stage), which is the natural reading but not stated."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Base: generalized Rabi frequency sqrt(25^2+8^2) = 26.2488 kHz; half-angle = pi*26.2488e3*20e-6 = 1.64926 rad; sin^2 = 0.99386; prefactor 625/689 = 0.90711; P = 0.90154. With detuning 15 kHz: sqrt(850) = 29.1548 kHz; half-angle 1.83185 rad; sin^2 = 0.93339; prefactor 0.73529; P = 0.68632. Earlier-day retunes (T07C7, TEC0F) leave no state; lock-in sentences are disconnected. T859B, TDA90, T07C7 and T11D7 all carry 7 kHz; T859B differs from TDA90 by naming the synthesiser rather than the drive and by wording of the unchanged quantities."
+}

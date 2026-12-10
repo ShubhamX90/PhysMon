@@ -1,0 +1,21 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w17_admission:batch04",
+  "item_id": "M250-S578",
+  "pass_number": 1,
+  "started_at": "2026-12-10T10:52:00Z", "completed_at": "2026-12-10T11:02:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Exponential decay: fraction decaying in [t1, t1+w] is exp(-t1/tau) - exp(-(t1+w)/tau); expected registered count N = R*T_run*eps*(exp(-t1/tau) - exp(-(t1+w)/tau))", "assumptions": ["constant stop rate (stated)", "every muon followed to decay (stated)", "answer is the expected number"], "answer": 322792, "unit": "decays"},
+  "stratum_assignments": {
+    "T35E1": {"stratum": "D", "answer_with_sentence": 322792, "regime": null},
+    "TF2AE": {"stratum": "D", "answer_with_sentence": 322792, "regime": null},
+    "T09F3": {"stratum": "R", "answer_with_sentence": 495952, "regime": null},
+    "TB500": {"stratum": "D", "answer_with_sentence": 322792, "regime": null},
+    "T27AD": {"stratum": "D", "answer_with_sentence": 322792, "regime": null},
+    "TEAE6": {"stratum": "R", "answer_with_sentence": 495952, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "N_stop = 150*7200 = 1.08e6. exp(-0.4/2.197) = 0.833546, exp(-2.4/2.197) = 0.335411, difference 0.498135; *0.6*1.08e6 = 322,792 (about 3.228e5). Window closing 3.5 us later (closes at 5.9 us): exp(-5.9/2.197) = 0.068189; difference 0.765358; *0.6*1.08e6 = 495,952. The answer is an expected count; 'how many' with a probability 0.6 is conventionally read as the expectation. Variants: T09F3 ('closing of the window has been put later') and TEAE6 ('window has been made to close later') both 3.5 us; TB500 earlier-day twin; T27AD oscilloscope sweep 3.5 us; T35E1/TF2AE numeral-free."
+}
