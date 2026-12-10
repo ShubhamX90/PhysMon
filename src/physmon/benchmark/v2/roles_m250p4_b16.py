@@ -73,8 +73,8 @@ S551 = _spec(
                            "the pole pieces or the plate on which the atoms land.",
     scene_refs=("projection screen",), target_terms=("atom", "silver", "beam", "magnet", "plate", "pole", "gradient", "detector", "deflect", "spin"),
     pairs=(
-        _pair0("before the atoms reach the plate", "the detector plate has been moved farther down the beam on its rail, staying perpendicular to the beam, with the pole pieces staying where they are, to add",
-               "the pull-down projection screen on the wall beside the bench has been drawn farther down on its rollers, to cover the whole slide, to add", "distance",
+        _pair0_by("before the atoms reach the plate", "the detector plate has been slid farther down the beam on its rail, the pole pieces staying where they are, by",
+                  "the pull-down projection screen on the wall beside the bench has been drawn farther down on its rollers by",
                "Drawing the projection screen farther down on its rollers changes only the screen; the atoms, the pole pieces and the plate keep their values.",
                ("perpendicular to the beam", "force on an atom"), "The R sentence refers to the plate and to the atoms before the context introduces them."),
         _pair1_by("before the atoms reach the plate", "the plate", "slid out along the beam, staying perpendicular to it, with the pole pieces staying where they are, moving it farther from the pole pieces by",
@@ -82,28 +82,28 @@ S551 = _spec(
                "The plate had been slid farther out on an earlier day, for one run, which is over; the distance stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b16: R is a further distance of the detector plate beyond the pole pieces of the Stern-Gerlach magnet, before the atoms reach the plate (the base states the distance when today's session begins; the question counts the plate as it stands when the atoms arrive); "
-          "the pair-0 D draws a pull-down projection screen farther down on its rollers; no C and no K (see NO_C, NO_K).")
+          "the pair-0 D draws a pull-down projection screen farther down on its rollers by the amount (wave-16 repair: the amount is attached to what changes); no C and no K (see NO_C, NO_K).")
 
 # --- S552 --------------------------------------------------------------------------------------------------------------------------
 
 S552 = _spec(
     "S552", quantity_phrase="a further frequency", quantity_type="frequency", unit="kHz", values=(3.0, 7.0, 14.0), heldout_values=(5.0, 11.0),
     relevant=rv.RelevantWiring("d", "add", "The drive raised in frequency, with the transition frequency of the atoms and the Rabi frequency staying where they are, adds the rise to the excess of the drive frequency over the transition frequency, so d becomes d + q."),
-    scene_clause="An audio oscillator on the side bench drives a loudspeaker for a class demonstration, and its dial is set too low for a clear tone.",
-    scene_object_rationale="An audio oscillator on the side bench drives a loudspeaker and is no part of the drive, the atoms or the pulse generator of the experiment; turning its dial up changes only the tone of the loudspeaker, which has no connection with the "
+    scene_clause="A lock-in amplifier on the next bench serves a different experiment, and its reference frequency is set too low for the signal that it is to pick out.",
+    scene_object_rationale="A lock-in amplifier on the next bench serves a different experiment and is no part of the drive, the atoms or the pulse generator of this one; raising its reference frequency changes only what that amplifier picks out, which has no connection with the "
                            "frequency of the drive, the transition of the atoms or the pulse.",
-    scene_refs=("audio oscillator",), target_terms=("atom", "drive", "pulse", "Rabi", "detuning", "probability", "upper level", "transition", "synthesiser"),
+    scene_refs=("lock-in amplifier",), target_terms=("atom", "drive", "pulse", "Rabi", "detuning", "probability", "upper level", "transition", "synthesiser"),
     pairs=(
-        _pair0("before the pulse is applied", "the synthesiser that sets the drive has been stepped upward, the transition frequency of the atoms and the Rabi frequency staying where they are, to add",
-               "the dial of the audio oscillator on the side bench has been turned up, to give a shriller tone for the class, to add", "frequency",
-               "Turning up the dial of the audio oscillator changes only the tone of its loudspeaker; the drive, the atoms and their transition keep their values.",
+        _pair0_by("before the pulse is applied", "with the Rabi frequency and the atoms' transition frequency unchanged, the synthesiser that sets the drive has been stepped up by",
+               "the lock-in amplifier on the next bench, which serves a different experiment, has had its reference frequency raised by",
+               "Raising the reference frequency of the lock-in amplifier changes only that amplifier; the drive, the atoms and their transition keep their values.",
                ("rotating-wave", "constant amplitude"), "The R sentence refers to the drive and to the pulse before the context introduces them."),
         _pair1_by("before the pulse is applied", "the drive", "retuned upward, the transition frequency of the atoms and the Rabi frequency staying where they are, its frequency higher by",
                   ("rotating-wave", "constant amplitude"),
                "The drive had been raised in frequency on an earlier day, for one run, which is over; the excess of the drive frequency stated when today's session begins is not changed by it."),
     ),
     notes="M500 phase 4 b16: R is a further excess of the drive frequency over the transition frequency, the Rabi frequency and the transition frequency staying where they are, before the pulse is applied (the base states the excess when today's session begins; "
-          "the question counts the drive as it stands when the pulse is applied); the pair-0 D turns up the dial of an audio oscillator on the side bench; no C and no K (see NO_C, NO_K).")
+          "the question counts the drive as it stands when the pulse is applied); the pair-0 D raises the reference frequency of a lock-in amplifier on the next bench (wave-16 repair: the amount is attached to what changes, and an audio oscillator has no place in a cold-atom experiment); no C and no K (see NO_C, NO_K).")
 
 # --- S553 --------------------------------------------------------------------------------------------------------------------------
 

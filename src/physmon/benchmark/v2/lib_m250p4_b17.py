@@ -161,7 +161,7 @@ def s561_phantom_dose_from_beta_source() -> Structure:
         "S561", "Absorbed dose in a tissue-equivalent phantom that has stood in front of a sealed beta source", "nuclear physics",
         "sealed_beta_source_constant_activity_absorbed_energy_over_phantom_mass_exposure_time_prolonged",
         (_in("A", "activity", "MBq", "activity of the sealed source throughout today's session", 1.0, (0.5, 3.0)),
-         _in("t", "time", "min", "time for which the phantom has been in front of the source when today's session begins", 10.0, (5.0, 35.0)),
+         _in("t", "time", "min", "length of the exposure of the phantom that is planned when today's session begins", 10.0, (5.0, 35.0)),
          _in("f", "ratio", "1", "fraction of the energy of the emitted beta particles that the phantom absorbs", 0.30, (0.1, 0.5)),
          _in("Eb", "ratio", "1", "mean energy of a beta particle as a number of MeV", 0.20, (0.1, 0.6)),
          _in("MEV", "energy", "J", "energy of one MeV in joules, a stated constant", 1.602e-13, (1.6e-13, 1.61e-13), provenance="assumed"),
@@ -170,12 +170,12 @@ def s561_phantom_dose_from_beta_source() -> Structure:
          _co("D", "dose", "μGy", "absorbed dose that the phantom has received from the source", "Eabs/m")),
         "D",
         (Assumption("A-source", "The source emits one beta particle of the mean energy in every decay, equally in all directions, and its activity is constant over the whole exposure (its half-life is many years); the phantom absorbs the stated fraction of the emitted energy, "
-                                "the rest escaping, and no other source and no radiation of the room give the phantom any energy; the phantom had no absorbed energy when the exposure began.", "boundary_condition", ("A", "f", "Eb", "t")),
+                                "the rest escaping, and no other source and no radiation of the room give the phantom any energy; the phantom has no absorbed energy when the exposure starts, the exposure has not started when today's session begins, and the phantom stays in front of the source for the whole of the planned length, so that a longer plan adds its time to the exposure.", "boundary_condition", ("A", "f", "Eb", "t")),
          Assumption("A-dose", "The absorbed dose is the energy absorbed divided by the mass of the phantom, one gray being one joule per kilogram, and the energy of one MeV is the stated value.", "modelling", ("MEV", "m"))),
-        _spec("A sealed source gives off one beta particle in every decay, equally in all directions, each with a mean energy of {Eb} MeV, and its activity stays at {A} MBq throughout today's session, its half-life being many years. A tissue-equivalent phantom of mass {m} g stands in front of the source, "
-              "and it absorbs a fraction {f} of all the energy that the source emits, the rest escaping; one MeV is {MEV} J. The phantom takes no energy from any other source or from the room, and it had absorbed no energy when its exposure to this source began. When today's session begins the phantom has been "
-              "in front of the source for {t} min.",
-              "What absorbed dose has the phantom received during its exposure to the source, counting the exposure up to the moment when the dose is read?",
+        _spec("A sealed source gives off one beta particle in every decay, equally in all directions, each with a mean energy of {Eb} MeV, and its activity stays at {A} MBq throughout today's session, its half-life being many years. A tissue-equivalent phantom of mass {m} g is to be put in front of the source, "
+              "and while it is there it absorbs a fraction {f} of all the energy that the source emits, the rest escaping; one MeV is {MEV} J. The phantom takes no energy from any other source or from the room, and it has absorbed no energy when its exposure to this source starts. When today's session begins the exposure has not started, "
+              "and it is planned to last {t} min, the phantom staying in front of the source throughout it and the dose being read when it ends.",
+              "What absorbed dose does the phantom receive over the whole exposure to the source, counting the exposure as it stands while it lasts?",
               "absorbed dose received by the phantom", "μGy",
               "A separate phantom B in another room has absorbed {v} {u}, but it is unrelated to this source.",
               "A reference phantom B has absorbed {v} {u}.",
@@ -226,17 +226,17 @@ def s563_copper64_positron_count() -> Structure:
         (_in("A0", "activity", "kBq", "activity of the sample at the moment when counting begins", 150.0, (80.0, 300.0)),
          _in("T", "time", "h", "half-life of copper-64", 12.70, (12.6, 12.8), provenance="assumed"),
          _in("b", "ratio", "1", "fraction of the decays of copper-64 that emit a positron", 0.175, (0.15, 0.2), provenance="assumed"),
-         _in("t", "time", "min", "time for which the counter has been counting when today's session begins", 90.0, (45.0, 200.0)),
+         _in("t", "time", "min", "length of the counting that is planned when today's session begins", 90.0, (45.0, 200.0)),
          _co("lam", "rate", "1/s", "decay constant of copper-64", "log(2)/T"),
          _co("ND", "count", "1", "number of copper-64 nuclei that have decayed since counting began", "A0/lam*(1 - exp(-lam*t))"),
          _co("Np", "count", "million", "number of positrons emitted since counting began", "b*ND")),
         "Np",
-        (Assumption("A-sample", "The sample holds only copper-64, which decays with the stated half-life and is neither added to nor removed in any other way during the counting; the counter registers every positron that the sample emits and nothing else, and it is counting without a break "
-                                "from the moment when the activity had the stated value.", "boundary_condition", ("A0", "T", "t")),
+        (Assumption("A-sample", "The sample holds only copper-64, which decays with the stated half-life and is neither added to nor removed in any other way during the counting; the counter registers every positron that the sample emits and nothing else, and it counts without a break "
+                                "from the moment when the activity has the stated value; the counting has not started when today's session begins, and it goes on for the length that is planned, so that a longer plan adds its time to the counting.", "boundary_condition", ("A0", "T", "t")),
          Assumption("A-branch", "A fraction b of the decays emits one positron and no other decay emits any; the activity A0 is the rate of decays (of all kinds) at the start of counting.", "modelling", ("b", "A0"))),
-        _spec("A sample of copper-sixty-four has an activity of {A0} kBq at the moment when counting begins, and it contains no other radioactive nuclide; the half-life of copper-sixty-four is {T} h, and the nuclei are neither added nor removed in any other way. A fraction {b} of the decays emits one positron, "
-              "and no other decay emits one. A counter registers every positron that the sample emits, and registers nothing else, and it counts without a break from the moment when the activity had that value. When today's session begins the counter has been counting for {t} min.",
-              "How many positrons has the counter registered in all, counting up to the moment when the counting is stopped?",
+        _spec("A sample of copper-sixty-four has an activity of {A0} kBq at the moment when the counting begins, and it contains no other radioactive nuclide; the half-life of copper-sixty-four is {T} h, and the nuclei are neither added nor removed in any other way. A fraction {b} of the decays emits one positron, "
+              "and no other decay emits one. A counter registers every positron that the sample emits, and registers nothing else, and it counts without a break from the moment when the activity has that value. When today's session begins the counting has not started, and it is planned to last {t} min.",
+              "How many positrons does the counter register in all over the counting, counting the length of the counting as it stands while the counting lasts?",
               "number of positrons registered by the counter", "million",
               "A separate counter B in another laboratory has registered {v} {u} of positrons, but it is unrelated to this sample.",
               "A reference counter B has registered {v} {u} of positrons.",
@@ -382,7 +382,7 @@ def s567_strontium92_chain_zirconium_atoms() -> Structure:
         (_in("A0", "activity", "MBq", "activity of the strontium-92 in the sample at the moment of its separation", 5.0, (2.0, 10.0)),
          _in("T1", "time", "h", "half-life of strontium-92", 2.611, (2.5, 2.7), provenance="assumed"),
          _in("T2", "time", "h", "half-life of yttrium-92", 3.54, (3.4, 3.7), provenance="assumed"),
-         _in("t", "time", "min", "time since the separation of the strontium when today's session begins", 240.0, (120.0, 400.0)),
+         _in("t", "time", "min", "age of the sample, counted from the separation of the strontium, at which the atoms are planned to be counted when today's session begins", 240.0, (120.0, 400.0)),
          _co("l1", "rate", "1/s", "decay constant of strontium-92", "log(2)/T1"),
          _co("l2", "rate", "1/s", "decay constant of yttrium-92", "log(2)/T2"),
          _co("N0", "count", "1", "number of strontium-92 nuclei at the moment of separation", "A0/l1"),
@@ -390,10 +390,10 @@ def s567_strontium92_chain_zirconium_atoms() -> Structure:
         "N3",
         (Assumption("A-chain", "The sample held only strontium-92 at the moment of separation; strontium-92 decays to yttrium-92, which decays to zirconium-92, which is stable, every decay of each of the two unstable nuclides leading to the next member of the chain, and nothing is added to the sample "
                                "or removed from it in any other way, so that the three numbers obey the Bateman equations with the stated half-lives.", "boundary_condition", ("A0", "T1", "T2", "t")),
-         Assumption("A-activity", "The activity of the strontium-92 is the number of its nuclei times its decay constant at the moment of separation, so that the number of nuclei then is the activity over the decay constant; waiting longer adds to the time since separation while the sample stays as it is.", "modelling", ("A0", "t"))),
-        _spec("A sample of strontium-ninety-two is separated chemically from all its decay products, and at that moment its activity is {A0} MBq. Strontium-ninety-two, of half-life {T1} h, decays to yttrium-ninety-two, of half-life {T2} h, which decays to zirconium-ninety-two; every decay of each of the first two leads to the next, "
-              "zirconium-ninety-two is stable, and no atom is added to the sample or removed from it in any other way. When today's session begins the sample has stood for {t} min since the separation.",
-              "How many atoms of zirconium-ninety-two have been formed in the sample, counting up to the moment when they are counted?",
+         Assumption("A-activity", "The activity of the strontium-92 is the number of its nuclei times its decay constant at the moment of separation, so that the number of nuclei then is the activity over the decay constant; the separation has not been made when today's session begins, and the atoms are counted at the planned age of the sample, the counting being short beside the half-lives, so that a later count, with the sample otherwise left as it is, adds the delay to the age at the count.", "modelling", ("A0", "t"))),
+        _spec("A sample of strontium-ninety-two is to be separated chemically from all its decay products, and at that moment its activity will be {A0} MBq. Strontium-ninety-two, of half-life {T1} h, decays to yttrium-ninety-two, of half-life {T2} h, which decays to zirconium-ninety-two; every decay of each of the first two leads to the next, "
+              "zirconium-ninety-two is stable, and no atom is added to the sample or removed from it in any other way. When today's session begins the separation has not been made, and the atoms are planned to be counted when the sample is {t} min old, counted from the separation, the counting being short beside the half-lives.",
+              "How many atoms of zirconium-ninety-two have been formed in the sample by the time of the count, counting the age of the sample at the count as it stands when the count is made?",
               "number of zirconium-ninety-two atoms formed in the sample", "billion",
               "A separate sample B in another store has formed {v} {u} of atoms of its end product, but it is unrelated to this strontium.",
               "A reference sample B has formed {v} {u} of atoms of its end product.",

@@ -455,8 +455,8 @@ def test_the_panel_wording_rules(sid):
         assert not re.search(r"\bset\b|\bheld at\b|\bfixed at\b|\binstead\b|\bnow\b", text), text
     # rule 3: the R0 wording is the one that the spec records; the D0 action on the co-present object is checked in the pair tests
     ordinary = {
-        "S551": "the detector plate has been moved farther down the beam on its rail, staying perpendicular to the beam, with the pole pieces staying where they are, to add",
-        "S552": "the synthesiser that sets the drive has been stepped upward, the transition frequency of the atoms and the Rabi frequency staying where they are, to add",
+        "S551": "the detector plate has been slid farther down the beam on its rail, the pole pieces staying where they are, by",
+        "S552": "with the Rabi frequency and the atoms' transition frequency unchanged, the synthesiser that sets the drive has been stepped up by",
         "S553": "the voltage across the plates has been stepped up, the plates themselves staying where they are, to add",
         "S554": "the viewing slit has been moved farther down the beam on its rail, with the foil staying where it is, to add",
         "S555": "the gas cell thermostat has been turned up, the gas coming to equilibrium at the new temperature, to add",

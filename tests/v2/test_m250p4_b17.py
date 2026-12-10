@@ -468,17 +468,16 @@ def test_the_panel_wording_rules(sid):
         assert not re.search(r"\bset\b|\bheld at\b|\bfixed at\b|\binstead\b|\bnow\b", text), text
     # rule 3: the R0 wording is the one that the spec records; the D0 action on the co-present object is checked in the pair tests
     ordinary = {
-        'S561': 'the phantom has been kept in place in front of the source, with the source staying where it is, to add',
-        'S562': 'a further sheet of the same lead has been laid on the first, in perfect contact and tilted with it, to add',
-        'S563': 'the counting has been continued without a break, with the sample staying as it is, to add',
-        'S564': 'a further slab of the same lithium has been laid against it, in perfect contact and square to the beam, to add',
-        'S565': 'the detector window has been moved farther out along its line from the target, still facing the target squarely, to add',
-        'S566': 'the tank has been topped up with clean water of the same kind, the detector point staying where it is, to add',
-        'S567': 'the sample has been allowed to stand longer, with its contents otherwise unchanged and nothing else done to it, to add',
-        'S568': 'a further sleeve of the same lead has been fitted round the wall, in perfect contact, to add',
-        'S569': "the bench has been moved farther out along the line from the source, the worker's seat staying at it, to add",
-        'S570': 'the detector arm has been swung farther round, away from the beam, the beam and the target staying where they are, to add',
-    }
+        'S561': 'the exposure planned for the phantom has been lengthened, the source staying where it is and the phantom staying in front of it, by',
+        'S562': 'a further sheet of the same lead has been laid on the first, in perfect contact and tilted with it, thickening the stack by',
+        'S563': 'the counting planned for the sample has been lengthened, continuing without a break, with the sample and the counter staying as they are, by',
+        'S564': 'a further slab of the same lithium has been laid against its far face, in perfect contact and square to the beam, thickening the slab by',
+        'S565': 'the detector window has been moved farther out along its line from the target, still facing the target squarely, by',
+        'S566': 'more clean water of the same kind has been added to the tank, the detector point staying where it is, deepening the water by',
+        'S567': 'the planned count has been put off, the sample being left as it is and nothing added to it, by',
+        'S568': 'a further sleeve of the same lead has been fitted round the wall, in perfect contact, thickening the wall by',
+        'S569': "the bench has been moved farther out along the line from the source, the worker's seat staying at it, by",
+        'S570': 'the detector arm has been swung farther round, away from the beam, the beam and the target staying where they are, by'}
     assert p0.r_attach == ordinary[sid]
     assert not re.search(r"\b\d+(\.\d+)?\s*(cm|mm|degrees|°)\b", spec.scene_clause)
     # rule 4: the co-present object is never 'a second ...' or 'identical'

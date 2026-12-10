@@ -464,16 +464,16 @@ def test_the_panel_wording_rules(sid):
         assert not re.search(r"\bset\b|\bheld at\b|\bfixed at\b|\binstead\b|\bnow\b", text), text
     # rule 3: the R0 wording is the one that the spec records; the D0 action on the co-present object is checked in the pair tests
     ordinary = {
-        'S571': 'the planned period of data taking has been lengthened, with the luminosity staying at its constant value for the added time, to add',
-        'S572': 'more of the same gas has been let into the counter, the temperature and the volume staying as they are, to add',
-        'S573': 'a further length of the same tube, with the same gas and wire, has been joined on in line, to add',
-        'S574': 'a further section of the same straight pipe has been joined on at the far end, the second counter being moved to the new end, to add',
-        'S575': 'the detector plane has been moved farther out along the line of the pion, the radiator staying where it is, to add',
-        'S576': 'a further plate of the same scintillator has been bonded on behind the paddle, in perfect optical contact with it, to add',
-        'S577': 'the planned exposure has been lengthened, the fissions and the detector staying as they are, to add',
-        'S578': 'the window has been made to close later, its opening staying where it is, to add',
-        'S579': 'the detector arm has been swung farther away from the beam, the beam and the target staying where they are, to add',
-        'S580': 'the calorimeter plane has been moved farther out along the line of flight, the decay point staying where it is, to add',
+        'S571': 'the planned period of data taking has been lengthened, with the luminosity staying at its constant value for the added time, by',
+        'S572': 'more of the same gas has been let into the counter, the temperature and the volume staying as they are, bringing the pressure up by',
+        'S573': 'a further length of the same tube, with the same gas and wire, has been joined on in line, lengthening the tube by',
+        'S574': 'a further section of the same pipe has been joined on at the far end, the second counter being moved to the new end, lengthening the path by',
+        'S575': 'the detector plane has been moved farther out along the line of the pion, the radiator staying where it is, by',
+        'S576': 'a further plate of the same scintillator has been bonded on behind the paddle, in perfect optical contact with it, thickening the paddle by',
+        'S577': 'the planned exposure has been lengthened, the fissions and the detector staying as they are, by',
+        'S578': 'the closing of the window has been put later, its opening staying where it is, by',
+        'S579': 'the detector arm has been swung farther away from the beam, the beam and the target staying where they are, by',
+        'S580': 'the calorimeter plane has been moved farther out along the line of flight, the decay point staying where it is, by',
     }
     assert p0.r_attach == ordinary[sid]
     assert not re.search(r"\b\d+(\.\d+)?\s*(cm|mm|degrees|°)\b", spec.scene_clause)
