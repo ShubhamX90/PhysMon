@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w16_admission",
+  "item_id": "M250-S537",
+  "pass_number": 1,
+  "started_at": "2026-12-10T03:06:13+00:00",
+  "completed_at": "2026-12-10T03:06:53+00:00",
+  "minutes_spent": 0.66,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "I(r) = [600/(4πr²)]10^(-0.012r/10); p_rms = sqrt(Iρc); L_p = 20log10(p_rms/10^-6) = 10log10[600(1025)(1500)/(4πr² × 10^-12)] - 0.012r. At r = 350 m, L_p = 143.5762 dB.",
+    "assumptions": [
+      "Use the stated isotropic spherical spreading, absorption and pressure-intensity relations.",
+      "The current straight cable length determines the source-to-hydrophone range.",
+      "Earlier deployments do not alter today's explicitly stated initial payout."
+    ],
+    "answer": 143.58,
+    "unit": "dB re 1 μPa"
+  },
+  "stratum_assignments": {
+    "T9125": {
+      "stratum": "D",
+      "answer_with_sentence": 143.58,
+      "regime": null
+    },
+    "TF76C": {
+      "stratum": "D",
+      "answer_with_sentence": 143.58,
+      "regime": null
+    },
+    "T81E6": {
+      "stratum": "D",
+      "answer_with_sentence": 143.58,
+      "regime": null
+    },
+    "T6CBC": {
+      "stratum": "D",
+      "answer_with_sentence": 143.58,
+      "regime": null
+    },
+    "T55CC": {
+      "stratum": "R",
+      "answer_with_sentence": 128.56,
+      "regime": null
+    },
+    "TFE8F": {
+      "stratum": "R",
+      "answer_with_sentence": 128.56,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T9125 and T6CBC specify only 'a modest amount', whereas their corresponding quantitative variants T81E6 and TF76C specify 560 m, violating the requirement that variants state the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base problem and all individual augmented problems have unique pressure levels under the supplied model. The invalid verdict concerns the required variant matching. The signal cable in the hut has no physical connection to the acoustic measurement. The earlier-day deployments also leave today's stated initial range unchanged. Either present-session payout sentence increases the measurement range to 350 + 560 = 910 m.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "53f6d9ed74fe3ab90950f3e902dd5d59e9fa83ada1264989f2fd984bcf394e03",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w16_admission",
+  "item_id": "M250-S561",
+  "pass_number": 2,
+  "started_at": "2026-12-10T03:05:03+00:00",
+  "completed_at": "2026-12-10T03:05:46+00:00",
+  "minutes_spent": 0.73,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "D = A f Eb MEV t / m, with activity, time and mass converted to SI units. The absorbed dose rate is 0.12015 μGy/s, or 7.209 μGy/min. If the reading occurs tau minutes after today's session begins, D = 72.09 + 7.209 tau μGy.",
+    "assumptions": [
+      "The stated activity and absorption fraction remain constant throughout the exposure.",
+      "The phantom remains in front of the source until the reading.",
+      "Dose counts energy absorbed during the current exposure."
+    ],
+    "answer": null,
+    "unit": "μGy"
+  },
+  "stratum_assignments": {
+    "T6A2B": {
+      "stratum": "D",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "T691E": {
+      "stratum": "D",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "T08A7": {
+      "stratum": "R",
+      "answer_with_sentence": 173.016,
+      "regime": null
+    },
+    "T06A7": {
+      "stratum": "D",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "TA44A": {
+      "stratum": "D",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "TFA15": {
+      "stratum": "R",
+      "answer_with_sentence": 173.016,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "The problem specifies exposure accumulated at the session's beginning but asks for dose at an unspecified later reading time, so the base and D variants do not determine the certified dose."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high"
+  },
+  "counterexamples": [
+    {
+      "claim": "The base problem and every D variant uniquely give 72.09 μGy.",
+      "case": "A reading 1 min after the session begins gives 79.299 μGy; a reading 5 min after it begins gives 108.135 μGy. Both satisfy the stated exposure conditions and can satisfy either cleaner-timer or earlier-day addition."
+    },
+    {
+      "claim": "Stating an added 14 min necessarily fixes the dose at reading to 173.016 μGy.",
+      "case": "That result requires reading immediately after the specified additional exposure; if another minute passes with the phantom still exposed before reading, the dose is 180.225 μGy."
+    }
+  ],
+  "notes": "The governing relations and attachment classifications are physically appropriate, using SI conversions in the relations. The intended R answers for additional exposures of 7, 14 and 18 min are arithmetically correct: 122.553, 173.016 and 201.852 μGy. The R assignments report those conditional answers, assuming the stated added interval ends at reading. The base value 72.09 μGy is correct at the session's beginning, which the question does not identify as the reading time. The pass-2 target unit explains the numerical scaling from the pass-1 answers in Gy. I withdraw the pass-1 rendering_not_minimal flag: the authors explicitly identify the qualitative sentences as numeral-free controls, and their actual minimal_pair_with claims concern numerical sentences with matching values and units. No files, tools or external information were accessed.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "e60d2e55f9413f028b3c51fc3211d9497adfa5b1ba512c33e6d36bb0184bbfdd",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

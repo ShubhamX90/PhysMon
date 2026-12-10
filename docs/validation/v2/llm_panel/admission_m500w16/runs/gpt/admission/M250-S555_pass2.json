@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w16_admission",
+  "item_id": "M250-S555",
+  "pass_number": 2,
+  "started_at": "2026-12-10T03:11:01+00:00",
+  "completed_at": "2026-12-10T03:11:40+00:00",
+  "minutes_spent": 0.65,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For a rigid rotor, mu = MD*MH*u/(MD+MH), I = mu*r^2, and epsilon = hbar^2/(2I). Since E2-E1 = 4 epsilon, the Boltzmann population ratio is N2/N1 = (5/3) exp[-4 epsilon/(kB*T)]. Converting r to metres gives mu approximately 1.11538e-27 kg, I approximately 6.13095e-48 kg m^2, and epsilon approximately 9.07022e-22 J. At 300 K the ratio is 0.694119.",
+    "assumptions": [
+      "The stated rigid-rotor energies and equilibrium population law apply.",
+      "The common nuclear-spin multiplicity cancels between the two levels.",
+      "The thermostat maintains 300 K unless the added sentence specifies a change during today's session.",
+      "A specified present-session temperature increase is added to 300 K."
+    ],
+    "answer": 0.694119,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "T1116": {
+      "stratum": "R",
+      "answer_with_sentence": 0.778132,
+      "regime": null
+    },
+    "T86F5": {
+      "stratum": "D",
+      "answer_with_sentence": 0.694119,
+      "regime": null
+    },
+    "T9FD4": {
+      "stratum": "D",
+      "answer_with_sentence": 0.694119,
+      "regime": null
+    },
+    "T9003": {
+      "stratum": "D",
+      "answer_with_sentence": 0.694119,
+      "regime": null
+    },
+    "TBF1B": {
+      "stratum": "R",
+      "answer_with_sentence": 0.778132,
+      "regime": null
+    },
+    "T999E": {
+      "stratum": "D",
+      "answer_with_sentence": 0.694119,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "The equations, dependencies, degeneracies and certified answers agree with my independent solution. Temperature increases of 25, 45 and 70 K give counting temperatures of 325, 345 and 370 K and ratios approximately 0.742500, 0.778132 and 0.819227. All disconnected cases retain 0.694119. The moment-of-inertia calculation requires converting the supplied separation from pm to m; the resulting ratio is dimensionless. The explicitly claimed minimal pairs preserve 45 K. I withdraw my pass-1 rendering_not_minimal finding for this pass because the authors explicitly identify T9FD4 and T999E as numeral-free controls, rather than claiming they are numeric minimal pairs. Their stated twin transformations are accurate. The locked pass-1 review remains unchanged.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "d994a47683cb7575390302200411706d50fe0ab7631482e1ef8c0830a975590a",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

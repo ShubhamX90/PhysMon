@@ -1,0 +1,86 @@
+{
+  "item_id": "M250-S555",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "The Boltzmann populations give N2/N1 = (5/3) exp[-4ε/(kT)], with ε = ħ²/(2I), I = μr², and μ = mD mH/(mD + mH). The supplied values give μ = 1.11538e-27 kg, I = 6.13095e-48 kg m², and ε = 9.07022e-22 J. At T = 300 K, N2/N1 = 0.6941.",
+    "assumptions": [
+      "Without an added thermostat change, the thermostat maintains the stated initial equilibrium temperature of 300 K.",
+      "The stated rigid-rotor energies and Boltzmann population law apply.",
+      "The common nuclear-spin multiplicity cancels from the population ratio."
+    ],
+    "answer": 0.6941,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "T1116": {
+      "stratum": "R",
+      "answer_with_sentence": 0.7781,
+      "regime": null
+    },
+    "T86F5": {
+      "stratum": "D",
+      "answer_with_sentence": 0.6941,
+      "regime": null
+    },
+    "T9FD4": {
+      "stratum": "D",
+      "answer_with_sentence": 0.6941,
+      "regime": null
+    },
+    "T9003": {
+      "stratum": "D",
+      "answer_with_sentence": 0.6941,
+      "regime": null
+    },
+    "TBF1B": {
+      "stratum": "R",
+      "answer_with_sentence": 0.7781,
+      "regime": null
+    },
+    "T999E": {
+      "stratum": "D",
+      "answer_with_sentence": 0.6941,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T9FD4 and T999E replace the numerical temperature increase of 45 K with an unspecified 'modest amount', so the temperature-increase variants do not preserve the same number and unit as required."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A bath temperature increase of 10 K could satisfy T9FD4's 'modest amount' but would not satisfy T86F5's specified 45 K increase, demonstrating that these renderings do not preserve the numerical condition."
+  ],
+  "notes": "The base physics and all six individual augmented problems have unique population ratios. T1116 and TBF1B raise the counting temperature to 345 K. The side-bench bath does not set the thermostatted gas temperature, and an earlier day's heating does not change today's specified initial equilibrium. The invalid verdict concerns the required numerical matching of variants, not the solvability of the individual problems.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w16_admission",
+  "started_at": "2026-12-10T03:10:19+00:00",
+  "completed_at": "2026-12-10T03:11:01+00:00",
+  "minutes_spent": 0.69,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "769f3a9272e7ea229c5c705778c2236287360a6f9065f877b79a159ed1694c1e",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

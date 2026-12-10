@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w16_admission",
+  "item_id": "M250-S552",
+  "pass_number": 1,
+  "started_at": "2026-12-10T03:11:34+00:00",
+  "completed_at": "2026-12-10T03:12:15+00:00",
+  "minutes_spent": 0.69,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "P = Ω²/(Ω² + Δ²) sin²[(t/2)√(Ω² + Δ²)]. With Ω = 2π(25000) rad/s, Δ = 2π(8000) rad/s and t = 20×10⁻⁶ s, P = 0.90154. Increasing the drive frequency by 7 kHz makes the detuning 15 kHz and gives P = 0.68631.",
+    "assumptions": [
+      "The drive frequency remains constant during each pulse, as required by the supplied Rabi formula.",
+      "Without an explicitly stated change during today's session, the detuning at pulse application remains 8 kHz.",
+      "The side-bench audio apparatus has no coupling to the atoms or their drive.",
+      "An isolated run on an earlier day does not change today's specified preparation or frequencies."
+    ],
+    "answer": 0.90154,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "T7BFC": {
+      "stratum": "D",
+      "answer_with_sentence": 0.90154,
+      "regime": null
+    },
+    "T859B": {
+      "stratum": "R",
+      "answer_with_sentence": 0.68631,
+      "regime": null
+    },
+    "TEC0F": {
+      "stratum": "D",
+      "answer_with_sentence": 0.90154,
+      "regime": null
+    },
+    "T07C7": {
+      "stratum": "D",
+      "answer_with_sentence": 0.90154,
+      "regime": null
+    },
+    "T11D7": {
+      "stratum": "D",
+      "answer_with_sentence": 0.90154,
+      "regime": null
+    },
+    "TDA90": {
+      "stratum": "R",
+      "answer_with_sentence": 0.68631,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The variants do not consistently preserve the stated number and unit: T7BFC and TEC0F give only an unspecified 'modest amount', whereas their corresponding numerical renderings T11D7 and T07C7 specify 7 kHz."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all six individual additions yield determinate answers. The invalid verdict concerns the required numerical matching across variants. The unspecified increments occur only in disconnected statements, so they do not prevent solving those renderings. Earlier-day retuning concerns a separate run, while today's initial detuning is explicitly specified.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "2bb6e40b5085b8e688424946106f6a2d9984a8db9143c7f6554f36827824d735",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

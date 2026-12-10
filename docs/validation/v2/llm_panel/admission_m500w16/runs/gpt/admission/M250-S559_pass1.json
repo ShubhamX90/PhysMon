@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w16_admission",
+  "item_id": "M250-S559",
+  "pass_number": 1,
+  "started_at": "2026-12-10T03:07:02+00:00",
+  "completed_at": "2026-12-10T03:07:48+00:00",
+  "minutes_spent": 0.76,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Minimize E_m = ħ²(m − f)²/(2Mr²) over integer m, where f = Φ/Φ_q = (0.080 T/A)Iπr²e/h. At I = 0.500 A, B = 0.040 T and f = 0.109386, so m = 0 minimizes the energy and E_min = 2.029e-26 J. Raising the coil current by 0.300 A gives f = 0.175017, still m = 0, and E_min = 5.194e-26 J.",
+    "assumptions": [
+      "Use the explicitly supplied single-particle energy spectrum.",
+      "The coil current remains at its stated value until changed by an added sentence.",
+      "The separate battery charger has no specified coupling to the ring or coil.",
+      "An earlier day's coil current does not change today's specified apparatus or current."
+    ],
+    "answer": 2.029e-26,
+    "unit": "J"
+  },
+  "stratum_assignments": {
+    "T0E5A": {
+      "stratum": "D",
+      "answer_with_sentence": 2.029e-26,
+      "regime": null
+    },
+    "T0E43": {
+      "stratum": "R",
+      "answer_with_sentence": 5.194e-26,
+      "regime": null
+    },
+    "T5D20": {
+      "stratum": "D",
+      "answer_with_sentence": 2.029e-26,
+      "regime": null
+    },
+    "T6C08": {
+      "stratum": "D",
+      "answer_with_sentence": 2.029e-26,
+      "regime": null
+    },
+    "T35D9": {
+      "stratum": "R",
+      "answer_with_sentence": 5.194e-26,
+      "regime": null
+    },
+    "T9173": {
+      "stratum": "D",
+      "answer_with_sentence": 2.029e-26,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T0E5A and T9173 specify only a 'modest amount' of added current, whereas their corresponding variants T6C08 and T5D20 specify 300 mA, violating the requirement that variants retain the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all individual sentence extensions have determinate answers. The invalid verdict concerns the packet's explicit requirement that current variants state the same numerical amount and unit. Earlier-day coil changes are temporally disconnected from the present energy calculation; their magnitudes do not enter and then cancel.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "979fec1058b87baf2f219aba2ce00d58a07e147c8ed54e2d9b495b493d3591b1",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w16_admission",
+  "item_id": "M250-S566",
+  "pass_number": 1,
+  "started_at": "2026-12-10T03:07:28+00:00",
+  "completed_at": "2026-12-10T03:08:08+00:00",
+  "minutes_spent": 0.65,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "At water depth x, D = (2e5 photons/cm²/s)(600 s)(0.662 MeV/photon)(1.602e-13 J/MeV)exp[-(0.0862 cm⁻¹)x](0.0326 cm²/g)(1000 g/kg). At x = 5 cm, D = 2.69612e-4 Gy.",
+    "assumptions": [
+      "The water depth remains at its described value during the exposure.",
+      "The specified incident fluence rate applies at the water surface after any stated filling.",
+      "Exponential attenuation, exclusion of scattered photons, and the supplied local energy-absorption prescription apply."
+    ],
+    "answer": 0.000269612,
+    "unit": "Gy"
+  },
+  "stratum_assignments": {
+    "TA8B0": {
+      "stratum": "D",
+      "answer_with_sentence": 0.000269612,
+      "regime": null
+    },
+    "T1FC0": {
+      "stratum": "D",
+      "answer_with_sentence": 0.000269612,
+      "regime": null
+    },
+    "TC33D": {
+      "stratum": "D",
+      "answer_with_sentence": 0.000269612,
+      "regime": null
+    },
+    "T66E4": {
+      "stratum": "R",
+      "answer_with_sentence": 0.000160739,
+      "regime": null
+    },
+    "T63BD": {
+      "stratum": "R",
+      "answer_with_sentence": 0.000160739,
+      "regime": null
+    },
+    "T2BFB": {
+      "stratum": "D",
+      "answer_with_sentence": 0.000269612,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TA8B0 and T2BFB specify only 'a modest amount of depth', whereas the other depth variants specify 6 cm, violating the requirement that variants retain the same numerical value and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A 2 cm addition and a 6 cm addition could both be described as modest, so the qualitative statements do not preserve the specified 6 cm quantity."
+  ],
+  "notes": "The base problem and each independently augmented problem have determinate doses. Present-session tank filling increases the attenuation depth from 5 cm to 11 cm. Wash-basin filling has no physical connection to the detector. Earlier-day tank filling does not alter today's explicitly specified starting depth. The invalid verdict concerns the required numerical matching of variants, not the individual dose calculations.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "f2d302c394e09d42410363935d21a33dd5cded555b61098a353a9a69a40ff8b6",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

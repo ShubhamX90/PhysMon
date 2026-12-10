@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w16_admission",
+  "item_id": "M250-S568",
+  "pass_number": 1,
+  "started_at": "2026-12-10T03:07:23+00:00",
+  "completed_at": "2026-12-10T03:08:04+00:00",
+  "minutes_spent": 0.69,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The attenuated dose-equivalent rate is Hdot = (0.31 μSv h^-1 MBq^-1)(600 MBq)(1 m / 0.6 m)^2 exp[-(0.66 cm^-1)x]. Exposure time is t = (25 μSv)/Hdot. For x = 3 cm, Hdot = 71.3358 μSv/h and t = 0.350455 h.",
+    "assumptions": [
+      "The worker's accumulated dose for this exposure starts at zero upon arrival.",
+      "The worker remains at the stated distance throughout the exposure.",
+      "The wall thickness counted at arrival remains constant during the exposure.",
+      "Dose equivalent accumulates linearly with time at the stated constant activity and geometry."
+    ],
+    "answer": 0.3504553,
+    "unit": "h"
+  },
+  "stratum_assignments": {
+    "T2DDF": {
+      "stratum": "D",
+      "answer_with_sentence": 0.3504553,
+      "regime": null
+    },
+    "T7782": {
+      "stratum": "D",
+      "answer_with_sentence": 0.3504553,
+      "regime": null
+    },
+    "T8835": {
+      "stratum": "D",
+      "answer_with_sentence": 0.3504553,
+      "regime": null
+    },
+    "T15EB": {
+      "stratum": "D",
+      "answer_with_sentence": 0.3504553,
+      "regime": null
+    },
+    "T0125": {
+      "stratum": "R",
+      "answer_with_sentence": 9.501768,
+      "regime": null
+    },
+    "TB9F6": {
+      "stratum": "R",
+      "answer_with_sentence": 9.501768,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T2DDF and T8835 replace the specified 5 cm in their corresponding numerical renderings with 'a modest amount', so the sentence variants do not preserve the required same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base exposure time is approximately 21.03 minutes. T0125 and TB9F6 increase the wall thickness at arrival from 3 cm to 8 cm, multiplying the allowed time by exp(0.66 × 5) = exp(3.3). The earlier-day sleeves in T7782 and T8835 do not change today's explicitly specified initial thickness and are temporally disconnected from today's exposure. The stool statements have no stated physical connection to shielding or worker position. Their wording is awkward because raising a seat is described as adding thickness without identifying what becomes thicker. The physics of each individual rendering is solvable; the invalid verdict concerns the required numerical consistency between variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "aba465a0d17f3af7b22998d00ae1756f4823802032c928721cca1cb8f154d38e",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

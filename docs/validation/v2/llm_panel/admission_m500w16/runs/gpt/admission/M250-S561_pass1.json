@@ -1,0 +1,95 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w16_admission",
+  "item_id": "M250-S561",
+  "pass_number": 1,
+  "started_at": "2026-12-10T03:04:15+00:00",
+  "completed_at": "2026-12-10T03:05:03+00:00",
+  "minutes_spent": 0.79,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Absorbed dose D = A E f t / m. The dose rate is (1e6)(0.2)(1.602e-13)(0.3)/0.080 = 1.2015e-7 Gy/s. If tau is the elapsed session time in seconds before reading, D = 1.2015e-7(600 + tau) Gy.",
+    "assumptions": [
+      "The stated activity and absorbed fraction apply throughout the exposure.",
+      "The requested dose counts energy absorbed during the current exposure."
+    ],
+    "answer": null,
+    "unit": "Gy"
+  },
+  "stratum_assignments": {
+    "T6A2B": {
+      "stratum": "D",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "T691E": {
+      "stratum": "D",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "T08A7": {
+      "stratum": "R",
+      "answer_with_sentence": 0.000173016,
+      "regime": null
+    },
+    "T06A7": {
+      "stratum": "D",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "TA44A": {
+      "stratum": "D",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "TFA15": {
+      "stratum": "R",
+      "answer_with_sentence": 0.000173016,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "The base problem does not specify when during today's session the dose is read, and the cleaner and earlier-day additions do not supply the missing current exposure duration.",
+    "rendering_not_minimal": "T6A2B and T06A7 specify only 'a modest amount of time', whereas their numerical counterparts specify 14 min, so these variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    {
+      "claim": "The base problem determines a unique dose.",
+      "case": "Reading at the session's beginning gives 0.00007209 Gy; reading 14 min into the session gives 0.000173016 Gy. Both satisfy the base description."
+    },
+    {
+      "claim": "The qualitative and numerical time variants preserve the same quantity value.",
+      "case": "'A modest amount of time' can describe 5 min and does not specify 14 min."
+    }
+  ],
+  "notes": "Null answers indicate an unspecified reading time. The two R answers interpret the stated 14 min as the complete added exposure before reading, giving 24 min total; otherwise the reading time remains unspecified even there. Earlier-day runs are outside the requested current exposure interval. The dose already received at the session's beginning is 0.00007209 Gy.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "016ddebd572ddd37a747f4170c5710fbadd273126533d38400befc78fad0d36a",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

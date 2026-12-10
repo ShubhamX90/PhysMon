@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w16_admission",
+  "item_id": "M250-S551",
+  "pass_number": 1,
+  "started_at": "2026-12-10T03:08:22+00:00",
+  "completed_at": "2026-12-10T03:09:01+00:00",
+  "minutes_spent": 0.64,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The transverse acceleration inside the magnet is a = μB G/m. With magnet length L, longitudinal speed v and detector distance D beyond the magnet, the displacement magnitude is y = a(L/v)^2/2 + a(L/v)(D/v) = μB G L(D + L/2)/(m v^2). Here m = 1.79118135e-25 kg and a = 62131.06 m/s^2. For D = 0.10 m, y = 9.44948e-4 m. The two spin states have opposite displacements of this magnitude.",
+    "assumptions": [
+      "Use the stipulated force law and constant longitudinal speed.",
+      "The initial transverse velocity is zero.",
+      "Transverse acceleration acts only within the 0.035 m magnet; subsequent transverse motion is uniform.",
+      "The base detector remains at its stated position."
+    ],
+    "answer": 0.0009449482,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "TCF49": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0015078961,
+      "regime": null
+    },
+    "T494D": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0009449482,
+      "regime": null
+    },
+    "T984C": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0009449482,
+      "regime": null
+    },
+    "T9DFE": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0009449482,
+      "regime": null
+    },
+    "T2F1B": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0015078961,
+      "regime": null
+    },
+    "TF6A4": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0009449482,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T984C and T9DFE specify only 'a modest amount', whereas their corresponding numerical variants T494D and TF6A4 specify 7 cm, violating the requirement that variants preserve the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The physical problems have unique answers under the explicitly supplied model. Moving the current detector changes D from 0.10 m to 0.17 m. Earlier detector positions are disconnected from today's trajectory because today's starting position is explicitly reset; projection-screen movements are also disconnected. The unspecified amounts in T984C and T9DFE therefore do not prevent numerical solutions, but they fail the required numerical matching of sentence variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "1dd304e640baf4ce0d48aaa1ee7a4d49b1c6fb4f91d8735bf5630de632fe2c23",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

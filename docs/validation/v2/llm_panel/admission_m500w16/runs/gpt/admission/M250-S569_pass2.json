@@ -1,0 +1,91 @@
+{
+  "item_id": "M250-S569",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "The dose-equivalent rate is gA/r², using r in metres. The limiting duration in minutes is 60 Hl r²/(gA). Thus the base duration is 60 × 15 × 1.50²/(0.31 × 40) = 163.3064516 min. Moving the bench outward by q changes r to 1.50 + q/100 metres.",
+    "assumptions": [
+      "The worker's dose limit concerns exposure from this source during the stay.",
+      "The worker remains at the bench's position throughout the stay.",
+      "The stated constant-activity, inverse-square, unshielded exposure model applies."
+    ],
+    "answer": 163.3064516,
+    "unit": "min"
+  },
+  "stratum_assignments": {
+    "T3E50": {
+      "stratum": "D",
+      "answer_with_sentence": 163.3064516,
+      "regime": null
+    },
+    "T60E7": {
+      "stratum": "D",
+      "answer_with_sentence": 163.3064516,
+      "regime": null
+    },
+    "T630C": {
+      "stratum": "D",
+      "answer_with_sentence": 163.3064516,
+      "regime": null
+    },
+    "T3E84": {
+      "stratum": "R",
+      "answer_with_sentence": 367.4395161,
+      "regime": null
+    },
+    "T8379": {
+      "stratum": "D",
+      "answer_with_sentence": 163.3064516,
+      "regime": null
+    },
+    "TE090": {
+      "stratum": "R",
+      "answer_with_sentence": 367.4395161,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T3E50 and T8379 omit the 75 cm quantity present in their respective twins, violating the review instructions' requirement that variants of the same quantity retain the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A 25 cm trolley displacement can satisfy T3E50's 'modest amount' but cannot satisfy T630C's specified 75 cm displacement."
+  ],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "notes": "All physical stratum assignments, wiring claims and certified answers agree with my independent solution. For outward bench displacements of 60, 75 and 80 cm, the durations are respectively 320.0806452, 367.4395161 and 383.9516129 min; the displayed answers are correctly rounded. The relations are valid physical-quantity equations: centimetres must be converted consistently with g's metre-based unit, and Hl/H is converted from hours to the requested minutes. My locked pass-1 answers were expressed in hours and are physically identical to these minute values. Pass 2 explains that the numeral-free twins are deliberate controls, but the review instructions provide no exception to the requirement that quantity variants retain the same number and unit, so I retain the structural defect. The explicitly claimed numerical minimal pairs T60E7/T3E84 and T630C/TE090 retain 75 cm and have the intended changes of attachment. There is no additional physics defect.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w16_admission",
+  "started_at": "2026-12-10T03:10:52+00:00",
+  "completed_at": "2026-12-10T03:11:34+00:00",
+  "minutes_spent": 0.71,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "3e66b769e709692c2e8f90a7dcc0742510f6fc7eca05fab0e6a32a48fd564e04",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

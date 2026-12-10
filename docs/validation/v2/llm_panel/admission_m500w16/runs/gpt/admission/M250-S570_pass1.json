@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w16_admission",
+  "item_id": "M250-S570",
+  "pass_number": 1,
+  "started_at": "2026-12-10T03:11:35+00:00",
+  "completed_at": "2026-12-10T03:12:17+00:00",
+  "minutes_spent": 0.69,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Conservation of momentum and kinetic energy for nonrelativistic elastic scattering gives E_final = E_initial [(cos(theta) + sqrt(A^2 - sin(theta)^2))/(A + 1)]^2, where A = 1.996. At theta = 35 degrees, E_final = 1.6618 MeV.",
+    "assumptions": [
+      "The deuteron is initially at rest and free.",
+      "The neutron undergoes one elastic collision.",
+      "The detector selects the neutron's laboratory scattering angle.",
+      "Without an added statement changing its position, the detector remains at 35 degrees."
+    ],
+    "answer": 1.6618,
+    "unit": "MeV"
+  },
+  "stratum_assignments": {
+    "T4119": {
+      "stratum": "R",
+      "answer_with_sentence": 0.81267,
+      "regime": null
+    },
+    "T8D3E": {
+      "stratum": "D",
+      "answer_with_sentence": 1.6618,
+      "regime": null
+    },
+    "T6D37": {
+      "stratum": "R",
+      "answer_with_sentence": 0.81267,
+      "regime": null
+    },
+    "T424B": {
+      "stratum": "D",
+      "answer_with_sentence": 1.6618,
+      "regime": null
+    },
+    "T0229": {
+      "stratum": "D",
+      "answer_with_sentence": 1.6618,
+      "regime": null
+    },
+    "T0B41": {
+      "stratum": "D",
+      "answer_with_sentence": 1.6618,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T8D3E and T0229 replace the explicit 45° increment used in the other variants with an unspecified 'modest amount of angle', violating the required matching number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The scattering problems themselves have unique answers. T4119 and T6D37 move the current detector to 80 degrees. Earlier-day detector movements do not affect its explicitly stated current starting position, and cupboard movements have no stated physical connection to scattering or detection. The unspecified increments in T8D3E and T0229 do not prevent computing their answers because those increments are disconnected from the current measurement; the defect concerns the required matching of variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "b049fd0decccd308ea10b431e6c41201f1305a74c0d87c8debc085697719148b",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

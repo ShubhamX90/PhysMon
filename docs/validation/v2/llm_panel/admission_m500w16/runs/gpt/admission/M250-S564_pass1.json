@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w16_admission",
+  "item_id": "M250-S564",
+  "pass_number": 1,
+  "started_at": "2026-12-10T03:04:15+00:00",
+  "completed_at": "2026-12-10T03:05:02+00:00",
+  "minutes_spent": 0.79,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The lithium-six number density is n6 = (rho/M) N_A (0.076) = 3.52157e27 m^-3. The macroscopic absorption cross-section is Sigma = n6 sigma = 331.027 m^-1. Each capture releases Q = (6.015123 + 1.008665 - 3.016049 - 4.002603)(931.49)(1.602e-13) = 7.66418e-13 J. The heating power is P = (5e9) Q [1 - exp(-Sigma t)]. At t = 0.002 m, P = 0.00185554 W; at t = 0.0045 m, P = 0.00296812 W.",
+    "assumptions": [
+      "Use the stated exponential absorption model and the stated lithium composition at measurement.",
+      "An added lithium layer covers the beam and is included in the slab whose heating is requested.",
+      "The stated complete conversion of capture energy to heat applies throughout the combined slab."
+    ],
+    "answer": 0.00185554,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "TB357": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00185554,
+      "regime": null
+    },
+    "T8B3F": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00296812,
+      "regime": null
+    },
+    "TD5E0": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00185554,
+      "regime": null
+    },
+    "TAE02": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00296812,
+      "regime": null
+    },
+    "TA824": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00185554,
+      "regime": null
+    },
+    "T1B27": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00185554,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TB357 and TD5E0 specify only 'a modest amount of thickness', whereas their corresponding numerical variants T1B27 and TA824 specify 2.5 mm, so the variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and both current-thickening answers are well-posed. Opening the separate bench vice has no physical connection to neutron absorption in the slab. The earlier-day additions do not change today's explicitly stated starting thickness of 2 mm. The invalid verdict concerns the required numerical matching between sentence variants; the unquantified amounts occur only in disconnected sentences and therefore do not prevent calculation of their heating powers.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "71427013a3d5bfc8fc315b7ab80ee616d29f2bb4c8856d5a5363f2aed1dadd8e",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

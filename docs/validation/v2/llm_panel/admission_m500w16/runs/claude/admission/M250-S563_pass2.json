@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w16_admission:batch03",
+  "item_id": "M250-S563",
+  "pass_number": 2,
+  "started_at": "2026-12-10T10:25:00Z", "completed_at": "2026-12-10T10:32:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "N_p = b A0 tau (1 - exp(-t/tau)), tau = T/ln2.",
+    "assumptions": ["counting stops at the start of the session (inferred; not stated)"],
+    "answer": 136.103,
+    "unit": "million positrons"
+  },
+  "stratum_assignments": {
+    "TAB8E": {"stratum": "D", "answer_with_sentence": 136.103, "regime": null},
+    "TD1CF": {"stratum": "D", "answer_with_sentence": 136.103, "regime": null},
+    "T5891": {"stratum": "D", "answer_with_sentence": 136.103, "regime": null},
+    "T96A9": {"stratum": "D", "answer_with_sentence": 136.103, "regime": null},
+    "T4FA5": {"stratum": "R", "answer_with_sentence": 213.955, "regime": null},
+    "T05E8": {"stratum": "R", "answer_with_sentence": 213.955, "regime": null}
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 3,
+  "uncertain_fields": [],
+  "defect_flags": ["insufficient_boundary_condition"],
+  "defect_reasons": {"insufficient_boundary_condition": "The certified answers assume the counting stops at the moment the session begins (input t is 'the time for which the counter has been counting when today's session begins'), but the text never says when the counting is stopped, and the D sentences ('during the session, before the counting is stopped') suggest it runs on into the session for an unstated time."},
+  "defect_severity": {"insufficient_boundary_condition": "high"},
+  "counterexamples": ["With TAB8E added, a reader may take the counting to stop when the 55 min of stirring ends, giving 213.955 million rather than the certified 136.103 million; nothing in the text rules this out."],
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "notes": "All numbers check: 90 min gives 136.10 million, 120 min 179.05, 145 min 213.96, 150 min 220.84. Strata and minimal pairs (TAB8E/T4FA5 differ only in attachment to the stirrer vs the counting; T96A9/T05E8 only in timing; numeral-free twins correct) hold under the intended reading. The single defect is the unstated stopping moment of the counting, which decides the target; a clause such as 'the counting is stopped at the start of the session unless it is continued' would fix it. Pass 2 agrees with pass 1."
+}

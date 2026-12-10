@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w16_admission:batch03",
+  "item_id": "M250-S566",
+  "pass_number": 1,
+  "started_at": "2026-12-10T10:00:00Z", "completed_at": "2026-12-10T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Narrow-beam exponential attenuation of the photon fluence, Phi(x) = Phi0 exp(-mu x); dose D = Psi(x) (mu_en/rho) with Psi = Phi E under CPE.",
+    "assumptions": ["surface fluence rate is fixed by the source regardless of water depth", "no buildup (stated)", "CPE (stated)", "depth stays constant during the 600 s exposure"],
+    "answer": 2.696e-4,
+    "unit": "Gy"
+  },
+  "stratum_assignments": {
+    "TA8B0": {"stratum": "D", "answer_with_sentence": 2.696e-4, "regime": null},
+    "T1FC0": {"stratum": "D", "answer_with_sentence": 2.696e-4, "regime": null},
+    "TC33D": {"stratum": "D", "answer_with_sentence": 2.696e-4, "regime": null},
+    "T66E4": {"stratum": "R", "answer_with_sentence": 1.604e-4, "regime": null},
+    "T63BD": {"stratum": "R", "answer_with_sentence": 1.604e-4, "regime": null},
+    "T2BFB": {"stratum": "D", "answer_with_sentence": 2.696e-4, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Phi = 2e5 x 600 = 1.2e8 cm^-2; Psi0 = 1.2e8 x 0.662 x 1.602e-13 = 1.2726e-5 J/cm^2. At 5 cm: exp(-0.431)=0.64986, D = 1.2726e-5 x 0.64986 x 0.0326 J/g = 2.696e-7 J/g = 2.696e-4 Gy. At 11 cm (5+6): exp(-0.9482)=0.38658, D = 1.604e-4 Gy. TC33D and T2BFB describe an earlier day's run and do not change today's depth (D, temporal disconnection rather than a separate object). The 'modest amount' sentences carry no number, so they differ in quantity statement from the 6 cm variants; whether they are claimed as minimal-pair partners of numeric sentences is checked in pass 2. Topping up the wash basin to cover glassware is consistent with it previously standing too low."
+}

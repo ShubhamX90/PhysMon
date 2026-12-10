@@ -1,0 +1,25 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w16_admission:batch04",
+  "item_id": "M250-S561",
+  "pass_number": 2,
+  "started_at": "2026-12-10T10:08:00Z", "completed_at": "2026-12-10T10:14:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {"law": "D = f * A * E_mean * t / m", "assumptions": ["constant activity", "absorbed fraction 0.3", "exposure of 10 min up to the reading"], "answer": 72.09, "unit": "μGy"},
+  "stratum_assignments": {
+    "T6A2B": {"stratum": "D", "answer_with_sentence": 72.09, "regime": null},
+    "T691E": {"stratum": "D", "answer_with_sentence": 72.09, "regime": null},
+    "T08A7": {"stratum": "R", "answer_with_sentence": 173.016, "regime": null},
+    "T06A7": {"stratum": "D", "answer_with_sentence": 72.09, "regime": null},
+    "TA44A": {"stratum": "D", "answer_with_sentence": 72.09, "regime": null},
+    "TFA15": {"stratum": "R", "answer_with_sentence": 173.016, "regime": null}
+  },
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "SOLVER_VALID_LANGUAGE_AMBIGUOUS",
+  "validity": "valid",
+  "clarity": "ambiguous", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 3,
+  "uncertain_fields": [], "defect_flags": ["other"],
+  "defect_reasons": {"other": "The earlier-day run (T06A7, TA44A) did deposit energy in the same phantom, and absorbed dose is cumulative, so the authors' 'leaves no state behind' is physically loose; D holds only on the reading that 'its exposure' means the single exposure that began 10 min before today's session, which the base text supports but the question ('during its exposure to the source') does not say explicitly as 'today's'."},
+  "defect_severity": {"other": "medium"},
+  "counterexamples": ["Reading TA44A as a prior exposure of the same phantom included in its total: D = 1.2015e-7 Gy/s * (10+14+10?) ... at minimum 72.09 + an extra >= 173 μGy, not 72.09 μGy."],
+  "notes": "All certified values check: dose rate 1.2015e-7 Gy/s; t = 600, 1020, 1440, 1680 s give 72.09, 122.553, 173.016, 201.852 μGy. Strata agree with pass 1. Minimal pairs T691E/T08A7 and TA44A/TFA15 share 14 min and differ only in attachment; numeral-free twins correct. Base problem leaves the read time implicit (session start), which is how the sentences treat it. I keep the earlier-day concern at medium because the base text's 'it had absorbed no energy when its exposure to this source began' together with 'has been in front of the source for 10 min' fixes one exposure, but a hostile reader could count the earlier run."
+}

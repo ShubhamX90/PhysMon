@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w16_admission",
+  "item_id": "M250-S557",
+  "pass_number": 1,
+  "started_at": "2026-12-10T03:12:46+00:00",
+  "completed_at": "2026-12-10T03:13:25+00:00",
+  "minutes_spent": 0.67,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Each photon transfers angular momentum of magnitude 2ħ to the plate. The photon arrival rate is P/(ħω), so the torque magnitude is 2P/ω = Pλ/(πc). At P = 80 W and λ = 1064 nm, the torque is 9.04e-14 N m.",
+    "assumptions": [
+      "The mount holds the plate stationary.",
+      "The stated beam power is the incident power at the plate at the time being considered."
+    ],
+    "answer": 9.04e-14,
+    "unit": "N m"
+  },
+  "stratum_assignments": {
+    "T7B9D": {
+      "stratum": "D",
+      "answer_with_sentence": 9.04e-14,
+      "regime": null
+    },
+    "TC9B3": {
+      "stratum": "R",
+      "answer_with_sentence": 2.316e-13,
+      "regime": null
+    },
+    "T93AA": {
+      "stratum": "R",
+      "answer_with_sentence": 2.316e-13,
+      "regime": null
+    },
+    "T02B3": {
+      "stratum": "D",
+      "answer_with_sentence": 9.04e-14,
+      "regime": null
+    },
+    "T43FB": {
+      "stratum": "D",
+      "answer_with_sentence": 9.04e-14,
+      "regime": null
+    },
+    "T7BE1": {
+      "stratum": "D",
+      "answer_with_sentence": 9.04e-14,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T02B3 and T7BE1 specify only 'a modest amount of power', whereas their corresponding numerical variants T43FB and T7B9D specify 125 W, violating the required preservation of the number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A modest increase of 10 W satisfies the unspecified amount in T02B3 or T7BE1 but does not match the 125 W stated in T43FB or T7B9D."
+  ],
+  "notes": "The base physics and all individual augmented problems have unique answers. TC9B3 and T93AA raise the current incident power to 205 W. The side-bench lamp has no stated physical connection to the beam or plate, and a change confined to an earlier day's run does not change today's specified power. The invalid verdict concerns the required numerical matching of sentence variants; the unspecified amounts in the disconnected sentences do not prevent calculation of the torque.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "16497d818a9f282b994ea9cf5f6880278ac254f18e5616341f93817ca07bffbc",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

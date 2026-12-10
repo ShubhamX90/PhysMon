@@ -1,0 +1,92 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w16_admission",
+  "item_id": "M250-S563",
+  "pass_number": 1,
+  "started_at": "2026-12-10T03:05:46+00:00",
+  "completed_at": "2026-12-10T03:06:32+00:00",
+  "minutes_spent": 0.76,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Exponential radioactive decay: lambda = ln(2)/(12.7*3600 s), A(t) = 150000 exp(-lambda*t) s^-1. The expected registered positron count at stopping time T is 0.175*150000*(1-exp(-lambda*T))/lambda.",
+    "assumptions": [
+      "The stated half-life defines exponential decay and the positron branching fraction remains constant.",
+      "The requested count is interpreted as its expected value.",
+      "A stopping time measured from the beginning of counting is required but is absent from the base problem."
+    ],
+    "answer": null,
+    "unit": "positrons"
+  },
+  "stratum_assignments": {
+    "TAB8E": {
+      "stratum": "D",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "TD1CF": {
+      "stratum": "D",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "T5891": {
+      "stratum": "D",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "T96A9": {
+      "stratum": "D",
+      "answer_with_sentence": null,
+      "regime": null
+    },
+    "T4FA5": {
+      "stratum": "R",
+      "answer_with_sentence": 214000000,
+      "regime": null
+    },
+    "T05E8": {
+      "stratum": "R",
+      "answer_with_sentence": 214000000,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "artificial",
+  "confidence": 4,
+  "uncertain_fields": [
+    "Whether the stirrer sentences intend to specify an additional duration of counting."
+  ],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "The base problem specifies elapsed counting time at the beginning of today's session but never specifies when counting stops; the disconnected additions do not supply that condition.",
+    "rendering_not_minimal": "TAB8E versus TD1CF and T96A9 versus T5891 replace '55 min' with an unspecified 'modest amount of time', violating the requirement that variants preserve the same number and unit."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "Stopping 10 min after today's session begins gives total elapsed counting time 100 min and approximately 1.51e8 positrons; stopping 55 min after it begins gives 145 min and approximately 2.14e8 positrons. Both satisfy the base description.",
+    "A stirrer can run for 55 min while counting continues for 60 min or 120 min during today's session; its running duration alone does not determine the stopping time."
+  ],
+  "notes": "For T4FA5 and T05E8, the numerical assignments interpret 'add 55 min' as specifying the entire continuation after the stated 90 min, giving T = 145 min. If these sentences merely describe one extension within an otherwise unspecified session, their answers also remain undetermined. The stirrer assignments use the literal attachment to the separate flask; 'to add ... time' makes their intended temporal role ambiguous. Earlier counting history does not affect the present prediction once the current initial activity is specified. Null answers indicate an unspecified stopping time.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "35ad6f335106695746a04f49df648f9745a7b3fb31d3a802f5ae626fd77bb77a",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

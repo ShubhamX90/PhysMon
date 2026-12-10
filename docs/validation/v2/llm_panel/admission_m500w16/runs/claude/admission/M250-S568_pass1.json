@@ -1,0 +1,24 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w16_admission:batch02",
+  "item_id": "M250-S568",
+  "pass_number": 1,
+  "started_at": "2026-12-10T10:25:00Z", "completed_at": "2026-12-10T10:33:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Dose rate H = k A / r^2 * exp(-mu x); time t = D_limit / H", "assumptions": ["point source, constant activity (stated)", "inverse square, no air absorption or scatter (stated)", "narrow-beam exponential attenuation, no build-up (stated)", "worker remains outside the pot at 0.6 m"], "answer": 0.3505, "unit": "h"},
+  "stratum_assignments": {
+    "T2DDF": {"stratum": "D", "answer_with_sentence": 0.3505, "regime": null},
+    "T7782": {"stratum": "D", "answer_with_sentence": 0.3505, "regime": null},
+    "T8835": {"stratum": "D", "answer_with_sentence": 0.3505, "regime": null},
+    "T15EB": {"stratum": "D", "answer_with_sentence": 0.3505, "regime": null},
+    "T0125": {"stratum": "R", "answer_with_sentence": 9.502, "regime": null},
+    "TB9F6": {"stratum": "R", "answer_with_sentence": 9.502, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["other"],
+  "defect_reasons": {"other": "The stool sentences say the seat was 'raised ... to add 5 cm of thickness', which is awkward: raising a seat changes its height, not a thickness; the sentence remains disconnected but reads unnaturally."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Unshielded rate at 0.6 m: 0.31*600/0.36 = 516.67 uSv/h. With 3 cm lead: exp(-1.98) = 0.13807 -> 71.34 uSv/h; t = 25/71.34 = 0.3505 h (about 21.0 min). With 8 cm (sleeve added this session): exp(-5.28) = 5.092e-3 -> 2.631 uSv/h; t = 9.502 h. The inner radius of the sphere is not given, so it is assumed the thickened wall still leaves the worker outside at 0.6 m (stated in the problem as 'outside the pot'); with any plausible pot size this holds. Earlier-day sleeve and the stool have no path to today's dose. T2DDF and T8835 say 'a modest amount' and appear to be numeral-free variants."
+}

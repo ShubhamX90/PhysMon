@@ -1,0 +1,23 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w16_admission:batch04",
+  "item_id": "M250-S561",
+  "pass_number": 1,
+  "started_at": "2026-12-10T10:00:00Z", "completed_at": "2026-12-10T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {"law": "D = f * A * E_mean * t / m (constant activity, energy absorbed per unit mass)", "assumptions": ["activity constant at 1 MBq", "absorbed fraction 0.3 of all emitted beta energy", "exposure lasts 10 min up to the reading (dose read when the session begins, absent any added sentence)"], "answer": 7.209e-5, "unit": "Gy"},
+  "stratum_assignments": {
+    "T6A2B": {"stratum": "D", "answer_with_sentence": 7.209e-5, "regime": null},
+    "T691E": {"stratum": "D", "answer_with_sentence": 7.209e-5, "regime": null},
+    "T08A7": {"stratum": "R", "answer_with_sentence": 1.730e-4, "regime": null},
+    "T06A7": {"stratum": "D", "answer_with_sentence": 7.209e-5, "regime": null},
+    "TA44A": {"stratum": "D", "answer_with_sentence": 7.209e-5, "regime": null},
+    "TFA15": {"stratum": "R", "answer_with_sentence": 1.730e-4, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "ambiguous", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 3,
+  "uncertain_fields": [], "defect_flags": ["other"],
+  "defect_reasons": {"other": "The earlier-day sentences (T06A7, TA44A) could be read as adding a prior irradiation of the same phantom to its cumulative dose; the base text (a single 'exposure' that began 10 min before today's session, no energy absorbed when it began) favours treating that run as a separate exposure, but the wording is not airtight; also the base problem leaves the reading time implicit (at session start)."},
+  "defect_severity": {"other": "medium"},
+  "counterexamples": [],
+  "notes": "Dose rate = 0.3*1e6*0.2*1.602e-13/0.080 = 1.2015e-7 Gy/s. 600 s -> 7.209e-5 Gy; 1440 s -> 1.730e-4 Gy. Pairs: T6A2B/T691E differ only by vague vs 14 min (cleaner); T691E/T08A7 same 14 min, cleaner vs phantom; TA44A/TFA15 same 14 min, earlier day vs this session; T06A7/TA44A vague vs 14 min. Numbers and units match where stated."
+}
