@@ -1,31 +1,29 @@
-# Handoff · 2026-12-10 IST · Claude Opus 5.5 main session (user: Shubham Mishra)
+# Handoff · 2026-12-11 IST · Claude Opus 5.5 main session (user: Shubham Mishra)
 
 Format and rules: `skills/physmon-journaling/SKILL.md`. Overwrite at every checkpoint.
 
 ## State in one paragraph
 Stage 15, dataset step. G1 frozen (amendments A1, A2, A3 in `docs/registry/v2/g1/freeze/amendments.md`). **Goal (A3): 500 structures,
 all used in experiments, split FIRST_USE / CHECK_LATER by a seeded cluster-level randomization (M0 + UPGRADED_V1 fixed FIRST_USE).**
-Ready: **384** = 143 in `data/v2/dataset/m250_explore_v4` + 94 phase-3 + 147 phase-4 (waves 8-15). Wave 15 (J15.1-117): ADMIT 10,
-REJECT 2, ready 8. Written up to b17 (S570). Role script `scripts/v2/s208_assign_a3_roles.py` ready (synthetic tests only; never run
-during admission). Lessons AA-II in `docs/status/m500_phase4_brief.md`; pair 1 must always be the SAME object (no "calibration
-sample" stand-ins), events anchored before the measured process starts, N fill always "a modest amount" attached to a plain verb.
-Journal up to J15.1-117.
+Ready: **436** = 143 in `data/v2/dataset/m250_explore_v4` + 94 phase-3 + 199 phase-4 (waves 8-19; S563/S573 by owner decision,
+`admission_m500w17/runs/owner_decisions.json`). Every phase-4 structure S401-S600 is ready except S596 (repaired at a49bbd92, awaiting
+re-judge). Written and committed up to b20 (S600). Role script `scripts/v2/s208_assign_a3_roles.py` ready (synthetic tests only; never
+run during admission). Lessons in `docs/status/m500_phase4_brief.md` and the worker prompt `b20_prompt.txt`/`b21_prompt.txt` (session
+scratchpad): pair 1 always the SAME object, events before the measured process starts, N fill "a modest amount", pair endings
+"<plain noun> higher/greater by <value>" (never "to add", bare "adding", or "now"), realistic D0 amounts. Journal up to J15.1-123.
+Sonnet is at its weekly limit until 2026-12-14 04:30 IST; Opus workers are the fallback.
 
 ## Running now
-* Sonnet worker: wave-15 repairs (S513, S543 N0 wording; S541, S548 redesigned around reversible confinement), gate
-  `new_m250_p4/repair_w15/check_<n>`, prompt `repair_w15_prompt.txt` in the session scratchpad.
-* Sonnet worker: b18 (S571-S580, particle physics), prompt `b18_prompt.txt`.
-* GPT unit `physmon-gpt-m500w16` (wave 16 = 9 wave-14 repairs + b17, packets `admission_m500w16`, build `checks/w16_1`).
-  Claude judges for wave 16 not started yet (5 admission + 6 naturalness batches).
+* Opus worker: b21 (S601-S610, solid state II: elasticity, thermal expansion, lattices, phonons, magnetism), prompt `b21_prompt.txt`;
+  files `lib/roles_m250p4_b21.py`, `tests/v2/test_m250p4_b21.py` uncommitted until reviewed; gates `new_m250_p4/checks/b21_<n>`.
 
 ## Next steps, in order
-1. Wave-16 Claude judges two at a time (ids in `/scratch/pabitra/physmon/judge/m500w16_agents.json`), audit (s180/s184), score (s190b
-   --min-judges 2 --guard-53b), repair briefs (s207).
-2. Review the wave-15 repairs (recompute the two new golds), full rebuild of b12/b15 and compare prompt hashes with judged builds
-   (only the 4 repaired may change), commit; review b18; wave 17 = wave-15 + wave-16 repairs + b18.
-3. Continue b19-b28 in waves; repair at most three rounds per structure.
-4. When all batches are judged: build `m500_v1` (`s198 --round p4`), then assign FIRST_USE / CHECK_LATER per A3 with `s208`.
-5. Later: G2 step 3 calibration on FIRST_USE; S281 human adjudication; B5.3 awaits the user.
+1. Review b21 (recompute every gold, wording rules, D0 amounts), commit; wave 20 = S596 + b21 (panel recipe as in waves 18-19:
+   s198 build `checks/w20_1`, s199 packets, s183 GPT kit + `retry_m500w20.sh` unit, Claude judges one at a time beside a worker,
+   ids in `/scratch/pabitra/physmon/judge/m500w20_agents.json`; audit s180/s184; score s190b --min-judges 2 --guard-53b).
+2. About 64 more ready structures needed: b22-b28 (S611-S680) as needed, choosing domains to balance A3 coverage.
+3. When 500 are ready: build `m500_v1` (`s198 --round p4`), then assign FIRST_USE / CHECK_LATER per A3 with `s208`.
+4. Later: G2 step 3 calibration on FIRST_USE; S281 human adjudication; B5.3 awaits the user.
 
 ## Do not
 * Modify files in `g1_frozen_files_sha256.json` without a dated amendment; committed `data/v2/dataset/*` (incl. m250_explore_v1..v4),
