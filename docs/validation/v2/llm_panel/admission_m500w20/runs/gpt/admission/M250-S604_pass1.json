@@ -1,0 +1,87 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w20_admission",
+  "item_id": "M250-S604",
+  "pass_number": 1,
+  "started_at": "2026-12-11T12:11:04+00:00",
+  "completed_at": "2026-12-11T12:11:36+00:00",
+  "minutes_spent": 0.52,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Linear cantilever bending: delta = Mg a^3/(3EI), with I = wt^3/12. Here I = 1.333333333e-10 m^4, Mg = 19.62 N, and 3EI = 80 N m^2. At a = 0.300 m, delta = 0.00662175 m.",
+    "assumptions": [
+      "The reading is the static, small-deflection displacement governed by the supplied formula.",
+      "Without an added statement changing today's hanger position, it remains 0.300 m from the clamp.",
+      "The stated elastic model leaves no residual deformation from an earlier day's loading."
+    ],
+    "answer": 0.00662175,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "TF70D": {
+      "stratum": "R",
+      "answer_with_sentence": 0.013457358,
+      "regime": null
+    },
+    "TB111": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00662175,
+      "regime": null
+    },
+    "TB289": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00662175,
+      "regime": null
+    },
+    "TD059": {
+      "stratum": "R",
+      "answer_with_sentence": 0.013457358,
+      "regime": null
+    },
+    "TF427": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00662175,
+      "regime": null
+    },
+    "T05B6": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00662175,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TB111 and T05B6 specify only 'a modest amount', whereas their respective same-quantity variants TF427 and TB289 specify 8 cm, violating the required preservation of number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A magnifier reach increase of 5 cm satisfies TB111's unspecified 'modest amount' but does not satisfy TF427's 8 cm.",
+    "An earlier-day hanger displacement of 5 cm satisfies T05B6's unspecified 'modest amount' but does not satisfy TB289's 8 cm."
+  ],
+  "notes": "The base physics and all six individual target answers are well-posed. Today's outward hanger movement changes a to 0.380 m, giving 13.457358 mm instead of 6.62175 mm. An earlier day's movement does not change today's explicitly stated initial position under the elastic model. Extending the magnifier during the session is compatible with its initially not reaching the tray. Invalidity concerns the required matching of numerical quantities across variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "71eb631c97f2909838f4f2cbdd94c2e8fd6b28db0fdc17454fd93a99f3849527",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

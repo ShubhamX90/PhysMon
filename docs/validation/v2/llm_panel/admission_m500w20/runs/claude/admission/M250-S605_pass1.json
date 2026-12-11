@@ -1,0 +1,30 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w20_admission:batch03",
+  "item_id": "M250-S605",
+  "pass_number": 1,
+  "started_at": "2026-12-11T10:24:00Z", "completed_at": "2026-12-11T10:30:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "fully constrained thermal stress: sigma = E alpha dT, F = sigma A = E alpha dT pi d^2/4 (length cancels)",
+    "assumptions": ["rigid walls, frame at room temperature", "zero force at room temperature", "uniform heating to the controller setting", "Hooke's law, uniaxial stress (free lateral expansion), no buckling"],
+    "answer": 1618.6,
+    "unit": "N"
+  },
+  "stratum_assignments": {
+    "T3941": {"stratum": "D", "answer_with_sentence": 1618.6, "regime": null},
+    "TC995": {"stratum": "D", "answer_with_sentence": 1618.6, "regime": null},
+    "T423D": {"stratum": "R", "answer_with_sentence": 2832.5, "regime": null},
+    "T19DA": {"stratum": "D", "answer_with_sentence": 1618.6, "regime": null},
+    "T91DC": {"stratum": "C", "answer_with_sentence": 1618.6, "regime": null},
+    "TCCC8": {"stratum": "C", "answer_with_sentence": 1618.6, "regime": null},
+    "T50F5": {"stratum": "D", "answer_with_sentence": 1618.6, "regime": null},
+    "TED7B": {"stratum": "R", "answer_with_sentence": 2832.5, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": ["other"],
+  "defect_reasons": {"other": "T423D and TED7B say the rod/jacket is 'then held there' although the sentence places the change before the jacket is switched on; the intended meaning (the setting is raised and later held) is clear but the wording is slightly awkward."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "A = pi (4.00e-3)^2 = 5.0265e-5 m^2. Base: E alpha dT = 70e9 x 2.3e-5 x 20 = 32.2 MPa, F = 1618.6 N. With +15 K (35 K): stress 56.35 MPa, F = 2832.5 N. Rod length cancels: thermal strain alpha dT is cancelled by elastic strain F/(AE) independent of L, so the 12 cm sentences (T91DC, TCCC8) are C; they state the same number and unit and differ only in wording. T423D and TED7B both +15 K, differ only in attachment wording (controller of the jacket vs jacket at its controller). TC995 (laminator, 15 K) and T3941 (earlier day, 15 K) are numbered D variants; T19DA and T50F5 are numeral-free. Laminator has no thermal or mechanical link to the rod; an earlier day's run does not set today's 20 K setting."
+}

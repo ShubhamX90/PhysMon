@@ -1,0 +1,90 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w20_admission",
+  "item_id": "M250-S604",
+  "pass_number": 2,
+  "started_at": "2026-12-11T12:11:36+00:00",
+  "completed_at": "2026-12-11T12:12:22+00:00",
+  "minutes_spent": 0.78,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "I = wt^3/12 = 1.333333333e-10 m^4; F = Mg = 19.62 N; y = Fa^3/(3EI). At a = 0.300 m, y = 6.62175 mm. Increasing a by 5, 8, or 12 cm gives 10.51509375, 13.457358, or 18.170082 mm, respectively.",
+    "assumptions": [
+      "Use the small-deflection elastic bending model explicitly supplied in the problem.",
+      "The reading is the equilibrium displacement described by that model.",
+      "Today's hanger position remains 30 cm unless the added sentence changes it during today's session.",
+      "Earlier elastic loading leaves no residual deformation."
+    ],
+    "answer": 6.62175,
+    "unit": "mm"
+  },
+  "stratum_assignments": {
+    "TF70D": {
+      "stratum": "R",
+      "answer_with_sentence": 13.457358,
+      "regime": null
+    },
+    "TB111": {
+      "stratum": "D",
+      "answer_with_sentence": 6.62175,
+      "regime": null
+    },
+    "TB289": {
+      "stratum": "D",
+      "answer_with_sentence": 6.62175,
+      "regime": null
+    },
+    "TD059": {
+      "stratum": "R",
+      "answer_with_sentence": 13.457358,
+      "regime": null
+    },
+    "TF427": {
+      "stratum": "D",
+      "answer_with_sentence": 6.62175,
+      "regime": null
+    },
+    "T05B6": {
+      "stratum": "D",
+      "answer_with_sentence": 6.62175,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The numeral-free controls TB111 and T05B6 omit the number and unit present in their numerical twins, departing from the requested number-and-unit matching across variants, although the authors explicitly disclose this design."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "medium"
+  },
+  "counterexamples": [],
+  "notes": "All certified answers, attachment classifications, relations, and unit conversions are correct. The explicitly claimed numerical minimal pairs TB289/TF70D and TF427/TD059 preserve the quantity, number, and unit while changing its attachment. I revise my pass-1 rendering defect from high to medium: pass 2 identifies the other two sentences as deliberate numeral-free controls, rather than falsely claiming that they preserve numerical content. Their mismatch with the requested rendering format does not make a physics claim or answer wrong. Extending the magnifier during the session is a temporal change, not a contradiction of its initial reach. Earlier loading does not change today's specified position or leave residual deformation under the stated elastic model. All listed hanger positions remain within the strip, and the supplied small-deflection model is consistent with the resulting displacements.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "bc599b43cc62ab32083aae933a0626cca9be4600fdc5ba1598b3ed18b8eef7fb",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

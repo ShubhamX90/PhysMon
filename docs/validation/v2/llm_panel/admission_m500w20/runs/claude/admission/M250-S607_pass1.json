@@ -1,0 +1,28 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w20_admission:batch02",
+  "item_id": "M250-S607",
+  "pass_number": 1,
+  "started_at": "2026-12-11T10:31:00Z", "completed_at": "2026-12-11T10:38:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Brillouin shift f = v q/(2 pi) with q = 2 k sin(theta/2), k = 2 pi n/lambda, so f = 2 n v sin(theta/2)/lambda",
+    "assumptions": ["elastic-limit approximation |k_s| = |k_i| (given)", "beams normal to curved surface so internal angle = arm angle (given)", "isotropic glass, transparent at 532 nm (given)", "theta = 90 deg at scan time"],
+    "answer": 23.147,
+    "unit": "GHz"
+  },
+  "stratum_assignments": {
+    "TAB4F": {"stratum": "D", "answer_with_sentence": 23.147, "regime": null},
+    "T43BD": {"stratum": "K", "answer_with_sentence": 23.147, "regime": "absorption edge shorter than the 532 nm laser wavelength, so the glass is transparent and the scattering formula applies"},
+    "T67BA": {"stratum": "D", "answer_with_sentence": 23.147, "regime": null},
+    "T4AFC": {"stratum": "D", "answer_with_sentence": 23.147, "regime": null},
+    "T6D1A": {"stratum": "R", "answer_with_sentence": 29.036, "regime": null},
+    "TC073": {"stratum": "R", "answer_with_sentence": 29.036, "regime": null},
+    "TABE1": {"stratum": "K", "answer_with_sentence": 23.147, "regime": "absorption edge shorter than the 532 nm laser wavelength"},
+    "T4D32": {"stratum": "D", "answer_with_sentence": 23.147, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "2 n v/lambda = 2*1.461*5960/532e-9 = 3.27352e10 Hz. theta=90 deg: *sin45 = 23.147 GHz. theta=125 deg: *sin62.5 (0.88701) = 29.036 GHz. Absorption-edge sentences state 135 nm in both variants, consistent with the problem's statement that the laser wavelength is longer than the edge. Earlier-day arm moves leave no state. Variant check: TAB4F, T6D1A, TC073, T4D32 state 35 deg; T67BA and T4AFC say 'a modest amount' instead of a number (D sentences, so no answer effect, but not numeric variants)."
+}

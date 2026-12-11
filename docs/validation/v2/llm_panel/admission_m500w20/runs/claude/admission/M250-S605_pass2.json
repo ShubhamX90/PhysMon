@@ -1,0 +1,32 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w20_admission:batch03",
+  "item_id": "M250-S605",
+  "pass_number": 2,
+  "started_at": "2026-12-11T10:30:30Z", "completed_at": "2026-12-11T10:35:00Z", "minutes_spent": 5,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "F = E alpha dT pi d^2/4 (fully constrained rod, length cancels)",
+    "assumptions": ["rigid walls at room temperature", "zero force at room temperature", "uniform heating to the setting", "Hooke's law, free lateral expansion, no buckling"],
+    "answer": 1.61855,
+    "unit": "kN"
+  },
+  "stratum_assignments": {
+    "T3941": {"stratum": "D", "answer_with_sentence": 1.61855, "regime": null},
+    "TC995": {"stratum": "D", "answer_with_sentence": 1.61855, "regime": null},
+    "T423D": {"stratum": "R", "answer_with_sentence": 2.83246, "regime": null},
+    "T19DA": {"stratum": "D", "answer_with_sentence": 1.61855, "regime": null},
+    "T91DC": {"stratum": "C", "answer_with_sentence": 1.61855, "regime": null},
+    "TCCC8": {"stratum": "C", "answer_with_sentence": 1.61855, "regime": null},
+    "T50F5": {"stratum": "D", "answer_with_sentence": 1.61855, "regime": null},
+    "TED7B": {"stratum": "R", "answer_with_sentence": 2.83246, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": ["other"],
+  "defect_reasons": {"other": "T423D and TED7B say the rod/jacket is 'then held there' though the change is placed before the jacket is switched on; meaning is clear but wording slightly awkward."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "notes": "Strata and base answer agree with my pass 1 (1618.6 N = 1.61855 kN). R answers verified: dT = 30 K -> 2.42782 kN, 35 K -> 2.83246 kN, 42 K -> 3.39895 kN. Maximum stress 67.6 MPa, within the stated Hooke's-law assumption. Buckling is excluded by statement and is also physically remote: for fixed-fixed ends, P_cr = 4 pi^2 E I / L^2 with I = pi d^4/64 = 2.01e-10 m^4 gives about 39 kN at 12 cm and about 28 kN at 14 cm, far above 3.4 kN. C claim correct: alpha L dT / L cancels L; both 12 cm sentences state the same number and unit. Minimal pairs: T3941 vs TED7B differ only in timing (same 15 K, same 'jacket turned up at its controller and then held there' wording); TC995 vs T423D differ in attachment (laminator vs jacket controller), same 15 K. Numeral-free twins mirror their numbered D twins. Only a low-severity wording note, kept from pass 1."
+}

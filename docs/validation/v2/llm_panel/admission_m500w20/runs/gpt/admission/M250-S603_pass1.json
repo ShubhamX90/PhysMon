@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w20_admission",
+  "item_id": "M250-S603",
+  "pass_number": 1,
+  "started_at": "2026-12-11T12:08:12+00:00",
+  "completed_at": "2026-12-11T12:08:54+00:00",
+  "minutes_spent": 0.69,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The stated Bose–Einstein occupation is n = 1/[exp(h c ν̃/(kB T)) − 1]. Converting ν̃ gives 52000 m⁻¹, hence h c ν̃/kB = 747.985 K. At T = 300 K, n = 0.09008.",
+    "assumptions": [
+      "The stated thermal-equilibrium occupation model applies when the spectrum is recorded.",
+      "The crystal is at the controlled stage temperature.",
+      "The stage remains at 300 K unless the added sentence specifies a change during today's session."
+    ],
+    "answer": 0.09008,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "T1676": {
+      "stratum": "D",
+      "answer_with_sentence": 0.09008,
+      "regime": null
+    },
+    "TC034": {
+      "stratum": "D",
+      "answer_with_sentence": 0.09008,
+      "regime": null
+    },
+    "TE3DA": {
+      "stratum": "R",
+      "answer_with_sentence": 0.12462,
+      "regime": null
+    },
+    "TEFEC": {
+      "stratum": "D",
+      "answer_with_sentence": 0.09008,
+      "regime": null
+    },
+    "T9138": {
+      "stratum": "D",
+      "answer_with_sentence": 0.09008,
+      "regime": null
+    },
+    "TDA84": {
+      "stratum": "R",
+      "answer_with_sentence": 0.12462,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T1676 and TC034 specify only a 'modest amount', whereas their corresponding variants TEFEC and T9138 specify 40 K, violating the requirement that variants preserve the stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base problem and each individual augmented problem have determinate answers under the supplied equilibrium model. Today's stage increases in TE3DA and TDA84 give 340 K. Earlier-day settings do not determine today's controlled temperature, and changing the separate mounting press does not change the controlled stage temperature. The invalid verdict concerns the required matching of sentence variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "bde9a18824c8538650b0709595609611b816e53e91250b6d16a3391c611aae69",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

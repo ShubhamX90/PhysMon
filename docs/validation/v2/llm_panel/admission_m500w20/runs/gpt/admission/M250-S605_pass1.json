@@ -1,0 +1,95 @@
+{
+  "item_id": "M250-S605",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "The fixed wall spacing requires zero total axial strain: 0 = alpha*DeltaT - F/(E*A), so F = E*A*alpha*DeltaT, with A = pi*d^2/4. F is the compressive force magnitude on each wall.",
+    "assumptions": [
+      "The stated initial state is stress-free at room temperature.",
+      "The rod has uniform temperature, obeys linear thermoelasticity, remains straight, and can expand sideways.",
+      "The wall separation remains fixed.",
+      "The stated cross-sectional area is used to small-strain accuracy."
+    ],
+    "answer": 1618.55,
+    "unit": "N"
+  },
+  "stratum_assignments": {
+    "T3941": {
+      "stratum": "D",
+      "answer_with_sentence": 1618.55,
+      "regime": null
+    },
+    "TC995": {
+      "stratum": "D",
+      "answer_with_sentence": 1618.55,
+      "regime": null
+    },
+    "T423D": {
+      "stratum": "R",
+      "answer_with_sentence": 2832.46,
+      "regime": null
+    },
+    "T19DA": {
+      "stratum": "D",
+      "answer_with_sentence": 1618.55,
+      "regime": null
+    },
+    "T91DC": {
+      "stratum": "C",
+      "answer_with_sentence": 1618.55,
+      "regime": null
+    },
+    "TCCC8": {
+      "stratum": "C",
+      "answer_with_sentence": 1618.55,
+      "regime": null
+    },
+    "T50F5": {
+      "stratum": "D",
+      "answer_with_sentence": 1618.55,
+      "regime": null
+    },
+    "TED7B": {
+      "stratum": "R",
+      "answer_with_sentence": 2832.46,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T19DA replaces TC995's explicit increase of 15 K with an unspecified 'modest amount', and T50F5 does the same relative to T3941, violating the requirement that quantity variants retain the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The area is 5.02655e-5 m^2. At a 20 K rise the compressive stress is 32.2 MPa and the force is 1.62e3 N to three significant figures. A current controller increase of 15 K gives a 35 K rise and 2.83e3 N. Earlier runs do not affect the explicitly reset, stress-free initial state. The laminator setting has no specified coupling to the controlled rod temperature or fixed frame. Length cancels between thermal expansion alpha*L*DeltaT and elastic shortening F*L/(E*A). T423D's phrase 'the rod then being held there' has an unclear referent and chronology; its assignment uses the reading that the controller is increased before switching on and the rod is subsequently held at the new temperature. No definite physical contradiction is required by that reading.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w20_admission",
+  "started_at": "2026-12-11T12:06:00+00:00",
+  "completed_at": "2026-12-11T12:07:28+00:00",
+  "minutes_spent": 1.47,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "f5298f918a400cedd6c74a1aa6bdbe188941873bd57844d3c3a1b92d0c121e3b",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

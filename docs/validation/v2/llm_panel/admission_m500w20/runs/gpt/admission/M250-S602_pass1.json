@@ -1,0 +1,87 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w20_admission",
+  "item_id": "M250-S602",
+  "pass_number": 1,
+  "started_at": "2026-12-11T12:07:54+00:00",
+  "completed_at": "2026-12-11T12:08:40+00:00",
+  "minutes_spent": 0.76,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Substitute B = μ₀NI/(g + l/μr) into F = B²A/(2μ₀), giving F = μ₀N²I²A/[2(g + l/μr)²]. With A = 0.0025 m², l/μr = 0.000200 m and g = 0.00400 m, B = 0.359143 T and F = 128.265 N. Widening today's gap by 2.3 mm gives g = 0.00630 m and F = 53.5527 N.",
+    "assumptions": [
+      "The supplied linear magnetic model and force relation apply.",
+      "The load cell holds the gap at its set width during the force measurement.",
+      "The energized coil current is 2.00 A.",
+      "An earlier day's adjustment does not override today's explicitly stated initial gap."
+    ],
+    "answer": 128.265306,
+    "unit": "N"
+  },
+  "stratum_assignments": {
+    "T456F": {
+      "stratum": "R",
+      "answer_with_sentence": 53.552663,
+      "regime": null
+    },
+    "TBD55": {
+      "stratum": "D",
+      "answer_with_sentence": 128.265306,
+      "regime": null
+    },
+    "TB4C6": {
+      "stratum": "D",
+      "answer_with_sentence": 128.265306,
+      "regime": null
+    },
+    "T896C": {
+      "stratum": "D",
+      "answer_with_sentence": 128.265306,
+      "regime": null
+    },
+    "T0903": {
+      "stratum": "R",
+      "answer_with_sentence": 53.552663,
+      "regime": null
+    },
+    "TE102": {
+      "stratum": "D",
+      "answer_with_sentence": 128.265306,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TBD55 and TB4C6 replace the explicit 2.3 mm adjustment in their corresponding variants TE102 and T896C with 'a modest amount', so the variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "An adjustment of 1.0 mm could satisfy 'a modest amount' in TBD55 or TB4C6, whereas TE102 and T896C explicitly require 2.3 mm."
+  ],
+  "notes": "The base physics and all six augmented problems have unique force answers under the supplied model. Earlier-day gap adjustments are disconnected from today's measurement because today's initial gap is explicitly specified. Grinder adjustments have no physical path to the magnetic force. The unspecified adjustments occur only in disconnected statements, so they do not prevent solving those renderings, but they violate the required numerical matching between variants. The pre-switch-on phrase 'the coil current staying at its value' can consistently describe unchanged zero current during adjustment, followed by the stated 2.00 A when energized.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "0ddce1fb151471058e2c5723c8a544120dff23e58222574d1e0266159299b44b",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

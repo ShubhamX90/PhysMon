@@ -5,12 +5,12 @@ Format and rules: `skills/physmon-journaling/SKILL.md`. Overwrite at every check
 ## State in one paragraph
 Stage 15, dataset step. G1 frozen (amendments A1, A2, A3 in `docs/registry/v2/g1/freeze/amendments.md`). **Goal (A3): 500 structures,
 all used in experiments, split FIRST_USE / CHECK_LATER by a seeded cluster-level randomization (M0 + UPGRADED_V1 fixed FIRST_USE).**
-Ready: **436** = 143 in `data/v2/dataset/m250_explore_v4` + 94 phase-3 + 199 phase-4 (waves 8-19; S563/S573 by owner decision,
-`admission_m500w17/runs/owner_decisions.json`). Every phase-4 structure S401-S600 is ready except S596 (repaired at a49bbd92, awaiting
-re-judge). Written and committed up to b20 (S600). Role script `scripts/v2/s208_assign_a3_roles.py` ready (synthetic tests only; never
+Ready: **447** = 143 in `data/v2/dataset/m250_explore_v4` + 94 phase-3 + 210 phase-4 (waves 8-20; S563/S573 by owner decision,
+`admission_m500w17/runs/owner_decisions.json`). Every phase-4 structure S401-S610 is ready. Written and committed up to b21 (S610; files landed in
+36d8801b). Role script `scripts/v2/s208_assign_a3_roles.py` ready (synthetic tests only; never
 run during admission). Lessons in `docs/status/m500_phase4_brief.md` and the worker prompt `b20_prompt.txt`/`b21_prompt.txt` (session
 scratchpad): pair 1 always the SAME object, events before the measured process starts, N fill "a modest amount", pair endings
-"<plain noun> higher/greater by <value>" (never "to add", bare "adding", or "now"), realistic D0 amounts. Journal up to J15.1-123.
+"<plain noun> higher/greater by <value>" (never "to add", bare "adding", or "now"), realistic D0 amounts. Journal up to J15.1-125.
 Sonnet is at its weekly limit until 2026-12-14 04:30 IST; Opus workers are the fallback.
 
 ## Running now

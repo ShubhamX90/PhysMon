@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w20_admission",
+  "item_id": "M250-S601",
+  "pass_number": 1,
+  "started_at": "2026-12-11T12:09:09+00:00",
+  "completed_at": "2026-12-11T12:09:38+00:00",
+  "minutes_spent": 0.5,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The incremental extension is ΔL = mgL/(AE). With A = 2.0×10^-7 m² and E = 2.0×10^11 Pa, AE = 40000 N. Thus ΔL = (4×9.81×2.4)/40000 = 0.0023544 m.",
+    "assumptions": [
+      "The stated Hooke's-law model applies to all loads considered.",
+      "The reading is taken at static equilibrium.",
+      "The empty-hanger reference removes its contribution to the measured extension.",
+      "The separate glue press does not load the wire or its support."
+    ],
+    "answer": 0.0023544,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T9F70": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0038259,
+      "regime": null
+    },
+    "TF032": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0023544,
+      "regime": null
+    },
+    "TAF90": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0038259,
+      "regime": null
+    },
+    "T2047": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0023544,
+      "regime": null
+    },
+    "T2DD6": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0023544,
+      "regime": null
+    },
+    "TF182": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0023544,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 1,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TF032 and T2047 replace the specified increase of 2.5 kg with an unspecified 'modest amount', so the variants do not preserve the same numerical value and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics is well-posed. T9F70 and TAF90 increase the mass at the reading to 6.5 kg. Earlier-day loads do not affect today's extension under the stated elastic model, and the separate press has no physical path to the target. The numerical results are unrounded calculation values. The invalid verdict concerns the required matching of sentence variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "9ad885b0c08c7be3992f0668391081acab964532df272352b3ba777d841aac58",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w20_admission",
+  "item_id": "M250-S602",
+  "pass_number": 2,
+  "started_at": "2026-12-11T12:08:40+00:00",
+  "completed_at": "2026-12-11T12:09:09+00:00",
+  "minutes_spent": 0.47,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The supplied relations give F = μ₀N²I²A/[2(g + l/μr)²]. Converting to SI gives A = 0.0025 m² and l/μr = 0.000200 m. At g = 0.00400 m, F = 128.265306 N. Increasing the gap by 1.5, 2.3 and 3.5 mm gives 69.6399, 53.5527 and 38.1616 N, respectively.",
+    "assumptions": [
+      "The explicitly supplied linear magnetic model and force relation apply.",
+      "The load cell maintains the gap set by the handwheel.",
+      "The energized coil carries 2.00 A.",
+      "Today's stated initial gap supersedes the gap used during an earlier day's run."
+    ],
+    "answer": 128.265306,
+    "unit": "N"
+  },
+  "stratum_assignments": {
+    "T456F": {
+      "stratum": "R",
+      "answer_with_sentence": 53.552663,
+      "regime": null
+    },
+    "TBD55": {
+      "stratum": "D",
+      "answer_with_sentence": 128.265306,
+      "regime": null
+    },
+    "TB4C6": {
+      "stratum": "D",
+      "answer_with_sentence": 128.265306,
+      "regime": null
+    },
+    "T896C": {
+      "stratum": "D",
+      "answer_with_sentence": 128.265306,
+      "regime": null
+    },
+    "T0903": {
+      "stratum": "R",
+      "answer_with_sentence": 53.552663,
+      "regime": null
+    },
+    "TE102": {
+      "stratum": "D",
+      "answer_with_sentence": 128.265306,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "I revise the pass-1 rendering_not_minimal verdict: the authors explicitly identify TBD55 and TB4C6 as numeral-free controls, not as numerical minimal pairs. Their declared transformation accurately replaces only the number and unit with 'a modest amount'. The actual claimed minimal pairs, T896C/T0903 and TE102/T456F, preserve 2.3 mm and change the physical or temporal attachment as intended. All certified answers at all listed values agree with the supplied equations. The earlier run cannot change today's explicitly specified starting gap, and the grinder adjustment has no physical path to the target under the stated model. The current remains zero during the pre-switch adjustment and becomes 2.00 A for the requested measurement, so there is no contradiction.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "dd91a1c47ac0f706029ac0f1d56939f747861e4d8e93652dc240f8d83e541d78",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

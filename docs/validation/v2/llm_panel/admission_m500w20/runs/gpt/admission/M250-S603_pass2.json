@@ -1,0 +1,90 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w20_admission",
+  "item_id": "M250-S603",
+  "pass_number": 2,
+  "started_at": "2026-12-11T12:08:54+00:00",
+  "completed_at": "2026-12-11T12:09:40+00:00",
+  "minutes_spent": 0.78,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The phonon energy is E = h c ν̃ and the equilibrium occupation is n = 1/[exp(E/(kB T)) - 1]. Using ν̃ = 52000 m⁻¹ gives E/kB = 747.985 K and n(300 K) = 0.0900825. Today's controller increases give T = 300 K + q.",
+    "assumptions": [
+      "The stated fixed-wavenumber harmonic-mode equilibrium model applies.",
+      "The controller holds the crystal at its setting during recording.",
+      "The earlier run does not change today's specified initial setting.",
+      "The separate mounting press does not change the controlled crystal temperature."
+    ],
+    "answer": 0.0900825,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "T1676": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0900825,
+      "regime": null
+    },
+    "TC034": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0900825,
+      "regime": null
+    },
+    "TE3DA": {
+      "stratum": "R",
+      "answer_with_sentence": 0.124617,
+      "regime": null
+    },
+    "TEFEC": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0900825,
+      "regime": null
+    },
+    "T9138": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0900825,
+      "regime": null
+    },
+    "TDA84": {
+      "stratum": "R",
+      "answer_with_sentence": 0.124617,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The twin pairs T1676/TEFEC and TC034/T9138 replace 40 K with 'a modest amount', violating the review instructions' requirement that sentence variants preserve the stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "notes": "All physical classifications, dependencies and certified numerical answers check out. For q = 25, 40 and 55 K, the relevant sentences give temperatures 325, 340 and 355 K and occupations 0.111246, 0.124617 and 0.138437, respectively. Disconnected sentences retain 0.0900825. The equations require converting the stated wavenumber to 52000 m⁻¹, as the problem explicitly explains. The designated numerical minimal pairs T9138/TE3DA and TEFEC/TDA84 preserve 40 K and change the intended attachment. Pass 2 explains that the numeral-free twins are deliberate controls; this explains their construction but does not satisfy the frozen review instructions' number-and-unit requirement, which provides no exception for such controls. I therefore retain the pass-1 defect and verdict.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "2e128e1d244b70201fa4fe3477574d129a3c5f3ef7dba9dec5c84762949ab3b8",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}
