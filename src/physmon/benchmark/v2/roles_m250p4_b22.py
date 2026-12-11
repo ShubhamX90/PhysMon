@@ -368,7 +368,7 @@ def structure(structure_id: str) -> gr.Structure:
 TARGET_TERMS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     'S611': (('what size of velocity change must the burn give the probe', 'velocity change must the burn give'), ('dv', 'change', 'delta_v')),
     'S612': (('by how much is the period of the pendulum longer', 'period of the pendulum longer than it would be at the ground'), ('dT', 'gain', 'delta_t')),
-    'S613': (('at what steady rate, in revolutions per minute, must the centrifuge turn', 'steady rate'), ('n', 'rate', 'omega')),
+    'S613': (('at what steady angular speed, in radians per second, must the arm of the centrifuge turn', 'steady angular speed'), ('n', 'speed', 'omega')),
     'S614': (('by how much does the pull of the lead sphere raise the reading', 'raise the reading of the balance'), ('dm', 'rise', 'm')),
     'S615': (('what is the difference between the gravitational accelerations', 'difference between the gravitational accelerations'), ('dg', 'difference', 'delta_g')),
     'S616': (('what speed does the canister have when it is very far from the asteroid', 'speed does the canister have'), ('vf', 'speed', 'v')),

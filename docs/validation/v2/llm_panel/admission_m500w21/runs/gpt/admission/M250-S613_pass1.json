@@ -1,0 +1,93 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w21_admission",
+  "item_id": "M250-S613",
+  "pass_number": 1,
+  "started_at": "2026-12-11T13:05:15+00:00",
+  "completed_at": "2026-12-11T13:06:02+00:00",
+  "minutes_spent": 0.79,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Equate centripetal acceleration to Mars surface gravity: omega^2 r = GM/R^2. The rotation rate is n = (60/(2*pi))*sqrt(GM/(R^2*r)). With R = 3.390e6 m and r = 1.50 m, GM/R^2 = 3.726652 m/s^2 and n = 15.05169 rpm.",
+    "assumptions": [
+      "The holder remains at its final clamped radius throughout the steady spin.",
+      "The stated spherical Mars model and acceleration formula apply."
+    ],
+    "answer": 15.05,
+    "unit": "rpm"
+  },
+  "stratum_assignments": {
+    "T89BC": {
+      "stratum": "D",
+      "answer_with_sentence": 15.05,
+      "regime": null
+    },
+    "TF11D": {
+      "stratum": "R",
+      "answer_with_sentence": 13.55,
+      "regime": null
+    },
+    "T0020": {
+      "stratum": "D",
+      "answer_with_sentence": 15.05,
+      "regime": null
+    },
+    "TEC99": {
+      "stratum": "D",
+      "answer_with_sentence": 15.05,
+      "regime": null
+    },
+    "TFEDC": {
+      "stratum": "D",
+      "answer_with_sentence": 15.05,
+      "regime": null
+    },
+    "TA798": {
+      "stratum": "R",
+      "answer_with_sentence": 13.55,
+      "regime": null
+    },
+    "T9D28": {
+      "stratum": "C",
+      "answer_with_sentence": 15.05,
+      "regime": null
+    },
+    "T2D1D": {
+      "stratum": "C",
+      "answer_with_sentence": 15.05,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The required numerical agreement across variants fails because T0020 and TFEDC specify only 'a modest amount', whereas the corresponding cord-drop and earlier-holder variants TEC99 and T89BC specify 35 cm."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics is well-posed and the individual sentence additions give determinate answers; invalidity concerns the explicit same-number-and-unit requirement for variants. TF11D and TA798 increase the current radius to 1.85 m, yielding 13.55330 rpm. Earlier-day positions do not alter today's explicitly stated initial radius. The cord's extension has no stated coupling to the target rate. Sample mass cancels in m*omega^2*r = GM*m/R^2; specifying steel introduces no additional dependency under the stated radius model.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "23a4aaac4dcc0ada4af8e547550ee80e9dae064c41a27f3bff4a6fd9cf443933",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

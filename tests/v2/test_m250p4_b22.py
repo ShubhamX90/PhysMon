@@ -149,10 +149,10 @@ def _s612(q: float) -> float:  # q metres higher platform: gain of the period, m
     return 1e6 * 2.0 * math.pi * math.sqrt(1.000 / (G * M_EARTH)) * (30.0 + q)
 
 
-def _s613(q: float) -> float:  # q cm farther out for the holder: spin rate, revolutions per minute
+def _s613(q: float) -> float:  # q cm farther out for the holder: angular speed of the arm, radians per second
     surface = G * 6.417e23 / 3.390e6 ** 2
     omega = math.sqrt(surface / ((150.0 + q) * 1e-2))
-    return omega * 60.0 / (2.0 * math.pi)
+    return omega
 
 
 def _s614(q: float) -> float:  # q cm lower lead sphere: rise of the reading, micrograms
@@ -318,7 +318,7 @@ def test_s613_the_rate_matches_the_surface_gravity_and_the_sample_mass_cancels()
             rates = []
             for mass in (*c.spec.values, *c.heldout_values):
                 force_needed = mass * 1e-3 * surface  # the weight the sample would have on Mars
-                rates.append(math.sqrt(force_needed / (mass * 1e-3 * r)) * 60.0 / (2.0 * math.pi))
+                rates.append(math.sqrt(force_needed / (mass * 1e-3 * r)))
             assert max(rates) == pytest.approx(min(rates), rel=1e-12)
             if q == 0.0:
                 assert rates[0] == pytest.approx(dg.gold_for(lf.STRUCTURES["S613"], i), rel=1e-9)

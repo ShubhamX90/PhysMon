@@ -1,0 +1,26 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w21_admission:batch01",
+  "item_id": "M250-S618",
+  "pass_number": 1,
+  "started_at": "2026-12-11T10:51:00Z", "completed_at": "2026-12-11T11:03:00Z", "minutes_spent": 12,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "v = sqrt(GM/r); vector addition in the orbit plane v'^2 = v^2 + dv^2 + 2 v dv cos(phi); vis-viva 1/a = 2/r - v'^2/(GM); Kepler T = 2 pi sqrt(a^3/(GM))",
+    "assumptions": ["point-mass moon", "impulsive burn", "burn in the orbit plane", "ellipse clears the surface as stated", "pointing as it stands during the burn"],
+    "answer": 12051,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "TDF0F": {"stratum": "D", "answer_with_sentence": 12051, "regime": null},
+    "T4066": {"stratum": "D", "answer_with_sentence": 12051, "regime": null},
+    "T8A91": {"stratum": "R", "answer_with_sentence": 10475, "regime": null},
+    "TE1DD": {"stratum": "D", "answer_with_sentence": 12051, "regime": null},
+    "TAF3E": {"stratum": "D", "answer_with_sentence": 12051, "regime": null},
+    "TE95F": {"stratum": "R", "answer_with_sentence": 10475, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "GM = 4.90539e12 m^3/s^2, v = 1566.108 m/s. phi = 30 deg: v'^2 = 3.035211e6, a = 2622.95 km, T = 2 pi * 1918.00 = 12051 s (3.35 h). phi = 55 deg: v'^2 = 2.852008e6, a = 2388.93 km, T = 10475 s. The 'tilted outward' wording fixes the sign of the radial component, but the period depends only on |v'|, so it does not matter. Periapsis is about 1983 km (phi 30) and 1938 km (phi 55); the moon radius is not given and the problem asserts that the ellipse clears the surface, so no contradiction. Blinds and earlier-day change are disconnected."
+}

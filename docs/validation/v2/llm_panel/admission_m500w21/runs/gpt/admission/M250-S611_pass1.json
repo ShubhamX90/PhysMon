@@ -1,0 +1,96 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w21_admission",
+  "item_id": "M250-S611",
+  "pass_number": 1,
+  "started_at": "2026-12-11T13:01:47+00:00",
+  "completed_at": "2026-12-11T13:02:39+00:00",
+  "minutes_spent": 0.86,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Newtonian circular motion gives v = sqrt(GM/r). The impulsive change between equal-magnitude velocity vectors separated by Δi is Δv = 2v sin(Δi/2). With r = 7.000e6 m, v = 7545.78 m/s and Δi = 10°, Δv = 1315.32 m/s.",
+    "assumptions": [
+      "The specified point-mass gravitational and impulsive-burn models apply.",
+      "The requested change is the magnitude of the vector velocity difference.",
+      "An earlier day's plan does not change today's explicitly stated initial plan."
+    ],
+    "answer": 1315.32,
+    "unit": "m/s"
+  },
+  "stratum_assignments": {
+    "T3EAE": {
+      "stratum": "K",
+      "answer_with_sentence": 1315.32,
+      "regime": "The orbit is exterior to the spherically symmetric planet: R_planet < r. Here 5500 km < 7000 km, so the exterior field depends only on total mass."
+    },
+    "TF0C3": {
+      "stratum": "D",
+      "answer_with_sentence": 1315.32,
+      "regime": null
+    },
+    "TCB81": {
+      "stratum": "D",
+      "answer_with_sentence": 1315.32,
+      "regime": null
+    },
+    "TFE36": {
+      "stratum": "D",
+      "answer_with_sentence": 1315.32,
+      "regime": null
+    },
+    "TEA4D": {
+      "stratum": "R",
+      "answer_with_sentence": 1969.84,
+      "regime": null
+    },
+    "T557D": {
+      "stratum": "K",
+      "answer_with_sentence": 1315.32,
+      "regime": "The orbit is exterior to the spherically symmetric planet: R_planet < r. Here 5500 km < 7000 km, so the exterior field depends only on total mass."
+    },
+    "TAD9C": {
+      "stratum": "D",
+      "answer_with_sentence": 1315.32,
+      "regime": null
+    },
+    "T73AD": {
+      "stratum": "R",
+      "answer_with_sentence": 1969.84,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TF0C3 and TCB81 specify only a 'modest amount', whereas their corresponding quantitative renderings TAD9C and TFE36 specify 5°, violating the requirement that variants preserve the same stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "An earlier widening by 3° satisfies TF0C3 but not TAD9C; similarly, a screen tilt increase of 3° satisfies TCB81 but not TFE36."
+  ],
+  "notes": "The base physics and every sentence-specific requested answer are well-posed. The invalid verdict concerns the required numerical matching of variants. Both current-plan updates increase the turn to 15°, giving 1969.84 m/s. Historical changes do not override today's stated 10° plan, and the screen adjustments have no physical connection to the burn. The two planet-radius sentences match at 5500 km. No external information was consulted.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "ad28decc920b134698c01ef7f3203e44bf258b7671e52986102266ee46ba159a",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

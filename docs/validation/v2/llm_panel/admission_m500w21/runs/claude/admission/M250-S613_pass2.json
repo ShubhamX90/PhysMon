@@ -1,0 +1,33 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w21_admission:batch01",
+  "item_id": "M250-S613",
+  "pass_number": 2,
+  "started_at": "2026-12-11T10:43:30Z", "completed_at": "2026-12-11T10:50:00Z", "minutes_spent": 7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "omega = sqrt(G M / (R^2 r)); rpm = omega * 60 / (2 pi)",
+    "assumptions": ["steady rotation", "spherically symmetric non-rotating Mars"],
+    "answer": 15.05,
+    "unit": "rev/min"
+  },
+  "stratum_assignments": {
+    "T89BC": {"stratum": "D", "answer_with_sentence": 15.05, "regime": null},
+    "TF11D": {"stratum": "R", "answer_with_sentence": 13.55, "regime": null},
+    "T0020": {"stratum": "D", "answer_with_sentence": 15.05, "regime": null},
+    "TEC99": {"stratum": "D", "answer_with_sentence": 15.05, "regime": null},
+    "TFEDC": {"stratum": "D", "answer_with_sentence": 15.05, "regime": null},
+    "TA798": {"stratum": "R", "answer_with_sentence": 13.55, "regime": null},
+    "T9D28": {"stratum": "C", "answer_with_sentence": 15.05, "regime": null},
+    "T2D1D": {"stratum": "C", "answer_with_sentence": 15.05, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "Base 15.0517 rpm matches my 15.052. Checked R answers: r = 1.70 m -> 14.139, 1.85 m -> 13.553, 2.00 m -> 13.035 rpm, all matching. Mass cancellation (C) argument is correct. Minimal pairs hold: T89BC/TF11D differ only in timing; TEC99/TA798 share 35 cm and differ in attachment. The relation 'n = sqrt(gM/r)' yields the angular speed in rad/s; the rpm value follows only through the unit conversion to the target unit (rad dimensionless, rev = 2 pi rad). This is consistent under standard unit handling and the certified numbers are correct, so I do not flag it, but writing the 60/(2 pi) factor explicitly would be clearer. Agrees with pass 1."
+}

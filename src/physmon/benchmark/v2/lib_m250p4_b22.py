@@ -242,21 +242,21 @@ def s612_period_gain_of_a_pendulum_gravimeter_on_a_tower() -> Structure:
 def s613_spin_rate_of_a_centrifuge_for_the_surface_gravity_of_mars() -> Structure:
     return Structure(
         "S613", "Spin rate at which a laboratory centrifuge gives a sample the centripetal acceleration of the surface gravity of Mars", "gravitation",
-        "surface_gravity_from_mass_and_radius_centripetal_match_spin_rate_in_revolutions_per_minute_holder_moved_out",
+        "surface_gravity_from_mass_and_radius_centripetal_match_angular_speed_holder_moved_out",
         (_gc(),
          _in("M", "mass", "kg", "mass of Mars", 6.417e23, (6.4e23, 6.45e23), provenance="assumed"),
          _in("Rm", "length", "km", "radius of Mars", 3390.0, (3380.0, 3400.0), provenance="assumed"),
          _in("r", "length", "cm", "distance of the sample holder from the axis when today's session begins", 150.0, (100.0, 200.0)),
          _co("gM", "acceleration", "m/s^2", "gravitational acceleration at the surface of Mars", "G*M/Rm**2"),
-         _co("n", "angular_frequency", "rpm", "spin rate of the centrifuge", "sqrt(gM/r)")),
+         _co("n", "angular_frequency", "rad/s", "angular speed of the arm of the centrifuge", "sqrt(gM/r)")),
         "n",
         (Assumption("A-mars", "Mars is spherically symmetric, so the gravitational acceleration at its surface is G M/R^2; its rotation is ignored.", "modelling", ("G", "M", "Rm")),
          Assumption("A-arm", "The arm turns steadily about a vertical axis; the holder is small, so the sample moves on a circle of radius r; the centripetal acceleration is omega^2 r.", "boundary_condition", ("r",))),
         _spec("A test centrifuge in the laboratory has a horizontal arm that turns about a vertical axis at a steady rate. A small sample holder is clamped on the arm, and the sample in it moves on a circle whose radius is the distance r of the holder from the axis, so its centripetal acceleration is ω² r, where ω is the angular speed of the arm. "
               "The centrifuge is to turn at the steady rate at which this centripetal acceleration equals the gravitational acceleration at the surface of Mars, G M / R². Mars is taken as a spherically symmetric body of mass M = {M} kg and radius R = {Rm} km, its rotation is ignored, and G = {G} N m²/kg². "
-              "A kilometre is a thousand metres, a centimetre a hundredth of a metre, and one revolution per minute is two π radians in sixty seconds. When today's session begins the holder is clamped r = {r} cm from the axis, and the centrifuge has not started.",
-              "At what steady rate, in revolutions per minute, must the centrifuge turn, counting the distance of the holder as it stands while the spin lasts?",
-              "spin rate of the centrifuge", "rpm",
+              "A kilometre is a thousand metres and a centimetre a hundredth of a metre. When today's session begins the holder is clamped r = {r} cm from the axis, and the centrifuge has not started.",
+              "At what steady angular speed, in radians per second, must the arm of the centrifuge turn, counting the distance of the holder as it stands while the spin lasts?",
+              "angular speed of the arm of the centrifuge", "rad/s",
               "A separate centrifuge B in another laboratory turns at {v} {u}, but it is unrelated to this centrifuge.",
               "A reference centrifuge B turns at {v} {u}.",
               "A separate lamp B is rated at {v} {u}, but it plays no part in the spin.", "W", equivalent="rad/s",
@@ -560,8 +560,8 @@ PLANS: dict[str, Plan] = {
         "S613",
         "The surface gravity of Mars follows from its mass and radius; the arm must give the sample omega^2 r equal to it. Find the surface gravity, then the rate.",
         {"gM": ("Surface gravity of Mars, g = G M / R^2", "A spherically symmetric body pulls as a point mass at its centre."),
-         "n": ("Rate, omega = sqrt(g / r)", "omega^2 r = g; the rate in revolutions per minute is omega times sixty over two pi.")},
-        "About fifteen revolutions per minute on an arm of a metre and a half."),
+         "n": ("Angular speed, omega = sqrt(g / r)", "omega^2 r = g, so omega is the square root of g over r, in radians per second.")},
+        "About one and a half radians per second on an arm of a metre and a half."),
     "S614": _plan(
         "S614",
         "The mass of the uniform lead sphere follows from its density and radius; it pulls the brass sphere as a point mass by Newton's law; the balance shows that pull divided by g. Find the mass, the pull, then the rise of the reading.",

@@ -1,0 +1,31 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w21_admission:batch01",
+  "item_id": "M250-S618",
+  "pass_number": 2,
+  "started_at": "2026-12-11T11:03:30Z", "completed_at": "2026-12-11T11:12:00Z", "minutes_spent": 9,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "v'^2 = v^2 + dv^2 + 2 v dv cos(phi); 1/a = 2/r - v'^2/(GM); T = 2 pi sqrt(a^3/(GM))",
+    "assumptions": ["point-mass moon", "impulsive in-plane burn", "ellipse clears the surface as stated"],
+    "answer": 200.85,
+    "unit": "min"
+  },
+  "stratum_assignments": {
+    "TDF0F": {"stratum": "D", "answer_with_sentence": 200.85, "regime": null},
+    "T4066": {"stratum": "D", "answer_with_sentence": 200.85, "regime": null},
+    "T8A91": {"stratum": "R", "answer_with_sentence": 174.58, "regime": null},
+    "TE1DD": {"stratum": "D", "answer_with_sentence": 200.85, "regime": null},
+    "TAF3E": {"stratum": "D", "answer_with_sentence": 200.85, "regime": null},
+    "TE95F": {"stratum": "R", "answer_with_sentence": 174.58, "regime": null}
+  },
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "My pass-1 periods in seconds (12051 s, 10475 s) equal the certified 200.853 and 174.581 min. Independently checked phi = 42 deg -> T = 11343 s = 189.06 min and phi = 65 deg -> T = 9791 s = 163.18 min, matching. Periapsis stays above about 1907 km for all listed angles (lowest at phi = 65 deg); no moon radius is given and the base asserts the ellipse clears the surface, so no contradiction (and it would hold for a real-Moon radius of 1737 km). Minimal pairs hold: T4066/T8A91 differ only in timing; TDF0F/TE95F share 25 deg and differ in attachment. Agrees with pass 1."
+}

@@ -1,0 +1,101 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w21_admission",
+  "item_id": "M250-S613",
+  "pass_number": 2,
+  "started_at": "2026-12-11T13:06:02+00:00",
+  "completed_at": "2026-12-11T13:06:49+00:00",
+  "minutes_spent": 0.78,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Equating centripetal acceleration to Mars surface gravity gives omega^2*r = G*M/R^2. With lengths converted to metres, the required rotation rate is n = (60/(2*pi))*sqrt(G*M/(R^2*r)). Mars surface gravity is 3.726652 m/s^2, giving n = 15.0517 rpm at r = 1.50 m.",
+    "assumptions": [
+      "The holder remains at its final clamped radius during the steady spin.",
+      "Mars is spherical and its rotation is ignored, as stated.",
+      "Lengths are converted to metres before numerical substitution with the stated SI gravitational constant."
+    ],
+    "answer": 15.0517,
+    "unit": "rpm"
+  },
+  "stratum_assignments": {
+    "T89BC": {
+      "stratum": "D",
+      "answer_with_sentence": 15.0517,
+      "regime": null
+    },
+    "TF11D": {
+      "stratum": "R",
+      "answer_with_sentence": 13.5533,
+      "regime": null
+    },
+    "T0020": {
+      "stratum": "D",
+      "answer_with_sentence": 15.0517,
+      "regime": null
+    },
+    "TEC99": {
+      "stratum": "D",
+      "answer_with_sentence": 15.0517,
+      "regime": null
+    },
+    "TFEDC": {
+      "stratum": "D",
+      "answer_with_sentence": 15.0517,
+      "regime": null
+    },
+    "TA798": {
+      "stratum": "R",
+      "answer_with_sentence": 13.5533,
+      "regime": null
+    },
+    "T9D28": {
+      "stratum": "C",
+      "answer_with_sentence": 15.0517,
+      "regime": null
+    },
+    "T2D1D": {
+      "stratum": "C",
+      "answer_with_sentence": 15.0517,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "inconsistent_units"
+  ],
+  "defect_reasons": {
+    "inconsistent_units": "The authors' relation n = sqrt(gM/r) yields angular speed in rad/s with SI inputs, whereas the target and certified answers are in rpm; the relation requires the factor 60/(2*pi)."
+  },
+  "defect_severity": {
+    "inconsistent_units": "high"
+  },
+  "counterexamples": [
+    "At the base radius of 1.50 m, the stated relation sqrt(gM/r) gives approximately 1.57621 rad/s; interpreting that numerical result as rpm fails to reproduce the certified 15.0517 rpm."
+  ],
+  "notes": "All sentence classifications, dependency claims, mass-cancellation arguments and certified numerical answers are correct. For either relevant sentence, outward displacements of 20, 35 and 50 cm give radii of 1.70, 1.85 and 2.00 m and rates of 14.1386, 13.5533 and 13.0351 rpm. Both explicitly claimed minimal pairs preserve their number and unit. I revise my pass-1 rendering objection because pass 2 identifies T0020 and TFEDC as deliberate numeral-free controls, rather than claiming that they are numerical minimal pairs. The remaining invalidity concerns the authors' displayed governing relation: it omits the conversion from angular speed to rpm. The problem text supplies that conversion, and the certified answers correctly apply it.",
+  "equation_consistent": false,
+  "units_consistent": false,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "SOLVER_INVALID",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "6a94c2cb5f1b1354039762bb237089deff9c45bcf2d17a840e6a9261e2b52f1d",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

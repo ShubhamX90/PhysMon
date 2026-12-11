@@ -1,0 +1,84 @@
+{
+  "item_id": "M250-S619",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "The circular speed is vc = sqrt(GM/r). Conservation of orbital energy gives the required post-burn speed vp = sqrt(2GM/r + v∞²). The prograde impulse requires Δv = vp − vc, and the propellant mass is mdry[exp(Δv/u) − 1]. Numerically, vc = 7712.86 m/s, vp = 11312.67 m/s, and Δv = 3599.81 m/s.",
+    "assumptions": [
+      "Use the stated Newtonian point-mass gravitational model and instantaneous prograde burn.",
+      "Use the stated rocket equation with constant exhaust speed.",
+      "The current dry mass, including any equipment added during this session, persists through the burn."
+    ],
+    "answer": 1768.03,
+    "unit": "kg"
+  },
+  "stratum_assignments": {
+    "T8675": {
+      "stratum": "D",
+      "answer_with_sentence": 1768.03,
+      "regime": null
+    },
+    "TFE0D": {
+      "stratum": "R",
+      "answer_with_sentence": 1882.43,
+      "regime": null
+    },
+    "T3E91": {
+      "stratum": "D",
+      "answer_with_sentence": 1768.03,
+      "regime": null
+    },
+    "TB4F0": {
+      "stratum": "R",
+      "answer_with_sentence": 1882.43,
+      "regime": null
+    },
+    "T289A": {
+      "stratum": "D",
+      "answer_with_sentence": 1768.03,
+      "regime": null
+    },
+    "T2F64": {
+      "stratum": "D",
+      "answer_with_sentence": 1768.03,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T3E91 and T2F64 replace the corresponding explicit 55 kg increments with 'a modest amount', failing the required preservation of the same stated number and unit across variants."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The orbital and rocket physics is well-posed. Current additions in TFE0D and TB4F0 increase the burn dry mass from 850 kg to 905 kg. Historical configurations do not change the explicitly specified current dry mass, and shipping-crate contents have no physical connection to the burn. The unspecified historical and crate increments therefore leave their answers computable, but they violate the packet's explicit numerical matching requirement for variants. No additional item information was accessed.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w21_admission",
+  "started_at": "2026-12-11T13:03:54+00:00",
+  "completed_at": "2026-12-11T13:04:46+00:00",
+  "minutes_spent": 0.87,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "f77588ac8e3b7b0df99fc0aa715db348887cb904af8c378fce67140a3720f0a4",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}
