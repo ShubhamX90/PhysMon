@@ -1,0 +1,87 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w23_admission",
+  "item_id": "M250-S634",
+  "pass_number": 1,
+  "started_at": "2026-12-17T14:12:37+00:00",
+  "completed_at": "2026-12-17T14:13:27+00:00",
+  "minutes_spent": 0.83,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The interval between emissions is Δt = λᵤ/(βc). At the next emission, the preceding crest is ahead by (c − βc)Δt, giving λ = λᵤ(1/β − 1), where γ = 1 + eU/(mc²) and β = sqrt(1 − γ⁻²). For U = 500 kV, γ = 1.97836 and λ = 0.00476872 m. For U = 570 kV, λ = 0.00404535 m.",
+    "assumptions": [
+      "Use the explicitly supplied straight-flight, one-crest-per-period emission model.",
+      "The column potential remains at its specified recording-time value throughout recording.",
+      "The side-bench inspection cabinet has no physical coupling to the electron beam or measured crest spacing.",
+      "An earlier day's modification for one run does not override the explicitly stated initial configuration for today's session."
+    ],
+    "answer": 0.00476872,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "T2EAB": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00476872,
+      "regime": null
+    },
+    "TC3AB": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00404535,
+      "regime": null
+    },
+    "T00B0": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00476872,
+      "regime": null
+    },
+    "TE938": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00476872,
+      "regime": null
+    },
+    "T558D": {
+      "stratum": "D",
+      "answer_with_sentence": 0.00476872,
+      "regime": null
+    },
+    "T4EE3": {
+      "stratum": "R",
+      "answer_with_sentence": 0.00404535,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T00B0 and TE938 specify only 'a modest amount', whereas the numerical variants specify 70 kV, so the sentence family fails the required preservation of the same stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A 'modest amount' could denote 10 kV; thus T00B0 and TE938 do not establish the same increment as the corresponding 70 kV renderings."
+  ],
+  "notes": "The base problem and each individually augmented problem have unique answers under the supplied model. The unspecified historical or cabinet increment does not affect the target; the defect concerns the required numerical matching between sentence variants. Today's initial configuration and the timing before recording distinguish the historical additions from the relevant current-session additions.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "275f6e5cadf1287628f8ee1f2cc069a87071ef7a52269b52f9ee9243e6e2c6cb",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

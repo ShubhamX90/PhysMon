@@ -1,0 +1,33 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w23_admission:batch03",
+  "item_id": "M250-S635",
+  "pass_number": 2,
+  "started_at": "2026-12-17T10:08:00Z", "completed_at": "2026-12-17T10:14:00Z", "minutes_spent": 6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "F = (I/e) p, with (pc)^2 = T^2 + 2 T m c^2 and T = eU",
+    "assumptions": ["all electrons stop in the dump, head-on, no backscatter", "momentum carried out by secondaries negligible", "steady current I during the pulse"],
+    "answer": 3.774,
+    "unit": "mN"
+  },
+  "stratum_assignments": {
+    "TFF41": {"stratum": "D", "answer_with_sentence": 3.774, "regime": null},
+    "T5E18": {"stratum": "D", "answer_with_sentence": 3.774, "regime": null},
+    "T96C5": {"stratum": "D", "answer_with_sentence": 3.774, "regime": null},
+    "T4F35": {"stratum": "D", "answer_with_sentence": 3.774, "regime": null},
+    "T40A4": {"stratum": "R", "answer_with_sentence": 5.535, "regime": null},
+    "T30B0": {"stratum": "R", "answer_with_sentence": 5.535, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5,
+  "uncertain_fields": [], "defect_flags": ["other"],
+  "defect_reasons": {"other": "The wiring text attached to T30B0 says the grid was 'eased open', which is the wording of T40A4 rather than T30B0 ('driven harder at its grid'); the physics (I -> I + q) is the same, so this is a cosmetic mismatch in the authors' metadata."},
+  "defect_severity": {"other": "low"},
+  "counterexamples": [],
+  "notes": "Recomputed: per-ampere force (p/e) = 2.515743 mN/A; base 1.5 A -> 3.77361 mN; 1.75 A -> 4.40255; 2.2 A -> 5.53464; 2.6 A -> 6.54093. All certified answers match. Relations (kr = eU/mc^2, p = mc sqrt(kr(kr+2))) are equivalent to the stated relation. Minimal pairs: T4F35 vs T40A4 both state 0.7 A during the session before the pulse, differing in attachment (bench supply vs gun grid); TFF41 vs T30B0 identical apart from the time (earlier day vs this session). T5E18 and T96C5 are declared numeral-free twins of T4F35 and TFF41, which resolves my pass-1 query: they are not claimed as same-number variants. No disagreement with pass 1.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED"
+}

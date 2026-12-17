@@ -1,0 +1,90 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w23_admission",
+  "item_id": "M250-S633",
+  "pass_number": 2,
+  "started_at": "2026-12-17T14:09:39+00:00",
+  "completed_at": "2026-12-17T14:10:14+00:00",
+  "minutes_spent": 0.59,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "lambda_ion = lambda_lab/[gamma(1+v/c)] = lambda_lab sqrt((c-v)/(c+v)). The wavelength multiplier is sqrt(1049/1949) = 0.733638010. Current-session increases of 20, 35 and 55 nm therefore give 454.855566, 465.860136 and 480.532897 nm, respectively.",
+    "assumptions": [
+      "The supplied relativistic Doppler relation applies to the stated head-on propagation in vacuum.",
+      "The laser retains its current setting throughout measurement.",
+      "The separate monochromator does not influence the laser or ions.",
+      "The earlier-day run does not alter today's explicitly specified initial wavelength."
+    ],
+    "answer": 440.182806,
+    "unit": "nm"
+  },
+  "stratum_assignments": {
+    "T4010": {
+      "stratum": "D",
+      "answer_with_sentence": 440.182806,
+      "regime": null
+    },
+    "T8E7E": {
+      "stratum": "R",
+      "answer_with_sentence": 465.860136,
+      "regime": null
+    },
+    "T189C": {
+      "stratum": "R",
+      "answer_with_sentence": 465.860136,
+      "regime": null
+    },
+    "TEC40": {
+      "stratum": "D",
+      "answer_with_sentence": 440.182806,
+      "regime": null
+    },
+    "TEFC3": {
+      "stratum": "D",
+      "answer_with_sentence": 440.182806,
+      "regime": null
+    },
+    "T8BA3": {
+      "stratum": "D",
+      "answer_with_sentence": 440.182806,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TEC40 and T8BA3 omit the number and unit retained by their quantified twins, departing from the review prompt's blanket requirement that variants preserve them, although the authors explicitly disclose this control design."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "medium"
+  },
+  "counterexamples": [],
+  "notes": "All strata, causal explanations, governing relations, units and certified answers agree with the physics. Both explicitly claimed minimal pairs preserve 35 nm and change the intended attachment. Pass 2 identifies TEC40 and T8BA3 as intentional numeral-free controls, rather than falsely claiming that they preserve a numerical value and unit. I therefore withdraw pass 1's high severity and invalid verdict: the remaining mismatch with the blanket rendering instruction is medium under admission rule 3. No physical answer or author claim is wrong.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "ad46ea1e4e046fbd478f04d1ded9d269ef68aca7d402ee94c2623268de846c37",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

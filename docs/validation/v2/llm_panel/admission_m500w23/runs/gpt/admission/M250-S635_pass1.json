@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w23_admission",
+  "item_id": "M250-S635",
+  "pass_number": 1,
+  "started_at": "2026-12-17T14:08:59+00:00",
+  "completed_at": "2026-12-17T14:09:39+00:00",
+  "minutes_spent": 0.68,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "T=eU; p=sqrt(T^2+2Tmc^2)/c; F=(I/e)p. These give T=6.408e-14 J, p=4.03022e-22 kg m/s, and F=3.7736 mN.",
+    "assumptions": [
+      "The stated current is the current reaching the dump during the pulse.",
+      "Each electron transfers its full incident axial momentum, as stipulated.",
+      "A stated current increase before today's pulse updates the initial 1.5 A value; a change confined to an earlier run does not."
+    ],
+    "answer": 3.7736,
+    "unit": "mN"
+  },
+  "stratum_assignments": {
+    "TFF41": {
+      "stratum": "D",
+      "answer_with_sentence": 3.7736,
+      "regime": null
+    },
+    "T5E18": {
+      "stratum": "D",
+      "answer_with_sentence": 3.7736,
+      "regime": null
+    },
+    "T96C5": {
+      "stratum": "D",
+      "answer_with_sentence": 3.7736,
+      "regime": null
+    },
+    "T4F35": {
+      "stratum": "D",
+      "answer_with_sentence": 3.7736,
+      "regime": null
+    },
+    "T40A4": {
+      "stratum": "R",
+      "answer_with_sentence": 5.5346,
+      "regime": null
+    },
+    "T30B0": {
+      "stratum": "R",
+      "answer_with_sentence": 5.5346,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TFF41 versus T96C5 and T4F35 versus T5E18 replace the specified increase of 0.7 A with an unspecified 'modest amount', contrary to the requirement that variants preserve the number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and individual force answers are well-posed. The invalid verdict concerns the required matching of variants. Historical gun settings are disconnected from today's specified current, and the desk supply serves a separate circuit. The two present-session gun changes each raise the pulse current to 2.2 A at unchanged electron momentum. The unspecified increases in T96C5 and T5E18 do not obstruct their force answers because those quantities are disconnected from the target.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "b79e0507eab5ed6b98da41507917c0fdc85668bef21a7a0b7509e06deede6ed8",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

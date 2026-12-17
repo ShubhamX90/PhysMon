@@ -1,0 +1,95 @@
+{
+  "item_id": "M250-S629",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Static force balance gives tan(theta) = F/(mg), with F = [sigma*T^4*a^2/d^2]*pi*s^2/c. Thus theta = arctan[pi*sigma*T^4*a^2*s^2/(c*d^2*m*g)]. At 1800 K, F = 2.49489e-10 N and theta = 1.271605e-6 rad.",
+    "assumptions": [
+      "Use the explicitly stipulated intensity and radiation-force relations.",
+      "The controller maintains the stated surface temperature throughout the reading.",
+      "The source-to-bead distance remains fixed and the bead is in static equilibrium.",
+      "Only the three specified forces act."
+    ],
+    "answer": 1.271605e-06,
+    "unit": "rad"
+  },
+  "stratum_assignments": {
+    "T06D1": {
+      "stratum": "R",
+      "answer_with_sentence": 1.334922e-06,
+      "regime": null
+    },
+    "T7104": {
+      "stratum": "D",
+      "answer_with_sentence": 1.271605e-06,
+      "regime": null
+    },
+    "TC50A": {
+      "stratum": "C",
+      "answer_with_sentence": 1.271605e-06,
+      "regime": null
+    },
+    "TAD54": {
+      "stratum": "R",
+      "answer_with_sentence": 1.334922e-06,
+      "regime": null
+    },
+    "T2E3E": {
+      "stratum": "D",
+      "answer_with_sentence": 1.271605e-06,
+      "regime": null
+    },
+    "T6980": {
+      "stratum": "D",
+      "answer_with_sentence": 1.271605e-06,
+      "regime": null
+    },
+    "TE728": {
+      "stratum": "C",
+      "answer_with_sentence": 1.271605e-06,
+      "regime": null
+    },
+    "TBEB2": {
+      "stratum": "D",
+      "answer_with_sentence": 1.271605e-06,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T2E3E and TBEB2 replace the explicit 22 K changes in their corresponding variants T6980 and T7104 with 'a modest amount', violating the requirement that variants preserve the same stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and all individual added versions have unique answers under the stipulated model; invalidity concerns the required variant matching. The two current-session heating sentences set T = 1822 K. Earlier-day heating does not alter today's controlled temperature, and freezer settings have no path to the target under the specified force model. Thread length cancels: writing horizontal and vertical balance using displacement x and length L gives F = tension*x/L and mg = tension*sqrt(L^2-x^2)/L, so tan(theta) = F/(mg). Both length variants state 24 cm. All explicitly quantified temperature-change variants use 22 K, but the two qualitative variants omit that value and unit.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w23_admission",
+  "started_at": "2026-12-17T14:10:14+00:00",
+  "completed_at": "2026-12-17T14:10:57+00:00",
+  "minutes_spent": 0.71,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "6e8731d9922ad701c07b095b658a67fc8f955cf02b737d8af84f5911831fa2c1",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}
