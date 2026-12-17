@@ -1,0 +1,94 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w22_admission",
+  "item_id": "M250-S625",
+  "pass_number": 1,
+  "started_at": "2026-12-17T13:25:53+00:00",
+  "completed_at": "2026-12-17T13:26:34+00:00",
+  "minutes_spent": 0.7,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Radiative equilibrium: the stellar intensity is I = sigma*T_s^4*a^2/d^2. For ball radius r, pi*r^2*I = 4*pi*r^2*sigma*T^4, giving T = T_s*sqrt(a/(2*d)). At d = 0.40 m, T = 178.885 K. Moving the ball outward by 0.18 m gives d = 0.58 m and T = 148.556 K.",
+    "assumptions": [
+      "Use the explicitly specified parallel-beam approximation.",
+      "The ball remains at its stated reading position until thermal equilibrium.",
+      "Use the stated negligible wall radiation and thread conduction."
+    ],
+    "answer": 178.8854382,
+    "unit": "K"
+  },
+  "stratum_assignments": {
+    "T4FED": {
+      "stratum": "R",
+      "answer_with_sentence": 148.5562705,
+      "regime": null
+    },
+    "T7E35": {
+      "stratum": "C",
+      "answer_with_sentence": 178.8854382,
+      "regime": null
+    },
+    "T455C": {
+      "stratum": "D",
+      "answer_with_sentence": 178.8854382,
+      "regime": null
+    },
+    "TD917": {
+      "stratum": "R",
+      "answer_with_sentence": 148.5562705,
+      "regime": null
+    },
+    "TC818": {
+      "stratum": "D",
+      "answer_with_sentence": 178.8854382,
+      "regime": null
+    },
+    "T8733": {
+      "stratum": "D",
+      "answer_with_sentence": 178.8854382,
+      "regime": null
+    },
+    "T0AF8": {
+      "stratum": "D",
+      "answer_with_sentence": 178.8854382,
+      "regime": null
+    },
+    "TEC51": {
+      "stratum": "C",
+      "answer_with_sentence": 178.8854382,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The displacement variants T455C and TC818 replace the explicit 18 cm in T8733 and T0AF8 with 'a modest amount', violating the stated requirement that variants preserve the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The physics and numerical answers are well-posed; the invalid verdict concerns the variant requirement. Ball radius cancels because both absorbed and emitted powers scale as r squared. An earlier run has no effect on today's specified position or eventual equilibrium. Ladder travel has no stated physical connection to the ball. The explicit numerical displacement sentences all preserve 18 cm, and both radius sentences preserve 4.5 mm.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "d48ff12c55fda191ccd21e4a13f3bd72e6a22671e8a56652ab8b6ad57b5f4ccf",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

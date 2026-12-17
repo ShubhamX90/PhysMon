@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w22_admission",
+  "item_id": "M250-S630",
+  "pass_number": 1,
+  "started_at": "2026-12-17T13:24:03+00:00",
+  "completed_at": "2026-12-17T13:24:51+00:00",
+  "minutes_spent": 0.79,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The Doppler shift gives λ_star = λ(1 + v/c). The grating equation gives β_lamp = arcsin(Nλ − sin α) and β_star = arcsin(Nλ(1 + v/c) − sin α). Convert their difference from radians to arcseconds using 180×3600/π. With Nλ = 1.181646 and α = 20°, the separation is approximately 224.70 arcseconds.",
+    "assumptions": [
+      "Use the stated non-relativistic Doppler model and vacuum wavelengths.",
+      "Both beams have the stated common incidence angle.",
+      "Use the outgoing reflection directions with angles between −90° and 90°.",
+      "The grating retains its current setting throughout the observation."
+    ],
+    "answer": 224.7,
+    "unit": "arcsec"
+  },
+  "stratum_assignments": {
+    "T8B39": {
+      "stratum": "D",
+      "answer_with_sentence": 224.7,
+      "regime": null
+    },
+    "TC053": {
+      "stratum": "D",
+      "answer_with_sentence": 224.7,
+      "regime": null
+    },
+    "T9A9C": {
+      "stratum": "R",
+      "answer_with_sentence": 184.82,
+      "regime": null
+    },
+    "T9F24": {
+      "stratum": "R",
+      "answer_with_sentence": 184.82,
+      "regime": null
+    },
+    "T9C8D": {
+      "stratum": "D",
+      "answer_with_sentence": 224.7,
+      "regime": null
+    },
+    "TACFB": {
+      "stratum": "D",
+      "answer_with_sentence": 224.7,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T8B39 and TC053 specify only 'a modest amount', whereas their corresponding variants TACFB and T9C8D specify 5.5°, violating the required preservation of the numerical value and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics is well-posed. Either current-session grating rotation increases the observation incidence angle to 25.5°, yielding 184.82 arcseconds. An earlier day's grating setting has no effect on today's explicitly stated setting, and the document-camera tilt has no physical connection to the spectral separation. The unspecified amounts in the two disconnected sentences do not prevent computing their answers, but they fail the stipulated numerical matching of variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "6fe32f5967d1f07479de5fa999e53bc548c948bf84b5312e553e1ad44336c0a2",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

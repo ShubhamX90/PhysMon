@@ -1,0 +1,102 @@
+{
+  "item_id": "M250-S629",
+  "pass_number": 2,
+  "own_solution": {
+    "law": "L=4πa²σT⁴, I=L/(4πd²), F=Iπs²/c. At mechanical equilibrium, tan(θ)=F/(mg), giving θ=atan(πs²a²σT⁴/(cd²mg)).",
+    "assumptions": [
+      "The bead is in mechanical equilibrium during the reading; this necessary condition is not stated.",
+      "The temperature remains constant during the reading.",
+      "The stipulated radiation-force model and negligible distance change apply."
+    ],
+    "answer": 1.27161,
+    "unit": "μrad"
+  },
+  "stratum_assignments": {
+    "T06D1": {
+      "stratum": "R",
+      "answer_with_sentence": 1.33492,
+      "regime": null
+    },
+    "T7104": {
+      "stratum": "D",
+      "answer_with_sentence": 1.27161,
+      "regime": null
+    },
+    "TC50A": {
+      "stratum": "C",
+      "answer_with_sentence": 1.27161,
+      "regime": null
+    },
+    "TAD54": {
+      "stratum": "R",
+      "answer_with_sentence": 1.33492,
+      "regime": null
+    },
+    "T2E3E": {
+      "stratum": "D",
+      "answer_with_sentence": 1.27161,
+      "regime": null
+    },
+    "T6980": {
+      "stratum": "D",
+      "answer_with_sentence": 1.27161,
+      "regime": null
+    },
+    "TE728": {
+      "stratum": "C",
+      "answer_with_sentence": 1.27161,
+      "regime": null
+    },
+    "TBEB2": {
+      "stratum": "D",
+      "answer_with_sentence": 1.27161,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "Neither mechanical equilibrium nor initial motion and observation time are specified, so the thread angle is not uniquely determined and the asserted static balance need not apply."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high"
+  },
+  "counterexamples": [
+    "Under the stipulated constant horizontal force, a bead released from rest vertically obeys θ(t)≈θ_eq[1−cos(sqrt(g/ℓ)t)] for these tiny angles, whereas a bead initially at equilibrium remains at θ_eq; both satisfy the stated negligible-distance-change approximation.",
+    "For a 24 cm thread, the vertically released bead reaches approximately 2θ_eq at t=πsqrt(0.24/9.81)≈0.491 s, giving about 2.54322 μrad at 1800 K instead of the certified 1.27161 μrad."
+  ],
+  "notes": "The assignments and numerical answers above use the intended equilibrium interpretation. All certified values are correct to their displayed precision under that interpretation: temperature increases of 14, 22 and 35 K give approximately 1.31163, 1.33492 and 1.37343 μrad. The luminosity, intensity, force and equilibrium torque relations are dimensionally consistent; thread length cancels from static torque balance but affects transient motion. No K regime is claimed. The stated minimal pairs retain the same numerical quantity and unit. I withdraw the pass-1 rendering_not_minimal flag because pass 2 explicitly identifies T2E3E and TBEB2 as intentional numeral-free controls rather than quantitative minimal pairs. The freezer is disconnected under the stipulated model, and earlier heating does not change today's prescribed temperature. However, equilibrium is still unstated, and earlier motion is not otherwise constrained. answer_correct is false because the certified equilibrium values are not uniquely implied by the problem, despite their correct conditional arithmetic.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": false,
+  "precision_adequate": true,
+  "admission_category": "ANSWER_AMBIGUOUS",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w22_admission",
+  "started_at": "2026-12-17T13:23:59+00:00",
+  "completed_at": "2026-12-17T13:24:41+00:00",
+  "minutes_spent": 0.7,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "c32a826a4532ff8709b3e807c7e698719cf3650b50a69e3e6628f41da22f7a18",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

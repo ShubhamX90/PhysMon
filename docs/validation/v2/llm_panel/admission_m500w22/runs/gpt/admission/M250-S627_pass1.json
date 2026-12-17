@@ -1,0 +1,97 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w22_admission",
+  "item_id": "M250-S627",
+  "pass_number": 1,
+  "started_at": "2026-12-17T13:25:41+00:00",
+  "completed_at": "2026-12-17T13:26:21+00:00",
+  "minutes_spent": 0.67,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Perfect back-reflection gives F = 2P/c. Static torque balance gives kappa*theta = Fb, with kappa = 4*pi^2*I/T^2. Therefore theta = P*b*T^2/(2*pi^2*I*c). Using I = 4.0e-6 kg m^2, P = 0.800 W and b = 0.025 m gives kappa = 1.09662e-8 N m/rad and theta = 0.0121667 rad.",
+    "assumptions": [
+      "The requested turn is measured from the no-light equilibrium orientation.",
+      "The fibre follows the stated linear torsional relation.",
+      "The stated beam distance is the lever arm of the resultant radiation force.",
+      "The stated small-angle approximation applies throughout the reading."
+    ],
+    "answer": 0.0121667,
+    "unit": "rad"
+  },
+  "stratum_assignments": {
+    "TA57A": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0121667,
+      "regime": null
+    },
+    "T7C81": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0165467,
+      "regime": null
+    },
+    "T53B3": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0121667,
+      "regime": null
+    },
+    "T274C": {
+      "stratum": "R",
+      "answer_with_sentence": 0.0165467,
+      "regime": null
+    },
+    "TF4A9": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0121667,
+      "regime": null
+    },
+    "T8255": {
+      "stratum": "D",
+      "answer_with_sentence": 0.0121667,
+      "regime": null
+    },
+    "TF517": {
+      "stratum": "C",
+      "answer_with_sentence": 0.0121667,
+      "regime": null
+    },
+    "T9207": {
+      "stratum": "C",
+      "answer_with_sentence": 0.0121667,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TA57A and T8255 replace the explicit 9 mm displacement in their numerical counterparts with an unspecified 'modest amount', so the variants do not preserve the required number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A displacement of 5 mm could satisfy 'a modest amount' in TA57A or T8255, whereas their numerical counterparts specify 9 mm."
+  ],
+  "notes": "The base physics and all individual augmented problems have unique answers under the stated model; the invalid verdict concerns the required numerical matching of variants. Earlier-day beam movements do not alter the explicitly stated configuration for today's reading. Current-session beam movements increase b from 25 mm to 34 mm. The wire-stripper settings have no physical path to the vane. For either spot-area sentence, radiation pressure is 2P/(cA), and integrating over area gives F = 2P/c, so A cancels. Both area variants consistently specify 5.5 mm².",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "3f483d8fecb0800a864ef3e05f494c0fef6981db7962da33cf097d151340b880",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

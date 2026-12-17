@@ -1,0 +1,96 @@
+{
+  "item_id": "M250-S613",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Equate centripetal and Martian surface gravitational accelerations: omega^2 r = GM/R^2, giving omega = sqrt(GM/(R^2 r)). With R = 3.390e6 m and r = 1.50 m, GM/R^2 = 3.726652 m/s^2.",
+    "assumptions": [
+      "Use the stated Newtonian gravitational and centripetal acceleration models.",
+      "The holder remains clamped at its final radius throughout the steady spin.",
+      "Mars is spherically symmetric and its rotation is ignored, as stated."
+    ],
+    "answer": 1.57621,
+    "unit": "rad/s"
+  },
+  "stratum_assignments": {
+    "T89BC": {
+      "stratum": "D",
+      "answer_with_sentence": 1.57621,
+      "regime": null
+    },
+    "TF11D": {
+      "stratum": "R",
+      "answer_with_sentence": 1.4193,
+      "regime": null
+    },
+    "T0020": {
+      "stratum": "D",
+      "answer_with_sentence": 1.57621,
+      "regime": null
+    },
+    "TEC99": {
+      "stratum": "D",
+      "answer_with_sentence": 1.57621,
+      "regime": null
+    },
+    "TFEDC": {
+      "stratum": "D",
+      "answer_with_sentence": 1.57621,
+      "regime": null
+    },
+    "TA798": {
+      "stratum": "R",
+      "answer_with_sentence": 1.4193,
+      "regime": null
+    },
+    "T9D28": {
+      "stratum": "C",
+      "answer_with_sentence": 1.57621,
+      "regime": null
+    },
+    "T2D1D": {
+      "stratum": "C",
+      "answer_with_sentence": 1.57621,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T0020 and TFEDC specify only 'a modest amount', whereas their numerical counterparts TEC99 and T89BC specify 35 cm, violating the requirement that quantity variants preserve the same stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A change of 20 cm is compatible with 'a modest amount' in T0020 or TFEDC but is incompatible with the corresponding explicit change of 35 cm."
+  ],
+  "notes": "The base physics and all individual augmented problems have unique answers; the invalid verdict concerns the required numerical matching between variants. TF11D and TA798 change the spin radius to 1.85 m, giving sqrt(3.726652/1.85) = 1.41930 rad/s. Earlier-day holder positions do not determine today's clamped radius. Cord extension does not enter the acceleration matching condition. Sample mass cancels from m omega^2 r = GMm/R^2; specifying steel does not change the stipulated sample orbit.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w22_admission",
+  "started_at": "2026-12-17T13:26:37+00:00",
+  "completed_at": "2026-12-17T13:27:19+00:00",
+  "minutes_spent": 0.69,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "2e7aaafa1febfc3ce45eef4cdc201c4a3a827d5792c6f9c00516672e25cc3427",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w22_admission",
+  "item_id": "M250-S629",
+  "pass_number": 1,
+  "started_at": "2026-12-17T13:22:50+00:00",
+  "completed_at": "2026-12-17T13:23:59+00:00",
+  "minutes_spent": 1.15,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "At mechanical equilibrium, tension components give tan(theta)=F/(mg). The stated radiation model gives F=pi*s^2*sigma*T^4*a^2/(c*d^2), hence theta=atan(pi*s^2*sigma*T^4*a^2/(c*d^2*m*g)). At 1800 K, F=2.495e-10 N.",
+    "assumptions": [
+      "The bead is in mechanical equilibrium during the reading; this necessary condition is not explicitly stated.",
+      "The temperature is held constant during the reading.",
+      "The stipulated radiation-force model and negligible change in distance apply."
+    ],
+    "answer": 1.27162e-06,
+    "unit": "rad"
+  },
+  "stratum_assignments": {
+    "T06D1": {
+      "stratum": "R",
+      "answer_with_sentence": 1.33494e-06,
+      "regime": null
+    },
+    "T7104": {
+      "stratum": "D",
+      "answer_with_sentence": 1.27162e-06,
+      "regime": null
+    },
+    "TC50A": {
+      "stratum": "C",
+      "answer_with_sentence": 1.27162e-06,
+      "regime": null
+    },
+    "TAD54": {
+      "stratum": "R",
+      "answer_with_sentence": 1.33494e-06,
+      "regime": null
+    },
+    "T2E3E": {
+      "stratum": "D",
+      "answer_with_sentence": 1.27162e-06,
+      "regime": null
+    },
+    "T6980": {
+      "stratum": "D",
+      "answer_with_sentence": 1.27162e-06,
+      "regime": null
+    },
+    "TE728": {
+      "stratum": "C",
+      "answer_with_sentence": 1.27162e-06,
+      "regime": null
+    },
+    "TBEB2": {
+      "stratum": "D",
+      "answer_with_sentence": 1.27162e-06,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "The problem does not specify mechanical equilibrium or initial motion and observation time, so the instantaneous thread angle during the reading is not uniquely determined.",
+    "rendering_not_minimal": "T2E3E and TBEB2 replace the explicit 22 K changes in T6980 and T7104 with unspecified modest amounts, failing the required same-number-and-unit condition for quantitative variants."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A bead initially at rest vertically when the radiation force is applied oscillates under the three stated forces. For small angles, theta(t)=theta_eq*[1-cos(sqrt(g/L)*t)], whereas a bead initially at its equilibrium angle remains there. Both satisfy the negligible-distance-change approximation but give different readings."
+  ],
+  "notes": "All numerical answers and stratum assignments use the intended equilibrium interpretation. The base equilibrium angle is approximately 0.00007286 degrees; the current-session temperature increases give T=1822 K and approximately 0.00007649 degrees. Thread length cancels from the equilibrium torque equation, although it affects transient motion. Earlier-day heating has no effect on the present temperature specified in the problem. The freezer is disconnected under the stipulated force model. The numerical 22 K variants agree in magnitude and unit, and both thread-length renderings specify 24 cm. No contradictory distractor statement was found.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "b7d44fc48e8b0af3801fd6bba31e3c81a12b43e28a3744a934a9882a3bf93584",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w22_admission:batch02",
+  "item_id": "M250-S624",
+  "pass_number": 1,
+  "started_at": "2026-12-17T10:00:00Z", "completed_at": "2026-12-17T10:08:00Z", "minutes_spent": 8,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Stefan-Boltzmann total power L = 4 pi a^2 sigma T^4 spread over a sphere of area 4 pi d^2; absorbed power P = L A / (4 pi d^2) = sigma T^4 a^2 A / d^2",
+    "assumptions": ["isotropic blackbody emission, uniform T", "disc small and normal to the line of sight", "full absorption, no air absorption, room radiation and reflections neglected", "distance d = 0.80 m unchanged unless a sentence changes it before the recording"],
+    "answer": 0.00354375,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "TEAE6": {"stratum": "D", "answer_with_sentence": 0.00354375, "regime": null},
+    "T6765": {"stratum": "D", "answer_with_sentence": 0.00354375, "regime": null},
+    "TAB78": {"stratum": "R", "answer_with_sentence": 0.0019444, "regime": null},
+    "T7DCB": {"stratum": "D", "answer_with_sentence": 0.00354375, "regime": null},
+    "TFB51": {"stratum": "D", "answer_with_sentence": 0.00354375, "regime": null},
+    "TC466": {"stratum": "R", "answer_with_sentence": 0.0019444, "regime": null}
+  },
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": ["rendering_not_minimal"],
+  "defect_reasons": {"rendering_not_minimal": "TEAE6 and T6765 state 'a modest amount' while their counterparts TFB51 and T7DCB state 28 cm, so sentences on the same quantity do not state the same number; harmless for the answer since all four are irrelevant to the target."},
+  "defect_severity": {"rendering_not_minimal": "low"},
+  "counterexamples": [],
+  "notes": "sigma T^4 = 907200 W/m^2; P = 907200 * 25e-6 * 1e-4 / 0.64 = 3.544e-3 W at d = 0.80 m; at d = 1.08 m P = 2.268e-3/1.1664 = 1.944e-3 W. Earlier-day moves are D because the disc's position during today's recording is given as 80 cm. Whether the vague 'modest amount' sentences are meant as pairs of the 28 cm sentences is checked in pass 2."
+}

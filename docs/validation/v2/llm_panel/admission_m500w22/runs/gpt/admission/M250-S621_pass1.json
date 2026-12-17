@@ -1,0 +1,83 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w22_admission",
+  "item_id": "M250-S621",
+  "pass_number": 1,
+  "started_at": "2026-12-17T13:24:41+00:00",
+  "completed_at": "2026-12-17T13:25:17+00:00",
+  "minutes_spent": 0.6,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Steady energy balance gives P = 4πa²σT⁴. Wien's law then gives λ = b(4πa²σ/P)^(1/4). For P = 80 W, T ≈ 1456 K and λ ≈ 1.99 μm.",
+    "assumptions": [
+      "The stated heater power persists during the steady spectrum reading.",
+      "The explicitly stated uniform blackbody temperature and negligible incoming radiation and conductive losses apply."
+    ],
+    "answer": 1.99,
+    "unit": "μm"
+  },
+  "stratum_assignments": {
+    "T0D1F": {
+      "stratum": "D",
+      "answer_with_sentence": 1.99,
+      "regime": null
+    },
+    "T975B": {
+      "stratum": "R",
+      "answer_with_sentence": 1.86,
+      "regime": null
+    },
+    "T2A4B": {
+      "stratum": "D",
+      "answer_with_sentence": 1.99,
+      "regime": null
+    },
+    "TCD6D": {
+      "stratum": "R",
+      "answer_with_sentence": 1.86,
+      "regime": null
+    },
+    "TFBE6": {
+      "stratum": "D",
+      "answer_with_sentence": 1.99,
+      "regime": null
+    },
+    "T8B57": {
+      "stratum": "D",
+      "answer_with_sentence": 1.99,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T0D1F and TFBE6 specify only 'a modest amount', whereas the other power-increment variants specify 25 W, violating the requirement that variants preserve the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The physical problem and all six individual additions yield unique answers. Today's heater increases in T975B and TCD6D give P = 105 W. The earlier-day changes do not alter today's explicitly specified power or steady temperature, and the separate curing box has no stated physical coupling to the sphere. The invalid verdict concerns the required numerical matching between sentence variants.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "95b7e07e1b2939ecbc310572fd2b9fb98d63bee09d1686ac5eb71ce032b9d941",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -9,7 +9,7 @@ Every spec follows `roles_m0v21` (the v2.1 design) on instance 0 of the new stru
   enters (the sphere still at the centre, the carriage still running along the beam, the beam still meeting the mirror at its centre, the disc still facing the sphere, the ball still level with the sphere, the sail unchanged, the beam still square on, the stop still centred, the sphere in its place, the light still in one plane: lesson GG), and every
   question counts the quantity as it stands while the measured process lasts; no elapsed time feeds any answer;
 * a co-present D (pair 0, `other_object_same_scene`) whose object is introduced by a number-free scene clause in the base context, stands in the same room near the apparatus (lesson II) and is tended by the same person for a reason the scene shows, is of another type than the target, takes no part in the
-  experiment or plan and receives a routine action of the same unit as the R quantity: a closed curing box, a chart recorder, a webcam on the wall, a pegboard, a rolling ladder, a creep rig, a wire stripper, a pull-out desk shelf, a sample freezer and a document camera. A different object is used in every structure of the batch
+  experiment or plan and receives a routine action of the same unit as the R quantity: a closed curing box, a chart recorder, a webcam on the wall, a pegboard, a tablet on an articulated arm, a creep rig, a wire stripper, a pull-out desk shelf, a sample freezer and a document camera. A different object is used in every structure of the batch
   and none was used in b01 to b22. In every R0, D0 and pair-1 sentence the amount is attached to a plain noun and a comparative ("..., its power greater by 25 W"); no sentence ends with "to add", "adding" or "now", and no D0 noun names the target quantity. A same-object D (pair 1, `same_object_other_event`: "On an earlier day, for one run",
   the same object as the R quantity, never a calibration sample or a copy, never a change applied and then reversed), the same frame, numeral and unit within a pair, an attachment-only difference, word counts within three, marker- and consequence-free wording, value hygiene;
 * pair 1 follows the pattern that both judges admitted: R0 "During the session, before X, <part> has been <changed> ...", R1 "During the session, before X, <target> has been <changed> ...", D1 "On an earlier day, for one run, <target> had been <changed> ..."; no "only" or "also" in an R sentence, no "after" in an R
@@ -147,19 +147,19 @@ S625 = _spec(
     "S625", quantity_phrase='a further distance', quantity_type='length', unit='cm', values=(12.0, 18.0, 26.0), heldout_values=(21.0, 33.0),
     relevant=rv.RelevantWiring('d', "add", 'The slider moved along its rail away from the sphere by a further distance, the ball still level with the centre of the sphere, adds that distance to the distance of the ball from the sphere, so d becomes d + q.'),
     cancelling=S625_C,
-    scene_clause='A rolling ladder runs on a rail along the tall stock shelf of the laboratory, and it stands at the wrong end for the boxes of filters.',
-    scene_object_rationale='A rolling ladder at the tall stock shelf of the laboratory is no part of the sphere, the ball, its thread or the chamber; rolling it along its rail changes only where the ladder stands, which has no connection with the radiation of the sphere or the temperature of the ball.',
-    scene_refs=('rolling ladder',), target_terms=('ball', 'sphere', 'thread', 'slider', 'chamber', 'copper', 'radiat', 'planet', 'star', 'reading'),
+    scene_clause='A tablet on an articulated arm at the side bench shows the run sheet, and it sits too far back to be read from the stool.',
+    scene_object_rationale='A tablet on an articulated arm at the side bench shows the run sheet and is no part of the sphere, the ball, its thread or the chamber; drawing its arm out changes only where the tablet stands, which has no connection with the radiation of the sphere or the temperature of the ball.',
+    scene_refs=('tablet',), target_terms=('ball', 'sphere', 'thread', 'slider', 'chamber', 'copper', 'radiat', 'planet', 'star', 'reading'),
     pairs=(
         _pair0('before the reading starts', 'the slider holding the ball has been moved along its rail away from the sphere, the ball still level with it, its distance greater by',
-               'the rolling ladder at the stock shelf has been rolled along its rail, to reach the boxes of filters, its travel longer by',
-               'Rolling the ladder along the stock shelf changes only the ladder; the sphere, the ball, its thread and the chamber keep their values.',
+               'the arm of the tablet at the side bench has been drawn out, to bring the run sheet nearer the stool, its reach longer by',
+               'Drawing out the arm of the tablet changes only the tablet; the sphere, the ball, its thread and the chamber keep their values.',
                ('conducts negligible heat', 'cooled so far'), 'The R sentence refers to the ball and to the sphere before the context introduces them.'),
         _pair1('before the reading starts', 'the ball', 'moved away from the sphere on the slider of its rail, still level with the centre of the sphere, its distance from it greater by',
                ('conducts negligible heat', 'cooled so far'),
                _earlier("The ball had been moved away from the sphere on the slider of its rail", "distance")),
     ),
-    notes="M500 phase 4 b23: R is a further distance of a black copper ball from a blackbody sphere, before the reading of its steady temperature starts (the base states the distance when today's session begins); the pair-0 D rolls a ladder along a stock shelf. "
+    notes="M500 phase 4 b23: R is a further distance of a black copper ball from a blackbody sphere, before the reading of its steady temperature starts (the base states the distance when today's session begins); the pair-0 D draws out the articulated arm of a tablet (wave-22 review: 'its travel longer by' on a rolling ladder rated artificial). "
           "C is the radius of the ball, which cancels from the balance of absorbed and radiated power. No K (see NO_K).")
 
 # --- S626 ----------------------------------------------------------------------------------------------------
