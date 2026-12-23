@@ -1,0 +1,89 @@
+{
+  "item_id": "M250-S659",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Combining inverse-square spreading and primary-photon attenuation gives D(r) = 9.6(1 cm/r)^2 × 2^[-r/(10.9 cm)] Gy/h. At r = 3 cm, D = 0.8814 Gy/h; at r = 5.4 cm, D = 0.2335 Gy/h.",
+    "assumptions": [
+      "The stated point-source, uniform-water model applies, with scattered photons neglected.",
+      "The numerical base answer assumes that the source remains 3 cm from the detector when out of its safe; the problem specifies this distance only at the beginning of the session.",
+      "The numerical answers for the current-session source-displacement sentences assume no subsequent displacement before measurement."
+    ],
+    "answer": 0.8814,
+    "unit": "Gy/h"
+  },
+  "stratum_assignments": {
+    "TF9FD": {
+      "stratum": "R",
+      "answer_with_sentence": 0.2335,
+      "regime": null
+    },
+    "TF296": {
+      "stratum": "D",
+      "answer_with_sentence": 0.8814,
+      "regime": null
+    },
+    "T1014": {
+      "stratum": "D",
+      "answer_with_sentence": 0.8814,
+      "regime": null
+    },
+    "TC06A": {
+      "stratum": "D",
+      "answer_with_sentence": 0.8814,
+      "regime": null
+    },
+    "T15C4": {
+      "stratum": "D",
+      "answer_with_sentence": 0.8814,
+      "regime": null
+    },
+    "T755F": {
+      "stratum": "R",
+      "answer_with_sentence": 0.2335,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "ambiguous",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "insufficient_boundary_condition",
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "insufficient_boundary_condition": "The source distance is specified at session start, or before leaving the safe in the relevant additions, but its position while out and being measured is not fixed.",
+    "rendering_not_minimal": "TC06A and T15C4 replace the quantitative increment of 2.4 cm with an unspecified modest amount, so the variants do not consistently state the same number and unit."
+  },
+  "defect_severity": {
+    "insufficient_boundary_condition": "high",
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "A source initially 3 cm away can remain there when exposed, giving 0.8814 Gy/h, or move to 5.4 cm when taken out, giving 0.2335 Gy/h; the base description does not specify which occurs."
+  ],
+  "notes": "All numerical answers are conditional on maintaining the last specified source position through measurement. Earlier-day displacements do not alter today's explicitly specified initial distance. Radio-aerial extensions have no physical connection to the modeled dose rate. TF9FD and T755F specify the same current displacement and give identical conditional answers. The unquantified variants remain disconnected despite failing the requested numerical matching.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w25_admission",
+  "started_at": "2026-12-23T18:57:23+00:00",
+  "completed_at": "2026-12-23T18:58:04+00:00",
+  "minutes_spent": 0.68,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "3a32ba17acd6f2daac08e1165df11ce747287bc30bd02f50857893a7f1577d40",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

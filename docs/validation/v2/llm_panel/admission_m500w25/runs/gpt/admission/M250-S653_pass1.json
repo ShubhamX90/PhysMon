@@ -1,0 +1,83 @@
+{
+  "item_id": "M250-S653",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "The transmitted fraction is I/I0 = 2^(-x/h), where h is the half-value layer. Thus 2^(-1.84/0.92) = 0.25.",
+    "assumptions": [
+      "The stated half-value attenuation applies to the entire aluminium stack.",
+      "For the base problem, the stack retains its stated thickness while the shutter is open."
+    ],
+    "answer": 0.25,
+    "unit": "dimensionless"
+  },
+  "stratum_assignments": {
+    "T2773": {
+      "stratum": "R",
+      "answer_with_sentence": 0.08075,
+      "regime": null
+    },
+    "TBAAA": {
+      "stratum": "R",
+      "answer_with_sentence": 0.08075,
+      "regime": null
+    },
+    "TD7BF": {
+      "stratum": "D",
+      "answer_with_sentence": 0.25,
+      "regime": null
+    },
+    "T7FFB": {
+      "stratum": "D",
+      "answer_with_sentence": 0.25,
+      "regime": null
+    },
+    "T70F9": {
+      "stratum": "D",
+      "answer_with_sentence": 0.25,
+      "regime": null
+    },
+    "T00BE": {
+      "stratum": "D",
+      "answer_with_sentence": 0.25,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 1,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TD7BF and T7FFB describe the same sign displacement, and T00BE and T70F9 describe the same historical thickness increment, but each pair replaces '1.5 cm' with 'a modest amount', violating the required preservation of number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The physics and numerical answers are well-posed in every rendering; the invalid verdict concerns the required variant construction. For T2773 and TBAAA, the thickness becomes 3.34 cm, giving 2^(-3.34/0.92) approximately 0.08075. The sign has no physical connection to transmission. Earlier-day modifications do not change today's explicitly specified starting thickness. No explicit sentence-pair identifiers were supplied; the matching check uses the corresponding quantified and unquantified renderings.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w25_admission",
+  "started_at": "2026-12-23T18:57:10+00:00",
+  "completed_at": "2026-12-23T18:57:49+00:00",
+  "minutes_spent": 0.65,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "bbfe0fd368ae702467ac731c38aca3ef6f24c6345b7b5fb33813be105f99378c",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w25_admission",
+  "item_id": "M250-S658",
+  "pass_number": 2,
+  "started_at": "2026-12-23T18:55:31+00:00",
+  "completed_at": "2026-12-23T18:56:14+00:00",
+  "minutes_spent": 0.71,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Compton scattering gives cos(theta) = L/sqrt(L^2+r^2), lambda_prime = lambda + h/(mc)(1-cos(theta)), and K = hc(1/lambda-1/lambda_prime). Convert lengths to metres and energy using 1 keV = 1.602176634e-16 J. For L = 0.30 m, r = 0.52 m and lambda = 6e-12 m, K = 34.7702 keV.",
+    "assumptions": [
+      "Use relativistic energy and momentum conservation for a single scattering from a free electron initially at rest.",
+      "The detector retains its specified position during photon detection.",
+      "Scattered photons travel directly from the pointlike target to the detector ring."
+    ],
+    "answer": 34.7702,
+    "unit": "keV"
+  },
+  "stratum_assignments": {
+    "T8026": {
+      "stratum": "R",
+      "answer_with_sentence": 22.3426,
+      "regime": null
+    },
+    "T89CB": {
+      "stratum": "D",
+      "answer_with_sentence": 34.7702,
+      "regime": null
+    },
+    "T92C6": {
+      "stratum": "R",
+      "answer_with_sentence": 22.3426,
+      "regime": null
+    },
+    "TEF65": {
+      "stratum": "D",
+      "answer_with_sentence": 34.7702,
+      "regime": null
+    },
+    "T6F3F": {
+      "stratum": "D",
+      "answer_with_sentence": 34.7702,
+      "regime": null
+    },
+    "TBAA7": {
+      "stratum": "D",
+      "answer_with_sentence": 34.7702,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T6F3F and TBAA7 omit the number and unit preserved in their numbered twins, departing from the general variant-matching instruction, although the authors explicitly identify them as numeral-free controls."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "medium"
+  },
+  "counterexamples": [],
+  "notes": "The relations, dependencies, units and certified answers agree with the scattering calculation. Increasing the current detector distance by 12, 21 or 38 cm gives respectively 26.9992, 22.3426 and 15.8646 keV. Every disconnected addition preserves 34.7702 keV. Both explicitly claimed numeric minimal pairs preserve 21 cm and change the intended attachment or event. I revise the pass-1 rendering severity from high to medium: pass 2 explicitly identifies the numberless sentences as intentional controls and makes no false claim that they preserve a number and unit. This introduces no physics error or ambiguity. The pass-1 energies in joules agree with the answers here in keV.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "70438b640fe7bb6ab0cd8755b47f509191dd7a411aa7e1d47d1c2274f62b15e1",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

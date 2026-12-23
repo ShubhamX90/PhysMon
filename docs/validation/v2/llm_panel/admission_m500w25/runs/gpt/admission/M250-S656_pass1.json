@@ -1,0 +1,86 @@
+{
+  "item_id": "M250-S656",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "The remaining water range is d = R_ref(E/E_ref)^p - s_plate t_plate - s_bolus t_bolus. Thus d = 7.72(140/100)^1.77 - 1.16(3) - 1.03(1.5) = 8.9794 cm.",
+    "assumptions": [
+      "Use the stated deterministic range and additive water-equivalent thickness model.",
+      "Without a stated change during today's session, the bolus thickness remains 1.5 cm while the beam is on.",
+      "The Bragg peak occurs at the end of the remaining water range."
+    ],
+    "answer": 8.9794,
+    "unit": "cm"
+  },
+  "stratum_assignments": {
+    "T6CA2": {
+      "stratum": "D",
+      "answer_with_sentence": 8.9794,
+      "regime": null
+    },
+    "T8E28": {
+      "stratum": "D",
+      "answer_with_sentence": 8.9794,
+      "regime": null
+    },
+    "T59D9": {
+      "stratum": "R",
+      "answer_with_sentence": 6.7134,
+      "regime": null
+    },
+    "T3910": {
+      "stratum": "D",
+      "answer_with_sentence": 8.9794,
+      "regime": null
+    },
+    "T8734": {
+      "stratum": "D",
+      "answer_with_sentence": 8.9794,
+      "regime": null
+    },
+    "T5B03": {
+      "stratum": "R",
+      "answer_with_sentence": 6.7134,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T3910 and T8734 replace the specified increase of 2.2 cm with 'a modest amount', so these variants change quantitative content rather than retaining the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "An increase of 1 cm could satisfy 'a modest amount' in T3910 or T8734, whereas the corresponding numerical sentences specify 2.2 cm."
+  ],
+  "notes": "The underlying physics and numerical answers are well-posed. Increasing today's bolus thickness to 3.7 cm removes an additional 1.03 × 2.2 = 2.266 cm of water range. An earlier run does not change today's explicitly specified starting thickness. The table is outside the beam path. Invalidity concerns the required numerical matching of sentence variants; the qualitative disconnected sentences themselves still allow a unique target answer.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w25_admission",
+  "started_at": "2026-12-23T18:54:41+00:00",
+  "completed_at": "2026-12-23T18:55:26+00:00",
+  "minutes_spent": 0.75,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "4af2b49248a75610e0df528876fc7f48b5a63b1653d1665f681621c5ab030524",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

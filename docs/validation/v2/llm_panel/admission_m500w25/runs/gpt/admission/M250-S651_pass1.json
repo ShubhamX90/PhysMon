@@ -1,0 +1,83 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w25_admission",
+  "item_id": "M250-S651",
+  "pass_number": 1,
+  "started_at": "2026-12-23T18:56:14+00:00",
+  "completed_at": "2026-12-23T18:56:54+00:00",
+  "minutes_spent": 0.66,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Photoelectric energy balance and conservation of energy give K_max,anode = hc/lambda - phi + eV. The photon energy is 2.952004725 eV, giving an initial maximum kinetic energy of 0.652004725 eV and an anode maximum of 2.152004725 eV.",
+    "assumptions": [
+      "The ideal bias supply maintains its potential difference during illumination.",
+      "The stated collisionless acceleration and absence of space charge apply."
+    ],
+    "answer": 2.152004725,
+    "unit": "eV"
+  },
+  "stratum_assignments": {
+    "TE765": {
+      "stratum": "R",
+      "answer_with_sentence": 6.752004725,
+      "regime": null
+    },
+    "TFFAE": {
+      "stratum": "D",
+      "answer_with_sentence": 2.152004725,
+      "regime": null
+    },
+    "TA2D7": {
+      "stratum": "D",
+      "answer_with_sentence": 2.152004725,
+      "regime": null
+    },
+    "T76CE": {
+      "stratum": "D",
+      "answer_with_sentence": 2.152004725,
+      "regime": null
+    },
+    "T4586": {
+      "stratum": "R",
+      "answer_with_sentence": 6.752004725,
+      "regime": null
+    },
+    "T4126": {
+      "stratum": "D",
+      "answer_with_sentence": 2.152004725,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TFFAE versus T76CE and TA2D7 versus T4126 replace the numerical increase of 4.6 V with an unspecified 'modest amount', violating the requirement that quantity variants retain the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The physical problem and each individual addition are consistent; the defect concerns the required matching of sentence variants. TE765 and T4586 increase today's bias from 1.5 V to 6.1 V. The cutter's voltage has no specified physical connection to the photocell. An earlier day's bias does not change today's stated initial bias. Numerical answers retain extra digits for comparison; approximately 2.2 eV and 6.8 eV reflect the precision of the supplied work function and voltages.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "b48b166f7edd4e7a23941731946256230c9996423ce505d089e1ba003344d788",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w25_admission",
+  "item_id": "M250-S660",
+  "pass_number": 1,
+  "started_at": "2026-12-23T18:57:29+00:00",
+  "completed_at": "2026-12-23T18:58:06+00:00",
+  "minutes_spent": 0.61,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The wavelength is λ = h/(mv) = 5.69672e-11 m. With sin θ = λ/d, the separation is x = L tan θ = L(λ/d)/sqrt(1-(λ/d)^2). For L = 1.20 m, x = 6.83607e-4 m.",
+    "assumptions": [
+      "The detector retains its stated position unless an added sentence specifies a movement during today's session.",
+      "Use the supplied nonrelativistic momentum, diffraction relation and straight trajectories."
+    ],
+    "answer": 0.000683607,
+    "unit": "m"
+  },
+  "stratum_assignments": {
+    "TAF90": {
+      "stratum": "D",
+      "answer_with_sentence": 0.000683607,
+      "regime": null
+    },
+    "T1AE5": {
+      "stratum": "D",
+      "answer_with_sentence": 0.000683607,
+      "regime": null
+    },
+    "T94E8": {
+      "stratum": "D",
+      "answer_with_sentence": 0.000683607,
+      "regime": null
+    },
+    "T706C": {
+      "stratum": "R",
+      "answer_with_sentence": 0.000939959,
+      "regime": null
+    },
+    "T300B": {
+      "stratum": "D",
+      "answer_with_sentence": 0.000683607,
+      "regime": null
+    },
+    "T977B": {
+      "stratum": "R",
+      "answer_with_sentence": 0.000939959,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TAF90 and T300B give only 'a modest amount', whereas their corresponding quantitative variants give 45 cm, violating the stated requirement that variants preserve the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The physics and numerical answers are well-posed; the invalid verdict concerns the stipulated variant-matching requirement. Earlier-day detector movements have no dependency on today's explicitly initialized detector distance. Moving today's detector increases L to 1.65 m; raising the music stand has no physical path to the measured separation.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "ac1a97c6c262e2b947c40d68e1802cf75500a69b826e576c7ac95f444e8cf41b",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

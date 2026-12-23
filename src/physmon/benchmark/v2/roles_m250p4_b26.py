@@ -209,13 +209,13 @@ S659 = _spec(
     scene_object_rationale='A portable radio on the stock shelf is no part of the source, the catheter or the detector; drawing out its aerial changes only the radio, which has no connection with the position of the source or the dose rate at the detector.',
     scene_refs=('portable radio',), target_terms=('source', 'detector', 'catheter', 'dose', 'phantom', 'water', 'photon', 'stepper', 'gamma'),
     pairs=(
-        _pair0('before the source leaves its safe', 'the source has been stepped farther along the catheter, the detector unchanged, its distance from the detector greater by',
+        _pair0('before the source leaves its safe', 'the dwell position has been reprogrammed farther along the catheter, the detector unchanged, its distance from the detector greater by',
                'the aerial of the portable radio has been drawn out, to get a clear signal, its length greater by',
                'Drawing out the aerial of the portable radio changes only the radio; the source, the catheter, the water and the detector keep their values.',
                ('build-up', 'Treat the source as a point'), 'The R sentence refers to the source and to the detector before the context introduces them.'),
-        _pair1('the source leaves its safe', 'the source', 'moved on along the catheter, away from the detector, the detector unchanged, its distance from the detector greater by',
+        _pair1('the source leaves its safe', 'the stepper', 'reprogrammed with a dwell position farther out along the catheter, away from the detector, its distance from the detector greater by',
                ('build-up', 'Treat the source as a point'),
-               _earlier("The source had been moved on along the catheter", "distance between the source and the detector")),
+               _earlier("The stepper had been reprogrammed with a dwell position farther out along the catheter", "distance of the dwell position from the detector")),
     ),
     notes="M500 phase 4 b26: R is a further distance between a small gamma source on a stepper and the detector in a water phantom, before the source leaves its safe (the base states the distance when today's session begins); the pair-0 D draws out the aerial of a portable radio. No C and no K (see NO_C, NO_K).")
 
