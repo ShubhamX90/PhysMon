@@ -92,3 +92,15 @@ in the experiments**. Each structure carries one of two roles, fixed before any 
 **Data when written.** No model output exists on any `NEW` M250 structure or any phase-3 structure. Model runs so far:
 Stage 14 and `s15_cal_*` / `s15_canary_*` / `s15_parity_*` on dataset v1; `s15_m0pilot_*` and `s15_g2pilot_*` on M0. The plan's
 M250 row (130 EXPLORATION + 120 sealed) and M500 row are replaced by this rule; the plan text is updated at its next revision.
+
+## A4 · 2026-12-24 · the final dataset is every ready structure (502), assigned in one block
+
+**Decision (the user's, teammate Atharv, 2026-12-24).** After wave 26, 502 structures are ready, two more than A3's 500. The user chose to use all 502 rather than drop two. The decision was taken before any model output exists on any never-run structure (the last model runs, `s15_g2pilot_m0v25_*` on 2026-11-19, are on M0 only) and before any role was drawn.
+
+**What changes.**
+1. *Size.* The final dataset `m500_v1` holds the 502 ready structures listed in `docs/registry/v2/g1/m500_ready_ids.txt`. Health check before the decision took effect: in a fresh `s198 --round p4` build (`checks/health_502_2`), all 502 are MACHINE_ADMITTED, and each one's rendered prompts are byte-identical to the build its latest admitting panel judged (report `checks/health_502_2_report.json`). The 15 structures that are not ready (5 ADMIT with a sentence to rewrite, 8 REJECT, and 2 REJECT overridden by owner decision, which are counted ready) stay out, as A3 rule 5 requires: standards are never relaxed to reach a count.
+2. *One block.* A3 rule 5 foresaw two blocks: block 1 at the final M250 build and block 2 for the rest. Block 1 was never drawn and no never-run structure has model output, so all 502 are assigned in a single block (`--block 1`). This is equivalent in protection, because roles are still drawn before any model output on these structures.
+
+**What does not change.** The seed (20261207), the cluster unit, the strata, the fixed-FIRST_USE rule (M0 and UPGRADED_V1) and the probability p = 250 / (500 - n_fixed) all stay exactly as A3 fixed them before the pools existed. p is deliberately not recomputed for 502. The FIRST_USE / CHECK_LATER totals are reported as they fall and are never forced to 250 / 250.
+
+**Reviewer objection anticipated.** "Two extra structures were kept to steer the split." Answer: the size decision was made before any role was drawn and before any model output on a never-run structure existed, and the rule that draws roles was fixed on 2026-12-07.
