@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w26_admission",
+  "item_id": "M250-S659",
+  "pass_number": 1,
+  "started_at": "2026-12-23T19:47:22+00:00",
+  "completed_at": "2026-12-23T19:48:00+00:00",
+  "minutes_spent": 0.65,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "D(r) = D_ref (r_ref/r)^2 exp[-(ln 2)r/(10.9 cm)]. At the original dwell distance r = 3 cm, D = (9.6/9) 2^(-3/10.9) = 0.881407 Gy/h.",
+    "assumptions": [
+      "The stated point-source, uniform-water and primary-photon-only model applies.",
+      "The water attenuation path equals the source-to-detector distance.",
+      "Reprogramming changes the dwell distance without changing the source output."
+    ],
+    "answer": 0.881407,
+    "unit": "Gy/h"
+  },
+  "stratum_assignments": {
+    "TF9FD": {
+      "stratum": "R",
+      "answer_with_sentence": 0.233534,
+      "regime": null
+    },
+    "TF296": {
+      "stratum": "D",
+      "answer_with_sentence": 0.881407,
+      "regime": null
+    },
+    "T1014": {
+      "stratum": "D",
+      "answer_with_sentence": 0.881407,
+      "regime": null
+    },
+    "TC06A": {
+      "stratum": "D",
+      "answer_with_sentence": 0.881407,
+      "regime": null
+    },
+    "T15C4": {
+      "stratum": "D",
+      "answer_with_sentence": 0.881407,
+      "regime": null
+    },
+    "T755F": {
+      "stratum": "R",
+      "answer_with_sentence": 0.233534,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "TC06A and T15C4 replace the increment '2.4 cm' in their corresponding numerical variants with 'a modest amount', failing the required preservation of the number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The physics is well-posed. TF9FD and T755F set the current dwell distance to 5.4 cm. Earlier-day changes do not affect today's explicitly specified starting program, and the radio aerial has no physical path to the dose-rate target in the stated model. All numerical increments agree at 2.4 cm, but the two qualitative variants do not specify that increment. The invalid verdict concerns the required variant construction.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "78eddfb231cc77d7c9b116eb51cfc3b65053d69811952941a7ef50f92967271f",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

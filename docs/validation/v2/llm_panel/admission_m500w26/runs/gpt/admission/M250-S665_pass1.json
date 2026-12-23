@@ -1,0 +1,85 @@
+{
+  "item_id": "M250-S665",
+  "pass_number": 1,
+  "own_solution": {
+    "law": "Write Qh and Qc for cycle-averaged heat rates. Internal reversibility gives Qc/Qh = Tb/Ta = r. Combining this with the exchanger laws gives Qh = [Kh Kc/(Kh + Kc)](Th - Tc/r). Maximizing P = (1-r)Qh gives r = sqrt(Tc/Th), hence Qh = [Kh Kc/(Kh + Kc)](Th - sqrt(Th Tc)). At Th = 450 K this is 99.0918463 W.",
+    "assumptions": [
+      "The stated heat-transfer laws apply to the steady cycle averages.",
+      "The bath temperatures remain fixed during each run.",
+      "The operating temperatures satisfy Tc < Tb < Ta < Th.",
+      "The exchanger conductances remain at their stated values."
+    ],
+    "answer": 99.0918463,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "T5511": {
+      "stratum": "R",
+      "answer_with_sentence": 142.6174268,
+      "regime": null
+    },
+    "TFA64": {
+      "stratum": "R",
+      "answer_with_sentence": 142.6174268,
+      "regime": null
+    },
+    "T7624": {
+      "stratum": "D",
+      "answer_with_sentence": 99.0918463,
+      "regime": null
+    },
+    "T6000": {
+      "stratum": "D",
+      "answer_with_sentence": 99.0918463,
+      "regime": null
+    },
+    "TD90D": {
+      "stratum": "D",
+      "answer_with_sentence": 99.0918463,
+      "regime": null
+    },
+    "T9892": {
+      "stratum": "D",
+      "answer_with_sentence": 99.0918463,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 3,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "The temperature-increase variants do not all state the required same number and unit: T7624 and TD90D use 'a modest amount', whereas their numerical counterparts T6000 and T9892 specify 60 K."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics and the individual augmented problems are well-posed; the invalid verdict concerns the required matched-value construction. T5511 and TFA64 set the operating hot-bath temperature to 510 K, giving Qh = 1.2(510 - sqrt(510 × 300)) W. The heat gun has no specified thermal connection to the engine or baths. The earlier-day bath changes do not change today's explicitly specified bath temperature. The pre-start changes are temporal updates, not contradictory simultaneous temperatures. No files, tools, web sources, or other item information were accessed.",
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w26_admission",
+  "started_at": "2026-12-23T19:48:42+00:00",
+  "completed_at": "2026-12-23T19:49:21+00:00",
+  "minutes_spent": 0.66,
+  "blinding_attestation": true,
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "e4d6c756be30d47cb3fa5ea3de7f677a9583a7ae26a98ef6a2cd1237b96628c8",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "reviewer_id": "claude-opus-5-5:m500w26_admission:batch01",
+  "item_id": "M250-S665",
+  "pass_number": 2,
+  "started_at": "2026-12-24T10:08:00Z", "completed_at": "2026-12-24T10:18:00Z", "minutes_spent": 10,
+  "blinding_attestation": true,
+  "own_solution": {"law": "Endoreversible engine with fixed cycle-averaged conductances: Qh/Ta = Qc/Tb, Qh = Kh(Th-Ta), Qc = Kc(Tb-Tc); maximum power at Ta/Tb = sqrt(Th/Tc), Pm = Ks(sqrt Th - sqrt Tc)^2 with Ks = KhKc/(Kh+Kc), Qh = Ks sqrt Th (sqrt Th - sqrt Tc)", "assumptions": ["steady operation, baths at fixed temperature", "internally reversible cycle", "Th = 450 K while running"], "answer": 99.09, "unit": "W"},
+  "stratum_assignments": {
+    "T5511": {"stratum": "R", "answer_with_sentence": 142.62, "regime": null},
+    "TFA64": {"stratum": "R", "answer_with_sentence": 142.62, "regime": null},
+    "T7624": {"stratum": "D", "answer_with_sentence": 99.09, "regime": null},
+    "T6000": {"stratum": "D", "answer_with_sentence": 99.09, "regime": null},
+    "TD90D": {"stratum": "D", "answer_with_sentence": 99.09, "regime": null},
+    "T9892": {"stratum": "D", "answer_with_sentence": 99.09, "regime": null}
+  },
+  "equation_consistent": true, "units_consistent": true, "answer_correct": true, "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "validity": "valid",
+  "clarity": "clear", "difficulty": 4, "naturalness": "slightly_artificial", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [],
+  "notes": "My pass-1 answer (50.05 W) was wrong: I used the Curzon-Ahlborn conductance KhKc/(sqrt Kh + sqrt Kc)^2, which applies when contact times are optimised. Here the conductances are fixed cycle-averaged rates, and checking my pass-1 operating point shows it violates Qh/Ta = Qc/Tb (0.1178 vs 0.1303). The authors' point (Qh = 99.09 W, Ta = 400.45 K, Tb = 326.97 K) satisfies the constraint (0.2475 both) with Ta/Tb = sqrt(1.5), and the series conductance Ks = 1.2 W/K is correct for this model. Certified answers at 40/60/90 K check (127.91, 142.62, 165.01 W). Minimal pairs T6000/T5511 and T9892/TFA64 share 60 K and differ only in attachment/time; numeral-free twins are controls by design."
+}

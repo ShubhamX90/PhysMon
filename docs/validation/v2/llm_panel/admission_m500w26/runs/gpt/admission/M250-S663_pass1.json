@@ -1,0 +1,85 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w26_admission",
+  "item_id": "M250-S663",
+  "pass_number": 1,
+  "started_at": "2026-12-23T19:48:43+00:00",
+  "completed_at": "2026-12-23T19:49:16+00:00",
+  "minutes_spent": 0.55,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Steady radial Fourier conduction through a spherical shell gives P = 4πk(Tv − Tr)/(1/a − 1/b). With a = 0.10 m and b = 0.14 m, P = 13.7225 W. Adding 0.035 m of the same lagging changes b to 0.175 m and gives P = 9.14832 W.",
+    "assumptions": [
+      "The specified constant conductivity applies throughout the lagging.",
+      "The stated wall and outer-surface temperatures are the steady-state boundary temperatures.",
+      "All heater power passes through the lagging, as stipulated.",
+      "Changes made for an earlier run do not alter today's stated initial thickness."
+    ],
+    "answer": 13.7225,
+    "unit": "W"
+  },
+  "stratum_assignments": {
+    "TE06C": {
+      "stratum": "D",
+      "answer_with_sentence": 13.7225,
+      "regime": null
+    },
+    "T13CE": {
+      "stratum": "D",
+      "answer_with_sentence": 13.7225,
+      "regime": null
+    },
+    "T333C": {
+      "stratum": "R",
+      "answer_with_sentence": 9.14832,
+      "regime": null
+    },
+    "T9A5C": {
+      "stratum": "D",
+      "answer_with_sentence": 13.7225,
+      "regime": null
+    },
+    "T72AD": {
+      "stratum": "D",
+      "answer_with_sentence": 13.7225,
+      "regime": null
+    },
+    "T21C5": {
+      "stratum": "R",
+      "answer_with_sentence": 9.14832,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T9A5C and T72AD replace the explicit 3.5 cm in their corresponding quantitative variants with 'a modest amount', so the variants do not preserve the required stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base problem and each individual augmented problem have unique physical answers. The invalid verdict concerns the required matching of sentence variants: 'a modest amount' does not specify 3.5 cm. Earlier insulation changes are disconnected from today's explicitly specified thickness; holder height is disconnected by the stipulated heat-flow model.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "56ca8567e6a48e0bf8f38998e36159cc0e7fcf94da4ec2b60ee396563f855790",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

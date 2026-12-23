@@ -1,9 +1,9 @@
-# Handoff · 2026-12-23 22:30 IST · Claude Opus 5.5 main session (teammate Atharv, branch atharv/m500-b25)
+# Handoff · 2026-12-24 01:45 IST · Claude Opus 5.5 main session (teammate Atharv, branch atharv/m500-b25)
 
 ## State in one paragraph
 Stage 15, dataset step. G1 frozen (amendments A1-A3 in `docs/registry/v2/g1/freeze/amendments.md`). Goal (A3): 500 structures split
-FIRST_USE / CHECK_LATER by seeded cluster-level randomization. **Ready: 487** (476 + wave 24: S637, S641-S650). Every phase-4 structure
-S401-S650 is ready. Work since 2026-12-23 is on branch `atharv/m500-b25` (not yet merged to main). Journal up to J15.1-131.
+FIRST_USE / CHECK_LATER by seeded cluster-level randomization. **Ready: 502** (waves 24-26 added S637, S641-S665). Every phase-4 structure
+S401-S665 is ready. Work since 2026-12-23 is on branch `atharv/m500-b25` (not yet merged to main). Journal up to J15.1-135.
 Lessons for writers: `docs/status/m500_phase4_brief.md`, `/scratch/pabitra/physmon/new_m250_p4/BRIEF_4_phase4.md`, worker prompts in
 `docs/status/worker_prompts/` (b26 prompt ready).
 
@@ -11,14 +11,13 @@ Lessons for writers: `docs/status/m500_phase4_brief.md`, `/scratch/pabitra/physm
 Nothing.
 
 ## Next steps, in order
-1. b26 (S651-S660) from `docs/status/worker_prompts/b26_prompt.txt`: Sonnet worker, then review every gold yourself, gate `checks/b26_<n>`.
-2. 13 more ready needed: b26 + b27 (S661-S670) as needed, then a panel wave (recipe: J15.1-128..131; s198 build `checks/w25_1`,
-   s199 packets, s183 kit + `gpt_kits/{run,retry}_m500w25.sh` (sed from w24) under `systemd-run --user`, Claude fresh Opus judges 2 at a
-   time with ids in `/scratch/pabitra/physmon/judge/m500w25_agents.json`, audit s180/s184, score s190b --min-judges 2 --guard-53b).
-3. At 500 ready: build `m500_v1` (`s198 --round p4`), assign roles with `s208`.
-4. Merge `atharv/m500-b25` into main when the owner agrees.
+1. Decide 502 vs exactly 500 for m500_v1 (open decision below), fixed before any role assignment or result.
+2. Build `m500_v1` (`s198 --round p4`, full set), then assign FIRST_USE / CHECK_LATER with `s208` (synthetic-tested only so far).
+3. Merge `atharv/m500-b25` into main when the owner agrees.
+4. Later: G2 step 3 calibration on FIRST_USE; S281 human adjudication; B5.3 awaits the user.
 
 ## Open decisions
+* m500_v1 size: all 502 ready, or exactly 500 with a pre-declared, result-blind rule for the two left out (owner: user).
 * Merge of the teammate branch (owner: Shubham).
 
 ## Do not

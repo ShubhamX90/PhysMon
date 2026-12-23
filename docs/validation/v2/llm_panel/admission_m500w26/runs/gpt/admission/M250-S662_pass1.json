@@ -1,0 +1,83 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w26_admission",
+  "item_id": "M250-S662",
+  "pass_number": 1,
+  "started_at": "2026-12-23T19:48:27+00:00",
+  "completed_at": "2026-12-23T19:48:56+00:00",
+  "minutes_spent": 0.47,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "The heat removed is Q = m[c_water ΔT + L_f] = 0.4[4186(17.5) + 334000] = 162902 J.",
+    "assumptions": [
+      "The stated temperature is the water temperature when cooling begins; any added water has that same temperature.",
+      "Use the stated constant specific heat and latent heat, with negligible tray heat capacity."
+    ],
+    "answer": 162902,
+    "unit": "J"
+  },
+  "stratum_assignments": {
+    "T87E4": {
+      "stratum": "D",
+      "answer_with_sentence": 162902,
+      "regime": null
+    },
+    "T4EF2": {
+      "stratum": "D",
+      "answer_with_sentence": 162902,
+      "regime": null
+    },
+    "T3DFA": {
+      "stratum": "R",
+      "answer_with_sentence": 264715.75,
+      "regime": null
+    },
+    "TC00F": {
+      "stratum": "D",
+      "answer_with_sentence": 162902,
+      "regime": null
+    },
+    "T391A": {
+      "stratum": "D",
+      "answer_with_sentence": 162902,
+      "regime": null
+    },
+    "T7AA8": {
+      "stratum": "R",
+      "answer_with_sentence": 264715.75,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 1,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T4EF2 and T391A replace the specified increment of 0.25 kg with 'a modest amount', so the variants do not retain the same stated number and unit as required."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base thermal problem is correct and well-posed. Each kilogram requires 407255 J; the current-session additions increase the mass to 0.65 kg. An addition during an earlier run does not change today's explicitly specified initial mass, and the poster stand's ballast has no physical path to the requested heat. The two qualitative variants remain answerable because their unspecified increments are disconnected, but they fail the packet's numerical matching requirement.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "08741d80ff03b6e9a5c58bc37b04d7364fe933e599269889d25ceefe68507052",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}
