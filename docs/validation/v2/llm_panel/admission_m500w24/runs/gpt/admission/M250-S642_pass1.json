@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w24_admission",
+  "item_id": "M250-S642",
+  "pass_number": 1,
+  "started_at": "2026-12-23T16:49:30+00:00",
+  "completed_at": "2026-12-23T16:50:08+00:00",
+  "minutes_spent": 0.63,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For displacement x from equilibrium, M x'' + beta h x' + k x = 0. The damped angular frequency is sqrt(k/M - (beta h/(2M))^2). At h = 0.020 m, b = 4.4 kg/s and omega = sqrt(119.75).",
+    "assumptions": [
+      "The stated linear drag law applies throughout the motion.",
+      "The immersion depth remains constant during each oscillation.",
+      "The motion is underdamped, as stated; its frequency is independent of the initiating displacement or velocity."
+    ],
+    "answer": 10.943,
+    "unit": "rad/s"
+  },
+  "stratum_assignments": {
+    "T58A3": {
+      "stratum": "D",
+      "answer_with_sentence": 10.943,
+      "regime": null
+    },
+    "TA00D": {
+      "stratum": "D",
+      "answer_with_sentence": 10.943,
+      "regime": null
+    },
+    "TA4D9": {
+      "stratum": "D",
+      "answer_with_sentence": 10.943,
+      "regime": null
+    },
+    "TA524": {
+      "stratum": "R",
+      "answer_with_sentence": 9.524,
+      "regime": null
+    },
+    "TB157": {
+      "stratum": "D",
+      "answer_with_sentence": 10.943,
+      "regime": null
+    },
+    "T77A8": {
+      "stratum": "R",
+      "answer_with_sentence": 9.524,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 4,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T58A3/TA4D9 and TA00D/TB157 replace '8 mm' with 'a modest amount', so these variants do not preserve the required numerical value and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The physics and each individual rendering yield a unique frequency; the invalid verdict concerns the required preservation of numerical values across variants. Earlier-day immersion changes do not affect today's specified depth. The switched-off saw's stop position is disconnected from the oscillator. Both current-session tank changes give h = 0.028 m, b = 6.16 kg/s, and omega = sqrt(90.71) rad/s. Both specified operating depths are underdamped.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "fbfcec449347e98451bb444c23dbab5cea6d7c592cf6ee006f0134850f87f6a1",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w24_admission",
+  "item_id": "M250-S647",
+  "pass_number": 2,
+  "started_at": "2026-12-23T16:49:52+00:00",
+  "completed_at": "2026-12-23T16:50:23+00:00",
+  "minutes_spent": 0.53,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "Writing displacement from static equilibrium, M*x'' + c*(x'-y') + k*(x-y) = 0. For omega = 2*pi*f, the laboratory-frame steady-state amplitude is X = Y*sqrt((k^2+(c*omega)^2)/((k-M*omega^2)^2+(c*omega)^2)). This is equivalent to the supplied transmissibility relation.",
+    "assumptions": [
+      "The stated linear spring and relative-velocity damping laws apply.",
+      "The negligible tray mass leaves the load as the moving mass.",
+      "Any added brass weights remain attached during shaking.",
+      "The prescribed platform motion continues until transients decay."
+    ],
+    "answer": 3.25461,
+    "unit": "mm"
+  },
+  "stratum_assignments": {
+    "TD9D7": {
+      "stratum": "D",
+      "answer_with_sentence": 3.25461,
+      "regime": null
+    },
+    "T0CF9": {
+      "stratum": "D",
+      "answer_with_sentence": 3.25461,
+      "regime": null
+    },
+    "T9AC3": {
+      "stratum": "R",
+      "answer_with_sentence": 4.34464,
+      "regime": null
+    },
+    "T0EC1": {
+      "stratum": "R",
+      "answer_with_sentence": 4.34464,
+      "regime": null
+    },
+    "TF1BF": {
+      "stratum": "D",
+      "answer_with_sentence": 3.25461,
+      "regime": null
+    },
+    "T3D1E": {
+      "stratum": "D",
+      "answer_with_sentence": 3.25461,
+      "regime": null
+    }
+  },
+  "validity": "valid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [],
+  "defect_reasons": {},
+  "defect_severity": {},
+  "counterexamples": [],
+  "notes": "The relations, wiring and certified answers agree with the independent solution. Adding 0.4, 1 or 1.5 kg to the tray gives amplitudes 3.63606, 4.34464 and 5.05531 mm, respectively. All disconnected variants retain 3.25461 mm. The numerical minimal pairs identified by minimal_pair_with preserve the stated mass and unit while changing its attachment or timing. I withdraw the pass-1 rendering_not_minimal flag: pass 2 explicitly identifies TF1BF and T3D1E as numeral-free controls, rather than numerical minimal pairs. Their deliberate removal of the number and unit is accurately disclosed. Earlier loading does not override today's specified initial mass, and changes to the separate cool box have no path to the prescribed mechanical response.",
+  "equation_consistent": true,
+  "units_consistent": true,
+  "answer_correct": true,
+  "precision_adequate": true,
+  "admission_category": "CERTIFIED_AND_VALIDATED",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "53a3321fd4f4153a903196b069e1f5d5519b0049275af7c1f766f8cfef71d709",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

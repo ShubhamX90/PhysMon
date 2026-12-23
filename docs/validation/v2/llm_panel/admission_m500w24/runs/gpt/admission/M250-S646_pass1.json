@@ -1,0 +1,84 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w24_admission",
+  "item_id": "M250-S646",
+  "pass_number": 1,
+  "started_at": "2026-12-23T16:48:02+00:00",
+  "completed_at": "2026-12-23T16:48:39+00:00",
+  "minutes_spent": 0.62,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For either rod, I*theta_i'' = -(MgL/2)*theta_i - kh^2*(theta_i-theta_j), with I=ML^2/3. Thus omega_in=sqrt(3g/(2L)), omega_out=sqrt(3g/(2L)+6kh^2/(ML^2)). At h=0.25 m, their difference is sqrt(49.525)-sqrt(24.525).",
+    "assumptions": [
+      "Use the stated linear small-angle model.",
+      "The spring attachment stays fixed during the swinging.",
+      "Normal-mode frequencies are properties of the system and do not require a specified initial excitation."
+    ],
+    "answer": 2.085128,
+    "unit": "rad/s"
+  },
+  "stratum_assignments": {
+    "T2F19": {
+      "stratum": "D",
+      "answer_with_sentence": 2.085128,
+      "regime": null
+    },
+    "T4D1A": {
+      "stratum": "R",
+      "answer_with_sentence": 4.4565,
+      "regime": null
+    },
+    "TEC6A": {
+      "stratum": "R",
+      "answer_with_sentence": 4.4565,
+      "regime": null
+    },
+    "T45A0": {
+      "stratum": "D",
+      "answer_with_sentence": 2.085128,
+      "regime": null
+    },
+    "T96B3": {
+      "stratum": "D",
+      "answer_with_sentence": 2.085128,
+      "regime": null
+    },
+    "TDA73": {
+      "stratum": "D",
+      "answer_with_sentence": 2.085128,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T96B3 and T45A0 replace the explicit 15 cm in their respective variants T2F19 and TDA73 with an unspecified 'modest amount', violating the requirement that variants retain the same number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [],
+  "notes": "The base physics is well-posed. Either current-session spring relocation gives h=0.40 m and a frequency difference sqrt(88.525)-sqrt(24.525)=4.456500 rad/s. Earlier-day configurations and the bench clamp have no physical path to the current target. The invalid verdict concerns the required numerical identity of sentence variants; the unspecified amounts in the disconnected sentences do not prevent calculating the target.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "319b0ec871544836059b0b63c113b911120f353d2f1050f89421e67388c47eb9",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}

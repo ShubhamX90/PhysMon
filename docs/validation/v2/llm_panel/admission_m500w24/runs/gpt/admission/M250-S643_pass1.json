@@ -1,0 +1,87 @@
+{
+  "reviewer_id": "codex:gpt-6.1-sol:gpt_m500w24_admission",
+  "item_id": "M250-S643",
+  "pass_number": 1,
+  "started_at": "2026-12-23T16:45:44+00:00",
+  "completed_at": "2026-12-23T16:46:23+00:00",
+  "minutes_spent": 0.64,
+  "blinding_attestation": true,
+  "own_solution": {
+    "law": "For a physical pendulum, T = 2π√[I/(mgl)]. Substituting I = m(l² + 2r²/5) gives T = 2π√[(l + 2r²/(5l))/g]. With r = 0.060 m and l = 0.550 + 0.060 = 0.610 m, T = 1.56982 s. Increasing the thread length by 0.200 m gives l = 0.810 m and T = 1.80744 s.",
+    "assumptions": [
+      "The sphere and thread execute the stipulated rigid-body motion.",
+      "The small-angle approximation applies.",
+      "The thread length remains fixed during each run.",
+      "The easel has no mechanical connection to the pendulum."
+    ],
+    "answer": 1.56982,
+    "unit": "s"
+  },
+  "stratum_assignments": {
+    "T8DA9": {
+      "stratum": "D",
+      "answer_with_sentence": 1.56982,
+      "regime": null
+    },
+    "TDF00": {
+      "stratum": "R",
+      "answer_with_sentence": 1.80744,
+      "regime": null
+    },
+    "T6026": {
+      "stratum": "D",
+      "answer_with_sentence": 1.56982,
+      "regime": null
+    },
+    "T971B": {
+      "stratum": "D",
+      "answer_with_sentence": 1.56982,
+      "regime": null
+    },
+    "TEE5A": {
+      "stratum": "D",
+      "answer_with_sentence": 1.56982,
+      "regime": null
+    },
+    "TFFD1": {
+      "stratum": "R",
+      "answer_with_sentence": 1.80744,
+      "regime": null
+    }
+  },
+  "validity": "invalid",
+  "clarity": "clear",
+  "difficulty": 2,
+  "naturalness": "slightly_artificial",
+  "confidence": 5,
+  "uncertain_fields": [],
+  "defect_flags": [
+    "rendering_not_minimal"
+  ],
+  "defect_reasons": {
+    "rendering_not_minimal": "T8DA9 and TEE5A specify only 'a modest amount', whereas their corresponding quantified variants T6026 and T971B specify 20 cm, violating the requirement that variants preserve the same stated number and unit."
+  },
+  "defect_severity": {
+    "rendering_not_minimal": "high"
+  },
+  "counterexamples": [
+    "An easel extension of 10 cm can satisfy T8DA9's 'a modest amount' but does not satisfy T6026's specified 20 cm, so these renderings do not preserve the same numerical information."
+  ],
+  "notes": "The base physics and all individual added-sentence problems are well-posed. Invalidity concerns the stipulated numerical matching of variants. The easel changes are disconnected from the pendulum. Earlier-day changes concern another run; today's initial thread length is explicitly reset by the problem statement to 55 cm. Both present-session thread extensions produce the same 75 cm thread length during swinging.",
+  "transport": {
+    "runner_version": "1",
+    "codex_version": "codex-cli 0.169.0",
+    "model_requested": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "attempt": 1,
+    "prompt_sha256": "caf4f9c76896ca13180114c86e091d53bd10985b000705ea6347cd20d0b05dba",
+    "frozen_prompt_sha256": "5558530837c8148c5966f052eb9604a2f37ba339c8d119c87ef0353c62ad8715",
+    "transport_note_sha256": "41c76954ab4ec20569f3e6183037727a70d39a5be0390af262459b0a696a6fe1",
+    "event_types": {
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    }
+  }
+}
