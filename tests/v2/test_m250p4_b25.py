@@ -137,7 +137,7 @@ def test_program_hashes_and_templates_are_new_against_every_existing_structure()
 
 
 def _s641(q: float) -> float:  # q kg more iron weights on the pan: period of the vertical oscillation, seconds
-    moving = 0.060 + (0.350 + q) + 0.090 / 3.0
+    moving = (0.400 + q) + 0.090 / 3.0
     return 2.0 * math.pi * math.sqrt(moving / 85.0)
 
 
@@ -147,8 +147,8 @@ def _s642(q: float) -> float:  # q mm deeper vane: angular frequency of the damp
 
 
 def _s643(q: float) -> float:  # q cm more thread: period of the sphere on the thread, seconds
-    ell = (62.0 + q + 3.0) * 1e-2
-    return 2.0 * math.pi * math.sqrt((ell ** 2 + 0.4 * 0.03 ** 2) / (G_ACC * ell))
+    ell = (55.0 + q + 6.0) * 1e-2
+    return 2.0 * math.pi * math.sqrt((ell ** 2 + 0.4 * 0.06 ** 2) / (G_ACC * ell))
 
 
 def _s644(q: float) -> float:  # q m more free wire: period of the torsion pendulum, seconds
@@ -171,7 +171,7 @@ def _s646(q: float) -> float:  # q cm lower spring: difference of the two normal
     return math.sqrt(w1 ** 2 + 2.0 * 6.0 * height ** 2 / inertia) - w1
 
 
-def _s647(q: float) -> float:  # q kg more load: steady-state amplitude of the carriage, millimetres
+def _s647(q: float) -> float:  # q kg more load: steady-state amplitude of the tray, millimetres
     mass = 1.20 + 1.00 + q
     w0 = math.sqrt(2400.0 / mass)
     zeta = 36.0 / (2.0 * math.sqrt(2400.0 * mass))
@@ -187,14 +187,15 @@ def _s648(q: float) -> float:  # q cm more free length: frequency of the strip w
 
 
 def _s649(q: float) -> float:  # q degrees more lean of the hinge axis: period of the panel, seconds
-    return 2.0 * math.pi * math.sqrt(2.0 * 0.400 / (3.0 * G_ACC * math.sin(math.radians(4.0 + q))))
+    return 2.0 * math.pi * math.sqrt(2.0 * 0.400 / (3.0 * G_ACC * math.sin(math.radians(8.0 + q))))
 
 
-def _s650(q: float) -> float:  # q cm longer upper arm: angular frequency of the slower normal mode, rad/s
-    l1, l2 = (40.0 + q) * 1e-2, 0.300
-    total = 1.0 + 0.150 / 0.250
-    ssum = total * (G_ACC / l1 + G_ACC / l2)
-    sprod = total * G_ACC ** 2 / (l1 * l2)
+def _s650(q: float) -> float:  # q g more load on cart A: angular frequency of the slower normal mode, rad/s
+    ma, mb = (400.0 + q) * 1e-3, 0.300
+    aa, ab = (60.0 + 40.0) / ma, (90.0 + 40.0) / mb
+    cc = 40.0 ** 2 / (ma * mb)
+    ssum = aa + ab
+    sprod = aa * ab - cc
     return math.sqrt((ssum - math.sqrt(ssum ** 2 - 4.0 * sprod)) / 2.0)
 
 
@@ -289,16 +290,16 @@ def test_s641_the_moving_mass_by_summation_and_the_pan_stays_on_a_taut_spring():
         moving_spring = 2.0 * sum(i["ms"] / n * ((j + 0.5) / n) ** 2 for j in range(n)) * 0.5
         assert moving_spring == pytest.approx(i["ms"] / 3.0, rel=1e-9)
         for q in _all_values(m.S641):
-            moving = i["mp"] + i["ml"] + q + i["ms"] / 3.0
+            moving = i["ml"] + q + i["ms"] / 3.0
             period = 2.0 * math.pi * math.sqrt(moving / i["k"])
             assert 0.2 < period < 0.8
             amplitude = 0.02  # a 2 cm swing: the spring stays taut (static stretch beyond the amplitude) and the weights stay on the pan (omega^2 A below g)
-            assert (i["mp"] + i["ml"] + q + i["ms"] / 2.0) * G_ACC / i["k"] > amplitude
+            assert (i["ml"] + q + i["ms"] / 2.0) * G_ACC / i["k"] > amplitude
             assert (2.0 * math.pi / period) ** 2 * amplitude < G_ACC
             if q == 0.0:
                 assert period == pytest.approx(dg.gold_for(lf.STRUCTURES["S641"], i), rel=1e-9)
         # the spring is not negligible: ignoring its mass would change the period by more than one per cent
-        assert abs(math.sqrt((i["mp"] + i["ml"]) / (i["mp"] + i["ml"] + i["ms"] / 3.0)) - 1.0) > 0.01
+        assert abs(math.sqrt(i["ml"] / (i["ml"] + i["ms"] / 3.0)) - 1.0) > 0.01
 
 
 def test_s642_the_damped_motion_by_numerical_integration_and_a_weak_damping_at_every_value():
@@ -343,7 +344,7 @@ def test_s644_the_wire_stiffness_from_the_twist_energy_and_a_small_twist():
         for q in _all_values(m.S644):
             ell = i["L"] + q
             # the elastic energy of a twist phi: the shear strain at the radius s is s phi/L, the energy density G (s phi/L)^2/2; summed over the cross-section
-            n = 4000
+            n = 40000
             energy_per_phi2 = sum(0.5 * i["G"] * 1e9 * (((j + 0.5) / n * rw) / ell) ** 2 * 2.0 * math.pi * ((j + 0.5) / n * rw) * (rw / n) * ell for j in range(n))
             kappa = 2.0 * energy_per_phi2  # U = kappa phi^2/2
             assert kappa == pytest.approx(math.pi * i["G"] * 1e9 * rw ** 4 / (2.0 * ell), rel=1e-6)
@@ -393,7 +394,7 @@ def test_s647_the_steady_state_amplitude_by_numerical_integration_of_the_equatio
     for i in _instances("S647"):
         omega = 2.0 * math.pi * i["fd"]
         for q in _all_values(m.S647):
-            mass = i["mc"] + i["ml"] + q
+            mass = i["ml"] + q
             w0 = math.sqrt(i["k"] / mass)
             assert omega / w0 < 0.95  # the driving frequency is below the natural frequency at every value, so more load only brings it nearer resonance
             ya = i["Y"] * 1e-3
@@ -463,22 +464,26 @@ def test_s649_the_equilibrium_by_minimizing_the_height_and_the_stiffness_by_diff
                 assert period == pytest.approx(dg.gold_for(lf.STRUCTURES["S649"], i), rel=1e-5)
 
 
-def test_s650_the_slower_mode_has_the_bobs_swinging_the_same_way_and_the_quadratic_holds():
+def test_s650_the_slower_mode_has_the_carts_moving_the_same_way_and_the_quadratic_holds():
     import numpy as np
     from scipy.linalg import eigh
 
     for i in _instances("S650"):
         for q in _all_values(m.S650):
-            l1, l2 = (i["l1"] + q) * 1e-2, i["l2"] * 1e-2
-            inert = np.array([[(i["m1"] + i["m2"]) * l1 ** 2, i["m2"] * l1 * l2], [i["m2"] * l1 * l2, i["m2"] * l2 ** 2]])
-            grav = np.array([[(i["m1"] + i["m2"]) * G_ACC * l1, 0.0], [0.0, i["m2"] * G_ACC * l2]])
-            values, vectors = eigh(grav, inert)
-            assert vectors[0, 0] * vectors[1, 0] > 0.0  # the slower mode: both arms lean the same way
-            assert vectors[0, 1] * vectors[1, 1] < 0.0  # the faster mode: the arms lean in opposite ways
-            total = 1.0 + i["m2"] / i["m1"]
+            ma, mb = (i["ma"] + q) * 1e-3, i["mb"] * 1e-3
+            stiff = np.array([[i["kl"] + i["km"], -i["km"]], [-i["km"], i["kr"] + i["km"]]])
+            mass = np.array([[ma, 0.0], [0.0, mb]])
+            values, vectors = eigh(stiff, mass)
+            assert vectors[0, 0] * vectors[1, 0] > 0.0  # the slower mode: both carts move the same way, the middle spring is stretched least
+            assert vectors[0, 1] * vectors[1, 1] < 0.0  # the faster mode: the carts move in opposite ways
+            aa, ab = (i["kl"] + i["km"]) / ma, (i["kr"] + i["km"]) / mb
+            cc = i["km"] ** 2 / (ma * mb)
             slow = values[0]
-            assert slow ** 2 - total * (G_ACC / l1 + G_ACC / l2) * slow + total * G_ACC ** 2 / (l1 * l2) == pytest.approx(0.0, abs=1e-9 * slow ** 2)
-            assert 3.0 < math.sqrt(slow) < 5.0
+            assert slow ** 2 - (aa + ab) * slow + (aa * ab - cc) == pytest.approx(0.0, abs=1e-9 * slow ** 2)
+            assert 8.0 < math.sqrt(slow) < 25.0
+            # a check on the equations of motion themselves: the force on each cart from its springs at the displacements of the slow mode
+            x = vectors[:, 0]
+            assert np.allclose(-stiff @ x, -slow * mass @ x, rtol=1e-10)
             if q == 0.0:
                 assert math.sqrt(slow) == pytest.approx(dg.gold_for(lf.STRUCTURES["S650"], i), rel=1e-9)
 
@@ -543,10 +548,10 @@ def test_the_panel_wording_rules(sid):
         'S644': 'more of the same wire has been paid out through the upper clamp, the disc still fixed to its end, its free length longer by',
         'S645': 'the bob has been slid down the rod and clamped there, the pivot unchanged, its distance from the pivot greater by',
         'S646': 'the spring has been moved down the rods, still horizontal and relaxed, its distance below the pivots greater by',
-        'S647': 'further brass weights have been bolted to the carriage, moving with it, its load heavier by',
+        'S647': 'further brass weights have been bolted to the tray, moving with it, its load heavier by',
         'S648': 'the strip has been drawn out through the clamp, the end mass still fixed to its tip, its free length longer by',
         'S649': 'the lower hinge has been packed out from the wall, the panel still hanging on both hinges, its lean from the vertical greater by',
-        'S650': 'the middle joint has been slid down the slotted bar, the lower arm still hanging from it, its distance below the top pivot greater by',
+        'S650': 'further brass weights have been fixed to cart A, moving with it, its load heavier by',
     }
     # the binding endings: no "to add", no bare "adding", no "now"; every R0, D0 and pair-1 attachment ends with "by"
     for pair in spec.pairs:
@@ -628,7 +633,7 @@ def test_a_co_present_d_on_the_target_and_a_same_object_d_without_a_time_anchor_
 
 def test_a_changed_value_set_breaks_hygiene():
     s641 = SPECS["S641"]
-    assert "value_hygiene" in spec_cert("S641", dataclasses.replace(s641, values=(0.10, 0.20, 0.35)))["failed"]  # 0.35 kg is the mass of the weights stated in the base text
+    assert "value_hygiene" in spec_cert("S641", dataclasses.replace(s641, values=(0.10, 0.20, 0.40)))["failed"]  # 0.40 kg is the mass of the weights stated in the base text
 
 
 # --- (g) wording rules 6-8, article agreement and the N fill grammar ------------------------------------------------------------------------

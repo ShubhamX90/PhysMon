@@ -4,9 +4,9 @@ v2.1/v2.2 panel review, the lessons A-Z, AA-II of the two-judge review; admissio
 Every spec follows `roles_m0v21` (the v2.1 design) on instance 0 of the new structure:
 
 * one R/D quantity with three study values and two held-out values. The R quantity always changes a quantity that the base gives for a part of an apparatus at the start of today's session, and that can be changed and changed back on the same object in a laboratory (the weights on a pan, the depth of a vane in oil, the length of a thread, the free length of a wire, the position of a clamped bob, the height of a coupling spring,
-  the load on a carriage, the free length of a strip, the lean of a hinge axis, the length of an arm). The base states the value as it is WHEN TODAY'S SESSION BEGINS (lessons AA and EE), together with the fact that the measured process has not started, so that each R sentence is a change made during the session, before the
+  the load on a tray, the free length of a strip, the lean of a hinge axis, the mass of a cart). The base states the value as it is WHEN TODAY'S SESSION BEGINS (lessons AA and EE), together with the fact that the measured process has not started, so that each R sentence is a change made during the session, before the
   measured process starts (before the oscillation, the swinging, the twisting, the shaking or the vibration starts), with one reading (lessons N, W and X); every R sentence says how the change enters (the weights lying flat on the pan, the bob and the spring unchanged, the sphere still hanging at the end of the thread, the disc still fixed to the wire, the pivot unchanged, the spring still horizontal and relaxed,
-  the weights bolted on to move with the carriage, the end mass still fixed to the tip, the panel still hanging on both hinges, the lower arm still hanging from the joint: lesson GG), and every question counts the quantity as it stands while the measured process lasts; no elapsed time feeds any answer, and every static or steady result states its equilibrium or steady state in the problem text;
+  the weights bolted on to move with the tray, the end mass still fixed to the tip, the panel still hanging on both hinges, cart B and the three springs unchanged: lesson GG), and every question counts the quantity as it stands while the measured process lasts; no elapsed time feeds any answer, and every static or steady result states its equilibrium or steady state in the problem text;
 * a co-present D (pair 0, `other_object_same_scene`) whose object is introduced by a number-free scene clause in the base context, stands in the same room near the apparatus (lesson II) and is tended by the same person for a reason the scene shows, is of another type than the target, takes no part in the
   experiment or plan and receives a routine action of the same unit as the R quantity: a box of spare fittings, a mitre saw stop, a flip-chart easel, a partition curtain, a plan chest drawer, a bar clamp, a cool box, an equipment bag strap, a tool chest lid and the handle of a wheeled instrument case. A different object is used in every structure of the batch
   and none was used in b01 to b24. In every R0, D0 and pair-1 sentence the amount is attached to a plain noun and a comparative ("..., its load heavier by 0.10 kg"); no sentence ends with "to add", "adding" or "now", and no D0 noun names the target quantity. A same-object D (pair 1, `same_object_other_event`: "On an earlier day, for one run",
@@ -57,7 +57,7 @@ def _earlier(what: str, stated: str) -> str:
 # --- S641 ----------------------------------------------------------------------------------------------------
 
 S641 = _spec(
-    "S641", quantity_phrase='a further mass', quantity_type='mass', unit='kg', values=(0.10, 0.20, 0.30), heldout_values=(0.15, 0.25),
+    "S641", quantity_phrase='a further mass', quantity_type='mass', unit='kg', values=(0.12, 0.20, 0.30), heldout_values=(0.15, 0.25),
     relevant=rv.RelevantWiring('ml', "add", 'A further iron weight laid flat on the pan, staying on it throughout, adds its mass to the mass of the weights on the pan, so m_w becomes m_w + q; the pan, the spring and the support are unchanged.'),
     scene_clause="A box of pipe fittings stands on the stock shelf of the laboratory, and the new fittings for this afternoon's assembly are waiting on the bench.",
     scene_object_rationale='A box of pipe fittings on the stock shelf of the laboratory is no part of the pan, the spring or the support; filling it further changes only the contents of the box, which has no connection with the mass on the pan or the stiffness of the spring.',
@@ -76,7 +76,7 @@ S641 = _spec(
 # --- S642 ----------------------------------------------------------------------------------------------------
 
 S642 = _spec(
-    "S642", quantity_phrase='a further depth', quantity_type='length', unit='mm', values=(4.0, 8.0, 12.0), heldout_values=(6.0, 10.0),
+    "S642", quantity_phrase='a further depth', quantity_type='length', unit='mm', values=(3.0, 8.0, 12.0), heldout_values=(5.0, 9.0),
     relevant=rv.RelevantWiring('h', "add", 'The tank of oil raised on its lifting platform, the bob and the spring unchanged and the vane still clear of the bottom, adds that depth to the depth of the vane in the oil, so h becomes h + q; the drag constant is unchanged.'),
     scene_clause="A mitre saw stands in the workshop corner of the laboratory, switched off at the wall, and the next batten for the new shelf has to be cut longer than the last.",
     scene_object_rationale='A mitre saw in the workshop corner of the laboratory, switched off at the wall, is no part of the bob, the spring, the vane or the tank of oil; moving its stop changes only the length of the next batten, which has no connection with the damping or the motion of the bob.',
@@ -95,7 +95,7 @@ S642 = _spec(
 # --- S643 ----------------------------------------------------------------------------------------------------
 
 S643 = _spec(
-    "S643", quantity_phrase='a further length', quantity_type='length', unit='cm', values=(10.0, 20.0, 35.0), heldout_values=(14.0, 27.0),
+    "S643", quantity_phrase='a further length', quantity_type='length', unit='cm', values=(12.0, 20.0, 30.0), heldout_values=(14.0, 26.0),
     relevant=rv.RelevantWiring('L', "add", 'More thread let out through the support clamp, the sphere still hanging at its end, adds that length to the length of the thread, so L becomes L + q; the sphere and its radius are unchanged.'),
     scene_clause="A flip-chart easel stands by the bench with the plan of the day on it, and the chart hangs too low for the people at the back of the room.",
     scene_object_rationale='A flip-chart easel by the bench carries the plan of the day and is no part of the sphere, the thread or the support; extending its legs changes only the height of the chart, which has no connection with the length of the thread or the swings of the sphere.',
@@ -114,7 +114,7 @@ S643 = _spec(
 # --- S644 ----------------------------------------------------------------------------------------------------
 
 S644 = _spec(
-    "S644", quantity_phrase='a further length', quantity_type='length', unit='m', values=(0.40, 0.80, 1.20), heldout_values=(0.55, 1.00),
+    "S644", quantity_phrase='a further length', quantity_type='length', unit='m', values=(0.15, 0.25, 0.40), heldout_values=(0.20, 0.35),
     relevant=rv.RelevantWiring('L', "add", 'More of the same wire paid out through the upper clamp, the disc still fixed rigidly to its lower end, adds that length to the free length of the wire, so L becomes L + q; the radius of the wire, the disc and the case are unchanged.'),
     scene_clause="A partition curtain hangs on a ceiling track beside the neighbouring bench, and the afternoon sun is shining across that bench.",
     scene_object_rationale='A partition curtain on a ceiling track beside the neighbouring bench is no part of the wire, the disc or their closed glass case; drawing it further changes only how much of that bench is shaded, which has no connection with the twist of the wire or the motion of the disc.',
@@ -133,7 +133,7 @@ S644 = _spec(
 # --- S645 ----------------------------------------------------------------------------------------------------
 
 S645 = _spec(
-    "S645", quantity_phrase='a further distance', quantity_type='length', unit='cm', values=(10.0, 20.0, 30.0), heldout_values=(15.0, 25.0),
+    "S645", quantity_phrase='a further distance', quantity_type='length', unit='cm', values=(10.0, 21.0, 29.0), heldout_values=(17.0, 24.0),
     relevant=rv.RelevantWiring('b', "add", 'The bob slid farther down the rod and clamped there, the pivot unchanged, adds that distance to the distance of the bob from the pivot, so b becomes b + q; the rod and the mass of the bob are unchanged.'),
     scene_clause="A wheeled instrument case stands by the door of the laboratory, waiting to be taken to the stores, and its handle is too short for the tall technician who will pull it.",
     scene_object_rationale='A wheeled instrument case by the door of the laboratory is no part of the rod, the bob or the pivot; pulling out its handle changes only the case, which has no connection with the position of the bob or the swings of the rod.',
@@ -152,7 +152,7 @@ S645 = _spec(
 # --- S646 ----------------------------------------------------------------------------------------------------
 
 S646 = _spec(
-    "S646", quantity_phrase='a further distance', quantity_type='length', unit='cm', values=(8.0, 15.0, 25.0), heldout_values=(11.0, 20.0),
+    "S646", quantity_phrase='a further distance', quantity_type='length', unit='cm', values=(8.0, 15.0, 24.0), heldout_values=(11.0, 19.0),
     relevant=rv.RelevantWiring('h', "add", 'The spring moved farther down both rods, still horizontal and relaxed with the rods hanging straight, adds that distance to its distance below the pivots, so h becomes h + q; the rods, their pivots and the stiffness of the spring are unchanged.'),
     scene_clause="A bar clamp stands on the workshop bench with its jaws closed, and the next board to be glued is thicker than the last.",
     scene_object_rationale='A bar clamp on the workshop bench holds boards while the glue sets and is no part of the rods, their pivots or the spring between them; opening its jaws changes only the clamp, which has no connection with the torques on the rods or their swings.',
@@ -171,7 +171,7 @@ S646 = _spec(
 # --- S647 ----------------------------------------------------------------------------------------------------
 
 S647 = _spec(
-    "S647", quantity_phrase='a further mass', quantity_type='mass', unit='kg', values=(0.50, 1.00, 1.50), heldout_values=(0.70, 1.20),
+    "S647", quantity_phrase='a further mass', quantity_type='mass', unit='kg', values=(0.40, 1.00, 1.50), heldout_values=(0.70, 1.20),
     relevant=rv.RelevantWiring('ml', "add", 'Further brass weights bolted to the tray, moving with it, add their mass to the load on the tray, so M becomes M + q; the spring, the dashpot and the shaker are unchanged.'),
     scene_clause="A cool box for the day's samples stands by the bench, and the ice in it has melted down to a thin layer.",
     scene_object_rationale='A cool box for the samples by the bench is no part of the tray, the spring, the dashpot or the shaker; topping up its ice changes only the box, which has no connection with the mass on the tray or the motion of the platform.',
@@ -190,7 +190,7 @@ S647 = _spec(
 # --- S648 ----------------------------------------------------------------------------------------------------
 
 S648 = _spec(
-    "S648", quantity_phrase='a further length', quantity_type='length', unit='cm', values=(2.0, 4.0, 6.0), heldout_values=(3.0, 5.0),
+    "S648", quantity_phrase='a further length', quantity_type='length', unit='cm', values=(3.0, 6.0, 8.0), heldout_values=(4.0, 7.0),
     relevant=rv.RelevantWiring('Lc', "add", 'The strip drawn farther out through the clamp, the end mass still fixed to its tip, adds that length to the free length of the strip, so L becomes L + q; the width, the thickness and the end mass are unchanged.'),
     scene_clause="An equipment bag hangs on a hook by the door, ready for the trip to the stores this afternoon, and its shoulder strap is too short for the technician who will carry it.",
     scene_object_rationale='An equipment bag on a hook by the door is no part of the strip, its clamp or the mass at its tip; letting out its shoulder strap changes only the bag, which has no connection with the free length of the strip or its vibration.',
@@ -200,16 +200,16 @@ S648 = _spec(
                'the shoulder strap of the equipment bag has been let out, to fit the technician, its strap longer by',
                'Letting out the shoulder strap of the equipment bag changes only the bag; the strip, its clamp and the mass at its tip keep their values.',
                ('clamped rigidly at one end', 'no damping'), 'The R sentence refers to the strip and to the clamp before the context introduces them.'),
-        _pair1('before the vibration starts', 'the clamped strip', 'set to protrude further from its clamp, the end mass still fixed to its tip, its free length longer by',
+        _pair1('before the vibration starts', 'the clamped strip', 'drawn out further through its clamp, the end mass still fixed to its tip, its free length longer by',
                ('clamped rigidly at one end', 'no damping'),
-               _earlier("The clamped strip had been set to protrude further from its clamp", "free length of the strip")),
+               _earlier("The clamped strip had been drawn out further through its clamp", "free length of the strip")),
     ),
     notes="M500 phase 4 b25: R is a further free length of a clamped steel strip that carries a mass at its tip, before the vibration starts (the base states the free length when today's session begins); the pair-0 D lets out the shoulder strap of an equipment bag. No C and no K (see NO_C, NO_K).")
 
 # --- S649 ----------------------------------------------------------------------------------------------------
 
 S649 = _spec(
-    "S649", quantity_phrase='a further angle', quantity_type='angle', unit='deg', values=(3.0, 6.0, 9.0), heldout_values=(4.5, 7.5),
+    "S649", quantity_phrase='a further angle', quantity_type='angle', unit='deg', values=(2.5, 4.5, 6.5), heldout_values=(3.5, 5.5),
     relevant=rv.RelevantWiring('al', "add", 'The lower hinge packed farther out from the wall, the panel still hanging on both hinges, adds that angle to the angle between the hinge axis and the vertical, so alpha becomes alpha + q; the width of the panel is unchanged.'),
     scene_clause="A tool chest stands by the bench with its lid propped open, and the lower tray is hidden under the lid.",
     scene_object_rationale='A tool chest by the bench stands on the floor and is no part of the panel, its hinges or the wall they are fixed to; propping its lid wider changes only the chest, which has no connection with the lean of the hinge axis or the swings of the panel.',
@@ -228,7 +228,7 @@ S649 = _spec(
 # --- S650 ----------------------------------------------------------------------------------------------------
 
 S650 = _spec(
-    "S650", quantity_phrase='a further mass', quantity_type='mass', unit='g', values=(100.0, 200.0, 300.0), heldout_values=(150.0, 250.0),
+    "S650", quantity_phrase='a further mass', quantity_type='mass', unit='g', values=(100.0, 200.0, 260.0), heldout_values=(150.0, 250.0),
     relevant=rv.RelevantWiring('ma', "add", 'Further brass weights fixed to cart A, moving with it, add their mass to the mass of cart A with its load, so m_A becomes m_A + q; the springs and cart B are unchanged.'),
     scene_clause="A tub of screws for the afternoon's assembly stands on the bench, and it is nearly empty.",
     scene_object_rationale='A tub of screws on the bench is no part of the carts, the springs or the stops of the air track; refilling it changes only the tub, which has no connection with the masses on the track or the oscillation of the carts.',
@@ -262,7 +262,7 @@ NO_C: dict[str, str] = {
     'S644': 'The period follows from the shear modulus, the radius and the free length of the wire and the mass and the radius of the disc, all of which survive; ' + _NO_C_COMMON + '.',
     'S645': 'The period follows from the masses and the length of the rod, the mass and the position of the bob and g, all of which survive; ' + _NO_C_COMMON + '.',
     'S646': 'The difference follows from the mass and the length of the rods, the stiffness of the spring, its height and g, all of which survive; ' + _NO_C_COMMON + '.',
-    'S647': 'The amplitude follows from the masses of the carriage and its load, the stiffness, the damping constant, the amplitude and the frequency of the platform, all of which survive; ' + _NO_C_COMMON + '.',
+    'S647': 'The amplitude follows from the mass of the loaded tray, the stiffness, the damping constant, the amplitude and the frequency of the platform, all of which survive; ' + _NO_C_COMMON + '.',
     'S648': 'The frequency follows from the modulus, the density, the width, the thickness and the free length of the strip and the end mass, all of which survive; ' + _NO_C_COMMON + '.',
     'S649': 'The period follows from the width of the panel, the lean of the hinge axis and g, all of which survive; the mass of the panel cancels out of the period, but it is no input of the base text, and a C sentence that gave the panel a mass would add a quantity that the problem does not state; ' + _NO_C_COMMON + '.',
     'S650': 'The angular frequency follows from the three stiffnesses and the two masses, all of which survive; ' + _NO_C_COMMON + '.',
@@ -297,7 +297,7 @@ TARGET_TERMS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     'S644': (('what is the period of the twisting oscillation of the disc', 'period of the twisting oscillation'), ('T', 'period', 't')),
     'S645': (('what is the period of the small swings of the rod with its bob', 'period of the small swings'), ('T', 'period', 't')),
     'S646': (('what is the difference between the angular frequency of the out-of-phase swing', 'difference between the angular frequency'), ('dw', 'difference', 'delta_omega')),
-    'S647': (('what is the steady-state amplitude of the vertical oscillation of the carriage', 'steady-state amplitude'), ('X', 'amplitude', 'x')),
+    'S647': (('what is the steady-state amplitude of the vertical oscillation of the tray with its load', 'steady-state amplitude'), ('X', 'amplitude', 'x')),
     'S648': (('what is the frequency of the vibration of the strip with its end mass', 'frequency of the vibration'), ('f', 'frequency', 'nu')),
     'S649': (('what is the period of the small swings of the panel', 'period of the small swings'), ('T', 'period', 't')),
     'S650': (('what is the angular frequency of the slower normal mode of the two carts', 'angular frequency of the slower normal mode'), ('wl', 'angular_frequency', 'omega')),

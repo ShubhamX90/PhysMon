@@ -1,10 +1,10 @@
-"""M500 phase 4, batch b25: ten new DECOY-v2 structures S641 to S650 in mechanics (the period of a loaded pan on a spring that has a mass, the angular frequency of a bob damped by a vane in oil, the period of a sphere on a thread, the period of a torsion pendulum, the period of a rod with a clamped bob, the splitting of the normal modes of two coupled rods, the steady-state amplitude of a shaken damped oscillator, the frequency of a loaded steel strip, the period of a panel on a leaning hinge axis, and the slower normal mode of a double pendulum), with gold solution plans.
+"""M500 phase 4, batch b25: ten new DECOY-v2 structures S641 to S650 in mechanics (the period of a loaded pan on a spring that has a mass, the angular frequency of a bob damped by a vane in oil, the period of a sphere on a thread, the period of a torsion pendulum, the period of a rod with a clamped bob, the splitting of the normal modes of two coupled rods, the steady-state amplitude of a shaken damped oscillator, the frequency of a loaded steel strip, the period of a panel on a leaning hinge axis, and the slower normal mode of two carts joined by three springs), with gold solution plans.
 
-Written for the M500 pool (plan of record v2.2, amendment A3). Same pattern as `lib_m250p4_b22.py` to `lib_m250p4_b24.py`: a typed graph of input and computed nodes, an independently coded numeric solver (the moving mass from the kinetic energy of a uniformly stretched spring; the roots of the characteristic equation of the damped bob; the moment of inertia of the sphere by integration over its slices; the stiffness of the wire and the moment of inertia of the disc by integration over their cross-sections; the moment of inertia and the centre of mass of the rod by integration along it; the normal modes of the coupled rods as a generalized eigenvalue problem; the steady-state amplitude from the complex impedance; the tip deflection and the effective mass of the strip by integration along it; the restoring torque of the leaning hinge by the complex-step derivative; the normal modes of the double pendulum as a generalized eigenvalue problem), four numeric instantiations and a relevant edit that moves the answer.
+Written for the M500 pool (plan of record v2.2, amendment A3). Same pattern as `lib_m250p4_b22.py` to `lib_m250p4_b24.py`: a typed graph of input and computed nodes, an independently coded numeric solver (the moving mass from the kinetic energy of a uniformly stretched spring; the roots of the characteristic equation of the damped bob; the moment of inertia of the sphere by integration over its slices; the stiffness of the wire and the moment of inertia of the disc by integration over their cross-sections; the moment of inertia and the centre of mass of the rod by integration along it; the normal modes of the coupled rods as a generalized eigenvalue problem; the steady-state amplitude from the complex impedance; the tip deflection and the effective mass of the strip by integration along it; the restoring torque of the leaning hinge by the complex-step derivative; the normal modes of the two carts as a generalized eigenvalue problem), four numeric instantiations and a relevant edit that moves the answer.
 
-Every answer-deciding condition (Hooke's law, the uniform stretching of the spring, the linear drag of the vane, the small amplitudes, the absence of other friction and drag, the rigid thin suspension, the shape and the moment of inertia of every body, the equilibrium before the motion, the steady state of the driven carriage, the light springs, the light arms, the stated constants and their values) is stated in the problem text, and every numeral of the text is an input.
+Every answer-deciding condition (Hooke's law, the uniform stretching of the spring, the linear drag of the vane, the small amplitudes, the absence of other friction and drag, the rigid thin suspension, the shape and the moment of inertia of every body, the equilibrium before the motion, the steady state of the driven tray, the light springs, the light rods, the stated constants and their values) is stated in the problem text, and every numeral of the text is an input.
 
-Mechanics of oscillations is the topic: oscillations of loaded springs, damping, driven and coupled oscillators, pendulums of real shape. Every quantity that an R sentence changes belongs to an object in a laboratory that can be changed and changed back (a load on a pan, the depth of a vane in oil, the length of a thread, the free length of a wire, the position of a clamped bob, the height of a coupling spring, a load bolted to a carriage, the free length of a strip, the lean of a hinge axis, the length of an arm). The batch avoids the programs of S04 (release from a stretched spring), S13 (small-amplitude pendulum), S35 (conical pendulum), S36 (rod pendulum about an off-centre pivot), S201 (force-driven amplitude), S203 (bead on a hoop), S210 (decay time), S235 (bobbing cylinder), S612 (pendulum gravimeter), S617 and S620 (torsion balances with lead spheres) and S627.
+Mechanics of oscillations is the topic: oscillations of loaded springs, damping, driven and coupled oscillators, pendulums of real shape. Every quantity that an R sentence changes belongs to an object in a laboratory that can be changed and changed back (a load on a pan, the depth of a vane in oil, the length of a thread, the free length of a wire, the position of a clamped bob, the height of a coupling spring, a load bolted to a tray, the free length of a strip, the lean of a hinge axis, the mass of a cart). The batch avoids the programs of S04 (release from a stretched spring), S13 (small-amplitude pendulum), S35 (conical pendulum), S36 (rod pendulum about an off-centre pivot), S201 (force-driven amplitude), S203 (bead on a hoop), S210 (decay time), S235 (bobbing cylinder), S612 (pendulum gravimeter), S617 and S620 (torsion balances with lead spheres) and S627.
 
 Units that `dimensions.py` does not list are registered below, once, before any node is built.
 
@@ -222,8 +222,8 @@ def s643_period_of_a_sphere_that_hangs_on_a_thread() -> Structure:
         "S643", "Period of a solid sphere hanging on a thread, with the size of the sphere counted", "mechanics",
         "sphere_on_thread_physical_pendulum_period_parallel_axis_two_fifths_r_squared_thread_let_out",
         (_g(),
-         _in("L", "length", "cm", "length of the thread from the support to the surface of the sphere when today's session begins", 62.0, (40.0, 100.0)),
-         _in("r", "length", "cm", "radius of the sphere", 3.0, (2.0, 5.0)),
+         _in("L", "length", "cm", "length of the thread from the support to the surface of the sphere when today's session begins", 55.0, (40.0, 100.0)),
+         _in("r", "length", "cm", "radius of the sphere", 6.0, (4.0, 7.0)),
          _co("l", "length", "cm", "distance of the centre of the sphere from the support", "L + r"),
          _co("T", "time", "s", "period of the small swings of the pendulum", "2*pi*sqrt((l**2 + 2*r**2/5)/(g*l))")),
         "T",
@@ -243,10 +243,10 @@ def s643_period_of_a_sphere_that_hangs_on_a_thread() -> Structure:
         ("L", 1.3), _solve_sphere_period, 3,
         "the moment of inertia about the support and the distance of the centre of mass obtained by integrating over the slices of the sphere, instead of the closed two fifths r^2 plus l^2 over l",
         solver_rel_tol=1e-9,
-        instances=({"g": 9.81, "L": 62.0, "r": 3.0},
-                   {"g": 9.81, "L": 48.0, "r": 2.5},
-                   {"g": 9.81, "L": 75.0, "r": 3.5},
-                   {"g": 9.81, "L": 55.0, "r": 4.0}))
+        instances=({"g": 9.81, "L": 55.0, "r": 6.0},
+                   {"g": 9.81, "L": 48.0, "r": 5.0},
+                   {"g": 9.81, "L": 60.0, "r": 5.5},
+                   {"g": 9.81, "L": 56.0, "r": 6.0}))
 
 
 def s644_period_of_a_torsion_pendulum_hanging_on_a_steel_wire() -> Structure:
@@ -435,7 +435,7 @@ def s649_period_of_a_panel_that_swings_on_a_leaning_hinge_axis() -> Structure:
         "panel_on_tilted_hinge_axis_small_swing_period_g_sin_alpha_three_over_two_w_hinge_axis_tilted_farther",
         (_g(),
          _in("w", "length", "cm", "width of the panel, measured from the hinge edge", 40.0, (30.0, 60.0)),
-         _in("al", "angle", "deg", "angle between the hinge axis and the vertical when today's session begins", 4.0, (2.0, 16.0)),
+         _in("al", "angle", "deg", "angle between the hinge axis and the vertical when today's session begins", 8.0, (2.0, 16.0)),
          _co("sa", "ratio", "1", "sine of the angle between the hinge axis and the vertical", "sin(al)"),
          _co("Le", "length", "cm", "length of the simple pendulum with the same period at full gravity: two thirds of the width", "2*w/3"),
          _co("T", "time", "s", "period of the small swings of the panel", "2*pi*sqrt(Le/(g*sa))")),
@@ -457,10 +457,10 @@ def s649_period_of_a_panel_that_swings_on_a_leaning_hinge_axis() -> Structure:
         ("al", 1.3), _solve_panel_period, 3,
         "the restoring torque about the leaning axis from the vector product of the position of the centre of mass and its weight, differentiated by a complex step, with the moment of inertia integrated across the width, instead of the closed 3 g sin(alpha)/(2 w)",
         solver_rel_tol=1e-9,
-        instances=({"g": 9.81, "w": 40.0, "al": 4.0},
-                   {"g": 9.81, "w": 50.0, "al": 3.0},
-                   {"g": 9.81, "w": 35.0, "al": 5.0},
-                   {"g": 9.81, "w": 45.0, "al": 3.5}))
+        instances=({"g": 9.81, "w": 40.0, "al": 8.0},
+                   {"g": 9.81, "w": 50.0, "al": 6.0},
+                   {"g": 9.81, "w": 35.0, "al": 9.0},
+                   {"g": 9.81, "w": 45.0, "al": 7.0}))
 
 
 def s650_slower_normal_mode_of_two_carts_joined_by_three_springs() -> Structure:
