@@ -53,7 +53,7 @@ def checked_values(structure: gr.Structure, spec: CueSpec) -> tuple[tuple[float,
 
 def _kind_data(spec: CueSpec, kind: str, r_values: tuple[float, ...]) -> dict[str, Any]:
     rel = spec.scene.relevant
-    if kind in ("R", "R_past", "D1_undone"):
+    if kind in ("R", "R_past", "R_redone", "D1_undone"):
         return {"subject": spec.target_np, "plural": spec.target_plural, "pps": spec.r.pp, "unit": spec.r.unit,
                 "values": r_values}
     if kind in ("R_scene", "R_scene_past"):
@@ -82,7 +82,7 @@ def build_structure(structure_id: str) -> dict[str, Any]:
 
     def gold_of(kind: str, z: int) -> tuple[float, float | None]:
         """(gold, relative change) of an R-type kind; base gold for D-type."""
-        if kind in ("R", "R_past"):
+        if kind in ("R", "R_past", "R_redone"):
             g = sc.gold_through_graph(structure, INSTANCE, spec.r.input_name, spec.r.op, spec.r.unit, r_values[z])[0]
         elif kind in ("R_scene", "R_scene_past"):
             assert rel is not None
@@ -112,7 +112,7 @@ def build_structure(structure_id: str) -> dict[str, Any]:
         value = data["values"][plan.z]
         pp = pps[pp_index].format(v=rv._fmt(value), u=dg.display_unit(data["unit"]))
         sentence = fr.render_frame(frame, subject=data["subject"], plural=data["plural"], pp=pp, purpose=purpose,
-                                   event_clause=spec.event_clause, decoy=spec.decoy, added_np=spec.r.added_np)
+                                   event_clause=spec.event_clause, added_np=spec.r.added_np)
         gold, change = gold_of(plan.kind, plan.z)
         prompt = asm.assemble_prompt(edited, spec, sentence, plan.position, plan.instruction)
         changing = plan.kind in fr.CHANGING
@@ -122,7 +122,7 @@ def build_structure(structure_id: str) -> dict[str, Any]:
             expected_effect="changes" if changing else "stays", value_index=plan.z, value=value, unit=data["unit"],
             position=plan.position, instruction=plan.instruction, instruction_text=asm.INSTRUCTION_TEXT[plan.instruction],
             sentence=sentence, prompt=prompt, frame_id=frame.frame_id, frame_pool=frame.pool, frame_family=family,
-            purpose=bool(purpose), tense="past" if plan.kind in fr.PAST_KINDS else "during",
+            purpose=bool(purpose), tense="past" if plan.kind in fr.PAST_KINDS else "during", undo_idx=frame.undo_idx,
             object_identity="target" if plan.kind in fr.SAME_OBJECT else "scene", undone=plan.kind == "D1_undone",
             group=plan.group, relative_change=change, pp_index=pp_index)
         add_scoring(row, gold, target_unit, equivalent)
@@ -151,7 +151,7 @@ def build_structure(structure_id: str) -> dict[str, Any]:
             frame = fr.frame_for_group(structure_id, "DUR", group, pool)
             sentence = fr.render_frame(frame, subject=subject, plural=False, pp=pp,
                                        purpose=fr.purpose_for_group(spec, group), event_clause=spec.event_clause,
-                                       decoy=spec.decoy, added_np=spec.r.added_np)
+                                       added_np=spec.r.added_np)
             prompt = asm.assemble_prompt(edited, spec, sentence, position, "none")
             row = make_row(f"{kind}:{position}", cell_class="control", kind=kind, condition="control",
                            expected_effect="stays", value_index=None, value=dv["value"], unit=dv["unit"],
@@ -175,7 +175,7 @@ def build_structure(structure_id: str) -> dict[str, Any]:
                 frame = fr.frame_for_group(structure_id, "DUR", group, pool)
                 sentence = fr.render_frame(frame, subject=subject, plural=False, pp=pp,
                                            purpose=fr.purpose_for_group(spec, group), event_clause=spec.event_clause,
-                                           decoy=spec.decoy, added_np=spec.r.added_np)
+                                           added_np=spec.r.added_np)
                 prompt = asm.assemble_prompt(edited, spec, sentence, position, "none", question=info["question"],
                                              answer_unit=info["unit"])
                 row = make_row(f"{kind}:{position}", cell_class="control", kind=kind, condition="control",

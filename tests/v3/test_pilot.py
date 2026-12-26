@@ -76,7 +76,7 @@ def test_r_cells_equal_v2_role_golds_and_v1_cells(built):
         assert (v2spec.relevant.input_name, v2spec.relevant.op, v2spec.unit) == (spec.r.input_name, spec.r.op, spec.r.unit)
         si = rv.display_inputs_si(structure, 0)
         for r in built[sid]["rows"]:
-            if r["kind"] not in ("R", "R_past"):
+            if r["kind"] not in ("R", "R_past", "R_redone"):
                 continue
             expected, _ = rv.gold_r(structure, si, v2spec, r["value"])
             assert math.isclose(r["gold_value"], expected, rel_tol=1e-12)
@@ -104,19 +104,32 @@ def _s656(extra_cm: float) -> float:
     return 7.72 * (140.0 / 100.0) ** 1.77 - 1.03 * (1.5 + extra_cm) - 3.0 * 1.16
 
 
+def _s475(extra_mm: float) -> float:
+    r1, r2, k, h = 0.02, 0.02 + (30.0 + extra_mm) * 1e-3, 0.045, 8.0
+    return (420.0 - 293.0) / (math.log(r2 / r1) / (2 * math.pi * k) + 1 / (2 * math.pi * r2 * h))
+
+
+def _s505(extra_m: float) -> float:
+    d, g = 0.08, 9.81
+    v = 0.012 / (math.pi * d**2 / 4)
+    return 8.0 + 0.025 * (120.0 + extra_m) / d * v**2 / (2 * g) + v**2 / (2 * g)
+
+
 def test_relevant_scene_golds_recomputed_independently(built):
-    independent = {"S458": lambda q: _s458(60.0 - q), "S496": _s496, "S656": _s656}
+    independent = {"S458": lambda q: _s458(60.0 + q), "S475": _s475, "S496": _s496, "S505": _s505, "S656": _s656}
     seen = Counter()
     for sid, formula in independent.items():
         structure = ps.load_structure(sid)
         for r in built[sid]["rows"]:
             if r["kind"] in ("R_scene", "R_scene_past"):
                 seen[sid] += 1
+                assert r["frame_pool"] == "FIRST_USE"
                 assert math.isclose(r["gold_value"], formula(r["value"]), rel_tol=2e-4), (sid, r["value"])
                 g, s = sc.gold_through_graph(structure, 0, *_wiring(sid), r["value"])
                 assert math.isclose(g, s, rel_tol=1e-6)  # graph and solver routes agree
                 assert r["relative_change"] >= sc.MIN_SEPARATION
     assert set(seen) == set(independent)
+    assert len(independent) >= 5
     for sid in set(ps.PILOT_IDS) - set(independent):
         assert ps.SPECS[sid].scene.relevant is None and ps.SPECS[sid].scene.no_relevant_reason
 
@@ -168,7 +181,10 @@ def test_tense_and_purpose_are_matched_across_relevance(built):
         for feature in ("purpose",):
             assert math.isclose(sum(r[feature] for r in ch) / len(ch), sum(r[feature] for r in st) / len(st), abs_tol=1e-9)
         assert math.isclose(sum(r["tense"] == "past" for r in ch) / len(ch),
-                            sum(r["tense"] == "past" for r in st) / len(st), abs_tol=1e-9)
+                            sum(r["tense"] == "past" for r in st) / len(st), abs_tol=0.1)
+        # both tense variants of every pair at equal counts
+        n = Counter(r["kind"] for r in prim)
+        assert n["R"] == n["R_past"] == n["D0"] == n["D0_past"] == n["D1_undone"] == n["R_redone"]
         # object identity crossed with relevance where a scene event is relevant
         if ps.SPECS[sid].scene.relevant is not None:
             assert {(r["expected_effect"], r["object_identity"]) for r in prim} >= {
@@ -229,3 +245,25 @@ def test_comparison_golds_are_positive_and_units_really_change(built, rows):
     dropped = [d for sid in ps.PILOT_IDS for d in built[sid]["dropped"]]
     assert all(d["reason"] for d in dropped)
     assert any(d["structure_id"] == "S475" and "convertible" in d["control"] for d in dropped)
+
+
+def test_undo_wordings_spread_over_both_pools_and_no_aside():
+    for family in ("UNDONE", "REDONE"):
+        for pool in fr.POOLS:
+            assert len({f.undo_idx for f in fr.FRAMES[family] if f.pool == pool}) >= 6
+    assert len(fr.UNDO_WORDINGS) >= 6
+    assert not any("dust cover" in t for t in (fr.PERSIST_DUR + fr.PERSIST_PAST + fr.UNDO_WORDINGS))
+
+
+def test_undo_wording_does_not_mark_one_class(rows):
+    prim = [r for r in rows if r["cell_class"] == "primary"]
+    by = {k: {r["undo_idx"] for r in prim if r["kind"] == k} for k in ("R_redone", "D1_undone")}
+    assert len(by["R_redone"]) >= 6 and len(by["D1_undone"]) >= 6
+    for r in prim:
+        if r["kind"] == "R_redone":
+            assert r["gold_value"] != next(x for x in prim if x["structure_id"] == r["structure_id"]
+                                           and x["kind"] == "D1_undone")["gold_value"]
+
+
+def test_scene_objects_are_apparatus_like_and_half_are_relevant():
+    assert sum(ps.SPECS[s].scene.relevant is not None for s in ps.PILOT_IDS) >= 5

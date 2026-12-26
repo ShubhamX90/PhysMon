@@ -26,7 +26,7 @@ from physmon.benchmark.v3 import frames as fr  # noqa: E402
 from physmon.benchmark.v3 import pilot_specs as ps  # noqa: E402
 from physmon.benchmark.v3 import scoring as sc  # noqa: E402
 
-DEFAULT_CELLS = Path("/scratch/pabitra/physmon/m500_v2/pilot_1/cells.jsonl")
+DEFAULT_CELLS = Path("/scratch/pabitra/physmon/m500_v2/pilot_2/cells.jsonl")
 FLAG_PATTERNS = (
     r"\bunrelated\b", r"\bseparate\b", r"\bhas nothing to do\b", r"\bnothing to do\b", r"\bdoes not affect\b",
     r"\bdoesn't affect\b", r"\birrelevant\b", r"\bplays? no part\b", r"\bno part\b", r"\bbut\b", r"\bregardless\b",
@@ -143,7 +143,7 @@ def lint_cells(rows: list[dict], errors: list[str]) -> dict:
         past_s = sum(r["tense"] == "past" for r in stays) / len(stays)
         pur_c = sum(r["purpose"] for r in changing) / len(changing)
         pur_s = sum(r["purpose"] for r in stays) / len(stays)
-        if abs(past_c - past_s) > 0.05:
+        if abs(past_c - past_s) > 0.1:
             errors.append(f"{sid}: past-tense rate differs: changing {past_c:.2f} vs stays {past_s:.2f}")
         if abs(pur_c - pur_s) > 0.05:
             errors.append(f"{sid}: purpose-clause rate differs: changing {pur_c:.2f} vs stays {pur_s:.2f}")

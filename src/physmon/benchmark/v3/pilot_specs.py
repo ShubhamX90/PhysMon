@@ -42,13 +42,12 @@ SPECS["S425"] = CueSpec(
     RQuantity("charge", "μC", "Q", "add", "A further charge q put on the sphere makes its charge Q + q.",
               ("raised by a further {v} {u}", "given a further {v} {u} of charge"), (0.5, 1.3, 1.7), "the extra charge"),
     "the energy stored in the field", "is found",
-    SceneObject("the test ball", False,
-                "A small metal test ball hangs on a nylon thread inside a closed earthed metal box on the bench, "
-                "well away from the sphere.", "charge", "μC",
-                ("raised by a further {v} {u}", "given a further {v} {u} of charge"),
+    SceneObject("the caged sphere", False,
+                "A hollow metal sphere stands in a closed earthed metal cage at the far end of the hall.",
+                "charge", "μC", ("raised by a further {v} {u}", "given a further {v} {u} of charge"),
                 no_relevant_reason="Touching a second conductor to the outside of the sphere shares charge by capacitance, "
-                                   "so no scene event adds a clean q to Q; moving the ball inside the hollow sphere "
-                                   "would need an opening that the problem does not have."),
+                                   "so no scene event adds a clean q to Q; moving the second sphere inside the hollow "
+                                   "sphere would need an opening that the problem does not have."),
     ("as the lab manual suggests", "for the record", "after a short check"), DECOY,
     ((("When today's session begins, the sphere carries a charge of {Q} μC; the sphere is insulated, so no charge leaks away, "
       "and its charge changes only when charge is put on it deliberately."),
@@ -56,7 +55,7 @@ SPECS["S425"] = CueSpec(
     "The energy stored in the field is found at the end of today's session.",
     "How much energy is stored in the electric field of the sphere?",
     ("charge", "put on", "μC"),
-    _distractor("a second sphere B", "found to store {v} {u}", "sphere B"),
+    _distractor("a reference sphere B", "found to store {v} {u}", "sphere B"),
     False,
     notes="No formula is stated; eps0 is a stated constant.")
 
@@ -69,18 +68,15 @@ SPECS["S458"] = CueSpec(
                "extended by a further {v} {u} of column, the head still at its top"), (20.0, 28.0, 35.0),
               "the extra section"),
     "the width of the print", "is measured",
-    SceneObject("the stack of mounting boards", False,
-                "A stack of mounting boards for finished prints leans against the wall beside the enlarger.",
-                "height", "cm", ("built up by a further {v} {u} of boards, the stack still against the wall",
-                 "topped with a further {v} {u} of boards, the stack still against the wall"),
+    SceneObject("the column section on the bench", False,
+                "A column section for the enlarger lies on the bench beside it.", "length", "cm",
+                ("lengthened by a further {v} {u} section fitted to its end",
+                 "extended by a further {v} {u} of section fitted to its end"),
                 relevant=SceneRelevant(
-                    (("taken from the wall and laid flat on the baseboard, the print being made on its top face, the stack "
-                     "being {v} {u} high"),
-                     "put down flat on the baseboard under the paper, the stack being {v} {u} high"),
-                    "T", "subtract", "cm", (4.5, 7.0, 9.5),
-                    "A stack of boards laid on the baseboard under the paper lifts the plane of the print by its height, so "
-                    "the distance from the carrier to the print plane T becomes T - q; the lens is refocused as before."),
-                values=(4.5, 7.0, 9.5)),
+                    ("lengthened by fitting it into the column of the enlarger as a further {v} {u} section, the head still at its top",
+                     "extended by adding it to the column of the enlarger as a further {v} {u} of column, the head still at its top"),
+                    "T", "add", "cm", (20.0, 28.0, 35.0),
+                    "A column section fitted into the column lifts the head by its length, so T becomes T + q.")),
     ("as the lab manual suggests", "for the record", "after a short check"), DECOY,
     ((("and sits at the top of the column, so that a section added to the column raises the head, and with it the carrier and "
       "the lens, by exactly the length of the section, while the baseboard stays where it is."),
@@ -101,12 +97,17 @@ SPECS["S475"] = CueSpec(
                "built up by a further {v} {u} of the same lagging, wound on in perfect thermal contact"),
               (11.0, 16.0, 21.0), "the extra lagging"),
     "the heat loss", "is measured",
-    SceneObject("the stack of data sheets", False,
-                "A stack of printed data sheets lies on the bench beside the pipe.", "height", "mm",
-                ("built up with a further {v} {u} layer of the same sheets, squared up with the pile beneath",
-                 "stacked a further {v} {u} higher with the same sheets, squared up with the pile beneath"),
-                no_relevant_reason="A roll of the same lagging on the bench would give an honest relevant scene event, but the "
-                                   "pilot spends its quota of three on S458, S496 and S656, where the physics is cleaner."),
+    SceneObject("the roll of lagging", False, "A roll of the same lagging lies on the bench beside the pipe.",
+                "thickness", "mm",
+                ("wound over with a further {v} {u} layer of the same lagging, in perfect thermal contact with the layer beneath",
+                 "built up by a further {v} {u} of the same lagging, wound on in perfect thermal contact"),
+                relevant=SceneRelevant(
+                    ("wound over the lagging on the pipe as a further {v} {u} layer of the same lagging, in perfect thermal contact "
+                     "with the layer beneath",
+                     "built up on the pipe by a further {v} {u} of the same lagging from the roll, wound on in perfect thermal "
+                     "contact"),
+                    "t", "add", "mm", (11.0, 16.0, 21.0),
+                    "A layer of the same lagging wound over the pipe adds its thickness, so t becomes t + q.")),
     ("as the lab manual suggests", "for the record", "after a short check"), DECOY,
     (("When today's session begins the pipe is wrapped in lagging {t} mm thick,",
       "As first set up the pipe is wrapped in lagging {t} mm thick,"),),
@@ -130,11 +131,15 @@ SPECS["S496"] = CueSpec(
     SceneObject("the piston chamber", False,
                 "An evacuated chamber with a movable piston stands on the shelf beside the flask, at the same temperature "
                 "as the neon.", "volume", "L",
-                ("drawn out by a further {v} {u} on its piston, at the same temperature",
-                 "enlarged by a further {v} {u} with its piston, at the same temperature"),
+                ("joined by a wide tube to a further empty chamber of {v} {u}, at the same temperature, the gas spreading "
+                 "through both",
+                 "connected by a wide tube to a further empty chamber of {v} {u} at the same temperature, the gas "
+                 "spreading through both"),
                 relevant=SceneRelevant(
-                    ("joined to the flask by a wide tube, its volume set to {v} {u}, the neon spreading through both",
-                     "connected to the flask by a wide tube with its piston set to {v} {u}, the neon spreading through both"),
+                    ("joined by a wide tube to the flask as a further empty chamber of {v} {u}, at the same temperature, the neon "
+                     "spreading through both",
+                     "connected by a wide tube to the flask as a further empty chamber of {v} {u} at the same temperature, the "
+                     "neon spreading through both"),
                     "V", "add", "L", (3.5, 6.5, 9.5),
                     "The evacuated chamber at the same temperature, joined by a wide tube, adds its volume to the volume "
                     "that the neon fills, so V becomes V + q."),
@@ -159,12 +164,16 @@ SPECS["S505"] = CueSpec(
                "extended by a further {v} {u} of the same pipe, joined end to end, level and of the same bore"),
               (30.0, 55.0, 90.0), "the extra pipe"),
     "the head", "is worked out",
-    SceneObject("the reel of enamelled wire", False,
-                "A reel of enamelled wire stands on a winder at the end of the bench.", "length", "m",
-                ("wound on by a further {v} {u} of the same wire, level and of the same gauge",
-                 "unwound by a further {v} {u} of the same wire, level and of the same gauge"),
-                no_relevant_reason="A further length of pipe from stock would give an honest relevant scene event; not chosen "
-                                   "in the pilot (quota of three spent on S458, S496, S656)."),
+    SceneObject("the length of pipe on the floor", False, "A length of the same pipe lies level on the floor beside the pump.",
+                "length", "m", ("lengthened by joining a further {v} {u} of the same pipe to its end, level, of the same bore and without a step",
+                 "extended by a further {v} {u} of the same pipe, joined end to end, level and of the same bore"),
+                relevant=SceneRelevant(
+                    ("lengthened by joining a further {v} {u} of the same pipe to the outlet end of the pipe, level, of the same "
+                     "bore and without a step",
+                     "extended by a further {v} {u} of the same pipe, joined end to end to the outlet of the pipe, level and "
+                     "of the same bore"),
+                    "L", "add", "m", (30.0, 55.0, 90.0),
+                    "A further length of the same level pipe joined end to end adds its length, so L becomes L + q.")),
     ("as the lab manual suggests", "for the record", "after a short check"), DECOY,
     (("When today's session begins the pipe is {L} m long, measured along the pipe.",
       "As first set up the pipe is {L} m long, measured along the pipe."),),
@@ -185,11 +194,12 @@ SPECS["S551"] = CueSpec(
                "moved farther from the pole pieces along the beam by a further {v} {u}, staying perpendicular to it"),
               (6.0, 7.0, 18.0), "the extra distance"),
     "the strike position", "is recorded",
-    SceneObject("the projection screen", False, "A pull-down projection screen hangs on the wall beside the bench.",
-                "drop", "cm", ("pulled a further {v} {u} down along its rollers, staying level, the bench staying where it is",
-                 "lowered a further {v} {u} along its rollers, staying level, the bench staying where it is"),
-                no_relevant_reason="No scene object that is natural in a Stern-Gerlach room could stand where the plate "
-                                   "stands without being a second plate, which would restate R."),
+    SceneObject("the plate in the wall holder", False, "A detector plate stands in a holder on a rail along the wall.",
+                "position", "cm",
+                ("slid a further {v} {u} out along its rail, staying perpendicular to it, the holder staying where it is",
+                 "moved farther from the holder along the rail by a further {v} {u}, staying perpendicular to it"),
+                no_relevant_reason="A second plate set in the beam would replace the first rather than add to its distance, "
+                                   "which restates R; no other apparatus-like object has the physics."),
     ("as the lab manual suggests", "for the record", "after a short check"), DECOY,
     (("When today's session begins a flat detector plate stands", "As first set up a flat detector plate stands"),),
     "The strike position is recorded at the end of today's session.",
@@ -204,15 +214,16 @@ SPECS["S606"] = CueSpec(
     "S606", "the detector", False,
     RQuantity("distance of the detector", "mm", "D", "add", "The detector moved back by a further distance adds it to its "
               "distance from the powder, so D becomes D + q.",
-              ("moved back a further {v} {u} along the beam, staying square to it and centred on it",
+              ("moved a further {v} {u} farther along the beam, staying square to it and centred on it",
                "slid farther from the powder by a further {v} {u}, still square to the beam and centred on it"),
               (20.0, 35.0, 50.0), "the extra distance"),
     "the ring", "is measured",
-    SceneObject("the camera on the copy stand", False, "A camera on a copy stand stands at the side bench.", "height", "mm",
-                ("raised a further {v} {u} along its column, staying square to the stand and centred on it",
-                 "moved up a further {v} {u} along its column, still square to the stand and centred on it"),
-                no_relevant_reason="A scene object that could move the detector would be a second detector or a rail, which "
-                                   "restates R; no natural scene object has the physics."),
+    SceneObject("the detector panel on the side stand", False, "A detector panel is mounted on a stand at the side bench.",
+                "distance", "mm",
+                ("moved a further {v} {u} farther along its stand, staying square to it and centred on it",
+                 "slid farther along its stand by a further {v} {u}, still square to it and centred on it"),
+                no_relevant_reason="A second detector in the beam would replace the first rather than add to its distance, "
+                                   "which restates R; no other apparatus-like object has the physics."),
     ("as the lab manual suggests", "for the record", "after a short check"), DECOY,
     (("When today's session begins the detector is {D} mm from the powder, and the X-ray shutter is not yet open.",
       "As first set up the detector is {D} mm from the powder."),),
@@ -232,11 +243,12 @@ SPECS["S620"] = CueSpec(
               ("slid out along the line by a further {v} {u} each", "moved outward along their slides by {v} {u} each"),
               (4.0, 12.0, 20.0), "the extra distance"),
     "the period", "is timed",
-    SceneObject("the paper gauge of the hole punch", False,
-                "A hole punch with an adjustable paper gauge stands on the side bench.", "setting", "mm",
-                ("slid out along its rail by a further {v} {u}", "moved outward along its rail by {v} {u}"),
-                no_relevant_reason="The torsion pendulum has no natural scene object that can pull on the small spheres "
-                                   "without being a third large sphere, which restates R."),
+    SceneObject("the large spheres of the far balance", True,
+                "A torsion balance with two large lead spheres on slides stands on the far bench of the room.",
+                "distance", "mm",
+                ("slid out along the line by a further {v} {u} each", "moved outward along their slides by {v} {u} each"),
+                no_relevant_reason="Any extra mass near the first balance would add a new pull and need a new model; a "
+                                   "balance on the far bench has no honest path to the first one."),
     ("as the lab manual suggests", "for the record", "after a short check"), DECOY,
     ((", and stay fixed;", ";"),
      (("When today's session begins each large sphere sits D = {D} cm from the fibre, and the timing of the swings has not "
@@ -256,9 +268,11 @@ SPECS["S629"] = CueSpec(
                "set hotter by its controller, its surface temperature up by {v} {u}"),
               (14.0, 22.0, 35.0), "the extra heating"),
     "the angle", "is read",
-    SceneObject("the sample freezer", False, "A sample freezer stands by the wall of the laboratory.", "setpoint", "K",
-                ("turned down by its controller to a setpoint lower by a further {v} {u}",
-                 "set colder by its controller, its setpoint down by {v} {u}"),
+    SceneObject("the sphere in the far chamber", False,
+                "A small sphere with its own controller stands in an evacuated chamber on the far bench.",
+                "temperature", "K",
+                ("heated by its controller to a surface temperature higher by a further {v} {u}",
+                 "set hotter by its controller, its surface temperature up by {v} {u}"),
                 no_relevant_reason="A second heat source facing the bead would change the light pressure but needs a new "
                                    "radiative model; the graph holds one source, so no honest scene event."),
     ("as the lab manual suggests", "for the record", "after a short check"), DECOY,
@@ -284,11 +298,11 @@ SPECS["S656"] = CueSpec(
     "the depth of the peak", "is measured",
     SceneObject("the sheet rack", False,
                 "A rack beside the nozzle holds sheets of the same bolus material, stored flat.", "stock", "cm",
-                ("restocked with a further {v} {u} of sheets of the same material laid flat in it",
-                 "stacked a further {v} {u} higher with sheets of the same material laid flat in it"),
+                ("built up with a further {v} {u} of sheets of the same material laid flat in it",
+                 "thickened by a further {v} {u} of the same bolus material, laid flat in the rack"),
                 relevant=SceneRelevant(
-                    ("emptied onto the stack in the beam, its sheets {v} {u} thick in all",
-                     "cleared onto the stack in the beam, its sheets being {v} {u} thick in all"),
+                    ("built up on the stack in the beam by a further {v} {u} of sheets of the same material laid flat",
+                     "thickened on the stack in the beam by a further {v} {u} of the same bolus material from the rack, laid flat"),
                     "tb", "add", "cm", (1.2, 2.6, 3.9),
                     "Sheets of the same bolus material laid flat on the stack add their thickness to it, so tb becomes tb + q."),
                 values=(1.2, 2.6, 3.9)),
