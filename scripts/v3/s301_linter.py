@@ -17,14 +17,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from physmon.benchmark.v2 import rolevalue as rv
-from physmon.benchmark.v2 import rolevalue_v2 as r2
-from physmon.benchmark.v3 import assemble as asm
-from physmon.benchmark.v3 import build as bd
-from physmon.benchmark.v3 import cuespec as cs
-from physmon.benchmark.v3 import frames as fr
-from physmon.benchmark.v3 import pilot_specs as ps
-from physmon.benchmark.v3 import scoring as sc
+from physmon.benchmark.v2 import rolevalue as rv  # noqa: E402
+from physmon.benchmark.v2 import rolevalue_v2 as r2  # noqa: E402
+from physmon.benchmark.v3 import assemble as asm  # noqa: E402
+from physmon.benchmark.v3 import build as bd  # noqa: E402
+from physmon.benchmark.v3 import cuespec as cs  # noqa: E402
+from physmon.benchmark.v3 import frames as fr  # noqa: E402
+from physmon.benchmark.v3 import pilot_specs as ps  # noqa: E402
+from physmon.benchmark.v3 import scoring as sc  # noqa: E402
 
 DEFAULT_CELLS = Path("/scratch/pabitra/physmon/m500_v2/pilot_1/cells.jsonl")
 FLAG_PATTERNS = (

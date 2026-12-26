@@ -15,8 +15,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from physmon.benchmark.v3 import build as bd
-from physmon.benchmark.v3 import pilot_specs as ps
+from physmon.benchmark.v3 import build as bd  # noqa: E402
+from physmon.benchmark.v3 import pilot_specs as ps  # noqa: E402
 
 DEFAULT_OUT = Path("/scratch/pabitra/physmon/m500_v2/pilot_1")
 
