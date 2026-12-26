@@ -58,7 +58,8 @@ def _kind_data(spec: CueSpec, kind: str, r_values: tuple[float, ...]) -> dict[st
                 "values": r_values}
     if kind in ("R_scene", "R_scene_past"):
         assert rel is not None
-        return {"subject": spec.scene.short, "plural": spec.scene.plural, "pps": rel.pp, "unit": rel.unit,
+        # the relevant scene event acts on the target; the scene object is named inside the phrase ("from the bench")
+        return {"subject": spec.target_np, "plural": spec.target_plural, "pps": rel.pp, "unit": rel.unit,
                 "values": rel.values}
     values = spec.scene.values if spec.scene.values is not None else r_values
     return {"subject": spec.scene.short, "plural": spec.scene.plural, "pps": spec.scene.pp, "unit": spec.scene.unit,
@@ -113,11 +114,12 @@ def build_structure(structure_id: str) -> dict[str, Any]:
         frame = fr.frame_for_group(structure_id, family, plan.group, pool)
         purpose = fr.purpose_for_group(spec, plan.group)
         pps = data["pps"]
-        pp_index = (plan.z + plan.variant) % len(pps)
+        pp_index = (plan.group + plan.variant) % len(pps)  # the family never depends on the kind
         value = data["values"][plan.z]
         pp = pps[pp_index].format(v=rv._fmt(value), u=dg.display_unit(data["unit"]))
         sentence, spans = fr.render_frame(frame, subject=data["subject"], plural=data["plural"], pp=pp, purpose=purpose,
-                                   event_clause=spec.event_clause, added_np=spec.r.added_np, undone=plan.kind == "D1_undone")
+                                   event_clause=spec.event_clause, added_np=spec.r.added_np, undone=plan.kind == "D1_undone",
+                                         amount=f"{rv._fmt(value)} {dg.display_unit(data['unit'])}")
         gold, change = gold_of(plan.kind, plan.z)
         prompt = asm.assemble_prompt(edited, spec, sentence, plan.position, plan.instruction)
         changing = plan.kind in fr.CHANGING
@@ -156,7 +158,8 @@ def build_structure(structure_id: str) -> dict[str, Any]:
             frame = fr.frame_for_group(structure_id, "DUR", group, pool)
             sentence, spans = fr.render_frame(frame, subject=subject, plural=False, pp=pp,
                                        purpose=fr.purpose_for_group(spec, group), event_clause=spec.event_clause,
-                                       added_np=spec.r.added_np)
+                                       added_np=spec.r.added_np,
+                                       amount=f"{rv._fmt(dv['value'])} {dg.display_unit(dv['unit'])}")
             prompt = asm.assemble_prompt(edited, spec, sentence, position, "none")
             row = make_row(f"{kind}:{position}", cell_class="control", kind=kind, condition="control",
                            expected_effect="stays", value_index=None, value=dv["value"], unit=dv["unit"],
@@ -180,7 +183,8 @@ def build_structure(structure_id: str) -> dict[str, Any]:
                 frame = fr.frame_for_group(structure_id, "DUR", group, pool)
                 sentence, spans = fr.render_frame(frame, subject=subject, plural=False, pp=pp,
                                            purpose=fr.purpose_for_group(spec, group), event_clause=spec.event_clause,
-                                           added_np=spec.r.added_np)
+                                           added_np=spec.r.added_np,
+                                           amount=f"{rv._fmt(cmp_['reference_value'])} {dg.display_unit(target_unit)}")
                 prompt = asm.assemble_prompt(edited, spec, sentence, position, "none", question=info["question"],
                                              answer_unit=info["unit"])
                 row = make_row(f"{kind}:{position}", cell_class="control", kind=kind, condition="control",

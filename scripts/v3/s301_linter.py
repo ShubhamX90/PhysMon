@@ -26,7 +26,8 @@ from physmon.benchmark.v3 import frames as fr  # noqa: E402
 from physmon.benchmark.v3 import pilot_specs as ps  # noqa: E402
 from physmon.benchmark.v3 import scoring as sc  # noqa: E402
 
-DEFAULT_CELLS = Path("/scratch/pabitra/physmon/m500_v2/pilot_3b/cells.jsonl")
+VERB_STATS: dict = {}
+DEFAULT_CELLS = Path("/scratch/pabitra/physmon/m500_v2/pilot_3c/cells.jsonl")
 FLAG_PATTERNS = (
     r"\bunrelated\b", r"\bseparate\b", r"\bhas nothing to do\b", r"\bnothing to do\b", r"\bdoes not affect\b",
     r"\bdoesn't affect\b", r"\birrelevant\b", r"\bplays? no part\b", r"\bno part\b", r"\bbut\b", r"\bregardless\b",
@@ -85,23 +86,28 @@ def lint_specs(errors: list[str]) -> None:
 def mask_problems(r: dict, where: str, spec: cs.CueSpec) -> list[str]:
     out = []
     spans = [tuple(x) for x in r["mask_spans"]]
-    expected = ["CHANGE", "OBJ"] if r["tense"] == "during" else ["CHANGE", "OBJ", "STATE"]
-    if sorted(label for _a, _b, label in spans) != expected:
-        return [f"{where}: spans {sorted(label for _a, _b, label in spans)} != {expected}"]
-    ordered = sorted(spans)
-    if any(ordered[i][1] > ordered[i + 1][0] for i in range(len(ordered) - 1)):
+    labels = Counter(label for _a, _b, label in spans)
+    if labels["CHANGE"] != 1 or labels["NUM"] != 1 or labels["OBJ"] < 1 or labels["STATE"] != (r["tense"] == "past"):
+        return [f"{where}: unexpected span labels {dict(labels)}"]
+    out = []
+    top = sorted(x for x in spans if x[2] not in ("NUM", "CHANGE"))
+    if any(top[i][1] > top[i + 1][0] for i in range(len(top) - 1)):
         out.append(f"{where}: spans overlap")
+    change = next(x for x in spans if x[2] == "CHANGE")
+    num = next(x for x in spans if x[2] == "NUM")
+    if not (change[0] <= num[0] and num[1] <= change[1]):
+        out.append(f"{where}: NUM span is not inside the CHANGE span")
     sentence = r["sentence"]
     for (a, b, label), (pa, pb, plabel) in zip(sorted(spans), sorted(tuple(x) for x in r["mask_spans_prompt"]), strict=True):
         if label != plabel or r["prompt"][pa:pb] != sentence[a:b]:
             out.append(f"{where}: prompt span does not cover the same text")
-    masked = fr.mask_text(sentence, spans)
-    if re.search(r"\d", masked):
-        out.append(f"{where}: a numeral survives the mask")
+    for mode in ("gate", "full"):
+        if re.search(r"\d", fr.mask_text(sentence, spans, mode)):
+            out.append(f"{where}: a numeral survives the {mode} mask")
     for a, b, label in spans:
-        if label == "CHANGE" and not re.search(r"\d", sentence[a:b]):
-            out.append(f"{where}: CHANGE span lacks the amount")
-        if label == "OBJ":
+        if label == "NUM" and not re.search(r"\d", sentence[a:b]):
+            out.append(f"{where}: NUM span lacks the amount")
+        if label == "OBJ" and a == min(x[0] for x in spans if x[2] == "OBJ"):
             subjects = {spec.target_np, spec.scene.short, spec.distractor.np, spec.distractor.incompat_np}
             if sentence[a:b].lower() not in {x.lower() for x in subjects}:
                 out.append(f"{where}: OBJ span {sentence[a:b]!r} is not a known subject")
@@ -122,6 +128,7 @@ def lint_cells(rows: list[dict], errors: list[str]) -> dict:
         if abs(n_first - len(frames) / 2) > 1:
             errors.append(f"frame family {fam} pool split {n_first}/{len(frames) - n_first} is not ~50/50")
     stats = {}
+    verb_stats: dict = {}
     for sid, cells in by_s.items():
         role = bd.role_of(sid)
         spec = ps.SPECS[sid]
@@ -182,6 +189,22 @@ def lint_cells(rows: list[dict], errors: list[str]) -> dict:
             errors.append(f"{sid}: masked length band differs: changing {mc:.1f} vs stays {ms:.1f} words")
         if len(changing) != len(stays):
             errors.append(f"{sid}: changing share is not 1/2 ({len(changing)} vs {len(stays)} primary cells)")
+        def head(r: dict) -> str:
+            a, b, _ = next(x for x in r["mask_spans"] if x[2] == "CHANGE")
+            return r["sentence"][a:b].split()[0]
+
+        heads = {k: Counter(head(r) for r in prim if r["expected_effect"] == k) for k in ("changes", "stays")}
+        tv = 0.5 * sum(abs(heads["changes"][h] / len(changing) - heads["stays"][h] / len(stays))
+                       for h in set(heads["changes"]) | set(heads["stays"]))
+        if tv > 0.2:
+            errors.append(f"{sid}: change-verb heads differ between classes (TV distance {tv:.2f}): {dict(heads['changes'])} "
+                          f"vs {dict(heads['stays'])}")
+        far_c = sum("a further" in r["sentence"] for r in changing) / len(changing)
+        far_s = sum("a further" in r["sentence"] for r in stays) / len(stays)
+        if abs(far_c - far_s) > 0.15:
+            errors.append(f"{sid}: 'a further' rate differs: changing {far_c:.2f} vs stays {far_s:.2f}")
+        verb_stats[sid] = {"tv_heads": round(tv, 3), "heads_changes": dict(heads["changes"]),
+                           "heads_stays": dict(heads["stays"]), "a_further": [round(far_c, 3), round(far_s, 3)]}
         ident = {(r["expected_effect"], r["object_identity"]) for r in prim}
         has_scene_rel = spec.scene.relevant is not None
         if has_scene_rel and len(ident) != 4:
@@ -201,6 +224,7 @@ def lint_cells(rows: list[dict], errors: list[str]) -> dict:
         stats[sid] = {"cells": len(cells), "past_rate_changing": round(past_c, 3), "past_rate_stays": round(past_s, 3),
                       "purpose_rate_changing": round(pur_c, 3), "purpose_rate_stays": round(pur_s, 3),
                       "identity_x_relevance": sorted(f"{a}/{b}" for a, b in ident), "positions": dict(pos_all)}
+    VERB_STATS.update(verb_stats)
     return stats
 
 
@@ -212,7 +236,7 @@ def main() -> int:
     lint_specs(errors)
     rows = [json.loads(line) for line in args.cells.open()]
     stats = lint_cells(rows, errors)
-    print(json.dumps({"n_cells": len(rows), "n_errors": len(errors), "per_structure": stats}, indent=1))
+    print(json.dumps({"n_cells": len(rows), "n_errors": len(errors), "per_structure": stats, "verb_heads": VERB_STATS}, indent=1))
     for e in errors[:200]:
         print("ERROR", e)
     print("LINT", "PASS" if not errors else f"FAIL ({len(errors)} errors)")

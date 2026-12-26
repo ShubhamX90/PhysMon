@@ -26,6 +26,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
+from physmon.benchmark.v2 import design as dg  # noqa: E402
+from physmon.benchmark.v2 import rolevalue as rv  # noqa: E402
 from physmon.benchmark.v3 import frames as fr  # noqa: E402
 from sklearn.feature_extraction.text import TfidfVectorizer  # noqa: E402
 from sklearn.linear_model import LogisticRegression  # noqa: E402
@@ -33,7 +35,7 @@ from sklearn.metrics import roc_auc_score  # noqa: E402
 from sklearn.model_selection import GroupKFold  # noqa: E402
 from sklearn.pipeline import make_pipeline  # noqa: E402
 
-DEFAULT_V3 = Path("/scratch/pabitra/physmon/m500_v2/pilot_3b/cells.jsonl")
+DEFAULT_V3 = Path("/scratch/pabitra/physmon/m500_v2/pilot_3c/cells.jsonl")
 V1 = ROOT / "data/v2/dataset/m500_v1/cells.jsonl"
 PILOT = ("S425", "S458", "S475", "S496", "S505", "S551", "S606", "S620", "S629", "S656")
 TARGET = 0.60
@@ -97,23 +99,37 @@ CHANGING = ("R", "R_past", "R_scene", "R_scene_past")
 NON_CHANGING = ("D0", "D0_past", "D1_undone")
 
 
-def sentence_text(r: dict, masked: bool) -> str:
-    return fr.mask_text(r["sentence"], r["mask_spans"]) if masked else r["sentence"]
+def _amount(r: dict) -> str | None:
+    if r.get("value") is None or not r["sentence"]:
+        return None
+    return f"{rv._fmt(r['value'])} {dg.display_unit(r['unit'])}"
 
 
-def prompt_text(r: dict, masked: bool) -> str:
-    return fr.mask_text(r["prompt"], r["mask_spans_prompt"]) if masked and r["mask_spans_prompt"] else r["prompt"]
+def sentence_text(r: dict, mode: str) -> str:
+    """mode raw | gate (object, state, amount masked; verb visible) | full (object, state, whole change phrase masked)."""
+
+    if mode == "raw":
+        return r["sentence"]
+    spans = fr.add_num_span(r["mask_spans"], _amount(r), r["sentence"])
+    return fr.mask_text(r["sentence"], spans, "gate" if mode == "gate" else "full")
+
+
+def prompt_text(r: dict, mode: str) -> str:
+    if mode == "raw" or not r["mask_spans_prompt"]:
+        return r["prompt"]
+    spans = fr.add_num_span(r["mask_spans_prompt"], _amount(r), r["prompt"])
+    return fr.mask_text(r["prompt"], spans, "gate" if mode == "gate" else "full")
 
 
 def both(name: str, rows: list[dict], label, group: str, whole: bool = False) -> dict:
-    """Raw (reported) and masked (gated) AUROC of one comparison."""
+    """Raw and full-mask (reported) and gate-mask (the gate) AUROC of one comparison."""
 
     y = [int(label(r)) for r in rows]
     g = [r["structure_id"] for r in rows]
     out = {"comparison": name, "group": group, "n": len(rows)}
-    for mode in ("raw", "masked"):
+    for key, mode in (("raw", "raw"), ("masked", "gate"), ("full_mask", "full")):
         text = prompt_text if whole else sentence_text
-        out[mode] = evaluate(name, [text(r, mode == "masked") for r in rows], y, g, whole)
+        out[key] = evaluate(name, [text(r, mode) for r in rows], y, g, whole)
     return out
 
 
@@ -173,7 +189,8 @@ def fmt(r: dict) -> str:
     if "masked" in r:
         m = r["masked"]
         ok = "n/a" if "error" in m else ("PASS" if m["words"]["meets_target"] and m["chars"]["meets_target"] else "fail")
-        return f"{r['comparison'][:60]:<60} {r['group']:<11} MASKED {cell(m)} {ok} | RAW {cell(r['raw'])}"
+        return (f"{r['comparison'][:56]:<56} {r['group']:<11} GATE {cell(m)} {ok} | FULL {cell(r['full_mask'])} | "
+                f"RAW {cell(r['raw'])}")
     if "error" in r:
         return f"{r['comparison']}: {r['error']}"
     return f"{r['comparison'][:60]:<60} RAW {cell(r)}"

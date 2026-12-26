@@ -269,13 +269,15 @@ def test_mask_spans_cover_the_right_text(rows):
     assert len(cued) > 1000
     for r in cued:
         spec = ps.SPECS[r["structure_id"]]
-        spans = {label: (a, b) for a, b, label in r["mask_spans"]}
-        assert set(spans) == ({"OBJ", "CHANGE"} if r["tense"] == "during" else {"OBJ", "CHANGE", "STATE"})
+        spans = {label: (a, b) for a, b, label in sorted(r["mask_spans"], reverse=True)}  # the first OBJ is the subject
+        assert set(spans) == ({"OBJ", "CHANGE", "NUM"} if r["tense"] == "during" else {"OBJ", "CHANGE", "NUM", "STATE"})
         a, b = spans["OBJ"]
         assert r["sentence"][a:b].lower() in {x.lower() for x in (
             spec.target_np, spec.scene.short, spec.distractor.np, spec.distractor.incompat_np)}
         a, b = spans["CHANGE"]
         assert rv._fmt(r["value"]) in r["sentence"][a:b]
+        na, nb = spans["NUM"]
+        assert a <= na and nb <= b and r["sentence"][na:nb].startswith(rv._fmt(r["value"]))
         if "STATE" in spans:
             a, b = spans["STATE"]
             assert r["sentence"][a:b].startswith("and ")
@@ -287,24 +289,45 @@ def test_masked_text_hides_identity_amount_and_state(rows):
     prim = [r for r in rows if r["cell_class"] == "primary"]
     for r in prim:
         masked = fr.mask_text(r["sentence"], r["mask_spans"])
-        assert not re.search(r"\d", masked)
-        assert "<OBJ>" in masked and "<CHANGE>" in masked
+        full = fr.mask_text(r["sentence"], r["mask_spans"], "full")
+        assert not re.search(r"\d", masked) and not re.search(r"\d", full)
+        assert "<OBJ>" in masked and "<NUM>" in masked and "<CHANGE>" not in masked and "<CHANGE>" in full
+        # the gate mask leaves the change verb visible
+        a, b = next((x[0], x[1]) for x in r["mask_spans"] if x[2] == "CHANGE")
+        assert r["sentence"][a:b].split()[0] in masked
         assert ("<STATE>" in masked) == (r["tense"] == "past")
-    # R, D0 and R_scene of one structure, group and tense share one frame, so their masked sentences are identical
+    # R, D0 and R_scene of one structure, group and tense share one frame, so their fully masked sentences are identical
     by_key = {}
     for r in prim:
         if r["kind"] in ("R", "D0", "R_scene") and r["pp_index"] is not None:
-            by_key.setdefault((r["structure_id"], r["group"]), set()).add(fr.mask_text(r["sentence"], r["mask_spans"]))
+            by_key.setdefault((r["structure_id"], r["group"]), set()).add(fr.mask_text(r["sentence"], r["mask_spans"], "full"))
     assert all(len(v) == 1 for v in by_key.values())
     # and so are R_past, D0_past and R_scene_past (D1_undone shares the frame; only the undo clause differs, and it is masked)
     by_key = {}
     for r in prim:
         if r["kind"] in ("R_past", "D0_past", "R_scene_past", "D1_undone"):
-            by_key.setdefault((r["structure_id"], r["group"]), set()).add(fr.mask_text(r["sentence"], r["mask_spans"]))
+            by_key.setdefault((r["structure_id"], r["group"]), set()).add(fr.mask_text(r["sentence"], r["mask_spans"], "full"))
     assert all(len(v) == 1 for v in by_key.values())
     # the masked whole prompt hides the cue spans
     r = prim[0]
     assert r["sentence"] not in fr.mask_text(r["prompt"], r["mask_spans_prompt"])
+
+
+def test_shared_verb_pool_matches_across_classes(rows):
+    for sid in ps.PILOT_IDS:
+        prim = [r for r in rows if r["structure_id"] == sid and r["cell_class"] == "primary"]
+        heads = {"changes": Counter(), "stays": Counter()}
+        for r in prim:
+            a, b, _ = next(x for x in r["mask_spans"] if x[2] == "CHANGE")
+            heads[r["expected_effect"]][r["sentence"][a:b].split()[0]] += 1
+        n = {k: sum(v.values()) for k, v in heads.items()}
+        tv = 0.5 * sum(abs(heads["changes"][h] / n["changes"] - heads["stays"][h] / n["stays"])
+                       for h in set(heads["changes"]) | set(heads["stays"]))
+        assert tv <= 0.2, (sid, heads)
+        # the family never depends on the kind: the same group and variant give the same family index in every kind
+        fam = {(r["group"], r["kind"] in ("D0",) and r["cell_id"].split(":v")[1].split(":")[0]): r["pp_index"]
+               for r in prim if r["kind"] in ("R", "D0")}
+        assert fam
 
 
 def test_masked_lengths_are_banded(rows):

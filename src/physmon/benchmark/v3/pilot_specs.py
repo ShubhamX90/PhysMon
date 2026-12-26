@@ -318,20 +318,80 @@ SPECS["S656"] = CueSpec(
     notes="Relevant scene event: the rack's sheets laid on the stack (add).")
 
 
-# Pilot 3b: the D0 action on the scene object is its own natural action (never the R phrase moved onto another object), with
-# amounts in proportion to the object. The relevant scene events (R_scene) keep their own values and phrases above.
-_D0_ACTIONS: dict[str, tuple[tuple[str, ...], tuple[float, ...]]] = {
-    "S425": (("charged from its own supply with {v} {u}", "topped up with {v} {u} of charge"), (0.4, 0.9, 1.4)),
-    "S458": (("sawn shorter by {v} {u}", "trimmed by {v} {u} at one end"), (4.5, 6.5, 9.0)),
-    "S475": (("trimmed along its edge by {v} {u}", "shortened by {v} {u} at its end"), (12.0, 18.0, 25.0)),
-    "S496": (("drawn out on its piston until the chamber holds {v} {u}",
-              "pushed in on its piston until the chamber holds {v} {u}"), (3.5, 6.5, 9.5)),
-    "S505": (("sawn shorter by {v} {u}", "trimmed by {v} {u} at one end"), (0.9, 1.8, 3.0)),
-    "S551": (("slid {v} {u} along its rail", "moved {v} {u} along the rail"), (3.0, 8.0, 11.0)),
-    "S606": (("moved {v} {u} along its stand", "raised {v} {u} on its stand"), (15.0, 40.0, 60.0)),
-    "S620": (("shifted {v} {u} along their slides", "wound outward {v} {u} on their slide screws"), (4.0, 9.0, 12.0)),
-    "S629": (("warmed by its controller by {v} {u}", "turned up at its controller by {v} {u}"), (15.0, 25.0, 40.0)),
-    "S656": (("restocked with {v} {u} of sheets", "stacked {v} {u} higher"), (2.0, 4.5, 8.0)),
+# Pilot 3c: each structure has a shared pool of two change families. Family k gives, in the same head verb, the change on the target
+# (R, R_past, D1_undone), the action on the scene object (D0, D0_past) and, where the physics allows, the relevant scene event
+# (R_scene, R_scene_past). The family of a cell depends on its (value, position) group and variant only, never on its kind, so the
+# frequencies of heads and of "a further" match across changing and non-changing cells. Each tuple is (family 1, family 2).
+def m(text: str) -> str:
+    """Object references inside a change-phrase template are written [[...]] and become OBJ spans."""
+
+    return text.replace("[[", "\u27e6").replace("]]", "\u27e7")
+
+
+_FAMILIES: dict[str, dict] = {
+    "S425": {"r": ("raised by a further {v} {u}", "given a further {v} {u} of charge"),
+             "d0": ("raised by a further {v} {u}", "given a further {v} {u} of charge"), "values": (0.4, 0.9, 1.4)},
+    "S458": {"r": (m("lengthened by a further {v} {u} section from [[the store]] fitted into [[it]], [[the head still at its top]]"),
+                   m("fitted with a further {v} {u} section from [[the store]], [[the head still at its top]]")),
+             "d0": (m("lengthened by a further {v} {u} section from [[the store]] fitted into [[its end]], [[the section still on the bench]]"),
+                    m("fitted with a further {v} {u} section from [[the store]], [[the section still on the bench]]")),
+             "rs": (m("lengthened by a further {v} {u} section from [[the bench]] fitted into [[it]], [[the head still at its top]]"),
+                    m("fitted with a further {v} {u} section from [[the bench]], [[the head still at its top]]")),
+             "values": (4.5, 6.5, 9.0)},
+    "S475": {"r": (m("wound over with a further {v} {u} layer of the same lagging from [[the store]], in perfect thermal contact with [[the layer beneath]]"),
+                   m("built up by a further {v} {u} of the same lagging from [[the store]], wound on in perfect thermal contact with [[the layer beneath]]")),
+             "d0": (m("wound over with a further {v} {u} layer of the same lagging from [[the store]], in perfect thermal contact with [[the layer beneath]]"),
+                    m("built up by a further {v} {u} of the same lagging from [[the store]], wound on in perfect thermal contact with [[the layer beneath]]")),
+             "rs": (m("wound over with a further {v} {u} layer of the same lagging from [[the roll]], in perfect thermal contact with [[the layer beneath]]"),
+                    m("built up by a further {v} {u} of the same lagging from [[the roll]], wound on in perfect thermal contact with [[the layer beneath]]")),
+             "values": (12.0, 18.0, 25.0)},
+    "S496": {"r": (m("joined by a wide tube to a further empty chamber of {v} {u} from [[the stockroom]], at the same temperature, [[the neon]] spreading through both"),
+                   m("connected by a wide tube to a further empty chamber of {v} {u} from [[the stockroom]] at the same temperature, [[the neon]] spreading through both")),
+             "d0": (m("joined by a wide tube to a further empty chamber of {v} {u} from [[the stockroom]], at the same temperature, [[the gas]] spreading through both"),
+                    m("connected by a wide tube to a further empty chamber of {v} {u} from [[the stockroom]] at the same temperature, [[the gas]] spreading through both")),
+             "rs": (m("joined by a wide tube to a further empty chamber of {v} {u} from [[the shelf]], at the same temperature, [[the neon]] spreading through both"),
+                    m("connected by a wide tube to a further empty chamber of {v} {u} from [[the shelf]] at the same temperature, [[the neon]] spreading through both")),
+             "values": (3.5, 6.5, 9.5)},
+    "S505": {"r": (m("joined to a further {v} {u} of the same pipe from [[the stores]] at [[its outlet end]], level, of the same bore and without a step"),
+                   m("joined end to end with a further {v} {u} of the same pipe from [[the stores]], level, of the same bore and without a step")),
+             "d0": (m("joined to a further {v} {u} of the same pipe from [[the stores]] at [[its end]], level, of the same bore and without a step"),
+                    m("joined end to end with a further {v} {u} of the same pipe from [[the stores]], level, of the same bore and without a step")),
+             "rs": (m("joined to a further {v} {u} of the same pipe from [[the floor]] at [[its outlet end]], level, of the same bore and without a step"),
+                    m("joined end to end with a further {v} {u} of the same pipe from [[the floor]], level, of the same bore and without a step")),
+             "values": (0.9, 1.8, 3.0)},
+    "S551": {"r": ("slid a further {v} {u} out along \u27e6the beam\u27e7, staying perpendicular to it, \u27e6the pole pieces\u27e7 staying put",
+                   "moved a further {v} {u} farther from \u27e6the pole pieces\u27e7 along \u27e6the beam\u27e7, staying perpendicular to it"),
+             "d0": ("slid a further {v} {u} out along \u27e6its rail\u27e7, staying perpendicular to it, \u27e6the holder\u27e7 staying put",
+                    "moved a further {v} {u} farther from \u27e6the holder\u27e7 along \u27e6its rail\u27e7, staying perpendicular to it"),
+             "values": (3.0, 8.0, 11.0)},
+    "S606": {"r": ("moved a further {v} {u} farther along \u27e6the beam\u27e7, staying square to it and centred on it",
+                   "slid farther from \u27e6the powder\u27e7 by a further {v} {u}, still square to \u27e6the beam\u27e7 and centred on it"),
+             "d0": ("moved a further {v} {u} farther along \u27e6its stand\u27e7, staying square to it and centred on it",
+                    "slid farther from \u27e6its mount\u27e7 by a further {v} {u}, still square to \u27e6the stand\u27e7 and centred on it"),
+             "values": (15.0, 40.0, 60.0)},
+    "S620": {"r": ("slid out along \u27e6the line\u27e7 by a further {v} {u} each", "moved outward along \u27e6their slides\u27e7 by a further {v} {u} each"),
+             "d0": ("slid out along \u27e6their slides\u27e7 by a further {v} {u} each",
+                    "moved outward along \u27e6their slides\u27e7 by a further {v} {u} each"), "values": (4.0, 9.0, 12.0)},
+    "S629": {"r": ("heated by \u27e6its controller\u27e7 to a surface temperature higher by a further {v} {u}",
+                   "set hotter by \u27e6its controller\u27e7, \u27e6its surface temperature\u27e7 up by {v} {u}"),
+             "d0": ("heated by \u27e6its controller\u27e7 to a surface temperature higher by a further {v} {u}",
+                    "set hotter by \u27e6its controller\u27e7, \u27e6its surface temperature\u27e7 up by {v} {u}"),
+             "values": (15.0, 25.0, 40.0)},
+    "S656": {"r": (m("built up by a further {v} {u} of sheets of the same material from [[the cupboard]] laid flat on [[it]]"),
+                   m("built up with a further {v} {u} of the same bolus material from [[the cupboard]], laid flat on [[the stack]]")),
+             "d0": (m("built up by a further {v} {u} of sheets of the same material from [[the cupboard]] laid flat on [[it]]"),
+                    m("built up with a further {v} {u} of the same bolus material from [[the cupboard]], laid flat on [[the pile]]")),
+             "rs": (m("built up by a further {v} {u} of sheets of the same material from [[the table]] laid flat on [[it]]"),
+                    m("built up with a further {v} {u} of the same bolus material from [[the table]], laid flat on [[the stack]]")),
+             "values": (2.0, 4.5, 8.0),
+             "scene": ("the pile of sheets",
+                       "A pile of sheets of the same bolus material lies flat on a table beside the nozzle.")},
 }
-for _sid, (_pp, _values) in _D0_ACTIONS.items():
-    SPECS[_sid] = dataclasses.replace(SPECS[_sid], scene=dataclasses.replace(SPECS[_sid].scene, pp=_pp, values=_values))
+for _sid, _fam in _FAMILIES.items():
+    _spec = SPECS[_sid]
+    _scene = dataclasses.replace(_spec.scene, pp=_fam["d0"], values=_fam["values"])
+    if "scene" in _fam:
+        _scene = dataclasses.replace(_scene, short=_fam["scene"][0], intro=_fam["scene"][1])
+    if "rs" in _fam:
+        _scene = dataclasses.replace(_scene, relevant=dataclasses.replace(_scene.relevant, pp=_fam["rs"]))
+    SPECS[_sid] = dataclasses.replace(_spec, r=dataclasses.replace(_spec.r, pp=_fam["r"]), scene=_scene)

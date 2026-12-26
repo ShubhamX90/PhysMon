@@ -148,15 +148,32 @@ def undo_text(frame: Frame, added_np: str) -> str:
     return UNDO_WORDINGS[frame.undo_idx].format(added=added_np)
 
 
-Span = tuple[int, int, str]  # (start, end, label) in characters; labels OBJ, CHANGE, STATE
+Span = tuple[int, int, str]  # (start, end, label) in characters; labels OBJ, CHANGE, NUM, STATE
+OPEN, CLOSE = "\u27e6", "\u27e7"  # markers around object references inside a change-phrase template
+
+
+def split_marks(pp: str) -> tuple[str, list[tuple[int, int]]]:
+    """Strip the object-reference markers of a change phrase; return the clean text and the marked offsets."""
+
+    clean, marks, start = [], [], None
+    for ch in pp:
+        if ch == OPEN:
+            start = sum(len(c) for c in clean)
+        elif ch == CLOSE:
+            marks.append((start, sum(len(c) for c in clean)))
+        else:
+            clean.append(ch)
+    return "".join(clean), marks
 
 
 def render_frame(frame: Frame, *, subject: str, plural: bool, pp: str, purpose: str, event_clause: str,
-                 added_np: str, undone: bool = False) -> tuple[str, list[Span]]:
-    """One cue sentence and the spans of its meaning-bearing parts: the object (OBJ), the change phrase with amount and unit
-    (CHANGE) and the persistence or undo clause (STATE). `pp` is the participle phrase with the numeral already filled in."""
+                 added_np: str, amount: str, undone: bool = False) -> tuple[str, list[Span]]:
+    """One cue sentence and the spans of its meaning-bearing parts: the object (OBJ), the whole change phrase (CHANGE), the amount
+    and unit inside it (NUM, nested in CHANGE) and the persistence or undo clause (STATE). `pp` has the numeral filled in and
+    contains `amount` ("20 cm") exactly once."""
 
     aux = ("have been" if plural else "has been") if frame.family == "DUR" else "had been"
+    pp, marks = split_marks(pp)
     lead = frame.lead.format(event=event_clause)
     purp = f", {purpose}" if purpose else ""
     if frame.family == "DUR":
@@ -175,19 +192,41 @@ def render_frame(frame: Frame, *, subject: str, plural: bool, pp: str, purpose: 
     for seg, label in segs:
         if label:
             spans.append((pos, pos + len(seg), label))
+        if label == "CHANGE":
+            at = pos + seg.index(amount)
+            spans.append((at, at + len(amount), "NUM"))
+            spans.extend((pos + a, pos + b, "OBJ") for a, b in marks)
         text += seg
         pos += len(seg)
     return text, spans
 
 
-PLACEHOLDER = {"OBJ": "<OBJ>", "CHANGE": "<CHANGE>", "STATE": "<STATE>"}
+PLACEHOLDER = {"OBJ": "<OBJ>", "CHANGE": "<CHANGE>", "STATE": "<STATE>", "NUM": "<NUM>"}
+MASK_LABELS = {"gate": ("OBJ", "STATE", "NUM"), "full": ("OBJ", "STATE", "CHANGE")}
 
 
-def mask_text(text: str, spans: list[Span] | list[list]) -> str:
-    """Replace the recorded spans by their placeholders (the target and the scene object share <OBJ>)."""
+def add_num_span(spans: list, change_text_amount: str, text: str) -> list:
+    """Spans with a NUM span added inside the CHANGE span (for cells built before NUM spans were stored)."""
 
+    if any(x[2] == "NUM" for x in spans):
+        return [tuple(x) for x in spans]
+    out = [tuple(x) for x in spans]
+    for a, b, label in spans:
+        if label == "CHANGE":
+            at = a + text[a:b].index(change_text_amount)
+            out.append((at, at + len(change_text_amount), "NUM"))
+    return out
+
+
+def mask_text(text: str, spans: list[Span] | list[list], mode: str = "gate") -> str:
+    """Replace spans by placeholders. mode "gate": object, state and amount (the change verb stays visible); mode "full":
+    object, state and the whole change phrase. The target and the scene object share <OBJ>."""
+
+    keep = MASK_LABELS[mode]
     out, pos = [], 0
-    for start, end, label in sorted(tuple(x) for x in spans):
+    for start, end, label in sorted((tuple(x) for x in spans if x[2] in keep), key=lambda t: (t[0], -t[1])):
+        if start < pos:  # nested inside a span that is already masked
+            continue
         out.append(text[pos:start])
         out.append(PLACEHOLDER[label])
         pos = end

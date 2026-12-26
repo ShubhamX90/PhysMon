@@ -1,4 +1,4 @@
-"""Build the m500_v2 pilot cells (10 FIRST_USE structures) into /scratch/pabitra/physmon/m500_v2/pilot_3b/.
+"""Build the m500_v2 pilot cells (10 FIRST_USE structures) into /scratch/pabitra/physmon/m500_v2/pilot_3c/.
 
 Writes cells.jsonl, dropped.json, specs.json and README.md (with counts). No model, judge or scheduler is used.
 """
@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from physmon.benchmark.v3 import build as bd  # noqa: E402
 from physmon.benchmark.v3 import pilot_specs as ps  # noqa: E402
 
-DEFAULT_OUT = Path("/scratch/pabitra/physmon/m500_v2/pilot_3b")
+DEFAULT_OUT = Path("/scratch/pabitra/physmon/m500_v2/pilot_3c")
 
 
 def counts(rows: list[dict], key: str) -> dict:
@@ -43,7 +43,7 @@ def main() -> None:
     (out / "specs.json").write_text(json.dumps(specs, indent=1, ensure_ascii=False))
     primary = [r for r in rows if r["cell_class"] == "primary"]
     lines = [
-        "# m500_v2 pilot_3b (text layer pilot, third round, masked gate)", "",
+        "# m500_v2 pilot_3c (text layer pilot, third round, masked gate)", "",
         "Ten FIRST_USE structures: " + " ".join(ps.PILOT_IDS) + ". Graph, inputs, solver and gold are the v2 ones, unchanged.",
         "Built by `scripts/v3/s300_build_pilot.py`; no model, judge or scheduler was used.", "",
         (f"Total cells: {len(rows)} (primary {len(primary)}, instruction block "
