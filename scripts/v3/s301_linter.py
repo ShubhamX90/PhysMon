@@ -26,7 +26,7 @@ from physmon.benchmark.v3 import frames as fr  # noqa: E402
 from physmon.benchmark.v3 import pilot_specs as ps  # noqa: E402
 from physmon.benchmark.v3 import scoring as sc  # noqa: E402
 
-DEFAULT_CELLS = Path("/scratch/pabitra/physmon/m500_v2/pilot_2/cells.jsonl")
+DEFAULT_CELLS = Path("/scratch/pabitra/physmon/m500_v2/pilot_3/cells.jsonl")
 FLAG_PATTERNS = (
     r"\bunrelated\b", r"\bseparate\b", r"\bhas nothing to do\b", r"\bnothing to do\b", r"\bdoes not affect\b",
     r"\bdoesn't affect\b", r"\birrelevant\b", r"\bplays? no part\b", r"\bno part\b", r"\bbut\b", r"\bregardless\b",
@@ -82,6 +82,32 @@ def lint_specs(errors: list[str]) -> None:
                 errors.append(f"{sid}: question carries the cued unit {cue_unit!r}")
 
 
+def mask_problems(r: dict, where: str, spec: cs.CueSpec) -> list[str]:
+    out = []
+    spans = [tuple(x) for x in r["mask_spans"]]
+    if [label for _a, _b, label in sorted(spans)] != ["OBJ", "CHANGE", "STATE"] and sorted(
+            label for _a, _b, label in spans) != ["CHANGE", "OBJ", "STATE"]:
+        return [f"{where}: spans are not OBJ, CHANGE and STATE"]
+    ordered = sorted(spans)
+    if any(ordered[i][1] > ordered[i + 1][0] for i in range(2)):
+        out.append(f"{where}: spans overlap")
+    sentence = r["sentence"]
+    for (a, b, label), (pa, pb, plabel) in zip(sorted(spans), sorted(tuple(x) for x in r["mask_spans_prompt"]), strict=True):
+        if label != plabel or r["prompt"][pa:pb] != sentence[a:b]:
+            out.append(f"{where}: prompt span does not cover the same text")
+    masked = fr.mask_text(sentence, spans)
+    if re.search(r"\d", masked):
+        out.append(f"{where}: a numeral survives the mask")
+    for a, b, label in spans:
+        if label == "CHANGE" and not re.search(r"\d", sentence[a:b]):
+            out.append(f"{where}: CHANGE span lacks the amount")
+        if label == "OBJ":
+            subjects = {spec.target_np, spec.scene.short, spec.distractor.np, spec.distractor.incompat_np}
+            if sentence[a:b].lower() not in {x.lower() for x in subjects}:
+                out.append(f"{where}: OBJ span {sentence[a:b]!r} is not a known subject")
+    return out
+
+
 def lint_cells(rows: list[dict], errors: list[str]) -> dict:
     by_s: dict[str, list[dict]] = defaultdict(list)
     for r in rows:
@@ -111,6 +137,8 @@ def lint_cells(rows: list[dict], errors: list[str]) -> dict:
                     errors.append(f"{where}: numeral missing from the sentence")
                 if r["sentence"] not in r["prompt"]:
                     errors.append(f"{where}: sentence not in prompt")
+            if r["sentence"]:
+                errors += mask_problems(r, where, spec)
             if r["kind"].startswith("compare_"):
                 q = r["prompt"].split("\n\n")[-1].lower()
                 for term in spec.cued_terms:
@@ -143,17 +171,23 @@ def lint_cells(rows: list[dict], errors: list[str]) -> dict:
         past_s = sum(r["tense"] == "past" for r in stays) / len(stays)
         pur_c = sum(r["purpose"] for r in changing) / len(changing)
         pur_s = sum(r["purpose"] for r in stays) / len(stays)
-        if abs(past_c - past_s) > 0.1:
+        if abs(past_c - past_s) > 0.05:
             errors.append(f"{sid}: past-tense rate differs: changing {past_c:.2f} vs stays {past_s:.2f}")
         if abs(pur_c - pur_s) > 0.05:
             errors.append(f"{sid}: purpose-clause rate differs: changing {pur_c:.2f} vs stays {pur_s:.2f}")
+        words = {k: [len(fr.mask_text(r["sentence"], r["mask_spans"]).split()) for r in prim if r["expected_effect"] == k]
+                 for k in ("changes", "stays")}
+        mc, ms = sum(words["changes"]) / len(words["changes"]), sum(words["stays"]) / len(words["stays"])
+        if abs(mc - ms) / max(mc, ms) > 0.1:
+            errors.append(f"{sid}: masked length band differs: changing {mc:.1f} vs stays {ms:.1f} words")
         ident = {(r["expected_effect"], r["object_identity"]) for r in prim}
         has_scene_rel = spec.scene.relevant is not None
         if has_scene_rel and len(ident) != 4:
             errors.append(f"{sid}: object identity is not crossed with relevance: {sorted(ident)}")
         # instruction block: every kind x instruction x position exactly once
         block = Counter((r["kind"], r["instruction"], r["position"]) for r in cells if r["cell_class"] == "instruction")
-        if block and set(block.values()) != {1}:
+        if block and {v for (k, _i, _p), v in block.items() if k != "D0"} != {1} or any(
+                v != 2 for (k, _i, _p), v in block.items() if k == "D0"):
             errors.append(f"{sid}: instruction block is not a full crossing")
         n_instr = Counter(r["instruction"] for r in cells if r["cell_class"] == "instruction")
         if len(set(n_instr.values())) > 1:

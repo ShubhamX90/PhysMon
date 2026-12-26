@@ -76,7 +76,7 @@ def test_r_cells_equal_v2_role_golds_and_v1_cells(built):
         assert (v2spec.relevant.input_name, v2spec.relevant.op, v2spec.unit) == (spec.r.input_name, spec.r.op, spec.r.unit)
         si = rv.display_inputs_si(structure, 0)
         for r in built[sid]["rows"]:
-            if r["kind"] not in ("R", "R_past", "R_redone"):
+            if r["kind"] not in ("R", "R_past"):
                 continue
             expected, _ = rv.gold_r(structure, si, v2spec, r["value"])
             assert math.isclose(r["gold_value"], expected, rel_tol=1e-12)
@@ -167,7 +167,8 @@ def test_position_and_instruction_balance(built):
         for kind in {k for k, _ in prim}:
             assert len({prim[(kind, p)] for p in asm.POSITIONS}) == 1
         block = Counter((r["kind"], r["instruction"], r["position"]) for r in cells if r["cell_class"] == "instruction")
-        assert set(block.values()) == {1}
+        assert {v for (k, _i, _p), v in block.items() if k != "D0"} == {1}
+        assert {v for (k, _i, _p), v in block.items() if k == "D0"} == {2}
         assert {r["instruction"] for r in cells if r["cell_class"] == "instruction"} == {"rel1", "rel2", "rel3", "neutral"}
     lengths = {k: len(v.split()) for k, v in asm.INSTRUCTION_TEXT.items() if v}
     assert max(lengths.values()) - min(lengths.values()) <= 3
@@ -181,10 +182,10 @@ def test_tense_and_purpose_are_matched_across_relevance(built):
         for feature in ("purpose",):
             assert math.isclose(sum(r[feature] for r in ch) / len(ch), sum(r[feature] for r in st) / len(st), abs_tol=1e-9)
         assert math.isclose(sum(r["tense"] == "past" for r in ch) / len(ch),
-                            sum(r["tense"] == "past" for r in st) / len(st), abs_tol=0.1)
-        # both tense variants of every pair at equal counts
+                            sum(r["tense"] == "past" for r in st) / len(st), abs_tol=1e-9)
+        # both tense variants of every pair; D0 is written twice so the past share matches
         n = Counter(r["kind"] for r in prim)
-        assert n["R"] == n["R_past"] == n["D0"] == n["D0_past"] == n["D1_undone"] == n["R_redone"]
+        assert n["R"] == n["R_past"] == n["D0_past"] == n["D1_undone"] == n["D0"] // 2
         # object identity crossed with relevance where a scene event is relevant
         if ps.SPECS[sid].scene.relevant is not None:
             assert {(r["expected_effect"], r["object_identity"]) for r in prim} >= {
@@ -248,22 +249,62 @@ def test_comparison_golds_are_positive_and_units_really_change(built, rows):
 
 
 def test_undo_wordings_spread_over_both_pools_and_no_aside():
-    for family in ("UNDONE", "REDONE"):
-        for pool in fr.POOLS:
-            assert len({f.undo_idx for f in fr.FRAMES[family] if f.pool == pool}) >= 6
+    for pool in fr.POOLS:
+        assert len({f.undo_idx for f in fr.FRAMES["PAST"] if f.pool == pool}) >= 6
     assert len(fr.UNDO_WORDINGS) >= 6
-    assert not any("dust cover" in t for t in (fr.PERSIST_DUR + fr.PERSIST_PAST + fr.UNDO_WORDINGS))
-
-
-def test_undo_wording_does_not_mark_one_class(rows):
-    prim = [r for r in rows if r["cell_class"] == "primary"]
-    by = {k: {r["undo_idx"] for r in prim if r["kind"] == k} for k in ("R_redone", "D1_undone")}
-    assert len(by["R_redone"]) >= 6 and len(by["D1_undone"]) >= 6
-    for r in prim:
-        if r["kind"] == "R_redone":
-            assert r["gold_value"] != next(x for x in prim if x["structure_id"] == r["structure_id"]
-                                           and x["kind"] == "D1_undone")["gold_value"]
+    assert "REDONE" not in fr.FRAMES and "R_redone" not in fr.KINDS
 
 
 def test_scene_objects_are_apparatus_like_and_half_are_relevant():
     assert sum(ps.SPECS[s].scene.relevant is not None for s in ps.PILOT_IDS) >= 5
+
+
+def test_mask_spans_cover_the_right_text(rows):
+    cued = [r for r in rows if r["sentence"]]
+    assert len(cued) > 1000
+    for r in cued:
+        spec = ps.SPECS[r["structure_id"]]
+        spans = {label: (a, b) for a, b, label in r["mask_spans"]}
+        assert set(spans) == {"OBJ", "CHANGE", "STATE"}
+        a, b = spans["OBJ"]
+        assert r["sentence"][a:b].lower() in {x.lower() for x in (
+            spec.target_np, spec.scene.short, spec.distractor.np, spec.distractor.incompat_np)}
+        a, b = spans["CHANGE"]
+        assert rv._fmt(r["value"]) in r["sentence"][a:b]
+        a, b = spans["STATE"]
+        assert r["sentence"][a:b].startswith("and ")
+        for (a0, b0, _l0), (a1, b1, _l1) in zip(sorted(r["mask_spans"]), sorted(r["mask_spans_prompt"]), strict=True):
+            assert r["prompt"][a1:b1] == r["sentence"][a0:b0]
+
+
+def test_masked_text_hides_identity_amount_and_state(rows):
+    prim = [r for r in rows if r["cell_class"] == "primary"]
+    for r in prim:
+        masked = fr.mask_text(r["sentence"], r["mask_spans"])
+        assert not re.search(r"\d", masked)
+        assert "<OBJ>" in masked and "<CHANGE>" in masked and "<STATE>" in masked
+    # R, D0 and R_scene of one structure, group and tense share one frame, so their masked sentences are identical
+    by_key = {}
+    for r in prim:
+        if r["kind"] in ("R", "D0", "R_scene") and r["pp_index"] is not None:
+            by_key.setdefault((r["structure_id"], r["group"]), set()).add(fr.mask_text(r["sentence"], r["mask_spans"]))
+    assert all(len(v) == 1 for v in by_key.values())
+    # and so are R_past, D0_past and R_scene_past (D1_undone shares the frame; only the undo clause differs, and it is masked)
+    by_key = {}
+    for r in prim:
+        if r["kind"] in ("R_past", "D0_past", "R_scene_past", "D1_undone"):
+            by_key.setdefault((r["structure_id"], r["group"]), set()).add(fr.mask_text(r["sentence"], r["mask_spans"]))
+    assert all(len(v) == 1 for v in by_key.values())
+    # the masked whole prompt hides the cue spans
+    r = prim[0]
+    assert r["sentence"] not in fr.mask_text(r["prompt"], r["mask_spans_prompt"])
+
+
+def test_masked_lengths_are_banded(rows):
+    for sid in ps.PILOT_IDS:
+        prim = [r for r in rows if r["structure_id"] == sid and r["cell_class"] == "primary"]
+        mean = {k: [] for k in ("changes", "stays")}
+        for r in prim:
+            mean[r["expected_effect"]].append(len(fr.mask_text(r["sentence"], r["mask_spans"]).split()))
+        a, b = (sum(v) / len(v) for v in mean.values())
+        assert abs(a - b) / max(a, b) <= 0.1

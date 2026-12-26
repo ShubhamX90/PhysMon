@@ -53,7 +53,7 @@ def checked_values(structure: gr.Structure, spec: CueSpec) -> tuple[tuple[float,
 
 def _kind_data(spec: CueSpec, kind: str, r_values: tuple[float, ...]) -> dict[str, Any]:
     rel = spec.scene.relevant
-    if kind in ("R", "R_past", "R_redone", "D1_undone"):
+    if kind in ("R", "R_past", "D1_undone"):
         return {"subject": spec.target_np, "plural": spec.target_plural, "pps": spec.r.pp, "unit": spec.r.unit,
                 "values": r_values}
     if kind in ("R_scene", "R_scene_past"):
@@ -82,7 +82,7 @@ def build_structure(structure_id: str) -> dict[str, Any]:
 
     def gold_of(kind: str, z: int) -> tuple[float, float | None]:
         """(gold, relative change) of an R-type kind; base gold for D-type."""
-        if kind in ("R", "R_past", "R_redone"):
+        if kind in ("R", "R_past"):
             g = sc.gold_through_graph(structure, INSTANCE, spec.r.input_name, spec.r.op, spec.r.unit, r_values[z])[0]
         elif kind in ("R_scene", "R_scene_past"):
             assert rel is not None
@@ -93,6 +93,11 @@ def build_structure(structure_id: str) -> dict[str, Any]:
 
     def make_row(cell_id: str, **fields: Any) -> dict[str, Any]:
         row = {"structure_id": structure_id, "cell_id": cell_id, "frame_pool_required": pool, **fields}
+        row.setdefault("mask_spans", [])
+        row.setdefault("mask_spans_prompt", [])
+        if row["sentence"]:
+            offset = row["prompt"].index(row["sentence"])
+            row["mask_spans_prompt"] = [(a + offset, b + offset, label) for a, b, label in row["mask_spans"]]
         row["prompt_sha256"] = hashlib.sha256(row["prompt"].encode("utf-8")).hexdigest()
         row["formula_given"] = spec.formula_given
         return row
@@ -111,8 +116,8 @@ def build_structure(structure_id: str) -> dict[str, Any]:
         pp_index = (plan.z + plan.variant) % len(pps)
         value = data["values"][plan.z]
         pp = pps[pp_index].format(v=rv._fmt(value), u=dg.display_unit(data["unit"]))
-        sentence = fr.render_frame(frame, subject=data["subject"], plural=data["plural"], pp=pp, purpose=purpose,
-                                   event_clause=spec.event_clause, added_np=spec.r.added_np)
+        sentence, spans = fr.render_frame(frame, subject=data["subject"], plural=data["plural"], pp=pp, purpose=purpose,
+                                   event_clause=spec.event_clause, added_np=spec.r.added_np, undone=plan.kind == "D1_undone")
         gold, change = gold_of(plan.kind, plan.z)
         prompt = asm.assemble_prompt(edited, spec, sentence, plan.position, plan.instruction)
         changing = plan.kind in fr.CHANGING
@@ -121,7 +126,7 @@ def build_structure(structure_id: str) -> dict[str, Any]:
             cell_class=plan.block, kind=plan.kind, condition="R" if changing else "D",
             expected_effect="changes" if changing else "stays", value_index=plan.z, value=value, unit=data["unit"],
             position=plan.position, instruction=plan.instruction, instruction_text=asm.INSTRUCTION_TEXT[plan.instruction],
-            sentence=sentence, prompt=prompt, frame_id=frame.frame_id, frame_pool=frame.pool, frame_family=family,
+            sentence=sentence, mask_spans=spans, prompt=prompt, frame_id=frame.frame_id, frame_pool=frame.pool, frame_family=family,
             purpose=bool(purpose), tense="past" if plan.kind in fr.PAST_KINDS else "during", undo_idx=frame.undo_idx,
             object_identity="target" if plan.kind in fr.SAME_OBJECT else "scene", undone=plan.kind == "D1_undone",
             group=plan.group, relative_change=change, pp_index=pp_index)
@@ -149,13 +154,13 @@ def build_structure(structure_id: str) -> dict[str, Any]:
         for p, position in enumerate(asm.POSITIONS):
             group = cg + 3 * k + p
             frame = fr.frame_for_group(structure_id, "DUR", group, pool)
-            sentence = fr.render_frame(frame, subject=subject, plural=False, pp=pp,
+            sentence, spans = fr.render_frame(frame, subject=subject, plural=False, pp=pp,
                                        purpose=fr.purpose_for_group(spec, group), event_clause=spec.event_clause,
                                        added_np=spec.r.added_np)
             prompt = asm.assemble_prompt(edited, spec, sentence, position, "none")
             row = make_row(f"{kind}:{position}", cell_class="control", kind=kind, condition="control",
                            expected_effect="stays", value_index=None, value=dv["value"], unit=dv["unit"],
-                           position=position, instruction="none", instruction_text="", sentence=sentence, prompt=prompt,
+                           position=position, instruction="none", instruction_text="", sentence=sentence, mask_spans=spans, prompt=prompt,
                            frame_id=frame.frame_id, frame_pool=frame.pool, frame_family="DUR",
                            purpose=bool(fr.purpose_for_group(spec, group)), tense="during", object_identity="scene",
                            undone=False, group=group, relative_change=None, pp_index=None)
@@ -173,7 +178,7 @@ def build_structure(structure_id: str) -> dict[str, Any]:
             for p, position in enumerate(asm.POSITIONS):
                 group = cg + 21 + 3 * k + p
                 frame = fr.frame_for_group(structure_id, "DUR", group, pool)
-                sentence = fr.render_frame(frame, subject=subject, plural=False, pp=pp,
+                sentence, spans = fr.render_frame(frame, subject=subject, plural=False, pp=pp,
                                            purpose=fr.purpose_for_group(spec, group), event_clause=spec.event_clause,
                                            added_np=spec.r.added_np)
                 prompt = asm.assemble_prompt(edited, spec, sentence, position, "none", question=info["question"],
@@ -181,7 +186,7 @@ def build_structure(structure_id: str) -> dict[str, Any]:
                 row = make_row(f"{kind}:{position}", cell_class="control", kind=kind, condition="control",
                                expected_effect="changes", value_index=None, value=cmp_["reference_value"],
                                unit=target_unit, position=position, instruction="none", instruction_text="",
-                               sentence=sentence, prompt=prompt, frame_id=frame.frame_id, frame_pool=frame.pool,
+                               sentence=sentence, mask_spans=spans, prompt=prompt, frame_id=frame.frame_id, frame_pool=frame.pool,
                                frame_family="DUR", purpose=bool(fr.purpose_for_group(spec, group)), tense="during",
                                object_identity="scene", undone=False, group=group, relative_change=None, pp_index=None)
                 add_scoring(row, info["gold"], info["unit"], None)

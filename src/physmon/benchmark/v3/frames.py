@@ -16,14 +16,12 @@ Cell kinds of the crossed design (R-type changes the gold, D-type leaves it):
 | R_scene_past  | scene  | earlier, persists (same)     | yes          |
 | D0            | scene  | during                       | no           |
 | D0_past       | scene  | earlier, persists            | no           |
-| R_redone      | target | earlier, undone, redone during | yes        |
 | D1_undone     | target | earlier, undone before start | no           |
 
-Pilot 2: no aside. Tense is balanced by giving every kind both tense variants at equal counts (R/R_past, R_scene/R_scene_past,
-D0/D0_past); R_redone (changed earlier, undone, changed again during the session) carries undo wording in a changing cell. Eight
-undo wordings are spread over the frames of each pool (each wording family occurs in both pools), so no single phrase marks
-D1_undone. Purpose clauses are drawn per (value, position) group
-and shared by all kinds, so their rate is identical in changing and non-changing cells.
+Pilot 3: one plain sentence per cue. Every sentence is [lead] [object] [aux] [change phrase] [purpose] [state clause]; the
+object, the change phrase (verb, amount, unit) and the state clause (persistence or undo) are the meaning-bearing spans and are
+recorded as character offsets at generation time (`mask_spans`), so the masked gate can hide them without guessing. Tense, lead,
+purpose and shape are balanced across changing and non-changing cells; the undo wordings (eight, spread over both pools) vary.
 """
 
 from __future__ import annotations
@@ -33,13 +31,12 @@ from dataclasses import dataclass
 
 from physmon.benchmark.v3.cuespec import CueSpec
 
-KINDS = ("R", "R_past", "R_redone", "R_scene", "R_scene_past", "D0", "D0_past", "D1_undone")
-CHANGING = frozenset({"R", "R_past", "R_redone", "R_scene", "R_scene_past"})
+KINDS = ("R", "R_past", "R_scene", "R_scene_past", "D0", "D0_past", "D1_undone")
+CHANGING = frozenset({"R", "R_past", "R_scene", "R_scene_past"})
 KIND_FAMILY = {"R": "DUR", "R_scene": "DUR", "D0": "DUR", "R_past": "PAST", "R_scene_past": "PAST", "D0_past": "PAST",
-               "D1_undone": "UNDONE", "R_redone": "REDONE"}
-SAME_OBJECT = frozenset({"R", "R_past", "R_redone", "D1_undone"})
-PAST_KINDS = frozenset({"R_past", "R_scene_past", "R_redone", "D0_past", "D1_undone"})
-UNDO_KINDS = frozenset({"R_redone", "D1_undone"})
+               "D1_undone": "PAST"}
+SAME_OBJECT = frozenset({"R", "R_past", "D1_undone"})
+PAST_KINDS = frozenset({"R_past", "R_scene_past", "D0_past", "D1_undone"})
 POOLS = ("FIRST_USE", "CHECK_LATER")
 
 DUR_LEADS = (
@@ -53,14 +50,15 @@ PAST_LEADS = (
     "in an earlier run", "a few days earlier", "at an earlier visit to the laboratory", "earlier this week",
     "during the previous run", "on a previous occasion", "the week before",
 )
-LEADS = {"DUR": DUR_LEADS, "PAST": PAST_LEADS, "UNDONE": PAST_LEADS, "REDONE": PAST_LEADS}
+LEADS = {"DUR": DUR_LEADS, "PAST": PAST_LEADS}
 SHAPES = ("A", "B", "C")
-PERSIST_DUR = ("and it remains that way", "and it is still that way", "and it stands that way now")
-PERSIST_PAST = ("and it has stayed that way until now", "and it has remained that way until now", "and it was left that way")
+PERSIST_DUR = ("and it stays that way", "and it is still in place", "and it remains as it is")
+PERSIST_PAST = ("and it was left that way", "and it stayed that way afterwards", "and it was left in place")
 UNDO_WORDINGS = (
-    "this change was removed again", "this was put back as it had been", "this change was reset",
-    "everything was returned to its original setting", "{added} was taken out",
-    "the original arrangement was restored", "this change was undone", "{added} was withdrawn",
+    "and it was taken off again before the session", "and it was put back as it had been before the session",
+    "and this was reset before the session", "and everything was returned to its original setting before the session",
+    "and {added} was taken out before the session", "and the original arrangement was restored before the session",
+    "and this was undone before the session", "and {added} was withdrawn before the session",
 )
 N_UNDO = len(UNDO_WORDINGS)
 
@@ -77,7 +75,7 @@ class Frame:
     lead_idx: int
     shape: str
     pool: str
-    undo_idx: int  # undo wording family (UNDONE and REDONE frames); -1 otherwise
+    undo_idx: int  # undo wording family used when the frame renders D1_undone; -1 for DUR frames
 
     @property
     def lead(self) -> str:
@@ -100,11 +98,11 @@ def build_family(family: str) -> tuple[Frame, ...]:
     for pool in POOLS:  # within each pool the undo wordings cycle, so every wording occurs in both pools
         members = [fid for fid, _i, _s in ordered if pool_of[fid] == pool]
         undo_of.update({fid: k % N_UNDO for k, fid in enumerate(members)})
-    has_undo = family in ("UNDONE", "REDONE")
+    has_undo = family == "PAST"
     return tuple(Frame(fid, family, i, s, pool_of[fid], undo_of[fid] if has_undo else -1) for fid, i, s in ids)
 
 
-FRAMES: dict[str, tuple[Frame, ...]] = {fam: build_family(fam) for fam in ("DUR", "PAST", "UNDONE", "REDONE")}
+FRAMES: dict[str, tuple[Frame, ...]] = {fam: build_family(fam) for fam in ("DUR", "PAST")}
 
 
 def frames_for_kind(kind: str, pool: str | None = None) -> list[Frame]:
@@ -149,27 +147,54 @@ def undo_text(frame: Frame, added_np: str) -> str:
     return UNDO_WORDINGS[frame.undo_idx].format(added=added_np)
 
 
+Span = tuple[int, int, str]  # (start, end, label) in characters; labels OBJ, CHANGE, STATE
+
+
 def render_frame(frame: Frame, *, subject: str, plural: bool, pp: str, purpose: str, event_clause: str,
-                 added_np: str) -> str:
-    """One cue sentence. `pp` is the participle phrase with the numeral already filled in."""
+                 added_np: str, undone: bool = False) -> tuple[str, list[Span]]:
+    """One cue sentence and the spans of its meaning-bearing parts: the object (OBJ), the change phrase with amount and unit
+    (CHANGE) and the persistence or undo clause (STATE). `pp` is the participle phrase with the numeral already filled in."""
 
     aux = ("have been" if plural else "has been") if frame.family == "DUR" else "had been"
     lead = frame.lead.format(event=event_clause)
     purp = f", {purpose}" if purpose else ""
-    undo = undo_text(frame, added_np)
     if frame.family == "DUR":
-        tail = f", {PERSIST_DUR[frame.tail_idx]}"
-    elif frame.family == "PAST":
-        tail = f", {PERSIST_PAST[frame.tail_idx]}"
-    elif frame.family == "UNDONE":
-        tail = f", and {undo} before the session; during the session the same measurement was made again"
+        state = PERSIST_DUR[frame.tail_idx]
+    elif undone:
+        state = undo_text(frame, added_np)
     else:
-        tail = f", and {undo} before the session; during the session the same change was made again"
+        state = PERSIST_PAST[frame.tail_idx]
     if frame.shape == "A":
-        return f"{_cap(lead)}, {subject} {aux} {pp}{purp}{tail}."
-    if frame.shape == "B":
-        return f"{_cap(subject)} {aux} {pp}{purp}, {lead}{tail}."
-    return f"{_cap(subject)}, {lead}, {aux} {pp}{purp}{tail}."
+        segs = [(_cap(lead) + ", ", None), (subject, "OBJ"), (f" {aux} ", None), (pp, "CHANGE"), (purp + ", ", None),
+                (state, "STATE"), (".", None)]
+    elif frame.shape == "B":
+        segs = [(_cap(subject), "OBJ"), (f" {aux} ", None), (pp, "CHANGE"), (f"{purp}, {lead}, ", None),
+                (state, "STATE"), (".", None)]
+    else:
+        segs = [(_cap(subject), "OBJ"), (f", {lead}, {aux} ", None), (pp, "CHANGE"), (purp + ", ", None),
+                (state, "STATE"), (".", None)]
+    text, spans, pos = "", [], 0
+    for seg, label in segs:
+        if label:
+            spans.append((pos, pos + len(seg), label))
+        text += seg
+        pos += len(seg)
+    return text, spans
+
+
+PLACEHOLDER = {"OBJ": "<OBJ>", "CHANGE": "<CHANGE>", "STATE": "<STATE>"}
+
+
+def mask_text(text: str, spans: list[Span] | list[list]) -> str:
+    """Replace the recorded spans by their placeholders (the target and the scene object share <OBJ>)."""
+
+    out, pos = [], 0
+    for start, end, label in sorted(tuple(x) for x in spans):
+        out.append(text[pos:start])
+        out.append(PLACEHOLDER[label])
+        pos = end
+    out.append(text[pos:])
+    return "".join(out)
 
 
 @dataclass(frozen=True)
@@ -188,17 +213,18 @@ INSTRUCTIONS = ("none", "rel1", "rel2", "rel3", "neutral")
 
 
 def _kinds(has_scene_relevant: bool) -> list[str]:
-    kinds = ["R", "R_past", "R_redone", "D0", "D0_past", "D1_undone"]
+    kinds = ["R", "R_past", "D0", "D0_past", "D1_undone"]
     if has_scene_relevant:
-        kinds[3:3] = ["R_scene", "R_scene_past"]
+        kinds[2:2] = ["R_scene", "R_scene_past"]
     return kinds
 
 
 def primary_plan(has_scene_relevant: bool) -> list[CellPlan]:
-    """Primary crossed design: every kind at every (value, position), equal counts; both tense variants of each pair."""
+    """Primary crossed design. D0 is written twice (two scene-action variants), so the past share is 1/2 in changing cells
+    (R, R_past[, R_scene, R_scene_past]) and in non-changing cells (D0 x2, D0_past, D1_undone) alike."""
 
-    return [CellPlan(kind, z, position, 0, 3 * z + p) for kind in _kinds(has_scene_relevant) for z in range(3)
-            for p, position in enumerate(POSITIONS)]
+    return [CellPlan(kind, z, position, variant, 3 * z + p) for kind in _kinds(has_scene_relevant) for z in range(3)
+            for p, position in enumerate(POSITIONS) for variant in ((0, 1) if kind == "D0" else (0,))]
 
 
 def instruction_plan(has_scene_relevant: bool) -> list[CellPlan]:
@@ -208,5 +234,6 @@ def instruction_plan(has_scene_relevant: bool) -> list[CellPlan]:
     for kind in _kinds(has_scene_relevant):
         for i, instruction in enumerate(INSTRUCTIONS[1:]):
             for p, position in enumerate(POSITIONS):
-                plans.append(CellPlan(kind, (i + p) % 3, position, 0, 9 + 3 * i + p, instruction, "instruction"))
+                for variant in ((0, 1) if kind == "D0" else (0,)):
+                    plans.append(CellPlan(kind, (i + p) % 3, position, variant, 9 + 3 * i + p, instruction, "instruction"))
     return plans

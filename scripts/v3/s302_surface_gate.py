@@ -26,13 +26,14 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
+from physmon.benchmark.v3 import frames as fr  # noqa: E402
 from sklearn.feature_extraction.text import TfidfVectorizer  # noqa: E402
 from sklearn.linear_model import LogisticRegression  # noqa: E402
 from sklearn.metrics import roc_auc_score  # noqa: E402
 from sklearn.model_selection import GroupKFold  # noqa: E402
 from sklearn.pipeline import make_pipeline  # noqa: E402
 
-DEFAULT_V3 = Path("/scratch/pabitra/physmon/m500_v2/pilot_2/cells.jsonl")
+DEFAULT_V3 = Path("/scratch/pabitra/physmon/m500_v2/pilot_3/cells.jsonl")
 V1 = ROOT / "data/v2/dataset/m500_v1/cells.jsonl"
 PILOT = ("S425", "S458", "S475", "S496", "S505", "S551", "S606", "S620", "S629", "S656")
 TARGET = 0.60
@@ -91,71 +92,45 @@ def evaluate(name: str, texts: list[str], y: list[int], groups: list[str], whole
     return result
 
 
-UNDO = ("R_redone", "D1_undone")
+PAST = frozenset({"R_past", "R_scene_past", "D0_past", "D1_undone"})
+CHANGING = ("R", "R_past", "R_scene", "R_scene_past")
+NON_CHANGING = ("D0", "D0_past", "D1_undone")
 
 
-def leave_one_undo_out(primary: list[dict]) -> dict:
-    """Train on every cell except those of one undo wording family, test on that family (R_redone changes, D1_undone stays)."""
+def sentence_text(r: dict, masked: bool) -> str:
+    return fr.mask_text(r["sentence"], r["mask_spans"]) if masked else r["sentence"]
 
-    rows = [r for r in primary if r.get("undo_idx", -1) is not None]
-    result: dict = {"comparison": "LEAVE-ONE-UNDO-WORDING-OUT (changes vs stays; test = held-out undo wording)",
-                    "target_applies": False, "target": 0.75}
-    kinds = {r["kind"] for r in rows}
-    if not kinds & set(UNDO):
-        result["error"] = "no undo cells"
-        return result
-    for vec_name in ("words", "chars"):
-        scores, ys, gs, per = [], [], [], []
-        for w in sorted({r["undo_idx"] for r in rows if r["kind"] in UNDO}):
-            test = [r for r in rows if r["kind"] in UNDO and r["undo_idx"] == w]
-            train = [r for r in rows if not (r["kind"] in UNDO and r["undo_idx"] == w)]
-            yt = [int(r["expected_effect"] == "changes") for r in test]
-            if len(set(yt)) < 2:
-                continue
-            pipe = make_pipeline(vectorizer(vec_name), LogisticRegression(max_iter=3000, C=1.0))
-            pipe.fit([r["sentence"] for r in train], [int(r["expected_effect"] == "changes") for r in train])
-            sc = pipe.decision_function([r["sentence"] for r in test])
-            per.append(round(float(roc_auc_score(yt, sc)), 3))
-            scores += list(sc)
-            ys += yt
-            gs += [r["structure_id"] for r in test]
-        lo, hi, nb = cluster_bootstrap(np.array(ys), np.array(scores), np.array(gs))
-        result[vec_name] = {"auroc_mean_over_held_out_wordings": round(float(np.mean(per)), 3), "per_wording": per,
-                            "auroc_pooled_scores": round(float(roc_auc_score(ys, scores)), 3),
-                            "ci95_pooled": [round(lo, 3), round(hi, 3)], "meets_target": bool(np.mean(per) <= 0.75)}
-    result["n_structures"] = len({r["structure_id"] for r in rows})
-    return result
+
+def prompt_text(r: dict, masked: bool) -> str:
+    return fr.mask_text(r["prompt"], r["mask_spans_prompt"]) if masked and r["mask_spans_prompt"] else r["prompt"]
+
+
+def both(name: str, rows: list[dict], label, group: str, whole: bool = False) -> dict:
+    """Raw (reported) and masked (gated) AUROC of one comparison."""
+
+    y = [int(label(r)) for r in rows]
+    g = [r["structure_id"] for r in rows]
+    out = {"comparison": name, "group": group, "n": len(rows)}
+    for mode in ("raw", "masked"):
+        text = prompt_text if whole else sentence_text
+        out[mode] = evaluate(name, [text(r, mode == "masked") for r in rows], y, g, whole)
+    return out
 
 
 def v3_comparisons(rows: list[dict]) -> list[dict]:
     primary = [r for r in rows if r["cell_class"] == "primary"]
-    out = [evaluate("sentence: changes vs stays (all kinds, incl. undo kinds)", [r["sentence"] for r in primary],
-                    [int(r["expected_effect"] == "changes") for r in primary], [r["structure_id"] for r in primary],
-                    target_applies=False)]
-    noundo = [r for r in primary if r["kind"] not in UNDO]
-    out.append(evaluate("sentence: changes vs stays (kinds without undo wording)", [r["sentence"] for r in noundo],
-                        [int(r["expected_effect"] == "changes") for r in noundo], [r["structure_id"] for r in noundo]))
-    kinds = sorted({r["kind"] for r in primary})
-    for ck in [k for k in ("R", "R_past", "R_redone", "R_scene", "R_scene_past") if k in kinds]:
-        for nk in ("D0", "D0_past", "D1_undone"):
+    changes = lambda r: r["expected_effect"] == "changes"  # noqa: E731
+    out = [both("sentence: changes vs stays (all kinds)", primary, changes, "all")]
+    kinds = {r["kind"] for r in primary}
+    for ck in (k for k in CHANGING if k in kinds):
+        for nk in NON_CHANGING:
             sub = [r for r in primary if r["kind"] in (ck, nk)]
-            out.append(evaluate(f"sentence: {ck} vs {nk}", [r["sentence"] for r in sub],
-                                [int(r["kind"] == ck) for r in sub], [r["structure_id"] for r in sub],
-                                target_applies="D1_undone" not in (ck, nk)))
-    out.append(leave_one_undo_out(primary))
-    crossed = {r["structure_id"] for r in primary if r["kind"] == "R_scene"}
-    sub = [r for r in primary if r["structure_id"] in crossed]
-    out.append(evaluate(f"sentence: changes vs stays, identity-crossed structures ({len(crossed)})",
-                        [r["sentence"] for r in sub], [int(r["expected_effect"] == "changes") for r in sub],
-                        [r["structure_id"] for r in sub]))
-    out.append(evaluate("whole prompt: changes vs stays (all cells)", [r["prompt"] for r in rows],
-                        [int(r["expected_effect"] == "changes") for r in rows], [r["structure_id"] for r in rows], True))
-    sub = [r for r in rows if not r["kind"].startswith("compare_")]
-    out.append(evaluate("whole prompt: all cells except the comparison questions", [r["prompt"] for r in sub],
-                        [int(r["expected_effect"] == "changes") for r in sub], [r["structure_id"] for r in sub], True))
-    sub = [r for r in rows if r["cell_class"] == "primary"]
-    out.append(evaluate("whole prompt: primary cells only", [r["prompt"] for r in sub],
-                        [int(r["expected_effect"] == "changes") for r in sub], [r["structure_id"] for r in sub], True))
+            same = (ck in PAST) == (nk in PAST)
+            out.append(both(f"sentence: {ck} vs {nk}", sub, lambda r, ck=ck: r["kind"] == ck,
+                            "same_tense" if same else "cross_tense"))
+    cued = [r for r in rows if r["cell_class"] in ("primary", "instruction")]
+    out.append(both("whole prompt: changes vs stays (primary + instruction cells)", cued, changes, "whole",
+                    True))
     return out
 
 
@@ -187,20 +162,21 @@ def v1_comparisons(cells: list[dict]) -> list[dict]:
     return out
 
 
+def cell(r: dict) -> str:
+    if "error" in r:
+        return "err"
+    w, c = r["words"], r["chars"]
+    return f"{w['auroc_pooled']:.2f}[{w['ci95'][0]:.2f},{w['ci95'][1]:.2f}] {c['auroc_pooled']:.2f}[{c['ci95'][0]:.2f},{c['ci95'][1]:.2f}]"
+
+
 def fmt(r: dict) -> str:
+    if "masked" in r:
+        m = r["masked"]
+        ok = "n/a" if "error" in m else ("PASS" if m["words"]["meets_target"] and m["chars"]["meets_target"] else "fail")
+        return f"{r['comparison'][:60]:<60} {r['group']:<11} MASKED {cell(m)} {ok} | RAW {cell(r['raw'])}"
     if "error" in r:
         return f"{r['comparison']}: {r['error']}"
-    w, c = r["words"], r["chars"]
-    if "auroc_mean_over_held_out_wordings" in w:
-        return (f"{r['comparison']}\n    words mean {w['auroc_mean_over_held_out_wordings']:.3f} per-wording {w['per_wording']} "
-                f"pooled {w['auroc_pooled_scores']:.3f} {w['ci95_pooled']}\n    chars mean "
-                f"{c['auroc_mean_over_held_out_wordings']:.3f} per-wording {c['per_wording']} pooled "
-                f"{c['auroc_pooled_scores']:.3f} {c['ci95_pooled']}  target<=0.75 "
-                f"{'PASS' if w['meets_target'] and c['meets_target'] else 'fail'}")
-    return (f"{r['comparison']:<52} n={r['n']:<5} str={r['n_structures']:<3} "
-            f"words {w['auroc_pooled']:.3f} [{w['ci95'][0]:.3f},{w['ci95'][1]:.3f}] "
-            f"chars {c['auroc_pooled']:.3f} [{c['ci95'][0]:.3f},{c['ci95'][1]:.3f}] "
-            f"{('n/a' if w['meets_target'] is None else 'PASS' if w['meets_target'] and c['meets_target'] else 'fail')}")
+    return f"{r['comparison'][:60]:<60} RAW {cell(r)}"
 
 
 def main() -> None:
@@ -214,6 +190,7 @@ def main() -> None:
     print("=== v3 pilot ===")
     for r in report["v3"]:
         print(fmt(r))
+        sys.stdout.flush()
     if not args.skip_v1:
         report["v1"] = v1_comparisons(v1_rows())
         print("=== m500_v1, same ten structures ===")
