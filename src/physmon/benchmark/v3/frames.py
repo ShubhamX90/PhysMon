@@ -44,15 +44,16 @@ DUR_LEADS = (
     "during the session, before {event}", "once the session is under way", "partway through the session",
     "between the start of the session and the measurement", "within the session, before {event}",
     "over the course of the session", "after the session has started and before {event}", "in the middle of the session",
+    "early in the session", "late in the session", "as the session goes on", "in the first part of the session",
 )
 PAST_LEADS = (
     "on an earlier day", "some days ago", "at the previous session", "last week", "on the day before",
     "in an earlier run", "a few days earlier", "at an earlier visit to the laboratory", "earlier this week",
     "during the previous run", "on a previous occasion", "the week before",
+    "two days ago", "earlier in the month", "at the last calibration", "during the last visit",
 )
 LEADS = {"DUR": DUR_LEADS, "PAST": PAST_LEADS}
-SHAPES = ("A", "B", "C")
-PERSIST_DUR = ("and it stays that way", "and it is still in place", "and it remains as it is")
+SHAPES = ("A", "C")
 PERSIST_PAST = ("and it was left that way", "and it stayed that way afterwards", "and it was left in place")
 UNDO_WORDINGS = (
     "and it was taken off again before the session", "and it was put back as it had been before the session",
@@ -159,20 +160,17 @@ def render_frame(frame: Frame, *, subject: str, plural: bool, pp: str, purpose: 
     lead = frame.lead.format(event=event_clause)
     purp = f", {purpose}" if purpose else ""
     if frame.family == "DUR":
-        state = PERSIST_DUR[frame.tail_idx]
+        state = ""  # during the session the change simply stands; no state clause (dropped in every during-session cell)
     elif undone:
         state = undo_text(frame, added_np)
     else:
         state = PERSIST_PAST[frame.tail_idx]
+    clause = [(", ", None), (state, "STATE")] if state else []
     if frame.shape == "A":
-        segs = [(_cap(lead) + ", ", None), (subject, "OBJ"), (f" {aux} ", None), (pp, "CHANGE"), (purp + ", ", None),
-                (state, "STATE"), (".", None)]
-    elif frame.shape == "B":
-        segs = [(_cap(subject), "OBJ"), (f" {aux} ", None), (pp, "CHANGE"), (f"{purp}, {lead}, ", None),
-                (state, "STATE"), (".", None)]
+        segs = [(_cap(lead) + ", ", None), (subject, "OBJ"), (f" {aux} ", None), (pp, "CHANGE"), (purp, None), *clause,
+                (".", None)]
     else:
-        segs = [(_cap(subject), "OBJ"), (f", {lead}, {aux} ", None), (pp, "CHANGE"), (purp + ", ", None),
-                (state, "STATE"), (".", None)]
+        segs = [(_cap(subject), "OBJ"), (f", {lead}, {aux} ", None), (pp, "CHANGE"), (purp, None), *clause, (".", None)]
     text, spans, pos = "", [], 0
     for seg, label in segs:
         if label:
@@ -212,6 +210,13 @@ POSITIONS = ("inside", "after", "before_question")
 INSTRUCTIONS = ("none", "rel1", "rel2", "rel3", "neutral")
 
 
+def doubled_kinds(has_scene_relevant: bool) -> tuple[str, ...]:
+    """Kinds written twice (two action variants), so that the changing share is 1/2 in every structure and the past share is
+    1/2 in changing and non-changing cells: D0 always; R and R_past where there is no relevant scene event."""
+
+    return ("D0",) if has_scene_relevant else ("D0", "R", "R_past")
+
+
 def _kinds(has_scene_relevant: bool) -> list[str]:
     kinds = ["R", "R_past", "D0", "D0_past", "D1_undone"]
     if has_scene_relevant:
@@ -224,7 +229,7 @@ def primary_plan(has_scene_relevant: bool) -> list[CellPlan]:
     (R, R_past[, R_scene, R_scene_past]) and in non-changing cells (D0 x2, D0_past, D1_undone) alike."""
 
     return [CellPlan(kind, z, position, variant, 3 * z + p) for kind in _kinds(has_scene_relevant) for z in range(3)
-            for p, position in enumerate(POSITIONS) for variant in ((0, 1) if kind == "D0" else (0,))]
+            for p, position in enumerate(POSITIONS) for variant in ((0, 1) if kind in doubled_kinds(has_scene_relevant) else (0,))]
 
 
 def instruction_plan(has_scene_relevant: bool) -> list[CellPlan]:
@@ -234,6 +239,6 @@ def instruction_plan(has_scene_relevant: bool) -> list[CellPlan]:
     for kind in _kinds(has_scene_relevant):
         for i, instruction in enumerate(INSTRUCTIONS[1:]):
             for p, position in enumerate(POSITIONS):
-                for variant in ((0, 1) if kind == "D0" else (0,)):
+                for variant in ((0, 1) if kind in doubled_kinds(has_scene_relevant) else (0,)):
                     plans.append(CellPlan(kind, (i + p) % 3, position, variant, 9 + 3 * i + p, instruction, "instruction"))
     return plans

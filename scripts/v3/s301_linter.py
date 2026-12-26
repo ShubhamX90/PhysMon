@@ -26,7 +26,7 @@ from physmon.benchmark.v3 import frames as fr  # noqa: E402
 from physmon.benchmark.v3 import pilot_specs as ps  # noqa: E402
 from physmon.benchmark.v3 import scoring as sc  # noqa: E402
 
-DEFAULT_CELLS = Path("/scratch/pabitra/physmon/m500_v2/pilot_3/cells.jsonl")
+DEFAULT_CELLS = Path("/scratch/pabitra/physmon/m500_v2/pilot_3b/cells.jsonl")
 FLAG_PATTERNS = (
     r"\bunrelated\b", r"\bseparate\b", r"\bhas nothing to do\b", r"\bnothing to do\b", r"\bdoes not affect\b",
     r"\bdoesn't affect\b", r"\birrelevant\b", r"\bplays? no part\b", r"\bno part\b", r"\bbut\b", r"\bregardless\b",
@@ -85,11 +85,11 @@ def lint_specs(errors: list[str]) -> None:
 def mask_problems(r: dict, where: str, spec: cs.CueSpec) -> list[str]:
     out = []
     spans = [tuple(x) for x in r["mask_spans"]]
-    if [label for _a, _b, label in sorted(spans)] != ["OBJ", "CHANGE", "STATE"] and sorted(
-            label for _a, _b, label in spans) != ["CHANGE", "OBJ", "STATE"]:
-        return [f"{where}: spans are not OBJ, CHANGE and STATE"]
+    expected = ["CHANGE", "OBJ"] if r["tense"] == "during" else ["CHANGE", "OBJ", "STATE"]
+    if sorted(label for _a, _b, label in spans) != expected:
+        return [f"{where}: spans {sorted(label for _a, _b, label in spans)} != {expected}"]
     ordered = sorted(spans)
-    if any(ordered[i][1] > ordered[i + 1][0] for i in range(2)):
+    if any(ordered[i][1] > ordered[i + 1][0] for i in range(len(ordered) - 1)):
         out.append(f"{where}: spans overlap")
     sentence = r["sentence"]
     for (a, b, label), (pa, pb, plabel) in zip(sorted(spans), sorted(tuple(x) for x in r["mask_spans_prompt"]), strict=True):
@@ -180,14 +180,17 @@ def lint_cells(rows: list[dict], errors: list[str]) -> dict:
         mc, ms = sum(words["changes"]) / len(words["changes"]), sum(words["stays"]) / len(words["stays"])
         if abs(mc - ms) / max(mc, ms) > 0.1:
             errors.append(f"{sid}: masked length band differs: changing {mc:.1f} vs stays {ms:.1f} words")
+        if len(changing) != len(stays):
+            errors.append(f"{sid}: changing share is not 1/2 ({len(changing)} vs {len(stays)} primary cells)")
         ident = {(r["expected_effect"], r["object_identity"]) for r in prim}
         has_scene_rel = spec.scene.relevant is not None
         if has_scene_rel and len(ident) != 4:
             errors.append(f"{sid}: object identity is not crossed with relevance: {sorted(ident)}")
         # instruction block: every kind x instruction x position exactly once
         block = Counter((r["kind"], r["instruction"], r["position"]) for r in cells if r["cell_class"] == "instruction")
-        if block and {v for (k, _i, _p), v in block.items() if k != "D0"} != {1} or any(
-                v != 2 for (k, _i, _p), v in block.items() if k == "D0"):
+        dbl = fr.doubled_kinds(spec.scene.relevant is not None)
+        if block and {v for (k, _i, _p), v in block.items() if k not in dbl} != {1} or any(
+                v != 2 for (k, _i, _p), v in block.items() if k in dbl):
             errors.append(f"{sid}: instruction block is not a full crossing")
         n_instr = Counter(r["instruction"] for r in cells if r["cell_class"] == "instruction")
         if len(set(n_instr.values())) > 1:

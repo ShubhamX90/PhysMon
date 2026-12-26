@@ -7,6 +7,7 @@ three structures with a relevant scene-object event are new and pass the same va
 
 from __future__ import annotations
 
+import dataclasses
 import importlib
 
 from physmon.benchmark.v2 import graph as gr
@@ -73,8 +74,8 @@ SPECS["S458"] = CueSpec(
                 ("lengthened by a further {v} {u} section fitted to its end",
                  "extended by a further {v} {u} of section fitted to its end"),
                 relevant=SceneRelevant(
-                    ("lengthened by fitting it into the column of the enlarger as a further {v} {u} section, the head still at its top",
-                     "extended by adding it to the column of the enlarger as a further {v} {u} of column, the head still at its top"),
+                    ("fitted into the column of the enlarger as a further {v} {u} section, the head still at its top",
+                     "added to the column of the enlarger as a further {v} {u} of column, the head still at its top"),
                     "T", "add", "cm", (20.0, 28.0, 35.0),
                     "A column section fitted into the column lifts the head by its length, so T becomes T + q.")),
     ("as the lab manual suggests", "for the record", "after a short check"), DECOY,
@@ -102,10 +103,10 @@ SPECS["S475"] = CueSpec(
                 ("wound over with a further {v} {u} layer of the same lagging, in perfect thermal contact with the layer beneath",
                  "built up by a further {v} {u} of the same lagging, wound on in perfect thermal contact"),
                 relevant=SceneRelevant(
-                    ("wound over the lagging on the pipe as a further {v} {u} layer of the same lagging, in perfect thermal contact "
-                     "with the layer beneath",
-                     "built up on the pipe by a further {v} {u} of the same lagging from the roll, wound on in perfect thermal "
-                     "contact"),
+                    ("wound over the lagging on the pipe as a further {v} {u} layer, in perfect thermal contact with the layer "
+                     "beneath",
+                     "wound from the roll onto the pipe as a layer {v} {u} thick, in perfect thermal contact with the layer "
+                     "beneath"),
                     "t", "add", "mm", (11.0, 16.0, 21.0),
                     "A layer of the same lagging wound over the pipe adds its thickness, so t becomes t + q.")),
     ("as the lab manual suggests", "for the record", "after a short check"), DECOY,
@@ -164,15 +165,13 @@ SPECS["S505"] = CueSpec(
                "extended by a further {v} {u} of the same pipe, joined end to end, level and of the same bore"),
               (30.0, 55.0, 90.0), "the extra pipe"),
     "the head", "is worked out",
-    SceneObject("the length of pipe on the floor", False, "A length of the same pipe lies level on the floor beside the pump.",
+    SceneObject("the coil of pipe", False, "A coil of the same pipe lies on the floor beside the pump.",
                 "length", "m", ("lengthened by joining a further {v} {u} of the same pipe to its end, level, of the same bore and without a step",
                  "extended by a further {v} {u} of the same pipe, joined end to end, level and of the same bore"),
                 relevant=SceneRelevant(
-                    ("lengthened by joining a further {v} {u} of the same pipe to the outlet end of the pipe, level, of the same "
-                     "bore and without a step",
-                     "extended by a further {v} {u} of the same pipe, joined end to end to the outlet of the pipe, level and "
-                     "of the same bore"),
-                    "L", "add", "m", (30.0, 55.0, 90.0),
+                    ("joined end to end to the outlet of the pipe as a further {v} {u} length, level and of the same bore",
+                     "fitted without a step to the outlet end of the pipe, level, of the same bore, {v} {u} long"),
+                    "L", "add", "m", (10.0, 15.0, 22.0),
                     "A further length of the same level pipe joined end to end adds its length, so L becomes L + q.")),
     ("as the lab manual suggests", "for the record", "after a short check"), DECOY,
     (("When today's session begins the pipe is {L} m long, measured along the pipe.",
@@ -301,8 +300,8 @@ SPECS["S656"] = CueSpec(
                 ("built up with a further {v} {u} of sheets of the same material laid flat in it",
                  "thickened by a further {v} {u} of the same bolus material, laid flat in the rack"),
                 relevant=SceneRelevant(
-                    ("built up on the stack in the beam by a further {v} {u} of sheets of the same material laid flat",
-                     "thickened on the stack in the beam by a further {v} {u} of the same bolus material from the rack, laid flat"),
+                    ("emptied onto the stack in the beam, its sheets {v} {u} thick in all",
+                     "unloaded onto the stack in the beam, {v} {u} of sheets in all, laid flat"),
                     "tb", "add", "cm", (1.2, 2.6, 3.9),
                     "Sheets of the same bolus material laid flat on the stack add their thickness to it, so tb becomes tb + q."),
                 values=(1.2, 2.6, 3.9)),
@@ -317,3 +316,22 @@ SPECS["S656"] = CueSpec(
     (Formula("range R = R_ref (E/E_ref)^p", "model_specific"),
      Formula("a layer of thickness t and relative stopping power s takes away range s t", "model_specific")),
     notes="Relevant scene event: the rack's sheets laid on the stack (add).")
+
+
+# Pilot 3b: the D0 action on the scene object is its own natural action (never the R phrase moved onto another object), with
+# amounts in proportion to the object. The relevant scene events (R_scene) keep their own values and phrases above.
+_D0_ACTIONS: dict[str, tuple[tuple[str, ...], tuple[float, ...]]] = {
+    "S425": (("charged from its own supply with {v} {u}", "topped up with {v} {u} of charge"), (0.4, 0.9, 1.4)),
+    "S458": (("sawn shorter by {v} {u}", "trimmed by {v} {u} at one end"), (4.5, 6.5, 9.0)),
+    "S475": (("trimmed along its edge by {v} {u}", "shortened by {v} {u} at its end"), (12.0, 18.0, 25.0)),
+    "S496": (("drawn out on its piston until the chamber holds {v} {u}",
+              "pushed in on its piston until the chamber holds {v} {u}"), (3.5, 6.5, 9.5)),
+    "S505": (("sawn shorter by {v} {u}", "trimmed by {v} {u} at one end"), (0.9, 1.8, 3.0)),
+    "S551": (("slid {v} {u} along its rail", "moved {v} {u} along the rail"), (3.0, 8.0, 11.0)),
+    "S606": (("moved {v} {u} along its stand", "raised {v} {u} on its stand"), (15.0, 40.0, 60.0)),
+    "S620": (("shifted {v} {u} along their slides", "wound outward {v} {u} on their slide screws"), (4.0, 9.0, 12.0)),
+    "S629": (("warmed by its controller by {v} {u}", "turned up at its controller by {v} {u}"), (15.0, 25.0, 40.0)),
+    "S656": (("restocked with {v} {u} of sheets", "stacked {v} {u} higher"), (2.0, 4.5, 8.0)),
+}
+for _sid, (_pp, _values) in _D0_ACTIONS.items():
+    SPECS[_sid] = dataclasses.replace(SPECS[_sid], scene=dataclasses.replace(SPECS[_sid].scene, pp=_pp, values=_values))

@@ -33,7 +33,7 @@ from sklearn.metrics import roc_auc_score  # noqa: E402
 from sklearn.model_selection import GroupKFold  # noqa: E402
 from sklearn.pipeline import make_pipeline  # noqa: E402
 
-DEFAULT_V3 = Path("/scratch/pabitra/physmon/m500_v2/pilot_3/cells.jsonl")
+DEFAULT_V3 = Path("/scratch/pabitra/physmon/m500_v2/pilot_3b/cells.jsonl")
 V1 = ROOT / "data/v2/dataset/m500_v1/cells.jsonl"
 PILOT = ("S425", "S458", "S475", "S496", "S505", "S551", "S606", "S620", "S629", "S656")
 TARGET = 0.60

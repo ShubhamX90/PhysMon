@@ -167,8 +167,9 @@ def test_position_and_instruction_balance(built):
         for kind in {k for k, _ in prim}:
             assert len({prim[(kind, p)] for p in asm.POSITIONS}) == 1
         block = Counter((r["kind"], r["instruction"], r["position"]) for r in cells if r["cell_class"] == "instruction")
-        assert {v for (k, _i, _p), v in block.items() if k != "D0"} == {1}
-        assert {v for (k, _i, _p), v in block.items() if k == "D0"} == {2}
+        dbl = fr.doubled_kinds(ps.SPECS[sid].scene.relevant is not None)
+        assert {v for (k, _i, _p), v in block.items() if k not in dbl} == {1}
+        assert {v for (k, _i, _p), v in block.items() if k in dbl} == {2}
         assert {r["instruction"] for r in cells if r["cell_class"] == "instruction"} == {"rel1", "rel2", "rel3", "neutral"}
     lengths = {k: len(v.split()) for k, v in asm.INSTRUCTION_TEXT.items() if v}
     assert max(lengths.values()) - min(lengths.values()) <= 3
@@ -185,7 +186,11 @@ def test_tense_and_purpose_are_matched_across_relevance(built):
                             sum(r["tense"] == "past" for r in st) / len(st), abs_tol=1e-9)
         # both tense variants of every pair; D0 is written twice so the past share matches
         n = Counter(r["kind"] for r in prim)
-        assert n["R"] == n["R_past"] == n["D0_past"] == n["D1_undone"] == n["D0"] // 2
+        scene = ps.SPECS[sid].scene.relevant is not None
+        assert n["D0_past"] == n["D1_undone"] == n["D0"] // 2
+        assert n["R"] == n["R_past"] == (n["D0_past"] if scene else n["D0"])
+        # the changing share is 1/2 in every structure (so base-text vocabulary cannot predict it)
+        assert len(ch) == len(st)
         # object identity crossed with relevance where a scene event is relevant
         if ps.SPECS[sid].scene.relevant is not None:
             assert {(r["expected_effect"], r["object_identity"]) for r in prim} >= {
@@ -265,14 +270,15 @@ def test_mask_spans_cover_the_right_text(rows):
     for r in cued:
         spec = ps.SPECS[r["structure_id"]]
         spans = {label: (a, b) for a, b, label in r["mask_spans"]}
-        assert set(spans) == {"OBJ", "CHANGE", "STATE"}
+        assert set(spans) == ({"OBJ", "CHANGE"} if r["tense"] == "during" else {"OBJ", "CHANGE", "STATE"})
         a, b = spans["OBJ"]
         assert r["sentence"][a:b].lower() in {x.lower() for x in (
             spec.target_np, spec.scene.short, spec.distractor.np, spec.distractor.incompat_np)}
         a, b = spans["CHANGE"]
         assert rv._fmt(r["value"]) in r["sentence"][a:b]
-        a, b = spans["STATE"]
-        assert r["sentence"][a:b].startswith("and ")
+        if "STATE" in spans:
+            a, b = spans["STATE"]
+            assert r["sentence"][a:b].startswith("and ")
         for (a0, b0, _l0), (a1, b1, _l1) in zip(sorted(r["mask_spans"]), sorted(r["mask_spans_prompt"]), strict=True):
             assert r["prompt"][a1:b1] == r["sentence"][a0:b0]
 
@@ -282,7 +288,8 @@ def test_masked_text_hides_identity_amount_and_state(rows):
     for r in prim:
         masked = fr.mask_text(r["sentence"], r["mask_spans"])
         assert not re.search(r"\d", masked)
-        assert "<OBJ>" in masked and "<CHANGE>" in masked and "<STATE>" in masked
+        assert "<OBJ>" in masked and "<CHANGE>" in masked
+        assert ("<STATE>" in masked) == (r["tense"] == "past")
     # R, D0 and R_scene of one structure, group and tense share one frame, so their masked sentences are identical
     by_key = {}
     for r in prim:
