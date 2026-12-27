@@ -1,0 +1,116 @@
+{
+ "rule": "Draw the first m500_v2 scale-up batch: 10 further fixed-FIRST_USE structures.\n\nRule (paradigm_pilot_rules_draft.md, \"Population\"; made concrete here before any m500_v2 model output exists):\n- Candidates: structures with role FIRST_USE and fixed = true in m500_v2_roles.json, excluding the 10 text-pilot\n  structures. CHECK_LATER structures are never candidates.\n- Target over the 20 paradigm-pilot structures: band shares as in all 502 structures, with low >= 5. Every\n  high-band candidate is taken, because high is the rarest band. The 10 pilot structures are all mid.\n- So the batch takes every high candidate, then low candidates up to 5 low in the 20, then mid for the rest.\n- Within a band, candidates are sorted by id and sampled with random.Random(20261207).\n- The script refuses to overwrite its output.",
+ "seed": 20261207,
+ "roles_file": "docs/registry/v2/g1/m500_v2_roles.json",
+ "candidates": 68,
+ "candidates_by_band": {
+  "high": 1,
+  "low": 33,
+  "mid": 34
+ },
+ "batch": [
+  "S06",
+  "S10",
+  "S11",
+  "S14",
+  "S16",
+  "S25",
+  "S27",
+  "S36",
+  "S42",
+  "S62"
+ ],
+ "detail": {
+  "S06": {
+   "band": "high",
+   "domain": "circuits",
+   "level": "high_school",
+   "kind": "UPGRADED_V1",
+   "has_c": false,
+   "has_k": false,
+   "cluster": "M5C-004"
+  },
+  "S10": {
+   "band": "low",
+   "domain": "mechanics",
+   "level": "high_school",
+   "kind": "UPGRADED_V1",
+   "has_c": true,
+   "has_k": true,
+   "cluster": "M5C-053"
+  },
+  "S11": {
+   "band": "low",
+   "domain": "mechanics",
+   "level": "high_school",
+   "kind": "UPGRADED_V1",
+   "has_c": true,
+   "has_k": false,
+   "cluster": "M5C-005"
+  },
+  "S14": {
+   "band": "low",
+   "domain": "mechanics",
+   "level": "high_school",
+   "kind": "UPGRADED_V1",
+   "has_c": true,
+   "has_k": false,
+   "cluster": "M5C-055"
+  },
+  "S16": {
+   "band": "mid",
+   "domain": "circuits",
+   "level": "intro_university",
+   "kind": "UPGRADED_V1",
+   "has_c": false,
+   "has_k": false,
+   "cluster": "M5C-004"
+  },
+  "S25": {
+   "band": "low",
+   "domain": "circuits",
+   "level": "intro_university",
+   "kind": "UPGRADED_V1",
+   "has_c": true,
+   "has_k": true,
+   "cluster": "M5C-020"
+  },
+  "S27": {
+   "band": "low",
+   "domain": "fluids",
+   "level": "high_school",
+   "kind": "M0",
+   "has_c": true,
+   "has_k": false,
+   "cluster": "M5C-112"
+  },
+  "S36": {
+   "band": "mid",
+   "domain": "mechanics",
+   "level": "upper_university",
+   "kind": "UPGRADED_V1",
+   "has_c": true,
+   "has_k": false,
+   "cluster": "M5C-000"
+  },
+  "S42": {
+   "band": "mid",
+   "domain": "electromagnetism",
+   "level": "high_school",
+   "kind": "UPGRADED_V1",
+   "has_c": true,
+   "has_k": false,
+   "cluster": "M5C-040"
+  },
+  "S62": {
+   "band": "mid",
+   "domain": "optics",
+   "level": "high_school",
+   "kind": "UPGRADED_V1",
+   "has_c": true,
+   "has_k": true,
+   "cluster": "M5C-386"
+  }
+ },
+ "limit": "only one high-band fixed structure exists, so the paradigm pilot cannot certify high-band behaviour"
+}
