@@ -201,3 +201,19 @@ Recorded strengths to keep:
    - compare_ratio is randomised per structure.
    - K values must include in-regime values within a factor of 1.5 of the regime boundary, so that K tests a condition.
 8. **All per-structure blockers and majors in the review are fixed** on the 10 structures (S620 fibres and "no other pull", S629 chamber and controller set-point, S458 refocus statement, S496 300 K bath, chamber mechanism and tube volume, S505 pump naming and cooling water, S425 D2 and lining, and the rest). Then a second adversarial review is run on the 10 before the freeze.
+
+## 8. Decisions after pilot 5c (2026-12-27)
+
+1. **Tier E becomes a compact descriptive set.**
+   - Pilot 5c's freely written tier E (1,200 sentences for 10 structures) carries strong surface cues: masked pooled AUROC 0.82, and R vs D0 different-kind 0.95. It would also take about half the exam budget (about 119,000 judge items at 502 structures).
+   - Its purpose, generalisation to natural phrasing, needs breadth across structures, not depth within one. So tier E is now one natural sentence for each of six kinds (R, D0 same kind, D2, D1_undone, R_past, N) per structure: instance 0, one position (after the context), the final question and Q_state.
+   - Every sentence is judged in context.
+   - The classifier and per-cell predictability are reported. Tier E is descriptive only (§7.3 stands).
+2. **"Repeated" and "redone" wording occurs in both classes.** A D1_redone_undone kind is added (changed, undone, redone, undone again before the measurement), so that no word occurs only in changing kinds. The counterbalance gate also checks single words, not only declared features.
+3. **Shorter persist and undo clauses.** Token-equal clause pairs are chosen for brevity first; the target is at most 9 words per clause. Equal token counts may be met per tokenizer through tokenizer-specific variants (recorded) instead of long padded clauses.
+4. **Exam budget.** Per structure the exam has:
+   - one slots packet: the per-structure slots in context plus 12 seeded full prompts covering both instances, both orders, all positions and N;
+   - one tier-E packet (both passes);
+   - pool entries judged once for the whole dataset.
+   That is about 4 GPT calls per structure, roughly twice the per-structure judging of the earlier waves.
+5. The second adversarial review (running) decides whether the 10 are ready. Its findings and the four items above go into pilot 5d. After pilot 5d, the schema freezes.

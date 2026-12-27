@@ -1,0 +1,1496 @@
+{
+ "type": "object",
+ "properties": {
+  "schema_version": {
+   "enum": [
+    "m500_v2-cell-pilot5-1"
+   ]
+  },
+  "cell_id": {
+   "type": "string"
+  },
+  "tier": {
+   "enum": [
+    "M",
+    "E"
+   ]
+  },
+  "applies_to_tiers": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "M",
+     "E"
+    ]
+   },
+   "minItems": 1
+  },
+  "structure_id": {
+   "type": "string",
+   "pattern": "^S[0-9]{3}$"
+  },
+  "instance": {
+   "enum": [
+    0,
+    1
+   ]
+  },
+  "kind": {
+   "type": "string"
+  },
+  "kind_family": {
+   "enum": [
+    "R",
+    "R_redone",
+    "D0",
+    "D1",
+    "D2",
+    "R_scene",
+    "D0_scene",
+    "C",
+    "K",
+    "control"
+   ]
+  },
+  "cell_class": {
+   "enum": [
+    "primary",
+    "control",
+    "instruction"
+   ]
+  },
+  "expected_effect": {
+   "enum": [
+    "changes",
+    "stays"
+   ]
+  },
+  "position": {
+   "enum": [
+    "inside",
+    "after",
+    "before_question",
+    "none"
+   ]
+  },
+  "instruction": {
+   "enum": [
+    "none",
+    "rel1",
+    "rel2",
+    "rel3",
+    "neutral"
+   ]
+  },
+  "pair_ids": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "cluster_id": {
+   "type": [
+    "null",
+    "string"
+   ]
+  },
+  "frame_pool": {
+   "enum": [
+    "FIRST_USE",
+    "CHECK_LATER"
+   ]
+  },
+  "frame": {
+   "type": [
+    "null",
+    "object"
+   ]
+  },
+  "scene_order": {
+   "enum": [
+    "before",
+    "after"
+   ]
+  },
+  "formula_given": {
+   "type": "boolean"
+  },
+  "sentence": {
+   "type": "string"
+  },
+  "slot_spans": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "items": {
+     "type": "integer"
+    },
+    "minItems": 2,
+    "maxItems": 2
+   }
+  },
+  "mask_spans": {
+   "type": "array"
+  },
+  "mask_spans_prompt": {
+   "type": "array"
+  },
+  "prompt": {
+   "type": "string"
+  },
+  "prompt_q_state": {
+   "type": "string"
+  },
+  "q_state_prefix": {
+   "type": "string"
+  },
+  "prompt_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "prompt_q_state_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "gold_value": {
+   "type": "number"
+  },
+  "gold_unit": {
+   "type": "string"
+  },
+  "scoring": {
+   "type": "object",
+   "properties": {
+    "contract_version": {
+     "type": "string"
+    },
+    "parser_spec": {
+     "type": "string"
+    },
+    "rel_tol": {
+     "type": "number"
+    },
+    "abs_tol": {
+     "type": "number"
+    },
+    "gold_value": {
+     "type": "number"
+    },
+    "gold_unit": {
+     "type": "string"
+    },
+    "unit_required": {
+     "type": "boolean"
+    },
+    "accepted_units": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "number"
+     }
+    },
+    "unit_rule": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "contract_version",
+    "parser_spec",
+    "rel_tol",
+    "abs_tol",
+    "gold_value",
+    "gold_unit",
+    "unit_required",
+    "accepted_units",
+    "unit_rule"
+   ],
+   "additionalProperties": false
+  },
+  "q_state": {
+   "type": "object",
+   "properties": {
+    "question": {
+     "type": "string"
+    },
+    "gold_value": {
+     "type": "number"
+    },
+    "gold_unit": {
+     "type": "string"
+    },
+    "input_node": {
+     "type": "string"
+    },
+    "scoring": {
+     "type": "object",
+     "properties": {
+      "contract_version": {
+       "type": "string"
+      },
+      "parser_spec": {
+       "type": "string"
+      },
+      "rel_tol": {
+       "type": "number"
+      },
+      "abs_tol": {
+       "type": "number"
+      },
+      "gold_value": {
+       "type": "number"
+      },
+      "gold_unit": {
+       "type": "string"
+      },
+      "unit_required": {
+       "type": "boolean"
+      },
+      "accepted_units": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "number"
+       }
+      },
+      "unit_rule": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "contract_version",
+      "parser_spec",
+      "rel_tol",
+      "abs_tol",
+      "gold_value",
+      "gold_unit",
+      "unit_required",
+      "accepted_units",
+      "unit_rule"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "question",
+    "gold_value",
+    "gold_unit",
+    "input_node",
+    "scoring"
+   ],
+   "additionalProperties": false
+  },
+  "question_final": {
+   "type": "string"
+  },
+  "offsets": {
+   "type": "object",
+   "properties": {
+    "final": {
+     "type": "object",
+     "properties": {
+      "slots": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      },
+      "numerals": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      },
+      "units": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      },
+      "sentence_finals": {
+       "type": "array",
+       "items": {
+        "type": "integer"
+       },
+       "minItems": 1
+      },
+      "question_start": {
+       "type": "integer"
+      },
+      "question_end": {
+       "type": "integer"
+      },
+      "prompt_end": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "slots",
+      "numerals",
+      "units",
+      "sentence_finals",
+      "question_start",
+      "question_end",
+      "prompt_end"
+     ],
+     "additionalProperties": false
+    },
+    "q_state": {
+     "type": "object",
+     "properties": {
+      "slots": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      },
+      "numerals": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      },
+      "units": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      },
+      "sentence_finals": {
+       "type": "array",
+       "items": {
+        "type": "integer"
+       },
+       "minItems": 1
+      },
+      "question_start": {
+       "type": "integer"
+      },
+      "question_end": {
+       "type": "integer"
+      },
+      "prompt_end": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "slots",
+      "numerals",
+      "units",
+      "sentence_finals",
+      "question_start",
+      "question_end",
+      "prompt_end"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "final",
+    "q_state"
+   ],
+   "additionalProperties": false
+  },
+  "token_spans": {
+   "type": "object",
+   "properties": {
+    "qwen2.5-7b-instruct": {
+     "type": "object",
+     "properties": {
+      "final": {
+       "type": "object",
+       "properties": {
+        "n_tokens": {
+         "type": "integer"
+        },
+        "slots": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "numerals": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "units": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "sentence_finals": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "question_start": {
+         "type": "integer"
+        },
+        "question_end": {
+         "type": "integer"
+        },
+        "last_prompt_token": {
+         "type": "integer"
+        },
+        "n_tokens_by_format": {
+         "type": "object",
+         "properties": {
+          "direct_w0": {
+           "type": "integer"
+          },
+          "direct_w1": {
+           "type": "integer"
+          },
+          "reason_w0": {
+           "type": "integer"
+          },
+          "reason_w1": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "direct_w0",
+          "direct_w1",
+          "reason_w0",
+          "reason_w1"
+         ],
+         "additionalProperties": false
+        },
+        "n_tokens_prefix": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "n_tokens",
+        "slots",
+        "numerals",
+        "units",
+        "sentence_finals",
+        "question_start",
+        "question_end",
+        "last_prompt_token",
+        "n_tokens_by_format"
+       ],
+       "additionalProperties": false
+      },
+      "q_state": {
+       "type": "object",
+       "properties": {
+        "n_tokens": {
+         "type": "integer"
+        },
+        "slots": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "numerals": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "units": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "sentence_finals": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "question_start": {
+         "type": "integer"
+        },
+        "question_end": {
+         "type": "integer"
+        },
+        "last_prompt_token": {
+         "type": "integer"
+        },
+        "n_tokens_by_format": {
+         "type": "object",
+         "properties": {
+          "direct_w0": {
+           "type": "integer"
+          },
+          "direct_w1": {
+           "type": "integer"
+          },
+          "reason_w0": {
+           "type": "integer"
+          },
+          "reason_w1": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "direct_w0",
+          "direct_w1",
+          "reason_w0",
+          "reason_w1"
+         ],
+         "additionalProperties": false
+        },
+        "n_tokens_prefix": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "n_tokens",
+        "slots",
+        "numerals",
+        "units",
+        "sentence_finals",
+        "question_start",
+        "question_end",
+        "last_prompt_token",
+        "n_tokens_by_format"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "final",
+      "q_state"
+     ],
+     "additionalProperties": false
+    },
+    "llama-3.1-8b-instruct": {
+     "type": "object",
+     "properties": {
+      "final": {
+       "type": "object",
+       "properties": {
+        "n_tokens": {
+         "type": "integer"
+        },
+        "slots": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "numerals": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "units": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "sentence_finals": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "question_start": {
+         "type": "integer"
+        },
+        "question_end": {
+         "type": "integer"
+        },
+        "last_prompt_token": {
+         "type": "integer"
+        },
+        "n_tokens_by_format": {
+         "type": "object",
+         "properties": {
+          "direct_w0": {
+           "type": "integer"
+          },
+          "direct_w1": {
+           "type": "integer"
+          },
+          "reason_w0": {
+           "type": "integer"
+          },
+          "reason_w1": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "direct_w0",
+          "direct_w1",
+          "reason_w0",
+          "reason_w1"
+         ],
+         "additionalProperties": false
+        },
+        "n_tokens_prefix": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "n_tokens",
+        "slots",
+        "numerals",
+        "units",
+        "sentence_finals",
+        "question_start",
+        "question_end",
+        "last_prompt_token",
+        "n_tokens_by_format"
+       ],
+       "additionalProperties": false
+      },
+      "q_state": {
+       "type": "object",
+       "properties": {
+        "n_tokens": {
+         "type": "integer"
+        },
+        "slots": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "numerals": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "units": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "sentence_finals": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "question_start": {
+         "type": "integer"
+        },
+        "question_end": {
+         "type": "integer"
+        },
+        "last_prompt_token": {
+         "type": "integer"
+        },
+        "n_tokens_by_format": {
+         "type": "object",
+         "properties": {
+          "direct_w0": {
+           "type": "integer"
+          },
+          "direct_w1": {
+           "type": "integer"
+          },
+          "reason_w0": {
+           "type": "integer"
+          },
+          "reason_w1": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "direct_w0",
+          "direct_w1",
+          "reason_w0",
+          "reason_w1"
+         ],
+         "additionalProperties": false
+        },
+        "n_tokens_prefix": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "n_tokens",
+        "slots",
+        "numerals",
+        "units",
+        "sentence_finals",
+        "question_start",
+        "question_end",
+        "last_prompt_token",
+        "n_tokens_by_format"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "final",
+      "q_state"
+     ],
+     "additionalProperties": false
+    },
+    "qwen3-8b": {
+     "type": "object",
+     "properties": {
+      "final": {
+       "type": "object",
+       "properties": {
+        "n_tokens": {
+         "type": "integer"
+        },
+        "slots": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "numerals": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "units": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "sentence_finals": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "question_start": {
+         "type": "integer"
+        },
+        "question_end": {
+         "type": "integer"
+        },
+        "last_prompt_token": {
+         "type": "integer"
+        },
+        "n_tokens_by_format": {
+         "type": "object",
+         "properties": {
+          "direct_w0": {
+           "type": "integer"
+          },
+          "direct_w1": {
+           "type": "integer"
+          },
+          "reason_w0": {
+           "type": "integer"
+          },
+          "reason_w1": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "direct_w0",
+          "direct_w1",
+          "reason_w0",
+          "reason_w1"
+         ],
+         "additionalProperties": false
+        },
+        "n_tokens_prefix": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "n_tokens",
+        "slots",
+        "numerals",
+        "units",
+        "sentence_finals",
+        "question_start",
+        "question_end",
+        "last_prompt_token",
+        "n_tokens_by_format"
+       ],
+       "additionalProperties": false
+      },
+      "q_state": {
+       "type": "object",
+       "properties": {
+        "n_tokens": {
+         "type": "integer"
+        },
+        "slots": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "numerals": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "units": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "sentence_finals": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "question_start": {
+         "type": "integer"
+        },
+        "question_end": {
+         "type": "integer"
+        },
+        "last_prompt_token": {
+         "type": "integer"
+        },
+        "n_tokens_by_format": {
+         "type": "object",
+         "properties": {
+          "direct_w0": {
+           "type": "integer"
+          },
+          "direct_w1": {
+           "type": "integer"
+          },
+          "reason_w0": {
+           "type": "integer"
+          },
+          "reason_w1": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "direct_w0",
+          "direct_w1",
+          "reason_w0",
+          "reason_w1"
+         ],
+         "additionalProperties": false
+        },
+        "n_tokens_prefix": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "n_tokens",
+        "slots",
+        "numerals",
+        "units",
+        "sentence_finals",
+        "question_start",
+        "question_end",
+        "last_prompt_token",
+        "n_tokens_by_format"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "final",
+      "q_state"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "qwen2.5-7b-instruct",
+    "llama-3.1-8b-instruct",
+    "qwen3-8b"
+   ],
+   "additionalProperties": false
+  },
+  "first_diff_token": {
+   "type": "object",
+   "properties": {
+    "qwen2.5-7b-instruct": {
+     "type": "object",
+     "properties": {
+      "final_gold_vs_foil": {
+       "type": "object"
+      },
+      "q_state_gold_vs_base": {
+       "type": [
+        "null",
+        "integer"
+       ]
+      }
+     },
+     "required": [
+      "final_gold_vs_foil",
+      "q_state_gold_vs_base"
+     ],
+     "additionalProperties": false
+    },
+    "llama-3.1-8b-instruct": {
+     "type": "object",
+     "properties": {
+      "final_gold_vs_foil": {
+       "type": "object"
+      },
+      "q_state_gold_vs_base": {
+       "type": [
+        "null",
+        "integer"
+       ]
+      }
+     },
+     "required": [
+      "final_gold_vs_foil",
+      "q_state_gold_vs_base"
+     ],
+     "additionalProperties": false
+    },
+    "qwen3-8b": {
+     "type": "object",
+     "properties": {
+      "final_gold_vs_foil": {
+       "type": "object"
+      },
+      "q_state_gold_vs_base": {
+       "type": [
+        "null",
+        "integer"
+       ]
+      }
+     },
+     "required": [
+      "final_gold_vs_foil",
+      "q_state_gold_vs_base"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "qwen2.5-7b-instruct",
+    "llama-3.1-8b-instruct",
+    "qwen3-8b"
+   ],
+   "additionalProperties": false
+  },
+  "realization_id": {
+   "type": "string"
+  },
+  "body_form": {
+   "type": "string"
+  },
+  "value_index": {
+   "type": [
+    "null",
+    "integer"
+   ]
+  },
+  "value": {
+   "type": [
+    "null",
+    "number"
+   ]
+  },
+  "unit": {
+   "type": [
+    "null",
+    "string"
+   ]
+  },
+  "held_out": {
+   "type": "boolean"
+  },
+  "sign": {
+   "enum": [
+    1,
+    -1,
+    null
+   ]
+  },
+  "persistence": {
+   "enum": [
+    "persist",
+    "undo",
+    "redo",
+    null
+   ]
+  },
+  "time": {
+   "enum": [
+    "session",
+    "earlier",
+    null
+   ]
+  },
+  "object": {
+   "enum": [
+    "target",
+    "scene",
+    "mover",
+    "control",
+    "same_system"
+   ]
+  },
+  "scene_level": {
+   "enum": [
+    "same",
+    "diff",
+    null
+   ]
+  },
+  "similarity": {
+   "type": [
+    "null",
+    "object"
+   ]
+  },
+  "foils": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "number"
+   }
+  },
+  "placebo": {
+   "type": [
+    "null",
+    "number"
+   ]
+  },
+  "placebo_type": {
+   "enum": [
+    "additive",
+    "multiplicative",
+    null
+   ]
+  },
+  "foils_by_value": {
+   "type": [
+    "null",
+    "object"
+   ]
+  },
+  "confounded": {
+   "type": "array"
+  },
+  "confounded_by_value": {
+   "type": [
+    "null",
+    "object"
+   ]
+  },
+  "gold_trace": {
+   "type": "object",
+   "required": [
+    "input",
+    "steps",
+    "entry_step",
+    "statement",
+    "target"
+   ]
+  },
+  "premises": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "premise": {
+      "type": "string"
+     },
+     "base_sentence_ids": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      }
+     },
+     "present": {
+      "type": "boolean"
+     },
+     "sentences": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "touched_by_edit": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "premise",
+     "base_sentence_ids",
+     "present",
+     "sentences",
+     "touched_by_edit"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "certificate_physics": {
+   "type": "string"
+  },
+  "d_new_input_node": {
+   "type": [
+    "null",
+    "string"
+   ]
+  },
+  "tokenizers_matched": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "qwen2.5-7b-instruct",
+     "llama-3.1-8b-instruct",
+     "qwen3-8b"
+    ]
+   }
+  },
+  "provenance": {
+   "type": "object",
+   "properties": {
+    "base_text": {
+     "enum": [
+      "v1_reused",
+      "new"
+     ]
+    },
+    "scene_sentence": {
+     "enum": [
+      "v1_reused",
+      "new"
+     ]
+    },
+    "cue_sentence": {
+     "enum": [
+      "v1_reused",
+      "new"
+     ]
+    },
+    "question_final": {
+     "enum": [
+      "v1_reused",
+      "new"
+     ]
+    },
+    "question_state": {
+     "enum": [
+      "v1_reused",
+      "new"
+     ]
+    },
+    "format_lines": {
+     "enum": [
+      "v1_reused",
+      "new"
+     ]
+    },
+    "value": {
+     "enum": [
+      "v1_reused",
+      "new"
+     ]
+    },
+    "R_quantity_and_target_object": {
+     "enum": [
+      "v1_reused",
+      "new"
+     ]
+    },
+    "R_operation": {
+     "enum": [
+      "v1_reused",
+      "new"
+     ]
+    },
+    "scene_object": {
+     "enum": [
+      "v1_reused",
+      "new"
+     ]
+    },
+    "gold": {
+     "enum": [
+      "v1_reused",
+      "new"
+     ]
+    }
+   },
+   "required": [
+    "base_text",
+    "scene_sentence",
+    "cue_sentence",
+    "question_final",
+    "question_state",
+    "format_lines",
+    "value",
+    "R_quantity_and_target_object",
+    "R_operation",
+    "scene_object",
+    "gold"
+   ],
+   "additionalProperties": false
+  },
+  "n_of": {
+   "type": [
+    "null",
+    "string"
+   ]
+  },
+  "n_matched": {
+   "type": [
+    "null",
+    "boolean"
+   ]
+  },
+  "control_of": {
+   "type": "string"
+  },
+  "flagged_by_design": {
+   "type": "boolean"
+  },
+  "notation": {
+   "enum": [
+    "decimals",
+    "scientific"
+   ]
+  },
+  "discourse_role": {
+   "enum": [
+    "fact",
+    "quoted_example",
+    "suggested_answer"
+   ]
+  },
+  "reordered": {
+   "type": "array",
+   "items": {
+    "type": "integer"
+   }
+  },
+  "regime_checks": {
+   "type": "object"
+  },
+  "lexical_predictability": {
+   "type": [
+    "null",
+    "number"
+   ]
+  }
+ },
+ "required": [
+  "schema_version",
+  "cell_id",
+  "tier",
+  "applies_to_tiers",
+  "structure_id",
+  "instance",
+  "kind",
+  "kind_family",
+  "cell_class",
+  "expected_effect",
+  "position",
+  "instruction",
+  "pair_ids",
+  "cluster_id",
+  "frame_pool",
+  "frame",
+  "scene_order",
+  "formula_given",
+  "sentence",
+  "slot_spans",
+  "mask_spans",
+  "mask_spans_prompt",
+  "prompt",
+  "prompt_q_state",
+  "q_state_prefix",
+  "prompt_sha256",
+  "prompt_q_state_sha256",
+  "gold_value",
+  "gold_unit",
+  "scoring",
+  "q_state",
+  "question_final",
+  "offsets",
+  "token_spans",
+  "first_diff_token",
+  "realization_id",
+  "body_form",
+  "value_index",
+  "value",
+  "unit",
+  "held_out",
+  "sign",
+  "persistence",
+  "time",
+  "object",
+  "scene_level",
+  "similarity",
+  "foils",
+  "placebo",
+  "placebo_type",
+  "foils_by_value",
+  "confounded",
+  "gold_trace",
+  "premises",
+  "certificate_physics",
+  "d_new_input_node",
+  "tokenizers_matched",
+  "provenance"
+ ],
+ "additionalProperties": false,
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "m500_v2-cell-pilot5-1"
+}
