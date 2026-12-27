@@ -64,3 +64,15 @@ def test_no_committed_run_touches_a_refused_structure():
         if problems:
             offenders[spec_path.parent.name] = problems
     assert offenders == {}
+
+
+def test_padded_ids_are_governed_like_registry_ids():
+    """The m500_v2 lean cells write "S006" for the registry id "S06": the lock must see them as the same structure."""
+
+    p = _policy()
+    assert seal.norm("S006") == seal.norm("S06") == seal.norm("M250-S06") == "S06"
+    assert seal.norm("S425") == "S425" and seal.norm("S0425") == "S425"
+    new_id = sorted(p.universe - p.cleared)[0]
+    padded = "S" + new_id[1:].zfill(3)
+    assert seal.refused([padded], p) == [new_id]
+    assert seal.refused(["S006", "S010"], p) == []  # batch 1: fixed FIRST_USE

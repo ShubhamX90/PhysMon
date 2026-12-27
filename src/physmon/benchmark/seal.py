@@ -27,7 +27,15 @@ POLICY = REPO_ROOT / "docs/registry/v2/g1/seal_policy.json"
 
 
 def norm(structure_id: str) -> str:
-    return structure_id.replace("M250-", "").strip()
+    """The registry form of an id: "M250-S06", "S006" and "S06" are all "S06" (at least two digits, no extra zeros).
+
+    The m500_v2 lean cell field `s` pads to three digits (frozen cell schema), so without this a padded id would fall
+    outside the universe and pass the lock unchecked (found 2026-12-28, J15.1-162)."""
+
+    sid = structure_id.replace("M250-", "").strip()
+    if len(sid) > 1 and sid[0] == "S" and sid[1:].isdigit():
+        return "S" + str(int(sid[1:])).zfill(2)
+    return sid
 
 
 @dataclass(frozen=True)

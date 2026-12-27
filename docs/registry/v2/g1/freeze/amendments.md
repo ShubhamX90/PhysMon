@@ -128,3 +128,150 @@ The m500_v2 roles are drawn **once**, by `scripts/v3/s309_draw_roles_a5.py`, com
 **What does not change.** The fixed-FIRST_USE principle, the seed, a single draw, and "report, not force".
 **Analysis consequence (pre-registered).** FIRST_USE vs CHECK_LATER comparisons are made within strata or adjusted for the five factors, never on raw totals.
 **Reviewer objection anticipated.** "You redrew until the split suited you." Answer: the rule and the script are committed before the draw runs. The draw uses the A3 seed and is run once. No model output exists on any m500_v2 cell, and m500_v1 is a frozen record that no model may run on.
+
+## A6 · 2026-12-27 · paradigm-pilot decision rules (from `paradigm_pilot_rules_draft.md`, made binding)
+
+**Decision (main session).** The paradigm pilot may make only decisions P1–P5 below, by rules fixed here, before any study model has produced output on any m500_v2 cell. The draft file stays as the record of how the rules were written. Where it differs from this entry, this entry wins.
+
+**Population.** These are the 10 text-pilot structures plus batch 1 (S06 S10 S11 S14 S16 S25 S27 S36 S42 S62). Batch 1 was drawn by `s319` with seed 20261207 (`m500_v2_batch1.json`). All 20 structures are fixed FIRST_USE. Nothing from CHECK_LATER is in the population.
+- Only one high-band fixed structure exists (S06).
+- So the pilot **cannot certify high-band behaviour**. That is reported as a limit, not filled with a CHECK_LATER structure.
+
+**Models.** The pilot uses two models: Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct (HF/vLLM backend, bf16).
+- Qwen3-8B is not on disk; only a stub exists. It is not in this pilot.
+- If Qwen3-8B is added to the study later, it first gets its own pilot run on the same 20 structures under the same rules.
+- The P1–P5 decisions of the other models are never recomputed because a model is added.
+
+**Formats.** Each cell is run in two formats: direct answer, and reason then answer.
+
+**Cells.** The pilot runs a subsample of the superset, chosen by a script committed before the first GPU job. The subsample follows four rules:
+- it uses design fields only (structure, instance, kind, value index, clause set, position, order), never any output;
+- every R, D0, D1 and D2 kind is present in every structure, at value indices {0, 2, 4};
+- every FIRST_USE clause set has at least 40 cells in each of its four states (persist, undo, redo, redo-undo);
+- any random choice uses seed 20261207.
+
+**Samples.** k = 8 samples per cell.
+
+**Rules.**
+
+| # | Decision | Rule |
+|---|---|---|
+| P1 | Mechanism regime, per model | If direct-answer Q_state accuracy (within tolerance, R and N cells pooled) is at least 0.80 in at least 14 of 20 structures, that model uses the **direct-answer Q_state** regime. Otherwise it uses the **T2 reasoning regime** with gold-trace prefixes. |
+| P2 | Direct final answers usable for behaviour, per model | Only if direct final-answer accuracy on no-cue cells is at least 0.40 in at least 10 of 20 structures. Otherwise behaviour uses reason-then-answer only. |
+| P3 | k per cell for G3/G4 | From the v2.2 power simulation, rerun with the pilot's per-cell variance (the method is unchanged). Never below 24. |
+| P4 | Primary model | The plan's G2 rule, unchanged. The pilot only supplies the inputs that rule already names. |
+| P5 | Clause sets models do not understand | Tier M carries timing state in fixed clause sets: 10 FIRST_USE and 10 CHECK_LATER, each with four word-anagram clauses. For each FIRST_USE set, compute Q_state accuracy pooled over models and formats on R, D0, D1 and D2 cells. A set is **excluded from confirmatory cells** if, in any state, its accuracy is more than 0.25 below the median of the 10 sets in that state. If a state's median is below 0.50 in every model, that state's contrasts are **descriptive only**. Exclusions are listed in a dated entry before any CHECK_LATER run. No text is changed. N twins of excluded cells go with them. |
+| P5b | Same check on CHECK_LATER | CHECK_LATER clause sets cannot be screened without breaking the seal. In confirmatory analysis, the P5 rule is applied mechanically to the CHECK_LATER sets on CHECK_LATER Q_state data. Q_state is a comprehension check, not the outcome. The primary analysis uses the exclusions, so it is treated the same way as FIRST_USE. A sensitivity analysis with no exclusions is always reported beside it. |
+
+**Fixed in advance (the pilot does not choose these).**
+- The primary similarity level for mechanism work is *same kind*.
+- All values, both instances, all kinds and all controls stay in the dataset.
+- The gatekeeping order (binding, D2, state tracking, C/K).
+- The cluster unit.
+
+**Feasibility checks (pass or fail; they select nothing).**
+1. Stored token spans match the tokenizers of both pilot models.
+2. The answer-line parse rate is at least 0.95 in each format. If it is lower, the parser is fixed on the pilot records and the fix is recorded. The data is not changed.
+3. Foil matching and the multimodality guard run on real outputs without errors.
+4. A linear role probe is a diagnostic only.
+
+**Firewall.**
+- Pilot records are FIRST_USE exploration data and never enter G4 confirmation.
+- A defect the pilot reveals goes to the final exam, which drops the item. It is never repaired.
+
+**Data when written.**
+- No study-model output exists on any m500_v2 cell.
+- The GPT-6.1 Sol judge has reviewed the bank-v6 items, which are built from pilot-5d text. That is judge review, not study-model output.
+- The clause wording change of J15.1-160 ("today's measurement") is decided but not yet applied. P5 is about clause sets, not about their wording, so the change does not affect these rules.
+
+**Reviewer objection anticipated.** "The pilot let you drop the clause sets that hurt your result." Answer:
+- the rule is fixed before any output;
+- it screens a comprehension check, not the outcome;
+- it is applied in the same way to both halves;
+- the no-exclusion analysis is always reported.
+
+## A7 · 2026-12-28 · no numeral-free twin of a conditional (K) sentence; K's no-number baseline is the no-cue cell
+
+**Change.** No `N_K` cell is built. Wherever decision 13 ("share above N's") needs a no-number baseline for a K sentence, it uses the no-cue cells of the same structure, sampled as decision 16 fixes (6k).
+
+**Reason.**
+- An N twin is valid only where the gold cannot depend on the value it hides. N_D0, N_D1, N_D2 and N_C meet this; R has no N twin for this reason.
+- A K quantity is by definition one whose relevance depends on its value. Hiding it ("blows as soon as the current exceeds a wholly unrecorded rating") makes the answer undetermined.
+- It also breaks admission rule 1, and it would bias the K misuse baseline upwards, since an answer of "the fuse blew" is then defensible.
+
+**Data when written.** No study-model output exists on any m500_v2 cell. The removed cells: 12 in pilot 5d, 156 in batch 1. No judge has reviewed an N_K cell: bank v6 has none.
+
+**Reviewer objection anticipated.** "The K effect is no longer controlled for sentence presence." Answer: the K-versus-no-cue contrast is the K test as the plan states it, and a twin with an undetermined answer is no control.
+
+## A8 · 2026-12-28 · the surface test for tier M, restated so it measures shortcuts and not the task
+
+**Change.** For tier M, the review's acceptance test F1.1 (a grouped bag-of-words AUROC of at most 0.60 for changes vs stays) is replaced by two gates, computed per build and on the whole dataset. Both use the same classifier: TF-IDF of 1–2-grams, logistic regression, 5 folds grouped by structure. The cells are the factorial cells at the "after" position and value indices {0, 2, 4}.
+
+1. **No shortcut in the object and change words.** On the change phrase plus the destination alone (the timing clause removed), the grouped AUROC is at most 0.60, and its 95% bootstrap CI includes 0.5.
+2. **No signal beyond the order of events.** On the whole changed sentence, the grouped AUROC is at most the *state oracle* plus 0.03. The state oracle is the AUROC of a scorer that knows only the timing state (persist, undo, redo, redo-undo) and nothing else.
+
+**Reason.** In tier M the timing clauses of a set are word-anagrams, so the state is carried by word order alone. Reading that order is the competence under test. A 2-gram classifier reads it, and so does any reader. The old test therefore fails by construction.
+- The state oracle is 0.787 in pilot 5d and 0.786 in batch 1.
+- What must be ruled out is a signal in the other words, which is what gate 1 measures, and any signal beyond the timing state, which is what gate 2 measures.
+
+**Data when written.** No study-model output exists. Before the gate was written, these numbers were seen:
+- whole sentence: pilot 5d 0.876, batch 1 0.788;
+- change plus destination: pilot 5d 0.659, batch 1 0.551.
+
+Pilot 5d fails both gates. The cause is that the scene objects sit on generic furniture ("shelf", "ledge", "cart", "by the …") while the targets are named by their apparatus. The pilot's destinations are rewritten before scale-up, so that place words occur for target and scene objects alike, as they already do in batch 1. Tier E keeps its own masked gate and stays descriptive.
+
+**Reviewer objection anticipated.** "You changed the test because you failed it." Answer:
+- the old test cannot be passed by any design in which the state is carried by word order;
+- the new gates are stricter where it matters: no residual signal outside the order of events;
+- pilot 5d fails the new gates too, and its text is fixed, not excused.
+
+## A9 · 2026-12-28 · block 2: new structures for thin domains and for high-school level in CHECK_LATER, and how they get roles
+
+**Decision (main session, under the owner's instruction of 2026-12-28 to fix every open and partly fixed review item).**
+
+**Why.**
+- *Thin domains (review D3, F13).* Astrophysics has 10 structures, particle physics 13, modern physics 15, atomic physics 16 and waves 17. Per-domain results on these are noise.
+- *High school (review D1).* High-school level is 31 / 0 between the halves, because all 31 high-school structures are earlier-used M0 / UPGRADED_V1 and so fixed FIRST_USE. The confirmatory half has no high-school structure at all, so no claim about that level can be confirmed.
+
+**What is added: block 2, about 59 new structures.**
+- 29 thin-domain structures: astrophysics +10, particle physics +7, modern physics +5, atomic physics +4, waves +3. These bring each domain to 20.
+- 30 high-school structures spread over the large domains: mechanics, circuits, fluids, optics, thermodynamics, waves and electromagnetism.
+
+**How they are built.**
+- Block-2 structures are written in the m500_v2 text design from the start:
+  - the same base-problem standards and admission gates as the 502;
+  - formulas handled per F5;
+  - C and K added where the physics allows;
+  - instance 1;
+  - the same tier-M and tier-E build, gates and wording pools.
+- A failed structure is dropped, never forced. Counts are reported as they fall.
+
+**Roles.**
+- **When:** roles are drawn **once**, after every block-2 structure has passed its build gates, and before any model output on it and before the final exam.
+- **Method:**
+  - relatedness clusters are computed over all 502 + block 2;
+  - a block-2 structure that is related to an existing structure joins that structure's cluster and takes its role;
+  - the remaining block-2 clusters are allocated by the A5 method: Pocock–Simon minimisation, p = 0.8, over level, normalised domain, difficulty band, has C and has K.
+  - The starting totals are the current A5 totals, so the method itself steers high-school structures into CHECK_LATER and thin-domain structures toward balance.
+  - Randomness comes from a fresh `random.Random(20261207)`, consumed in sorted cluster-id order.
+  - The script is committed before it runs.
+- **Analysis consequence (pre-registered):**
+  - block membership (original 502 vs block 2) is recorded per structure;
+  - every FIRST_USE vs CHECK_LATER comparison is also reported with block as a stratum;
+  - high-school confirmatory claims rest on block-2 structures and are labelled so.
+
+**Also fixed here (review C1, C2).**
+- **Empirical difficulty (C1):** the no-cue accuracy of each study model on each base problem.
+  - Measured on FIRST_USE in the paradigm pilot and in G2, and on CHECK_LATER at confirmation.
+  - Used as a stratum beside the structural band.
+  - Reference models outside the study are parked with the other new-model items, and the paper says so.
+- **Recall probe (C2):**
+  - **Probe text:** for every structure and instance, a "no-numbers" version of the base problem. Every numeral and its unit is replaced by a letter name ("a mass m"), and the question is unchanged.
+  - **Rule:** a numeric answer within the scoring tolerance of the gold is counted as recall. The guessing rate is estimated from the same models on the same probes with the gold of the *other* instance.
+  - **Use:** structures with recall above that rate are reported as a stratum and excluded in a pre-registered sensitivity analysis.
+  - **Build:** the probes are built as an additive dataset file, with the textbook-familiarity tag stored as a stratum.
+  - The probes are run in the paradigm pilot on the 20 FIRST_USE structures, and on everything else together with the main runs.
+
+**Data when written.** No study-model output exists on any m500_v2 cell. No block-2 structure exists yet.
+
+**Reviewer objection anticipated.** "You put new problems into the confirmatory half by hand." Answer: they are not placed by hand. The same minimisation rule as A5, committed before the draw, allocates them, and block is a reported stratum.

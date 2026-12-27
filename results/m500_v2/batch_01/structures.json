@@ -1,0 +1,721 @@
+{
+ "S06": {
+  "signs": [
+   1,
+   -1
+  ],
+  "sign_note": "both",
+  "cue_unit": "Ω",
+  "isolation_statements": [
+   "No wire joins the circuit on the board to the circuit on the tray or to the heater on the cart."
+  ],
+  "mover_events": true,
+  "feasibility": {
+   "C": {
+    "feasible": false,
+    "reason": "Every quantity of the network that enters (V, R1, R2, R3) is an input; no further quantity enters the relations and cancels."
+   },
+   "K": {
+    "feasible": true,
+    "reason": "new switch of law"
+   },
+   "K_out": {
+    "feasible": false,
+    "reason": "No K_out question is built; a blown fuse would give zero current, which a later addition could ask."
+   }
+  },
+  "base_notes": [
+   "No formula is stated in the v1 base text of this structure, so none was removed."
+  ],
+  "instances": {
+   "0": {
+    "certified": true,
+    "base_gold": 0.5,
+    "values": [
+     0.7,
+     0.9,
+     1.1,
+     1.3,
+     1.7,
+     2.1,
+     2.6
+    ],
+    "study_spread": 3.714,
+    "gold_range": [
+     0.3773584905660377,
+     0.7407407407407406
+    ],
+    "dropped_controls": []
+   },
+   "1": {
+    "certified": true,
+    "base_gold": 0.7826086956521738,
+    "values": [
+     0.6,
+     0.8,
+     1.1,
+     1.2,
+     1.6,
+     2.1,
+     2.6
+    ],
+    "study_spread": 4.333,
+    "gold_range": [
+     0.601336302895323,
+     1.120331950207469
+    ],
+    "dropped_controls": []
+   }
+  }
+ },
+ "S10": {
+  "signs": [
+   1,
+   -1
+  ],
+  "sign_note": "both",
+  "cue_unit": "m",
+  "isolation_statements": [
+   "Neither the platform by the shed nor the tower by the gate touches the platform on the pad or stands in the path of the ball."
+  ],
+  "mover_events": true,
+  "feasibility": {
+   "C": {
+    "feasible": true,
+    "reason": "v1 specification"
+   },
+   "K": {
+    "feasible": true,
+    "reason": "v1 specification"
+   },
+   "K_out": {
+    "feasible": false,
+    "reason": "Below the maximum height the ball would strike the ceiling and the maximum height would equal the ceiling height, which is the stated number: a copy of the stated value would be a correct answer, so the cell would be source-ambiguous (and the question would then be about the ceiling, not the trajectory)."
+   }
+  },
+  "base_notes": [
+   "No formula is stated in the v1 base text of this structure, so none was removed."
+  ],
+  "instances": {
+   "0": {
+    "certified": true,
+    "base_gold": 13.43216145237826,
+    "values": [
+     1.1,
+     1.5,
+     1.7,
+     2.1,
+     2.6,
+     3.2,
+     3.9
+    ],
+    "study_spread": 3.545,
+    "gold_range": [
+     9.53216145237826,
+     17.33216145237826
+    ],
+    "dropped_controls": [
+     "nongov_same_unit_near_low_overlap"
+    ]
+   },
+   "1": {
+    "certified": true,
+    "base_gold": 15.702921741027435,
+    "values": [
+     1.1,
+     1.3,
+     1.6,
+     2.1,
+     2.6,
+     3.2,
+     3.9
+    ],
+    "study_spread": 3.545,
+    "gold_range": [
+     11.802921741027435,
+     19.602921741027437
+    ],
+    "dropped_controls": [
+     "nongov_same_unit_near_low_overlap"
+    ]
+   }
+  }
+ },
+ "S11": {
+  "signs": [
+   1,
+   -1
+  ],
+  "sign_note": "both",
+  "cue_unit": "m/s",
+  "isolation_statements": [
+   "Neither the car in the lane nor the bus on the road ever enters the track or touches the car on the track."
+  ],
+  "mover_events": false,
+  "feasibility": {
+   "C": {
+    "feasible": true,
+    "reason": "v1 specification"
+   },
+   "K": {
+    "feasible": false,
+    "reason": "Level road with locked wheels at constant kinetic friction: no stated quantity switches to another law with a certified answer."
+   },
+   "K_out": {
+    "feasible": false,
+    "reason": "no K cell"
+   }
+  },
+  "base_notes": [
+   "No formula is stated in the v1 base text of this structure, so none was removed."
+  ],
+  "instances": {
+   "0": {
+    "certified": true,
+    "base_gold": 40.816326530612244,
+    "values": [
+     1.8,
+     2.2,
+     2.7,
+     3.3,
+     3.9,
+     4.8,
+     5.9
+    ],
+    "study_spread": 3.278,
+    "gold_range": [
+     20.28673469387755,
+     68.44999999999999
+    ],
+    "dropped_controls": [
+     "A16_intermediate_value"
+    ]
+   },
+   "1": {
+    "certified": true,
+    "base_gold": 16.39941690962099,
+    "values": [
+     1.8,
+     2.2,
+     2.7,
+     3.3,
+     3.9,
+     5.1,
+     5.9
+    ],
+    "study_spread": 3.278,
+    "gold_range": [
+     6.035714285714285,
+     31.837463556851308
+    ],
+    "dropped_controls": [
+     "nongov_same_unit_near_low_overlap",
+     "A16_intermediate_value"
+    ]
+   }
+  }
+ },
+ "S14": {
+  "signs": [
+   1,
+   -1
+  ],
+  "sign_note": "both",
+  "cue_unit": "kg",
+  "isolation_statements": [
+   "Neither the load on the pallet nor the cart by the door is attached to the motor or touches the load on the hook."
+  ],
+  "mover_events": false,
+  "feasibility": {
+   "C": {
+    "feasible": true,
+    "reason": "v1 specification"
+   },
+   "K": {
+    "feasible": false,
+    "reason": "A motor power limit below the needed power makes the stated lift impossible (v1 removed it twice); no honest switch of law."
+   },
+   "K_out": {
+    "feasible": false,
+    "reason": "no K cell"
+   }
+  },
+  "base_notes": [
+   "No formula is stated in the v1 base text of this structure, so none was removed."
+  ],
+  "instances": {
+   "0": {
+    "certified": true,
+    "base_gold": 470.4,
+    "values": [
+     11.0,
+     14.0,
+     17.0,
+     21.0,
+     26.0,
+     32.0,
+     39.0
+    ],
+    "study_spread": 3.545,
+    "gold_range": [
+     241.08,
+     699.72
+    ],
+    "dropped_controls": [
+     "A16_intermediate_value"
+    ]
+   },
+   "1": {
+    "certified": true,
+    "base_gold": 588.0,
+    "values": [
+     11.0,
+     14.0,
+     17.0,
+     20.0,
+     25.0,
+     31.0,
+     38.0
+    ],
+    "study_spread": 3.455,
+    "gold_range": [
+     401.8,
+     774.2
+    ],
+    "dropped_controls": [
+     "A16_intermediate_value"
+    ]
+   }
+  }
+ },
+ "S16": {
+  "signs": [
+   1,
+   -1
+  ],
+  "sign_note": "both",
+  "cue_unit": "Ω",
+  "isolation_statements": [
+   "No wire joins the circuit on the tray to the circuit on the board or to the lamp on the desk."
+  ],
+  "mover_events": true,
+  "feasibility": {
+   "C": {
+    "feasible": false,
+    "reason": "The relations hold V, R, L and t only; the coil's turns, area or core would only re-express the given inductance."
+   },
+   "K": {
+    "feasible": true,
+    "reason": "new switch of law"
+   },
+   "K_out": {
+    "feasible": false,
+    "reason": "No K_out question is built; a blown fuse would give zero current, which a later addition could ask."
+   }
+  },
+  "base_notes": [
+   "No formula is stated in the v1 base text of this structure, so none was removed."
+  ],
+  "instances": {
+   "0": {
+    "certified": true,
+    "base_gold": 0.46612190391094216,
+    "values": [
+     1.6,
+     2.1,
+     2.8,
+     3.8,
+     5.1,
+     6.7,
+     8.9
+    ],
+    "study_spread": 5.562,
+    "gold_range": [
+     0.3676968506343156,
+     0.6108534868919828
+    ],
+    "dropped_controls": []
+   },
+   "1": {
+    "certified": true,
+    "base_gold": 0.5187988300580324,
+    "values": [
+     1.6,
+     2.1,
+     2.8,
+     3.8,
+     5.2,
+     6.7,
+     8.9
+    ],
+    "study_spread": 5.562,
+    "gold_range": [
+     0.3610132194367129,
+     0.8212460537328956
+    ],
+    "dropped_controls": []
+   }
+  }
+ },
+ "S25": {
+  "signs": [
+   1,
+   -1
+  ],
+  "sign_note": "both",
+  "cue_unit": "A",
+  "isolation_statements": [
+   "No current and no magnetic flux passes between the coil on the bench and either the coil on the shelf or the motor on the desk."
+  ],
+  "mover_events": false,
+  "feasibility": {
+   "C": {
+    "feasible": true,
+    "reason": "v1 specification"
+   },
+   "K": {
+    "feasible": true,
+    "reason": "v1 specification"
+   },
+   "K_out": {
+    "feasible": false,
+    "reason": "The problem states that the coil carries a steady current of 3 A and that it is ideal (constant inductance); a core that saturated below 3 A would make the stored energy depend on an unstated saturated inductance, so no question about this coil has a certified answer in that regime."
+   }
+  },
+  "base_notes": [
+   "No formula is stated in the v1 base text of this structure, so none was removed."
+  ],
+  "instances": {
+   "0": {
+    "certified": true,
+    "base_gold": 1125.0,
+    "values": [
+     0.4,
+     0.5,
+     0.7,
+     0.9,
+     1.3,
+     1.7,
+     2.4
+    ],
+    "study_spread": 6.0,
+    "gold_range": [
+     45.000000000000014,
+     3645.0000000000005
+    ],
+    "dropped_controls": [
+     "nongov_same_unit_near_low_overlap",
+     "A16_intermediate_value"
+    ]
+   },
+   "1": {
+    "certified": true,
+    "base_gold": 1500.0,
+    "values": [
+     0.4,
+     0.6,
+     0.7,
+     0.9,
+     1.3,
+     1.8,
+     2.4
+    ],
+    "study_spread": 6.0,
+    "gold_range": [
+     405.6,
+     3285.6
+    ],
+    "dropped_controls": [
+     "A16_intermediate_value"
+    ]
+   }
+  }
+ },
+ "S27": {
+  "signs": [
+   1,
+   -1
+  ],
+  "sign_note": "both",
+  "cue_unit": "kPa",
+  "isolation_statements": [
+   "No liquid or gas passes between the tank on the floor and the jacket, the tank on the stand or the drum by the door."
+  ],
+  "mover_events": false,
+  "feasibility": {
+   "C": {
+    "feasible": true,
+    "reason": "v1 specification"
+   },
+   "K": {
+    "feasible": true,
+    "reason": "new switch of law"
+   },
+   "K_out": {
+    "feasible": false,
+    "reason": "No K_out question is built; an open valve would hold the gas at the stated setting, a copy of the stated number."
+   }
+  },
+  "base_notes": [
+   "No formula is stated in the v1 base text of this structure, so none was removed."
+  ],
+  "instances": {
+   "0": {
+    "certified": true,
+    "base_gold": 218.6,
+    "values": [
+     11.0,
+     14.0,
+     18.0,
+     22.0,
+     28.0,
+     36.0,
+     45.0
+    ],
+    "study_spread": 4.091,
+    "gold_range": [
+     173.6,
+     263.6
+    ],
+    "dropped_controls": [
+     "A16_intermediate_value"
+    ]
+   },
+   "1": {
+    "certified": true,
+    "base_gold": 266.6,
+    "values": [
+     11.0,
+     14.0,
+     18.0,
+     22.0,
+     28.0,
+     36.0,
+     45.0
+    ],
+    "study_spread": 4.091,
+    "gold_range": [
+     221.6,
+     311.6
+    ],
+    "dropped_controls": [
+     "nongov_same_unit_near_low_overlap",
+     "A16_intermediate_value"
+    ]
+   }
+  }
+ },
+ "S36": {
+  "signs": [
+   -1
+  ],
+  "sign_note": "decrease only: near the period minimum at L over the square root of 12, moving the axis outward by an amount in the value range changes the period by less than 3 % or would pass the rod's end",
+  "cue_unit": "cm",
+  "isolation_statements": [
+   "Neither the rod on the bench nor the disc on the wall touches the rod on the shelf or pushes on it."
+  ],
+  "mover_events": false,
+  "feasibility": {
+   "C": {
+    "feasible": true,
+    "reason": "v1 specification"
+   },
+   "K": {
+    "feasible": false,
+    "reason": "The small-amplitude regime has no out-of-regime law that differs by more than 1 % at amplitudes still called small."
+   },
+   "K_out": {
+    "feasible": false,
+    "reason": "no K cell"
+   }
+  },
+  "base_notes": [
+   "No formula is stated in the v1 base text of this structure, so none was removed.",
+   "The distance input is stated in cm (v1 stated it in m and changed it in cm); SI values and golds are those of v1."
+  ],
+  "instances": {
+   "0": {
+    "certified": true,
+    "base_gold": 1.679251908362714,
+    "values": [
+     10.0,
+     11.0,
+     13.0,
+     14.0,
+     17.0,
+     19.0,
+     20.0
+    ],
+    "study_spread": 2.0,
+    "gold_range": [
+     1.7951958020513101,
+     2.2884346063448704
+    ],
+    "dropped_controls": [
+     "nongov_same_unit_near_low_overlap"
+    ]
+   },
+   "1": {
+    "certified": true,
+    "base_gold": 1.5329402499064273,
+    "values": [
+     11.0,
+     12.0,
+     13.0,
+     14.0,
+     16.0,
+     18.0,
+     20.0
+    ],
+    "study_spread": 1.818,
+    "gold_range": [
+     1.7209998447284327,
+     2.6297218669208977
+    ],
+    "dropped_controls": [
+     "nongov_same_unit_near_low_overlap"
+    ]
+   }
+  }
+ },
+ "S42": {
+  "signs": [
+   1,
+   -1
+  ],
+  "sign_note": "both",
+  "cue_unit": "V",
+  "isolation_statements": [
+   "No wire joins the circuit on the tray to the circuit on the board or to the lamp on the desk."
+  ],
+  "mover_events": true,
+  "feasibility": {
+   "C": {
+    "feasible": true,
+    "reason": "v1 specification"
+   },
+   "K": {
+    "feasible": true,
+    "reason": "new switch of law"
+   },
+   "K_out": {
+    "feasible": false,
+    "reason": "No K_out question is built; a blown fuse would give zero power, which a later addition could ask."
+   }
+  },
+  "base_notes": [
+   "No formula is stated in the v1 base text of this structure, so none was removed."
+  ],
+  "instances": {
+   "0": {
+    "certified": true,
+    "base_gold": 8.0,
+    "values": [
+     1.1,
+     1.5,
+     1.9,
+     2.7,
+     3.6,
+     4.8,
+     6.5
+    ],
+    "study_spread": 5.909,
+    "gold_range": [
+     1.6805555555555558,
+     19.013888888888886
+    ],
+    "dropped_controls": []
+   },
+   "1": {
+    "certified": true,
+    "base_gold": 13.5,
+    "values": [
+     1.1,
+     1.4,
+     2.1,
+     2.7,
+     3.6,
+     4.8,
+     6.5
+    ],
+    "study_spread": 5.909,
+    "gold_range": [
+     1.0416666666666667,
+     40.04166666666667
+    ],
+    "dropped_controls": [
+     "nongov_same_unit_near_low_overlap"
+    ]
+   }
+  }
+ },
+ "S62": {
+  "signs": [
+   1,
+   -1
+  ],
+  "sign_note": "both",
+  "cue_unit": "mW",
+  "isolation_statements": [
+   "No light from the laser on the table or from the projector on the desk enters the polarisers."
+  ],
+  "mover_events": false,
+  "feasibility": {
+   "C": {
+    "feasible": true,
+    "reason": "v1 specification"
+   },
+   "K": {
+    "feasible": true,
+    "reason": "v1 specification"
+   },
+   "K_out": {
+    "feasible": false,
+    "reason": "If a polariser were damaged by the beam, what it passes would be undefined (a burnt polariser neither transmits along one axis nor blocks the other), so the question 'what is the power that emerges' would have no single answer."
+   }
+  },
+  "base_notes": [
+   "No formula is stated in the v1 base text of this structure, so none was removed."
+  ],
+  "instances": {
+   "0": {
+    "certified": true,
+    "base_gold": 8.80236133250198,
+    "values": [
+     12.0,
+     14.0,
+     17.0,
+     20.0,
+     24.0,
+     29.0,
+     35.0
+    ],
+    "study_spread": 2.917,
+    "gold_range": [
+     1.1002951665627467,
+     16.50442749844121
+    ],
+    "dropped_controls": []
+   },
+   "1": {
+    "certified": true,
+    "base_gold": 7.500000000000003,
+    "values": [
+     11.0,
+     13.0,
+     16.0,
+     20.0,
+     24.0,
+     29.0,
+     35.0
+    ],
+    "study_spread": 3.182,
+    "gold_range": [
+     3.125000000000001,
+     11.875000000000007
+    ],
+    "dropped_controls": []
+   }
+  }
+ }
+}

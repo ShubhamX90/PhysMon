@@ -1,4 +1,4 @@
-# Paradigm pilot: decision rules written before it runs (draft; becomes an amendment before the first GPU job)
+# Paradigm pilot: decision rules written before it runs (draft; SUPERSEDED by amendment A6 in freeze/amendments.md, 2026-12-27)
 
 Written 2026-12-27, before any m500_v2 model output exists. This follows freeze candidate §4 step 3. The pilot exists
 so that the frozen design is shown to produce measurable behaviour in the models under study before 502 structures are
