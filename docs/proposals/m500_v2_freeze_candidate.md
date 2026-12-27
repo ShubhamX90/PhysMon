@@ -159,3 +159,45 @@ Recorded strengths to keep:
 - the seal lock;
 - relatedness clusters;
 - a single seeded draw.
+
+## 7. Decisions after the pilot-5b adversarial review (2026-12-27; `results/m500_v2/pilot_5b/adversarial_review.md`)
+
+1. **D2 gets a stated base value and its own state question** (the agent's blocker). Without a stated value, "a change to something never quantified is irrelevant" is a non-physics shortcut.
+   - **D2 must share the R amount's unit and dimension.** Where no honest same-dimension D2 exists, the structure is D2-infeasible (as S425 likely is). D2 is never built with a different unit.
+   - **Lure strength** is recorded per D2 as pre-registered covariates: same unit (always, by the rule above), lexical overlap with the R noun, and a blind "would a non-specialist think this matters?" rating added to the exam prompt.
+   - D2 contrasts are analysed overall and by lure tercile. A D2 rated trivially irrelevant by the exam stays in the data, but the primary D2 claim is made on the upper two terciles. This rule is fixed now.
+2. **Scene values stay in every prompt.**
+   - They give D0 the same "stated value" symmetry that rule 1 gives D2. Removing them would re-create the same shortcut for D0.
+   - Required with them:
+     - scene-misuse foils (the cue applied to the scene value; the scene value used as the R input);
+     - an explicit isolation statement per scene object, written as physics and not as flag words in cue sentences (for example "no light from it reaches the bead", "no other pull is counted");
+     - the no-cue answer reported against v1.
+3. **Tier E is rewritten freely and becomes descriptive only, declared now.**
+   - Pilots 1–5b showed that natural text cannot pass a lexical gate without becoming a template, and that a templated "tier E" adds nothing beyond tier M's realizations.
+   - So tier E is freely written natural sentences, one per kind, structure-instance and position. Frame-level shortcuts are excluded by the linter and by design: tense and time words crossed with relevance, no purpose-clause asymmetry, no flag words, positions balanced.
+   - The lexical classifier is **reported, not gated**, with a per-cell predictability score. Tier-E results are descriptive: the generalisation evidence.
+   - Natural-text external validity comes from the later OpenStax block.
+   - This supersedes the tier-E gate and subset rules of §3.
+4. **Certification decomposed; the exam covers everything.**
+   - (a) Every pool entry (leads, clauses, bodies, N phrases) is judged once, in a fixed generic context.
+   - (b) Every per-structure slot is judged in context: destination, change phrase, attribute, scene sentences, isolation statements, questions, base edits.
+   - (c) A seeded random sample of full rendered prompts per structure, covering both instances, both scene orders, all positions and N, is judged holistically.
+   - Each tier-E sentence is judged in context, at one position.
+   - Linter and twin-diff gates cover the mechanical joins.
+   - Packets render the true wording, with no placeholder errors.
+5. **Sign and scene order are crossed within structure.**
+   - Both increasing and decreasing R events exist in every structure where the physical domain allows.
+   - Both scene orders exist in both instances.
+   - Neither sign nor order is confounded with structure or instance.
+6. **Wording rules:**
+   - remove the time-unanchored and ambiguous clauses: "remained in force after that", "put back", "restored";
+   - R_redone always ends "and is still in place";
+   - mover verbs must state installation (fitted, joined, wound, placed on);
+   - no "the same change" without an antecedent;
+   - no "the X that is on the Y";
+   - vary the "B in another laboratory" control phrasing.
+7. **Readout separation:**
+   - Q_state (and Q_scene, Q_D2) must pass the same 3×-tolerance separation gate as final answers.
+   - compare_ratio is randomised per structure.
+   - K values must include in-regime values within a factor of 1.5 of the regime boundary, so that K tests a condition.
+8. **All per-structure blockers and majors in the review are fixed** on the 10 structures (S620 fibres and "no other pull", S629 chamber and controller set-point, S458 refocus statement, S496 300 K bath, chamber mechanism and tube volume, S505 pump naming and cooling water, S425 D2 and lining, and the rest). Then a second adversarial review is run on the 10 before the freeze.
