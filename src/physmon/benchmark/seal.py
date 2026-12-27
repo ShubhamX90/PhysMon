@@ -7,7 +7,8 @@ No model output may exist on a structure that is not cleared for use. The policy
   structures fixed as FIRST_USE by A3 (M0 and UPGRADED_V1 lineage) are cleared. Every other structure in the universe of
   the active role file is refused, whatever its v1 role, because its role is not final.
 * `pending_redraw: false`: structures whose role is FIRST_USE in the active role file are cleared; CHECK_LATER ones are
-  refused.
+  refused. While `clear_only_fixed_until_freeze` is true (A5, until the m500_v2 freeze), only the fixed FIRST_USE
+  structures are cleared.
 * Structures outside the universe (earlier datasets that are not part of m500) are not governed by this lock.
 * Any dataset path listed under `frozen_record_datasets` is refused outright: it is a record, not a dataset to run on.
 
@@ -43,11 +44,13 @@ def load_policy(path: Path = POLICY) -> Policy:
     roles_file = REPO_ROOT / data["roles_file"]
     roles = json.loads(roles_file.read_text(encoding="utf-8"))["roles"]
     pending = bool(data["pending_redraw"])
+    only_fixed = pending or bool(data.get("clear_only_fixed_until_freeze", False))
     universe = frozenset(norm(k) for k in roles)
-    if pending:
-        cleared = frozenset(norm(k) for k, v in roles.items() if v["role"] == "FIRST_USE" and v["why"].startswith("fixed"))
-    else:
-        cleared = frozenset(norm(k) for k, v in roles.items() if v["role"] == "FIRST_USE")
+
+    def fixed(v: dict) -> bool:  # v1 role files record `why`, the A5 file records `fixed`
+        return bool(v.get("fixed", False)) or str(v.get("why", "")).startswith("fixed")
+
+    cleared = frozenset(norm(k) for k, v in roles.items() if v["role"] == "FIRST_USE" and (fixed(v) or not only_fixed))
     return Policy(roles_file=roles_file, pending_redraw=pending,
                   frozen_record_datasets=tuple(data.get("frozen_record_datasets", ())), universe=universe, cleared=cleared)
 

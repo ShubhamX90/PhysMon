@@ -14,17 +14,18 @@ def _policy():
     return seal.load_policy()
 
 
-def test_policy_pending_redraw_clears_only_fixed_first_use():
+def test_policy_before_freeze_clears_only_fixed_first_use():
     p = _policy()
-    assert p.pending_redraw is True
+    assert p.pending_redraw is False  # A5 roles drawn
     assert len(p.universe) == 502
-    assert len(p.cleared) == 68  # 11 M0 + 57 UPGRADED_V1 (A3 fixed FIRST_USE)
+    assert len(p.cleared) == 78  # 11 M0 + 57 UPGRADED_V1 + 10 text-pilot structures (A5 fixed FIRST_USE)
+    assert "S425" in p.cleared
 
 
 def test_m0_cleared_new_refused():
     p = _policy()
     assert seal.refused(["S01", "M250-S01"], p) == []  # M0, fixed FIRST_USE
-    # a NEW structure is refused whatever its v1 role, because its role is not final until A5
+    # a non-fixed structure is refused until the m500_v2 freeze, whatever its A5 role
     new_ids = sorted(p.universe - p.cleared)[:2]
     assert seal.refused(new_ids, p) == sorted(new_ids)
     assert seal.refused(["M250-" + new_ids[0]], p) == [new_ids[0]]

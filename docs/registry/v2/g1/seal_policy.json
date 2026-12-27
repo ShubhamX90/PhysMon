@@ -1,8 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "written": "2026-12-27",
-  "reason": "A3 rule 6 and review F10: no model output on a structure that is not cleared. m500_v1 is a frozen record (J15.1-138); its roles will be re-drawn for m500_v2 under amendment A5, so until then only the A3-fixed FIRST_USE structures (M0, UPGRADED_V1 lineage) are cleared.",
-  "roles_file": "docs/registry/v2/g1/m500_roles_v1.json",
-  "pending_redraw": true,
-  "frozen_record_datasets": ["data/v2/dataset/m500_v1"]
+  "reason": "A3 rule 6, review F10, amendment A5: roles are the A5 draw (m500_v2_roles.json). Until the m500_v2 cell schema and dataset are frozen, only fixed FIRST_USE structures (M0, UPGRADED_V1, the 10 text-pilot structures) are cleared, for the paradigm pilot; after the freeze, every FIRST_USE structure is cleared and CHECK_LATER stays sealed until G4 is frozen.",
+  "roles_file": "docs/registry/v2/g1/m500_v2_roles.json",
+  "pending_redraw": false,
+  "frozen_record_datasets": [
+    "data/v2/dataset/m500_v1"
+  ],
+  "clear_only_fixed_until_freeze": true
 }
