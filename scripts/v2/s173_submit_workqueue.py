@@ -280,8 +280,23 @@ def _locked_update(path: Path, update) -> dict[str, Any]:
     return data
 
 
+def seal_problems(run_id: str, spec: dict[str, Any]) -> list[str]:
+    """The lock on sealed structures (review F10, A3 rule 6): a run touching them is never registered."""
+
+    sys.path.insert(0, str(REPO_ROOT / "src"))
+    from physmon.benchmark import seal
+
+    rows = []
+    for shard in sorted((REPO_ROOT / f"data/v2/runs/{run_id}/shards").glob("*.jsonl")):
+        rows.extend(json.loads(line) for line in shard.read_text(encoding="utf-8").splitlines() if line.strip())
+    return seal.check_spec(spec, rows)
+
+
 def cmd_register(args: argparse.Namespace) -> int:
     spec = json.loads((REPO_ROOT / f"data/v2/runs/{args.run_id}/spec.json").read_text(encoding="utf-8"))
+    sealed = seal_problems(args.run_id, spec)
+    if sealed:
+        raise SystemExit(f"Refusing: {args.run_id} touches structures that are sealed or not yet assigned: {sealed}")
     env_prefix = Path(spec["env_prefix"])
     if not (env_prefix / "bin" / "python").exists():
         raise SystemExit(f"Refusing: no python in {env_prefix}")

@@ -1,0 +1,65 @@
+"""The lock on sealed structures (review F10, A3 rule 6)."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from physmon.benchmark import seal
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def _policy():
+    return seal.load_policy()
+
+
+def test_policy_pending_redraw_clears_only_fixed_first_use():
+    p = _policy()
+    assert p.pending_redraw is True
+    assert len(p.universe) == 502
+    assert len(p.cleared) == 68  # 11 M0 + 57 UPGRADED_V1 (A3 fixed FIRST_USE)
+
+
+def test_m0_cleared_new_refused():
+    p = _policy()
+    assert seal.refused(["S01", "M250-S01"], p) == []  # M0, fixed FIRST_USE
+    # a NEW structure is refused whatever its v1 role, because its role is not final until A5
+    new_ids = sorted(p.universe - p.cleared)[:2]
+    assert seal.refused(new_ids, p) == sorted(new_ids)
+    assert seal.refused(["M250-" + new_ids[0]], p) == [new_ids[0]]
+
+
+def test_outside_universe_not_governed():
+    assert seal.refused(["X999"], _policy()) == []
+
+
+def test_frozen_record_dataset_refused():
+    p = _policy()
+    assert seal.dataset_refused("data/v2/dataset/m500_v1", p)
+    assert seal.dataset_refused("/home/pabitra/PhysMons/data/v2/dataset/m500_v1/cells.jsonl", p)
+    assert not seal.dataset_refused("data/v2/dataset/v1", p)
+
+
+def test_check_spec_reports_both_problems():
+    p = _policy()
+    new_id = sorted(p.universe - p.cleared)[0]
+    problems = seal.check_spec({"dataset_dir": "data/v2/dataset/m500_v1/cells.jsonl"}, [{"structure_id": new_id}], p)
+    assert len(problems) == 2
+    assert seal.check_spec({"dataset_dir": "data/v2/dataset/v1"}, [{"structure_id": "S01"}], p) == []
+
+
+def test_no_committed_run_touches_a_refused_structure():
+    """Tamper evidence: any run directory committed under data/v2/runs must pass the lock."""
+
+    p = _policy()
+    offenders = {}
+    for spec_path in sorted((ROOT / "data/v2/runs").glob("*/spec.json")):
+        spec = json.loads(spec_path.read_text(encoding="utf-8"))
+        rows = []
+        for shard in sorted((spec_path.parent / "shards").glob("*.jsonl")):
+            rows.extend(json.loads(line) for line in shard.read_text(encoding="utf-8").splitlines() if line.strip())
+        problems = seal.check_spec(spec, rows, p)
+        if problems:
+            offenders[spec_path.parent.name] = problems
+    assert offenders == {}
