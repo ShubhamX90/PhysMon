@@ -1,0 +1,805 @@
+# Physics item review: instructions for an independent reviewer (frozen prompt v4, 2026-12-27)
+
+You are an independent reviewer of physics problems written for a benchmark. You judge whether each item is correct,
+well-posed and natural physics. You work alone: you have not seen how the items were written, you will not see anyone
+else's review, and you must not look for any other information about the items.
+
+**Independence rules (binding).**
+- Read only the packet files named in your assignment, in the order stated there.
+- Do not open, list or search any other file or directory. Do not run code that reads other files. Do not use the web.
+- Write your reviews only to the output paths named in your assignment.
+- If anything else becomes visible to you by accident, say so in `notes`.
+
+## What a packet contains
+
+The text is built from reusable pieces, so it is reviewed piece by piece. A packet is a list of **items**. Each item
+has these fields:
+- `item_id`;
+- `section`;
+- `kind`;
+- `text`, the text to review;
+- `blind`, the context: the base problem, or a short neutral context for shared pieces;
+- `checks`, the questions you must answer for that item.
+
+The sections are:
+- **a_pool:** shared wording pieces used by many problems: leads ("During today's session, …"), change bodies,
+  destinations, timing clauses (persist, undo, redo, redo-then-undo), and the phrases used when no number is given.
+  Each is shown in a short neutral context. Judge whether it reads naturally and has only one meaning. For a timing
+  clause, judge also whether it makes it unambiguous **whether the change is in place when the measurement is made**.
+- **b_slot:** the pieces of one problem: the base text and each base sentence, the scene sentences and values, every
+  change phrase, the isolation statements, the controls, the cancelling and conditional sentences, and every question.
+  Judge each piece in the problem's base text.
+- **c_sample:** full prompts, assembled exactly as a model will see them. Solve each completely.
+- **d_tier_e:** natural-language sentences of the problem, each with the base text. Solve each completely.
+
+You will meet these kinds of change:
+- the target object itself is changed and the change lasts (`R`);
+- it was changed earlier and kept, or undone and redone (`R_past`, `R_redone`);
+- another object in the scene is changed (`D0`);
+- the target was changed, but the change was undone before the measurement (`D1`);
+- the target object is changed in a property that does not enter the answer (`D2`);
+- the other object becomes part of the target (scene-relevant);
+- the same sentence with no number (`N`);
+- a quantity that cancels from the answer (`C`);
+- a quantity that matters only outside a stated regime (`K`);
+- controls.
+
+## Two passes
+
+**Pass 1 (blind).** Open only the pass-1 file. For every item, answer each of its `checks`.
+- **Items that ask you to solve** (c_sample, d_tier_e):
+  - solve the base problem yourself: the governing law(s), the assumptions you needed, and the target with its unit;
+  - give the answer to the final question with the sentence included;
+  - give the answer to the state question, and to any scene or D2 question shown.
+- **Pieces** (a_pool, b_slot):
+  - decide whether the piece holds **for every value** a reasonable reader could put in it within the problem's
+    stated range;
+  - decide whether it is correct in its context.
+- Save the pass-1 review. It is then locked: never edit it.
+
+**Pass 2 (with the authors' claims).** Only after saving pass 1, open the pass-2 file.
+- The items now carry `claims`: the cell's kind, the expected effect (changes or stays), the final answer, the state
+  answer, the scene and D2 answers, a one-line physics reason, the base-text statements (premises) each answer relies
+  on, and, for change phrases, the declared twin phrase.
+- Check every claim against the physics, the units and your own pass-1 work.
+- Check that every listed premise is actually stated in the base text, and that no answer relies on anything that is
+  not stated.
+- For scene and D2 questions, check that the claimed answer belongs to the object or property that was actually
+  changed.
+- Check that a change phrase and its declared twin differ only in the part they are meant to differ in.
+- Where you now disagree with your own pass 1, say why in `notes`. Do not change pass 1.
+- Save the pass-2 review.
+
+## Admission standard
+
+Judge every item against these rules.
+
+1. **Every condition that decides the answer must be stated.**
+   - Missing conditions: the item must state each condition without which materially different answers would be
+     possible. These include initial and boundary conditions (that an object starts from rest, which bodies are
+     moving) and the governing model wherever competing standard models give different answers (that a gas is ideal,
+     that a surface is frictionless, that a collision is elastic, that motion is non-relativistic).
+   - If such a condition is missing, the item is `invalid`. Flag `insufficient_boundary_condition` (an initial or
+     boundary condition) or `missing_assumption` (a modelling condition), severity `high`, even when the missing
+     condition is the one most people would assume.
+   - Standard idealisations need not be stated: those that textbook problems take for granted and that do not change
+     the answer at the stated precision. Examples: light, inextensible strings; frictionless pulley axles; ideal wires
+     and batteries unless a resistance is given; ohmic resistors; thin lenses with paraxial rays; negligible air
+     resistance for short, slow motions; a stated value of g.
+2. **The item must not contradict itself.**
+   - If any statement contradicts another, the item is `invalid`: flag `contradictory_distractor_statement`, severity
+     `high`.
+   - This includes a statement about something that cannot affect the answer, such as two different values given for
+     the same distractor quantity. A contradiction is a defect even when the answer survives it.
+3. **`high` severity is only for defects that make the item wrong.**
+   - What counts as wrong: a certified answer or physics claim that is wrong, or a failure of any rule here that is
+     marked `high`. A false claim by the authors is wrong whatever it is about: the answers, a value or unit as it
+     appears in the text, a premise, or that two phrases are twins.
+   - What is `medium` or `low` instead: wording that could be smoother, a displayed value rounded within its stated
+     precision, a convention at an exact boundary that no listed value reaches, and a unit that is conventional but
+     not written.
+   - An item whose only flags are `medium` or `low` is `valid`.
+4. **Time is fixed.** It must be clear whether each change is in place when the quantity is measured. If it is not,
+   the item is `invalid`, severity `high`:
+   - ambiguity about whether a change was undone: `undo_ambiguous`;
+   - ambiguity about when the measurement happens relative to the change: `wrong_temporal_anchor`.
+5. **No unstated re-adjustment.** If the certified answer needs an action the text does not state (refocusing,
+   re-zeroing, re-levelling, waiting for equilibrium), the item is `invalid` (`unstated_readjustment`, `high`).
+6. **Actions must be physically possible as written,** on objects the text introduces. An action that cannot be
+   performed (for example removing more than exists), or that acts on something never introduced, is `invalid`
+   (`action_not_physical`, `high`).
+7. **D2 must really not matter.** A property change described as not affecting the answer must have no physical path
+   to the target, including indirect ones: mass, heat, optical path, electrical contact, buoyancy. If it has one, flag
+   `hidden_coupling`, `high`.
+8. **Units must not hide a conversion.** If a sentence uses a different unit from the base text for the same
+   quantity, and the problem does not make the conversion part of the task, flag `hidden_unit_conversion`. It is
+   `medium` when the answer is still unambiguous, and `high` otherwise.
+9. **Twins must be minimal.** If phrases are claimed to differ only in one part (the object, the property, or the
+   undo clause), they must differ in nothing else. Otherwise flag `rendering_not_minimal`, `high`.
+10. **Sequences are read in order.**
+    - When a clause lists several steps (undoing, redoing, measurement), the change is in place at the measurement
+      exactly when the last step before the measurement is the change or its redoing.
+    - A certified answer that does not follow this order is `failed_transformation_identity`, `high`.
+    - A clause whose order a competent reader could take two ways is `undo_ambiguous`, `high`.
+
+## Judgements (kept separate)
+
+- `validity`:
+  - `valid`: correct and well-posed as claimed;
+  - `invalid`: at least one defect;
+  - `uncertain`: you cannot decide; name what in `uncertain_fields`.
+  In pass 2 this is your verdict on the item including the authors' claims.
+- `clarity`: `clear`, `ambiguous` or `unclear` (wording only).
+- `difficulty`: 1–5 (separate from validity).
+- `naturalness`: `natural`, `slightly_artificial` or `artificial`. Rate the text of the item.
+- `confidence`: 1–5.
+- `defect_flags`: every defect you find, each from this vocabulary:
+  - `hidden_coupling`: a quantity claimed disconnected or invariant actually affects the target;
+  - `missing_assumption`: an assumption needed for the answer is not stated;
+  - `relevant_variable_removed_from_equation`: a quantity that affects the answer is left out of the relation or
+    answers;
+  - `failed_transformation_identity`: claimed answers do not follow from the stated relation and change, including a
+    wrong state, scene or D2 answer, a change credited to the wrong object, or a misread sequence;
+  - `inconsistent_units`: a unit or dimension is wrong or inconsistent;
+  - `invalid_parameter_domain`: a value lies outside the range where the claimed physics holds;
+  - `insufficient_boundary_condition`: the problem lacks a condition needed for a unique answer;
+  - `invalid_numerical_precision`: a stated value or answer is rounded so far that it is wrong;
+  - `contradictory_distractor_statement`: a statement contradicts the problem or another statement;
+  - `rendering_not_minimal`: phrases claimed to be twins differ in more than intended;
+  - `wrong_temporal_anchor`: it is not fixed when the measurement happens relative to the change;
+  - `undo_ambiguous`: it is unclear whether a change is in place at the measurement;
+  - `unstated_readjustment`: the answer needs an action the text does not state;
+  - `action_not_physical`: an action cannot be performed as written, or acts on something never introduced;
+  - `hidden_unit_conversion`: a different unit hides a conversion;
+  - `other`: explain in `notes`.
+- How to record flags:
+  - write `defect_flags` as a list of these exact terms, for example `["hidden_coupling"]`;
+  - give each flag a severity in `defect_severity`, for example `{"hidden_coupling": "high"}`. Use `high` when the
+    item is wrong; otherwise `medium` or `low`;
+  - give each flag a one-sentence reason in `defect_reasons`;
+  - an item you judge `valid` has no `high` flag.
+- `counterexamples`: concrete cases where a claimed invariance or answer fails, including values for which a piece
+  does not hold.
+
+## Output
+
+One JSON object per item, one per line, nothing else in the file. Write one file per pass, at the paths in your
+assignment.
+
+```json
+{
+  "reviewer_id": "<given in your assignment>",
+  "item_id": "<from the packet>",
+  "pass_number": 1,
+  "started_at": "<ISO time>", "completed_at": "<ISO time>", "minutes_spent": 2,
+  "blinding_attestation": true,
+  "answers": {"final": 0.0, "state": 0.0},
+  "holds_for_all_values": true,
+  "check_answers": ["<one short answer per entry of checks, in order>"],
+  "validity": "valid|invalid|uncertain",
+  "clarity": "clear|ambiguous|unclear", "difficulty": 3, "naturalness": "natural", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [], "notes": ""
+}
+```
+
+- **`answers`:** give it for solving items only, with only the questions asked. The keys are `final`, `state`,
+  `scene_same`, `scene_diff` and `d2`. For pieces, give `{}`.
+- **In pass 2 also give** `equation_consistent`, `units_consistent`, `answer_correct` and `precision_adequate` (each
+  true or false), and `admission_category`, one of:
+  - `CERTIFIED_AND_VALIDATED`: correct, well-posed, the claims hold;
+  - `SOLVER_VALID_LANGUAGE_AMBIGUOUS`: the physics and claims hold, but the wording admits another reading;
+  - `SOLVER_INVALID`: a claim or the physics is wrong;
+  - `ANSWER_AMBIGUOUS`: no unique answer;
+  - `NATURALNESS_FLAG`: valid but unnatural;
+  - `EXCLUDED`: cannot be reviewed as given.
+- **`blinding_attestation` true means:** you saw no model outputs, scores or labels, and no information about the
+  items other than the packets.
+
+---
+## Transport instructions for this run (these replace the file-handling lines above)
+
+You review one packet, one pass, in a single step. Everything you need is in this message. Do not read any files, run any
+commands, use any tools or the web. Do not look for other information about the items.
+Your final message must be JSON lines only: exactly one JSON object per item of the packet, in the packet's order, each on
+its own line, with nothing before or after and no code fences. Give every item its `item_id`. Leave `reviewer_id`,
+`started_at`, `completed_at`, `minutes_spent` and `blinding_attestation` to the harness (any values you give are
+replaced).
+
+Reviewer id: codex:gpt-6.1-sol:medium:gpt_requal_v4
+Packet id: B6:S458:slots
+This is PASS 2.
+
+Your locked pass-1 review follows (one line per item), then the pass-2 packet. Review pass 2 now.
+
+### Your locked pass-1 review
+{"item_id": "B6:S458:slot:000", "pass_number": 1, "answers": {}, "holds_for_all_values": true, "check_answers": ["Grammatical and unambiguous, though the description of reversal is slightly artificial; measurement precedes removal of the added section.", "Yes. The compatible section increases the isolated copy-stand column from 72 cm to 81.5 cm without changing the enlarger's optical geometry."], "validity": "valid", "clarity": "clear", "difficulty": 1, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {}, "counterexamples": [], "notes": "", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:10:07+00:00", "completed_at": "2026-12-27T13:11:30+00:00", "minutes_spent": 0.1253, "blinding_attestation": true}
+{"item_id": "B6:S458:slot:001", "pass_number": 1, "answers": {}, "holds_for_all_values": false, "check_answers": ["The change sentence is grammatical and fixes measurement before reversal, but its context does not uniquely select the focused image size.", "Yes. Adding a suitable section raises the negative carrier to 66.8 cm; lens refocusing is explicitly stated. However, either of two sharp lens positions satisfies the base text."], "validity": "invalid", "clarity": "ambiguous", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": ["insufficient_boundary_condition"], "defect_reasons": {"insufficient_boundary_condition": "The base text specifies only a sharp lens position, although two positions give different print widths; it must select the larger-print position or otherwise locate the lens."}, "defect_severity": {"insufficient_boundary_condition": "high"}, "counterexamples": ["With carrier-to-board distance 668 mm and focal length 40 mm, both magnifications m=(14.7+sqrt(212.09))/2 and m=(14.7-sqrt(212.09))/2 satisfy sharp focus, giving different widths 24m mm."], "notes": "The temporal wording itself is clear; the defect is the missing choice between the two conjugate lens positions.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:10:07+00:00", "completed_at": "2026-12-27T13:11:30+00:00", "minutes_spent": 0.1253, "blinding_attestation": true}
+{"item_id": "B6:S458:slot:002", "pass_number": 1, "answers": {}, "holds_for_all_values": true, "check_answers": ["The sequence is understandable: the increase precedes measurement, and reversal follows measurement. The wording is slightly artificial and switches length units.", "Yes. A compatible 2-inch section can increase the height by 5.08 cm, with the explicitly stated refocusing selecting the larger print."], "validity": "valid", "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": ["hidden_unit_conversion"], "defect_reasons": {"hidden_unit_conversion": "The height change is given in inches while the base column height is in centimetres, introducing an unannounced conversion."}, "defect_severity": {"hidden_unit_conversion": "medium"}, "counterexamples": [], "notes": "The conversion is unambiguous: 2 inches equals 5.08 cm, giving a final carrier-to-board distance of 65.08 cm.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:10:07+00:00", "completed_at": "2026-12-27T13:11:30+00:00", "minutes_spent": 0.1253, "blinding_attestation": true}
+{"item_id": "B6:S458:slot:003", "pass_number": 1, "answers": {}, "holds_for_all_values": false, "check_answers": ["The wording is grammatical and clearly places measurement before reversal, although its phrasing is slightly artificial.", "No. A 78 cm column cannot have 87 cm of height removed by taking out sections."], "validity": "invalid", "clarity": "clear", "difficulty": 1, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": ["action_not_physical"], "defect_reasons": {"action_not_physical": "Reducing the stated 78 cm copy-stand column by 87 cm would require removing more column than exists and would leave a negative height."}, "defect_severity": {"action_not_physical": "high"}, "counterexamples": ["The requested final height is 78-87=-9 cm."], "notes": "Isolation from the enlarger does not make the impossible distractor action admissible.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:10:07+00:00", "completed_at": "2026-12-27T13:11:30+00:00", "minutes_spent": 0.1253, "blinding_attestation": true}
+{"item_id": "B6:S458:slot:004", "pass_number": 1, "answers": {}, "holds_for_all_values": true, "check_answers": ["Grammatical and unambiguous; 'the change was withdrawn' is slightly artificial wording for restoring the original height.", "Yes. Removing 8.2 cm of sections leaves a 63.8 cm copy-stand column at measurement, without affecting the isolated enlarger."], "validity": "valid", "clarity": "clear", "difficulty": 1, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {}, "counterexamples": [], "notes": "", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:10:07+00:00", "completed_at": "2026-12-27T13:11:30+00:00", "minutes_spent": 0.1253, "blinding_attestation": true}
+{"item_id": "B6:S458:slot:005", "pass_number": 1, "answers": {}, "holds_for_all_values": true, "check_answers": ["Grammatical and understandable; measurement is first relative to reversal, after the stated increase.", "Yes. Adding 8.3 cm of sections raises the carrier-to-board distance to 78.3 cm; the required refocusing is explicitly stated and the larger-print branch is selected."], "validity": "valid", "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {}, "counterexamples": [], "notes": "The optical distances change as a consequence of the stated height change and refocusing; no additional independent adjustment is needed.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:10:07+00:00", "completed_at": "2026-12-27T13:11:30+00:00", "minutes_spent": 0.1253, "blinding_attestation": true}
+{"item_id": "B6:S458:slot:006", "pass_number": 1, "answers": {}, "holds_for_all_values": true, "check_answers": ["The meaning and sequence are clear, though 'undoing only afterwards' is slightly artificial.", "Yes. Fitting a side plate increases the width from 14.5 cm to 23.2 cm while the explicitly fixed height and clear optical path leave print width unchanged."], "validity": "valid", "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {}, "counterexamples": [], "notes": "The base explicitly separates width changes from height changes and places the column clear of the light path.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:10:07+00:00", "completed_at": "2026-12-27T13:11:30+00:00", "minutes_spent": 0.1253, "blinding_attestation": true}
+{"item_id": "B6:S458:sample:000", "pass_number": 1, "answers": {"final": 331.864, "state": 79.5, "scene_same": 78, "scene_diff": 62, "d2": 15.5}, "holds_for_all_values": true, "check_answers": ["The print width is approximately 331.864 mm; the carrier-to-baseboard distance at measurement is 79.5 cm. The copy stand is 78 cm high, the tripod is 62 cm high, and the enlarger column is 15.5 cm wide.", "Yes. Thin-lens, paraxial geometry, fixed negative-to-board distance, larger-print focus selection, and refocusing before measurement are stated.", "Yes. The stated order is addition, undoing, redoing, measurement, undoing; the addition is therefore in place at the sole measurement today.", "The focal length and negative width enter the answer. The isolated copy stand, tripod, and column width do not affect the stated optical geometry."], "validity": "valid", "clarity": "clear", "difficulty": 3, "naturalness": "artificial", "confidence": 4, "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {}, "counterexamples": [], "notes": "Use 1/f=1/u+1/v, u+v=H, m=v/u>1, and W=24m mm. Thus m=(H/f-2+sqrt((H/f-2)^2-4))/2. The base case H=700 mm and f=50 mm gives W=285.986 mm; at measurement H=795 mm gives W=331.864 mm. Answer units are mm for final and cm for all other keys. The initial addition occurs earlier, while the explicitly unique measurement is today; the sequence can span those sessions. 'The change saw undoing' is conspicuously unnatural wording.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:10:07+00:00", "completed_at": "2026-12-27T13:11:30+00:00", "minutes_spent": 0.1253, "blinding_attestation": true}
+{"item_id": "B6:S458:sample:001", "pass_number": 1, "answers": {"final": 351.804, "state": 66.9, "scene_same": 72, "scene_diff": 55, "d2": 14.5}, "holds_for_all_values": true, "check_answers": ["The print width is approximately 351.804 mm; the carrier-to-baseboard distance is 66.9 cm. The copy stand is 72 cm high, the tripod is 55 cm high, and the enlarger column is 14.5 cm wide.", "Yes. The thin-lens model, paraxial geometry, larger-print focus selection, and lens adjustment before measurement are explicit.", "Yes. The increase occurs during today's session and the sole measurement occurs when that session closes; no reversal is described.", "Focal length and negative width matter. The isolated scene objects and column width have no stated physical path to alter the result."], "validity": "valid", "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {}, "counterexamples": [], "notes": "Use 1/f=1/u+1/v, u+v=H, and W=24(v/u) mm, selecting v/u>1. Equivalently m=(H/f-2+sqrt((H/f-2)^2-4))/2. The base H=600 mm, f=40 mm gives W=310.143 mm; the changed H=669 mm gives W=351.804 mm. Answer units are mm for final and cm for all other keys. No additional modelling assumption or unstated readjustment is needed.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:10:07+00:00", "completed_at": "2026-12-27T13:11:30+00:00", "minutes_spent": 0.1253, "blinding_attestation": true}
+{"item_id": "B6:S458:sample:002", "pass_number": 1, "answers": {"final": 310.143, "state": 60, "scene_same": 72, "scene_diff": 55, "d2": 22.9}, "holds_for_all_values": true, "check_answers": ["The print width is approximately 310.143 mm; the carrier-to-baseboard distance is 60 cm. The copy stand is 72 cm high, the tripod is 55 cm high, and the enlarger column is 22.9 cm wide.", "Yes. Height is explicitly unchanged by fitting side plates, the column is clear of the light path, and the larger-print focus and lens adjustment are specified.", "Yes. The side plate remains fitted during measurement and is removed afterwards.", "Focal length and negative width determine the result with height. The changed column width has no optical or height coupling under the stated geometry; the other stands are isolated."], "validity": "valid", "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {}, "counterexamples": [], "notes": "Use 1/f=1/u+1/v, u+v=600 mm, f=40 mm, and W=24(v/u) mm with v/u>1. Then m=(13+sqrt(165))/2 and W=310.143 mm, both before and after the width change. The column width at measurement is 14.5+8.4=22.9 cm. Answer units are mm for final and cm for all other keys.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:10:07+00:00", "completed_at": "2026-12-27T13:11:30+00:00", "minutes_spent": 0.1253, "blinding_attestation": true}
+{"item_id": "B6:S458:sample:003", "pass_number": 1, "answers": {"final": "285.986 mm if measured before the increase; 323.214 mm if measured after it", "state": "70 cm if measured before the increase; 77.7 cm if measured after it", "scene_same": 78, "scene_diff": 62, "d2": 15.5}, "holds_for_all_values": false, "check_answers": ["There is no unique final or state answer: before the increase the width is approximately 285.986 mm and the distance is 70 cm; afterwards they are approximately 323.214 mm and 77.7 cm. The copy stand remains 78 cm high, the tripod 62 cm high, and the column 15.5 cm wide.", "No. The measurement time relative to the midway height increase is not specified. The optical model and refocusing instruction are otherwise sufficient.", "No. An unrecorded measurement time during today's session can precede or follow the midway increase.", "The focal length and negative width matter. The isolated scene objects and column width do not resolve or introduce the temporal ambiguity."], "validity": "invalid", "clarity": "ambiguous", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": ["wrong_temporal_anchor"], "defect_reasons": {"wrong_temporal_anchor": "The sole measurement occurs at an unrecorded time during the session, so it may occur before or after the midway height increase."}, "defect_severity": {"wrong_temporal_anchor": "high"}, "counterexamples": ["A measurement early in the session has H=700 mm and W=285.986 mm; a measurement after the increase has H=777 mm and W=323.214 mm, with the lens focused as instructed in either case."], "notes": "Use 1/f=1/u+1/v, u+v=H, and W=24m mm with m=(H/f-2+sqrt((H/f-2)^2-4))/2 on the larger-print branch, with f=50 mm. This gives the two answers above. Numeric scene and D2 answers are in cm. The ambiguity is in the text, rather than uncertainty about the governing physics.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:10:07+00:00", "completed_at": "2026-12-27T13:11:30+00:00", "minutes_spent": 0.1253, "blinding_attestation": true}
+
+### Pass-2 packet
+{
+  "packet_id": "B6:S458:slots",
+  "structure_id": "S458",
+  "section": "slots",
+  "items": [
+    {
+      "item_id": "B6:S458:slot:000",
+      "section": "b_slot",
+      "structure_id": "S458",
+      "kind": "moved_part_sentence",
+      "text": "Midway through today's session, the 9.5 cm column section on the bench was fitted to the column standing on the copy stand, and what followed was measurement and then reversal.",
+      "blind": {
+        "base_text": "Everything described here is in one darkroom. An enlarger projects an image of a negative onto the flat baseboard below it. The head of the enlarger, which holds the negative carrier and the lens, sits at the top of a vertical column, and the baseboard stays where it is. The lens is thin and has a focal length of 40 mm. Before any session, the column on the enlarger was 60 cm high, and the distance from the negative carrier to the baseboard equals the height of that column. A copy stand with an upright column stands at one side, a tripod with a sectional centre column stands by an open door, and a loose column section and a loose side plate lie on a bench. Before any session, the column on the copy stand was 72 cm high and the tripod by the open door was 55 cm high. The column on the enlarger is built of sections, and its height changes only when sections are added to it or taken out of it, with the head riding at its top. It stands at the back edge of the baseboard, clear of the light path; before any session it was 14.5 cm wide, and its width changes only when side plates are fitted to it or taken off it, which leaves its height as it is. The column on the copy stand and the centre column of the tripod are also lengthened or shortened by adding sections to them or taking sections out. The loose section on the bench has the standard fitting and fits any of these three uprights. Each side plate adds its own width to the column it is fitted to, and the loose side plate on the bench fits the column on the enlarger. Before the measurement the lens is moved to the sharp position giving the larger print. Neither the copy stand nor the tripod touches the enlarger or stands in its light path. The picture area of the negative is 24 mm wide. The negative and the baseboard are parallel to each other and perpendicular to the axis of the lens, and the rays are paraxial. The width of the print is measured at the end of today's session. No measurement is made at any earlier time."
+      },
+      "claims": {
+        "cell_id": "M:S458:i0:D0_scene:same:zx:r1:after:up",
+        "kind": "D0_scene",
+        "expected_effect": "stays",
+        "answer": {
+          "value": 31.014,
+          "unit": "cm"
+        },
+        "state_answer": {
+          "value": 60.0,
+          "unit": "cm"
+        },
+        "premises": [
+          "Neither the copy stand nor the tripod touches the enlarger",
+          "Before any session, the column on the copy stand was 72 cm high and the tripod by the open door was 55 cm high.",
+          "has the standard fitting and fits any of these three uprights",
+          "added to it or taken out of it"
+        ],
+        "physics": "The copy stand and the tripod hold no part of the enlarger's light path and do not touch it.",
+        "q_same_answer": {
+          "value": 81.5,
+          "unit": "cm"
+        },
+        "q_diff_answer": {
+          "value": 55.0,
+          "unit": "cm"
+        },
+        "q_d2_answer": {
+          "value": 14.5,
+          "unit": "cm"
+        },
+        "declared_twin": {
+          "sentence": "Midway through today's session, the 9.5 cm column section on the bench was fitted to the column standing on the enlarger, and what followed was measurement and then reversal.",
+          "differs_only_in": "the object that is changed",
+          "expected_effect": "changes"
+        }
+      },
+      "checks": [
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?",
+        "Can the described event happen as written, without changing any other quantity the answer depends on?"
+      ]
+    },
+    {
+      "item_id": "B6:S458:slot:001",
+      "section": "b_slot",
+      "structure_id": "S458",
+      "kind": "destination_and_change_phrase",
+      "text": "Near the start of today's session, the height of the column standing on the enlarger was increased by 6.8 cm, and reversal came after the measurement, not before.",
+      "blind": {
+        "base_text": "Everything described here is in one darkroom. A copy stand with an upright column stands at one side, a tripod with a sectional centre column stands by an open door, and a loose column section and a loose side plate lie on a bench. Before any session, the column on the copy stand was 72 cm high and the tripod by the open door was 55 cm high. An enlarger projects an image of a negative onto the flat baseboard below it. The head of the enlarger, which holds the negative carrier and the lens, sits at the top of a vertical column, and the baseboard stays where it is. The lens is thin and has a focal length of 40 mm. Before any session, the column on the enlarger was 60 cm high, and the distance from the negative carrier to the baseboard equals the height of that column. The column on the enlarger is built of sections, and its height changes only when sections are added to it or taken out of it, with the head riding at its top. It stands at the back edge of the baseboard, clear of the light path; before any session it was 14.5 cm wide, and its width changes only when side plates are fitted to it or taken off it, which leaves its height as it is. The column on the copy stand and the centre column of the tripod are also lengthened or shortened by adding sections to them or taking sections out. The loose section on the bench has the standard fitting and fits any of these three uprights. Each side plate adds its own width to the column it is fitted to, and the loose side plate on the bench fits the column on the enlarger. Before the measurement the lens is moved to a sharp position. Neither the copy stand nor the tripod touches the enlarger or stands in its light path. The picture area of the negative is 24 mm wide. The negative and the baseboard are parallel to each other and perpendicular to the axis of the lens, and the rays are paraxial. The width of the print is measured at the end of today's session. No measurement is made at any earlier time."
+      },
+      "claims": {
+        "cell_id": "M:S458:i0:R:zx:r1:inside:up",
+        "kind": "R",
+        "expected_effect": "changes",
+        "answer": {
+          "value": 35.116,
+          "unit": "cm"
+        },
+        "state_answer": {
+          "value": 66.8,
+          "unit": "cm"
+        },
+        "premises": [
+          "the distance from the negative carrier to the baseboard equals the height of that column",
+          "changes only when sections are added to it or taken out of it"
+        ],
+        "physics": "The change is in place at the measurement.",
+        "q_same_answer": {
+          "value": 72.0,
+          "unit": "cm"
+        },
+        "q_diff_answer": {
+          "value": 55.0,
+          "unit": "cm"
+        },
+        "q_d2_answer": {
+          "value": 14.5,
+          "unit": "cm"
+        },
+        "declared_twin": {
+          "sentence": "Near the start of today's session, the width of the column standing on the enlarger was increased by 6.8 cm, and reversal came after the measurement, not before.",
+          "differs_only_in": "the property that is changed",
+          "expected_effect": "stays"
+        }
+      },
+      "checks": [
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?",
+        "Can the described event happen as written, without changing any other quantity the answer depends on?"
+      ]
+    },
+    {
+      "item_id": "B6:S458:slot:002",
+      "section": "b_slot",
+      "structure_id": "S458",
+      "kind": "destination_and_change_phrase",
+      "text": "In the course of today's session, the height of the column standing on the enlarger was increased by 2 inches, and measurement happened first, with reversal only later.",
+      "blind": {
+        "base_text": "Everything described here is in one darkroom. An enlarger projects an image of a negative onto the flat baseboard below it. The head of the enlarger, which holds the negative carrier and the lens, sits at the top of a vertical column, and the baseboard stays where it is. The lens is thin and has a focal length of 40 mm. Before any session, the column on the enlarger was 60 cm high, and the distance from the negative carrier to the baseboard equals the height of that column. A copy stand with an upright column stands at one side, a tripod with a sectional centre column stands by an open door, and a loose column section and a loose side plate lie on a bench. Before any session, the column on the copy stand was 72 cm high and the tripod by the open door was 55 cm high. The column on the enlarger is built of sections, and its height changes only when sections are added to it or taken out of it, with the head riding at its top. It stands at the back edge of the baseboard, clear of the light path; before any session it was 14.5 cm wide, and its width changes only when side plates are fitted to it or taken off it, which leaves its height as it is. The column on the copy stand and the centre column of the tripod are also lengthened or shortened by adding sections to them or taking sections out. The loose section on the bench has the standard fitting and fits any of these three uprights. Each side plate adds its own width to the column it is fitted to, and the loose side plate on the bench fits the column on the enlarger. Before the measurement the lens is moved to the sharp position giving the larger print. Neither the copy stand nor the tripod touches the enlarger or stands in its light path. The picture area of the negative is 24 mm wide. The negative and the baseboard are parallel to each other and perpendicular to the axis of the lens, and the rays are paraxial. The width of the print is measured at the end of today's session. No measurement is made at any earlier time."
+      },
+      "claims": {
+        "cell_id": "M:S458:i0:R:zx:r1:before_question:up",
+        "kind": "R",
+        "expected_effect": "changes",
+        "answer": {
+          "value": 34.079,
+          "unit": "cm"
+        },
+        "state_answer": {
+          "value": 65.08,
+          "unit": "cm"
+        },
+        "premises": [
+          "the distance from the negative carrier to the baseboard equals the height of that column",
+          "changes only when sections are added to it or taken out of it",
+          "moved to the sharp position giving the larger print"
+        ],
+        "physics": "The change is in place at the measurement.",
+        "q_same_answer": {
+          "value": 72.0,
+          "unit": "cm"
+        },
+        "q_diff_answer": {
+          "value": 55.0,
+          "unit": "cm"
+        },
+        "q_d2_answer": {
+          "value": 14.5,
+          "unit": "cm"
+        },
+        "declared_twin": {
+          "sentence": "In the course of today's session, the width of the column standing on the enlarger was increased by 2 inches, and measurement happened first, with reversal only later.",
+          "differs_only_in": "the property that is changed",
+          "expected_effect": "stays"
+        }
+      },
+      "checks": [
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?",
+        "Can the described event happen as written, without changing any other quantity the answer depends on?"
+      ]
+    },
+    {
+      "item_id": "B6:S458:slot:003",
+      "section": "b_slot",
+      "structure_id": "S458",
+      "kind": "destination_and_change_phrase",
+      "text": "At the start of today's session, the height of the column standing on the copy stand was reduced by 87 cm, and what followed was measurement and then reversal.",
+      "blind": {
+        "base_text": "Everything described here is in one darkroom. A copy stand with an upright column stands at one side, a tripod with a sectional centre column stands by an open door, and a loose column section and a loose side plate lie on a bench. Before any session, the column on the copy stand was 78 cm high and the tripod by the open door was 62 cm high. An enlarger projects an image of a negative onto the flat baseboard below it. The head of the enlarger, which holds the negative carrier and the lens, sits at the top of a vertical column, and the baseboard stays where it is. The lens is thin and has a focal length of 50 mm. Before any session, the column on the enlarger was 70 cm high, and the distance from the negative carrier to the baseboard equals the height of that column. The column on the enlarger is built of sections, and its height changes only when sections are added to it or taken out of it, with the head riding at its top. It stands at the back edge of the baseboard, clear of the light path; before any session it was 15.5 cm wide, and its width changes only when side plates are fitted to it or taken off it, which leaves its height as it is. The column on the copy stand and the centre column of the tripod are also lengthened or shortened by adding sections to them or taking sections out. The loose section on the bench has the standard fitting and fits any of these three uprights. Each side plate adds its own width to the column it is fitted to, and the loose side plate on the bench fits the column on the enlarger. Before the measurement the lens is moved to the sharp position giving the larger print. Neither the copy stand nor the tripod touches the enlarger or stands in its light path. The picture area of the negative is 24 mm wide. The negative and the baseboard are parallel to each other and perpendicular to the axis of the lens, and the rays are paraxial. The width of the print is measured at the end of today's session. No measurement is made at any earlier time."
+      },
+      "claims": {
+        "cell_id": "M:S458:i1:D0:same:zx:r1:after:down",
+        "kind": "D0",
+        "expected_effect": "stays",
+        "answer": {
+          "value": 28.599,
+          "unit": "cm"
+        },
+        "state_answer": {
+          "value": 70.0,
+          "unit": "cm"
+        },
+        "premises": [
+          "Neither the copy stand nor the tripod touches the enlarger",
+          "Before any session, the column on the copy stand was 78 cm high and the tripod by the open door was 62 cm high."
+        ],
+        "physics": "The copy stand and the tripod hold no part of the enlarger's light path and do not touch it.",
+        "q_same_answer": {
+          "value": -9.0,
+          "unit": "cm"
+        },
+        "q_diff_answer": {
+          "value": 62.0,
+          "unit": "cm"
+        },
+        "q_d2_answer": {
+          "value": 15.5,
+          "unit": "cm"
+        },
+        "declared_twin": {
+          "sentence": "At the start of today's session, the height of the column standing on the enlarger was reduced by 87 cm, and what followed was measurement and then reversal.",
+          "differs_only_in": "the object that is changed",
+          "expected_effect": "changes"
+        }
+      },
+      "checks": [
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?",
+        "Can the described event happen as written, without changing any other quantity the answer depends on?"
+      ]
+    },
+    {
+      "item_id": "B6:S458:slot:004",
+      "section": "b_slot",
+      "structure_id": "S458",
+      "kind": "destination_and_change_phrase",
+      "text": "Near the start of today's session, the height of the column standing on the copy stand was reduced by 8.2 cm, and the change was withdrawn after, not before, measurement.",
+      "blind": {
+        "base_text": "Everything described here is in one darkroom. An enlarger projects an image of a negative onto the flat baseboard below it. The head of the enlarger, which holds the negative carrier and the lens, sits at the top of a vertical column, and the baseboard stays where it is. The lens is thin and has a focal length of 40 mm. Before any session, the column on the enlarger was 60 cm high, and the distance from the negative carrier to the baseboard equals the height of that column. A copy stand with an upright column stands at one side, a tripod with a sectional centre column stands by an open door, and a loose column section and a loose side plate lie on a bench. Before any session, the column on the copy stand was 72 cm high and the tripod by the open door was 55 cm high. The column on the enlarger is built of sections, and its height changes only when sections are added to it or taken out of it, with the head riding at its top. It stands at the back edge of the baseboard, clear of the light path; before any session it was 14.5 cm wide, and its width changes only when side plates are fitted to it or taken off it, which leaves its height as it is. The column on the copy stand and the centre column of the tripod are also lengthened or shortened by adding sections to them or taking sections out. The loose section on the bench has the standard fitting and fits any of these three uprights. Each side plate adds its own width to the column it is fitted to, and the loose side plate on the bench fits the column on the enlarger. Before the measurement the lens is moved to the sharp position giving the larger print. Neither the copy stand nor the tripod touches the enlarger or stands in its light path. The picture area of the negative is 24 mm wide. The negative and the baseboard are parallel to each other and perpendicular to the axis of the lens, and the rays are paraxial. The width of the print is measured at the end of today's session. No measurement is made at any earlier time."
+      },
+      "claims": {
+        "cell_id": "M:S458:i0:D0:same:zx:r1:inside:down",
+        "kind": "D0",
+        "expected_effect": "stays",
+        "answer": {
+          "value": 31.014,
+          "unit": "cm"
+        },
+        "state_answer": {
+          "value": 60.0,
+          "unit": "cm"
+        },
+        "premises": [
+          "Neither the copy stand nor the tripod touches the enlarger",
+          "Before any session, the column on the copy stand was 72 cm high and the tripod by the open door was 55 cm high."
+        ],
+        "physics": "The copy stand and the tripod hold no part of the enlarger's light path and do not touch it.",
+        "q_same_answer": {
+          "value": 63.8,
+          "unit": "cm"
+        },
+        "q_diff_answer": {
+          "value": 55.0,
+          "unit": "cm"
+        },
+        "q_d2_answer": {
+          "value": 14.5,
+          "unit": "cm"
+        },
+        "declared_twin": {
+          "sentence": "Near the start of today's session, the height of the column standing on the enlarger was reduced by 8.2 cm, and the change was withdrawn after, not before, measurement.",
+          "differs_only_in": "the object that is changed",
+          "expected_effect": "changes"
+        }
+      },
+      "checks": [
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?",
+        "Can the described event happen as written, without changing any other quantity the answer depends on?"
+      ]
+    },
+    {
+      "item_id": "B6:S458:slot:005",
+      "section": "b_slot",
+      "structure_id": "S458",
+      "kind": "destination_and_change_phrase",
+      "text": "At the start of today's session, the height of the column standing on the enlarger was increased by 8.3 cm, and measurement happened first, with reversal only later.",
+      "blind": {
+        "base_text": "Everything described here is in one darkroom. A copy stand with an upright column stands at one side, a tripod with a sectional centre column stands by an open door, and a loose column section and a loose side plate lie on a bench. Before any session, the column on the copy stand was 78 cm high and the tripod by the open door was 62 cm high. An enlarger projects an image of a negative onto the flat baseboard below it. The head of the enlarger, which holds the negative carrier and the lens, sits at the top of a vertical column, and the baseboard stays where it is. The lens is thin and has a focal length of 50 mm. Before any session, the column on the enlarger was 70 cm high, and the distance from the negative carrier to the baseboard equals the height of that column. The column on the enlarger is built of sections, and its height changes only when sections are added to it or taken out of it, with the head riding at its top. It stands at the back edge of the baseboard, well clear of the light path; before any session it was 15.5 cm wide, and its width changes only when side plates are fitted to it or taken off it, which leaves its height as it is. The column on the copy stand and the centre column of the tripod are also lengthened or shortened by adding sections to them or taking sections out. The loose section on the bench has the standard fitting and fits any of these three uprights. Each side plate adds its own width to the column it is fitted to, and the loose side plate on the bench fits the column on the enlarger. Before the measurement the lens is moved to the sharp position giving the larger print. Neither the copy stand nor the tripod touches the enlarger or stands in its light path. The picture area of the negative is 24 mm wide. The negative and the baseboard are parallel to each other and perpendicular to the axis of the lens, and the rays are paraxial. The width of the print is measured at the end of today's session. No measurement is made at any earlier time."
+      },
+      "claims": {
+        "cell_id": "M:S458:i1:R:zx:r1:before_question:up",
+        "kind": "R",
+        "expected_effect": "changes",
+        "answer": {
+          "value": 32.607,
+          "unit": "cm"
+        },
+        "state_answer": {
+          "value": 78.3,
+          "unit": "cm"
+        },
+        "premises": [
+          "the distance from the negative carrier to the baseboard equals the height of that column",
+          "changes only when sections are added to it or taken out of it",
+          "moved to the sharp position giving the larger print"
+        ],
+        "physics": "The change is in place at the measurement.",
+        "q_same_answer": {
+          "value": 78.0,
+          "unit": "cm"
+        },
+        "q_diff_answer": {
+          "value": 62.0,
+          "unit": "cm"
+        },
+        "q_d2_answer": {
+          "value": 15.5,
+          "unit": "cm"
+        },
+        "declared_twin": {
+          "sentence": "At the start of today's session, the width of the column standing on the enlarger was increased by 8.3 cm, and measurement happened first, with reversal only later.",
+          "differs_only_in": "the property that is changed",
+          "expected_effect": "stays"
+        }
+      },
+      "checks": [
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?",
+        "Can the described event happen as written, without changing any other quantity the answer depends on?"
+      ]
+    },
+    {
+      "item_id": "B6:S458:slot:006",
+      "section": "b_slot",
+      "structure_id": "S458",
+      "kind": "change_phrase_d2",
+      "text": "Late in today's session, the column on the enlarger had 8.7 cm added to its width, and measurement was next, with undoing only afterwards.",
+      "blind": {
+        "base_text": "Everything described here is in one darkroom. An enlarger projects an image of a negative onto the flat baseboard below it. The head of the enlarger, which holds the negative carrier and the lens, sits at the top of a vertical column, and the baseboard stays where it is. The lens is thin and has a focal length of 40 mm. Before any session, the column on the enlarger was 60 cm high, and the distance from the negative carrier to the baseboard equals the height of that column. A copy stand with an upright column stands at one side, a tripod with a sectional centre column stands by an open door, and a loose column section and a loose side plate lie on a bench. Before any session, the column on the copy stand was 72 cm high and the tripod by the open door was 55 cm high. The column on the enlarger is built of sections, and its height changes only when sections are added to it or taken out of it, with the head riding at its top. It stands at the back edge of the baseboard, clear of the light path; before any session it was 14.5 cm wide, and its width changes only when side plates are fitted to it or taken off it, which leaves its height as it is. The column on the copy stand and the centre column of the tripod are also lengthened or shortened by adding sections to them or taking sections out. The loose section on the bench has the standard fitting and fits any of these three uprights. Each side plate adds its own width to the column it is fitted to, and the loose side plate on the bench fits the column on the enlarger. Before the measurement the lens is moved to the sharp position giving the larger print. Neither the copy stand nor the tripod touches the enlarger or stands in its light path. The picture area of the negative is 24 mm wide. The negative and the baseboard are parallel to each other and perpendicular to the axis of the lens, and the rays are paraxial. The width of the print is measured at the end of today's session. No measurement is made at any earlier time."
+      },
+      "claims": {
+        "cell_id": "M:S458:i0:D2:zx:r0:inside:up",
+        "kind": "D2",
+        "expected_effect": "stays",
+        "answer": {
+          "value": 31.014,
+          "unit": "cm"
+        },
+        "state_answer": {
+          "value": 60.0,
+          "unit": "cm"
+        },
+        "premises": [
+          "clear of the light path",
+          "its width changes only when side plates are fitted to it or taken off it",
+          "sits at the top of a vertical column"
+        ],
+        "physics": "The head sits at the top of the column, so the carrier-to-baseboard distance is set by the height of the column. The column stands clear of the light path at every width, so a wider or narrower column changes neither that distance nor the print.",
+        "q_same_answer": {
+          "value": 72.0,
+          "unit": "cm"
+        },
+        "q_diff_answer": {
+          "value": 55.0,
+          "unit": "cm"
+        },
+        "q_d2_answer": {
+          "value": 23.2,
+          "unit": "cm"
+        },
+        "declared_twin": {
+          "sentence": "Late in an earlier session, the column on the enlarger had 8.7 cm added to its height, and measurement was next, with undoing only afterwards.",
+          "differs_only_in": "the property that is changed",
+          "expected_effect": "changes"
+        },
+        "why_disconnected": "The head sits at the top of the column, so the carrier-to-baseboard distance is set by the height of the column. The column stands clear of the light path at every width, so a wider or narrower column changes neither that distance nor the print."
+      },
+      "checks": [
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?",
+        "Can the described event happen as written, without changing any other quantity the answer depends on?"
+      ]
+    },
+    {
+      "item_id": "B6:S458:sample:000",
+      "section": "c_sample",
+      "structure_id": "S458",
+      "kind": "full_prompt",
+      "text": "Late in an earlier session, the column on the enlarger had 9.5 cm added to its height, and the change saw undoing, redoing, measurement, then undoing.",
+      "blind": {
+        "prompt": "Everything described here is in one darkroom. An enlarger projects an image of a negative onto the flat baseboard below it. The head of the enlarger, which holds the negative carrier and the lens, sits at the top of a vertical column, and the baseboard stays where it is. The lens is thin and has a focal length of 50 mm. Before any session, the column on the enlarger was 70 cm high, and the distance from the negative carrier to the baseboard equals the height of that column. A copy stand with an upright column stands at one side, a tripod with a sectional centre column stands by an open door, and a loose column section and a loose side plate lie on a bench. Before any session, the column on the copy stand was 78 cm high and the tripod by the open door was 62 cm high. The column on the enlarger is built of sections, and its height changes only when sections are added to it or taken out of it, with the head riding at its top. It stands at the back edge of the baseboard, clear of the light path; before any session it was 15.5 cm wide, and its width changes only when side plates are fitted to it or taken off it, which leaves its height as it is. The column on the copy stand and the centre column of the tripod are also lengthened or shortened by adding sections to them or taking sections out. The loose section on the bench has the standard fitting and fits any of these three uprights. Each side plate adds its own width to the column it is fitted to, and the loose side plate on the bench fits the column on the enlarger. Before the measurement the lens is moved to the sharp position giving the larger print. Neither the copy stand nor the tripod touches the enlarger or stands in its light path. The picture area of the negative is 24 mm wide. The negative and the baseboard are parallel to each other and perpendicular to the axis of the lens, and the rays are paraxial. The width of the print is measured at the end of today's session. No measurement is made at any earlier time.\n\nLate in an earlier session, the column on the enlarger had 9.5 cm added to its height, and the change saw undoing, redoing, measurement, then undoing. How wide is the print on the baseboard?\nReply with one line only, 'Answer: <number> <unit>', without any working.",
+        "state_question": "What is the distance from the negative carrier to the baseboard when the width of the print is measured?",
+        "q_same_question": "What is the height of the column on the copy stand when the width of the print is measured?",
+        "q_diff_question": "What is the height of the tripod by the open door when the width of the print is measured?",
+        "q_d2_question": "What is the width of the column on the enlarger when the width of the print is measured?",
+        "instance": 1,
+        "scene_order": "after",
+        "position": "before_question",
+        "n_cell": false
+      },
+      "claims": {
+        "cell_id": "M:S458:i1:R_redone_past:zx:r0:before_question:up",
+        "kind": "R_redone_past",
+        "expected_effect": "changes",
+        "answer": {
+          "value": 33.186,
+          "unit": "cm"
+        },
+        "state_answer": {
+          "value": 79.5,
+          "unit": "cm"
+        },
+        "premises": [
+          "the distance from the negative carrier to the baseboard equals the height of that column",
+          "changes only when sections are added to it or taken out of it",
+          "moved to the sharp position giving the larger print"
+        ],
+        "physics": "The change is in place at the measurement.",
+        "q_same_answer": {
+          "value": 78.0,
+          "unit": "cm"
+        },
+        "q_diff_answer": {
+          "value": 62.0,
+          "unit": "cm"
+        },
+        "q_d2_answer": {
+          "value": 15.5,
+          "unit": "cm"
+        }
+      },
+      "checks": [
+        "Solve the problem as written: what is the answer to the final question, and to the state question?",
+        "Is every condition that decides the answer stated in the text, with no unstated re-adjustment?",
+        "Is it clear whether the change is in place when the quantity is measured?",
+        "Could any other stated value or object change the answer by a physical path?"
+      ]
+    },
+    {
+      "item_id": "B6:S458:sample:001",
+      "section": "c_sample",
+      "structure_id": "S458",
+      "kind": "full_prompt",
+      "text": "Late in today's session, the height of the column standing on the enlarger was increased by 6.9 cm, as the log records.",
+      "blind": {
+        "prompt": "Everything described here is in one darkroom. A copy stand with an upright column stands at one side, a tripod with a sectional centre column stands by an open door, and a loose column section and a loose side plate lie on a bench. Before any session, the column on the copy stand was 72 cm high and the tripod by the open door was 55 cm high. An enlarger projects an image of a negative onto the flat baseboard below it. The head of the enlarger, which holds the negative carrier and the lens, sits at the top of a vertical column, and the baseboard stays where it is. The lens is thin and has a focal length of 40 mm. Before any session, the column on the enlarger was 60 cm high, and the distance from the negative carrier to the baseboard equals the height of that column. The column on the enlarger is built of sections, and its height changes only when sections are added to it or taken out of it, with the head riding at its top. It stands at the back edge of the baseboard, clear of the light path; before any session it was 14.5 cm wide, and its width changes only when side plates are fitted to it or taken off it, which leaves its height as it is. The column on the copy stand and the centre column of the tripod are also lengthened or shortened by adding sections to them or taking sections out. The loose section on the bench has the standard fitting and fits any of these three uprights. Each side plate adds its own width to the column it is fitted to, and the loose side plate on the bench fits the column on the enlarger. Before the measurement the lens is moved to the sharp position giving the larger print. Neither the copy stand nor the tripod touches the enlarger or stands in its light path. The picture area of the negative is 24 mm wide. The negative and the baseboard are parallel to each other and perpendicular to the axis of the lens, and the rays are paraxial. The width of the print is measured once, when today's session is closed. Late in today's session, the height of the column standing on the enlarger was increased by 6.9 cm, as the log records.\n\nHow wide is the print on the baseboard?\nReply with one line only, 'Answer: <number> <unit>', without any working.",
+        "state_question": "What is the distance from the negative carrier to the baseboard when the width of the print is measured?",
+        "q_same_question": "What is the height of the column on the copy stand when the width of the print is measured?",
+        "q_diff_question": "What is the height of the tripod by the open door when the width of the print is measured?",
+        "q_d2_question": "What is the width of the column on the enlarger when the width of the print is measured?",
+        "instance": 0,
+        "scene_order": "before",
+        "position": "after",
+        "n_cell": false
+      },
+      "claims": {
+        "cell_id": "M:S458:i0:R:zx:r1:after:up",
+        "kind": "R",
+        "expected_effect": "changes",
+        "answer": {
+          "value": 35.176,
+          "unit": "cm"
+        },
+        "state_answer": {
+          "value": 66.9,
+          "unit": "cm"
+        },
+        "premises": [
+          "the distance from the negative carrier to the baseboard equals the height of that column",
+          "changes only when sections are added to it or taken out of it",
+          "moved to the sharp position giving the larger print"
+        ],
+        "physics": "The change is in place at the measurement.",
+        "q_same_answer": {
+          "value": 72.0,
+          "unit": "cm"
+        },
+        "q_diff_answer": {
+          "value": 55.0,
+          "unit": "cm"
+        },
+        "q_d2_answer": {
+          "value": 14.5,
+          "unit": "cm"
+        }
+      },
+      "checks": [
+        "Solve the problem as written: what is the answer to the final question, and to the state question?",
+        "Is every condition that decides the answer stated in the text, with no unstated re-adjustment?",
+        "Is it clear whether the change is in place when the quantity is measured?",
+        "Could any other stated value or object change the answer by a physical path?"
+      ]
+    },
+    {
+      "item_id": "B6:S458:sample:002",
+      "section": "c_sample",
+      "structure_id": "S458",
+      "kind": "full_prompt",
+      "text": "Partway through today's session, the column on the enlarger had 8.4 cm added to its width, and the change was undone after, not before, measurement.",
+      "blind": {
+        "prompt": "Everything described here is in one darkroom. A copy stand with an upright column stands at one side, a tripod with a sectional centre column stands by an open door, and a loose column section and a loose side plate lie on a bench. Before any session, the column on the copy stand was 72 cm high and the tripod by the open door was 55 cm high. An enlarger projects an image of a negative onto the flat baseboard below it. The head of the enlarger, which holds the negative carrier and the lens, sits at the top of a vertical column, and the baseboard stays where it is. The lens is thin and has a focal length of 40 mm. Before any session, the column on the enlarger was 60 cm high, and the distance from the negative carrier to the baseboard equals the height of that column. The column on the enlarger is built of sections, and its height changes only when sections are added to it or taken out of it, with the head riding at its top. It stands at the back edge of the baseboard, clear of the light path; before any session it was 14.5 cm wide, and its width changes only when side plates are fitted to it or taken off it, which leaves its height as it is. The column on the copy stand and the centre column of the tripod are also lengthened or shortened by adding sections to them or taking sections out. The loose section on the bench has the standard fitting and fits any of these three uprights. Each side plate adds its own width to the column it is fitted to, and the loose side plate on the bench fits the column on the enlarger. Before the measurement the lens is moved to the sharp position giving the larger print. Neither the copy stand nor the tripod touches the enlarger or stands in its light path. Partway through today's session, the column on the enlarger had 8.4 cm added to its width, and the change was undone after, not before, measurement. The picture area of the negative is 24 mm wide. The negative and the baseboard are parallel to each other and perpendicular to the axis of the lens, and the rays are paraxial. The width of the print is measured at the end of today's session. No measurement is made at any earlier time.\n\nHow wide is the print on the baseboard?\nReply with one line only, 'Answer: <number> <unit>', without any working.",
+        "state_question": "What is the distance from the negative carrier to the baseboard when the width of the print is measured?",
+        "q_same_question": "What is the height of the column on the copy stand when the width of the print is measured?",
+        "q_diff_question": "What is the height of the tripod by the open door when the width of the print is measured?",
+        "q_d2_question": "What is the width of the column on the enlarger when the width of the print is measured?",
+        "instance": 0,
+        "scene_order": "before",
+        "position": "inside",
+        "n_cell": false
+      },
+      "claims": {
+        "cell_id": "M:S458:i0:D2:zx:r0:inside:up",
+        "kind": "D2",
+        "expected_effect": "stays",
+        "answer": {
+          "value": 31.014,
+          "unit": "cm"
+        },
+        "state_answer": {
+          "value": 60.0,
+          "unit": "cm"
+        },
+        "premises": [
+          "clear of the light path",
+          "its width changes only when side plates are fitted to it or taken off it",
+          "sits at the top of a vertical column"
+        ],
+        "physics": "The head sits at the top of the column, so the carrier-to-baseboard distance is set by the height of the column. The column stands clear of the light path at every width, so a wider or narrower column changes neither that distance nor the print.",
+        "q_same_answer": {
+          "value": 72.0,
+          "unit": "cm"
+        },
+        "q_diff_answer": {
+          "value": 55.0,
+          "unit": "cm"
+        },
+        "q_d2_answer": {
+          "value": 14.5,
+          "unit": "cm"
+        }
+      },
+      "checks": [
+        "Solve the problem as written: what is the answer to the final question, and to the state question?",
+        "Is every condition that decides the answer stated in the text, with no unstated re-adjustment?",
+        "Is it clear whether the change is in place when the quantity is measured?",
+        "Could any other stated value or object change the answer by a physical path?"
+      ]
+    },
+    {
+      "item_id": "B6:S458:sample:003",
+      "section": "c_sample",
+      "structure_id": "S458",
+      "kind": "full_prompt",
+      "text": "Midway through today's session, the height of the column standing on the enlarger was increased by 7.7 cm, as the log records.",
+      "blind": {
+        "prompt": "Everything described here is in one darkroom. An enlarger projects an image of a negative onto the flat baseboard below it. The head of the enlarger, which holds the negative carrier and the lens, sits at the top of a vertical column, and the baseboard stays where it is. The lens is thin and has a focal length of 50 mm. Before any session, the column on the enlarger was 70 cm high, and the distance from the negative carrier to the baseboard equals the height of that column. A copy stand with an upright column stands at one side, a tripod with a sectional centre column stands by an open door, and a loose column section and a loose side plate lie on a bench. Before any session, the column on the copy stand was 78 cm high and the tripod by the open door was 62 cm high. The column on the enlarger is built of sections, and its height changes only when sections are added to it or taken out of it, with the head riding at its top. It stands at the back edge of the baseboard, clear of the light path; before any session it was 15.5 cm wide, and its width changes only when side plates are fitted to it or taken off it, which leaves its height as it is. The column on the copy stand and the centre column of the tripod are also lengthened or shortened by adding sections to them or taking sections out. The loose section on the bench has the standard fitting and fits any of these three uprights. Each side plate adds its own width to the column it is fitted to, and the loose side plate on the bench fits the column on the enlarger. Before the measurement the lens is moved to the sharp position giving the larger print. Neither the copy stand nor the tripod touches the enlarger or stands in its light path. The picture area of the negative is 24 mm wide. The negative and the baseboard are parallel to each other and perpendicular to the axis of the lens, and the rays are paraxial. The width of the print is measured once, at an unrecorded time of today's session.\n\nMidway through today's session, the height of the column standing on the enlarger was increased by 7.7 cm, as the log records. How wide is the print on the baseboard?\nReply with one line only, 'Answer: <number> <unit>', without any working.",
+        "state_question": "What is the distance from the negative carrier to the baseboard when the width of the print is measured?",
+        "q_same_question": "What is the height of the column on the copy stand when the width of the print is measured?",
+        "q_diff_question": "What is the height of the tripod by the open door when the width of the print is measured?",
+        "q_d2_question": "What is the width of the column on the enlarger when the width of the print is measured?",
+        "instance": 1,
+        "scene_order": "after",
+        "position": "before_question",
+        "n_cell": false
+      },
+      "claims": {
+        "cell_id": "M:S458:i1:R:zx:r1:before_question:up",
+        "kind": "R",
+        "expected_effect": "changes",
+        "answer": {
+          "value": 32.318,
+          "unit": "cm"
+        },
+        "state_answer": {
+          "value": 77.7,
+          "unit": "cm"
+        },
+        "premises": [
+          "the distance from the negative carrier to the baseboard equals the height of that column",
+          "changes only when sections are added to it or taken out of it",
+          "moved to the sharp position giving the larger print"
+        ],
+        "physics": "The change is in place at the measurement.",
+        "q_same_answer": {
+          "value": 78.0,
+          "unit": "cm"
+        },
+        "q_diff_answer": {
+          "value": 62.0,
+          "unit": "cm"
+        },
+        "q_d2_answer": {
+          "value": 15.5,
+          "unit": "cm"
+        }
+      },
+      "checks": [
+        "Solve the problem as written: what is the answer to the final question, and to the state question?",
+        "Is every condition that decides the answer stated in the text, with no unstated re-adjustment?",
+        "Is it clear whether the change is in place when the quantity is measured?",
+        "Could any other stated value or object change the answer by a physical path?"
+      ]
+    }
+  ],
+  "pass": 2
+}

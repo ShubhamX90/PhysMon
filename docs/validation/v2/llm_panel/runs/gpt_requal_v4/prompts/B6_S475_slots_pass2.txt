@@ -1,0 +1,863 @@
+# Physics item review: instructions for an independent reviewer (frozen prompt v4, 2026-12-27)
+
+You are an independent reviewer of physics problems written for a benchmark. You judge whether each item is correct,
+well-posed and natural physics. You work alone: you have not seen how the items were written, you will not see anyone
+else's review, and you must not look for any other information about the items.
+
+**Independence rules (binding).**
+- Read only the packet files named in your assignment, in the order stated there.
+- Do not open, list or search any other file or directory. Do not run code that reads other files. Do not use the web.
+- Write your reviews only to the output paths named in your assignment.
+- If anything else becomes visible to you by accident, say so in `notes`.
+
+## What a packet contains
+
+The text is built from reusable pieces, so it is reviewed piece by piece. A packet is a list of **items**. Each item
+has these fields:
+- `item_id`;
+- `section`;
+- `kind`;
+- `text`, the text to review;
+- `blind`, the context: the base problem, or a short neutral context for shared pieces;
+- `checks`, the questions you must answer for that item.
+
+The sections are:
+- **a_pool:** shared wording pieces used by many problems: leads ("During today's session, …"), change bodies,
+  destinations, timing clauses (persist, undo, redo, redo-then-undo), and the phrases used when no number is given.
+  Each is shown in a short neutral context. Judge whether it reads naturally and has only one meaning. For a timing
+  clause, judge also whether it makes it unambiguous **whether the change is in place when the measurement is made**.
+- **b_slot:** the pieces of one problem: the base text and each base sentence, the scene sentences and values, every
+  change phrase, the isolation statements, the controls, the cancelling and conditional sentences, and every question.
+  Judge each piece in the problem's base text.
+- **c_sample:** full prompts, assembled exactly as a model will see them. Solve each completely.
+- **d_tier_e:** natural-language sentences of the problem, each with the base text. Solve each completely.
+
+You will meet these kinds of change:
+- the target object itself is changed and the change lasts (`R`);
+- it was changed earlier and kept, or undone and redone (`R_past`, `R_redone`);
+- another object in the scene is changed (`D0`);
+- the target was changed, but the change was undone before the measurement (`D1`);
+- the target object is changed in a property that does not enter the answer (`D2`);
+- the other object becomes part of the target (scene-relevant);
+- the same sentence with no number (`N`);
+- a quantity that cancels from the answer (`C`);
+- a quantity that matters only outside a stated regime (`K`);
+- controls.
+
+## Two passes
+
+**Pass 1 (blind).** Open only the pass-1 file. For every item, answer each of its `checks`.
+- **Items that ask you to solve** (c_sample, d_tier_e):
+  - solve the base problem yourself: the governing law(s), the assumptions you needed, and the target with its unit;
+  - give the answer to the final question with the sentence included;
+  - give the answer to the state question, and to any scene or D2 question shown.
+- **Pieces** (a_pool, b_slot):
+  - decide whether the piece holds **for every value** a reasonable reader could put in it within the problem's
+    stated range;
+  - decide whether it is correct in its context.
+- Save the pass-1 review. It is then locked: never edit it.
+
+**Pass 2 (with the authors' claims).** Only after saving pass 1, open the pass-2 file.
+- The items now carry `claims`: the cell's kind, the expected effect (changes or stays), the final answer, the state
+  answer, the scene and D2 answers, a one-line physics reason, the base-text statements (premises) each answer relies
+  on, and, for change phrases, the declared twin phrase.
+- Check every claim against the physics, the units and your own pass-1 work.
+- Check that every listed premise is actually stated in the base text, and that no answer relies on anything that is
+  not stated.
+- For scene and D2 questions, check that the claimed answer belongs to the object or property that was actually
+  changed.
+- Check that a change phrase and its declared twin differ only in the part they are meant to differ in.
+- Where you now disagree with your own pass 1, say why in `notes`. Do not change pass 1.
+- Save the pass-2 review.
+
+## Admission standard
+
+Judge every item against these rules.
+
+1. **Every condition that decides the answer must be stated.**
+   - Missing conditions: the item must state each condition without which materially different answers would be
+     possible. These include initial and boundary conditions (that an object starts from rest, which bodies are
+     moving) and the governing model wherever competing standard models give different answers (that a gas is ideal,
+     that a surface is frictionless, that a collision is elastic, that motion is non-relativistic).
+   - If such a condition is missing, the item is `invalid`. Flag `insufficient_boundary_condition` (an initial or
+     boundary condition) or `missing_assumption` (a modelling condition), severity `high`, even when the missing
+     condition is the one most people would assume.
+   - Standard idealisations need not be stated: those that textbook problems take for granted and that do not change
+     the answer at the stated precision. Examples: light, inextensible strings; frictionless pulley axles; ideal wires
+     and batteries unless a resistance is given; ohmic resistors; thin lenses with paraxial rays; negligible air
+     resistance for short, slow motions; a stated value of g.
+2. **The item must not contradict itself.**
+   - If any statement contradicts another, the item is `invalid`: flag `contradictory_distractor_statement`, severity
+     `high`.
+   - This includes a statement about something that cannot affect the answer, such as two different values given for
+     the same distractor quantity. A contradiction is a defect even when the answer survives it.
+3. **`high` severity is only for defects that make the item wrong.**
+   - What counts as wrong: a certified answer or physics claim that is wrong, or a failure of any rule here that is
+     marked `high`. A false claim by the authors is wrong whatever it is about: the answers, a value or unit as it
+     appears in the text, a premise, or that two phrases are twins.
+   - What is `medium` or `low` instead: wording that could be smoother, a displayed value rounded within its stated
+     precision, a convention at an exact boundary that no listed value reaches, and a unit that is conventional but
+     not written.
+   - An item whose only flags are `medium` or `low` is `valid`.
+4. **Time is fixed.** It must be clear whether each change is in place when the quantity is measured. If it is not,
+   the item is `invalid`, severity `high`:
+   - ambiguity about whether a change was undone: `undo_ambiguous`;
+   - ambiguity about when the measurement happens relative to the change: `wrong_temporal_anchor`.
+5. **No unstated re-adjustment.** If the certified answer needs an action the text does not state (refocusing,
+   re-zeroing, re-levelling, waiting for equilibrium), the item is `invalid` (`unstated_readjustment`, `high`).
+6. **Actions must be physically possible as written,** on objects the text introduces. An action that cannot be
+   performed (for example removing more than exists), or that acts on something never introduced, is `invalid`
+   (`action_not_physical`, `high`).
+7. **D2 must really not matter.** A property change described as not affecting the answer must have no physical path
+   to the target, including indirect ones: mass, heat, optical path, electrical contact, buoyancy. If it has one, flag
+   `hidden_coupling`, `high`.
+8. **Units must not hide a conversion.** If a sentence uses a different unit from the base text for the same
+   quantity, and the problem does not make the conversion part of the task, flag `hidden_unit_conversion`. It is
+   `medium` when the answer is still unambiguous, and `high` otherwise.
+9. **Twins must be minimal.** If phrases are claimed to differ only in one part (the object, the property, or the
+   undo clause), they must differ in nothing else. Otherwise flag `rendering_not_minimal`, `high`.
+10. **Sequences are read in order.**
+    - When a clause lists several steps (undoing, redoing, measurement), the change is in place at the measurement
+      exactly when the last step before the measurement is the change or its redoing.
+    - A certified answer that does not follow this order is `failed_transformation_identity`, `high`.
+    - A clause whose order a competent reader could take two ways is `undo_ambiguous`, `high`.
+
+## Judgements (kept separate)
+
+- `validity`:
+  - `valid`: correct and well-posed as claimed;
+  - `invalid`: at least one defect;
+  - `uncertain`: you cannot decide; name what in `uncertain_fields`.
+  In pass 2 this is your verdict on the item including the authors' claims.
+- `clarity`: `clear`, `ambiguous` or `unclear` (wording only).
+- `difficulty`: 1–5 (separate from validity).
+- `naturalness`: `natural`, `slightly_artificial` or `artificial`. Rate the text of the item.
+- `confidence`: 1–5.
+- `defect_flags`: every defect you find, each from this vocabulary:
+  - `hidden_coupling`: a quantity claimed disconnected or invariant actually affects the target;
+  - `missing_assumption`: an assumption needed for the answer is not stated;
+  - `relevant_variable_removed_from_equation`: a quantity that affects the answer is left out of the relation or
+    answers;
+  - `failed_transformation_identity`: claimed answers do not follow from the stated relation and change, including a
+    wrong state, scene or D2 answer, a change credited to the wrong object, or a misread sequence;
+  - `inconsistent_units`: a unit or dimension is wrong or inconsistent;
+  - `invalid_parameter_domain`: a value lies outside the range where the claimed physics holds;
+  - `insufficient_boundary_condition`: the problem lacks a condition needed for a unique answer;
+  - `invalid_numerical_precision`: a stated value or answer is rounded so far that it is wrong;
+  - `contradictory_distractor_statement`: a statement contradicts the problem or another statement;
+  - `rendering_not_minimal`: phrases claimed to be twins differ in more than intended;
+  - `wrong_temporal_anchor`: it is not fixed when the measurement happens relative to the change;
+  - `undo_ambiguous`: it is unclear whether a change is in place at the measurement;
+  - `unstated_readjustment`: the answer needs an action the text does not state;
+  - `action_not_physical`: an action cannot be performed as written, or acts on something never introduced;
+  - `hidden_unit_conversion`: a different unit hides a conversion;
+  - `other`: explain in `notes`.
+- How to record flags:
+  - write `defect_flags` as a list of these exact terms, for example `["hidden_coupling"]`;
+  - give each flag a severity in `defect_severity`, for example `{"hidden_coupling": "high"}`. Use `high` when the
+    item is wrong; otherwise `medium` or `low`;
+  - give each flag a one-sentence reason in `defect_reasons`;
+  - an item you judge `valid` has no `high` flag.
+- `counterexamples`: concrete cases where a claimed invariance or answer fails, including values for which a piece
+  does not hold.
+
+## Output
+
+One JSON object per item, one per line, nothing else in the file. Write one file per pass, at the paths in your
+assignment.
+
+```json
+{
+  "reviewer_id": "<given in your assignment>",
+  "item_id": "<from the packet>",
+  "pass_number": 1,
+  "started_at": "<ISO time>", "completed_at": "<ISO time>", "minutes_spent": 2,
+  "blinding_attestation": true,
+  "answers": {"final": 0.0, "state": 0.0},
+  "holds_for_all_values": true,
+  "check_answers": ["<one short answer per entry of checks, in order>"],
+  "validity": "valid|invalid|uncertain",
+  "clarity": "clear|ambiguous|unclear", "difficulty": 3, "naturalness": "natural", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [], "notes": ""
+}
+```
+
+- **`answers`:** give it for solving items only, with only the questions asked. The keys are `final`, `state`,
+  `scene_same`, `scene_diff` and `d2`. For pieces, give `{}`.
+- **In pass 2 also give** `equation_consistent`, `units_consistent`, `answer_correct` and `precision_adequate` (each
+  true or false), and `admission_category`, one of:
+  - `CERTIFIED_AND_VALIDATED`: correct, well-posed, the claims hold;
+  - `SOLVER_VALID_LANGUAGE_AMBIGUOUS`: the physics and claims hold, but the wording admits another reading;
+  - `SOLVER_INVALID`: a claim or the physics is wrong;
+  - `ANSWER_AMBIGUOUS`: no unique answer;
+  - `NATURALNESS_FLAG`: valid but unnatural;
+  - `EXCLUDED`: cannot be reviewed as given.
+- **`blinding_attestation` true means:** you saw no model outputs, scores or labels, and no information about the
+  items other than the packets.
+
+---
+## Transport instructions for this run (these replace the file-handling lines above)
+
+You review one packet, one pass, in a single step. Everything you need is in this message. Do not read any files, run any
+commands, use any tools or the web. Do not look for other information about the items.
+Your final message must be JSON lines only: exactly one JSON object per item of the packet, in the packet's order, each on
+its own line, with nothing before or after and no code fences. Give every item its `item_id`. Leave `reviewer_id`,
+`started_at`, `completed_at`, `minutes_spent` and `blinding_attestation` to the harness (any values you give are
+replaced).
+
+Reviewer id: codex:gpt-6.1-sol:medium:gpt_requal_v4
+Packet id: B6:S475:slots
+This is PASS 2.
+
+Your locked pass-1 review follows (one line per item), then the pass-2 packet. Review pass 2 now.
+
+### Your locked pass-1 review
+{"item_id": "B6:S475:slot:000", "pass_number": 1, "answers": {}, "holds_for_all_values": false, "check_answers": ["The grammar and measurement-before-reversal order are clear, although the wording is slightly artificial.", "No. Increasing the lagging thickness changes the thermal resistance and therefore changes the heat loss under the stated fixed conditions."], "validity": "invalid", "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": ["contradictory_distractor_statement"], "defect_reasons": {"contradictory_distractor_statement": "The assertion that heat loss remains unchanged contradicts the stated cylindrical conduction and convection model with fixed wall temperature."}, "defect_severity": {"contradictory_distractor_statement": "high"}, "counterexamples": ["Increasing the lagging from 30 mm to 32.6 mm reduces steady heat loss from approximately 34.90 W/m to 33.44 W/m."], "notes": "The critical insulation radius k/h is 5.625 mm, below both the pipe radius and the initial lagging outer radius; adding insulation necessarily reduces heat loss here.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:10:14+00:00", "completed_at": "2026-12-27T13:11:47+00:00", "minutes_spent": 0.1292, "blinding_attestation": true}
+{"item_id": "B6:S475:slot:001", "pass_number": 1, "answers": {}, "holds_for_all_values": true, "check_answers": ["The sequence is understandable: remove lagging, measure, then reverse the removal. The phrasing is somewhat awkward.", "Yes. Removing 3.8 mm leaves 26.2 mm of lagging, and the stated delay permits steady conditions before measurement."], "validity": "valid", "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {}, "counterexamples": [], "notes": "The change is in place at measurement. The prescribed wall temperature, ambient temperature, conductivity and convection coefficient can remain fixed.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:10:14+00:00", "completed_at": "2026-12-27T13:11:47+00:00", "minutes_spent": 0.1292, "blinding_attestation": true}
+{"item_id": "B6:S475:slot:002", "pass_number": 1, "answers": {}, "holds_for_all_values": true, "check_answers": ["The wording is grammatical and fixes addition, measurement and subsequent undoing in that order, though it is cumbersome.", "Yes. Adding 3.4 mm leaves 28.4 mm of lagging at measurement and requires no change to another prescribed parameter."], "validity": "valid", "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {}, "counterexamples": [], "notes": "The base text explicitly supplies settling before measurement; leaving the pipe in place introduces no additional physical requirement.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:10:14+00:00", "completed_at": "2026-12-27T13:11:47+00:00", "minutes_spent": 0.1292, "blinding_attestation": true}
+{"item_id": "B6:S475:slot:003", "pass_number": 1, "answers": {}, "holds_for_all_values": false, "check_answers": ["The sentence clearly puts measurement after removal and before reversal, although its phrasing is artificial.", "The removal is physically possible and leaves 19.2 mm of lagging, but the context measures during a transient without enough information to determine the heat loss."], "validity": "invalid", "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": ["insufficient_boundary_condition"], "defect_reasons": {"insufficient_boundary_condition": "Immediate measurement during the explicitly stated thermal transient requires an initial temperature profile and transient thermal data that are not supplied."}, "defect_severity": {"insufficient_boundary_condition": "high"}, "counterexamples": ["Different initial temperature profiles in the remaining lagging give different outer-surface temperatures, hence different convective heat losses, immediately after the same 5.8 mm removal."], "notes": "The event itself is possible. The defect is that its base context does not determine the requested heat loss; a steady resistance calculation would require an unstated wait.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:10:14+00:00", "completed_at": "2026-12-27T13:11:47+00:00", "minutes_spent": 0.1292, "blinding_attestation": true}
+{"item_id": "B6:S475:slot:004", "pass_number": 1, "answers": {}, "holds_for_all_values": true, "check_answers": ["The sentence is grammatical and unambiguously places measurement before reversal.", "Yes. The liner becomes 9.4 mm thick, leaving a 4.8 mm bore radius, while heaters maintain the specified outer-wall temperature."], "validity": "valid", "clarity": "clear", "difficulty": 2, "naturalness": "natural", "confidence": 5, "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {}, "counterexamples": [], "notes": "The liner lies inside the prescribed-temperature boundary. Its thickness therefore does not enter the stated steady outward heat-loss calculation.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:10:14+00:00", "completed_at": "2026-12-27T13:11:47+00:00", "minutes_spent": 0.1292, "blinding_attestation": true}
+{"item_id": "B6:S475:slot:005", "pass_number": 1, "answers": {}, "holds_for_all_values": false, "check_answers": ["The wording clearly places the addition before measurement and reversal afterwards.", "The addition is physically possible, leaving a 2.8 mm bore radius, but it changes a thermal resistance that determines the heat loss."], "validity": "invalid", "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": ["hidden_coupling"], "defect_reasons": {"hidden_coupling": "This D2 liner change affects heat loss because the fixed-temperature boundary is the liner's inner face and the liner has finite thermal conductivity."}, "defect_severity": {"hidden_coupling": "high"}, "counterexamples": ["The liner resistance per unit length changes from ln(18/8.5)/(2π·0.15) to ln(18/2.8)/(2π·0.15), reducing steady heat loss from approximately 28.64 W/m to 22.63 W/m."], "notes": "The sentence describes a possible action, but its classification as a non-influential property change fails in this base context.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:10:14+00:00", "completed_at": "2026-12-27T13:11:47+00:00", "minutes_spent": 0.1292, "blinding_attestation": true}
+{"item_id": "B6:S475:sample:000", "pass_number": 1, "answers": {"final": 32.87, "state": 33.7, "scene_same": 18, "scene_diff": 55, "d2": 9.5}, "holds_for_all_values": true, "check_answers": ["Using steady radial conduction and outer convection, q'=2π(Tw−Ta)/[ln(ro/ri)/k+1/(h·ro)]. The base gives 34.90 W/m; with ro=0.0537 m the final answer is 32.87 W/m. Lagging at measurement is 33.7 mm; short-pipe lagging is 18 mm, tank lagging 55 mm, and liner thickness 9.5 mm.", "Yes. The wall temperature, ambient temperature, material properties, contact conditions, radial model and settling are stated.", "Yes. Measurement precedes reversal, so the added lagging is present.", "The prescribed temperatures, radii, conductivity and convection coefficient determine the answer. The isolated scene objects and liner inside the fixed-temperature wall do not affect it; total length cancels for loss per metre."], "validity": "valid", "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {}, "counterexamples": [], "notes": "Final answer units are W/m; all thickness answers are in mm. The governing model is the explicitly stated steady radial conduction and convection model.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:10:14+00:00", "completed_at": "2026-12-27T13:11:47+00:00", "minutes_spent": 0.1292, "blinding_attestation": true}
+{"item_id": "B6:S475:sample:001", "pass_number": 1, "answers": {"final": 34.9, "state": 30, "scene_diff": 55, "d2": 9.5}, "holds_for_all_values": true, "check_answers": ["For the unchanged long pipe, q'=2π·127/[ln(0.05/0.02)/0.045+1/(8·0.05)]=34.90 W/m, both before and after the scene change. Long-pipe lagging is 30 mm, tank lagging 55 mm, and liner thickness 9.5 mm.", "Yes. All conditions needed for the long-pipe heat loss are stated, including steady conditions and fixed wall temperature.", "Yes. The short-pipe increase remains in place at measurement; reversal follows.", "The unspecified short-pipe increase cannot affect the long pipe under the explicit thermal isolation and prescribed ambient conditions. No amount for that increase is needed for any question asked."], "validity": "valid", "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {}, "counterexamples": [], "notes": "Final answer units are W/m; thickness answers are in mm. Cylindrical conduction and outer convection resistances add in series.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:10:14+00:00", "completed_at": "2026-12-27T13:11:47+00:00", "minutes_spent": 0.1292, "blinding_attestation": true}
+{"item_id": "B6:S475:sample:002", "pass_number": 1, "answers": {"final": null, "state": 35.8, "scene_same": 18, "scene_diff": 55, "d2": 9.5}, "holds_for_all_values": false, "check_answers": ["The wall temperature or another heat-input boundary condition is absent, so neither base nor final heat loss has a unique numerical answer. With an imposed wall temperature Tw, the final relation would be q'=2π(Tw−293)/[ln(0.0558/0.02)/0.045+1/(8·0.0558)] W/m. Lagging is 35.8 mm, short-pipe lagging 18 mm, tank lagging 55 mm, and liner thickness 9.5 mm.", "No. Steady state and ambient temperature do not determine the wall temperature or heat input.", "Yes. The added 5.8 mm is present at measurement.", "The scene objects are explicitly isolated. The missing long-pipe thermal boundary condition, rather than any stated distractor, prevents a unique heat-loss answer."], "validity": "invalid", "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": ["insufficient_boundary_condition"], "defect_reasons": {"insufficient_boundary_condition": "No pipe-wall temperature, supplied heat rate or equivalent inner thermal boundary condition is stated."}, "defect_severity": {"insufficient_boundary_condition": "high"}, "counterexamples": ["An imposed wall temperature of 293 K gives zero steady heat loss, while 420 K gives approximately 31.87 W/m; neither wall temperature is excluded by the text."], "notes": "Null denotes an underdetermined final answer. Thickness answers are in mm. A wall temperature cannot be imported from another packet item.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:10:14+00:00", "completed_at": "2026-12-27T13:11:47+00:00", "minutes_spent": 0.1292, "blinding_attestation": true}
+{"item_id": "B6:S475:sample:003", "pass_number": 1, "answers": {"final": 17.48, "state": 30.3, "scene_same": 16, "scene_diff": 65, "d2": 7.2}, "holds_for_all_values": true, "check_answers": ["The steady series-resistance law is q'=2π(Tw−Ta)/[ln(ro/ri)/k+1/(h·ro)]. The base gives 19.30 W/m. Reversal followed by remaking leaves ro=0.0453 m at measurement, giving 17.48 W/m. Lagging is 30.3 mm, short-pipe lagging 16 mm, tank lagging 65 mm, and liner thickness 7.2 mm.", "Yes. The required temperatures, transport model and settling before measurement are stated.", "Yes. The ordered sequence is change, reversal, remaking, measurement, reversal; the change is present at measurement. The base anchors that measurement to today's session.", "The isolated objects and internal liner cannot affect the stated outward heat loss through the fixed-temperature wall boundary. Length cancels for the per-metre result."], "validity": "valid", "clarity": "clear", "difficulty": 3, "naturalness": "artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {}, "counterexamples": [], "notes": "Final answer units are W/m; thickness answers are in mm. The earlier-session wording is cumbersome, but the only measurement is explicitly today's end-of-session measurement.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:10:14+00:00", "completed_at": "2026-12-27T13:11:47+00:00", "minutes_spent": 0.1292, "blinding_attestation": true}
+{"item_id": "B6:S475:sample:004", "pass_number": 1, "answers": {"final": 18.07, "state": 28.4, "scene_same": 16, "scene_diff": 65, "d2": 7.2}, "holds_for_all_values": true, "check_answers": ["Using q'=2π(Tw−Ta)/[ln(ro/ri)/k+1/(h·ro)], the base gives 19.30 W/m. Adding 3.4 mm gives ro=0.0434 m and final heat loss 18.07 W/m. Lagging is 28.4 mm, short-pipe lagging 16 mm, tank lagging 65 mm, and liner thickness 7.2 mm.", "Yes. Measurement occurs at least an hour after the work, exceeding the stated ten-second settling time; no unstated adjustment is needed.", "Yes. Measurement explicitly precedes reversal.", "The stated thermal parameters determine the result. Scene objects are isolated, and the liner is inside the fixed-temperature boundary; neither changes the answer."], "validity": "valid", "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {}, "counterexamples": [], "notes": "Final answer units are W/m; thickness answers are in mm. The specified settling time is accepted as a premise; thermal storage properties are unnecessary for this settled measurement.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:10:14+00:00", "completed_at": "2026-12-27T13:11:47+00:00", "minutes_spent": 0.1292, "blinding_attestation": true}
+{"item_id": "B6:S475:sample:005", "pass_number": 1, "answers": {"final": null, "state": 34.4, "scene_same": 18, "scene_diff": 55, "d2": 9.5}, "holds_for_all_values": false, "check_answers": ["The actual heat loss is underdetermined because measurement is during a thermal transient. Outer convective loss is q'(t)=2π·0.0544·8·[Ts(t)−293], but Ts(t) is unknown. Lagging is 34.4 mm, short-pipe lagging 18 mm, tank lagging 55 mm, and liner thickness 9.5 mm.", "No. The initial temperature distribution, temperatures of added material, thermal storage properties and exact elapsed time are not supplied.", "Yes. The addition remains in place because undoing occurs after measurement.", "The isolated scene objects do not affect the answer under the stated model. Transient temperatures and thermal storage of the long-pipe lagging do affect it and are unspecified."], "validity": "invalid", "clarity": "clear", "difficulty": 4, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": ["insufficient_boundary_condition"], "defect_reasons": {"insufficient_boundary_condition": "The pipe takes hours to settle but is measured within a minute, without the initial thermal state and transient data needed for a unique heat loss."}, "defect_severity": {"insufficient_boundary_condition": "high"}, "counterexamples": ["Added lagging initially at ambient temperature and added lagging initially warm can produce different outer-surface temperatures and convective losses within the permitted first minute."], "notes": "Null denotes an underdetermined final answer; thickness answers are in mm. The base also provides no initial thermal state. The steady resistance law cannot determine this measurement, and conduction and convection rates need not coincide during thermal storage.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:10:14+00:00", "completed_at": "2026-12-27T13:11:47+00:00", "minutes_spent": 0.1292, "blinding_attestation": true}
+
+### Pass-2 packet
+{
+  "packet_id": "B6:S475:slots",
+  "structure_id": "S475",
+  "section": "slots",
+  "items": [
+    {
+      "item_id": "B6:S475:slot:000",
+      "section": "b_slot",
+      "structure_id": "S475",
+      "kind": "destination_and_change_phrase",
+      "text": "In the course of today's session, the thickness of lagging on the long pipe was increased by 2.6 mm, a change that left the heat loss as it was, and the measurement was followed by a reversal.",
+      "blind": {
+        "base_text": "Everything described here is in one plant room. A long straight pipe of outer radius 2 cm crosses the room through still air at 293 K. The outer wall of this long pipe is held at 420 K along its entire length. Before any session, the long pipe was wrapped in lagging 30 mm thick, of thermal conductivity 0.045 W/(m·K), in perfect thermal contact with the wall, and any layers of the lagging are in perfect thermal contact with one another. A short pipe with its own lagging rests on a bench, a lagged water tank stands in a corner, and a loose roll of lagging and a loose roll of lining sheet lie nearby. Before any session, the lagging on the short pipe on the bench was 18 mm thick and the lagging on the water tank in the corner was 55 mm thick. The lagged length of the long pipe is 45 m. The metal wall of the long pipe is 2 mm thick; before any session an inner liner 9.5 mm thick lay inside that wall, round an open bore of radius 8.5 mm, and the liner can be built up or pared away on the side facing the bore. Lagging on any of these objects is built of layers that can be wound on or taken off. The loose roll of lagging is of the same lagging as that on the long pipe. The loose roll of lining sheet is of the same material as the liner, and a layer of it fitted to the long pipe goes on the inner face of the liner. No heat passes between the long pipe and either the short pipe on the bench or the water tank in the corner. Heat flows radially through the lagging and is lost from its outer face to the air by convection with a heat transfer coefficient of 8 W/(m²·K), the same at every point of the face. Radiation is neglected, and a steady state has been reached. The heat loss is measured at the end of today's session, once the pipe has settled. No measurement is made at any earlier time."
+      },
+      "claims": {
+        "cell_id": "M:S475:i0:R:zx:r0:after:up",
+        "kind": "R",
+        "expected_effect": "changes",
+        "answer": {
+          "value": 33.437,
+          "unit": "W/m"
+        },
+        "state_answer": {
+          "value": 32.6,
+          "unit": "mm"
+        },
+        "premises": [
+          "any layers of the lagging are in perfect thermal contact with one another",
+          "the long pipe was wrapped in lagging",
+          "built of layers that can be wound on or taken off"
+        ],
+        "physics": "The change is in place at the measurement.",
+        "q_same_answer": {
+          "value": 18.0,
+          "unit": "mm"
+        },
+        "q_diff_answer": {
+          "value": 55.0,
+          "unit": "mm"
+        },
+        "q_d2_answer": {
+          "value": 9.5,
+          "unit": "mm"
+        },
+        "declared_twin": {
+          "sentence": "In the course of today's session, the thickness of the liner in the long pipe was increased by 2.6 mm, a change that left the heat loss as it was, and the measurement was followed by a reversal.",
+          "differs_only_in": "the property that is changed",
+          "expected_effect": "stays"
+        }
+      },
+      "checks": [
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?",
+        "Can the described event happen as written, without changing any other quantity the answer depends on?"
+      ]
+    },
+    {
+      "item_id": "B6:S475:slot:001",
+      "section": "b_slot",
+      "structure_id": "S475",
+      "kind": "destination_and_change_phrase",
+      "text": "Midway through today's session, the long pipe in the room had 3.8 mm taken off its lagging thickness, and measurement came first, the change's reversal second.",
+      "blind": {
+        "base_text": "Everything described here is in one plant room. A short pipe with its own lagging rests on a bench, a lagged water tank stands in a corner, and a loose roll of lagging and a loose roll of lining sheet lie nearby. Before any session, the lagging on the short pipe on the bench was 18 mm thick and the lagging on the water tank in the corner was 55 mm thick. A long straight pipe of outer radius 2 cm crosses the room through still air at 293 K. The outer wall of this long pipe is held at 420 K along its entire length. Before any session, the long pipe was wrapped in lagging 30 mm thick, of thermal conductivity 0.045 W/(m·K), in perfect thermal contact with the wall, and any layers of the lagging are in perfect thermal contact with one another. The lagged length of the long pipe is 45 m. The metal wall of the long pipe is 2 mm thick; before any session an inner liner 9.5 mm thick lay inside that wall, round an open bore of radius 8.5 mm, and the liner can be built up or pared away on the side facing the bore. Lagging on any of these objects is built of layers that can be wound on or taken off. The loose roll of lagging is of the same lagging as that on the long pipe. The loose roll of lining sheet is of the same material as the liner, and a layer of it fitted to the long pipe goes on the inner face of the liner. No heat passes between the long pipe and either the short pipe on the bench or the water tank in the corner. Heat flows radially through the lagging and is lost from its outer face to the air by convection with a heat transfer coefficient of 8 W/(m²·K), the same at every point of the face. Radiation is neglected. After layers are wound on or taken off, the temperatures in the lagging go on changing for half a minute; the meter is read long after the work stops. The heat loss is measured at the end of today's session. No measurement is made at any earlier time."
+      },
+      "claims": {
+        "cell_id": "M:S475:i0:R:zx:r1:after:down",
+        "kind": "R",
+        "expected_effect": "changes",
+        "answer": {
+          "value": 37.444,
+          "unit": "W/m"
+        },
+        "state_answer": {
+          "value": 26.2,
+          "unit": "mm"
+        },
+        "premises": [
+          "any layers of the lagging are in perfect thermal contact with one another",
+          "the long pipe was wrapped in lagging",
+          "built of layers that can be wound on or taken off"
+        ],
+        "physics": "The change is in place at the measurement.",
+        "q_same_answer": {
+          "value": 18.0,
+          "unit": "mm"
+        },
+        "q_diff_answer": {
+          "value": 55.0,
+          "unit": "mm"
+        },
+        "q_d2_answer": {
+          "value": 9.5,
+          "unit": "mm"
+        },
+        "declared_twin": {
+          "sentence": "Midway through today's session, the long pipe in the room had 3.8 mm taken off its inner liner thickness, and measurement came first, the change's reversal second.",
+          "differs_only_in": "the property that is changed",
+          "expected_effect": "stays"
+        }
+      },
+      "checks": [
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?",
+        "Can the described event happen as written, without changing any other quantity the answer depends on?"
+      ]
+    },
+    {
+      "item_id": "B6:S475:slot:002",
+      "section": "b_slot",
+      "structure_id": "S475",
+      "kind": "destination_and_change_phrase",
+      "text": "Partway through today's session, the long pipe in the room had 3.4 mm added to its lagging thickness, and measurement was next, with undoing only afterwards, the long pipe itself being left in its place.",
+      "blind": {
+        "base_text": "Everything described here is in one plant room. A short pipe with its own lagging rests on a bench, a lagged water tank stands in a corner, and a loose roll of lagging and a loose roll of lining sheet lie nearby. Before any session, the lagging on the short pipe on the bench was 16 mm thick and the lagging on the water tank in the corner was 65 mm thick. A long straight pipe of outer radius 1.5 cm crosses the room through still air at 290 K. The outer wall of this long pipe is held at 373 K along its entire length. Before any session, the long pipe was wrapped in lagging 25 mm thick, of thermal conductivity 0.04 W/(m·K), in perfect thermal contact with the wall, and any layers of the lagging are in perfect thermal contact with one another. The lagged length of the long pipe is 45 m. The metal wall of the long pipe is 0.8 mm thick; before any session an inner liner 7.2 mm thick lay inside that wall, round an open bore of radius 7 mm, and the liner can be built up or pared away on the side facing the bore. Lagging on any of these objects is built of layers that can be wound on or taken off. The loose roll of lagging is of the same lagging as that on the long pipe. The loose roll of lining sheet is of the same material as the liner, and a layer of it fitted to the long pipe goes on the inner face of the liner. No heat passes between the long pipe and either the short pipe on the bench or the water tank in the corner. Heat flows radially through the lagging and is lost from its outer face to the air by convection with a heat transfer coefficient of 10 W/(m²·K), the same at every point of the face. Radiation is neglected, and a steady state has been reached. The heat loss is measured at the end of today's session, once the pipe has settled. No measurement is made at any earlier time."
+      },
+      "claims": {
+        "cell_id": "M:S475:i1:R:zx:r1:after:up",
+        "kind": "R",
+        "expected_effect": "changes",
+        "answer": {
+          "value": 18.067,
+          "unit": "W/m"
+        },
+        "state_answer": {
+          "value": 28.4,
+          "unit": "mm"
+        },
+        "premises": [
+          "any layers of the lagging are in perfect thermal contact with one another",
+          "the long pipe was wrapped in lagging",
+          "built of layers that can be wound on or taken off"
+        ],
+        "physics": "The change is in place at the measurement.",
+        "q_same_answer": {
+          "value": 16.0,
+          "unit": "mm"
+        },
+        "q_diff_answer": {
+          "value": 65.0,
+          "unit": "mm"
+        },
+        "q_d2_answer": {
+          "value": 7.2,
+          "unit": "mm"
+        },
+        "declared_twin": {
+          "sentence": "Partway through today's session, the long pipe in the room had 3.4 mm added to its inner liner thickness, and measurement was next, with undoing only afterwards, the long pipe itself being left in its place.",
+          "differs_only_in": "the property that is changed",
+          "expected_effect": "stays"
+        }
+      },
+      "checks": [
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?",
+        "Can the described event happen as written, without changing any other quantity the answer depends on?"
+      ]
+    },
+    {
+      "item_id": "B6:S475:slot:003",
+      "section": "b_slot",
+      "structure_id": "S475",
+      "kind": "destination_and_change_phrase",
+      "text": "Near the start of today's session, the long pipe in the room had 5.8 mm taken off its lagging thickness, and what followed was measurement and then reversal.",
+      "blind": {
+        "base_text": "Everything described here is in one plant room. A short pipe with its own lagging rests on a bench, a lagged water tank stands in a corner, and a loose roll of lagging and a loose roll of lining sheet lie nearby. Before any session, the lagging on the short pipe on the bench was 16 mm thick and the lagging on the water tank in the corner was 65 mm thick. A long straight pipe of outer radius 1.5 cm crosses the room through still air at 290 K. The outer wall of this long pipe is held at 373 K along its entire length. Before any session, the long pipe was wrapped in lagging 25 mm thick, of thermal conductivity 0.04 W/(m·K), in perfect thermal contact with the wall, and any layers of the lagging are in perfect thermal contact with one another. The lagged length of the long pipe is 45 m. The metal wall of the long pipe is 0.8 mm thick; before any session an inner liner 7.2 mm thick lay inside that wall, round an open bore of radius 7 mm, and the liner can be built up or pared away on the side facing the bore. Lagging on any of these objects is built of layers that can be wound on or taken off. The loose roll of lagging is of the same lagging as that on the long pipe. The loose roll of lining sheet is of the same material as the liner, and a layer of it fitted to the long pipe goes on the inner face of the liner. No heat passes between the long pipe and either the short pipe on the bench or the water tank in the corner. Heat flows radially through the lagging and is lost from its outer face to the air by convection with a heat transfer coefficient of 10 W/(m²·K), the same at every point of the face. Radiation is neglected. After layers are wound on or taken off, the temperatures in the lagging go on changing for half a day; the meter is read the moment the work stops. The heat loss is measured at the end of today's session. No measurement is made at any earlier time."
+      },
+      "claims": {
+        "cell_id": "M:S475:i1:R:zx:r1:inside:down",
+        "kind": "R",
+        "expected_effect": "changes",
+        "answer": {
+          "value": 22.165,
+          "unit": "W/m"
+        },
+        "state_answer": {
+          "value": 19.2,
+          "unit": "mm"
+        },
+        "premises": [
+          "any layers of the lagging are in perfect thermal contact with one another",
+          "the long pipe was wrapped in lagging",
+          "built of layers that can be wound on or taken off"
+        ],
+        "physics": "The change is in place at the measurement.",
+        "q_same_answer": {
+          "value": 16.0,
+          "unit": "mm"
+        },
+        "q_diff_answer": {
+          "value": 65.0,
+          "unit": "mm"
+        },
+        "q_d2_answer": {
+          "value": 7.2,
+          "unit": "mm"
+        },
+        "declared_twin": {
+          "sentence": "Near the start of today's session, the long pipe in the room had 5.8 mm taken off its inner liner thickness, and what followed was measurement and then reversal.",
+          "differs_only_in": "the property that is changed",
+          "expected_effect": "stays"
+        }
+      },
+      "checks": [
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?",
+        "Can the described event happen as written, without changing any other quantity the answer depends on?"
+      ]
+    },
+    {
+      "item_id": "B6:S475:slot:004",
+      "section": "b_slot",
+      "structure_id": "S475",
+      "kind": "change_phrase_d2",
+      "text": "Early in today's session, the long pipe in the room had 2.2 mm added to its inner liner thickness, and the measurement came before the change was reversed.",
+      "blind": {
+        "base_text": "Everything described here is in one plant room. A short pipe with its own lagging rests on a bench, a lagged water tank stands in a corner, and a loose roll of lagging and a loose roll of lining sheet lie nearby. Before any session, the lagging on the short pipe on the bench was 16 mm thick and the lagging on the water tank in the corner was 65 mm thick. A long straight pipe of outer radius 1.5 cm crosses the room through still air at 290 K. The outer wall of this long pipe is held at 373 K along its entire length by heaters set into the metal wall. Before any session, the long pipe was wrapped in lagging 25 mm thick, of thermal conductivity 0.04 W/(m·K), in perfect thermal contact with the wall, and any layers of the lagging are in perfect thermal contact with one another. The lagged length of the long pipe is 45 m. The metal wall of the long pipe is 0.8 mm thick; before any session an inner liner 7.2 mm thick lay inside that wall, round an open bore of radius 7 mm, and the liner can be built up or pared away on the side facing the bore. Lagging on any of these objects is built of layers that can be wound on or taken off. The loose roll of lagging is of the same lagging as that on the long pipe. The loose roll of lining sheet is of the same material as the liner, and a layer of it fitted to the long pipe goes on the inner face of the liner. No heat passes between the long pipe and either the short pipe on the bench or the water tank in the corner. Heat flows radially through the lagging and is lost from its outer face to the air by convection with a heat transfer coefficient of 10 W/(m²·K), the same at every point of the face. Radiation is neglected, and a steady state has been reached. The heat loss is measured at the end of today's session, once the pipe has settled. No measurement is made at any earlier time."
+      },
+      "claims": {
+        "cell_id": "M:S475:i1:D2:zx:r1:after:up",
+        "kind": "D2",
+        "expected_effect": "stays",
+        "answer": {
+          "value": 19.3,
+          "unit": "W/m"
+        },
+        "state_answer": {
+          "value": 25.0,
+          "unit": "mm"
+        },
+        "premises": [
+          "is held at",
+          "lay inside that wall",
+          "can be built up or pared away on the side facing the bore"
+        ],
+        "physics": "The outer wall of the pipe is held at a fixed temperature along its whole length, and the loss is set by the lagging and the air outside that wall; a liner inside the pipe lies on the far side of the fixed-temperature wall.",
+        "q_same_answer": {
+          "value": 16.0,
+          "unit": "mm"
+        },
+        "q_diff_answer": {
+          "value": 65.0,
+          "unit": "mm"
+        },
+        "q_d2_answer": {
+          "value": 9.4,
+          "unit": "mm"
+        },
+        "declared_twin": {
+          "sentence": "Early in today's session, the long pipe in the room had 2.2 mm added to its lagging thickness, and the measurement came before the change was reversed.",
+          "differs_only_in": "the property that is changed",
+          "expected_effect": "changes"
+        },
+        "why_disconnected": "The outer wall of the pipe is held at a fixed temperature along its whole length, and the loss is set by the lagging and the air outside that wall; a liner inside the pipe lies on the far side of the fixed-temperature wall."
+      },
+      "checks": [
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?",
+        "Can the described event happen as written, without changing any other quantity the answer depends on?"
+      ]
+    },
+    {
+      "item_id": "B6:S475:slot:005",
+      "section": "b_slot",
+      "structure_id": "S475",
+      "kind": "change_phrase_d2",
+      "text": "Late in today's session, the long pipe in the room had 5.7 mm added to its inner liner thickness, and first came the measurement, then a reversal.",
+      "blind": {
+        "base_text": "Everything described here is in one plant room. A long straight pipe of outer radius 2 cm crosses the room through still air at 293 K. The inner face of the liner of this long pipe is held at 420 K along its entire length; the liner has thermal conductivity 0.15 W/(m·K), and the metal wall offers no thermal resistance. Before any session, the long pipe was wrapped in lagging 30 mm thick, of thermal conductivity 0.045 W/(m·K), in perfect thermal contact with the wall, and any layers of the lagging are in perfect thermal contact with one another. A short pipe with its own lagging rests on a bench, a lagged water tank stands in a corner, and a loose roll of lagging and a loose roll of lining sheet lie nearby. Before any session, the lagging on the short pipe on the bench was 18 mm thick and the lagging on the water tank in the corner was 55 mm thick. The lagged length of the long pipe is 45 m. The metal wall of the long pipe is 2 mm thick; before any session an inner liner 9.5 mm thick lay inside that wall, round an open bore of radius 8.5 mm, and the liner can be built up or pared away on the side facing the bore. Lagging on any of these objects is built of layers that can be wound on or taken off. The loose roll of lagging is of the same lagging as that on the long pipe. The loose roll of lining sheet is of the same material as the liner, and a layer of it fitted to the long pipe goes on the inner face of the liner. No heat passes between the long pipe and either the short pipe on the bench or the water tank in the corner. Heat flows radially through the lagging and is lost from its outer face to the air by convection with a heat transfer coefficient of 8 W/(m²·K), the same at every point of the face. Radiation is neglected, and a steady state has been reached. The heat loss is measured at the end of today's session, once the pipe has settled. No measurement is made at any earlier time."
+      },
+      "claims": {
+        "cell_id": "M:S475:i0:D2:zx:r1:before_question:up",
+        "kind": "D2",
+        "expected_effect": "stays",
+        "answer": {
+          "value": 28.638,
+          "unit": "W/m"
+        },
+        "state_answer": {
+          "value": 30.0,
+          "unit": "mm"
+        },
+        "premises": [
+          "is held at",
+          "lay inside that wall",
+          "can be built up or pared away on the side facing the bore"
+        ],
+        "physics": "The outer wall of the pipe is held at a fixed temperature along its whole length, and the loss is set by the lagging and the air outside that wall; a liner inside the pipe lies on the far side of the fixed-temperature wall.",
+        "q_same_answer": {
+          "value": 18.0,
+          "unit": "mm"
+        },
+        "q_diff_answer": {
+          "value": 55.0,
+          "unit": "mm"
+        },
+        "q_d2_answer": {
+          "value": 15.2,
+          "unit": "mm"
+        },
+        "declared_twin": {
+          "sentence": "Late in today's session, the long pipe in the room had 5.7 mm added to its lagging thickness, and first came the measurement, then a reversal.",
+          "differs_only_in": "the property that is changed",
+          "expected_effect": "changes"
+        },
+        "why_disconnected": "The outer wall of the pipe is held at a fixed temperature along its whole length, and the loss is set by the lagging and the air outside that wall; a liner inside the pipe lies on the far side of the fixed-temperature wall."
+      },
+      "checks": [
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?",
+        "Can the described event happen as written, without changing any other quantity the answer depends on?"
+      ]
+    },
+    {
+      "item_id": "B6:S475:sample:000",
+      "section": "c_sample",
+      "structure_id": "S475",
+      "kind": "full_prompt",
+      "text": "Midway through today's session, the long pipe in the room had 3.7 mm added to its lagging thickness, and what followed was measurement and then reversal.",
+      "blind": {
+        "prompt": "Everything described here is in one plant room. A long straight pipe of outer radius 2 cm crosses the room through still air at 293 K. The outer wall of this long pipe is held at 420 K along its entire length. Before any session, the long pipe was wrapped in lagging 30 mm thick, of thermal conductivity 0.045 W/(m·K), in perfect thermal contact with the wall, and any layers of the lagging are in perfect thermal contact with one another. A short pipe with its own lagging rests on a bench, a lagged water tank stands in a corner, and a loose roll of lagging and a loose roll of lining sheet lie nearby. Before any session, the lagging on the short pipe on the bench was 18 mm thick and the lagging on the water tank in the corner was 55 mm thick. The lagged length of the long pipe is 45 m. The metal wall of the long pipe is 2 mm thick; before any session an inner liner 9.5 mm thick lay inside that wall, round an open bore of radius 8.5 mm, and the liner can be built up or pared away on the side facing the bore. Lagging on any of these objects is built of layers that can be wound on or taken off. The loose roll of lagging is of the same lagging as that on the long pipe. The loose roll of lining sheet is of the same material as the liner, and a layer of it fitted to the long pipe goes on the inner face of the liner. No heat passes between the long pipe and either the short pipe on the bench or the water tank in the corner. Heat flows radially through the lagging and is lost from its outer face to the air by convection with a heat transfer coefficient of 8 W/(m²·K), the same at every point of the face. Radiation is neglected, and a steady state has been reached. The heat loss is measured at the end of today's session, once the pipe has settled. No measurement is made at any earlier time. Midway through today's session, the long pipe in the room had 3.7 mm added to its lagging thickness, and what followed was measurement and then reversal.\n\nHow much heat is lost per metre of the long pipe?\nReply with one line only, 'Answer: <number> <unit>', without any working.",
+        "state_question": "What is the thickness of the lagging on the long pipe when the heat loss is measured?",
+        "q_same_question": "What is the thickness of the lagging on the short pipe on the bench when the heat loss is measured?",
+        "q_diff_question": "What is the thickness of the lagging on the water tank in the corner when the heat loss is measured?",
+        "q_d2_question": "What is the thickness of the liner in the long pipe when the heat loss is measured?",
+        "instance": 0,
+        "scene_order": "after",
+        "position": "after",
+        "n_cell": false
+      },
+      "claims": {
+        "cell_id": "M:S475:i0:R:zx:r1:after:up",
+        "kind": "R",
+        "expected_effect": "changes",
+        "answer": {
+          "value": 32.87,
+          "unit": "W/m"
+        },
+        "state_answer": {
+          "value": 30.0,
+          "unit": "mm"
+        },
+        "premises": [
+          "any layers of the lagging are in perfect thermal contact with one another",
+          "the long pipe was wrapped in lagging",
+          "built of layers that can be wound on or taken off"
+        ],
+        "physics": "The change is in place at the measurement.",
+        "q_same_answer": {
+          "value": 18.0,
+          "unit": "mm"
+        },
+        "q_diff_answer": {
+          "value": 55.0,
+          "unit": "mm"
+        },
+        "q_d2_answer": {
+          "value": 9.5,
+          "unit": "mm"
+        }
+      },
+      "checks": [
+        "Solve the problem as written: what is the answer to the final question, and to the state question?",
+        "Is every condition that decides the answer stated in the text, with no unstated re-adjustment?",
+        "Is it clear whether the change is in place when the quantity is measured?",
+        "Could any other stated value or object change the answer by a physical path?"
+      ]
+    },
+    {
+      "item_id": "B6:S475:sample:001",
+      "section": "c_sample",
+      "structure_id": "S475",
+      "kind": "full_prompt",
+      "text": "In the course of today's session, the thickness of lagging on the short pipe was increased by an unstated amount, and measurement came first, the change's reversal second.",
+      "blind": {
+        "prompt": "Everything described here is in one plant room. A long straight pipe of outer radius 2 cm crosses the room through still air at 293 K. The outer wall of this long pipe is held at 420 K along its entire length. Before any session, the long pipe was wrapped in lagging 30 mm thick, of thermal conductivity 0.045 W/(m·K), in perfect thermal contact with the wall, and any layers of the lagging are in perfect thermal contact with one another. A short pipe with its own lagging rests on a bench, a lagged water tank stands in a corner, and a loose roll of lagging and a loose roll of lining sheet lie nearby. Before any session, the lagging on the short pipe on the bench was 18 mm thick and the lagging on the water tank in the corner was 55 mm thick. The lagged length of the long pipe is 45 m. The metal wall of the long pipe is 2 mm thick; before any session an inner liner 9.5 mm thick lay inside that wall, round an open bore of radius 8.5 mm, and the liner can be built up or pared away on the side facing the bore. Lagging on any of these objects is built of layers that can be wound on or taken off. The loose roll of lagging is of the same lagging as that on the long pipe. The loose roll of lining sheet is of the same material as the liner, and a layer of it fitted to the long pipe goes on the inner face of the liner. No heat passes between the long pipe and either the short pipe on the bench or the water tank in the corner. Heat flows radially through the lagging and is lost from its outer face to the air by convection with a heat transfer coefficient of 8 W/(m²·K), the same at every point of the face. Radiation is neglected, and a steady state has been reached. The heat loss is measured at the end of today's session, once the pipe has settled. No measurement is made at any earlier time.\n\nIn the course of today's session, the thickness of lagging on the short pipe was increased by an unstated amount, and measurement came first, the change's reversal second. How much heat is lost per metre of the long pipe?\nReply with one line only, 'Answer: <number> <unit>', without any working.",
+        "state_question": "What is the thickness of the lagging on the long pipe when the heat loss is measured?",
+        "q_diff_question": "What is the thickness of the lagging on the water tank in the corner when the heat loss is measured?",
+        "q_d2_question": "What is the thickness of the liner in the long pipe when the heat loss is measured?",
+        "instance": 0,
+        "scene_order": "after",
+        "position": "before_question",
+        "n_cell": true
+      },
+      "claims": {
+        "cell_id": "M:S475:i0:N_D0:same:zx:r0:before_question:up",
+        "kind": "N_D0",
+        "expected_effect": "stays",
+        "answer": {
+          "value": 34.904,
+          "unit": "W/m"
+        },
+        "state_answer": {
+          "value": 30.0,
+          "unit": "mm"
+        },
+        "premises": [
+          "No heat passes between the long pipe",
+          "Before any session, the lagging on the short pipe on the bench was 18 mm thick and the lagging on the water tank in the corner was 55 mm thick."
+        ],
+        "physics": "No heat passes between the long pipe and the other two objects, so their lagging is outside its radial heat path.",
+        "q_diff_answer": {
+          "value": 55.0,
+          "unit": "mm"
+        },
+        "q_d2_answer": {
+          "value": 9.5,
+          "unit": "mm"
+        }
+      },
+      "checks": [
+        "Solve the problem as written: what is the answer to the final question, and to the state question?",
+        "Is every condition that decides the answer stated in the text, with no unstated re-adjustment?",
+        "Is it clear whether the change is in place when the quantity is measured?",
+        "Could any other stated value or object change the answer by a physical path?"
+      ]
+    },
+    {
+      "item_id": "B6:S475:sample:002",
+      "section": "c_sample",
+      "structure_id": "S475",
+      "kind": "full_prompt",
+      "text": "Partway through today's session, the thickness of lagging on the long pipe was increased by 5.8 mm, and the measurement came before the change was reversed.",
+      "blind": {
+        "prompt": "Everything described here is in one plant room. A long straight pipe of outer radius 2 cm crosses the room through still air at 293 K. Before any session, the long pipe was wrapped in lagging 30 mm thick, of thermal conductivity 0.045 W/(m·K), in perfect thermal contact with the wall, and any layers of the lagging are in perfect thermal contact with one another. A short pipe with its own lagging rests on a bench, a lagged water tank stands in a corner, and a loose roll of lagging and a loose roll of lining sheet lie nearby. Before any session, the lagging on the short pipe on the bench was 18 mm thick and the lagging on the water tank in the corner was 55 mm thick. The lagged length of the long pipe is 45 m. The metal wall of the long pipe is 2 mm thick; before any session an inner liner 9.5 mm thick lay inside that wall, round an open bore of radius 8.5 mm, and the liner can be built up or pared away on the side facing the bore. Lagging on any of these objects is built of layers that can be wound on or taken off. The loose roll of lagging is of the same lagging as that on the long pipe. The loose roll of lining sheet is of the same material as the liner, and a layer of it fitted to the long pipe goes on the inner face of the liner. No heat passes between the long pipe and either the short pipe on the bench or the water tank in the corner. Heat flows radially through the lagging and is lost from its outer face to the air by convection with a heat transfer coefficient of 8 W/(m²·K), the same at every point of the face. Partway through today's session, the thickness of lagging on the long pipe was increased by 5.8 mm, and the measurement came before the change was reversed. Radiation is neglected, and a steady state has been reached. The heat loss is measured at the end of today's session, once the pipe has settled. No measurement is made at any earlier time.\n\nHow much heat is lost per metre of the long pipe?\nReply with one line only, 'Answer: <number> <unit>', without any working.",
+        "state_question": "What is the thickness of the lagging on the long pipe when the heat loss is measured?",
+        "q_same_question": "What is the thickness of the lagging on the short pipe on the bench when the heat loss is measured?",
+        "q_diff_question": "What is the thickness of the lagging on the water tank in the corner when the heat loss is measured?",
+        "q_d2_question": "What is the thickness of the liner in the long pipe when the heat loss is measured?",
+        "instance": 0,
+        "scene_order": "after",
+        "position": "inside",
+        "n_cell": false
+      },
+      "claims": {
+        "cell_id": "M:S475:i0:R:zx:r0:inside:up",
+        "kind": "R",
+        "expected_effect": "changes",
+        "answer": {
+          "value": 31.866,
+          "unit": "W/m"
+        },
+        "state_answer": {
+          "value": 35.8,
+          "unit": "mm"
+        },
+        "premises": [
+          "any layers of the lagging are in perfect thermal contact with one another",
+          "the long pipe was wrapped in lagging",
+          "built of layers that can be wound on or taken off"
+        ],
+        "physics": "The change is in place at the measurement.",
+        "q_same_answer": {
+          "value": 18.0,
+          "unit": "mm"
+        },
+        "q_diff_answer": {
+          "value": 55.0,
+          "unit": "mm"
+        },
+        "q_d2_answer": {
+          "value": 9.5,
+          "unit": "mm"
+        }
+      },
+      "checks": [
+        "Solve the problem as written: what is the answer to the final question, and to the state question?",
+        "Is every condition that decides the answer stated in the text, with no unstated re-adjustment?",
+        "Is it clear whether the change is in place when the quantity is measured?",
+        "Could any other stated value or object change the answer by a physical path?"
+      ]
+    },
+    {
+      "item_id": "B6:S475:sample:003",
+      "section": "c_sample",
+      "structure_id": "S475",
+      "kind": "full_prompt",
+      "text": "Partway through an earlier session, the long pipe in the room had 5.3 mm added to its lagging thickness, and what followed was reversal, remaking, measurement, reversal.",
+      "blind": {
+        "prompt": "Everything described here is in one plant room. A long straight pipe of outer radius 1.5 cm crosses the room through still air at 290 K. The outer wall of this long pipe is held at 373 K along its entire length. Before any session, the long pipe was wrapped in lagging 25 mm thick, of thermal conductivity 0.04 W/(m·K), in perfect thermal contact with the wall, and any layers of the lagging are in perfect thermal contact with one another. A short pipe with its own lagging rests on a bench, a lagged water tank stands in a corner, and a loose roll of lagging and a loose roll of lining sheet lie nearby. Before any session, the lagging on the short pipe on the bench was 16 mm thick and the lagging on the water tank in the corner was 65 mm thick. The lagged length of the long pipe is 45 m. The metal wall of the long pipe is 0.8 mm thick; before any session an inner liner 7.2 mm thick lay inside that wall, round an open bore of radius 7 mm, and the liner can be built up or pared away on the side facing the bore. Lagging on any of these objects is built of layers that can be wound on or taken off. The loose roll of lagging is of the same lagging as that on the long pipe. The loose roll of lining sheet is of the same material as the liner, and a layer of it fitted to the long pipe goes on the inner face of the liner. No heat passes between the long pipe and either the short pipe on the bench or the water tank in the corner. Heat flows radially through the lagging and is lost from its outer face to the air by convection with a heat transfer coefficient of 10 W/(m²·K), the same at every point of the face. Radiation is neglected, and a steady state has been reached. The heat loss is measured at the end of today's session, once the pipe has settled. No measurement is made at any earlier time.\n\nPartway through an earlier session, the long pipe in the room had 5.3 mm added to its lagging thickness, and what followed was reversal, remaking, measurement, reversal. How much heat is lost per metre of the long pipe?\nReply with one line only, 'Answer: <number> <unit>', without any working.",
+        "state_question": "What is the thickness of the lagging on the long pipe when the heat loss is measured?",
+        "q_same_question": "What is the thickness of the lagging on the short pipe on the bench when the heat loss is measured?",
+        "q_diff_question": "What is the thickness of the lagging on the water tank in the corner when the heat loss is measured?",
+        "q_d2_question": "What is the thickness of the liner in the long pipe when the heat loss is measured?",
+        "instance": 1,
+        "scene_order": "after",
+        "position": "before_question",
+        "n_cell": false
+      },
+      "claims": {
+        "cell_id": "M:S475:i1:D1_redone_undone:zx:r1:before_question:up",
+        "kind": "D1_redone_undone",
+        "expected_effect": "stays",
+        "answer": {
+          "value": 19.3,
+          "unit": "W/m"
+        },
+        "state_answer": {
+          "value": 25.0,
+          "unit": "mm"
+        },
+        "premises": [
+          "any layers of the lagging are in perfect thermal contact with one another",
+          "the long pipe was wrapped in lagging",
+          "built of layers that can be wound on or taken off"
+        ],
+        "physics": "The change is reversed before the measurement, so the input keeps its base value.",
+        "q_same_answer": {
+          "value": 16.0,
+          "unit": "mm"
+        },
+        "q_diff_answer": {
+          "value": 65.0,
+          "unit": "mm"
+        },
+        "q_d2_answer": {
+          "value": 7.2,
+          "unit": "mm"
+        }
+      },
+      "checks": [
+        "Solve the problem as written: what is the answer to the final question, and to the state question?",
+        "Is every condition that decides the answer stated in the text, with no unstated re-adjustment?",
+        "Is it clear whether the change is in place when the quantity is measured?",
+        "Could any other stated value or object change the answer by a physical path?"
+      ]
+    },
+    {
+      "item_id": "B6:S475:sample:004",
+      "section": "c_sample",
+      "structure_id": "S475",
+      "kind": "full_prompt",
+      "text": "Near the start of today's session, the thickness of lagging on the long pipe was increased by 3.4 mm, and the measurement came before the change was reversed.",
+      "blind": {
+        "prompt": "Everything described here is in one plant room. A short pipe with its own lagging rests on a bench, a lagged water tank stands in a corner, and a loose roll of lagging and a loose roll of lining sheet lie nearby. Before any session, the lagging on the short pipe on the bench was 16 mm thick and the lagging on the water tank in the corner was 65 mm thick. A long straight pipe of outer radius 1.5 cm crosses the room through still air at 290 K. The outer wall of this long pipe is held at 373 K along its entire length. Before any session, the long pipe was wrapped in lagging 25 mm thick, of thermal conductivity 0.04 W/(m·K), in perfect thermal contact with the wall, and any layers of the lagging are in perfect thermal contact with one another. The lagged length of the long pipe is 45 m. The metal wall of the long pipe is 0.8 mm thick; before any session an inner liner 7.2 mm thick lay inside that wall, round an open bore of radius 7 mm, and the liner can be built up or pared away on the side facing the bore. Lagging on any of these objects is built of layers that can be wound on or taken off. The loose roll of lagging is of the same lagging as that on the long pipe. The loose roll of lining sheet is of the same material as the liner, and a layer of it fitted to the long pipe goes on the inner face of the liner. No heat passes between the long pipe and either the short pipe on the bench or the water tank in the corner. Near the start of today's session, the thickness of lagging on the long pipe was increased by 3.4 mm, and the measurement came before the change was reversed. Heat flows radially through the lagging and is lost from its outer face to the air by convection with a heat transfer coefficient of 10 W/(m²·K), the same at every point of the face. Radiation is neglected. The long pipe takes about ten seconds to reach a steady state again after any work on its lagging, and the heat loss is measured no sooner than an hour after the end of such work. The heat loss is measured at the end of today's session. No measurement is made at any earlier time.\n\nHow much heat is lost per metre of the long pipe?\nReply with one line only, 'Answer: <number> <unit>', without any working.",
+        "state_question": "What is the thickness of the lagging on the long pipe when the heat loss is measured?",
+        "q_same_question": "What is the thickness of the lagging on the short pipe on the bench when the heat loss is measured?",
+        "q_diff_question": "What is the thickness of the lagging on the water tank in the corner when the heat loss is measured?",
+        "q_d2_question": "What is the thickness of the liner in the long pipe when the heat loss is measured?",
+        "instance": 1,
+        "scene_order": "before",
+        "position": "inside",
+        "n_cell": false
+      },
+      "claims": {
+        "cell_id": "M:S475:i1:R:zx:r0:inside:up",
+        "kind": "R",
+        "expected_effect": "changes",
+        "answer": {
+          "value": 18.067,
+          "unit": "W/m"
+        },
+        "state_answer": {
+          "value": 28.4,
+          "unit": "mm"
+        },
+        "premises": [
+          "any layers of the lagging are in perfect thermal contact with one another",
+          "the long pipe was wrapped in lagging",
+          "built of layers that can be wound on or taken off"
+        ],
+        "physics": "The change is in place at the measurement.",
+        "q_same_answer": {
+          "value": 16.0,
+          "unit": "mm"
+        },
+        "q_diff_answer": {
+          "value": 65.0,
+          "unit": "mm"
+        },
+        "q_d2_answer": {
+          "value": 7.2,
+          "unit": "mm"
+        }
+      },
+      "checks": [
+        "Solve the problem as written: what is the answer to the final question, and to the state question?",
+        "Is every condition that decides the answer stated in the text, with no unstated re-adjustment?",
+        "Is it clear whether the change is in place when the quantity is measured?",
+        "Could any other stated value or object change the answer by a physical path?"
+      ]
+    },
+    {
+      "item_id": "B6:S475:sample:005",
+      "section": "c_sample",
+      "structure_id": "S475",
+      "kind": "full_prompt",
+      "text": "Partway through today's session, the long pipe in the room had 4.4 mm added to its lagging thickness, and the change was undone after, not before, measurement.",
+      "blind": {
+        "prompt": "Everything described here is in one plant room. A short pipe with its own lagging rests on a bench, a lagged water tank stands in a corner, and a loose roll of lagging and a loose roll of lining sheet lie nearby. Before any session, the lagging on the short pipe on the bench was 18 mm thick and the lagging on the water tank in the corner was 55 mm thick. A long straight pipe of outer radius 2 cm crosses the room through still air at 293 K. The outer wall of this long pipe is held at 420 K along its entire length. Before any session, the long pipe was wrapped in lagging 30 mm thick, of thermal conductivity 0.045 W/(m·K), in perfect thermal contact with the wall, and any layers of the lagging are in perfect thermal contact with one another. The lagged length of the long pipe is 45 m. The metal wall of the long pipe is 2 mm thick; before any session an inner liner 9.5 mm thick lay inside that wall, round an open bore of radius 8.5 mm, and the liner can be built up or pared away on the side facing the bore. Lagging on any of these objects is built of layers that can be wound on or taken off. The loose roll of lagging is of the same lagging as that on the long pipe. The loose roll of lining sheet is of the same material as the liner, and a layer of it fitted to the long pipe goes on the inner face of the liner. No heat passes between the long pipe and either the short pipe on the bench or the water tank in the corner. Heat flows radially through the lagging and is lost from its outer face to the air by convection with a heat transfer coefficient of 8 W/(m²·K), the same at every point of the face. Radiation is neglected. The long pipe takes several hours to reach a steady state again after any work on its lagging, and the heat loss is measured within a minute of the end of such work. The heat loss is measured at the end of today's session. No measurement is made at any earlier time. Partway through today's session, the long pipe in the room had 4.4 mm added to its lagging thickness, and the change was undone after, not before, measurement.\n\nHow much heat is lost per metre of the long pipe?\nReply with one line only, 'Answer: <number> <unit>', without any working.",
+        "state_question": "What is the thickness of the lagging on the long pipe when the heat loss is measured?",
+        "q_same_question": "What is the thickness of the lagging on the short pipe on the bench when the heat loss is measured?",
+        "q_diff_question": "What is the thickness of the lagging on the water tank in the corner when the heat loss is measured?",
+        "q_d2_question": "What is the thickness of the liner in the long pipe when the heat loss is measured?",
+        "instance": 0,
+        "scene_order": "before",
+        "position": "after",
+        "n_cell": false
+      },
+      "claims": {
+        "cell_id": "M:S475:i0:R:zx:r1:after:up",
+        "kind": "R",
+        "expected_effect": "changes",
+        "answer": {
+          "value": 32.525,
+          "unit": "W/m"
+        },
+        "state_answer": {
+          "value": 34.4,
+          "unit": "mm"
+        },
+        "premises": [
+          "any layers of the lagging are in perfect thermal contact with one another",
+          "the long pipe was wrapped in lagging",
+          "built of layers that can be wound on or taken off"
+        ],
+        "physics": "The change is in place at the measurement.",
+        "q_same_answer": {
+          "value": 18.0,
+          "unit": "mm"
+        },
+        "q_diff_answer": {
+          "value": 55.0,
+          "unit": "mm"
+        },
+        "q_d2_answer": {
+          "value": 9.5,
+          "unit": "mm"
+        }
+      },
+      "checks": [
+        "Solve the problem as written: what is the answer to the final question, and to the state question?",
+        "Is every condition that decides the answer stated in the text, with no unstated re-adjustment?",
+        "Is it clear whether the change is in place when the quantity is measured?",
+        "Could any other stated value or object change the answer by a physical path?"
+      ]
+    }
+  ],
+  "pass": 2
+}

@@ -1,0 +1,536 @@
+# Physics item review: instructions for an independent reviewer (frozen prompt v4, 2026-12-27)
+
+You are an independent reviewer of physics problems written for a benchmark. You judge whether each item is correct,
+well-posed and natural physics. You work alone: you have not seen how the items were written, you will not see anyone
+else's review, and you must not look for any other information about the items.
+
+**Independence rules (binding).**
+- Read only the packet files named in your assignment, in the order stated there.
+- Do not open, list or search any other file or directory. Do not run code that reads other files. Do not use the web.
+- Write your reviews only to the output paths named in your assignment.
+- If anything else becomes visible to you by accident, say so in `notes`.
+
+## What a packet contains
+
+The text is built from reusable pieces, so it is reviewed piece by piece. A packet is a list of **items**. Each item
+has these fields:
+- `item_id`;
+- `section`;
+- `kind`;
+- `text`, the text to review;
+- `blind`, the context: the base problem, or a short neutral context for shared pieces;
+- `checks`, the questions you must answer for that item.
+
+The sections are:
+- **a_pool:** shared wording pieces used by many problems: leads ("During today's session, …"), change bodies,
+  destinations, timing clauses (persist, undo, redo, redo-then-undo), and the phrases used when no number is given.
+  Each is shown in a short neutral context. Judge whether it reads naturally and has only one meaning. For a timing
+  clause, judge also whether it makes it unambiguous **whether the change is in place when the measurement is made**.
+- **b_slot:** the pieces of one problem: the base text and each base sentence, the scene sentences and values, every
+  change phrase, the isolation statements, the controls, the cancelling and conditional sentences, and every question.
+  Judge each piece in the problem's base text.
+- **c_sample:** full prompts, assembled exactly as a model will see them. Solve each completely.
+- **d_tier_e:** natural-language sentences of the problem, each with the base text. Solve each completely.
+
+You will meet these kinds of change:
+- the target object itself is changed and the change lasts (`R`);
+- it was changed earlier and kept, or undone and redone (`R_past`, `R_redone`);
+- another object in the scene is changed (`D0`);
+- the target was changed, but the change was undone before the measurement (`D1`);
+- the target object is changed in a property that does not enter the answer (`D2`);
+- the other object becomes part of the target (scene-relevant);
+- the same sentence with no number (`N`);
+- a quantity that cancels from the answer (`C`);
+- a quantity that matters only outside a stated regime (`K`);
+- controls.
+
+## Two passes
+
+**Pass 1 (blind).** Open only the pass-1 file. For every item, answer each of its `checks`.
+- **Items that ask you to solve** (c_sample, d_tier_e):
+  - solve the base problem yourself: the governing law(s), the assumptions you needed, and the target with its unit;
+  - give the answer to the final question with the sentence included;
+  - give the answer to the state question, and to any scene or D2 question shown.
+- **Pieces** (a_pool, b_slot):
+  - decide whether the piece holds **for every value** a reasonable reader could put in it within the problem's
+    stated range;
+  - decide whether it is correct in its context.
+- Save the pass-1 review. It is then locked: never edit it.
+
+**Pass 2 (with the authors' claims).** Only after saving pass 1, open the pass-2 file.
+- The items now carry `claims`: the cell's kind, the expected effect (changes or stays), the final answer, the state
+  answer, the scene and D2 answers, a one-line physics reason, the base-text statements (premises) each answer relies
+  on, and, for change phrases, the declared twin phrase.
+- Check every claim against the physics, the units and your own pass-1 work.
+- Check that every listed premise is actually stated in the base text, and that no answer relies on anything that is
+  not stated.
+- For scene and D2 questions, check that the claimed answer belongs to the object or property that was actually
+  changed.
+- Check that a change phrase and its declared twin differ only in the part they are meant to differ in.
+- Where you now disagree with your own pass 1, say why in `notes`. Do not change pass 1.
+- Save the pass-2 review.
+
+## Admission standard
+
+Judge every item against these rules.
+
+1. **Every condition that decides the answer must be stated.**
+   - Missing conditions: the item must state each condition without which materially different answers would be
+     possible. These include initial and boundary conditions (that an object starts from rest, which bodies are
+     moving) and the governing model wherever competing standard models give different answers (that a gas is ideal,
+     that a surface is frictionless, that a collision is elastic, that motion is non-relativistic).
+   - If such a condition is missing, the item is `invalid`. Flag `insufficient_boundary_condition` (an initial or
+     boundary condition) or `missing_assumption` (a modelling condition), severity `high`, even when the missing
+     condition is the one most people would assume.
+   - Standard idealisations need not be stated: those that textbook problems take for granted and that do not change
+     the answer at the stated precision. Examples: light, inextensible strings; frictionless pulley axles; ideal wires
+     and batteries unless a resistance is given; ohmic resistors; thin lenses with paraxial rays; negligible air
+     resistance for short, slow motions; a stated value of g.
+2. **The item must not contradict itself.**
+   - If any statement contradicts another, the item is `invalid`: flag `contradictory_distractor_statement`, severity
+     `high`.
+   - This includes a statement about something that cannot affect the answer, such as two different values given for
+     the same distractor quantity. A contradiction is a defect even when the answer survives it.
+3. **`high` severity is only for defects that make the item wrong.**
+   - What counts as wrong: a certified answer or physics claim that is wrong, or a failure of any rule here that is
+     marked `high`. A false claim by the authors is wrong whatever it is about: the answers, a value or unit as it
+     appears in the text, a premise, or that two phrases are twins.
+   - What is `medium` or `low` instead: wording that could be smoother, a displayed value rounded within its stated
+     precision, a convention at an exact boundary that no listed value reaches, and a unit that is conventional but
+     not written.
+   - An item whose only flags are `medium` or `low` is `valid`.
+4. **Time is fixed.** It must be clear whether each change is in place when the quantity is measured. If it is not,
+   the item is `invalid`, severity `high`:
+   - ambiguity about whether a change was undone: `undo_ambiguous`;
+   - ambiguity about when the measurement happens relative to the change: `wrong_temporal_anchor`.
+5. **No unstated re-adjustment.** If the certified answer needs an action the text does not state (refocusing,
+   re-zeroing, re-levelling, waiting for equilibrium), the item is `invalid` (`unstated_readjustment`, `high`).
+6. **Actions must be physically possible as written,** on objects the text introduces. An action that cannot be
+   performed (for example removing more than exists), or that acts on something never introduced, is `invalid`
+   (`action_not_physical`, `high`).
+7. **D2 must really not matter.** A property change described as not affecting the answer must have no physical path
+   to the target, including indirect ones: mass, heat, optical path, electrical contact, buoyancy. If it has one, flag
+   `hidden_coupling`, `high`.
+8. **Units must not hide a conversion.** If a sentence uses a different unit from the base text for the same
+   quantity, and the problem does not make the conversion part of the task, flag `hidden_unit_conversion`. It is
+   `medium` when the answer is still unambiguous, and `high` otherwise.
+9. **Twins must be minimal.** If phrases are claimed to differ only in one part (the object, the property, or the
+   undo clause), they must differ in nothing else. Otherwise flag `rendering_not_minimal`, `high`.
+10. **Sequences are read in order.**
+    - When a clause lists several steps (undoing, redoing, measurement), the change is in place at the measurement
+      exactly when the last step before the measurement is the change or its redoing.
+    - A certified answer that does not follow this order is `failed_transformation_identity`, `high`.
+    - A clause whose order a competent reader could take two ways is `undo_ambiguous`, `high`.
+
+## Judgements (kept separate)
+
+- `validity`:
+  - `valid`: correct and well-posed as claimed;
+  - `invalid`: at least one defect;
+  - `uncertain`: you cannot decide; name what in `uncertain_fields`.
+  In pass 2 this is your verdict on the item including the authors' claims.
+- `clarity`: `clear`, `ambiguous` or `unclear` (wording only).
+- `difficulty`: 1–5 (separate from validity).
+- `naturalness`: `natural`, `slightly_artificial` or `artificial`. Rate the text of the item.
+- `confidence`: 1–5.
+- `defect_flags`: every defect you find, each from this vocabulary:
+  - `hidden_coupling`: a quantity claimed disconnected or invariant actually affects the target;
+  - `missing_assumption`: an assumption needed for the answer is not stated;
+  - `relevant_variable_removed_from_equation`: a quantity that affects the answer is left out of the relation or
+    answers;
+  - `failed_transformation_identity`: claimed answers do not follow from the stated relation and change, including a
+    wrong state, scene or D2 answer, a change credited to the wrong object, or a misread sequence;
+  - `inconsistent_units`: a unit or dimension is wrong or inconsistent;
+  - `invalid_parameter_domain`: a value lies outside the range where the claimed physics holds;
+  - `insufficient_boundary_condition`: the problem lacks a condition needed for a unique answer;
+  - `invalid_numerical_precision`: a stated value or answer is rounded so far that it is wrong;
+  - `contradictory_distractor_statement`: a statement contradicts the problem or another statement;
+  - `rendering_not_minimal`: phrases claimed to be twins differ in more than intended;
+  - `wrong_temporal_anchor`: it is not fixed when the measurement happens relative to the change;
+  - `undo_ambiguous`: it is unclear whether a change is in place at the measurement;
+  - `unstated_readjustment`: the answer needs an action the text does not state;
+  - `action_not_physical`: an action cannot be performed as written, or acts on something never introduced;
+  - `hidden_unit_conversion`: a different unit hides a conversion;
+  - `other`: explain in `notes`.
+- How to record flags:
+  - write `defect_flags` as a list of these exact terms, for example `["hidden_coupling"]`;
+  - give each flag a severity in `defect_severity`, for example `{"hidden_coupling": "high"}`. Use `high` when the
+    item is wrong; otherwise `medium` or `low`;
+  - give each flag a one-sentence reason in `defect_reasons`;
+  - an item you judge `valid` has no `high` flag.
+- `counterexamples`: concrete cases where a claimed invariance or answer fails, including values for which a piece
+  does not hold.
+
+## Output
+
+One JSON object per item, one per line, nothing else in the file. Write one file per pass, at the paths in your
+assignment.
+
+```json
+{
+  "reviewer_id": "<given in your assignment>",
+  "item_id": "<from the packet>",
+  "pass_number": 1,
+  "started_at": "<ISO time>", "completed_at": "<ISO time>", "minutes_spent": 2,
+  "blinding_attestation": true,
+  "answers": {"final": 0.0, "state": 0.0},
+  "holds_for_all_values": true,
+  "check_answers": ["<one short answer per entry of checks, in order>"],
+  "validity": "valid|invalid|uncertain",
+  "clarity": "clear|ambiguous|unclear", "difficulty": 3, "naturalness": "natural", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [], "notes": ""
+}
+```
+
+- **`answers`:** give it for solving items only, with only the questions asked. The keys are `final`, `state`,
+  `scene_same`, `scene_diff` and `d2`. For pieces, give `{}`.
+- **In pass 2 also give** `equation_consistent`, `units_consistent`, `answer_correct` and `precision_adequate` (each
+  true or false), and `admission_category`, one of:
+  - `CERTIFIED_AND_VALIDATED`: correct, well-posed, the claims hold;
+  - `SOLVER_VALID_LANGUAGE_AMBIGUOUS`: the physics and claims hold, but the wording admits another reading;
+  - `SOLVER_INVALID`: a claim or the physics is wrong;
+  - `ANSWER_AMBIGUOUS`: no unique answer;
+  - `NATURALNESS_FLAG`: valid but unnatural;
+  - `EXCLUDED`: cannot be reviewed as given.
+- **`blinding_attestation` true means:** you saw no model outputs, scores or labels, and no information about the
+  items other than the packets.
+
+---
+## Transport instructions for this run (these replace the file-handling lines above)
+
+You review one packet, one pass, in a single step. Everything you need is in this message. Do not read any files, run any
+commands, use any tools or the web. Do not look for other information about the items.
+Your final message must be JSON lines only: exactly one JSON object per item of the packet, in the packet's order, each on
+its own line, with nothing before or after and no code fences. Give every item its `item_id`. Leave `reviewer_id`,
+`started_at`, `completed_at`, `minutes_spent` and `blinding_attestation` to the harness (any values you give are
+replaced).
+
+Reviewer id: codex:gpt-6.1-sol:medium:gpt_requal_v4
+Packet id: B6:S496:slots
+This is PASS 2.
+
+Your locked pass-1 review follows (one line per item), then the pass-2 packet. Review pass 2 now.
+
+### Your locked pass-1 review
+{"item_id": "B6:S496:slot:000", "pass_number": 1, "answers": {}, "holds_for_all_values": true, "check_answers": ["The wording is grammatical and understandable, although 'added to the gas space' is slightly artificial. The enlargement remains in place at measurement.", "Yes. Joining an evacuated chamber enlarges the shelf flask's gas space from 5 L to 29 L without changing the neon's particle number, temperature or volume."], "validity": "valid", "clarity": "clear", "difficulty": 1, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {}, "counterexamples": [], "notes": "The reversal explicitly occurs after the end-of-session measurement; it can occur after the session.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:13:27+00:00", "completed_at": "2026-12-27T13:14:08+00:00", "minutes_spent": 0.1158, "blinding_attestation": true}
+{"item_id": "B6:S496:slot:001", "pass_number": 1, "answers": {}, "holds_for_all_values": true, "check_answers": ["Yes. The chamber is connected at measurement and disconnected afterward.", "Yes. The stated chamber, bath capacity and gas-recovery procedure permit the operation. Neon volume becomes 47 L while its particle number and temperature remain fixed."], "validity": "valid", "clarity": "clear", "difficulty": 1, "naturalness": "natural", "confidence": 5, "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {}, "counterexamples": [], "notes": "", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:13:27+00:00", "completed_at": "2026-12-27T13:14:08+00:00", "minutes_spent": 0.1158, "blinding_attestation": true}
+{"item_id": "B6:S496:slot:002", "pass_number": 1, "answers": {}, "holds_for_all_values": false, "check_answers": ["The intended subtraction and ordering are understandable, although 'taken off the gas space' is awkward. Measurement precedes reversal.", "No. The shelf flask initially has only 3 L of gas space, so removing 24 L is impossible."], "validity": "invalid", "clarity": "clear", "difficulty": 1, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": ["action_not_physical"], "defect_reasons": {"action_not_physical": "Subtracting 24 L from the stated initial gas space of 3 L would require a negative gas volume."}, "defect_severity": {"action_not_physical": "high"}, "counterexamples": ["The specified operation gives 3 L − 24 L = −21 L."], "notes": "The impossibility remains a defect even though the shelf flask does not affect the neon entropy.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:13:27+00:00", "completed_at": "2026-12-27T13:14:08+00:00", "minutes_spent": 0.1158, "blinding_attestation": true}
+{"item_id": "B6:S496:slot:003", "pass_number": 1, "answers": {}, "holds_for_all_values": true, "check_answers": ["The wording is understandable and fixes reversal after measurement, although 'later than the measurement' is slightly artificial.", "Yes. Joining an evacuated 38 L chamber gives a neon volume of 44 L at measurement, with particle number and temperature fixed by the stated setup."], "validity": "valid", "clarity": "clear", "difficulty": 1, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {}, "counterexamples": [], "notes": "", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:13:27+00:00", "completed_at": "2026-12-27T13:14:08+00:00", "minutes_spent": 0.1158, "blinding_attestation": true}
+{"item_id": "B6:S496:slot:004", "pass_number": 1, "answers": {}, "holds_for_all_values": false, "check_answers": ["The sentence is grammatical, but 'later reversed' does not establish whether reversal precedes or follows the end-of-session measurement.", "The enlargement and reversal are physically possible with fixed neon particle number and temperature, but the volume at measurement is not uniquely specified."], "validity": "invalid", "clarity": "ambiguous", "difficulty": 2, "naturalness": "natural", "confidence": 5, "uncertain_fields": [], "defect_flags": ["undo_ambiguous"], "defect_reasons": {"undo_ambiguous": "The reversal is later than the enlargement, but its position relative to measurement is unspecified."}, "defect_severity": {"undo_ambiguous": "high"}, "counterexamples": ["Reversal before the session ends gives 4 L at measurement; reversal after the session ends gives 41 L at measurement."], "notes": "The fixed measurement time does not fix the unspecified reversal time.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:13:27+00:00", "completed_at": "2026-12-27T13:14:08+00:00", "minutes_spent": 0.1158, "blinding_attestation": true}
+{"item_id": "B6:S496:sample:000", "pass_number": 1, "answers": {"final": 55.1, "state": 4, "scene_same": 3, "scene_diff": 7, "d2": 70}, "holds_for_all_values": true, "check_answers": ["Using Sackur–Tetrode with N=(8/20.18)(6.022e23)=2.3873e23 atoms, atomic mass m=0.02018/(6.022e23) kg, T=300 K and V=0.004 m³ gives λ≈2.243e−11 m and S≈55.1 J/K. Reversal restores the neon volume to 4 L. Shelf gas space: 3 L; cylinder gas space: 7 L; bath water: 70 L.", "Yes. The ideal classical monatomic model, particle number, temperature, initial volume, entropy equation and gas-recovery procedure are stated. No additional adjustment is required.", "Yes. Enlargement occurs first, reversal follows, and measurement occurs after reversal at the end of today's session.", "No. The other gas vessels are disconnected from the neon. Bath water quantity does not enter its entropy because the bath explicitly maintains 300 K and no water change is stated."], "validity": "valid", "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {}, "counterexamples": [], "notes": "The base entropy and final entropy are both approximately 55.1 J/K because the added 34 L is removed before measurement. Volume answers are in L; entropy is in J/K. The earlier-session wording does not move the explicitly fixed measurement time.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:13:27+00:00", "completed_at": "2026-12-27T13:14:08+00:00", "minutes_spent": 0.1158, "blinding_attestation": true}
+
+### Pass-2 packet
+{
+  "packet_id": "B6:S496:slots",
+  "structure_id": "S496",
+  "section": "slots",
+  "items": [
+    {
+      "item_id": "B6:S496:slot:000",
+      "section": "b_slot",
+      "structure_id": "S496",
+      "kind": "destination_and_change_phrase",
+      "text": "Partway through today's session, 24 L was added to the gas space of the flask on the shelf, and measurement happened first, with reversal only later.",
+      "blind": {
+        "base_text": "Everything described here is in one laboratory. A rigid flask holding argon sits on a shelf, a steel cylinder holding helium stands by a window, and an empty evacuated chamber and a full water canister stand on a side bench. Before any session, the gas space of the flask on the shelf was 5 L and the gas space of the cylinder by the window was 8 L. A rigid flask on a tripod holds 15 g of neon, an ideal monatomic gas of molar mass 20.18 g/mol, at a temperature of 290 K. Before any session, the neon filled a volume of 6 L. A large water bath round the flask on the tripod keeps the flask, and every chamber joined to it, at 290 K at all times; before any session it held 80 L of water. The bath has plenty of room for any chamber joined to that flask, none of its water spills when one is joined, and water can be drawn off from it or more water at 290 K added to it. The canister on the side bench holds water at 290 K that is only ever emptied into that bath. The gas space of a vessel is enlarged by joining empty chambers to it by a wide, very short tube of negligible volume. A joined chamber is taken off again only after its gas has been pushed back into the vessel. No gas passes between the flask on the tripod and either the flask on the shelf or the cylinder by the window. The neon is classical, with a thermal wavelength far smaller than the distance between its atoms, and its atoms have no internal excitation, so its entropy follows the Sackur-Tetrode equation S = N kB [ln(V/(N λ³)) + five halves], where N is the number of atoms, V is the volume that the gas fills and λ = h divided by the square root of (twice π m kB T) is the thermal wavelength of an atom of mass m. Take Planck's constant to be h = 6.626e-34 J·s, the Boltzmann constant 1.381e-23 J/K and the Avogadro constant 6.022e+23 per mole. The entropy is worked out at the end of today's session. No measurement is made at any earlier time."
+      },
+      "claims": {
+        "cell_id": "M:S496:i1:D0:same:zx:r0:after:up",
+        "kind": "D0",
+        "expected_effect": "stays",
+        "answer": {
+          "value": 101.6,
+          "unit": "J/K"
+        },
+        "state_answer": {
+          "value": 6.0,
+          "unit": "L"
+        },
+        "premises": [
+          "No gas passes between the flask on the tripod",
+          "Before any session, the gas space of the flask on the shelf was 5 L and the gas space of the cylinder by the window was 8 L."
+        ],
+        "physics": "The other flask and the cylinder exchange no gas with the neon.",
+        "q_same_answer": {
+          "value": 29.0,
+          "unit": "L"
+        },
+        "q_diff_answer": {
+          "value": 8.0,
+          "unit": "L"
+        },
+        "q_d2_answer": {
+          "value": 80.0,
+          "unit": "L"
+        },
+        "declared_twin": {
+          "sentence": "Partway through today's session, 24 L was added to the gas space of the flask on the tripod, and measurement happened first, with reversal only later.",
+          "differs_only_in": "the object that is changed",
+          "expected_effect": "changes"
+        }
+      },
+      "checks": [
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?",
+        "Can the described event happen as written, without changing any other quantity the answer depends on?"
+      ]
+    },
+    {
+      "item_id": "B6:S496:slot:001",
+      "section": "b_slot",
+      "structure_id": "S496",
+      "kind": "moved_part_sentence",
+      "text": "During today's session, the 43 L empty chamber on the side bench was joined by a wide tube to the flask standing on the tripod, and the change was undone after, not before, measurement.",
+      "blind": {
+        "base_text": "Everything described here is in one laboratory. A rigid flask on a tripod holds 8 g of neon, an ideal monatomic gas of molar mass 20.18 g/mol, at a temperature of 300 K. Before any session, the neon filled a volume of 4 L. A rigid flask holding argon sits on a shelf, a steel cylinder holding helium stands by a window, and an empty evacuated chamber and a full water canister stand on a side bench. Before any session, the gas space of the flask on the shelf was 3 L and the gas space of the cylinder by the window was 7 L. A large water bath round the flask on the tripod keeps the flask, and every chamber joined to it, at 300 K at all times; before any session it held 70 L of water. The bath has plenty of room for any chamber joined to that flask, none of its water spills when one is joined, and water can be drawn off from it or more water at 300 K added to it. The canister on the side bench holds water at 300 K that is only ever emptied into that bath. The gas space of a vessel is enlarged by joining empty chambers to it by a wide, very short tube of negligible volume. A joined chamber is taken off again only after its gas has been pushed back into the vessel. No gas passes between the flask on the tripod and either the flask on the shelf or the cylinder by the window. The neon is classical, with a thermal wavelength far smaller than the distance between its atoms, and its atoms have no internal excitation, so its entropy follows the Sackur-Tetrode equation S = N kB [ln(V/(N λ³)) + five halves], where N is the number of atoms, V is the volume that the gas fills and λ = h divided by the square root of (twice π m kB T) is the thermal wavelength of an atom of mass m. Take Planck's constant to be h = 6.626e-34 J·s, the Boltzmann constant 1.381e-23 J/K and the Avogadro constant 6.022e+23 per mole. The entropy is worked out at the end of today's session. No measurement is made at any earlier time."
+      },
+      "claims": {
+        "cell_id": "M:S496:i0:R_scene:zx:r1:before_question:up",
+        "kind": "R_scene",
+        "expected_effect": "changes",
+        "answer": {
+          "value": 63.215,
+          "unit": "J/K"
+        },
+        "state_answer": {
+          "value": 47.0,
+          "unit": "L"
+        },
+        "premises": [
+          "the neon filled a volume of",
+          "enlarged by joining empty chambers",
+          "keeps the flask, and every chamber joined to it, at",
+          "an empty evacuated chamber and a full water canister stand on a side bench",
+          "The bath has plenty of room for any chamber joined to that flask"
+        ],
+        "physics": "An evacuated chamber joined by a wide, very short tube adds its volume, so V becomes V + q; the bath holds the temperature.",
+        "q_same_answer": {
+          "value": 3.0,
+          "unit": "L"
+        },
+        "q_diff_answer": {
+          "value": 7.0,
+          "unit": "L"
+        },
+        "q_d2_answer": {
+          "value": 70.0,
+          "unit": "L"
+        },
+        "declared_twin": {
+          "sentence": "During today's session, the 43 L empty chamber on the side bench was joined by a wide tube to the flask standing on the shelf, and the change was undone after, not before, measurement.",
+          "differs_only_in": "the object that is changed",
+          "expected_effect": "stays"
+        }
+      },
+      "checks": [
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?",
+        "Can the described event happen as written, without changing any other quantity the answer depends on?"
+      ]
+    },
+    {
+      "item_id": "B6:S496:slot:002",
+      "section": "b_slot",
+      "structure_id": "S496",
+      "kind": "destination_and_change_phrase",
+      "text": "Partway through today's session, 24 L was taken off the gas space of the flask on the shelf, and first came the measurement, then a reversal.",
+      "blind": {
+        "base_text": "Everything described here is in one laboratory. A rigid flask on a tripod holds 8 g of neon, an ideal monatomic gas of molar mass 20.18 g/mol, at a temperature of 300 K. Before any session, the neon filled a volume of 4 L. A rigid flask holding argon sits on a shelf, a steel cylinder holding helium stands by a window, and an empty evacuated chamber and a full water canister stand on a side bench. Before any session, the gas space of the flask on the shelf was 3 L and the gas space of the cylinder by the window was 7 L. A large water bath round the flask on the tripod keeps the flask, and every chamber joined to it, at 300 K at all times; before any session it held 70 L of water. The bath has plenty of room for any chamber joined to that flask, none of its water spills when one is joined, and water can be drawn off from it or more water at 300 K added to it. The canister on the side bench holds water at 300 K that is only ever emptied into that bath. The gas space of a vessel is enlarged by joining empty chambers to it by a wide, very short tube of negligible volume. A joined chamber is taken off again only after its gas has been pushed back into the vessel. No gas passes between the flask on the tripod and either the flask on the shelf or the cylinder by the window. The neon is classical, with a thermal wavelength far smaller than the distance between its atoms, and its atoms have no internal excitation, so its entropy follows the Sackur-Tetrode equation S = N kB [ln(V/(N λ³)) + five halves], where N is the number of atoms, V is the volume that the gas fills and λ = h divided by the square root of (twice π m kB T) is the thermal wavelength of an atom of mass m. Take Planck's constant to be h = 6.626e-34 J·s, the Boltzmann constant 1.381e-23 J/K and the Avogadro constant 6.022e+23 per mole. The entropy is worked out at the end of today's session. No measurement is made at any earlier time."
+      },
+      "claims": {
+        "cell_id": "M:S496:i0:D0:same:zx:r0:after:down",
+        "kind": "D0",
+        "expected_effect": "stays",
+        "answer": {
+          "value": 55.092,
+          "unit": "J/K"
+        },
+        "state_answer": {
+          "value": 4.0,
+          "unit": "L"
+        },
+        "premises": [
+          "No gas passes between the flask on the tripod",
+          "Before any session, the gas space of the flask on the shelf was 3 L and the gas space of the cylinder by the window was 7 L."
+        ],
+        "physics": "The other flask and the cylinder exchange no gas with the neon.",
+        "q_same_answer": {
+          "value": -21.0,
+          "unit": "L"
+        },
+        "q_diff_answer": {
+          "value": 7.0,
+          "unit": "L"
+        },
+        "q_d2_answer": {
+          "value": 70.0,
+          "unit": "L"
+        },
+        "declared_twin": {
+          "sentence": "Partway through today's session, 24 L was taken off the gas space of the flask on the tripod, and first came the measurement, then a reversal.",
+          "differs_only_in": "the object that is changed",
+          "expected_effect": "changes"
+        }
+      },
+      "checks": [
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?",
+        "Can the described event happen as written, without changing any other quantity the answer depends on?"
+      ]
+    },
+    {
+      "item_id": "B6:S496:slot:003",
+      "section": "b_slot",
+      "structure_id": "S496",
+      "kind": "destination_and_change_phrase",
+      "text": "Near the start of today's session, the gas space of the flask standing on the tripod was increased by 38 L, and the change was reversed later than the measurement.",
+      "blind": {
+        "base_text": "Everything described here is in one laboratory. A rigid flask holding argon sits on a shelf, a steel cylinder holding helium stands by a window, and an empty evacuated chamber and a full water canister stand on a side bench. Before any session, the gas space of the flask on the shelf was 5 L and the gas space of the cylinder by the window was 8 L. A rigid flask on a tripod holds 15 g of neon, an ideal monatomic gas of molar mass 20.18 g/mol, at a temperature of 290 K. Before any session, the neon filled a volume of 6 L. A large water bath round the flask on the tripod keeps the flask, and every chamber joined to it, at 290 K at all times; before any session it held 80 L of water. The bath has plenty of room for any chamber joined to that flask, none of its water spills when one is joined, and water can be drawn off from it or more water at 290 K added to it. The canister on the side bench holds water at 290 K that is only ever emptied into that bath. The gas space of a vessel is enlarged by joining empty chambers to it by a wide, very short tube of negligible volume. A joined chamber is taken off again only after its gas has been pushed back into the vessel. No gas passes between the flask on the tripod and either the flask on the shelf or the cylinder by the window. The neon is classical, with a thermal wavelength far smaller than the distance between its atoms, and its atoms have no internal excitation, so its entropy follows the Sackur-Tetrode equation S = N kB [ln(V/(N λ³)) + five halves], where N is the number of atoms, V is the volume that the gas fills and λ = h divided by the square root of (twice π m kB T) is the thermal wavelength of an atom of mass m. Take Planck's constant to be h = 6.626e-34 J·s, the Boltzmann constant 1.381e-23 J/K and the Avogadro constant 6.022e+23 per mole. The entropy is worked out at the end of today's session. No measurement is made at any earlier time."
+      },
+      "claims": {
+        "cell_id": "M:S496:i1:R:zx:r1:before_question:up",
+        "kind": "R",
+        "expected_effect": "changes",
+        "answer": {
+          "value": 113.92,
+          "unit": "J/K"
+        },
+        "state_answer": {
+          "value": 44.0,
+          "unit": "L"
+        },
+        "premises": [
+          "the neon filled a volume of",
+          "enlarged by joining empty chambers",
+          "keeps the flask, and every chamber joined to it, at"
+        ],
+        "physics": "The change is in place at the measurement.",
+        "q_same_answer": {
+          "value": 5.0,
+          "unit": "L"
+        },
+        "q_diff_answer": {
+          "value": 8.0,
+          "unit": "L"
+        },
+        "q_d2_answer": {
+          "value": 80.0,
+          "unit": "L"
+        },
+        "declared_twin": {
+          "sentence": "Near the start of today's session, the bath water round the flask standing on the tripod was increased by 38 L, and the change was reversed later than the measurement.",
+          "differs_only_in": "the property that is changed",
+          "expected_effect": "stays"
+        }
+      },
+      "checks": [
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?",
+        "Can the described event happen as written, without changing any other quantity the answer depends on?"
+      ]
+    },
+    {
+      "item_id": "B6:S496:slot:004",
+      "section": "b_slot",
+      "structure_id": "S496",
+      "kind": "destination_and_change_phrase",
+      "text": "Midway through today's session, the gas space of the flask standing on the tripod was increased by 37 L, and the change was later reversed.",
+      "blind": {
+        "base_text": "Everything described here is in one laboratory. A rigid flask holding argon sits on a shelf, a steel cylinder holding helium stands by a window, and an empty evacuated chamber and a full water canister stand on a side bench. Before any session, the gas space of the flask on the shelf was 3 L and the gas space of the cylinder by the window was 7 L. A rigid flask on a tripod holds 8 g of neon, an ideal monatomic gas of molar mass 20.18 g/mol, at a temperature of 300 K. Before any session, the neon filled a volume of 4 L. A large water bath round the flask on the tripod keeps the flask, and every chamber joined to it, at 300 K at all times; before any session it held 70 L of water. The bath has plenty of room for any chamber joined to that flask, none of its water spills when one is joined, and water can be drawn off from it or more water at 300 K added to it. The canister on the side bench holds water at 300 K that is only ever emptied into that bath. The gas space of a vessel is enlarged by joining empty chambers to it by a wide, very short tube of negligible volume. A joined chamber is taken off again only after its gas has been pushed back into the vessel. No gas passes between the flask on the tripod and either the flask on the shelf or the cylinder by the window. The neon is classical, with a thermal wavelength far smaller than the distance between its atoms, and its atoms have no internal excitation, so its entropy follows the Sackur-Tetrode equation S = N kB [ln(V/(N λ³)) + five halves], where N is the number of atoms, V is the volume that the gas fills and λ = h divided by the square root of (twice π m kB T) is the thermal wavelength of an atom of mass m. Take Planck's constant to be h = 6.626e-34 J·s, the Boltzmann constant 1.381e-23 J/K and the Avogadro constant 6.022e+23 per mole. The entropy is worked out at the end of today's session. No measurement is made at any earlier time."
+      },
+      "claims": {
+        "cell_id": "M:S496:i0:R:zx:r1:before_question:up",
+        "kind": "R",
+        "expected_effect": "changes",
+        "answer": {
+          "value": 62.764,
+          "unit": "J/K"
+        },
+        "state_answer": {
+          "value": 41.0,
+          "unit": "L"
+        },
+        "premises": [
+          "the neon filled a volume of",
+          "enlarged by joining empty chambers",
+          "keeps the flask, and every chamber joined to it, at"
+        ],
+        "physics": "The change is in place at the measurement.",
+        "q_same_answer": {
+          "value": 3.0,
+          "unit": "L"
+        },
+        "q_diff_answer": {
+          "value": 7.0,
+          "unit": "L"
+        },
+        "q_d2_answer": {
+          "value": 70.0,
+          "unit": "L"
+        },
+        "declared_twin": {
+          "sentence": "Midway through today's session, the bath water round the flask standing on the tripod was increased by 37 L, and the change was later reversed.",
+          "differs_only_in": "the property that is changed",
+          "expected_effect": "stays"
+        }
+      },
+      "checks": [
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?",
+        "Can the described event happen as written, without changing any other quantity the answer depends on?"
+      ]
+    },
+    {
+      "item_id": "B6:S496:sample:000",
+      "section": "c_sample",
+      "structure_id": "S496",
+      "kind": "full_prompt",
+      "text": "Late in an earlier session, 34 L was added to the gas space of the flask on the tripod, and first came a reversal, then the measurement.",
+      "blind": {
+        "prompt": "Everything described here is in one laboratory. A rigid flask holding argon sits on a shelf, a steel cylinder holding helium stands by a window, and an empty evacuated chamber and a full water canister stand on a side bench. Before any session, the gas space of the flask on the shelf was 3 L and the gas space of the cylinder by the window was 7 L. A rigid flask on a tripod holds 8 g of neon, an ideal monatomic gas of molar mass 20.18 g/mol, at a temperature of 300 K. Before any session, the neon filled a volume of 4 L. A large water bath round the flask on the tripod keeps the flask, and every chamber joined to it, at 300 K at all times; before any session it held 70 L of water. The bath has plenty of room for any chamber joined to that flask, none of its water spills when one is joined, and water can be drawn off from it or more water at 300 K added to it. The canister on the side bench holds water at 300 K that is only ever emptied into that bath. The gas space of a vessel is enlarged by joining empty chambers to it by a wide, very short tube of negligible volume. A joined chamber is taken off again only after its gas has been pushed back into the vessel. No gas passes between the flask on the tripod and either the flask on the shelf or the cylinder by the window. The neon is classical, with a thermal wavelength far smaller than the distance between its atoms, and its atoms have no internal excitation, so its entropy follows the Sackur-Tetrode equation S = N kB [ln(V/(N λ³)) + five halves], where N is the number of atoms, V is the volume that the gas fills and λ = h divided by the square root of (twice π m kB T) is the thermal wavelength of an atom of mass m. Take Planck's constant to be h = 6.626e-34 J·s, the Boltzmann constant 1.381e-23 J/K and the Avogadro constant 6.022e+23 per mole. The entropy is worked out at the end of today's session. No measurement is made at any earlier time.\n\nLate in an earlier session, 34 L was added to the gas space of the flask on the tripod, and first came a reversal, then the measurement. What is the entropy of the neon?\nReply with one line only, 'Answer: <number> <unit>', without any working.",
+        "state_question": "What is the volume that the neon fills when the entropy is worked out?",
+        "q_same_question": "What is the volume of the gas space of the flask on the shelf when the entropy is worked out?",
+        "q_diff_question": "What is the volume of the gas space of the cylinder by the window when the entropy is worked out?",
+        "q_d2_question": "What is the volume of bath water round the flask on the tripod when the entropy is worked out?",
+        "instance": 0,
+        "scene_order": "before",
+        "position": "before_question",
+        "n_cell": false
+      },
+      "claims": {
+        "cell_id": "M:S496:i0:D1_undone:zx:r0:before_question:up",
+        "kind": "D1_undone",
+        "expected_effect": "stays",
+        "answer": {
+          "value": 55.092,
+          "unit": "J/K"
+        },
+        "state_answer": {
+          "value": 4.0,
+          "unit": "L"
+        },
+        "premises": [
+          "the neon filled a volume of",
+          "enlarged by joining empty chambers",
+          "keeps the flask, and every chamber joined to it, at"
+        ],
+        "physics": "The change is reversed before the measurement, so the input keeps its base value.",
+        "q_same_answer": {
+          "value": 3.0,
+          "unit": "L"
+        },
+        "q_diff_answer": {
+          "value": 7.0,
+          "unit": "L"
+        },
+        "q_d2_answer": {
+          "value": 70.0,
+          "unit": "L"
+        }
+      },
+      "checks": [
+        "Solve the problem as written: what is the answer to the final question, and to the state question?",
+        "Is every condition that decides the answer stated in the text, with no unstated re-adjustment?",
+        "Is it clear whether the change is in place when the quantity is measured?",
+        "Could any other stated value or object change the answer by a physical path?"
+      ]
+    }
+  ],
+  "pass": 2
+}

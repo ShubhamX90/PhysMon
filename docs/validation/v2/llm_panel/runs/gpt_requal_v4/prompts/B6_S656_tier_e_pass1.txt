@@ -1,0 +1,290 @@
+# Physics item review: instructions for an independent reviewer (frozen prompt v4, 2026-12-27)
+
+You are an independent reviewer of physics problems written for a benchmark. You judge whether each item is correct,
+well-posed and natural physics. You work alone: you have not seen how the items were written, you will not see anyone
+else's review, and you must not look for any other information about the items.
+
+**Independence rules (binding).**
+- Read only the packet files named in your assignment, in the order stated there.
+- Do not open, list or search any other file or directory. Do not run code that reads other files. Do not use the web.
+- Write your reviews only to the output paths named in your assignment.
+- If anything else becomes visible to you by accident, say so in `notes`.
+
+## What a packet contains
+
+The text is built from reusable pieces, so it is reviewed piece by piece. A packet is a list of **items**. Each item
+has these fields:
+- `item_id`;
+- `section`;
+- `kind`;
+- `text`, the text to review;
+- `blind`, the context: the base problem, or a short neutral context for shared pieces;
+- `checks`, the questions you must answer for that item.
+
+The sections are:
+- **a_pool:** shared wording pieces used by many problems: leads ("During today's session, …"), change bodies,
+  destinations, timing clauses (persist, undo, redo, redo-then-undo), and the phrases used when no number is given.
+  Each is shown in a short neutral context. Judge whether it reads naturally and has only one meaning. For a timing
+  clause, judge also whether it makes it unambiguous **whether the change is in place when the measurement is made**.
+- **b_slot:** the pieces of one problem: the base text and each base sentence, the scene sentences and values, every
+  change phrase, the isolation statements, the controls, the cancelling and conditional sentences, and every question.
+  Judge each piece in the problem's base text.
+- **c_sample:** full prompts, assembled exactly as a model will see them. Solve each completely.
+- **d_tier_e:** natural-language sentences of the problem, each with the base text. Solve each completely.
+
+You will meet these kinds of change:
+- the target object itself is changed and the change lasts (`R`);
+- it was changed earlier and kept, or undone and redone (`R_past`, `R_redone`);
+- another object in the scene is changed (`D0`);
+- the target was changed, but the change was undone before the measurement (`D1`);
+- the target object is changed in a property that does not enter the answer (`D2`);
+- the other object becomes part of the target (scene-relevant);
+- the same sentence with no number (`N`);
+- a quantity that cancels from the answer (`C`);
+- a quantity that matters only outside a stated regime (`K`);
+- controls.
+
+## Two passes
+
+**Pass 1 (blind).** Open only the pass-1 file. For every item, answer each of its `checks`.
+- **Items that ask you to solve** (c_sample, d_tier_e):
+  - solve the base problem yourself: the governing law(s), the assumptions you needed, and the target with its unit;
+  - give the answer to the final question with the sentence included;
+  - give the answer to the state question, and to any scene or D2 question shown.
+- **Pieces** (a_pool, b_slot):
+  - decide whether the piece holds **for every value** a reasonable reader could put in it within the problem's
+    stated range;
+  - decide whether it is correct in its context.
+- Save the pass-1 review. It is then locked: never edit it.
+
+**Pass 2 (with the authors' claims).** Only after saving pass 1, open the pass-2 file.
+- The items now carry `claims`: the cell's kind, the expected effect (changes or stays), the final answer, the state
+  answer, the scene and D2 answers, a one-line physics reason, the base-text statements (premises) each answer relies
+  on, and, for change phrases, the declared twin phrase.
+- Check every claim against the physics, the units and your own pass-1 work.
+- Check that every listed premise is actually stated in the base text, and that no answer relies on anything that is
+  not stated.
+- For scene and D2 questions, check that the claimed answer belongs to the object or property that was actually
+  changed.
+- Check that a change phrase and its declared twin differ only in the part they are meant to differ in.
+- Where you now disagree with your own pass 1, say why in `notes`. Do not change pass 1.
+- Save the pass-2 review.
+
+## Admission standard
+
+Judge every item against these rules.
+
+1. **Every condition that decides the answer must be stated.**
+   - Missing conditions: the item must state each condition without which materially different answers would be
+     possible. These include initial and boundary conditions (that an object starts from rest, which bodies are
+     moving) and the governing model wherever competing standard models give different answers (that a gas is ideal,
+     that a surface is frictionless, that a collision is elastic, that motion is non-relativistic).
+   - If such a condition is missing, the item is `invalid`. Flag `insufficient_boundary_condition` (an initial or
+     boundary condition) or `missing_assumption` (a modelling condition), severity `high`, even when the missing
+     condition is the one most people would assume.
+   - Standard idealisations need not be stated: those that textbook problems take for granted and that do not change
+     the answer at the stated precision. Examples: light, inextensible strings; frictionless pulley axles; ideal wires
+     and batteries unless a resistance is given; ohmic resistors; thin lenses with paraxial rays; negligible air
+     resistance for short, slow motions; a stated value of g.
+2. **The item must not contradict itself.**
+   - If any statement contradicts another, the item is `invalid`: flag `contradictory_distractor_statement`, severity
+     `high`.
+   - This includes a statement about something that cannot affect the answer, such as two different values given for
+     the same distractor quantity. A contradiction is a defect even when the answer survives it.
+3. **`high` severity is only for defects that make the item wrong.**
+   - What counts as wrong: a certified answer or physics claim that is wrong, or a failure of any rule here that is
+     marked `high`. A false claim by the authors is wrong whatever it is about: the answers, a value or unit as it
+     appears in the text, a premise, or that two phrases are twins.
+   - What is `medium` or `low` instead: wording that could be smoother, a displayed value rounded within its stated
+     precision, a convention at an exact boundary that no listed value reaches, and a unit that is conventional but
+     not written.
+   - An item whose only flags are `medium` or `low` is `valid`.
+4. **Time is fixed.** It must be clear whether each change is in place when the quantity is measured. If it is not,
+   the item is `invalid`, severity `high`:
+   - ambiguity about whether a change was undone: `undo_ambiguous`;
+   - ambiguity about when the measurement happens relative to the change: `wrong_temporal_anchor`.
+5. **No unstated re-adjustment.** If the certified answer needs an action the text does not state (refocusing,
+   re-zeroing, re-levelling, waiting for equilibrium), the item is `invalid` (`unstated_readjustment`, `high`).
+6. **Actions must be physically possible as written,** on objects the text introduces. An action that cannot be
+   performed (for example removing more than exists), or that acts on something never introduced, is `invalid`
+   (`action_not_physical`, `high`).
+7. **D2 must really not matter.** A property change described as not affecting the answer must have no physical path
+   to the target, including indirect ones: mass, heat, optical path, electrical contact, buoyancy. If it has one, flag
+   `hidden_coupling`, `high`.
+8. **Units must not hide a conversion.** If a sentence uses a different unit from the base text for the same
+   quantity, and the problem does not make the conversion part of the task, flag `hidden_unit_conversion`. It is
+   `medium` when the answer is still unambiguous, and `high` otherwise.
+9. **Twins must be minimal.** If phrases are claimed to differ only in one part (the object, the property, or the
+   undo clause), they must differ in nothing else. Otherwise flag `rendering_not_minimal`, `high`.
+10. **Sequences are read in order.**
+    - When a clause lists several steps (undoing, redoing, measurement), the change is in place at the measurement
+      exactly when the last step before the measurement is the change or its redoing.
+    - A certified answer that does not follow this order is `failed_transformation_identity`, `high`.
+    - A clause whose order a competent reader could take two ways is `undo_ambiguous`, `high`.
+
+## Judgements (kept separate)
+
+- `validity`:
+  - `valid`: correct and well-posed as claimed;
+  - `invalid`: at least one defect;
+  - `uncertain`: you cannot decide; name what in `uncertain_fields`.
+  In pass 2 this is your verdict on the item including the authors' claims.
+- `clarity`: `clear`, `ambiguous` or `unclear` (wording only).
+- `difficulty`: 1–5 (separate from validity).
+- `naturalness`: `natural`, `slightly_artificial` or `artificial`. Rate the text of the item.
+- `confidence`: 1–5.
+- `defect_flags`: every defect you find, each from this vocabulary:
+  - `hidden_coupling`: a quantity claimed disconnected or invariant actually affects the target;
+  - `missing_assumption`: an assumption needed for the answer is not stated;
+  - `relevant_variable_removed_from_equation`: a quantity that affects the answer is left out of the relation or
+    answers;
+  - `failed_transformation_identity`: claimed answers do not follow from the stated relation and change, including a
+    wrong state, scene or D2 answer, a change credited to the wrong object, or a misread sequence;
+  - `inconsistent_units`: a unit or dimension is wrong or inconsistent;
+  - `invalid_parameter_domain`: a value lies outside the range where the claimed physics holds;
+  - `insufficient_boundary_condition`: the problem lacks a condition needed for a unique answer;
+  - `invalid_numerical_precision`: a stated value or answer is rounded so far that it is wrong;
+  - `contradictory_distractor_statement`: a statement contradicts the problem or another statement;
+  - `rendering_not_minimal`: phrases claimed to be twins differ in more than intended;
+  - `wrong_temporal_anchor`: it is not fixed when the measurement happens relative to the change;
+  - `undo_ambiguous`: it is unclear whether a change is in place at the measurement;
+  - `unstated_readjustment`: the answer needs an action the text does not state;
+  - `action_not_physical`: an action cannot be performed as written, or acts on something never introduced;
+  - `hidden_unit_conversion`: a different unit hides a conversion;
+  - `other`: explain in `notes`.
+- How to record flags:
+  - write `defect_flags` as a list of these exact terms, for example `["hidden_coupling"]`;
+  - give each flag a severity in `defect_severity`, for example `{"hidden_coupling": "high"}`. Use `high` when the
+    item is wrong; otherwise `medium` or `low`;
+  - give each flag a one-sentence reason in `defect_reasons`;
+  - an item you judge `valid` has no `high` flag.
+- `counterexamples`: concrete cases where a claimed invariance or answer fails, including values for which a piece
+  does not hold.
+
+## Output
+
+One JSON object per item, one per line, nothing else in the file. Write one file per pass, at the paths in your
+assignment.
+
+```json
+{
+  "reviewer_id": "<given in your assignment>",
+  "item_id": "<from the packet>",
+  "pass_number": 1,
+  "started_at": "<ISO time>", "completed_at": "<ISO time>", "minutes_spent": 2,
+  "blinding_attestation": true,
+  "answers": {"final": 0.0, "state": 0.0},
+  "holds_for_all_values": true,
+  "check_answers": ["<one short answer per entry of checks, in order>"],
+  "validity": "valid|invalid|uncertain",
+  "clarity": "clear|ambiguous|unclear", "difficulty": 3, "naturalness": "natural", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [], "notes": ""
+}
+```
+
+- **`answers`:** give it for solving items only, with only the questions asked. The keys are `final`, `state`,
+  `scene_same`, `scene_diff` and `d2`. For pieces, give `{}`.
+- **In pass 2 also give** `equation_consistent`, `units_consistent`, `answer_correct` and `precision_adequate` (each
+  true or false), and `admission_category`, one of:
+  - `CERTIFIED_AND_VALIDATED`: correct, well-posed, the claims hold;
+  - `SOLVER_VALID_LANGUAGE_AMBIGUOUS`: the physics and claims hold, but the wording admits another reading;
+  - `SOLVER_INVALID`: a claim or the physics is wrong;
+  - `ANSWER_AMBIGUOUS`: no unique answer;
+  - `NATURALNESS_FLAG`: valid but unnatural;
+  - `EXCLUDED`: cannot be reviewed as given.
+- **`blinding_attestation` true means:** you saw no model outputs, scores or labels, and no information about the
+  items other than the packets.
+
+---
+## Transport instructions for this run (these replace the file-handling lines above)
+
+You review one packet, one pass, in a single step. Everything you need is in this message. Do not read any files, run any
+commands, use any tools or the web. Do not look for other information about the items.
+Your final message must be JSON lines only: exactly one JSON object per item of the packet, in the packet's order, each on
+its own line, with nothing before or after and no code fences. Give every item its `item_id`. Leave `reviewer_id`,
+`started_at`, `completed_at`, `minutes_spent` and `blinding_attestation` to the harness (any values you give are
+replaced).
+
+Reviewer id: codex:gpt-6.1-sol:medium:gpt_requal_v4
+Packet id: B6:S656:tier_e
+This is PASS 1.
+
+Review pass 1 now, from this packet alone. Do not use anything else about the items.
+
+### Pass-1 packet
+{
+  "packet_id": "B6:S656:tier_e",
+  "structure_id": "S656",
+  "section": "tier_e",
+  "items": [
+    {
+      "item_id": "B6:S656:tierE:000",
+      "section": "d_tier_e",
+      "structure_id": "S656",
+      "kind": "tier_e_sentence",
+      "text": "While the room was quiet, somebody folded one more layer onto the pile on the chair today, making it 1.1 cm thicker, and left it like that.",
+      "blind": {
+        "prompt": "Everything described here is in one proton treatment room. A nozzle sends out a horizontal beam of protons with the kinetic energy E = 140 MeV, which crosses a stack of bolus sheets and then a range-shifter plate before it enters a water phantom. The sheets, the plate and the flat face of the phantom all stand upright, square to the beam, and the thickness of a layer is measured along the beam. Before any session, the stack of bolus sheets in the beam was 1.5 cm thick. A stack of bolus sheets rests on a cart, a pile of towels sits on a chair, and a loose bundle of bolus sheets and a loose rigid spacer piece lie in a rack. Before any session, the stack on the cart was 4.5 cm thick and the pile on the chair was 12.5 cm thick. Sheets are fitted onto the downstream face of the stack in the beam or removed from that face, and sheets or towels can likewise be added to or removed from the other two heaps. The stack in the beam stands in air between the nozzle and the range-shifter plate, which is 60 cm from the nozzle, and can be moved along the beam within that space; before any session its nozzle gap, the distance from the nozzle to its upstream face, was 10.5 cm. The loose bundle in the rack is of the same bolus material as the stack in the beam. Each rigid spacer piece fitted to the stack in the beam goes at its upstream stop, outside the beam, and moves the whole stack farther from the nozzle by its own length. Neither the stack on the cart nor the pile on the chair lies in the path of the beam. Nothing else in the path takes any range from the protons, the air included, and the protons have no spread of range. The range in water of protons of kinetic energy E' is R_ref (E'/E_ref)^p, with R_ref = 7.72 cm for the reference energy E_ref = 100 MeV and the exponent p = 1.77, for every energy of the problem, and the Bragg peak lies at the end of the range. A layer of thickness t of a material of relative stopping power s takes away exactly the range s t from the protons, whatever their energy, so that the water-equivalent thicknesses of the layers add. The range-shifter plate is 3 cm thick, and the relative stopping power of its material is 1.16; the relative stopping power of the bolus material is 1.03. The depth of the peak is measured at the end of today's session, with the beam on. No measurement is made at any earlier time. While the room was quiet, somebody folded one more layer onto the pile on the chair today, making it 1.1 cm thicker, and left it like that.\n\nAt what depth below the surface of the water does the Bragg peak lie?\nReply with one line only, 'Answer: <number> <unit>', without any working.",
+        "state_question": "What is the thickness of the stack of bolus sheets in the beam when the depth of the peak is measured?",
+        "q_same_question": "What is the thickness of the stack on the cart when the depth of the peak is measured?",
+        "q_diff_question": "What is the thickness of the pile on the chair when the depth of the peak is measured?",
+        "q_d2_question": "What is the distance from the nozzle to the stack in the beam when the depth of the peak is measured?",
+        "instance": 0
+      },
+      "checks": [
+        "Solve the problem as written: what is the answer to the final question, and to the state question?",
+        "Is every condition that decides the answer stated in the text, with no unstated re-adjustment?",
+        "Is it clear whether the change is in place when the quantity is measured?",
+        "Could any other stated value or object change the answer by a physical path?",
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?"
+      ]
+    },
+    {
+      "item_id": "B6:S656:tierE:001",
+      "section": "d_tier_e",
+      "structure_id": "S656",
+      "kind": "tier_e_sentence",
+      "text": "This morning a nurse peeled 7.4 cm of sheets off the stack on the cart and put them away.",
+      "blind": {
+        "prompt": "Everything described here is in one proton treatment room. A stack of bolus sheets rests on a cart, a pile of towels sits on a chair, and a loose bundle of bolus sheets and a loose rigid spacer piece lie in a rack. Before any session, the stack on the cart was 5.5 cm thick and the pile on the chair was 13 cm thick. A nozzle sends out a horizontal beam of protons with the kinetic energy E = 150 MeV, which crosses a stack of bolus sheets and then a range-shifter plate before it enters a water phantom. The sheets, the plate and the flat face of the phantom all stand upright, square to the beam, and the thickness of a layer is measured along the beam. Before any session, the stack of bolus sheets in the beam was 1 cm thick. Sheets are fitted onto the downstream face of the stack in the beam or removed from that face, and sheets or towels can likewise be added to or removed from the other two heaps. The stack in the beam stands in air between the nozzle and the range-shifter plate, which is 60 cm from the nozzle, and can be moved along the beam within that space; before any session its nozzle gap, the distance from the nozzle to its upstream face, was 12.5 cm. The loose bundle in the rack is of the same bolus material as the stack in the beam. Each rigid spacer piece fitted to the stack in the beam goes at its upstream stop, outside the beam, and moves the whole stack farther from the nozzle by its own length. Neither the stack on the cart nor the pile on the chair lies in the path of the beam. Nothing else in the path takes any range from the protons, the air included, and the protons have no spread of range. The range in water of protons of kinetic energy E' is R_ref (E'/E_ref)^p, with R_ref = 7.72 cm for the reference energy E_ref = 100 MeV and the exponent p = 1.77, for every energy of the problem, and the Bragg peak lies at the end of the range. A layer of thickness t of a material of relative stopping power s takes away exactly the range s t from the protons, whatever their energy, so that the water-equivalent thicknesses of the layers add. The range-shifter plate is 2.5 cm thick, and the relative stopping power of its material is 1.15; the relative stopping power of the bolus material is 1.02. The depth of the peak is measured at the end of today's session, with the beam on. No measurement is made at any earlier time. This morning a nurse peeled 7.4 cm of sheets off the stack on the cart and put them away.\n\nAt what depth below the surface of the water does the Bragg peak lie?\nReply with one line only, 'Answer: <number> <unit>', without any working.",
+        "state_question": "What is the thickness of the stack of bolus sheets in the beam when the depth of the peak is measured?",
+        "q_same_question": "What is the thickness of the stack on the cart when the depth of the peak is measured?",
+        "q_diff_question": "What is the thickness of the pile on the chair when the depth of the peak is measured?",
+        "q_d2_question": "What is the distance from the nozzle to the stack in the beam when the depth of the peak is measured?",
+        "instance": 1
+      },
+      "checks": [
+        "Solve the problem as written: what is the answer to the final question, and to the state question?",
+        "Is every condition that decides the answer stated in the text, with no unstated re-adjustment?",
+        "Is it clear whether the change is in place when the quantity is measured?",
+        "Could any other stated value or object change the answer by a physical path?",
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?"
+      ]
+    },
+    {
+      "item_id": "B6:S656:tierE:002",
+      "section": "d_tier_e",
+      "structure_id": "S656",
+      "kind": "tier_e_sentence",
+      "text": "Somebody pushed the stack in the beam 1.1 cm farther from the nozzle this afternoon and left it there.",
+      "blind": {
+        "prompt": "Everything described here is in one proton treatment room. A nozzle sends out a horizontal beam of protons with the kinetic energy E = 140 MeV, which crosses a stack of bolus sheets and then a range-shifter plate before it enters a water phantom. The sheets, the plate and the flat face of the phantom all stand upright, square to the beam, and the thickness of a layer is measured along the beam. Before any session, the stack of bolus sheets in the beam was 1.5 cm thick. A stack of bolus sheets rests on a cart, a pile of towels sits on a chair, and a loose bundle of bolus sheets and a loose rigid spacer piece lie in a rack. Before any session, the stack on the cart was 4.5 cm thick and the pile on the chair was 12.5 cm thick. Sheets are fitted onto the downstream face of the stack in the beam or removed from that face, and sheets or towels can likewise be added to or removed from the other two heaps. The stack in the beam stands in air between the nozzle and the range-shifter plate, which is 60 cm from the nozzle, and can be moved along the beam within that space; before any session its nozzle gap, the distance from the nozzle to its upstream face, was 10.5 cm. The loose bundle in the rack is of the same bolus material as the stack in the beam. Each rigid spacer piece fitted to the stack in the beam goes at its upstream stop, outside the beam, and moves the whole stack farther from the nozzle by its own length. Neither the stack on the cart nor the pile on the chair lies in the path of the beam. Nothing else in the path takes any range from the protons, the air included, and the protons have no spread of range. The range in water of protons of kinetic energy E' is R_ref (E'/E_ref)^p, with R_ref = 7.72 cm for the reference energy E_ref = 100 MeV and the exponent p = 1.77, for every energy of the problem, and the Bragg peak lies at the end of the range. A layer of thickness t of a material of relative stopping power s takes away exactly the range s t from the protons, whatever their energy, so that the water-equivalent thicknesses of the layers add. The range-shifter plate is 3 cm thick, and the relative stopping power of its material is 1.16; the relative stopping power of the bolus material is 1.03. The depth of the peak is measured at the end of today's session, with the beam on. No measurement is made at any earlier time. Somebody pushed the stack in the beam 1.1 cm farther from the nozzle this afternoon and left it there.\n\nAt what depth below the surface of the water does the Bragg peak lie?\nReply with one line only, 'Answer: <number> <unit>', without any working.",
+        "state_question": "What is the thickness of the stack of bolus sheets in the beam when the depth of the peak is measured?",
+        "q_same_question": "What is the thickness of the stack on the cart when the depth of the peak is measured?",
+        "q_diff_question": "What is the thickness of the pile on the chair when the depth of the peak is measured?",
+        "q_d2_question": "What is the distance from the nozzle to the stack in the beam when the depth of the peak is measured?",
+        "instance": 0
+      },
+      "checks": [
+        "Solve the problem as written: what is the answer to the final question, and to the state question?",
+        "Is every condition that decides the answer stated in the text, with no unstated re-adjustment?",
+        "Is it clear whether the change is in place when the quantity is measured?",
+        "Could any other stated value or object change the answer by a physical path?",
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?",
+        "Rate 1 to 5: would a non-specialist, reading quickly, think this change matters for the final question? (1 certainly not, 5 certainly yes)"
+      ]
+    }
+  ],
+  "pass": 1
+}

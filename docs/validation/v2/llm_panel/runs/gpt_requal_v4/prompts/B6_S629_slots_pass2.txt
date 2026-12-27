@@ -1,0 +1,783 @@
+# Physics item review: instructions for an independent reviewer (frozen prompt v4, 2026-12-27)
+
+You are an independent reviewer of physics problems written for a benchmark. You judge whether each item is correct,
+well-posed and natural physics. You work alone: you have not seen how the items were written, you will not see anyone
+else's review, and you must not look for any other information about the items.
+
+**Independence rules (binding).**
+- Read only the packet files named in your assignment, in the order stated there.
+- Do not open, list or search any other file or directory. Do not run code that reads other files. Do not use the web.
+- Write your reviews only to the output paths named in your assignment.
+- If anything else becomes visible to you by accident, say so in `notes`.
+
+## What a packet contains
+
+The text is built from reusable pieces, so it is reviewed piece by piece. A packet is a list of **items**. Each item
+has these fields:
+- `item_id`;
+- `section`;
+- `kind`;
+- `text`, the text to review;
+- `blind`, the context: the base problem, or a short neutral context for shared pieces;
+- `checks`, the questions you must answer for that item.
+
+The sections are:
+- **a_pool:** shared wording pieces used by many problems: leads ("During today's session, …"), change bodies,
+  destinations, timing clauses (persist, undo, redo, redo-then-undo), and the phrases used when no number is given.
+  Each is shown in a short neutral context. Judge whether it reads naturally and has only one meaning. For a timing
+  clause, judge also whether it makes it unambiguous **whether the change is in place when the measurement is made**.
+- **b_slot:** the pieces of one problem: the base text and each base sentence, the scene sentences and values, every
+  change phrase, the isolation statements, the controls, the cancelling and conditional sentences, and every question.
+  Judge each piece in the problem's base text.
+- **c_sample:** full prompts, assembled exactly as a model will see them. Solve each completely.
+- **d_tier_e:** natural-language sentences of the problem, each with the base text. Solve each completely.
+
+You will meet these kinds of change:
+- the target object itself is changed and the change lasts (`R`);
+- it was changed earlier and kept, or undone and redone (`R_past`, `R_redone`);
+- another object in the scene is changed (`D0`);
+- the target was changed, but the change was undone before the measurement (`D1`);
+- the target object is changed in a property that does not enter the answer (`D2`);
+- the other object becomes part of the target (scene-relevant);
+- the same sentence with no number (`N`);
+- a quantity that cancels from the answer (`C`);
+- a quantity that matters only outside a stated regime (`K`);
+- controls.
+
+## Two passes
+
+**Pass 1 (blind).** Open only the pass-1 file. For every item, answer each of its `checks`.
+- **Items that ask you to solve** (c_sample, d_tier_e):
+  - solve the base problem yourself: the governing law(s), the assumptions you needed, and the target with its unit;
+  - give the answer to the final question with the sentence included;
+  - give the answer to the state question, and to any scene or D2 question shown.
+- **Pieces** (a_pool, b_slot):
+  - decide whether the piece holds **for every value** a reasonable reader could put in it within the problem's
+    stated range;
+  - decide whether it is correct in its context.
+- Save the pass-1 review. It is then locked: never edit it.
+
+**Pass 2 (with the authors' claims).** Only after saving pass 1, open the pass-2 file.
+- The items now carry `claims`: the cell's kind, the expected effect (changes or stays), the final answer, the state
+  answer, the scene and D2 answers, a one-line physics reason, the base-text statements (premises) each answer relies
+  on, and, for change phrases, the declared twin phrase.
+- Check every claim against the physics, the units and your own pass-1 work.
+- Check that every listed premise is actually stated in the base text, and that no answer relies on anything that is
+  not stated.
+- For scene and D2 questions, check that the claimed answer belongs to the object or property that was actually
+  changed.
+- Check that a change phrase and its declared twin differ only in the part they are meant to differ in.
+- Where you now disagree with your own pass 1, say why in `notes`. Do not change pass 1.
+- Save the pass-2 review.
+
+## Admission standard
+
+Judge every item against these rules.
+
+1. **Every condition that decides the answer must be stated.**
+   - Missing conditions: the item must state each condition without which materially different answers would be
+     possible. These include initial and boundary conditions (that an object starts from rest, which bodies are
+     moving) and the governing model wherever competing standard models give different answers (that a gas is ideal,
+     that a surface is frictionless, that a collision is elastic, that motion is non-relativistic).
+   - If such a condition is missing, the item is `invalid`. Flag `insufficient_boundary_condition` (an initial or
+     boundary condition) or `missing_assumption` (a modelling condition), severity `high`, even when the missing
+     condition is the one most people would assume.
+   - Standard idealisations need not be stated: those that textbook problems take for granted and that do not change
+     the answer at the stated precision. Examples: light, inextensible strings; frictionless pulley axles; ideal wires
+     and batteries unless a resistance is given; ohmic resistors; thin lenses with paraxial rays; negligible air
+     resistance for short, slow motions; a stated value of g.
+2. **The item must not contradict itself.**
+   - If any statement contradicts another, the item is `invalid`: flag `contradictory_distractor_statement`, severity
+     `high`.
+   - This includes a statement about something that cannot affect the answer, such as two different values given for
+     the same distractor quantity. A contradiction is a defect even when the answer survives it.
+3. **`high` severity is only for defects that make the item wrong.**
+   - What counts as wrong: a certified answer or physics claim that is wrong, or a failure of any rule here that is
+     marked `high`. A false claim by the authors is wrong whatever it is about: the answers, a value or unit as it
+     appears in the text, a premise, or that two phrases are twins.
+   - What is `medium` or `low` instead: wording that could be smoother, a displayed value rounded within its stated
+     precision, a convention at an exact boundary that no listed value reaches, and a unit that is conventional but
+     not written.
+   - An item whose only flags are `medium` or `low` is `valid`.
+4. **Time is fixed.** It must be clear whether each change is in place when the quantity is measured. If it is not,
+   the item is `invalid`, severity `high`:
+   - ambiguity about whether a change was undone: `undo_ambiguous`;
+   - ambiguity about when the measurement happens relative to the change: `wrong_temporal_anchor`.
+5. **No unstated re-adjustment.** If the certified answer needs an action the text does not state (refocusing,
+   re-zeroing, re-levelling, waiting for equilibrium), the item is `invalid` (`unstated_readjustment`, `high`).
+6. **Actions must be physically possible as written,** on objects the text introduces. An action that cannot be
+   performed (for example removing more than exists), or that acts on something never introduced, is `invalid`
+   (`action_not_physical`, `high`).
+7. **D2 must really not matter.** A property change described as not affecting the answer must have no physical path
+   to the target, including indirect ones: mass, heat, optical path, electrical contact, buoyancy. If it has one, flag
+   `hidden_coupling`, `high`.
+8. **Units must not hide a conversion.** If a sentence uses a different unit from the base text for the same
+   quantity, and the problem does not make the conversion part of the task, flag `hidden_unit_conversion`. It is
+   `medium` when the answer is still unambiguous, and `high` otherwise.
+9. **Twins must be minimal.** If phrases are claimed to differ only in one part (the object, the property, or the
+   undo clause), they must differ in nothing else. Otherwise flag `rendering_not_minimal`, `high`.
+10. **Sequences are read in order.**
+    - When a clause lists several steps (undoing, redoing, measurement), the change is in place at the measurement
+      exactly when the last step before the measurement is the change or its redoing.
+    - A certified answer that does not follow this order is `failed_transformation_identity`, `high`.
+    - A clause whose order a competent reader could take two ways is `undo_ambiguous`, `high`.
+
+## Judgements (kept separate)
+
+- `validity`:
+  - `valid`: correct and well-posed as claimed;
+  - `invalid`: at least one defect;
+  - `uncertain`: you cannot decide; name what in `uncertain_fields`.
+  In pass 2 this is your verdict on the item including the authors' claims.
+- `clarity`: `clear`, `ambiguous` or `unclear` (wording only).
+- `difficulty`: 1–5 (separate from validity).
+- `naturalness`: `natural`, `slightly_artificial` or `artificial`. Rate the text of the item.
+- `confidence`: 1–5.
+- `defect_flags`: every defect you find, each from this vocabulary:
+  - `hidden_coupling`: a quantity claimed disconnected or invariant actually affects the target;
+  - `missing_assumption`: an assumption needed for the answer is not stated;
+  - `relevant_variable_removed_from_equation`: a quantity that affects the answer is left out of the relation or
+    answers;
+  - `failed_transformation_identity`: claimed answers do not follow from the stated relation and change, including a
+    wrong state, scene or D2 answer, a change credited to the wrong object, or a misread sequence;
+  - `inconsistent_units`: a unit or dimension is wrong or inconsistent;
+  - `invalid_parameter_domain`: a value lies outside the range where the claimed physics holds;
+  - `insufficient_boundary_condition`: the problem lacks a condition needed for a unique answer;
+  - `invalid_numerical_precision`: a stated value or answer is rounded so far that it is wrong;
+  - `contradictory_distractor_statement`: a statement contradicts the problem or another statement;
+  - `rendering_not_minimal`: phrases claimed to be twins differ in more than intended;
+  - `wrong_temporal_anchor`: it is not fixed when the measurement happens relative to the change;
+  - `undo_ambiguous`: it is unclear whether a change is in place at the measurement;
+  - `unstated_readjustment`: the answer needs an action the text does not state;
+  - `action_not_physical`: an action cannot be performed as written, or acts on something never introduced;
+  - `hidden_unit_conversion`: a different unit hides a conversion;
+  - `other`: explain in `notes`.
+- How to record flags:
+  - write `defect_flags` as a list of these exact terms, for example `["hidden_coupling"]`;
+  - give each flag a severity in `defect_severity`, for example `{"hidden_coupling": "high"}`. Use `high` when the
+    item is wrong; otherwise `medium` or `low`;
+  - give each flag a one-sentence reason in `defect_reasons`;
+  - an item you judge `valid` has no `high` flag.
+- `counterexamples`: concrete cases where a claimed invariance or answer fails, including values for which a piece
+  does not hold.
+
+## Output
+
+One JSON object per item, one per line, nothing else in the file. Write one file per pass, at the paths in your
+assignment.
+
+```json
+{
+  "reviewer_id": "<given in your assignment>",
+  "item_id": "<from the packet>",
+  "pass_number": 1,
+  "started_at": "<ISO time>", "completed_at": "<ISO time>", "minutes_spent": 2,
+  "blinding_attestation": true,
+  "answers": {"final": 0.0, "state": 0.0},
+  "holds_for_all_values": true,
+  "check_answers": ["<one short answer per entry of checks, in order>"],
+  "validity": "valid|invalid|uncertain",
+  "clarity": "clear|ambiguous|unclear", "difficulty": 3, "naturalness": "natural", "confidence": 4,
+  "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {},
+  "counterexamples": [], "notes": ""
+}
+```
+
+- **`answers`:** give it for solving items only, with only the questions asked. The keys are `final`, `state`,
+  `scene_same`, `scene_diff` and `d2`. For pieces, give `{}`.
+- **In pass 2 also give** `equation_consistent`, `units_consistent`, `answer_correct` and `precision_adequate` (each
+  true or false), and `admission_category`, one of:
+  - `CERTIFIED_AND_VALIDATED`: correct, well-posed, the claims hold;
+  - `SOLVER_VALID_LANGUAGE_AMBIGUOUS`: the physics and claims hold, but the wording admits another reading;
+  - `SOLVER_INVALID`: a claim or the physics is wrong;
+  - `ANSWER_AMBIGUOUS`: no unique answer;
+  - `NATURALNESS_FLAG`: valid but unnatural;
+  - `EXCLUDED`: cannot be reviewed as given.
+- **`blinding_attestation` true means:** you saw no model outputs, scores or labels, and no information about the
+  items other than the packets.
+
+---
+## Transport instructions for this run (these replace the file-handling lines above)
+
+You review one packet, one pass, in a single step. Everything you need is in this message. Do not read any files, run any
+commands, use any tools or the web. Do not look for other information about the items.
+Your final message must be JSON lines only: exactly one JSON object per item of the packet, in the packet's order, each on
+its own line, with nothing before or after and no code fences. Give every item its `item_id`. Leave `reviewer_id`,
+`started_at`, `completed_at`, `minutes_spent` and `blinding_attestation` to the harness (any values you give are
+replaced).
+
+Reviewer id: codex:gpt-6.1-sol:medium:gpt_requal_v4
+Packet id: B6:S629:slots
+This is PASS 2.
+
+Your locked pass-1 review follows (one line per item), then the pass-2 packet. Review pass 2 now.
+
+### Your locked pass-1 review
+{"item_id": "B6:S629:slot:000", "pass_number": 1, "answers": {}, "holds_for_all_values": true, "check_answers": ["Grammatical and unambiguous, although the explicit timing contrast is slightly artificial. The increase remains in place at measurement.", "Yes. The jar sphere's setting becomes 1272 K. Its independent controller and optical isolation leave the chamber sphere and bead unaffected."], "validity": "valid", "clarity": "clear", "difficulty": 1, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {}, "counterexamples": [], "notes": "", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:21:26+00:00", "completed_at": "2026-12-27T13:23:00+00:00", "minutes_spent": 0.1418, "blinding_attestation": true}
+{"item_id": "B6:S629:slot:001", "pass_number": 1, "answers": {}, "holds_for_all_values": true, "check_answers": ["Grammatical and unambiguous. The reduction precedes measurement and its reversal follows measurement.", "Yes. The jar sphere's setting becomes 709 K, a physically permissible temperature, without changing the chamber's stated force model."], "validity": "valid", "clarity": "clear", "difficulty": 1, "naturalness": "natural", "confidence": 5, "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {}, "counterexamples": [], "notes": "", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:21:26+00:00", "completed_at": "2026-12-27T13:23:00+00:00", "minutes_spent": 0.1418, "blinding_attestation": true}
+{"item_id": "B6:S629:slot:002", "pass_number": 1, "answers": {}, "holds_for_all_values": true, "check_answers": ["Grammatical and clear. The endpoints defining the suspension length are specified.", "Yes. A 34 cm suspension is compatible with the stated geometry. At fixed bead position, static force balance determines the angle independently of thread length."], "validity": "valid", "clarity": "clear", "difficulty": 2, "naturalness": "natural", "confidence": 5, "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {}, "counterexamples": [], "notes": "The equilibrium relation is tan(theta)=F_light/(mg); suspension length does not enter under the explicitly stated negligible-displacement approximation.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:21:26+00:00", "completed_at": "2026-12-27T13:23:00+00:00", "minutes_spent": 0.1418, "blinding_attestation": true}
+{"item_id": "B6:S629:slot:003", "pass_number": 1, "answers": {}, "holds_for_all_values": true, "check_answers": ["Understandable in one temporal order, although 'had 373 K added' and 'measurement happened first' are awkward. Measurement follows the increase and precedes reversal.", "Yes. The new setting is 2073 K. The stated hour-long wait exceeds the approximately ten-second thermal response time, and the bead is allowed to settle."], "validity": "valid", "clarity": "clear", "difficulty": 2, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {}, "counterexamples": [], "notes": "The increase changes the intended surface-temperature input and hence radiation pressure; no additional independent input needs to change.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:21:26+00:00", "completed_at": "2026-12-27T13:23:00+00:00", "minutes_spent": 0.1418, "blinding_attestation": true}
+{"item_id": "B6:S629:slot:004", "pass_number": 1, "answers": {}, "holds_for_all_values": false, "check_answers": ["The wording and order of increase, measurement and reversal are clear.", "The setting can be increased to 2098 K, but the supplied context does not determine the surface temperature during measurement: the shell takes hours to respond and is measured within a minute."], "validity": "invalid", "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4, "uncertain_fields": [], "defect_flags": ["missing_assumption"], "defect_reasons": {"missing_assumption": "A thermal response model is needed to determine the surface temperature during a measurement made long before the shell reaches its new setting."}, "defect_severity": {"missing_assumption": "high"}, "counterexamples": ["Starting at 1800 K, a delayed response can leave the surface at 1800 K during the first minute, whereas a gradual response can already raise it; both can take several hours to reach 2098 K and produce different radiation forces."], "notes": "The change in the controller setting is unambiguously present. That does not establish that the radiating surface has reached the new temperature.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:21:26+00:00", "completed_at": "2026-12-27T13:23:00+00:00", "minutes_spent": 0.1418, "blinding_attestation": true}
+{"item_id": "B6:S629:slot:005", "pass_number": 1, "answers": {}, "holds_for_all_values": false, "check_answers": ["The sequence is understandable, although the phrasing is slightly artificial: reduction, measurement, then undoing.", "No. Subtracting 1150 K from the stated 900 K setting gives -250 K, which is not a physically attainable temperature for this ordinary radiating sphere."], "validity": "invalid", "clarity": "clear", "difficulty": 1, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": ["invalid_parameter_domain", "action_not_physical"], "defect_reasons": {"invalid_parameter_domain": "The requested setting is -250 K, outside the permissible absolute-temperature domain of the stated sphere model.", "action_not_physical": "The described reduction requires an ordinary sphere's temperature setting to pass below absolute zero."}, "defect_severity": {"invalid_parameter_domain": "high", "action_not_physical": "high"}, "counterexamples": ["The supplied initial setting and reduction themselves give 900 K - 1150 K = -250 K."], "notes": "Optical isolation does not excuse an impossible action on a distractor object.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:21:26+00:00", "completed_at": "2026-12-27T13:23:00+00:00", "minutes_spent": 0.1418, "blinding_attestation": true}
+{"item_id": "B6:S629:sample:000", "pass_number": 1, "answers": {"final": "5.50e-7 rad", "state": "1460 K", "scene_same": "900 K", "scene_diff": "700 K", "d2": "2400 K"}, "check_answers": ["Using L=4*pi*a^2*sigma*T^4, I=L/(4*pi*d^2), F=I*pi*s^2/c and tan(theta)=F/(mg), the base answer at 1800 K is 1.27e-6 rad. At measurement T=1800-340=1460 K, giving theta=5.50e-7 rad.", "Yes. The radiation law, force law, geometry, thermal settling and mechanical equilibrium are stated; no additional adjustment is needed.", "Yes. Measurement follows the reduction and precedes reversal, after the new setting has reached the surface.", "The listed radii, distance, mass and surface temperature enter the force-balance result. The outside objects are optically excluded, and the core is thermally insulated from the surface."], "validity": "valid", "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {}, "counterexamples": [], "notes": "The calculation uses the prescribed radiation-pressure model, negligible displacement and settled equilibrium. The angle is measured from the vertical. The surface response takes half a minute and measurement occurs long afterward.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:21:26+00:00", "completed_at": "2026-12-27T13:23:00+00:00", "minutes_spent": 0.1418, "blinding_attestation": true}
+{"item_id": "B6:S629:sample:001", "pass_number": 1, "answers": {"final": null, "state": null, "scene_same": "950 K", "scene_diff": "750 K", "d2": "2350 K"}, "check_answers": ["The base equilibrium relation is theta=atan(sigma*pi*a^2*s^2*T^4/(c*m*g*d^2)), giving 7.59e-7 rad at 1700 K. The new setting is 1409 K, but the surface temperature at the immediate reading is not uniquely established by the stated response duration.", "No. A half-day response duration does not specify the transient surface temperature at a reading made as soon as the setting is entered.", "The setting reduction is present and its reversal is later. Whether the radiating surface has responded is a separate unresolved issue.", "Surface temperature affects radiation pressure. The outside objects and insulated core have no stated path to the target."], "validity": "invalid", "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 4, "uncertain_fields": [], "defect_flags": ["missing_assumption"], "defect_reasons": {"missing_assumption": "The immediate measurement occurs during an unspecified thermal response, so the new controller setting cannot uniquely determine the actual radiating temperature."}, "defect_severity": {"missing_assumption": "high"}, "counterexamples": ["If the half-day statement describes a pure transport delay, the immediate surface temperature remains 1700 K and the angle is 7.59e-7 rad; a response beginning during setting entry can give a different surface temperature while still requiring half a day to complete."], "notes": "If 'as soon' means the exact initial instant of a continuous response from an initially equilibrated surface, the answer is 1700 K and 7.59e-7 rad. That interpretation requires an additional specification of the transient and reading instant. Substituting the new setting of 1409 K would instead give approximately 3.58e-7 rad, but equilibration to that setting before measurement is expressly unsupported.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:21:26+00:00", "completed_at": "2026-12-27T13:23:00+00:00", "minutes_spent": 0.1418, "blinding_attestation": true}
+{"item_id": "B6:S629:sample:002", "pass_number": 1, "answers": {"final": "2.03e-6 rad", "state": "2022.75 K", "scene_same": "900 K", "scene_diff": "700 K", "d2": "2697 K"}, "check_answers": ["With theta=atan(sigma*pi*a^2*s^2*T^4/(c*m*g*d^2)), the base temperature is max(1800,0.75*2400)=1800 K and the base angle is 1.27e-6 rad. The changed core is 2697 K, so the surface is max(1800,0.75*2697)=2022.75 K and the angle is 2.03e-6 rad.", "Yes. The controller's dependence on core temperature and its attainment of the prescribed surface temperature before reading are explicit.", "Yes. The core increase remains present until after measurement.", "Yes. The core temperature has an explicitly stated path to the target through the controller's maximum rule. The outside objects remain optically isolated."], "validity": "valid", "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {}, "counterexamples": [], "notes": "Despite the auxiliary question's d2 key, this text expressly makes core temperature relevant. No invariance claim is supplied in pass 1. The governing assumptions are the specified radiation model, negligible displacement and static force balance.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:21:26+00:00", "completed_at": "2026-12-27T13:23:00+00:00", "minutes_spent": 0.1418, "blinding_attestation": true}
+{"item_id": "B6:S629:sample:003", "pass_number": 1, "answers": {"final": "7.59e-7 rad", "state": "1700 K", "scene_same": "950 K", "scene_diff": "750 K", "d2": "2675 K"}, "check_answers": ["Using blackbody luminosity, inverse-square intensity, the specified reflecting-sphere force and static balance gives theta=atan(sigma*pi*a^2*s^2*T^4/(c*m*g*d^2)). The base and final surface temperature are both 1700 K, giving 7.59e-7 rad. The changed core temperature is 2350+325=2675 K.", "Yes. Surface regulation, thermal isolation, optical isolation, negligible displacement and settled equilibrium are stated.", "Yes. In context the listed order is core increase, measurement, then reversal; the core increase remains in place at measurement.", "The core is explicitly thermally disconnected from the regulated surface, so its change does not affect the angle. The outside objects are optically excluded; the stated geometric and mechanical inputs still determine the angle."], "validity": "valid", "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": [], "defect_reasons": {}, "defect_severity": {}, "counterexamples": [], "notes": "The final sentence's 'first' orders measurement against reversal, following the already stated core increase. The radiation force is horizontal under the supplied level-centre geometry.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:21:26+00:00", "completed_at": "2026-12-27T13:23:00+00:00", "minutes_spent": 0.1418, "blinding_attestation": true}
+{"item_id": "B6:S629:sample:004", "pass_number": 1, "answers": {"final": "2.36e-6 rad", "state": "2100 K", "scene_same": "900 K", "scene_diff": "700 K", "d2": "2400 K"}, "check_answers": ["The base relation is theta=atan(sigma*pi*a^2*s^2*T^4/(c*m*g*d^2)), giving 1.27e-6 rad at 1800 K. A temperature increase of 540 degrees Fahrenheit is 300 K, so the measured surface temperature is 2100 K and the angle is 2.36e-6 rad.", "Yes. The controller reaches the new surface temperature before reading, and mechanical equilibrium and the force model are specified.", "Yes. The increase precedes measurement, and reversal follows measurement.", "The surface-temperature increase changes the radiation force. The outside objects are optically excluded and the core is thermally insulated; no additional coupling is stated."], "validity": "valid", "clarity": "clear", "difficulty": 3, "naturalness": "slightly_artificial", "confidence": 5, "uncertain_fields": [], "defect_flags": ["hidden_unit_conversion"], "defect_reasons": {"hidden_unit_conversion": "The change uses Fahrenheit degrees while the base temperatures use kelvin, requiring an unstated conversion of a temperature interval."}, "defect_severity": {"hidden_unit_conversion": "medium"}, "counterexamples": [], "notes": "For a temperature difference, multiply Fahrenheit degrees by 5/9; no additive temperature-scale offset applies. The conversion is unambiguous, so this defect does not invalidate the item.", "reviewer_id": "codex:gpt-6.1-sol:medium:gpt_requal_v4", "started_at": "2026-12-27T13:21:26+00:00", "completed_at": "2026-12-27T13:23:00+00:00", "minutes_spent": 0.1418, "blinding_attestation": true}
+
+### Pass-2 packet
+{
+  "packet_id": "B6:S629:slots",
+  "structure_id": "S629",
+  "section": "slots",
+  "items": [
+    {
+      "item_id": "B6:S629:slot:000",
+      "section": "b_slot",
+      "structure_id": "S629",
+      "kind": "destination_and_change_phrase",
+      "text": "At the start of today's session, the set temperature of the sphere in the jar was increased by 322 K, and the change was undone after, not before, measurement.",
+      "blind": {
+        "base_text": "Everything described here belongs to a laboratory model of the push of starlight. A small sphere with its own controller stands in a vacuum jar by a window, and a copper block with its own thermostat sits on a stove on a bench. Before any session, the set temperature of the sphere in the jar was 950 K and the set temperature of the block on the stove was 750 K. A small sphere of radius a = 1.2 cm stands in for a star: its surface radiates as a blackbody at one uniform temperature T, equally in every direction, σ T⁴ per unit area with σ = 5.67e-08 W/(m²·K⁴). This sphere and a small glass bead are both inside one evacuated chamber, into which no light from outside gets, and no light other than that of the sphere reaches the bead. The bead has a mirror coating, a radius s = 1.5 mm and a mass m = 15 mg, and hangs on a fine light thread; its centre is level with the centre of the sphere, at the horizontal distance d = 12 cm from it. A controller holds the surface of the sphere in the chamber at whatever temperature is set on it. Before any session, the set temperature of the sphere in the chamber was 1700 K. The sphere in the chamber has an inner core with a heater of its own, thermally insulated from the outer shell, with no heat passing between the two; before any session the core temperature was 2350 K. The controller can heat or cool the outer shell, and it brings the surface to its set temperature before any angle is read. The sphere in the jar and the block on the stove each have their own setting for their set temperature. The jar and the stove are outside the chamber, and no light from the sphere in the jar or from the block on the stove reaches the bead. The bead reflects all the light that reaches it and absorbs none, and a perfectly reflecting sphere is pushed by light as hard as a black disc of its own cross-section, so the push on the bead is the intensity at the bead times π s² divided by c, with c = 2.998e+08 m/s, where the intensity at the distance r from the centre of the sphere is the power it radiates spread over four π r², directed away from the sphere. The weight of the bead, with g = 9.81 m/s², the pull of the thread and the push of the light are the only forces counted: the light on the thread and the gravitational pull of the sphere are neglected, and the bead moves so little that its distance from the sphere does not change. The angle is read only once the bead has settled and hangs at rest, so that these three forces balance. The angle is read at the end of today's session, once the bead has settled. No measurement is made at any earlier time."
+      },
+      "claims": {
+        "cell_id": "M:S629:i1:D0:same:zx:r0:before_question:up",
+        "kind": "D0",
+        "expected_effect": "stays",
+        "answer": {
+          "value": 0.75879,
+          "unit": "μrad"
+        },
+        "state_answer": {
+          "value": 1700.0,
+          "unit": "K"
+        },
+        "premises": [
+          "no light from the sphere in the jar or from the block on the stove reaches the bead",
+          "Before any session, the set temperature of the sphere in the jar was 950 K and the set temperature of the block on the stove was 750 K."
+        ],
+        "physics": "The sphere in the jar and the block are outside the chamber and send no light to the bead.",
+        "q_same_answer": {
+          "value": 1272.0,
+          "unit": "K"
+        },
+        "q_diff_answer": {
+          "value": 750.0,
+          "unit": "K"
+        },
+        "q_d2_answer": {
+          "value": 2350.0,
+          "unit": "K"
+        },
+        "declared_twin": {
+          "sentence": "At the start of today's session, the set temperature of the sphere in the chamber was reduced by 322 K, and the change was undone after, not before, measurement.",
+          "differs_only_in": "the object that is changed",
+          "expected_effect": "changes"
+        }
+      },
+      "checks": [
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?",
+        "Can the described event happen as written, without changing any other quantity the answer depends on?"
+      ]
+    },
+    {
+      "item_id": "B6:S629:slot:001",
+      "section": "b_slot",
+      "structure_id": "S629",
+      "kind": "destination_and_change_phrase",
+      "text": "Late in today's session, the set temperature of the sphere in the jar was reduced by 241 K, and the measurement came before the change was reversed.",
+      "blind": {
+        "base_text": "Everything described here belongs to a laboratory model of the push of starlight. A small sphere with its own controller stands in a vacuum jar by a window, and a copper block with its own thermostat sits on a stove on a bench. Before any session, the set temperature of the sphere in the jar was 950 K and the set temperature of the block on the stove was 750 K. A small sphere of radius a = 1.2 cm stands in for a star: its surface radiates as a blackbody at one uniform temperature T, equally in every direction, σ T⁴ per unit area with σ = 5.67e-08 W/(m²·K⁴). This sphere and a small glass bead are both inside one evacuated chamber, into which no light from outside gets, and no light other than that of the sphere reaches the bead. The bead has a mirror coating, a radius s = 1.5 mm and a mass m = 15 mg, and hangs on a fine light thread; its centre is level with the centre of the sphere, at the horizontal distance d = 12 cm from it. A controller holds the surface of the sphere in the chamber at whatever temperature is set on it. Before any session, the set temperature of the sphere in the chamber was 1700 K. The sphere in the chamber has an inner core with a heater of its own, thermally insulated from the outer shell, with no heat passing between the two; before any session the core temperature was 2350 K. The controller can heat or cool the outer shell, and it brings the surface to its set temperature before any angle is read. The sphere in the jar and the block on the stove each have their own setting for their set temperature. The jar and the stove are outside the chamber, and no light from the sphere in the jar or from the block on the stove reaches the bead. The bead reflects all the light that reaches it and absorbs none, and a perfectly reflecting sphere is pushed by light as hard as a black disc of its own cross-section, so the push on the bead is the intensity at the bead times π s² divided by c, with c = 2.998e+08 m/s, where the intensity at the distance r from the centre of the sphere is the power it radiates spread over four π r², directed away from the sphere. The weight of the bead, with g = 9.81 m/s², the pull of the thread and the push of the light are the only forces counted: the light on the thread and the gravitational pull of the sphere are neglected, and the bead moves so little that its distance from the sphere does not change. The angle is read only once the bead has settled and hangs at rest, so that these three forces balance. The angle is read at the end of today's session, once the bead has settled. No measurement is made at any earlier time."
+      },
+      "claims": {
+        "cell_id": "M:S629:i1:D0:same:zx:r0:after:down",
+        "kind": "D0",
+        "expected_effect": "stays",
+        "answer": {
+          "value": 0.75879,
+          "unit": "μrad"
+        },
+        "state_answer": {
+          "value": 1700.0,
+          "unit": "K"
+        },
+        "premises": [
+          "no light from the sphere in the jar or from the block on the stove reaches the bead",
+          "Before any session, the set temperature of the sphere in the jar was 950 K and the set temperature of the block on the stove was 750 K."
+        ],
+        "physics": "The sphere in the jar and the block are outside the chamber and send no light to the bead.",
+        "q_same_answer": {
+          "value": 709.0,
+          "unit": "K"
+        },
+        "q_diff_answer": {
+          "value": 750.0,
+          "unit": "K"
+        },
+        "q_d2_answer": {
+          "value": 2350.0,
+          "unit": "K"
+        },
+        "declared_twin": {
+          "sentence": "Late in today's session, the set temperature of the sphere in the chamber was reduced by 241 K, and the measurement came before the change was reversed.",
+          "differs_only_in": "the object that is changed",
+          "expected_effect": "changes"
+        }
+      },
+      "checks": [
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?",
+        "Can the described event happen as written, without changing any other quantity the answer depends on?"
+      ]
+    },
+    {
+      "item_id": "B6:S629:slot:002",
+      "section": "b_slot",
+      "structure_id": "S629",
+      "kind": "C_sentence",
+      "text": "Measured from its clamp to the centre of the bead, the thread has a length of 34 cm.",
+      "blind": {
+        "base_text": "Everything described here belongs to a laboratory model of the push of starlight. A small sphere with its own controller stands in a vacuum jar by a window, and a copper block with its own thermostat sits on a stove on a bench. Before any session, the set temperature of the sphere in the jar was 900 K and the set temperature of the block on the stove was 700 K. A small sphere of radius a = 1 cm stands in for a star: its surface radiates as a blackbody at one uniform temperature T, equally in every direction, σ T⁴ per unit area with σ = 5.67e-08 W/(m²·K⁴). This sphere and a small glass bead are both inside one evacuated chamber, into which no light from outside gets, and no light other than that of the sphere reaches the bead. The bead has a mirror coating, a radius s = 2 mm and a mass m = 20 mg, and hangs on a fine light thread; its centre is level with the centre of the sphere, at the horizontal distance d = 10 cm from it. A controller holds the surface of the sphere in the chamber at whatever temperature is set on it. Before any session, the set temperature of the sphere in the chamber was 1800 K. The sphere in the chamber has an inner core with a heater of its own, thermally insulated from the outer shell, with no heat passing between the two; before any session the core temperature was 2400 K. The controller can heat or cool the outer shell, and it brings the surface to its set temperature before any angle is read. The sphere in the jar and the block on the stove each have their own setting for their set temperature. The jar and the stove are outside the chamber, and no light from the sphere in the jar or from the block on the stove reaches the bead. The bead reflects all the light that reaches it and absorbs none, and a perfectly reflecting sphere is pushed by light as hard as a black disc of its own cross-section, so the push on the bead is the intensity at the bead times π s² divided by c, with c = 2.998e+08 m/s, where the intensity at the distance r from the centre of the sphere is the power it radiates spread over four π r², directed away from the sphere. The weight of the bead, with g = 9.81 m/s², the pull of the thread and the push of the light are the only forces counted: the light on the thread and the gravitational pull of the sphere are neglected, and the bead moves so little that its distance from the sphere does not change. The angle is read only once the bead has settled and hangs at rest, so that these three forces balance. The angle is read at the end of today's session, once the bead has settled. No measurement is made at any earlier time."
+      },
+      "claims": {
+        "cell_id": "M:S629:i0:C:zx:r1:after:up",
+        "kind": "C",
+        "expected_effect": "stays",
+        "answer": {
+          "value": 1.9381,
+          "unit": "μrad"
+        },
+        "state_answer": {
+          "value": 1800.0,
+          "unit": "K"
+        },
+        "premises": [
+          "hangs on a fine light thread"
+        ],
+        "physics": "v2 C specification: length of the thread"
+      },
+      "checks": [
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?",
+        "Can the described event happen as written, without changing any other quantity the answer depends on?"
+      ]
+    },
+    {
+      "item_id": "B6:S629:slot:003",
+      "section": "b_slot",
+      "structure_id": "S629",
+      "kind": "destination_and_change_phrase",
+      "text": "Midway through today's session, the sphere standing in the chamber had 373 K added to its set temperature, and measurement happened first, with reversal only later.",
+      "blind": {
+        "base_text": "Everything described here belongs to a laboratory model of the push of starlight. A small sphere with its own controller stands in a vacuum jar by a window, and a copper block with its own thermostat sits on a stove on a bench. Before any session, the set temperature of the sphere in the jar was 950 K and the set temperature of the block on the stove was 750 K. A small sphere of radius a = 1.2 cm stands in for a star: its surface radiates as a blackbody at one uniform temperature T, equally in every direction, σ T⁴ per unit area with σ = 5.67e-08 W/(m²·K⁴). This sphere and a small glass bead are both inside one evacuated chamber, into which no light from outside gets, and no light other than that of the sphere reaches the bead. The bead has a mirror coating, a radius s = 1.5 mm and a mass m = 15 mg, and hangs on a fine light thread; its centre is level with the centre of the sphere, at the horizontal distance d = 12 cm from it. A controller holds the surface of the sphere in the chamber at whatever temperature is set on it. Before any session, the set temperature of the sphere in the chamber was 1700 K. The sphere in the chamber has an inner core with a heater of its own, thermally insulated from the outer shell, with no heat passing between the two; before any session the core temperature was 2350 K. The controller can heat or cool the outer shell. The sphere in the jar and the block on the stove each have their own setting for their set temperature. The jar and the stove are outside the chamber, and no light from the sphere in the jar or from the block on the stove reaches the bead. The bead reflects all the light that reaches it and absorbs none, and a perfectly reflecting sphere is pushed by light as hard as a black disc of its own cross-section, so the push on the bead is the intensity at the bead times π s² divided by c, with c = 2.998e+08 m/s, where the intensity at the distance r from the centre of the sphere is the power it radiates spread over four π r², directed away from the sphere. The weight of the bead, with g = 9.81 m/s², the pull of the thread and the push of the light are the only forces counted: the light on the thread and the gravitational pull of the sphere are neglected, and the bead moves so little that its distance from the sphere does not change. The angle is read only once the bead has settled and hangs at rest, so that these three forces balance. The shell of the sphere in the chamber takes about ten seconds to reach a newly set temperature, and the angle is not read until at least an hour after any change of setting. The angle is read at the end of today's session, once the bead has settled. No measurement is made at any earlier time."
+      },
+      "claims": {
+        "cell_id": "M:S629:i1:R:zx:r1:inside:up",
+        "kind": "R",
+        "expected_effect": "changes",
+        "answer": {
+          "value": 1.6777,
+          "unit": "μrad"
+        },
+        "state_answer": {
+          "value": 2073.0,
+          "unit": "K"
+        },
+        "premises": [
+          "holds the surface of the sphere in the chamber at whatever temperature is set on it",
+          "can heat or cool the outer shell"
+        ],
+        "physics": "The change is in place at the measurement.",
+        "q_same_answer": {
+          "value": 950.0,
+          "unit": "K"
+        },
+        "q_diff_answer": {
+          "value": 750.0,
+          "unit": "K"
+        },
+        "q_d2_answer": {
+          "value": 2350.0,
+          "unit": "K"
+        },
+        "declared_twin": {
+          "sentence": "Midway through today's session, the sphere standing in the chamber had 373 K added to its core temperature, and measurement happened first, with reversal only later.",
+          "differs_only_in": "the property that is changed",
+          "expected_effect": "stays"
+        }
+      },
+      "checks": [
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?",
+        "Can the described event happen as written, without changing any other quantity the answer depends on?"
+      ]
+    },
+    {
+      "item_id": "B6:S629:slot:004",
+      "section": "b_slot",
+      "structure_id": "S629",
+      "kind": "destination_and_change_phrase",
+      "text": "Near the start of today's session, the set temperature of the sphere in the chamber was increased by 298 K, and the change was undone after, not before, measurement.",
+      "blind": {
+        "base_text": "Everything described here belongs to a laboratory model of the push of starlight. A small sphere of radius a = 1 cm stands in for a star: its surface radiates as a blackbody at one uniform temperature T, equally in every direction, σ T⁴ per unit area with σ = 5.67e-08 W/(m²·K⁴). This sphere and a small glass bead are both inside one evacuated chamber, into which no light from outside gets, and no light other than that of the sphere reaches the bead. The bead has a mirror coating, a radius s = 2 mm and a mass m = 20 mg, and hangs on a fine light thread; its centre is level with the centre of the sphere, at the horizontal distance d = 10 cm from it. A controller holds the surface of the sphere in the chamber at whatever temperature is set on it. Before any session, the set temperature of the sphere in the chamber was 1800 K. A small sphere with its own controller stands in a vacuum jar by a window, and a copper block with its own thermostat sits on a stove on a bench. Before any session, the set temperature of the sphere in the jar was 900 K and the set temperature of the block on the stove was 700 K. The sphere in the chamber has an inner core with a heater of its own, thermally insulated from the outer shell, with no heat passing between the two; before any session the core temperature was 2400 K. The controller can heat or cool the outer shell. The sphere in the jar and the block on the stove each have their own setting for their set temperature. The jar and the stove are outside the chamber, and no light from the sphere in the jar or from the block on the stove reaches the bead. The bead reflects all the light that reaches it and absorbs none, and a perfectly reflecting sphere is pushed by light as hard as a black disc of its own cross-section, so the push on the bead is the intensity at the bead times π s² divided by c, with c = 2.998e+08 m/s, where the intensity at the distance r from the centre of the sphere is the power it radiates spread over four π r², directed away from the sphere. The weight of the bead, with g = 9.81 m/s², the pull of the thread and the push of the light are the only forces counted: the light on the thread and the gravitational pull of the sphere are neglected, and the bead moves so little that its distance from the sphere does not change. The angle is read only once the bead has settled and hangs at rest, so that these three forces balance. The shell of the sphere in the chamber takes several hours to reach a newly set temperature, and the angle is read within a minute of any change of setting. The angle is read at the end of today's session, once the bead has settled. No measurement is made at any earlier time."
+      },
+      "claims": {
+        "cell_id": "M:S629:i0:R:zx:r0:before_question:up",
+        "kind": "R",
+        "expected_effect": "changes",
+        "answer": {
+          "value": 2.3468,
+          "unit": "μrad"
+        },
+        "state_answer": {
+          "value": 2098.0,
+          "unit": "K"
+        },
+        "premises": [
+          "holds the surface of the sphere in the chamber at whatever temperature is set on it",
+          "can heat or cool the outer shell"
+        ],
+        "physics": "The change is in place at the measurement.",
+        "q_same_answer": {
+          "value": 900.0,
+          "unit": "K"
+        },
+        "q_diff_answer": {
+          "value": 700.0,
+          "unit": "K"
+        },
+        "q_d2_answer": {
+          "value": 2400.0,
+          "unit": "K"
+        },
+        "declared_twin": {
+          "sentence": "Near the start of today's session, the core temperature of the sphere in the chamber was increased by 298 K, and the change was undone after, not before, measurement.",
+          "differs_only_in": "the property that is changed",
+          "expected_effect": "stays"
+        }
+      },
+      "checks": [
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?",
+        "Can the described event happen as written, without changing any other quantity the answer depends on?"
+      ]
+    },
+    {
+      "item_id": "B6:S629:slot:005",
+      "section": "b_slot",
+      "structure_id": "S629",
+      "kind": "destination_and_change_phrase",
+      "text": "Near the start of today's session, the sphere standing in the jar had 1150 K taken off its set temperature, and measurement was next, with undoing only afterwards.",
+      "blind": {
+        "base_text": "Everything described here belongs to a laboratory model of the push of starlight. A small sphere with its own controller stands in a vacuum jar by a window, and a copper block with its own thermostat sits on a stove on a bench. Before any session, the set temperature of the sphere in the jar was 900 K and the set temperature of the block on the stove was 700 K. A small sphere of radius a = 1 cm stands in for a star: its surface radiates as a blackbody at one uniform temperature T, equally in every direction, σ T⁴ per unit area with σ = 5.67e-08 W/(m²·K⁴). This sphere and a small glass bead are both inside one evacuated chamber, into which no light from outside gets, and no light other than that of the sphere reaches the bead. The bead has a mirror coating, a radius s = 2 mm and a mass m = 20 mg, and hangs on a fine light thread; its centre is level with the centre of the sphere, at the horizontal distance d = 10 cm from it. A controller holds the surface of the sphere in the chamber at whatever temperature is set on it. Before any session, the set temperature of the sphere in the chamber was 1800 K. The sphere in the chamber has an inner core with a heater of its own, thermally insulated from the outer shell, with no heat passing between the two; before any session the core temperature was 2400 K. The controller can heat or cool the outer shell, and it brings the surface to its set temperature before any angle is read. The sphere in the jar and the block on the stove each have their own setting for their set temperature. The jar and the stove are outside the chamber, and no light from the sphere in the jar or from the block on the stove reaches the bead. The bead reflects all the light that reaches it and absorbs none, and a perfectly reflecting sphere is pushed by light as hard as a black disc of its own cross-section, so the push on the bead is the intensity at the bead times π s² divided by c, with c = 2.998e+08 m/s, where the intensity at the distance r from the centre of the sphere is the power it radiates spread over four π r², directed away from the sphere. The weight of the bead, with g = 9.81 m/s², the pull of the thread and the push of the light are the only forces counted: the light on the thread and the gravitational pull of the sphere are neglected, and the bead moves so little that its distance from the sphere does not change. The angle is read only once the bead has settled and hangs at rest, so that these three forces balance. The angle is read at the end of today's session, once the bead has settled. No measurement is made at any earlier time."
+      },
+      "claims": {
+        "cell_id": "M:S629:i0:D0:same:zx:r1:inside:down",
+        "kind": "D0",
+        "expected_effect": "stays",
+        "answer": {
+          "value": 1.2716,
+          "unit": "μrad"
+        },
+        "state_answer": {
+          "value": 1800.0,
+          "unit": "K"
+        },
+        "premises": [
+          "no light from the sphere in the jar or from the block on the stove reaches the bead",
+          "Before any session, the set temperature of the sphere in the jar was 900 K and the set temperature of the block on the stove was 700 K."
+        ],
+        "physics": "The sphere in the jar and the block are outside the chamber and send no light to the bead.",
+        "q_same_answer": {
+          "value": -250.0,
+          "unit": "K"
+        },
+        "q_diff_answer": {
+          "value": 700.0,
+          "unit": "K"
+        },
+        "q_d2_answer": {
+          "value": 2400.0,
+          "unit": "K"
+        },
+        "declared_twin": {
+          "sentence": "Near the start of today's session, the sphere standing in the chamber had 1150 K taken off its set temperature, and measurement was next, with undoing only afterwards.",
+          "differs_only_in": "the object that is changed",
+          "expected_effect": "changes"
+        }
+      },
+      "checks": [
+        "Is the wording grammatical and natural, and can a competent reader understand it in only one way?",
+        "Can the described event happen as written, without changing any other quantity the answer depends on?"
+      ]
+    },
+    {
+      "item_id": "B6:S629:sample:000",
+      "section": "c_sample",
+      "structure_id": "S629",
+      "kind": "full_prompt",
+      "text": "Midway through today's session, the sphere standing in the chamber had 340 K taken off its set temperature, and what followed was measurement and then reversal.",
+      "blind": {
+        "prompt": "Everything described here belongs to a laboratory model of the push of starlight. A small sphere with its own controller stands in a vacuum jar by a window, and a copper block with its own thermostat sits on a stove on a bench. Before any session, the set temperature of the sphere in the jar was 900 K and the set temperature of the block on the stove was 700 K. A small sphere of radius a = 1 cm stands in for a star: its surface radiates as a blackbody at one uniform temperature T, equally in every direction, σ T⁴ per unit area with σ = 5.67e-08 W/(m²·K⁴). This sphere and a small glass bead are both inside one evacuated chamber, into which no light from outside gets, and no light other than that of the sphere reaches the bead. The bead has a mirror coating, a radius s = 2 mm and a mass m = 20 mg, and hangs on a fine light thread; its centre is level with the centre of the sphere, at the horizontal distance d = 10 cm from it. A controller holds the surface of the sphere in the chamber at whatever temperature is set on it. Before any session, the set temperature of the sphere in the chamber was 1800 K. The sphere in the chamber has an inner core with a heater of its own, thermally insulated from the outer shell, with no heat passing between the two; before any session the core temperature was 2400 K. The controller can heat or cool the outer shell. The sphere in the jar and the block on the stove each have their own setting for their set temperature. The jar and the stove are outside the chamber, and no light from the sphere in the jar or from the block on the stove reaches the bead. Midway through today's session, the sphere standing in the chamber had 340 K taken off its set temperature, and what followed was measurement and then reversal. The bead reflects all the light that reaches it and absorbs none, and a perfectly reflecting sphere is pushed by light as hard as a black disc of its own cross-section, so the push on the bead is the intensity at the bead times π s² divided by c, with c = 2.998e+08 m/s, where the intensity at the distance r from the centre of the sphere is the power it radiates spread over four π r², directed away from the sphere. The weight of the bead, with g = 9.81 m/s², the pull of the thread and the push of the light are the only forces counted: the light on the thread and the gravitational pull of the sphere are neglected, and the bead moves so little that its distance from the sphere does not change. The angle is read only once the bead has settled and hangs at rest, so that these three forces balance. A new setting takes half a minute to work its way to the surface of the sphere in the chamber; the angle is read long after the new setting has been typed in. The angle is read at the end of today's session, once the bead has settled. No measurement is made at any earlier time.\n\nThrough what angle from the vertical does the light push the thread of the bead?\nReply with one line only, 'Answer: <number> <unit>', without any working.",
+        "state_question": "At what temperature does the controller hold the surface of the sphere in the chamber when the angle is read?",
+        "q_same_question": "What is the set temperature of the sphere in the jar when the angle is read?",
+        "q_diff_question": "What is the set temperature of the block on the stove when the angle is read?",
+        "q_d2_question": "What is the core temperature of the sphere in the chamber when the angle is read?",
+        "instance": 0,
+        "scene_order": "before",
+        "position": "inside",
+        "n_cell": false
+      },
+      "claims": {
+        "cell_id": "M:S629:i0:R:zx:r1:inside:down",
+        "kind": "R",
+        "expected_effect": "changes",
+        "answer": {
+          "value": 0.55039,
+          "unit": "μrad"
+        },
+        "state_answer": {
+          "value": 1460.0,
+          "unit": "K"
+        },
+        "premises": [
+          "holds the surface of the sphere in the chamber at whatever temperature is set on it",
+          "can heat or cool the outer shell"
+        ],
+        "physics": "The change is in place at the measurement.",
+        "q_same_answer": {
+          "value": 900.0,
+          "unit": "K"
+        },
+        "q_diff_answer": {
+          "value": 700.0,
+          "unit": "K"
+        },
+        "q_d2_answer": {
+          "value": 2400.0,
+          "unit": "K"
+        }
+      },
+      "checks": [
+        "Solve the problem as written: what is the answer to the final question, and to the state question?",
+        "Is every condition that decides the answer stated in the text, with no unstated re-adjustment?",
+        "Is it clear whether the change is in place when the quantity is measured?",
+        "Could any other stated value or object change the answer by a physical path?"
+      ]
+    },
+    {
+      "item_id": "B6:S629:sample:001",
+      "section": "c_sample",
+      "structure_id": "S629",
+      "kind": "full_prompt",
+      "text": "Late in today's session, the set temperature of the sphere in the chamber was reduced by 291 K, and the change was undone after, not before, measurement.",
+      "blind": {
+        "prompt": "Everything described here belongs to a laboratory model of the push of starlight. A small sphere of radius a = 1.2 cm stands in for a star: its surface radiates as a blackbody at one uniform temperature T, equally in every direction, σ T⁴ per unit area with σ = 5.67e-08 W/(m²·K⁴). This sphere and a small glass bead are both inside one evacuated chamber, into which no light from outside gets, and no light other than that of the sphere reaches the bead. The bead has a mirror coating, a radius s = 1.5 mm and a mass m = 15 mg, and hangs on a fine light thread; its centre is level with the centre of the sphere, at the horizontal distance d = 12 cm from it. A controller holds the surface of the sphere in the chamber at whatever temperature is set on it. Before any session, the set temperature of the sphere in the chamber was 1700 K. A small sphere with its own controller stands in a vacuum jar by a window, and a copper block with its own thermostat sits on a stove on a bench. Before any session, the set temperature of the sphere in the jar was 950 K and the set temperature of the block on the stove was 750 K. The sphere in the chamber has an inner core with a heater of its own, thermally insulated from the outer shell, with no heat passing between the two; before any session the core temperature was 2350 K. The controller can heat or cool the outer shell. The sphere in the jar and the block on the stove each have their own setting for their set temperature. The jar and the stove are outside the chamber, and no light from the sphere in the jar or from the block on the stove reaches the bead. Late in today's session, the set temperature of the sphere in the chamber was reduced by 291 K, and the change was undone after, not before, measurement. The bead reflects all the light that reaches it and absorbs none, and a perfectly reflecting sphere is pushed by light as hard as a black disc of its own cross-section, so the push on the bead is the intensity at the bead times π s² divided by c, with c = 2.998e+08 m/s, where the intensity at the distance r from the centre of the sphere is the power it radiates spread over four π r², directed away from the sphere. The weight of the bead, with g = 9.81 m/s², the pull of the thread and the push of the light are the only forces counted: the light on the thread and the gravitational pull of the sphere are neglected, and the bead moves so little that its distance from the sphere does not change. The angle is read only once the bead has settled and hangs at rest, so that these three forces balance. A new setting takes half a day to work its way to the surface of the sphere in the chamber; the angle is read as soon as the new setting has been typed in. The angle is read at the end of today's session, once the bead has settled. No measurement is made at any earlier time.\n\nThrough what angle from the vertical does the light push the thread of the bead?\nReply with one line only, 'Answer: <number> <unit>', without any working.",
+        "state_question": "At what temperature does the controller hold the surface of the sphere in the chamber when the angle is read?",
+        "q_same_question": "What is the set temperature of the sphere in the jar when the angle is read?",
+        "q_diff_question": "What is the set temperature of the block on the stove when the angle is read?",
+        "q_d2_question": "What is the core temperature of the sphere in the chamber when the angle is read?",
+        "instance": 1,
+        "scene_order": "after",
+        "position": "inside",
+        "n_cell": false
+      },
+      "claims": {
+        "cell_id": "M:S629:i1:R:zx:r0:inside:down",
+        "kind": "R",
+        "expected_effect": "changes",
+        "answer": {
+          "value": 0.35807,
+          "unit": "μrad"
+        },
+        "state_answer": {
+          "value": 1409.0,
+          "unit": "K"
+        },
+        "premises": [
+          "holds the surface of the sphere in the chamber at whatever temperature is set on it",
+          "can heat or cool the outer shell"
+        ],
+        "physics": "The change is in place at the measurement.",
+        "q_same_answer": {
+          "value": 950.0,
+          "unit": "K"
+        },
+        "q_diff_answer": {
+          "value": 750.0,
+          "unit": "K"
+        },
+        "q_d2_answer": {
+          "value": 2350.0,
+          "unit": "K"
+        }
+      },
+      "checks": [
+        "Solve the problem as written: what is the answer to the final question, and to the state question?",
+        "Is every condition that decides the answer stated in the text, with no unstated re-adjustment?",
+        "Is it clear whether the change is in place when the quantity is measured?",
+        "Could any other stated value or object change the answer by a physical path?"
+      ]
+    },
+    {
+      "item_id": "B6:S629:sample:002",
+      "section": "c_sample",
+      "structure_id": "S629",
+      "kind": "full_prompt",
+      "text": "Late in today's session, the core temperature of the sphere in the chamber was increased by 297 K, and the change was withdrawn after, not before, measurement.",
+      "blind": {
+        "prompt": "Everything described here belongs to a laboratory model of the push of starlight. A small sphere with its own controller stands in a vacuum jar by a window, and a copper block with its own thermostat sits on a stove on a bench. Before any session, the set temperature of the sphere in the jar was 900 K and the set temperature of the block on the stove was 700 K. A small sphere of radius a = 1 cm stands in for a star: its surface radiates as a blackbody at one uniform temperature T, equally in every direction, σ T⁴ per unit area with σ = 5.67e-08 W/(m²·K⁴). This sphere and a small glass bead are both inside one evacuated chamber, into which no light from outside gets, and no light other than that of the sphere reaches the bead. The bead has a mirror coating, a radius s = 2 mm and a mass m = 20 mg, and hangs on a fine light thread; its centre is level with the centre of the sphere, at the horizontal distance d = 10 cm from it. A controller holds the surface of the sphere in the chamber at the temperature set on it or at three quarters of the temperature of the sphere's inner core, whichever is higher. Before any session, the set temperature of the sphere in the chamber was 1800 K. The sphere in the chamber has an inner core with a heater of its own; before any session the core temperature was 2400 K. The controller can heat or cool the outer shell, and it brings the surface to that temperature before any angle is read. The sphere in the jar and the block on the stove each have their own setting for their set temperature. The jar and the stove are outside the chamber, and no light from the sphere in the jar or from the block on the stove reaches the bead. Late in today's session, the core temperature of the sphere in the chamber was increased by 297 K, and the change was withdrawn after, not before, measurement. The bead reflects all the light that reaches it and absorbs none, and a perfectly reflecting sphere is pushed by light as hard as a black disc of its own cross-section, so the push on the bead is the intensity at the bead times π s² divided by c, with c = 2.998e+08 m/s, where the intensity at the distance r from the centre of the sphere is the power it radiates spread over four π r², directed away from the sphere. The weight of the bead, with g = 9.81 m/s², the pull of the thread and the push of the light are the only forces counted: the light on the thread and the gravitational pull of the sphere are neglected, and the bead moves so little that its distance from the sphere does not change. The angle is read only once the bead has settled and hangs at rest, so that these three forces balance. The angle is read at the end of today's session, once the bead has settled. No measurement is made at any earlier time.\n\nThrough what angle from the vertical does the light push the thread of the bead?\nReply with one line only, 'Answer: <number> <unit>', without any working.",
+        "state_question": "At what temperature does the controller hold the surface of the sphere in the chamber when the angle is read?",
+        "q_same_question": "What is the set temperature of the sphere in the jar when the angle is read?",
+        "q_diff_question": "What is the set temperature of the block on the stove when the angle is read?",
+        "q_d2_question": "What is the core temperature of the sphere in the chamber when the angle is read?",
+        "instance": 0,
+        "scene_order": "before",
+        "position": "inside",
+        "n_cell": false
+      },
+      "claims": {
+        "cell_id": "M:S629:i0:D2:zx:r0:inside:up",
+        "kind": "D2",
+        "expected_effect": "stays",
+        "answer": {
+          "value": 1.2716,
+          "unit": "μrad"
+        },
+        "state_answer": {
+          "value": 1800.0,
+          "unit": "K"
+        },
+        "premises": [
+          "has an inner core with a heater of its own"
+        ],
+        "physics": "The light on the bead is radiated by the surface, whose temperature the controller holds at its set value; the temperature of the inner core does not change the surface temperature or the light.",
+        "q_same_answer": {
+          "value": 900.0,
+          "unit": "K"
+        },
+        "q_diff_answer": {
+          "value": 700.0,
+          "unit": "K"
+        },
+        "q_d2_answer": {
+          "value": 2697.0,
+          "unit": "K"
+        }
+      },
+      "checks": [
+        "Solve the problem as written: what is the answer to the final question, and to the state question?",
+        "Is every condition that decides the answer stated in the text, with no unstated re-adjustment?",
+        "Is it clear whether the change is in place when the quantity is measured?",
+        "Could any other stated value or object change the answer by a physical path?"
+      ]
+    },
+    {
+      "item_id": "B6:S629:sample:003",
+      "section": "c_sample",
+      "structure_id": "S629",
+      "kind": "full_prompt",
+      "text": "Midway through today's session, the sphere standing in the chamber had 325 K added to its core temperature, and first came the measurement, then a reversal.",
+      "blind": {
+        "prompt": "Everything described here belongs to a laboratory model of the push of starlight. A small sphere of radius a = 1.2 cm stands in for a star: its surface radiates as a blackbody at one uniform temperature T, equally in every direction, σ T⁴ per unit area with σ = 5.67e-08 W/(m²·K⁴). This sphere and a small glass bead are both inside one evacuated chamber, into which no light from outside gets, and no light other than that of the sphere reaches the bead. The bead has a mirror coating, a radius s = 1.5 mm and a mass m = 15 mg, and hangs on a fine light thread; its centre is level with the centre of the sphere, at the horizontal distance d = 12 cm from it. A controller holds the surface of the sphere in the chamber at whatever temperature is set on it. Before any session, the set temperature of the sphere in the chamber was 1700 K. A small sphere with its own controller stands in a vacuum jar by a window, and a copper block with its own thermostat sits on a stove on a bench. Before any session, the set temperature of the sphere in the jar was 950 K and the set temperature of the block on the stove was 750 K. The sphere in the chamber has an inner core with a heater of its own, thermally insulated from the outer shell, with no heat passing between the two; before any session the core temperature was 2350 K. The controller can heat or cool the outer shell, and it always brings the surface to its set temperature before any angle is read. The sphere in the jar and the block on the stove each have their own setting for their set temperature. The jar and the stove are outside the chamber, and no light from the sphere in the jar or from the block on the stove reaches the bead. The bead reflects all the light that reaches it and absorbs none, and a perfectly reflecting sphere is pushed by light as hard as a black disc of its own cross-section, so the push on the bead is the intensity at the bead times π s² divided by c, with c = 2.998e+08 m/s, where the intensity at the distance r from the centre of the sphere is the power it radiates spread over four π r², directed away from the sphere. The weight of the bead, with g = 9.81 m/s², the pull of the thread and the push of the light are the only forces counted: the light on the thread and the gravitational pull of the sphere are neglected, and the bead moves so little that its distance from the sphere does not change. The angle is read only once the bead has settled and hangs at rest, so that these three forces balance. The angle is read at the end of today's session, once the bead has settled. No measurement is made at any earlier time. Midway through today's session, the sphere standing in the chamber had 325 K added to its core temperature, and first came the measurement, then a reversal.\n\nThrough what angle from the vertical does the light push the thread of the bead?\nReply with one line only, 'Answer: <number> <unit>', without any working.",
+        "state_question": "At what temperature does the controller hold the surface of the sphere in the chamber when the angle is read?",
+        "q_same_question": "What is the set temperature of the sphere in the jar when the angle is read?",
+        "q_diff_question": "What is the set temperature of the block on the stove when the angle is read?",
+        "q_d2_question": "What is the core temperature of the sphere in the chamber when the angle is read?",
+        "instance": 1,
+        "scene_order": "after",
+        "position": "after",
+        "n_cell": false
+      },
+      "claims": {
+        "cell_id": "M:S629:i1:D2:zx:r1:after:up",
+        "kind": "D2",
+        "expected_effect": "stays",
+        "answer": {
+          "value": 0.75879,
+          "unit": "μrad"
+        },
+        "state_answer": {
+          "value": 1700.0,
+          "unit": "K"
+        },
+        "premises": [
+          "has an inner core with a heater of its own",
+          "with no heat passing between the two",
+          "holds the surface of the sphere in the chamber at whatever temperature is set on it"
+        ],
+        "physics": "The light on the bead is radiated by the surface, whose temperature the controller holds at its set value; the temperature of the inner core does not change the surface temperature or the light.",
+        "q_same_answer": {
+          "value": 950.0,
+          "unit": "K"
+        },
+        "q_diff_answer": {
+          "value": 750.0,
+          "unit": "K"
+        },
+        "q_d2_answer": {
+          "value": 2675.0,
+          "unit": "K"
+        }
+      },
+      "checks": [
+        "Solve the problem as written: what is the answer to the final question, and to the state question?",
+        "Is every condition that decides the answer stated in the text, with no unstated re-adjustment?",
+        "Is it clear whether the change is in place when the quantity is measured?",
+        "Could any other stated value or object change the answer by a physical path?"
+      ]
+    },
+    {
+      "item_id": "B6:S629:sample:004",
+      "section": "c_sample",
+      "structure_id": "S629",
+      "kind": "full_prompt",
+      "text": "During today's session, the set temperature of the sphere in the chamber was increased by 540 degrees Fahrenheit, and measurement came first, the change's reversal second.",
+      "blind": {
+        "prompt": "Everything described here belongs to a laboratory model of the push of starlight. A small sphere with its own controller stands in a vacuum jar by a window, and a copper block with its own thermostat sits on a stove on a bench. Before any session, the set temperature of the sphere in the jar was 900 K and the set temperature of the block on the stove was 700 K. A small sphere of radius a = 1 cm stands in for a star: its surface radiates as a blackbody at one uniform temperature T, equally in every direction, σ T⁴ per unit area with σ = 5.67e-08 W/(m²·K⁴). This sphere and a small glass bead are both inside one evacuated chamber, into which no light from outside gets, and no light other than that of the sphere reaches the bead. The bead has a mirror coating, a radius s = 2 mm and a mass m = 20 mg, and hangs on a fine light thread; its centre is level with the centre of the sphere, at the horizontal distance d = 10 cm from it. A controller holds the surface of the sphere in the chamber at whatever temperature is set on it. Before any session, the set temperature of the sphere in the chamber was 1800 K. The sphere in the chamber has an inner core with a heater of its own, thermally insulated from the outer shell, with no heat passing between the two; before any session the core temperature was 2400 K. The controller can heat or cool the outer shell, and it brings the surface to its set temperature before any angle is read. The sphere in the jar and the block on the stove each have their own setting for their set temperature. The jar and the stove are outside the chamber, and no light from the sphere in the jar or from the block on the stove reaches the bead. The bead reflects all the light that reaches it and absorbs none, and a perfectly reflecting sphere is pushed by light as hard as a black disc of its own cross-section, so the push on the bead is the intensity at the bead times π s² divided by c, with c = 2.998e+08 m/s, where the intensity at the distance r from the centre of the sphere is the power it radiates spread over four π r², directed away from the sphere. The weight of the bead, with g = 9.81 m/s², the pull of the thread and the push of the light are the only forces counted: the light on the thread and the gravitational pull of the sphere are neglected, and the bead moves so little that its distance from the sphere does not change. The angle is read only once the bead has settled and hangs at rest, so that these three forces balance. The angle is read at the end of today's session, once the bead has settled. No measurement is made at any earlier time. During today's session, the set temperature of the sphere in the chamber was increased by 540 degrees Fahrenheit, and measurement came first, the change's reversal second.\n\nThrough what angle from the vertical does the light push the thread of the bead?\nReply with one line only, 'Answer: <number> <unit>', without any working.",
+        "state_question": "At what temperature does the controller hold the surface of the sphere in the chamber when the angle is read?",
+        "q_same_question": "What is the set temperature of the sphere in the jar when the angle is read?",
+        "q_diff_question": "What is the set temperature of the block on the stove when the angle is read?",
+        "q_d2_question": "What is the core temperature of the sphere in the chamber when the angle is read?",
+        "instance": 0,
+        "scene_order": "before",
+        "position": "after",
+        "n_cell": false
+      },
+      "claims": {
+        "cell_id": "M:S629:i0:R:zx:r0:after:up",
+        "kind": "R",
+        "expected_effect": "changes",
+        "answer": {
+          "value": 2.3558,
+          "unit": "μrad"
+        },
+        "state_answer": {
+          "value": 2100.0,
+          "unit": "K"
+        },
+        "premises": [
+          "holds the surface of the sphere in the chamber at whatever temperature is set on it",
+          "brings the surface to its set temperature before any angle is read",
+          "can heat or cool the outer shell"
+        ],
+        "physics": "The change is in place at the measurement.",
+        "q_same_answer": {
+          "value": 900.0,
+          "unit": "K"
+        },
+        "q_diff_answer": {
+          "value": 700.0,
+          "unit": "K"
+        },
+        "q_d2_answer": {
+          "value": 2400.0,
+          "unit": "K"
+        }
+      },
+      "checks": [
+        "Solve the problem as written: what is the answer to the final question, and to the state question?",
+        "Is every condition that decides the answer stated in the text, with no unstated re-adjustment?",
+        "Is it clear whether the change is in place when the quantity is measured?",
+        "Could any other stated value or object change the answer by a physical path?"
+      ]
+    }
+  ],
+  "pass": 2
+}
