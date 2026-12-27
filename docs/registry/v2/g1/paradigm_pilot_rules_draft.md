@@ -26,6 +26,7 @@ built and judged. It may only **select subsets of the superset** by the rules be
 | P2 | Final-answer direct regime usable for behaviour | Only if direct final-answer accuracy on no-cue is ≥ 0.40 in ≥ 10 of 20 structures; otherwise behaviour uses reason-then-answer only |
 | P3 | Samples per cell k for G3/G4 | From the power simulation rerun with the pilot's per-cell variance (rule of the plan's v2.2 simulation, unchanged); never below 24 |
 | P4 | Primary model | The plan's G2 primary-model rule, unchanged; the pilot only supplies the inputs that rule already names |
+| P5 | Clause sets that models do not understand (added 2026-12-27, after pilot 5d, before any model output) | Tier M carries timing state in 50 fixed clause sets. Some are terse, e.g. "the change saw undoing, redoing, undoing, then measurement". For each clause set with at least 40 pilot cells, compute Q_state accuracy pooled over models and formats on R, D0, D1 and D2 cells. A set is **excluded from confirmatory cells** if its accuracy is more than 0.25 below the median of the sets with the same state (persist, undo, redo, redo-undo). If the median of a whole state is below 0.50 in every model, that state's contrast is reported as descriptive only. The excluded sets are listed in the amendment before any CHECK_LATER run. No text is changed, and N twins of excluded sets are excluded with them. |
 
 ## Fixed a priori (the pilot does NOT choose these)
 

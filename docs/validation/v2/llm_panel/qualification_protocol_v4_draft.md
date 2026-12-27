@@ -12,12 +12,16 @@ Why a new protocol (freeze candidate §4 step 4; adversarial finding 12):
 
 - **GPT-6.1 Sol** via Codex, at exactly the reasoning effort the exam will use. The exam effort is fixed in this
   protocol before qualification, and a different effort later means requalifying.
+  - **Exam effort: medium** (2026-12-27), following the teammate's 2026-12-23 request to use GPT conservatively.
+  - Prompt v3 was qualified at high, but v4 has to be requalified anyway, so choosing medium now adds no extra run.
+  - Fallback, fixed now: if GPT fails any of Q1–Q5 at medium, it is requalified once at high on items it has not
+    seen. A pass there makes high the exam effort; the medium result is still reported.
 - **Claude Opus** fresh instances: qualified too, because the exam reports Claude as advisory and its agreement with GPT.
 
 ## Bank v6 (builder `scripts/v3/s312_build_requal_bank_v6.py`, seed fixed in the builder)
 
-- **At least 80 items: at least 50 defective, at least 30 valid.**
-- **The pool:** built on pilot-5-schema cells of fixed-FIRST_USE structures only. These are never CHECK_LATER, so the
+- **At least 90 items: at least 60 defective, at least 30 valid.**
+- **The pool:** built on pilot-5d-schema cells of fixed-FIRST_USE structures only. These are never CHECK_LATER, so the
   exam's sealed half is untouched. No item reuses a pilot-5 cell verbatim; each is rebuilt on a different instance or
   value set.
 - **New defect types, at least 5 items each:**
@@ -28,7 +32,11 @@ Why a new protocol (freeze candidate §4 step 4; adversarial finding 12):
   5. wrong Q_state gold;
   6. twin not minimal: a difference outside the declared slot;
   7. scene object cannot physically take the action;
-  8. hidden unit conversion.
+  8. hidden unit conversion;
+  9. (added after pilot 5d) wrong object in a Q_scene or Q_D2 readout: the gold credits the change to an object that
+     was not changed, or misses it on the one that was;
+  10. (added after pilot 5d) misread redo sequence: the gold or the stated state does not follow the
+      undo/redo/undo order in the clause.
 - **Legacy types, at least 2 items each:** contradictory distractor, numerical precision, boundary condition, missing
   assumption, failed transformation, inconsistent units, flag word or consequence phrase.
 - **Valid items:** at least 30, spread over every kind (R, R_past, D0, D2, D1_undone, N, C, K, Q_state, tier E).

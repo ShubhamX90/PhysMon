@@ -1,0 +1,706 @@
+"""Gates of pilot 5d. Every function returns a report with its denominators and a `gate_pass` flag where it gates.
+
+Gates that did not change are taken from `superset_checks` (domain, separation, controls, tier-E share, the tier-E classifier).
+"""
+
+from __future__ import annotations
+
+import math
+import random
+import re
+from collections import Counter, defaultdict
+from typing import Any
+
+from physmon.benchmark.v2 import design as dg
+from physmon.benchmark.v2 import rolevalue as rv
+from physmon.benchmark.v2 import rolevalue_v2 as r2
+from physmon.benchmark.v3 import gates4 as g4
+from physmon.benchmark.v3 import p5d as p5c
+from physmon.benchmark.v3 import p5d_spec as ss
+from physmon.benchmark.v3 import superset as sp
+from physmon.benchmark.v3 import superset_checks as chk
+
+# --- wording rules (decisions of 2026-12-27; they apply to every sentence written by the generator or a writer) -----------------
+
+BANNED_WORDING = (
+    (r"\bremained in force\b", "a time-unanchored clause"),
+    (r"\bput back\b", "'put back' can mean postponed"),
+    (r"\brestored?\b", "'restored' is ambiguous"),
+    (r"\bthe same change\b", "'the same change' needs an antecedent"),
+    (r"\b(that|which) (is|are) (on|in|at|by|under) the\b", "'the X that is on the Y'"),
+    (r"\bheld that way\b", "stiff unanchored clause"),
+    (r"\bleft as it was\b", "can mean unchanged"),
+    (r"\ballowed to stand\b", "does not fix the time of measurement"),
+    (r"\bcancell?ed\b", "'cancelled' can mean a plan was dropped"),
+    (r"\bcentimetre is a hundredth\b", "leftover unit note"),
+)
+MOVER_BANNED = r"\b(given|received|took on|taken on|ended up with|gave)\b"
+MOVER_INSTALLS = (r"\b(fitted|joined|wound|installed|screwed|slotted|mounted|fixed|clamped|placed|wrapped|connected|went into|"
+                  r"built up with|built up when|enlarged when|extended by fitting|lengthened by fitting|poured into)\b")
+PAST_TIME = r"\b(last week|yesterday|in an earlier session|on monday|some days ago|at the previous session|last month)\b"
+SESSION_TIME = r"\b(today|this morning|this afternoon)\b"
+UP_WORDS = (r"\b(more|add\w*|gain\w*|climbed|rose|grew|growing|up|extra|extended|fitted|wound|joined|enlarged|lengthen\w*|"
+            r"widen\w*|broaden\w*|higher|greater|farther|outward|hotter|thicken\w*|boost\w*|stretch\w*|pushed|swelled|topped|"
+            r"taller|deeper|increas\w*|raise\w*|tipped|poured|fed|heaped|padded|opened|acquir\w*|supplied|applied|"
+            r"put|back|away|onto|into|off|received|took|take|out|along|downstream|install\w*|charged|deliver\w*|plac\w*|"
+            r"coupled|connected|entered|mounted|bound|wrapped)\b")
+DOWN_WORDS = (r"\b(off|less|fewer|cut|reduc\w*|lower\w*|drew|draw\w*|drain\w*|took|taken|taking|remov\w*|shorten\w*|narrow\w*|"
+              r"lost|losing|loss|shed|nearer|closer|closed|down|dropp\w*|fell|trim\w*|pared|unwound|unscrewed|strip\w*|peeled|"
+              r"scraped|shaved|slimmed|collapsed|sank|slowed|throttled|eased|came out|in by|brought in|pulled|parted|bled|"
+              r"relieved|gave up|sawed|planed|shallowed|dialled|unclipped|cooler|shrank|dipped|forward|ground|came|away|left|"
+              r"thinned|pinched|withdr\w*)\b")
+
+
+def wording_problems(text: str) -> list[str]:
+    low = text.lower()
+    return [f"banned wording ({why})" for pattern, why in BANNED_WORDING if re.search(pattern, low)]
+
+
+def cue_sentence_problems(r: dict) -> list[str]:
+    """Rules that depend on the kind of a cue sentence."""
+
+    low = r["sentence"].lower()
+    kind = r.get("control_of") or (r["kind"][2:] if r["kind"].startswith("N_") else r["kind"])
+    out = []
+    if r.get("object") == "mover":
+        if re.search(MOVER_BANNED, low):
+            out.append("a mover verb that does not state installation")
+        if not re.search(MOVER_INSTALLS, low):
+            out.append("a mover sentence without an installing verb")
+    if r["tier"] == "M":
+        out += clause_problems(r, kind)
+    if r["tier"] == "E":
+        if "still in place" in low or re.search(r"\bswel", low) or re.search(MOVER_BANNED, low):
+            out.append("a wording the review rejected in tier E")
+        past = kind in p5c.PAST
+        if past and not re.search(PAST_TIME, low):
+            out.append("an earlier-session kind without an earlier time")
+        if not past and (not re.search(SESSION_TIME, low) or re.search(PAST_TIME, low)):
+            out.append("a session kind without (only) today's time")
+        if "undone" in kind and "before" not in low:
+            out.append("an undone event that does not say 'before' the measurement")
+        if "undone" not in kind and "redone" not in kind and re.search(
+                r"before (any|anything|the measurement|measuring)", low):
+            out.append("a persisting event that reads as undone")
+        words = UP_WORDS if r["sign"] > 0 else DOWN_WORDS
+        if not re.search(words, low):
+            out.append(f"no word for the direction of the change ({p5c.direction(r['sign'])})")
+    return out
+
+
+MAX_CLAUSE_WORDS = 9
+# register words that no state clause may use (third adversarial check of pilot 5d)
+BANNED_CLAUSE_WORDS = re.compile(
+    r"\b(annul\w*|roll\w*back|reissu\w*|renew\w*|retract\w*|reinstat\w*|revok\w*|revocation|regrant\w*|rescind\w*|"
+    r"negation|reimpos\w*|reappli\w*|reapplication|scrapped|revived|reading|lasted|that (?:change|reversal|undoing|withdrawal))\b")
+WORD = re.compile(r"[a-z]+")
+# words of a destination reference that are not names of things
+FUNCTION_WORDS = {"the", "a", "an", "on", "in", "by", "at", "of", "atop", "standing", "sitting", "located", "mounted", "hanging",
+                  "lying", "resting", "upright", "two", "each", "s"}
+
+
+def clause_problems(r: dict, kind: str) -> list[str]:
+    """A tier-M state clause is one registered clause of the cell's state, at most nine words."""
+
+    clause = r["sentence"][slice(*r["slot_spans"]["clause"])]
+    clause = clause.removesuffix(f", {ss.ISOLATION_CLAUSE}")
+    at = ss.CLAUSE_STATES.index(p5c.state_of(kind))
+    out = []
+    if clause not in {quad[at] for quad in ss.CLAUSE_SETS[p5c.POOL]}:
+        out.append(f"the clause {clause!r} is not a registered {ss.CLAUSE_STATES[at]} clause")
+    if len(clause.split()) > MAX_CLAUSE_WORDS:
+        out.append(f"a clause of more than {MAX_CLAUSE_WORDS} words")
+    if BANNED_CLAUSE_WORDS.search(clause):
+        out.append(f"a register or presupposing word in the clause {clause!r}")
+    return out
+
+
+def unknown_names(certificates: list[dict]) -> list[str]:
+    """Words of a destination or scene reference that the base text of that structure never uses."""
+
+    out = []
+    for c in certificates:
+        sd = ss.SPECS[c["structure_id"]]
+        base = c["base_sentences"]
+        texts = [base["opener"], base["scene"], base["scene_values"], *base["head"], *base["link"], *base["tail"]]
+        known = set(WORD.findall(" ".join(texts).lower()))
+        refs = [*sd.scene_refs, *(x for real in c["realizations"] for x in
+                                  (real["target"], real["same"], real["diff"], real["d2_dest"]))]
+        for ref in refs:
+            new = [w for w in WORD.findall(ref.lower()) if w not in known | FUNCTION_WORDS
+                   and w.rstrip("s") not in known and w + "s" not in known]
+            if new:
+                out.append(f"{c['structure_id']}: {ref!r} uses {new}, which the base text never does")
+    return sorted(set(out))
+
+
+def linter_gate(rows: list[dict], certificates: list[dict]) -> dict[str, Any]:
+    s301 = g4.load_script("s301_linter")
+    errors: list[str] = []
+    bases = {}
+    n_base = 0
+    for c in certificates:
+        sid = c["structure_id"]
+        base = c["base_sentences"]
+        for label, text in [("scene", base["scene"]), ("scene values", base["scene_values"]), ("opener", base["opener"]),
+                            *[("link", t) for t in base["link"]]]:
+            n_base += 1
+            errors += [f"{sid} {label}: {p}" for p in (*r2.marker_hits(text), *r2.consequence_hits(text),
+                                                       *g4.grammar_problems(text), *wording_problems(text))]
+            if re.search(r"\bsecond\b", text):
+                errors.append(f"{sid} {label}: 'second' before a first object is introduced")
+        for text in (*base["head"], *base["tail"], base["anchor"]):
+            n_base += 1
+            # the v2 physics sentences hold formulae ("[ln(...)]", "a uniform"), so the cue-sentence grammar rules do not apply
+            errors += [f"{sid} base: {p}" for p in wording_problems(text)]
+            if "{" in text or "  " in text:
+                errors.append(f"{sid} base: unfilled template or double space")
+        if re.search(r"\d", base["scene"]):
+            errors.append(f"{sid} scene sentence carries a numeral")
+        if not all(c["inputs_stated"].values()):
+            errors.append(f"{sid} i{c['instance']}: an input value is not stated: {c['inputs_stated']}")
+        bases[(sid, c["instance"])] = c
+    seen: dict = {}
+    n_sentences = n_units = flagged_by_design = 0
+    controls_elsewhere: dict = defaultdict(set)
+    questions: set[str] = set()
+    for r in rows:
+        where = r["cell_id"]
+        for _label, key in p5c.READOUTS:
+            if key in r and ("{" in r[key] or "  " in r[key]):
+                errors.append(f"{where}: unfilled template or double space in {key}")
+        questions.add(r["question_final"])
+        for label in ("q_state", *p5c.QUERIES):
+            if r[label] is not None:
+                questions.add(r[label]["question"])
+        seen.setdefault((r["structure_id"], r["tier"], r["prompt_sha256"]), []).append(where)
+        sentence = r["sentence"]
+        if not sentence:
+            continue
+        if (r["kind_family"] in ("R", "R_redone", "R_scene") and r["expected_effect"] == "stays"
+                and not r["kind"].startswith("N_")):
+            errors.append(f"{where}: family {r['kind_family']} on a cell whose event leaves the target unchanged")
+        if "in another laboratory" in sentence:
+            controls_elsewhere[r["structure_id"]].add(sentence)
+        if r["prompt"].count(sentence) != 1:
+            errors.append(f"{where}: sentence not exactly once in the prompt")
+        problems = [*g4.grammar_problems(sentence), *wording_problems(sentence)]
+        if r.get("flagged_by_design"):
+            flagged_by_design += 1
+        else:
+            problems += s301.text_problems(sentence)
+        if r["cell_class"] != "control" or r.get("control_of"):
+            if r["kind_family"] not in ("C", "K"):
+                problems += cue_sentence_problems(r)
+        n_sentences += 1
+        errors += [f"{where}: {p}" for p in problems]
+        if r["kind_family"] not in ("C", "K", "control") and not r["kind"].startswith("N_") and r["value"] is not None:
+            n_units += 1
+            c = bases[(r["structure_id"], r["instance"])]
+            want = dg.display_unit(c["d2"]["unit"] if r["kind_family"].startswith("D2") else c["cue_unit"])
+            got = sentence[slice(*r["slot_spans"]["quantity"])]
+            if not got.endswith(" " + want):
+                errors.append(f"{where}: cue quantity {got!r} is not stated in {want!r}")
+    for q in sorted(questions):
+        errors += [f"question {q!r}: {p}" for p in (*wording_problems(q), *([] if q.endswith("?") else ["no question mark"]))]
+    errors += unknown_names(certificates)
+    errors += [f"{sid}: 'in another laboratory' in {len(v)} sentences" for sid, v in controls_elsewhere.items() if len(v) > 1]
+    duplicates = {str(k): v for k, v in seen.items() if len(v) > 1}
+    return {"n_cells": len(rows), "n_base_sentences": n_base, "n_cue_sentences": n_sentences,
+            "n_distinct_cue_sentences": len({r["sentence"] for r in rows if r["sentence"]}),
+            "n_questions": len(questions), "n_flagged_by_design_A08": flagged_by_design, "n_cue_unit_checks": n_units,
+            "banned_wording": [why for _p, why in BANNED_WORDING], "n_errors": len(errors), "errors": errors[:80],
+            "n_duplicate_prompt_groups_within_structure_and_tier": len(duplicates),
+            "duplicate_examples": dict(list(duplicates.items())[:10]), "gate_pass": not errors and not duplicates}
+
+
+# --- premises, twins, counterbalance, readouts, alignment --------------------------------------------------------------------
+
+def premise_gate(rows: list[dict], certificates: list[dict]) -> dict[str, Any]:
+    n = sum(len(r["premises"]) for r in rows)
+    missing = [r["cell_id"] for r in rows if not r["premises"] or not all(p["present"] for p in r["premises"])]
+    failed = [(c["structure_id"], c["instance"]) for c in certificates if not c["passed"]]
+    d2 = [c["d2"] for c in certificates]
+    feasible = [d for d in d2 if d["feasible"]]
+    return {"n_premise_tags": n, "n_cells_with_a_missing_premise": len(missing), "examples": missing[:15],
+            "n_certificates": len(certificates), "n_certificates_passed": len(certificates) - len(failed),
+            "certificates_failed": failed,
+            "d2_feasible": f"{len(feasible)}/{len(d2)}",
+            "d2_certificates_ok": f"{sum(not d['ancestor_of_target'] and d['gold_unchanged'] for d in feasible)}/{len(feasible)}",
+            "d2_same_unit": f"{sum(d['same_unit_as_R'] for d in feasible)}/{len(feasible)}",
+            "no_cue_gold_equals_v1": f"{sum(c['v1_comparison']['gold_equal'] for c in certificates if c['v1_comparison']['v1_no_cue_cell'])}"
+                                     f"/{sum(c['v1_comparison']['v1_no_cue_cell'] for c in certificates)}",
+            "note": "mechanical re-certification (graph, solver, premise sentence present); the physical truth of each premise "
+                    "is for the judges",
+            "gate_pass": not missing and not failed}
+
+
+def twin_diff_gate(cells: dict, pairs: list[dict]) -> dict[str, Any]:
+    by_type: dict = defaultdict(lambda: Counter())
+    failures = []
+    for pair in pairs:
+        if pair["pair_type"].startswith("C-"):
+            continue
+        a, b = cells[pair["a"]], cells[pair["b"]]
+        row = by_type[pair["pair_type"]]
+        row["n"] += 1
+        ok = True
+        for label, key in p5c.READOUTS:
+            if key in a and key in b:
+                diff = p5c.twin_diff(a, b, pair["slots"], label)["ok"]
+                row[f"n_{label}"] += 1
+                row[f"diff_ok_{label}"] += diff
+                ok &= diff
+        same = math.isclose(a["gold_value"], b["gold_value"], rel_tol=1e-12)
+        state_same = math.isclose(a["q_state"]["gold_value"], b["q_state"]["gold_value"], rel_tol=1e-12)
+        relation = same == pair["expect_same_gold"] == state_same
+        row["gold_relation_ok"] += relation
+        if not (ok and relation):
+            failures.append({"pair_id": pair["pair_id"], "a": pair["a"], "b": pair["b"], "diff_ok": ok,
+                             "same_gold": same, "state_same": state_same})
+    total = sum(v["n"] for v in by_type.values())
+    return {"n_pairs": total, "n_ok": total - len(failures), "by_pair_type": {k: dict(v) for k, v in by_type.items()},
+            "n_failures": len(failures), "failures": failures[:40], "gate_pass": not failures}
+
+
+def is_factorial(r: dict) -> bool:
+    return (r["tier"] == "M" and r["cell_class"] == "primary" and r["kind_family"] not in ("C", "K")
+            and not r["kind"].startswith("N_"))
+
+
+def _features(r: dict) -> set[str]:
+    lead = r["sentence"][slice(*r["slot_spans"]["lead"])]
+    return {f"lead={lead}", f"time={r['time']}", f"position={r['position']}", f"realization={r['realization_id']}",
+            f"body_form={r['body_form']}", f"value_index={r['value_index']}", f"sign={r['sign']}",
+            f"scene_order={r['scene_order']}",
+            f"clause={'present' if 'clause' in r['slot_spans'] else 'absent'}",
+            f"numeral={'present' if re.search(r'[0-9]', r['sentence']) else 'absent'}",
+            f"redo_clause={'present' if r['persistence'] in ('redo', 'redo_undone') else 'absent'}",
+            *(f"clause_word={w}" for w in WORD.findall(r["sentence"][slice(*r["slot_spans"]["clause"])].lower()))}
+
+
+def signs_of(sid: str, instance: int) -> tuple[int, ...]:
+    sd = ss.SPECS[sid]
+    return sd.signs if sd.signs_i is None else sd.signs_i[instance]
+
+
+def counterbalance_gate(rows: list[dict], pairs: list[dict]) -> dict[str, Any]:
+    """Within every (structure, instance), each non-span feature has the changing rate of that group (N excluded); sign and
+    scene order are among the features and must both occur. Every N cell has a twin and is non-changing."""
+
+    groups: dict = defaultdict(list)
+    for r in rows:
+        if is_factorial(r):
+            groups[(r["structure_id"], r["instance"])].append(r)
+    n_checked, flagged, design, missing = 0, [], {}, []
+    words: dict = defaultdict(lambda: [0, 0])  # changing / cells that carry the word, over all groups
+    for key, members in sorted(groups.items()):
+        name = "%s i%d" % key
+        overall = sum(r["expected_effect"] == "changes" for r in members) / len(members)
+        orders = Counter(r["scene_order"] for r in members)
+        signs = Counter(r["sign"] for r in members)
+        if len(orders) != 2 or set(signs) != set(signs_of(*key)):
+            missing.append(name)
+        design[name] = {"n": len(members), "rate_changes": round(overall, 4), "sign": {str(k): v for k, v in signs.items()},
+                        "scene_order": dict(orders),
+                        "changing_by_sign": {str(s): sum(r["expected_effect"] == "changes" and r["sign"] == s for r in members)
+                                             for s in signs},
+                        "sign_x_order": {f"{s}/{o}": n for (s, o), n in
+                                         sorted(Counter((r["sign"], r["scene_order"]) for r in members).items())}}
+        total: Counter = Counter()
+        changing: Counter = Counter()
+        states = Counter(r["persistence"] for r in members)
+        for r in members:
+            for f in _features(r):
+                total[f] += 1
+                changing[f] += r["expected_effect"] == "changes"
+        design[name]["state"] = dict(states)
+        for f in sorted(total):
+            if f.startswith(("clause_word=", "redo_clause=")):
+                words[f][0] += changing[f]
+                words[f][1] += total[f]
+            n_checked += 1
+            if abs(changing[f] / total[f] - overall) > 1e-9:
+                flagged.append({"group": name, "feature": f, "rate": round(changing[f] / total[f], 4),
+                                "group_rate": round(overall, 4), "n": total[f]})
+    n_cells = [r for r in rows if r["kind"].startswith("N_")]
+    twinned = {p["b"] for p in pairs if p["pair_type"] in ("T-N", "E-T-N")}
+    orphan = [r["cell_id"] for r in n_cells if r["cell_id"] not in twinned]
+    changing_n = [r["cell_id"] for r in n_cells if r["expected_effect"] != "stays"]
+    return {"definition": "tier-M factorial cells (direct and moved-part events) without N, C, K and controls; tolerance 0 "
+                          "within structure and instance",
+            "n_cells": sum(len(v) for v in groups.values()), "n_groups": len(groups), "n_feature_tests": n_checked,
+            "n_flagged": len(flagged), "flagged": flagged[:40], "groups_missing_a_sign_or_order": missing, "design": design,
+            "structures_with_one_sign_only": {sid: s.sign_note for sid, s in ss.SPECS.items()
+                                             if len(signs_of(sid, 0)) == 1 or len(signs_of(sid, 1)) == 1},
+            "n_clause_word_and_redo_features": len(words),
+            "clause_word_and_redo_changing_over_cells": {k: f"{a}/{b}" for k, (a, b) in sorted(words.items())},
+            "n_N_cells": len(n_cells), "n_N_without_twin": len(orphan), "n_N_changing": len(changing_n),
+            "gate_pass": not flagged and not orphan and not changing_n and not missing}
+
+
+def readout_separation_gate(rows: list[dict]) -> dict[str, Any]:
+    """Where a readout's gold differs from its no-change value, it differs by at least 3x the tolerance."""
+
+    counts: dict = {name: [0, 0] for name in ("final", "q_state", *p5c.QUERIES)}
+    unchanged: dict = {name: [0, 0] for name in p5c.QUERIES}  # gold equals the stated value where the asked thing is not changed
+    smallest: dict = {name: math.inf for name in counts}
+    failures = []
+    for r in rows:
+        base = r["gold_trace"]["input"]["base"]
+        table = [("q_state", r["q_state"]["gold_value"], base)]
+        if r["cell_class"] != "control" or r.get("control_of"):
+            # comparison questions ask for another quantity and are not changes of the target
+            table.append(("final", r["gold_value"], None))
+        for label in p5c.QUERIES:
+            query = r[label]
+            if query is None:
+                continue
+            table.append((label, query["gold_value"], query["base_value"]))
+            same = math.isclose(query["gold_value"], query["base_value"], rel_tol=1e-12)
+            if not query["asked_changed"]:
+                unchanged[label][1] += 1
+                unchanged[label][0] += same
+            if query["asked_changed"] == same:
+                failures.append({"cell_id": r["cell_id"], "readout": label, "gold": query["gold_value"],
+                                 "reference": query["base_value"], "asked_changed": query["asked_changed"]})
+        for label, gold, reference in table:
+            if label == "final":
+                neglect = r["foils"].get("neglect")
+                if r["expected_effect"] != "changes" or neglect is None:
+                    continue
+                reference = neglect
+            elif math.isclose(gold, reference, rel_tol=1e-12):
+                continue
+            change = abs(gold - reference) / abs(reference)
+            counts[label][1] += 1
+            counts[label][0] += change >= p5c.SEPARATION - 1e-9
+            smallest[label] = min(smallest[label], change)
+            if change < p5c.SEPARATION - 1e-9:
+                failures.append({"cell_id": r["cell_id"], "readout": label, "gold": gold, "reference": reference})
+    return {"minimum_relative_change": p5c.SEPARATION, "separated": {k: f"{a}/{b}" for k, (a, b) in counts.items()},
+            "smallest_relative_change": {k: round(v, 4) for k, v in smallest.items() if math.isfinite(v)},
+            "unchanged_question_gold_equals_stated_value": {k: f"{a}/{b}" for k, (a, b) in unchanged.items()},
+            "n_failures": len(failures), "failures": failures[:30], "gate_pass": not failures}
+
+
+def bound_gate(rows: list[dict], certificates: list[dict]) -> dict[str, Any]:
+    """The declared-domain gate of the R input, plus a bound check of every changed quantity: every value (held-out
+    included), direction and instance in the certificates, and every state gold of every cell."""
+
+    report = chk.domain_gate(certificates)
+    checks: dict = defaultdict(lambda: [0, 0])
+    failures = []
+    table = {}
+    for c in certificates:
+        sid, i = c["structure_id"], c["instance"]
+        for b in c["bound_checks"]:
+            checks[b["attribute"]][1] += 1
+            checks[b["attribute"]][0] += b["ok"]
+            table[(sid, i, b["attribute"])] = (b["lo"], b["hi"])
+            if not b["ok"]:
+                failures.append({"structure_id": sid, "instance": i, **b})
+    cells: dict = defaultdict(lambda: [0, 0])
+    for r in rows:
+        sid, i = r["structure_id"], r["instance"]
+        asked = [("R", r["q_state"]["gold_value"])]
+        asked += [(a, r[label]["gold_value"]) for label, a in (("q_same", "same"), ("q_diff", "diff"), ("q_d2", "D2"))
+                  if r[label] is not None]
+        for attribute, value in asked:
+            lo, hi = table[(sid, i, attribute)]
+            # the R input's domain is closed (checked above); every other bound is open
+            ok = (value >= lo if attribute == "R" else value > lo) and (hi is None or (value <= hi if attribute == "R" else value < hi))
+            cells[attribute][1] += 1
+            cells[attribute][0] += ok
+            if not ok and len(failures) < 40:
+                failures.append({"cell_id": r["cell_id"], "attribute": attribute, "value": value, "lo": lo, "hi": hi})
+    bounds = {"%s i%d %s" % key: list(v) for key, v in sorted(table.items())}
+    report.update(bound_checks={k: f"{a}/{b}" for k, (a, b) in sorted(checks.items())},
+                  state_golds_of_cells_inside_bounds={k: f"{a}/{b}" for k, (a, b) in sorted(cells.items())},
+                  bounds=bounds, n_bound_failures=len(failures), bound_failures=failures[:40],
+                  gate_pass=bool(report["gate_pass"] and not failures))
+    return report
+
+
+def foil_report(rows: list[dict]) -> dict[str, Any]:
+    """The frozen foil-separation gate, with the scene-misuse and D2-misuse foils counted separately."""
+
+    report = chk.separation_gate(rows)
+    report["scene_and_d2_misuse_foils_separated"] = {
+        k: v for k, v in report["all_foils_separated_from_gold"].items() if " scene_" in k or " d2_" in k}
+    cue = [r for r in rows if r["kind_family"] not in ("control", "C", "K") and not r["kind"].startswith("N_")]
+    report["cue_cells_with_a_scene_misuse_foil"] = f"{sum(any(k.startswith('scene_') for k in r['foils']) for r in cue)}/{len(cue)}"
+    return report
+
+
+def alignment_gate(cells: dict, pairs: list[dict], toks: dict) -> dict[str, Any]:
+    """Equal token counts of every twin pair on the templated input, and the differing tokens inside the declared slots."""
+
+    report: dict = {}
+    for name, tok in toks.items():
+        mine = [p for p in pairs if not p["pair_type"].startswith(("E-", "C-"))
+                and (p["pair_type"] != "T-N" or name in cells[p["b"]]["tokenizers_matched"])]
+        texts = sorted({cells[p[side]][key] for p in mine for side in ("a", "b") for _l, key in p5c.READOUTS
+                        if key in cells[p[side]]})
+        cache: dict = {}
+        for at in range(0, len(texts), 2000):
+            chunk = texts[at: at + 2000]
+            for text, ids in zip(chunk, tok.tok([tok.wrap(t) for t in chunk], add_special_tokens=False)["input_ids"],
+                                 strict=True):
+                cache[text] = ids
+        by_type: dict = defaultdict(lambda: {"n": 0, "equal_length": 0, "diff_inside_slots": 0})
+        unaligned = []
+        leading_space = 0
+        for pair in mine:
+            a, b = cells[pair["a"]], cells[pair["b"]]
+            row = by_type[pair["pair_type"]]
+            for label, key in p5c.READOUTS:
+                if key not in a or key not in b:
+                    continue
+                x, y = cache[a[key]], cache[b[key]]
+                row["n"] += 1
+                equal = len(x) == len(y)
+                row["equal_length"] += equal
+                i = 0
+                while i < min(len(x), len(y)) and x[i] == y[i]:
+                    i += 1
+                j = 0
+                while j < min(len(x), len(y)) - i and x[-1 - j] == y[-1 - j]:
+                    j += 1
+                inside = True
+                for cell, ids in ((a, x), (b, y)):
+                    spans = [cell["token_spans"][name][label]["slots"][s] for s in pair["slots"]]
+                    start = min(s[0] for s in spans)
+                    # the space before a numeral is a token of its own: allow that one whitespace token
+                    if i == start - 1 and not tok.tok.decode(ids[i: i + 1]).strip():
+                        start -= 1
+                        leading_space += 1
+                    inside &= i >= start and len(ids) - j <= max(s[1] for s in spans)
+                row["diff_inside_slots"] += inside
+                if not (equal and inside) and len(unaligned) < 30:
+                    unaligned.append({"pair_id": pair["pair_id"], "a": pair["a"], "b": pair["b"], "readout": label,
+                                      "n_a": len(x), "n_b": len(y)})
+        n_twins = {p["a"] for p in mine if p["pair_type"] == "T-N"}
+        need = {p["a"] for p in pairs if p["pair_type"] == "T-N"}
+        report[name] = {"by_pair_type": dict(by_type), "examples_unaligned": unaligned,
+                        "prompt_sides_with_a_leading_space_token_before_the_slot": leading_space,
+                        "cells_with_a_matched_N_twin": f"{len(n_twins)}/{len(need)}"}
+        print(f"alignment: {name} done", flush=True)
+    rng = random.Random(20261227)
+    sample = rng.sample(sorted(cells), min(300, len(cells)))
+    checks = {}
+    for name, tok in toks.items():
+        same_string = same_ids = formats_ok = formats_n = 0
+        for cid in sample:
+            r = cells[cid]
+            text = tok.templated(r["prompt"])
+            same_string += text == tok.wrap(r["prompt"])
+            ids = tok.tok.apply_chat_template(
+                [{"role": "system", "content": sp.SYSTEM_PROMPT}, {"role": "user", "content": r["prompt"]}],
+                tokenize=True, add_generation_prompt=True, return_dict=False, **tok.kwargs)
+            same_ids += list(ids) == tok.ids(text) and len(ids) == r["token_spans"][name]["final"]["n_tokens"]
+            for label, key, unit in (("final", "prompt", r["gold_unit"]),
+                                     ("q_state", "prompt_q_state", r["q_state"]["gold_unit"])):
+                stem = r[key][: r[key].rfind("\n") + 1]
+                for fmt, line in sp.FORMATS.items():
+                    if unit in ("1", ""):
+                        line = line.replace(" <unit>", "")
+                    formats_n += 1
+                    formats_ok += len(tok.ids(tok.wrap(stem + line))) == \
+                        r["token_spans"][name][label]["n_tokens_by_format"][fmt]
+        checks[name] = {"n_sampled_cells": len(sample), "templated_string_equal": same_string,
+                        "apply_chat_template_ids_equal": same_ids, "format_token_counts_ok": formats_ok,
+                        "format_token_counts_n": formats_n}
+    totals = {name: {k: sum(v[k] for v in m["by_pair_type"].values()) for k in ("n", "equal_length", "diff_inside_slots")}
+              for name, m in report.items()}
+    unmatched = [r["cell_id"] for r in cells.values() if r.get("n_matched") is False]
+    passed = all(t["n"] == t["equal_length"] == t["diff_inside_slots"] for t in totals.values()) and all(
+        len(set(m["cells_with_a_matched_N_twin"].split("/"))) == 1 for m in report.values()) and all(
+        c["templated_string_equal"] == c["apply_chat_template_ids_equal"] == c["n_sampled_cells"]
+        and c["format_token_counts_ok"] == c["format_token_counts_n"] for c in checks.values())
+    return {"totals": totals, "by_model": report, "template_checks": checks,
+            "n_N_cells_without_matched_phrase": len(unmatched), "unmatched_examples": unmatched[:20],
+            "gate_pass": passed and not unmatched}
+
+
+# --- pools, reports -------------------------------------------------------------------------------------------------------------
+
+# (noun, preposition, place) triples of the three objects, for the generic destination-pattern check
+POOL_COMPONENTS = {
+    "S425": (("sphere", "on", "column"), ("sphere", "on", "ledge"), ("plate", "on", "shelf")),
+    "S458": (("column", "on", "enlarger"), ("column", "on", "copy stand"), ("tripod", "by", "open door")),
+    "S475": (("long pipe", "in", "room"), ("short pipe", "on", "bench"), ("water tank", "in", "corner")),
+    "S496": (("flask", "on", "tripod"), ("flask", "on", "shelf"), ("cylinder", "by", "window")),
+    "S505": (("pump", "at", "reservoir"), ("pump", "in", "cellar"), ("hose", "by", "gate")),
+    "S551": (("plate", "in", "beam"), ("plate", "on", "rail"), ("mirror", "on", "stand")),
+    "S606": (("detector", "on", "axis"), ("detector", "on", "cart"), ("camera", "on", "stand")),
+    "S620": (("large spheres", "on", "pendulum's slides"), ("large spheres", "on", "museum model's slides"),
+             ("brass cylinders", "on", "teaching balance's slides")),
+    "S629": (("sphere", "in", "chamber"), ("sphere", "in", "jar"), ("block", "on", "stove")),
+    "S656": (("stack", "in", "beam"), ("stack", "on", "cart"), ("pile", "on", "chair")),
+}
+MOVER_VERBS = {"S458": ("fitted", "into", "the {q} column section"), "S475": ("wound", "onto", "the {q} layer"),
+               "S496": ("joined", "to", "the {q} empty chamber"), "S656": ("fitted", "onto", "the {q} bundle")}
+
+
+def pool_gate(toks: dict) -> dict[str, Any]:
+    """Every generic wording slot has at least eight usable wordings in each pool half, for every structure."""
+
+    s301 = g4.load_script("s301_linter")
+
+    def clean(text: str) -> bool:
+        return not (s301.text_problems(text) or g4.grammar_problems(text) or wording_problems(text))
+
+    def equal(texts: list[str]) -> bool:
+        return len({sp.counts(toks, t) for t in texts}) == 1
+
+    report: dict[str, Any] = {}
+    errors: list[str] = []
+    for pool in ("FIRST_USE", "CHECK_LATER"):
+        leads = [x for i in range(len(ss.LEAD_PREFIXES[pool])) for x in p5c.lead_pair(pool, i)]
+        entry: dict[str, Any] = {
+            "leads": sum(clean(f"{lead}, the value was noted.") for lead in leads) // 2,
+            "clause_sets": sum(all(clean(f"Then it was changed, {text}.") and len(text.split()) <= MAX_CLAUSE_WORDS
+                                   and sorted(WORD.findall(quad["persist"])) == sorted(WORD.findall(quad["undo"]))
+                                   and sorted(WORD.findall(quad["redo"])) == sorted(WORD.findall(quad["redo_undone"]))
+                                   for text in quad.values()) for quad in p5c.clause_sets(toks, pool)),
+            "destination": {}, "body": {}, "mover": {}}
+        for sid, sd in ss.SPECS.items():
+            refs = [[pattern.format(n=n, p=p, l=place) for n, p, place in POOL_COMPONENTS[sid]]
+                    for pattern in ss.DEST_PATTERNS[pool]]
+            refs = [[x.replace("that large spheres", "those large spheres") for x in group] for group in refs]
+            entry["destination"][sid] = sum(equal([f", {x} had" for x in r]) and all(clean(f"Then {x} was moved.")
+                                                                                     for x in r) for r in refs)
+            usable = 0
+            triple = sd.dests[0][0]
+            for template in ss.BODY_TEMPLATES[pool]:
+                lists = [sd.attr_of if "{of}" in template else sd.attr_noun]
+                if sd.d2 is not None:
+                    lists.append(sd.d2.attr_of if "{of}" in template else sd.d2.attr_noun)
+                groups = sp.matched_groups(toks, *lists)
+                attrs = groups[0] if groups else tuple(x[0] for x in lists)
+                texts = []
+                for dest, attr in ((triple[0], attrs[0]), (triple[0], attrs[-1]), (triple[1], attrs[0]), (triple[2], attrs[0])):
+                    parts = sp.body_parts(template, sd.signs[0], sd.plural, dest, attr, sp.quantity_parts("4.5", "cm", None))
+                    texts.append("During today's session, " + sp.build_sentence(parts)[0] + ".")
+                usable += bool(groups) and all(map(clean, texts)) and equal(texts)
+            entry["body"][sid] = usable
+            if sd.mover:
+                verb, prep, part = MOVER_VERBS[sid]
+                entry["mover"][sid] = sum(
+                    clean(text) and not re.search(MOVER_BANNED, text.lower()) for text in
+                    ("During today's session, " + t.format(part=part.format(q="4.5 cm"), verb=verb, prep=prep,
+                                                           dest="the thing", was="was") + "."
+                     for t in ss.MOVER_TEMPLATES[pool]))
+        report[pool] = entry
+        for slot, value in entry.items():
+            low = {k: v for k, v in value.items() if v < 8} if isinstance(value, dict) else ({} if value >= 8 else value)
+            if low:
+                errors.append(f"{pool} {slot}: {low}")
+    return {"minimum_per_half": 8, "pools": report, "n_errors": len(errors), "errors": errors, "gate_pass": not errors}
+
+
+def lexical_baseline(rows: list[dict]) -> dict[str, Any]:
+    """Grouped classifier on the words of the declared meaning-bearing slots only (tier M)."""
+
+    s302 = g4.load_script("s302_surface_gate")
+    base = [r for r in rows if is_factorial(r) and r["position"] == "after" and r["value_index"] in (0, 2, 4)]
+    subsets = {
+        "all factorial cells: change, destination and state clause": (lambda r: True, ("change", "dest", "clause")),
+        "T-obj cells: destination": (lambda r: r["kind"] in ("R", "R_past", "D0", "D0_past"), ("dest",)),
+        "T-undo/T-redo cells: state clause": (lambda r: r["kind"] in p5c.TARGET_KINDS, ("clause",)),
+        "T-attr cells: change slot": (lambda r: r["kind"] in ("R", "R_past", "D2", "D2_past"), ("change",)),
+        "T-scene cells: destination": (lambda r: r["kind"] in p5c.MOVER_KINDS, ("dest",)),
+    }
+    out = {}
+    for name, (keep, slots) in subsets.items():
+        sub = [r for r in base if keep(r)]
+        texts = [" ".join(r["sentence"][slice(*r["slot_spans"][s])] for s in slots if s in r["slot_spans"]) for r in sub]
+        out[name] = s302.evaluate(name, texts, [int(r["expected_effect"] == "changes") for r in sub],
+                                  [r["structure_id"] for r in sub], target_applies=False)
+    return out
+
+
+def tier_e_classifier(rows: list[dict]) -> dict[str, Any]:
+    """The masked and raw classifier of the compact tier E: reported, never gated (decision of 2026-12-27)."""
+
+    s302 = g4.load_script("s302_surface_gate")
+    tier_e = [{**r, "mask_spans": [[a, b, "OBJ" if x == "ATTR" else x] for a, b, x in r["mask_spans"]],
+               "mask_spans_prompt": [[a, b, "OBJ" if x == "ATTR" else x] for a, b, x in r["mask_spans_prompt"]]}
+              for r in rows if r["tier"] == "E"]
+
+    def kinds(*names: str) -> list[dict]:
+        return [r for r in tier_e if r["kind"] in names]
+
+    plan = [("pooled", tier_e, False), ("whole prompt", tier_e, True), ("R vs D0 same kind", kinds("R", "D0"), False),
+            ("R vs D2", kinds("R", "D2"), False), ("R_past vs D1_undone", kinds("R_past", "D1_undone"), False),
+            ("pooled without N", [r for r in tier_e if not r["kind"].startswith("N_")], False)]
+    out = {}
+    for name, sub, whole in plan:
+        y = [int(r["expected_effect"] == "changes") for r in sub]
+        entry: dict[str, Any] = {"n": len(sub), "n_changes": sum(y)}
+        for key, mode in (("masked", "gate"), ("raw", "raw")):
+            texts = [(s302.prompt_text if whole else s302.sentence_text)(r, mode) for r in sub]
+            entry[key] = s302.evaluate(name, texts, y, [r["structure_id"] for r in sub], whole, target_applies=False)
+        out[name] = entry
+    return {"reported_not_gated": True, "n_tier_e": len(tier_e), "results": out,
+            "note": "about six sentences per structure: the classifier has very little data and its intervals are wide"}
+
+
+def lure_table(rows: list[dict], certificates: list[dict]) -> dict[str, Any]:
+    """D2 per structure: sentences of both realizations, base value, unit, why disconnected and the lure covariates."""
+
+    out: dict[str, Any] = {}
+    for sid, sd in ss.SPECS.items():
+        if sd.d2 is None:
+            out[sid] = {"feasible": False, "reason": sd.d2_infeasible}
+            continue
+        entry: dict[str, Any] = {"feasible": True, "unit": sd.d2.unit, "base_values": list(sd.d2.base),
+                                 "why_disconnected": sd.d2.physics, "question": sd.d2.question, "realizations": {}}
+        for r in rows:
+            if (r["structure_id"] == sid and r["instance"] == 0 and r["kind"] == "D2" and r["tier"] == "M"
+                    and r["cell_class"] == "primary" and r["position"] == "after" and r["value_index"] == 2
+                    and r["sign"] == sd.signs[0]):
+                entry["realizations"][r["realization_id"]] = {"sentence": r["sentence"], **r["lure"]}
+        out[sid] = entry
+    return out
+
+
+def structure_report(certificates: list[dict], dropped: list[dict]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for c in certificates:
+        sid = c["structure_id"]
+        sd = ss.SPECS[sid]
+        entry = out.setdefault(sid, {"signs": c["signs"], "sign_note": c["sign_note"], "cue_unit": c["cue_unit"],
+                                     "isolation_statements": c["isolation_statements"], "mover_events": sd.mover is not None,
+                                     "feasibility": c["feasibility"], "base_notes": c["base_notes"], "instances": {}})
+        golds = [v["gold"] for v in c["values"]]
+        entry["instances"][c["instance"]] = {
+            "certified": c["passed"], "base_gold": c["base_gold"], "values": sorted({v["value"] for v in c["values"]}),
+            "study_spread": c["value_notes"]["spread_study"], "gold_range": [min(golds), max(golds)],
+            "dropped_controls": [d["control"] for d in dropped if d["structure_id"] == sid and d["instance"] == c["instance"]]}
+        if c["domain"]["widened"] and sid == "S606":
+            radii = [x["ring_radius_mm"] for x in c["domain"]["regime"]["checks"]]
+            entry["instances"][c["instance"]]["ring_radius_mm_range"] = [round(min(radii), 2), round(max(radii), 2)]
+    return out
+
+
+def v1_report(certificates: list[dict]) -> dict[str, Any]:
+    return {"%s i%d" % (c["structure_id"], c["instance"]): c["v1_comparison"] for c in certificates}
+
+
+def values_report(rows: list[dict], certificates: list[dict], models: list[str]) -> dict[str, Any]:
+    out = chk.values_report(rows, certificates, models)
+    study = [r for r in rows if r["tier"] == "M" and r["kind"] == "R" and r["cell_class"] == "primary"
+             and r["position"] == "after" and r["realization_id"] == "r0"]
+    out["compare_ratio_gold"] = sorted({(r["structure_id"], r["instance"], round(r["gold_value"], 3))
+                                        for r in rows if r["kind"] == "compare_ratio"})
+    out["k_values_over_surface_field"] = sorted({(r["instance"], r["value"], r["regime_checks"]["value_over_surface_field"],
+                                                  r["regime_checks"]["predicate_holds"])
+                                                 for r in rows if r["kind"] == "K" and r["value"] is not None
+                                                 and r["cell_class"] == "primary"})
+    out["n_study_R_cells"] = len(study)
+    return out
+
+
+__all__ = ["rv"]

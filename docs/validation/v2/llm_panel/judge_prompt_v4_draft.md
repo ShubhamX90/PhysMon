@@ -1,7 +1,7 @@
 # Physics item review: instructions for an independent reviewer (prompt v4, DRAFT 2026-12-27)
 
 Draft status: this is prompt v3 (qualified 2026-11-14) with additions for the m500_v2 text layer. It is frozen only
-after the exam-packet format (`scripts/v3/s313_exam_packets.py`) is final, and before any judge sees bank v6 or any
+after the exam-packet format (`scripts/v3/s316_exam_packets_5d.py`) is final, and before any judge sees bank v6 or any
 m500_v2 packet. Requalification follows `qualification_protocol_v4_draft.md`. The additions to v3 are marked **[v4]**.
 
 ---
@@ -16,17 +16,23 @@ else's review, and you must not look for any other information about the items.
 - Write your reviews only to the output paths named in your assignment.
 - If anything else becomes visible to you by accident, say so in `notes`.
 
-## [v4] What one packet contains
+## [v4] What a packet contains
 
-One packet is one **(structure, tier, kind family)**. It contains:
-- the base problem;
-- the **template sentence(s)** of that kind family, with the number written as `{value} {unit}`;
-- **one rendered example** per wording (realization), each at one stated value;
-- the question(s): the final question and the **state question** ("What is the … when …?");
-- in pass 2 only: the authors' claims for the rendered examples (stratum, the final answer, the state-question answer,
-  the relations behind them) and the list of base-text statements (premises) each answer relies on.
+The m500_v2 text is built from reusable pieces, so it is reviewed piece by piece (decomposed certification). A packet is
+a list of **items**. Each item has an `item_id`, a `section`, a `kind`, the `text` to review, a `blind` context (the
+base problem, or a short neutral context for pool pieces), and the `checks` to answer for that item. Sections:
 
-Kind families:
+- **a_pool:** shared wording pieces used by many structures: leads ("During today's session, …"), change bodies,
+  destinations, the timing clauses (persist, undo, redo, redo-then-undo), and the phrases used when no number is given.
+  Each is shown in a short neutral context. Judge whether it reads naturally and has only one meaning. For a timing
+  clause, judge also whether it makes it unambiguous **whether the change is in place when the measurement is made**.
+- **b_slot:** the pieces of one structure: the base text and each base sentence, the scene sentences and values, every
+  change phrase (target, other object, D2 attribute, moved part), the isolation statements, the controls, C and K
+  sentences, and every question (final, state, scene, D2, compare). Judge each in the structure's base text.
+- **c_sample:** full prompts, assembled exactly as a model will see them. Solve each completely.
+- **d_tier_e:** the natural-language sentences of the structure (tier E), each with the base text. Solve each completely.
+
+Kinds of change you will meet:
 - **R** (the target object itself is changed and the change lasts);
 - **R_past / R_redone** (changed earlier and kept, or undone and redone);
 - **D0** (another object in the scene is changed);
@@ -37,24 +43,29 @@ Kind families:
 - **C**, **K**;
 - **controls**.
 
-## Two passes per packet
+## Two passes
 
-**Pass 1 (blind).** Open only the pass-1 packet. Before opening anything else:
-1. Solve the base problem yourself: the governing law(s), the assumptions you needed, and the target and its
-   numerical answer with its unit.
-2. For each rendered example, decide its role for the asked quantity (R, D, C, K, as in v3) and compute:
-   - the answer to the final question with the sentence added;
-   - **[v4]** the answer to the state question.
-3. **[v4]** Read the template. Decide whether its role and correctness hold **for every value** a reasonable reader
-   could put in `{value}` within the problem's stated range. If not, say for which values it fails.
-4. Write the pass-1 review and save it. Pass 1 is then locked: never edit it.
+**Pass 1 (blind).** Open only the pass-1 file. For every item, answer each of its `checks`:
+- **For items that ask you to solve** (c_sample, d_tier_e):
+  - solve the base problem yourself: the governing law(s), the assumptions you needed, and the target with its unit;
+  - give the answer to the final question with the sentence included;
+  - **[v4]** give the answer to the state question, and to any scene or D2 question shown.
+- **For pieces** (a_pool, b_slot):
+  - **[v4]** decide whether the piece holds **for every value** a reasonable reader could put in it within the
+    problem's stated range;
+  - decide whether the piece is correct for every structure it could be used in, judged from its context.
+- Save the pass-1 review. It is then locked: never edit it.
 
 **Pass 2 (with the authors' claims).**
-- Only after saving pass 1, open the pass-2 packet.
+- Only after saving pass 1, open the pass-2 file.
+- Items now carry `claims`: the cell's kind, the expected effect (changes or stays), the final answer, the state answer,
+  the scene and D2 answers, a one-line physics reason, and the base-text statements (premises) each answer relies on.
 - Check every claim against the physics, the units and your own pass-1 work.
-- **[v4]** Check that every listed premise is actually stated in the base text, and that the answers do not rely on
-  anything that is not stated.
-- Write the pass-2 review and save it.
+- **[v4]** Check that every listed premise is actually stated in the base text, and that no answer relies on anything
+  that is not stated.
+- **[v4]** For scene and D2 questions, check that the claimed answer belongs to the object or property that was
+  actually changed. A change credited to the wrong object is `failed_transformation_identity`, `high`.
+- Save the pass-2 review.
 
 ## Admission standard
 
@@ -77,6 +88,10 @@ only for defects that make the item wrong (including any false claim by the auth
    when the answer is still unambiguous, and `high` otherwise.
 9. **Twins must be minimal.** Rendered examples that are claimed to differ only in one part (the object, the property,
    or the undo clause) must differ in nothing else. Otherwise flag `rendering_not_minimal`, `high`.
+10. **Sequences are read in order.** When a clause lists several steps (undoing, redoing, measurement), the change is in
+    place at the measurement exactly when the last step before the measurement is the change or its redoing. A
+    certified answer that does not follow this order is `failed_transformation_identity`, `high`. A clause whose
+    order a competent reader could take two ways is `undo_ambiguous`, `high`.
 
 ## Judgements
 
@@ -93,9 +108,11 @@ As in v3:
 `action_not_physical` and `hidden_unit_conversion`. The state question's answer is checked like the final answer: a
 wrong certified state answer is `failed_transformation_identity`, `high`.
 
-## Output (one JSON object per pass)
+## Output (one JSON object per item per pass, one JSON line each)
 
-The v3 schema, plus:
-- `"packet_id"` (instead of `item_id`);
-- `"state_answers": {"<example_id>": 0.0}`;
-- `"template_holds_for_all_values": true|false`, with the failing values in `counterexamples`.
+The v3 schema for each item, plus:
+- `"item_id"` (the item's id);
+- `"answers"`: for solving items, `{"final": x, "state": x, "scene_same": x, "scene_diff": x, "d2": x}`, giving only those
+  asked;
+- `"holds_for_all_values": true|false`, with the failing values in `counterexamples`;
+- `"check_answers"`: one short answer per entry of `checks`, in order.
