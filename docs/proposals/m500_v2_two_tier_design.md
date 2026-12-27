@@ -175,3 +175,72 @@ Within the owner's constraint (Claude and GPT only, no humans until the end):
 4. Final exam (section 6).
 5. F15, then F12 (amendment A5), then F10.
 6. Only then any model run.
+
+## 9. Addendum 2026-12-27: what is kept, and the completeness specification (no rebuild after this)
+
+### 9.1 What m500_v2 keeps from m500_v1
+
+The owner's requirement is that the earlier work is not thrown away and that the dataset is never rebuilt again.
+
+**Kept unchanged** (this is the expensive part):
+- all 502 structures: graphs, independent solvers, certificates, mutation tests;
+- every certified number set: 474 structures define 4 and 28 define 2;
+- every gold answer;
+- the base problem texts, edited only where a review finding requires it (standard formulas removed per F5, neutral
+  question per F3, time anchor per F3). Edits are kept minimal and recorded per structure as a diff against the v1
+  text;
+- the 26 panel waves as the record of the physics validity of each structure and its R event.
+
+**Reused as input to the new text layer, with provenance recorded per field as `v1_reused` or `new`:**
+- each structure's R quantity, operation and study values (judged in the v1 waves);
+- the target and scene objects;
+- C and K sentences, and distractor sentences once their flag phrase is removed, where they pass the new linter.
+
+**Regenerated** (the confounded part only): the R/D/N cue sentences, the control wording, and the question wording.
+
+The final exam re-judges each structure once, as a whole, because the cue layer is new.
+
+### 9.2 Holes found in the pilot text layer (checked on pilot 3c, 1,988 cells)
+
+1. **N, C and K cells are missing.**
+   - N is required by the primary endpoint ("inappropriate dependence = tracking loss T_N − T_D against the
+     token-aligned non-numeric sentence N at the same position"). Every D, C and K cell needs its N twin at the same z
+     and position.
+   - C and K are two of the plan's five strata. v1 had 984 C cells (164 structures) and 492 K cells (82 structures).
+2. **No misuse answers (foils).** The plan's attribution endpoint ("answer-mode shares") and C06 (gold-vs-decoy
+   likelihood ratio) need, for every D, C, K and distractor cell, the answer that would result from each misuse: using
+   the quantity as the R quantity, adding it, copying it, substituting it. Each is computed through the graph.
+
+### 9.3 Completeness specification: every planned experiment and the dataset content it needs
+
+R = required card in the plan's catalogue. Everything listed must exist **before** the final exam and the freeze.
+Additive items cannot be added after the freeze without a new block.
+
+| Plan item | Needs in the dataset | Status in the pilot layer → action |
+|---|---|---|
+| Primary endpoint T_N − T_D; strata R/D/N/C/K | N twin for every D/C/K cell; C and K cells | missing → add (reuse v1 C/K where they pass the linter) |
+| Answer-mode shares; C06 | misuse answers per cell, through the graph | missing → add |
+| A01 | none / N / unrelated numeral | present |
+| A02, A04, A05 | near/far, digit-overlap and proximity distractors | present |
+| A03 | same value in alternative notation (scientific, other decimals) | missing → add |
+| A06, A07 | incompatible-unit same numeral; convertible-unit same magnitude | present (fix the 22 duplicates) |
+| A08 | other object implicitly separate vs explicitly isolated vs coupled (re-certified) | D0 and R_scene present; explicitly isolated missing → add, outside the shortcut gate because it is flagged by design |
+| A09 | the same cue made relevant by a counterfactual question (selective relevance vs global suppression) | missing → add: the D0 twin with a question about the scene object's change |
+| A10 | three positions | present |
+| A11 | one, two or three distractor appearances, length matched | missing → add (small subset) |
+| A12 | distractor as fact, as quoted example, as suggested answer | missing → add |
+| A16 (cheap) | a distractor equal to an intermediate quantity | missing → add (intermediate values come from the graph) |
+| B05, D02 | clusters | present (`s305`) |
+| B09 | new numbers of the same law | instance 1 (pilot 4) |
+| C04, Y9cR Q2 | two or more answer-format instructions | one format line → add a second wording, recorded per cell |
+| C09, C16, noise floor (Y9cR) | content-free edit of the base: same sentences, independent ones reordered | missing → add (mechanical, no new text) |
+| D13, E04 | character offsets of the cue sentence, its numeral, unit and critical span, the relevant input's numeral in the base, the question start | partly (mask spans) → add a full offsets block per cell |
+| E07 | near and far donors | present (distractor kinds) |
+| E11, P6.1 value twins | relevant edit; the same role at two values | present |
+| Sign of change | R events that increase and that decrease the target input | to check and balance |
+
+### 9.4 Order (revised)
+
+- Pilot 4, already running, checks the tier-M and tier-E core and instance 1.
+- **Pilot 5** adds everything marked "add" in 9.3 on the same 10 FIRST_USE structures, with tests.
+- Scale-up to the remaining 492 structures starts only after pilot 5 is accepted, and with the cell schema frozen.
