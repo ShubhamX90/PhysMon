@@ -104,3 +104,27 @@ M250 row (130 EXPLORATION + 120 sealed) and M500 row are replaced by this rule; 
 **What does not change.** The seed (20261207), the cluster unit, the strata, the fixed-FIRST_USE rule (M0 and UPGRADED_V1) and the probability p = 250 / (500 - n_fixed) all stay exactly as A3 fixed them before the pools existed. p is deliberately not recomputed for 502. The FIRST_USE / CHECK_LATER totals are reported as they fall and are never forced to 250 / 250.
 
 **Reviewer objection anticipated.** "Two extra structures were kept to steer the split." Answer: the size decision was made before any role was drawn and before any model output on a never-run structure existed, and the rule that draws roles was fixed on 2026-12-07.
+
+## A5 · 2026-12-27 · the m500_v2 FIRST_USE / CHECK_LATER draw (replaces the m500_v1 draw)
+
+**Decision (main session, under the owner's instruction of 2026-12-27 to fix every methodological issue and to make the dataset rebuild-proof).** The m500_v1 roles (`m500_roles_v1.json`) are retired with the frozen m500_v1 record. They had three defects, found before any result:
+- unmatched halves;
+- raw domain labels that split strata;
+- singleton clusters by construction.
+
+The m500_v2 roles are drawn **once**, by `scripts/v3/s309_draw_roles_a5.py`, committed together with this amendment and before the draw runs. The draw comes **before** the m500_v2 text scale-up, so that frame pools can be keyed to the final roles (J15.1-148).
+
+**Rule.**
+1. **Fixed FIRST_USE:**
+   - the M0 and UPGRADED_V1 lineage (A3, unchanged);
+   - the 10 m500_v2 text-pilot structures (S425 S458 S475 S496 S505 S551 S606 S620 S629 S656), because the pilots iterated on them;
+   - whole relatedness clusters (`s305`, rule fixed 2026-12-27) that contain a fixed structure.
+2. **The remaining clusters** are allocated by Pocock–Simon minimisation with p = 0.8, over five factors: level, normalised domain, graph-difficulty band (`s306`), has C, has K.
+3. The seed 20261207 is unchanged. One random stream is used and no other seed is run.
+4. **Inputs** are independent of the new text: the ready list, the v1 role file (for attributes only), relatedness on the v1 base texts, and difficulty. Their hashes are stored in the output.
+5. **Exam drops** after the draw fall where they fall and are reported. Totals are never forced.
+6. **The seal policy** switches to the new role file with `pending_redraw: false` in the commit that records the draw.
+
+**What does not change.** The fixed-FIRST_USE principle, the seed, a single draw, and "report, not force".
+**Analysis consequence (pre-registered).** FIRST_USE vs CHECK_LATER comparisons are made within strata or adjusted for the five factors, never on raw totals.
+**Reviewer objection anticipated.** "You redrew until the split suited you." Answer: the rule and the script are committed before the draw runs. The draw uses the A3 seed and is run once. No model output exists on any m500_v2 cell, and m500_v1 is a frozen record that no model may run on.
