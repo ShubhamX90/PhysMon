@@ -994,6 +994,10 @@ MOVER_VERBS = {"S458": ("fitted", "into", "the {q} column section"), "S475": ("w
 FORMULAS = {sid: tuple(ps.SPECS[sid].formulas) for sid in ps.PILOT_IDS}
 STANDARD_FORMULA_MARKERS = {
     "S496": ("N kB [ln", "λ = h divided", "five halves"),
+    # batch 2 (A12 addendum 2, rule 9)
+    "S545": ("square of the difference of the two wave numbers",),
+    "S566": ("energy fluence of the photons there times",),
+    "S631": ("one divided by the square root of one less", "by the factor one over"),
     "S505": ("times L over D", "plus the head lost to friction", "plus the speed head"),
     "S551": ("component times the gradient",),
     "S606": ("divided by the square root of eight", "two d sin"),

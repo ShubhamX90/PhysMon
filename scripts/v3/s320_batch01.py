@@ -4,6 +4,8 @@
     s320_batch01.py gates --dir DIR --compare REBUILD_DIR
     s320_batch01.py exam --dir DIR
 
+`--batch bNN` runs the same steps for a later batch (default b01).
+
 Each step runs the pilot-5d script (s317, s318, s316) unchanged, with the batch's specifications registered by
 `physmon.benchmark.v3.batch_build`. No model, judge or LLM is called; only the three tokenizers are loaded.
 """
@@ -35,15 +37,21 @@ def main() -> int:
     if len(sys.argv) < 2 or sys.argv[1] not in ("build", "gates", "exam"):
         raise SystemExit(__doc__)
     step, rest = sys.argv[1], sys.argv[2:]
-    with bb.registered("b01") as batch:
+    name, out_dir, results = "b01", OUT, RESULTS
+    if "--batch" in rest:  # a later batch of the same layout: --batch b02
+        at = rest.index("--batch")
+        name, rest = rest[at + 1], rest[:at] + rest[at + 2 :]
+        label = f"batch_{int(name[1:]):02d}"
+        out_dir, results = OUT.parent / label, RESULTS.parent / label
+    with bb.registered(name) as batch:
         if step == "build":
-            out = Path(rest[rest.index("--out") + 1]) if "--out" in rest else OUT
+            out = Path(rest[rest.index("--out") + 1]) if "--out" in rest else out_dir
             script("s317_build_pilot5d").build_release(out, ids=batch.IDS, verbose=True)
             print(f"wrote {out}", flush=True)
             return 0
         module = script("s318_pilot5d_gates" if step == "gates" else "s316_exam_packets_5d")
         given = lambda flag: any(x == flag or x.startswith(f"{flag}=") for x in rest)  # noqa: E731
-        defaults = [x for flag, value in (("--dir", OUT), ("--results", RESULTS)) if not given(flag) for x in (flag, str(value))]
+        defaults = [x for flag, value in (("--dir", out_dir), ("--results", results)) if not given(flag) for x in (flag, str(value))]
         sys.argv = [sys.argv[0], *defaults, *rest]
         return module.main()
 

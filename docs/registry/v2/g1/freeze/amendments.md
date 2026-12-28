@@ -493,3 +493,24 @@ Pilot 5d fails both gates. The cause is that the scene objects sit on generic fu
   - 4 accepted OpenStax items have no published answer;
   - 4 accepted items rest on a convention the text leaves open (listed in the records).
 - **Licences in the repository:** `epc_d_specs.py` holds source wording under CC BY-NC-SA 4.0 (OpenStax, UGPhysics) and MIT (PHYSICS-Verified, canary string kept in the file). The release stays split by licence (A10).
+
+**A12 addendum 2 (2026-12-29, 03:30): batch 2 run 1 failed 4 of 27 gates; the fixes, as rules for every later batch.**
+- **Run 1 (as constructed, job 521058 and its rerun):** 23 of 27 gates pass. Failed: linter (10 errors, 6 duplicate-prompt groups), foils (12 S213 C cells), alignment (672 S253 N cells on Qwen), mention_count (S303). The run-1 gate files are kept in `results/m500_v2/batch_02/run1/`. Pilot 5d and batch 1 manifests stayed byte-identical.
+- **Rules, applied to batch 2 and to every later batch (none is an item-by-item escape from a gate):**
+  4. **Wording uses only the linter's existing vocabulary.** Isolation notes and tier-E sentences may not use banned markers ("no part" in S566), and direction words come from the existing list ("warmer" in S52 is reworded). The lists are not widened after a failure: widening would loosen the check for batches already passed.
+  5. **Short numerals by unit choice.** No displayed numeral may need digit grouping or be so long that no equal-length "nothing stated" phrase exists on all three tokenizers. The unit scale is chosen to keep it short (S361 wave number per nanometre; S253 intensities in mW/m²). The values themselves are unchanged.
+  6. **Dimensionless outputs print no unit.** A display unit of "1" is a bug: it printed "0.0325 1." and made two control kinds identical in S545. Shared code is extended to print dimensionless quantities bare, and the spec validator rejects "1" as a display unit. Batch 1 and the pilot have no such output, so their builds must stay byte-identical.
+  7. **No foil may equal the gold.** Study values are chosen so that no foil (wrong_law and the others) equals the gold within grading tolerance in any cell (S213 C: u = 28 is replaced).
+  8. **Mention balance is met at construction** (S303: the wall distance gets the missing mention).
+  9. **Formula markers are registered.** Every structure whose base text drops a standard formula (F5) registers its `STANDARD_FORMULA_MARKERS`, so the formulas gate actually checks it (S545, S566, S631 in batch 2).
+  10. **A fast pre-check runs before every full build:** one instance per structure, covering the linter, mention counts, foil collisions, null-phrase length on all three tokenizers, single-token nouns and the unit rules above. It catches in minutes what the full build and gates find in about 75 minutes. It adds no new acceptance criterion; the 27 gates remain the test.
+- **Run 2** is the build with rules 4 to 10 applied. Its gates run once, and both runs are reported.
+- **Run 2 (job 521137, 2026-12-29):** 27 of 27 gates pass. Build manifest sha256 `ecad91dc5575f7930b05c92338b4b9921f5be6c36ffb6112327908e573a86d80`. Pilot 5d and batch 1 are byte-identical (`8b514582…`, `45a1a468…`). Batch 2 is accepted.
+- **Rule 7, scope made precise (same day, before any model sees batch 2):** the rule as first written ("no foil equals the gold in any cell") is stronger than the frozen foil gate. It applies to the foils that gate tests, the family-decisive ones (for example wrong_law in C), and those are met. Incidental coincidences of the other foil types (scene-misuse, D2-misuse and the rest) are not removed: batch 2 has 11,714 of 1,337,190 and the accepted batch 1 has 25,666 of 1,779,253. Removing them would change values in batches already accepted. Instead, **any analysis that labels an answer as a foil match drops, per foil type, the cells where that foil equals the gold, and reports how many it dropped.** A foil equal to the gold cannot show misuse. The pilot analysis (s334) does not use foil matches.
+- **Shared-code extensions in batch 2, all additive, earlier builds byte-identical:**
+  - `p5d.py`: number patterns "0.0d" and "0.00d";
+  - `batch_build.py`: rejects the display unit "1"; dimensionless outputs print bare;
+  - `superset.py`: "mW/m²" added to the unit words;
+  - `p5d_spec.py`;
+  - `batch_specs/display_units.py` registers 1/nm and mW/m² at run time, because `dimensions.py` is frozen;
+  - S545 drops its "convertible unit" control, with a recorded reason: a dimensionless target has no other unit.

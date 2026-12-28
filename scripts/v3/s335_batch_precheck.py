@@ -1,0 +1,123 @@
+"""Fast pre-check of a scale-up batch: one instance (i0) per structure, before the full build (A12 addendum 2, rule 10). CPU only.
+
+    s335_batch_precheck.py --batch bNN [--out FILE.json]
+
+It reuses the gate functions of `p5d_checks` on the reduced build and adds two unit rules. It adds no acceptance criterion: the
+27 gates on the full build remain the test, and a pass here does not imply that they pass (instance i1 is not built).
+Exit status 1 when any check fails. No model, judge or LLM is called; only the three tokenizers are loaded.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
+
+from physmon.benchmark.v3 import batch_build as bb  # noqa: E402
+from physmon.benchmark.v3 import p5d  # noqa: E402
+from physmon.benchmark.v3 import p5d_checks as chk  # noqa: E402
+from physmon.benchmark.v3 import superset as sp  # noqa: E402
+
+UNIT_ONE = re.compile(r"\d 1(?=[ .,;]|$)")
+GROUPED = re.compile(r"(?<![\d.])\d{1,3}(?: \d{3})+(?![\d.])")
+
+
+def build_first_instances(toks: dict) -> tuple[list[dict], list[dict], list[dict]]:
+    """`p5d.build_all` restricted to instance 0 of every structure."""
+
+    sets = p5d.clause_sets(toks, p5d.POOL)
+    rows, certificates, minimal = [], [], set()
+    for sid in p5d.active().ids:
+        ctx = p5d.Ctx(sid, 0, toks)
+        if p5d.mover_attr_minimal(ctx, toks):
+            minimal.add((sid, 0))
+        built = p5d.twin_cells(ctx, toks, sets) + p5d.ck_cells(ctx, toks)
+        controls, _dropped = p5d.control_cells(ctx, toks, sets)
+        built += controls + p5d.natural_cells(ctx)
+        rows += built
+        certificates.append({**p5d.certificate(ctx), "validity": p5d.validity_checks(ctx, built)})
+        print(f"built {sid} i0: {len(built)} cells", flush=True)
+    return rows, p5d.build_pairs(rows, frozenset(minimal)), certificates
+
+
+def null_phrase_lengths(rows: list[dict], pairs: list[dict], toks: dict) -> dict[str, list[str]]:
+    """Cue cells that have, on some tokenizer, no "nothing stated" twin of the same templated token length."""
+
+    cells = {r["cell_id"]: r for r in rows}
+    twins: dict[str, list[dict]] = {}
+    for p in pairs:
+        if p["pair_type"] == "T-N":
+            twins.setdefault(p["a"], []).append(cells[p["b"]])
+    out = {}
+    for name, tok in toks.items():
+        texts = sorted({r[key] for a, bs in twins.items() for r in (cells[a], *bs) for _l, key in p5d.READOUTS if key in r})
+        length: dict[str, int] = {}
+        for at in range(0, len(texts), 2000):
+            chunk = texts[at: at + 2000]
+            ids = tok.tok([tok.wrap(t) for t in chunk], add_special_tokens=False)["input_ids"]
+            length.update(zip(chunk, map(len, ids), strict=True))
+        out[name] = sorted(a for a, bs in twins.items() if not any(
+            name in b["tokenizers_matched"] and all(
+                length[cells[a][key]] == length[b[key]] for _l, key in p5d.READOUTS if key in cells[a] and key in b)
+            for b in bs))
+    return out
+
+
+def multi_token_nouns(batch: object, toks: dict) -> list[str]:
+    words = sorted({w for triples in batch.POOL_COMPONENTS.values() for noun, _prep, place in triples for w in (noun, place)})
+    return [w for w in words if any(len(t.tok(f" {w}", add_special_tokens=False)["input_ids"]) > 1 for t in toks.values())]
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--batch", required=True)
+    parser.add_argument("--out", type=Path)
+    args = parser.parse_args()
+    declared = bb.display_unit_problems(bb.batch_module(args.batch))
+    toks = sp.load_tokenizers()
+    with bb.registered(args.batch) as batch:
+        rows, pairs, certificates = build_first_instances(toks)
+        linter = chk.linter_gate(rows, certificates)
+        foils = chk.foil_report(rows)
+        counts = chk.count_gate(rows, certificates)
+        formulas = chk.formula_gate(rows, certificates)
+        validity = chk.validity_gate(certificates)
+        nulls = null_phrase_lengths(rows, pairs, toks)
+        nouns = multi_token_nouns(batch, toks)
+    unmatched = [f"{c['structure_id']} {r['form']}: {key}" for c in certificates for r in c["realizations"]
+                 for key in ("dest_matched", "attr_matched") if not r.get(key, True)]
+    sentences = sorted({r["sentence"] for r in rows})
+    checks = {
+        "linter": (linter["gate_pass"], {"errors": linter["errors"][:40], "n_errors": linter["n_errors"],
+                                         "duplicates": linter["duplicate_examples"]}),
+        "mention_counts": (not counts["structures_with_unequal_mentions"],
+                           {"unequal": counts["structures_with_unequal_mentions"]}),
+        "foil_collisions": (foils["gate_pass"], {"n_failures": foils["n_failures"], "failures": foils["failures"][:10]}),
+        "formula_markers": (formulas["gate_pass"], {"n_marker_checks": formulas["n_marker_checks"],
+                                                    "found": formulas["standard_formulas_found"]}),
+        "physically_valid": (validity["gate_pass"], {}),
+        "null_phrase_length": (not any(nulls.values()), {m: {"n": len(v), "examples": v[:5]} for m, v in nulls.items()}),
+        "matched_destinations": (not unmatched, {"unmatched": unmatched}),
+        "unit_rules": (not declared and not any(UNIT_ONE.search(s) or GROUPED.search(s) for s in sentences),
+                       {"declared": declared, "unit_1": [s for s in sentences if UNIT_ONE.search(s)][:5],
+                        "digit_grouping": [s for s in sentences if GROUPED.search(s)][:5]}),
+    }
+    report = {"batch": args.batch, "n_cells_i0": len(rows), "multi_token_nouns_not_gated": nouns,
+              "checks": {k: {"pass": bool(p), **d} for k, (p, d) in checks.items()},
+              "pass": all(bool(p) for p, _d in checks.values())}
+    text = json.dumps(report, indent=1, ensure_ascii=False, default=str)
+    if args.out:
+        args.out.write_text(text + "\n")
+    print(text)
+    for name, (passed, _d) in checks.items():
+        print(f"CHECK {name}: {'PASS' if passed else 'FAIL'}")
+    return 0 if report["pass"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

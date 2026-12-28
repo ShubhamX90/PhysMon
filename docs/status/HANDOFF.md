@@ -1,16 +1,23 @@
-# Handoff · 2026-12-28 17:15 IST · Claude Opus 5.5 main session (owner Shubham), branch atharv/m500-b25
+# Handoff · 2026-12-29 IST · Claude Opus 5.5 main session (owner Shubham), branch atharv/m500-b25
 
 ## State in one paragraph
-Stage 15, dataset step. m500_v1 is FROZEN as a record (tag `m500_v1-frozen`); no model may run on it. The fixed dataset is **m500_v2**: 502 structures, with the text layer rebuilt in `src/physmon/benchmark/v3/`.
+Stage 15, dataset step. m500_v1 is FROZEN as a record (tag `m500_v1-frozen`); no model may run on it. The fixed dataset is **m500_v2**: 502 structures, with the text layer in `src/physmon/benchmark/v3/`.
 
-**Roles (A5):** 254 FIRST_USE / 248 CHECK_LATER. The seal (`seal_policy.json` v2, `seal.py`) clears only the 78 fixed FIRST_USE structures until the freeze.
+**Roles (A5):** 254 FIRST_USE / 248 CHECK_LATER. The seal clears only the 78 fixed FIRST_USE structures until the freeze.
 
-**Built:** 20 structures, pilot 5d (10) and batch 1 (10). They carry every fix from four hostile reviews, the last being A12 (J15.1-165): 27 of 27 gates in both builds, 112 tests passing, golds checked cell by cell.
-- **The construction rules for the other 482** are in the A12 addendum in `amendments.md`: lexical uniqueness of place and scene nouns, one participle per structure, K_out considered for every K structure, gates run once per batch.
+**Built and accepted: 30 structures.**
+- Pilot 5d (10) and batch 1 (10): 27/27 gates after A12.
+- Batch 2 (10): run 1 passed 23/27; run 2 passed 27/27 (manifest `ecad91dc…`).
+
+**Scale-up:** follows `docs/registry/v2/g1/m500_v2_batch_order.json` (b02 to b50).
+- The construction rules are rules 1 to 10 in `amendments.md`: the A12 addendum and A12 addendum 2.
+- Run `scripts/v3/s335_batch_precheck.py --batch bNN` before every full build.
+- Build jobs need `--mem=96G` and `PYTHONNOUSERSITE=1`.
 
 **External problems (A10/A11):**
-- Block 2 is about 89 structures, drawn from OpenStax, UGPhysics and PHYSICS-Verified in the committed order (`results/m500_v2/external/pool_order.json`).
-- EPC has three parts: EPC-D (development, 90 candidates in `epc_d_sample.json`), EPC-C (after the G4 code freeze, firewalled) and EPC-N (written blind).
+- EPC-D has been screened: 28/90 accepted.
+- EPC-C uses the quota rule in A10 addendum 2.
+- Block 2 is about 89 structures, adapted in the committed order (`results/m500_v2/external/pool_order.json`).
 - The manual is `docs/registry/v2/g1/external_adaptation_manual.md`.
 
 **Owner rules:**
@@ -20,25 +27,24 @@ Stage 15, dataset step. m500_v1 is FROZEN as a record (tag `m500_v1-frozen`); no
 - no new judge families.
 
 ## Running now
-- **EPC-D screening worker** (Sonnet), with the brief `epcd_brief.md` in the session scratchpad. Its outputs are `src/physmon/benchmark/v3/epc_d_specs.py`, `scripts/v3/s331_epc_d_screen.py`, `results/m500_v2/external/epc_d_{records.json,yield.md}`, `tests/v3/test_epc_d.py`, and the status file `/scratch/pabitra/physmon/m500_v2/epc_d/STATUS.md`. It does not commit.
-- **Pilot plans** (s327 plan, job 520630): run ids `m500v2_pp_qwen7b_20261228` and `m500v2_pp_llama8b_20261228`, written to `data/v2/runs/<id>/`.
+- **GPU paradigm pilot (A6):** six jobs are pending. Qwen is 521067/8/9 and Llama is 521073/4/5, on A100/H100/H200 with 12 h each.
+  - They wait because the account's fairshare is used up and the A100 group cap is full.
+  - They were registered from the clean worktree `/scratch/pabitra/physmon/wt_submit_cf275998`.
+  - When the shards finish, run `s327 collect`, then `s334_paradigm_pilot_analysis.py --runs m500v2_pp_qwen7b_20261228 m500v2_pp_llama8b_20261228`. Then make the P1/P2/P5 decisions and run the P3 power simulation.
 
 ## Next steps, in order
-1. **Commit and push** the A12 rebuild and the pilot plans. Pre-commit lint takes about 24 min, so run it in the background. Leave out `activations/` and `results/infrastructure/model_smoke/...`, which are not ours.
-2. **Register both runs and submit the GPU pilot:**
-   - `s173 register --run-id <id> --runner scripts/v3/s327_m500v2_run.py`;
-   - `s173 submit-run`, which needs a clean worktree with HEAD pushed.
-   - Check free GPUs first (memory: check free GPUs).
-   - Then `s327 collect`, and the A6 analysis (parse rate ≥ 0.95, the paradigm decision).
-3. **Review the EPC-D report**, fix the EPC-C draw size, and commit.
-4. **Block-2 adaptation** in the committed order, then scale up the other 482 in batches of 10 under the A12 rules. Then a short fresh re-review of the first scaled batch.
-5. Then:
-   - the overlap audit;
-   - the final exam (GPT medium, after the Claude advisory requalification);
+1. **Batch 3** (b03, brief modelled on the b02 brief plus rules 4 to 10). Then b04 onwards, one heavy worker at a time.
+2. **Block-2 adaptation** in the committed order, EPC cue sentences, EPC-C (after the G4 code freeze) and EPC-N.
+3. **A short fresh hostile re-review** of A12 and the first scaled batches.
+4. **Then:**
+   - the overlap audit (including law plus numbers);
+   - the Claude advisory requalification;
+   - the final exam (GPT medium);
    - the release checker and hash;
    - the physicist review (A11);
-   - a dated revision of the plan of record.
+   - the plan-of-record revision.
    - Merging into main is the owner's call.
+5. **Commits** go through a Slurm job (`/scratch/pabitra/physmon/fix_env/commit_job.sh`), because background shells die when Claude Code restarts.
 
 ## Do not
 - Run any model on m500_v1, or on any m500_v2 structure other than the 78 fixed ones before the freeze.

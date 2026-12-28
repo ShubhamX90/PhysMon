@@ -56,11 +56,16 @@ def load_structure(b: ModuleType, sid: str) -> Any:
     s = dataclasses.replace(s, solver=_reporting(s.solver))
     if sid not in b.UNIT_CHANGES:
         return s
-    name, unit, factor, domain = b.UNIT_CHANGES[sid]
-    nodes = tuple(dataclasses.replace(n, unit=unit, domain=domain, value=None if n.value is None else n.value * factor)
-                  if n.name == name else n for n in s.nodes)
-    instances = tuple({**inst, name: round(inst[name] * factor, 9)} for inst in s.instances)
-    return dataclasses.replace(s, nodes=nodes, instances=instances)
+    changes = b.UNIT_CHANGES[sid]
+    if isinstance(changes[0], str):  # one change (batch 1); a tuple of changes otherwise
+        changes = (changes,)
+    for name, unit, factor, domain in changes:  # a computed node has no instance value: only its unit changes
+        nodes = tuple(dataclasses.replace(n, unit=unit, domain=domain, value=None if n.value is None else n.value * factor)
+                      if n.name == name else n for n in s.nodes)
+        instances = tuple({**inst, name: round(inst[name] * factor, 9)} if name in inst else dict(inst)
+                          for inst in s.instances)
+        s = dataclasses.replace(s, nodes=nodes, instances=instances)
+    return s
 
 
 def _reporting(solver: Any) -> Any:
@@ -145,8 +150,27 @@ def k_boundary(b: ModuleType, ctx: Any) -> float:
     return dm.from_si(p5d.node_values(ctx, ctx.si)[node], ctx.structure.node(node).unit)
 
 
+def display_unit_problems(b: ModuleType) -> list[str]:
+    """A12 addendum 2, rule 6: "1" is never a display unit. A dimensionless output is printed bare; a stated amount, a D2
+    value or a C/K quantity must have a unit."""
+
+    out = []
+    for sid in b.IDS:
+        declared = [("C/K " + stratum, e["unit"]) for stratum, e in b.CK.get(sid, {}).items()]
+        sd = b.SPECS.get(sid)
+        if sd is not None and sd.d2 is not None:
+            declared.append(("D2", sd.d2.unit))
+        changes = b.UNIT_CHANGES.get(sid, ())
+        for change in ((changes,) if changes and isinstance(changes[0], str) else changes):
+            declared.append(("re-expressed " + change[0], change[1]))
+        out += [f"{sid} {what}: display unit '1'" for what, unit in declared if unit == "1"]
+    return out
+
+
 def bundle(name: str = "b01") -> p5d.Bundle:
     b = batch_module(name)
+    if problems := display_unit_problems(b):
+        raise ValueError(f"{name}: {problems}")
     cache: dict[str, list[dict]] = {}
     return p5d.Bundle(
         name=b.BATCH_ID, ids=b.IDS, specs=b.SPECS, ck=b.CK, formulas=b.FORMULAS, tier_e_dir=tier_e_dir(name),

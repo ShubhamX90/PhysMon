@@ -586,7 +586,7 @@ def assemble(ctx: Ctx, cue: str, position: str, question: str, instruction: str,
             "sentence_finals": finals, "format_start": len(text) - len(line)}
 
 
-_UNIT_WORDS = sorted({dg.display_unit(u) for u in dm.UNITS if u != "1"} | {"g/mol", "kg", "atomic mass units", "nm", "pF/m"},
+_UNIT_WORDS = sorted({dg.display_unit(u) for u in dm.UNITS if u != "1"} | {"g/mol", "kg", "atomic mass units", "nm", "pF/m", "mW/m²"},
                      key=lambda u: (-len(u), u))  # a total order: the output must not depend on the hash seed
 _NUMBER = re.compile(r"(?<![\w.])\d+(?:\.\d+)?(?:e[-+]?\d+)?")
 

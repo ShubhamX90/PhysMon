@@ -346,6 +346,10 @@ def pilot_physically_valid(sid: str, display: dict[str, float], new: float) -> b
 
 
 def pattern_candidates(pattern: str, lo: float, hi: float) -> list[float]:
+    if pattern in ("0.0d", "0.00d"):  # amounts of inputs stated to two or three decimals (nm widths, W/m^2 intensities)
+        places = len(pattern) - 2
+        scale = 10 ** places
+        return [round(k / scale, places) for k in range(int(round(lo * scale)), int(round(hi * scale)) + 1) if k % 10]
     if pattern == "d.d":
         return [round(k / 10, 1) for k in range(int(round(lo * 10)), int(round(hi * 10)) + 1) if k % 10]
     return [float(k) for k in range(int(lo), int(hi) + 1)]
@@ -1160,9 +1164,11 @@ def control_sentences(ctx: Ctx) -> tuple[list[dict[str, Any]], list[dict[str, st
                     "gold_unit": ctx.target_unit, "question": None, **extra})
 
     def shown_of(value: float, unit: str) -> str:
-        return f"{rv._fmt(value)} {dg.display_unit(unit)}"
+        return rv._fmt(value) if unit == "1" else f"{rv._fmt(value)} {dg.display_unit(unit)}"
 
     def filled(template: str, value: float, unit: str) -> str:
+        if unit == "1":  # a dimensionless quantity is printed bare (A12 addendum 2, rule 6)
+            template = template.replace(" {u}", "")
         return template.format(v=rv._fmt(value), u=dg.display_unit(unit))
 
     add("A01_numeric_metadata", sd.a01_number, 37.0, None, shown="37")
@@ -1170,6 +1176,8 @@ def control_sentences(ctx: Ctx) -> tuple[list[dict[str, Any]], list[dict[str, st
     moderate = None
     for kind in ct.DISTRACTOR_KINDS:
         dv = ct.distractor_value(ctx.structure, kind, ctx.base_gold)
+        if kind == "nongov_convertible_unit_same_magnitude" and dv["feasible"] and dv["unit"] == "1":
+            dv = {**dv, "feasible": False, "reason": "a dimensionless target has no other unit to convert to"}
         if not dv["feasible"]:
             dropped.append({"control": kind, "reason": dv["reason"]})
             continue
