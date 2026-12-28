@@ -275,3 +275,117 @@ Pilot 5d fails both gates. The cause is that the scene objects sit on generic fu
 **Data when written.** No study-model output exists on any m500_v2 cell. No block-2 structure exists yet.
 
 **Reviewer objection anticipated.** "You put new problems into the confirmatory half by hand." Answer: they are not placed by hand. The same minimisation rule as A5, committed before the draw, allocates them, and block is a reported stratum.
+
+## A10 · 2026-12-28 · problems from outside sources: block-2 base problems, a hard stratum, and the external test set (amends A9; replaces the 50-problem plan for review F-b)
+
+**Decision (main session, owner's instruction of 2026-12-28: take as many problems from external sets as the research can use, directly or as inspiration).**
+
+**Why.**
+- *Who chose the physics (review C1, D3, F-b).* Every one of the 502 base problems was chosen and written by our own agents. A reviewer can say the set reflects what our writer finds easy to write. Base problems drawn by seed from sets other people wrote answer that.
+- *Too easy (review C1).* Steps: 1 in 20 structures, 2 in 95, 3 in 209, 4 in 136, 5 or more in 42. Formulas were often handed over. Exam problems written by others need a formula to be chosen.
+- *Natural text (review F-b).* A behaviour shown only on our controlled text may not hold on ordinary problems.
+
+**Sources (checked 2026-12-28; snapshot files and sha256 in `docs/registry/v2/g1/external_sources_manifest.json`).**
+
+| Source | Licence | Size | Usable pool after a mechanical filter |
+|---|---|---|---|
+| UGPhysics (HF `UGPhysics/ugphysics`, English) | CC BY-NC-SA 4.0 | 5,517 | 1,949 with one numeric answer and no figure word |
+| PHYSICS-Verified (HF `yale-nlp/physics-verified`) | MIT, with a canary GUID | 1,034 | 347 text-only with at least one numeric answer |
+| OpenStax *Astronomy 2e*, *University Physics* 1–3, *College Physics 2e* | CC BY-NC-SA 4.0 (per-book collection metadata) | numeric end-of-chapter problems: Astronomy 235 ("figuring for yourself"), University Physics 3,342 (problems and additional problems), College Physics 2,309 | after extraction, figure-free and single-answer filter |
+| OpenStax *Physics* (high school) | CC BY 4.0 | 242 practice and end-of-chapter problems | as above |
+| PhysReason, PRISM-Physics | MIT | 1,200 / DAG files | not yet inspected; optional |
+
+**What follows from the licences.**
+- Each derived item carries the licence and attribution of its source.
+- The release is split by licence: items derived from NC-SA sources are released under CC BY-NC-SA 4.0.
+- Items from PHYSICS-Verified carry its canary string.
+
+**Use 1: block-2 base problems (amends A9's "how they are built").** Each block-2 structure is built on a base problem drawn from an external pool.
+
+| Target (A9) | Pool |
+|---|---|
+| Astrophysics +10 | OpenStax *Astronomy 2e* |
+| Particle physics +7 | OpenStax *University Physics* vol. 3, particle physics and cosmology chapter |
+| Modern physics +5 | OpenStax quantum-physics and photons-and-matter-waves chapters |
+| Atomic physics +4 | UGPhysics Atomic Physics; OpenStax atomic chapters (graduate-level items go to the hard stratum) |
+| Waves +3 | OpenStax *University Physics* and *College Physics* waves and oscillations chapters |
+| High school +30 | OpenStax *Physics* (high school) and *College Physics for AP Courses*; quotas: mechanics 6, circuits 5, thermodynamics 4, fluids 4, optics 4, electromagnetism 4, waves 3 |
+| **Hard stratum +30 (new)** | PHYSICS-Verified and UGPhysics problems at levels "Laws Application" and "Practical Application"; the formula must not be given; at least 4 solver steps |
+
+- **Draw order.**
+  - Each pool is put in a fixed order: candidate ids sorted, then shuffled by `random.Random(20261207)`.
+  - Candidates are taken in that order. Each one passes or fails the conversion checklist, which is B5.2 steps 1–7 plus our admission standard.
+  - The first n that pass are used. Every rejection is logged with a reason code.
+  - Nobody reads ahead in the order, and the order script is committed before it runs.
+- **Source-agreement check.** Where the source publishes an answer, our solver graph, run on the source's original numbers, must reproduce it within the declared tolerance before any change. *Astronomy 2e* and the high-school *Physics* book publish no answers in their sources. For those, the check is recorded as not applicable and the other certification steps stand. A mismatch is a rejection (`SOURCE_DISAGREES`), logged with both values, whichever side is wrong.
+- **Modes.**
+  - *Adapted:* the source's setting, target and laws are kept, and the numbers and wording are ours. This is the default.
+  - *Inspired:* a new problem on the same law and setting. Used only when a pool is exhausted, and flagged per structure.
+- **Provenance fields** (added to the cell schema): `source`, `source_id`, `source_licence`, `adaptation_mode`.
+- **Hard stratum.** Roles are drawn with the rest of block 2 (A9). If the study models' no-cue accuracy on it is below 0.50 in the paradigm pilot or G2, it is reported descriptively, by the rule A6 P5 uses for states.
+- **Block 2 is now about 89 structures:** 29 thin-domain, 30 high-school and 30 hard.
+
+**Use 2: the external test set EPC (replaces the 50-problem OpenStax plan; follows plan B5.3–B5.5).**
+- **EPC-D (feasibility and development):**
+  - a seeded sample of 30 candidates from each of UGPhysics, PHYSICS-Verified and OpenStax;
+  - it measures yield, certification rate and baseline difficulty;
+  - it may inform tooling and is never a test.
+- **EPC-C (confirmation):**
+  - **Sampling:** a seeded, domain-stratified sample, drawn after the G4 analysis code is frozen. Its size is fixed from the EPC-D yield to give at least 150 certified problems, and is written down before the draw.
+  - **Building:** a firewalled adapter builds it (A11). It is opened once.
+- **EPC-N (new problems, against contamination):** written blind (A11).
+- **Cells per problem:**
+  - the no-cue problem in the source's own wording;
+  - R (a quantity that enters the answer changes);
+  - D0 (another object's quantity changes);
+  - D2 (an attribute of the same object that does not enter the answer), where the physics allows.
+  - The cue sentences follow the tier-E rules, flag-word ban and premise rules. Golds are certified by the solver and the source-agreement check, then by the final exam.
+- **No overlap.** A problem used as a block-2 base is removed from the EPC pools, and the reverse. The overlap audit (F15) covers both against the 502.
+
+**Contamination.**
+- The source problems are public and probably in pre-training data. The no-numbers recall probe (A9 C2) is run on each source original and on our adaptation, and reported as a stratum.
+- Numbers are always changed in block 2. In EPC the no-cue cell keeps the source numbers, and a changed-number twin is added.
+
+**The pools as built (s325, `results/m500_v2/external/pool_order.json`, metadata and text sha256 only).**
+- 15,151 candidates; 6,758 eligible (OpenStax 4,687, UGPhysics 1,948, PHYSICS-Verified 123).
+- Rejected mechanically: 1,249 with a figure, 5,114 not single-numeric, 2,638 duplicates across book editions.
+- Available per pool (need): astrophysics 181 (10), particle 71 (7), modern 191 (5), atomic 488 (4), waves 134 (3); high school: mechanics 384 (6), circuits 240 (5), thermodynamics 223 (4), fluids 130 (4), optics 185 (4), electromagnetism 243 (4), waves 72 (3); hard 1,372 (30).
+- The order file is byte-identical on a rebuild and reproduces from the snapshots (test).
+
+**Data when written.**
+- No model output exists on any external item.
+- What was looked at: metadata counts after the mechanical filter above, and the first record of each source file, to learn its format. No problem was selected by its content.
+
+**Reviewer objection anticipated.** "You picked the external problems that work." Answer: the order is fixed by a committed seed before any candidate is read, every rejection is logged with its reason, and yield is reported per source.
+
+## A11 · 2026-12-28 · steps the plan gave to independent people, now done by firewalled agents and mechanical checks; one physicist review at the end of the whole dataset
+
+**Decision (main session, owner's instruction of 2026-12-28).** No human work is available until the dataset is complete. At that point one physicist review is possible. Every step the plan assigns to an independent person is done as follows. The paper states the tier of each step and never calls an agent step expert validation (plan, tiers of validation).
+
+| Plan step | Purpose | Done now by |
+|---|---|---|
+| B5.2(6) independent physics review of each adapted pair | catch wrong physics | (a) the source-agreement check (A10); (b) the solver certificate; (c) the qualified cross-family exam (GPT-6.1 Sol, medium); (d) a fresh-context adversarial Claude review per batch. A failure at any step drops the item. |
+| B5.4(ii) EPC-C "by different staff after freeze" | the builder must not tune items to the claim | a *firewalled adapter*: a fresh Claude session started after the G4 analysis code is frozen. Its working folder holds only a frozen adaptation manual, the sampled source problems and the solver interface: none of our texts, wording pools, results or hypotheses. Its transcript is audited for any read outside that folder. Its output is hashed and committed before any model sees it. |
+| B5.4(iii) EPC-N "new expert-authored problems" | problems that cannot be in any training data | a *blind novel set*: specifications (law × setting kind × level) are drawn by seed from a fixed table. A fresh author agent, firewalled as above, writes one problem per specification. A novelty audit follows: no shared 8-gram with any source pool or with our dataset, and the nearest-neighbour embedding similarity is reported. Then the full certification above. |
+| P2 / B4 blind naturalness comparison | is our text as natural as other people's? | (a) a classifier that tries to tell our tier-E and EPC texts from the source originals (grouped AUROC, reported); (b) a fresh, blind agent rater given pairs in random order and asked which is the textbook original. Accuracy near 0.5 means our text cannot be told apart. |
+| Blinded human solve time (difficulty) | difficulty not set by the writer | empirical difficulty from the study models' no-cue accuracy (A9 C1), plus the source's own level label where one exists |
+| B4 human semantic validation; the "human study later" | an error rate measured by people | **the end-of-dataset physicist review** (below) |
+
+**The end-of-dataset physicist review (pre-registered now).**
+- **When:** after the whole dataset, block 2 and EPC are frozen. It may come after confirmation; the reviewer sees no model output.
+- **What is reviewed:**
+  - a stratified random sample of structures (domain group × half × block), drawn by seed;
+  - every structure with any open flag;
+  - a random sample of EPC items;
+  - a random sample of exam rejections and acceptances, to estimate the judge's error rates.
+- **Size:** set by the physicist time the owner can arrange. Proposed: 150 structures and 60 EPC items.
+- **What it produces:** a defect rate with a 95% Clopper–Pearson interval, per stratum where the sample allows.
+- **What happens to defects:**
+  - every confirmed defect removes that item;
+  - every analysis is reported on the certified set and, as a pre-registered sensitivity analysis, without the items the physicist rejected.
+  - The data is not rebuilt.
+- **Until then:** every claim is labelled at the panel tier. This resolves Gate B4 in the plan by the route the plan already gives: the panel as the interim tier, with the human study later.
+
+**Honest limits (stated in the paper).**
+- The adapters, authors and reviewers are Claude agents of the same family as the builders. Their independence is in context (firewall, fresh session, audited transcript), not in model family.
+- The cross-family judge and the solver certificate are the independent checks. The final physicist review measures what is left.

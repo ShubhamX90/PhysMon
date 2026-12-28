@@ -112,7 +112,11 @@ The second part lists the problems found later, while building the pilot and bat
 - **Status: OPEN (by design, it comes last).**
 
 **B3. No human check at all (BLOCKER).**
-- **Status: PARKED** by the owner until the end of the project. It remains the most visible gap.
+- **Decided (A11, owner 2026-12-28):**
+  - every step the plan gave to independent people is now done by firewalled fresh-context agents plus mechanical checks;
+  - one physicist review comes at the end of the whole dataset. It is pre-registered: a stratified sample plus every flagged item, defect rates with 95% intervals, and every analysis reported with and without the rejected items.
+- **Limit, stated:** the agents are the same model family as the builders.
+- **Status: DECIDED; the physicist review comes at the end.**
 
 **B4. The judges were qualified on a small test (32 items).**
 - **Done:**
@@ -149,7 +153,8 @@ The second part lists the problems found later, while building the pilot and bat
 - **Not done:**
   - the formula removal (see A5);
   - difficulty measured by reference models, which needs model runs and is planned on FIRST_USE.
-- **Status: PARTLY.**
+- **Added (A10):** a hard stratum of 30 problems written by others, drawn by seed from PHYSICS-Verified (graduate qualifying exams) and UGPhysics. Each has at least 4 relations and no formula given.
+- **Status: PARTLY (decided; builds with block 2).**
 
 **C2. Famous problems invite recall from memory.**
 - **Planned:** a "no-numbers" recall probe needs model runs and is planned in the first model stage.
@@ -175,7 +180,10 @@ The second part lists the problems found later, while building the pilot and bat
 - **Not done:**
   - the same for the other 482;
   - the thin domains: astrophysics 10, particle physics 13 and modern physics 15 structures need topping up to at least 20, about 30 new structures.
-- **Status: PARTLY.**
+- **Decided (A9, A10):**
+  - block 2 tops each thin domain up to 20, and adds 30 high-school structures for the CHECK_LATER half;
+  - every new base problem is drawn by seed from OpenStax, UGPhysics or PHYSICS-Verified. The order is committed before reading, rejections are logged, and our solver must reproduce the source's published answer.
+- **Status: PARTLY (decided; builds after the 20 are clean).**
 
 **D4. One set of numbers per problem.**
 - **Done:** a second number set (instance 1) is built for every problem, as a replicate.
@@ -219,11 +227,16 @@ The second part lists the problems found later, while building the pilot and bat
   - The no-instruction, neutral and relevance-instruction conditions are all built (see A4).
   - **FIXED.**
 - **F-b. "Does this matter for real problems?"**
-  - A set of about 50 naturally written problems (adapted from OpenStax) is planned.
-  - **OPEN.**
+  - Replaced by A10 and plan B5: the external set EPC.
+    - EPC-D is a feasibility sample of 30 per source.
+    - EPC-C is at least 150 certified problems in their source wording, built by a firewalled agent after the analysis code is frozen.
+    - EPC-N is new problems written blind.
+  - Pools: 6,758 eligible problems, in a committed order.
+  - **DECIDED; built after the 20 are clean.**
 - **F-c. "One writer's style."**
   - A paraphrase layer by a writer that is not Claude is needed. GPT is our judge, so it should not also be the writer.
-  - **OPEN, and blocked by the same no-new-models decision.**
+  - **Partly answered (A10):** block-2 base problems and EPC come from text other people wrote. EPC keeps the source's own wording.
+  - **OPEN for the 502; a non-Claude paraphrase writer stays parked.**
 - **F-d. "The release contaminates the sealed half."**
   - The plan is to release FIRST_USE with the paper and CHECK_LATER after confirmation; the lock exists.
   - **PARTLY** (hash publication and the release plan text are still to do).
@@ -260,5 +273,6 @@ The second part lists the problems found later, while building the pilot and bat
 5. Then the final exam (B2, B5, B6), the overlap audit, and the release metadata and hash (E3, E4, F-d).
 
 **Still open at the end:**
-- **Parked by the owner:** B1 (second judge family), B3 (humans) and F-c (paraphrase writer).
-- **Planned:** F-b (natural problems).
+- **Parked by the owner:** B1 (second judge family) and F-c (paraphrase writer, for the 502).
+- **At the very end:** the physicist review (B3, A11).
+- **Decided and planned:** F-b (EPC, A10), block 2 with external base problems and the hard stratum (A9, A10).
