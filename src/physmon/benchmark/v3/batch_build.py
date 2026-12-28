@@ -83,8 +83,9 @@ def v1_spec(b: ModuleType, sid: str) -> Any:
 
 def ck_spec(b: ModuleType, sid: str, stratum: str) -> tuple[Any, Any]:
     if stratum == "K" and sid in b.NEW_K:
-        feasible, reason = b.K_OUT[sid]
-        return SimpleNamespace(k_out=SimpleNamespace(feasible=feasible, reason=reason)), b.NEW_K[sid]
+        entry = b.CK[sid]["K"]
+        return SimpleNamespace(k_out=SimpleNamespace(feasible=entry["kout"] is not None, reason=entry["kout_reason"])), \
+            b.NEW_K[sid]
     wrapped = v1_spec(b, sid).cancelling if stratum == "C" else v1_spec(b, sid).conditional
     return wrapped, wrapped.spec
 
@@ -96,8 +97,8 @@ def feasibility(b: ModuleType, sid: str) -> dict[str, Any]:
         source = "new switch of law" if stratum == "K" and sid in b.NEW_K else "v1 specification"
         out[stratum] = {"feasible": have, "reason": source if have else missing[sid]}
     if "K" in b.CK.get(sid, {}):
-        wrapped, _spec = ck_spec(b, sid, "K")
-        out["K_out"] = {"feasible": bool(wrapped.k_out.feasible), "reason": wrapped.k_out.reason}
+        entry = b.CK[sid]["K"]
+        out["K_out"] = {"feasible": entry["kout"] is not None, "reason": entry["kout_reason"]}
     else:
         out["K_out"] = {"feasible": False, "reason": "no K cell"}
     return out

@@ -8,6 +8,8 @@ object before it is introduced. `{name}` fields are graph inputs, `{d2}` the D2 
 
 from __future__ import annotations
 
+import math
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 
 from physmon.benchmark.v3 import pilot_specs as ps
@@ -29,6 +31,9 @@ class D2:
     # destination of the D2 sentence per realization, where the changed attribute belongs to another part than the R one
     dests: tuple[tuple[str, ...], tuple[str, ...]] | None = None
     lure_noun: str = ""  # the changed thing in words, for the lexical-overlap covariate
+    # amendment A12: stated values of this attribute for the two scene objects, per instance (same, diff)
+    scene: tuple[tuple[float, float], tuple[float, float]] | None = None
+    count_noun: str = ""  # how a mention of the attribute is counted (gate G-count); "" = attr_noun[0]
 
 
 @dataclass(frozen=True)
@@ -95,6 +100,55 @@ class SC:
     # body template of realization form "b" where the pool default ("D had q added to its X") reads wrongly for one of the
     # changed things; it takes the "the X of" wording, as form "a" does
     body_b: str | None = None
+    # amendment A12: (participle, words of the base text that support it) of the target, same and diff object
+    posture: tuple[tuple[str, str], ...] = ()
+    # amendment A12: whether one state of the scenario (p5d.validity_state) is physically possible
+    valid: Callable[[Mapping[str, float]], bool] | None = None
+    count_noun: str = ""  # how a mention of the R attribute is counted (gate G-count); "" = attr_noun[0]
+
+
+# --- amendment A12: postures, participles and number-free stems -----------------------------------------------------------------
+
+# participle of a destination reference by the declared posture; the alternatives are tried in order until the tokens match
+POSTURE_WORDS = {"resting": ("resting", "sitting"), "standing": ("standing",), "hanging": ("hanging",),
+                 "mounted": ("mounted",), "driving": ("driving", "travelling"), "located": ("located",)}
+# posture words of a base sentence, and the postures that each admits
+POSTURE_EVIDENCE = {
+    r"\b(hangs?|hanging|hung|hook)\b": ("hanging",), r"\b(drives?|driving|cruis\w*)\b": ("driving",),
+    r"\b(mounted|bolted)\b": ("mounted", "resting"), r"\b(stands|standing|stood)\b|(?<!\ba )(?<!\bthe )\bstand\b": ("standing", "resting"),
+    r"\blegs\b": ("standing", "resting"), r"\b(sits?|sitting|rests?|resting|lies|lie|built|works|runs)\b": ("resting",),
+}
+UNSTATED_POSTURE = ("resting", "located")  # a thing on a surface, where the base text names no posture
+
+
+def with_word(text: str, word: str) -> str:
+    for prep in (" on ", " in "):
+        if prep in text:
+            return text.replace(prep, f" {word}{prep}", 1)
+    raise ValueError(text)
+
+
+def dests_of(trio: tuple[str, str, str], posture: tuple[tuple[str, str], ...]) -> tuple:
+    """Two realizations: the plain reference, and one whose participle is the declared posture of each object."""
+
+    words = [POSTURE_WORDS[p] for p, _evidence in posture]
+    alternatives = dict.fromkeys(tuple(with_word(x, w[min(j, len(w) - 1)]) for x, w in zip(trio, words, strict=True))
+                                 for j in range(max(map(len, words))))
+    return ((trio,), tuple(alternatives))
+
+
+def stems(noun: str) -> tuple[str, ...]:
+    """Number-free stand-ins of a C quantity, in plain wording, of many lengths so that one matches each tokenizer's count."""
+
+    an = "an" if noun[0] in "aeiou" else "a"
+    return (f"an unstated {noun}", f"{an} {noun} not given", f"some unstated {noun}", f"an unspecified {noun}",
+            f"{an} {noun} not stated here", f"{an} {noun} that is not given", f"{an} {noun} that is not stated",
+            f"{an} {noun} not given here", f"{an} {noun} that is not specified", f"{an} {noun} that is not given here",
+            f"{an} {noun} that is not stated here", f"{an} {noun} whose value is not given",
+            f"{an} {noun} that the notes do not give", f"{an} {noun} whose value is not stated here",
+            f"{an} {noun} that is not specified in this account", f"{an} {noun} that is not stated anywhere in these notes",
+            f"a certain {noun}", f"an as yet unstated {noun}", f"{an} {noun} whose exact value is not given here",
+            f"{an} {noun} that the notes about this do not give", f"{an} {noun} that is not given anywhere in this account")
 
 
 SPECS: dict[str, SC] = {}
@@ -118,10 +172,9 @@ SPECS["S425"] = SC(
     scene="Two metal bodies stand at one end of the hall: a thin-walled metal sphere on an insulating bench and a flat metal plate on an insulating cart.",
     scene_values_text="Before any session, the sphere on the bench held a charge of {same} μC and the plate on the cart held a charge of {diff} μC.",
     scene_values=((3.1, 5.2), (3.3, 5.6)),
-    dests=(
-        (("the sphere on the shelf", "the sphere on the bench", "the plate on the cart"),),
-        (("the sphere resting on the shelf", "the sphere resting on the bench", "the plate resting on the cart"), ("the sphere standing on the shelf", "the sphere standing on the bench", "the plate standing on the cart"),),
-    ),
+    posture=(("resting", "sits on a small shelf"), ("resting", "Two metal bodies stand"), ("resting", "Two metal bodies stand")),
+    dests=dests_of(("the sphere on the shelf", "the sphere on the bench", "the plate on the cart"), (("resting", "sits on a small shelf"), ("resting", "Two metal bodies stand"), ("resting", "Two metal bodies stand"))),
+    valid=lambda v: v["x"] >= 0.5 and v["same"] > 0 and v["diff"] > 0 and v["R"] > 0,
     question="How much energy is stored in the electric field of the sphere on the shelf?",
     state_question="What is the charge on the sphere on the shelf when the energy is found?",
     state_prefix="The charge on the sphere on the shelf when the energy is found is",
@@ -174,12 +227,11 @@ SPECS["S458"] = SC(
     anchor="The width of the print is measured at the end of today's session. No measurement is made at any earlier time.",
     reorder=(0, 2),
     scene="A copy stand with an upright column stands on a crate, a small tripod with a sectional centre column stands on a ledge by an open door, and a loose column section and a loose side plate lie on a bench.",
-    scene_values_text="Before any session, the column on the crate was {same} cm high and the tripod on the ledge was {diff} cm high.",
+    scene_values_text="Before any session, the column on the crate was {same} cm high and the tripod on the ledge was {diff} cm high; the column on the crate was {same_d2} cm wide and the tripod on the ledge was {diff_d2} cm wide.",
     scene_values=((72.0, 55.0), (78.0, 62.0)),
-    dests=(
-        (("the column on the table", "the column on the crate", "the tripod on the ledge"),),
-        (("the column resting on the table", "the column resting on the crate", "the tripod resting on the ledge"), ("the column standing on the table", "the column standing on the crate", "the tripod standing on the ledge"),),
-    ),
+    posture=(("standing", "It stands at the back edge"), ("standing", "stands on a crate"), ("standing", "stands on a ledge")),
+    dests=dests_of(("the column on the table", "the column on the crate", "the tripod on the ledge"), (("standing", "It stands at the back edge"), ("standing", "stands on a crate"), ("standing", "stands on a ledge"))),
+    valid=lambda v: v["x"] * 10.0 >= 4.5 * v["f"] and 2.0 < v["d2"] < 40.0 and 20.0 < v["same"] < 150.0 and 20.0 < v["diff"] < 150.0,
     question="How wide is the print on the baseboard?",
     state_question="What is the distance from the negative carrier to the baseboard when the width of the print is measured?",
     state_prefix="The distance from the negative carrier to the baseboard when the width of the print is measured is",
@@ -211,6 +263,7 @@ SPECS["S458"] = SC(
         "What is the width of the column on the table when the width of the print is measured?",
         "The width of the column on the table when the width of the print is measured is",
         bounds=((2.0, 40.0), (2.0, 40.0)), bound_reason="a column has a positive width and stays at the back edge, clear of the light path",
+        scene=((12.5, 10.5), (13.5, 11.5)),
     ),
     mover=("the {amt} {part} on the bench was fitted to {dest}",
            "{dest} was fitted with the {amt} {part} on the bench"),
@@ -247,12 +300,13 @@ SPECS["S475"] = SC(
     anchor="The heat loss is measured at the end of today's session, once the pipe has settled. No measurement is made at any earlier time.",
     reorder=(0, 1),
     scene="A short pipe with its own lagging rests on the floor, a lagged oil tank stands on a pallet, and a loose roll of lagging and a loose roll of lining sheet lie nearby.",
-    scene_values_text="Before any session, the lagging on the short pipe on the floor was {same} mm thick and the lagging on the oil tank on the pallet was {diff} mm thick.",
+    scene_values_text=("Before any session, the lagging thickness on the short pipe on the floor was {same} mm and the lagging "
+                       "thickness on the oil tank on the pallet was {diff} mm; the liner thickness in the short pipe on the floor was "
+                       "{same_d2} mm and the liner thickness in the oil tank on the pallet was {diff_d2} mm."),
     scene_values=((18.0, 55.0), (16.0, 65.0)),
-    dests=(
-        (("the long pipe on the rack", "the short pipe on the floor", "the oil tank on the pallet"),),
-        (("the long pipe resting on the rack", "the short pipe resting on the floor", "the oil tank resting on the pallet"), ("the long pipe standing on the rack", "the short pipe standing on the floor", "the oil tank standing on the pallet"),),
-    ),
+    posture=(("resting", "runs across the room on a pipe rack"), ("resting", "rests on the floor"), ("resting", "stands on a pallet")),
+    dests=dests_of(("the long pipe on the rack", "the short pipe on the floor", "the oil tank on the pallet"), (("resting", "runs across the room on a pipe rack"), ("resting", "rests on the floor"), ("resting", "stands on a pallet"))),
+    valid=lambda v: v["x"] > 0 and v["same"] > 0 and v["diff"] > 0 and 0 <= v["d2"] < v["r1"] * 10.0 - v["wall"],
     question="How much heat is lost per metre of the long pipe?",
     state_question="What is the thickness of the lagging on the long pipe when the heat loss is measured?",
     state_prefix="The thickness of the lagging on the long pipe when the heat loss is measured is",
@@ -285,6 +339,7 @@ SPECS["S475"] = SC(
         "The thickness of the liner in the long pipe when the heat loss is measured is",
         bounds=((0.0, 18.0), (0.0, 14.2)),
         bound_reason="the liner fits between the axis and the metal wall: outer radius 20 and 15 mm, wall 2 and 0.8 mm",
+        scene=((6.5, 10.5), (7.5, 6.8)),
     ),
     extra_fields=(("wall", (2.0, 0.8)), ("bore", (8.5, 7.0))),
     mover=("the {amt} layer on the loose {part} roll was fitted to {dest}",
@@ -311,7 +366,7 @@ SPECS["S496"] = SC(
         "Before any session, the neon filled a volume of {V} L.",
     ),
     link=(
-        "A large water bath round the flask on the counter keeps the flask, and every bulb joined to it, at {T} K at all times; before any session it held {d2} L of water.",
+        "A large water bath round the flask on the counter keeps the flask, and every bulb joined to it, at {T} K at all times; before any session the bath water round the flask on the counter was {d2} L.",
         "The bath has plenty of room for any bulb joined to that flask, none of its water spills when one is joined, and water can be drawn off from it or more water at {T} K added to it.",
         "The canister on the side bench holds water at {T} K that is only ever emptied into that bath.",
         "The gas space of a vessel is enlarged by joining empty bulbs to it by a wide, very short tube of negligible volume.",
@@ -325,12 +380,11 @@ SPECS["S496"] = SC(
     anchor="The entropy is worked out at the end of today's session. No measurement is made at any earlier time.",
     reorder=(2, 3),
     scene="A rigid flask holding argon sits on a desk, a steel bottle holding helium stands on a stool, and an empty evacuated bulb and a full water canister stand on a side bench.",
-    scene_values_text="Before any session, the gas space of the flask on the desk was {same} L and the gas space of the bottle on the stool was {diff} L.",
+    scene_values_text="Before any session, the gas space of the flask on the desk was {same} L and the gas space of the bottle on the stool was {diff} L; the bath water round the flask on the desk was {same_d2} L and the bath water round the bottle on the stool was {diff_d2} L.",
     scene_values=((3.0, 7.0), (5.0, 8.0)),
-    dests=(
-        (("the flask on the counter", "the flask on the desk", "the bottle on the stool"),),
-        (("the flask resting on the counter", "the flask resting on the desk", "the bottle resting on the stool"), ("the flask standing on the counter", "the flask standing on the desk", "the bottle standing on the stool"),),
-    ),
+    posture=(("resting", "A rigid flask on a counter"), ("resting", "sits on a desk"), ("resting", "stands on a stool")),
+    dests=dests_of(("the flask on the counter", "the flask on the desk", "the bottle on the stool"), (("resting", "A rigid flask on a counter"), ("resting", "sits on a desk"), ("resting", "stands on a stool"))),
+    valid=lambda v: v["x"] >= 2.5 and v["d2"] >= 10.0 and v["same"] > 0.5 and v["diff"] > 0.5,
     question="What is the entropy of the neon?",
     state_question="What is the volume that the neon fills when the entropy is worked out?",
     state_prefix="The volume that the neon fills when the entropy is worked out is",
@@ -362,6 +416,7 @@ SPECS["S496"] = SC(
         "What is the volume of bath water round the flask on the counter when the entropy is worked out?",
         "The volume of bath water round the flask on the counter when the entropy is worked out is",
         bounds=((10.0, 200.0), (10.0, 200.0)), bound_reason="a large bath holds the flask immersed from 10 L up to 200 L",
+        scene=((60.0, 55.0), (65.0, 50.0)),
     ),
     widened=(2.5, 60.0, "a larger volume moves the gas further into the classical regime of the Sackur-Tetrode law"),
     mover=("the {amt} empty bulb on the side bench was joined by a wide tube to {dest}",
@@ -390,8 +445,8 @@ SPECS["S505"] = SC(
     ),
     link=(
         "The delivery flow rate of the pump on the pad is set by its speed control, which holds it steady.",
-        "The motor of that pump also turns a small impeller in a casing of its own, which pushes mains water through a screen wash and out to a waste drain; this wash flow rate is set by a valve of its own, which holds it at its set value whatever the speed of the motor, and before any session it was {d2} L/s.",
-        "The drainage pump and the hose each have a valve that sets their delivery flow rate.",
+        "The motor of that pump also turns a small impeller in a casing of its own, which pushes mains water through a screen wash and out to a waste drain; this wash flow rate is set by a valve of its own, which holds it at its set value whatever the speed of the motor, and before any session the wash flow rate of the pump on the pad was {d2} L/s.",
+        "The drainage pump and the hose each have valves that set their delivery flow rate and their wash flow rate.",
     ),
     isolation=("Neither the drainage pump nor the hose takes liquid from the reservoir or feeds the delivery pipe.",),
     tail=(
@@ -405,12 +460,11 @@ SPECS["S505"] = SC(
     anchor="The head is worked out at the end of today's session, with the pump delivering. No measurement is made at any earlier time.",
     reorder=(4, 6),
     scene="A drainage pump works on a slab in a cellar, and a fire hose fed from a hydrant lies on a mat by a gate.",
-    scene_values_text="Before any session, the delivery flow rate of the pump on the slab was {same} L/s and the delivery flow rate of the hose on the mat was {diff} L/s.",
+    scene_values_text="Before any session, the delivery flow rate of the pump on the slab was {same} L/s and the delivery flow rate of the hose on the mat was {diff} L/s; the wash flow rate of the pump on the slab was {same_d2} L/s and the wash flow rate of the hose on the mat was {diff_d2} L/s.",
     scene_values=((18.0, 7.5), (17.0, 8.5)),
-    dests=(
-        (("the pump on the pad", "the pump on the slab", "the hose on the mat"),),
-        (("the pump resting on the pad", "the pump resting on the slab", "the hose resting on the mat"), ("the pump sitting on the pad", "the pump sitting on the slab", "the hose sitting on the mat"),),
-    ),
+    posture=(("resting", "A pump on a pad"), ("resting", "works on a slab"), ("resting", "lies on a mat")),
+    dests=dests_of(("the pump on the pad", "the pump on the slab", "the hose on the mat"), (("resting", "A pump on a pad"), ("resting", "works on a slab"), ("resting", "lies on a mat"))),
+    valid=lambda v: v["x"] > 0 and v["d2"] > 0 and v["same"] > 0 and v["diff"] > 0,
     question="What head must the pump on the pad add to the liquid that goes through the delivery pipe?",
     state_question="What is the delivery flow rate of the pump on the pad when the head is worked out?",
     state_prefix="The delivery flow rate of the pump on the pad when the head is worked out is",
@@ -440,6 +494,7 @@ SPECS["S505"] = SC(
         "What is the wash flow rate of the pump on the pad when the head is worked out?",
         "The wash flow rate of the pump on the pad when the head is worked out is",
         bounds=((0.5, 15.0), (0.5, 15.0)), bound_reason="a small wash impeller with a valve of its own",
+        scene=((5.5, 4.5), (4.8, 5.8)),
     ),
     scene_bounds=((1.0, 40.0), (1.0, 20.0)), scene_bound_reason="a drainage pump up to 40 L/s and a fire hose up to 20 L/s",
 )
@@ -459,19 +514,18 @@ SPECS["S551"] = SC(
         "A distance from the magnet is measured from the end of the pole pieces, along the beam in the case of the plate on the carriage.",
         "The carriage that carries that plate runs on a straight track and can be moved along the beam; the plate is at rest and perpendicular to the beam whenever atoms arrive.",
         "The plate on the pedestal can be slid along its pedestal, and the mirror on the bracket can be carried to another place.",
-        "An aluminium backing is fixed to the rear face of the plate on the carriage, on the side away from the magnet, and before any session it was {d2} cm deep; its depth can be changed while the front face of the plate stays where the carriage holds it.",
+        "An aluminium backing is fixed to the rear face of the plate on the carriage, on the side away from the magnet, and before any session the backing depth was {d2} cm; that backing depth can be changed while the front face of the plate stays where the carriage holds it.",
     ),
     isolation=("Neither the plate on the pedestal nor the mirror on the bracket lies in the path of the beam or changes the field between the pole pieces.",),
     tail=(),
     anchor="The strike position is recorded at the end of today's session. No measurement is made at any earlier time.",
     reorder=(2, 3),
     scene="A detector plate stands on a pedestal, and a viewing mirror is mounted on a bracket at one side.",
-    scene_values_text="Before any session, the distance from the magnet to the plate on the pedestal was {same} cm and the distance from the magnet to the mirror on the bracket was {diff} cm.",
+    scene_values_text="Before any session, the distance from the magnet to the plate on the pedestal was {same} cm and the distance from the magnet to the mirror on the bracket was {diff} cm; the backing depth behind the plate on the pedestal was {same_d2} cm and the backing depth behind the mirror on the bracket was {diff_d2} cm.",
     scene_values=((31.0, 26.0), (33.0, 28.0)),
-    dests=(
-        (("the plate on the carriage", "the plate on the pedestal", "the mirror on the bracket"),),
-        (("the plate resting on the carriage", "the plate resting on the pedestal", "the mirror resting on the bracket"), ("the plate mounted on the carriage", "the plate mounted on the pedestal", "the mirror mounted on the bracket"),),
-    ),
+    posture=(("located", "a flat detector plate on a carriage stood in the beam"), ("located", "A detector plate stands on a pedestal"), ("located", "a viewing mirror is mounted on a bracket")),
+    dests=dests_of(("the plate on the carriage", "the plate on the pedestal", "the mirror on the bracket"), (("located", "a flat detector plate on a carriage stood in the beam"), ("located", "A detector plate stands on a pedestal"), ("located", "a viewing mirror is mounted on a bracket"))),
+    valid=lambda v: v["x"] > 0 and v["d2"] > 0 and v["same"] > 0 and v["diff"] > 0,
     question="How far from the undeflected line do the atoms of one spin state strike the plate on the carriage?",
     state_question="What is the distance from the magnet to the plate on the carriage when the strike position is recorded?",
     state_prefix="The distance from the magnet to the plate on the carriage when the strike position is recorded is",
@@ -501,6 +555,7 @@ SPECS["S551"] = SC(
         "What is the depth of the backing behind the plate on the carriage when the strike position is recorded?",
         "The depth of the backing behind the plate on the carriage when the strike position is recorded is",
         bounds=((0.5, 25.0), (0.5, 25.0)), bound_reason="a solid backing of positive depth on a plate on a carriage",
+        scene=((6.5, 7.5), (6.8, 7.8)), count_noun="backing depth",
     ),
     scene_bounds=((5.0, 100.0), (5.0, 100.0)), scene_bound_reason="a plate or mirror 5 cm to 1 m from the magnet",
 )
@@ -524,12 +579,11 @@ SPECS["S606"] = SC(
     anchor="The ring is measured at the end of today's session. No measurement is made at any earlier time.",
     reorder=(0, 1),
     scene="A detector sits on a tray, and a camera is mounted on a frame at one side.",
-    scene_values_text="Before any session, the distance from the powder to the detector on the tray was {same} mm and the distance from the powder to the camera on the frame was {diff} mm.",
+    scene_values_text="Before any session, the distance from the powder to the detector on the tray was {same} mm and the distance from the powder to the camera on the frame was {diff} mm; the breadth of the detector on the tray was {same_d2} mm and the breadth of the camera on the frame was {diff_d2} mm.",
     scene_values=((320.0, 260.0), (340.0, 290.0)),
-    dests=(
-        (("the detector on the sled", "the detector on the tray", "the camera on the frame"),),
-        (("the detector mounted on the sled", "the detector mounted on the tray", "the camera mounted on the frame"), ("the detector standing on the sled", "the detector standing on the tray", "the camera standing on the frame"),),
-    ),
+    posture=(("located", "which stands perpendicular to the beam"), ("located", "A detector sits on a tray"), ("located", "a camera is mounted on a frame")),
+    dests=dests_of(("the detector on the sled", "the detector on the tray", "the camera on the frame"), (("located", "which stands perpendicular to the beam"), ("located", "A detector sits on a tray"), ("located", "a camera is mounted on a frame"))),
+    valid=lambda v: v["x"] >= 40.0 and v["same"] >= 40.0 and v["diff"] >= 40.0 and v["d2"] > 2 * v["x"] * math.tan(2 * math.asin(v["lam"] / (2 * v["a"] / math.sqrt(8)))),
     question="What is the radius of the ring from these planes on the detector on the sled?",
     state_question="What is the distance from the powder to the detector on the sled when the ring is measured?",
     state_prefix="The distance from the powder to the detector on the sled when the ring is measured is",
@@ -559,6 +613,7 @@ SPECS["S606"] = SC(
         "The breadth of the detector on the sled when the ring is measured is",
         bounds=((140.0, 400.0), (140.0, 400.0)),
         bound_reason="broader than the largest ring diameter of any distance used (about 132 mm), at most 0.4 m",
+        scene=((220.0, 196.0), (232.0, 208.0)), count_noun="breadth",
     ),
     scene_bounds=((40.0, 1000.0), (40.0, 1000.0)), scene_bound_reason="a detector or camera 4 cm to 1 m from the powder",
     widened=(40.0, 200.0, "first-order Bragg geometry r = D tan 2θ holds at any distance, and the base states that the panel holds the whole ring"),
@@ -587,12 +642,15 @@ SPECS["S620"] = SC(
     anchor="The swings are timed at the end of today's session. No measurement is made at any earlier time.",
     reorder=(0, 1),
     scene="A museum model of Cavendish's apparatus, with two large lead spheres on slides, stands by a window, and a teaching balance with two brass cylinders on slides stands by a door.",
-    scene_values_text="Before any session, each gap from the fibre of the museum model to its large spheres was {same} cm and each gap from the fibre of the teaching balance to its brass cylinders was {diff} cm.",
+    scene_values_text="Before any session, each gap from the fibre of the museum model to its large spheres was {same} cm and each gap from the fibre of the teaching balance to its brass cylinders was {diff} cm; each gap from the fibre of the museum model to its end stops was {same_d2} cm and each gap from the fibre of the teaching balance to its end stops was {diff_d2} cm.",
     scene_values=((22.0, 16.0), (24.0, 18.0)),
     dests=(
         (("the large spheres on the pendulum's slides", "the large spheres on the museum model's slides", "the brass cylinders on the teaching balance's slides"),),
         (("the large spheres of the pendulum", "the large spheres of the museum model", "the brass cylinders of the teaching balance"),),
     ),
+    posture=(("located", ""),) * 3,
+    valid=lambda v: (9.5 <= v["x"] <= 40.0 and 9.5 <= v["same"] <= 40.0 and 9.5 <= v["diff"] <= 40.0
+                     and v["d2"] - v["x"] > 100 * (3 * v["M"] / (4 * math.pi * 11340)) ** (1 / 3)),
     question="What is the period of the small swings of the arm of the pendulum?",
     state_question="What is the distance from the fibre to each large sphere of the pendulum when the swings are timed?",
     state_prefix="The distance from the fibre to each large sphere of the pendulum when the swings are timed is",
@@ -628,6 +686,7 @@ SPECS["S620"] = SC(
         bound_reason="the stop stays behind the large sphere (centre at most 13.9 cm, radius about 4 cm) and on the slide",
         dests=(("the end stops on the pendulum's slides",), ("the end stops of the pendulum",)),
         lure_noun="gap from the fibre to the end stops",
+        scene=((32.0, 26.0), (34.0, 27.0)),
     ),
     scene_bounds=((9.5, 40.0), (9.5, 40.0)), scene_bound_reason="weights on a slide, clear of the small spheres and on the apparatus",
 )
@@ -643,8 +702,8 @@ SPECS["S629"] = SC(
     ),
     link=(
         "The sphere in the chamber has an inner core with a heater of its own, thermally insulated from the outer shell, with no heat passing between the two; before any session the core temperature was {d2} K.",
-        "The controller can heat or cool the outer shell, and it brings the surface to its set temperature before any angle is read.",
-        "The sphere in the jar and the block in the oven each have their own setting for their set temperature.",
+        "The controller can heat or cool the outer shell, and it brings the surface to its set temperature before any angle is read; it does not set the core temperature.",
+        "The sphere in the jar and the block in the oven each have their own setting for their set temperature, apart from their core temperature.",
     ),
     isolation=("The jar and the oven are outside the chamber, and no light from the sphere in the jar or from the block in the oven reaches the bead.",),
     tail=(
@@ -655,12 +714,11 @@ SPECS["S629"] = SC(
     anchor="The angle is read at the end of today's session, once the bead has settled. No measurement is made at any earlier time.",
     reorder=(5, 6),
     scene="A small sphere with its own controller stands in a vacuum jar by a window, and a copper block with its own thermostat sits in an oven.",
-    scene_values_text="Before any session, the set temperature of the sphere in the jar was {same} K and the set temperature of the block in the oven was {diff} K.",
+    scene_values_text="Before any session, the set temperature of the sphere in the jar was {same} K and the set temperature of the block in the oven was {diff} K; the core temperature of the sphere in the jar was {same_d2} K and the core temperature of the block in the oven was {diff_d2} K.",
     scene_values=((900.0, 700.0), (950.0, 750.0)),
-    dests=(
-        (("the sphere in the chamber", "the sphere in the jar", "the block in the oven"),),
-        (("the sphere standing in the chamber", "the sphere standing in the jar", "the block standing in the oven"), ("the sphere sitting in the chamber", "the sphere sitting in the jar", "the block sitting in the oven"),),
-    ),
+    posture=(("located", "are both inside one evacuated chamber"), ("located", "stands in a vacuum jar"), ("located", "sits in an oven")),
+    dests=dests_of(("the sphere in the chamber", "the sphere in the jar", "the block in the oven"), (("located", "are both inside one evacuated chamber"), ("located", "stands in a vacuum jar"), ("located", "sits in an oven"))),
+    valid=lambda v: 300 < v["x"] < 4000 and 300 < v["d2"] < 4000 and 300 < v["same"] < 3000 and 300 < v["diff"] < 1358,
     question="Through what angle from the vertical does the light push the thread of the bead?",
     state_question="At what temperature does the controller hold the surface of the sphere in the chamber when the angle is read?",
     state_prefix="The temperature at which the controller holds the surface of the sphere in the chamber when the angle is read is",
@@ -691,6 +749,7 @@ SPECS["S629"] = SC(
         "What is the core temperature of the sphere in the chamber when the angle is read?",
         "The core temperature of the sphere in the chamber when the angle is read is",
         bounds=((300.0, 4000.0), (300.0, 4000.0)), bound_reason="an insulated core with its own heater, between room temperature and 4000 K",
+        scene=((1600.0, 1100.0), (1650.0, 1150.0)),
     ),
     scene_bounds=((300.0, 3000.0), (300.0, 1340.0)), scene_bound_reason="a heated sphere in a jar; a copper block below its melting point",
 )
@@ -718,12 +777,11 @@ SPECS["S656"] = SC(
     anchor="The depth of the peak is measured at the end of today's session, with the beam on. No measurement is made at any earlier time.",
     reorder=(4, 5),
     scene="A stack of bolus sheets rests on a board, a pile of towels sits on a chair, and a loose bundle of bolus sheets and a loose rigid spacer piece lie in a bin.",
-    scene_values_text="Before any session, the stack on the board was {same} cm thick and the pile on the chair was {diff} cm thick.",
+    scene_values_text="Before any session, the stack on the board was {same} cm thick and the pile on the chair was {diff} cm thick; the nozzle gap of the stack on the board was {same_d2} cm and the nozzle gap of the pile on the chair was {diff_d2} cm.",
     scene_values=((4.5, 12.5), (5.5, 13.0)),
-    dests=(
-        (("the stack on the couch", "the stack on the board", "the pile on the chair"),),
-        (("the stack resting on the couch", "the stack resting on the board", "the pile resting on the chair"), ("the stack standing on the couch", "the stack standing on the board", "the pile standing on the chair"),),
-    ),
+    posture=(("resting", "The stack on the couch stands in air"), ("resting", "rests on a board"), ("resting", "sits on a chair")),
+    dests=dests_of(("the stack on the couch", "the stack on the board", "the pile on the chair"), (("resting", "The stack on the couch stands in air"), ("resting", "rests on a board"), ("resting", "sits on a chair"))),
+    valid=lambda v: v["x"] > 0 and v["same"] > 0 and v["diff"] > 0 and v["d2"] > 0 and v["d2"] + v["x"] < v["dp"],
     question="At what depth below the surface of the water does the Bragg peak lie?",
     state_question="What is the thickness of the stack of bolus sheets on the couch when the depth of the peak is measured?",
     state_prefix="The thickness of the stack of bolus sheets on the couch when the depth of the peak is measured is",
@@ -757,6 +815,7 @@ SPECS["S656"] = SC(
         "What is the distance from the nozzle to the stack on the couch when the depth of the peak is measured?",
         "The distance from the nozzle to the stack on the couch when the depth of the peak is measured is",
         bounds=((1.0, 55.0), (1.0, 55.0)), bound_reason="the stack stays in the air space between the nozzle and the plate at 60 cm",
+        scene=((14.5, 16.5), (15.5, 17.5)),
     ),
     extra_fields=(("dp", (60.0, 60.0)),),  # nozzle to plate: stated, bounds where the stack can be, not used by the solver
     mover=("the {amt} {part} in the bin was fitted to {dest}",
@@ -779,29 +838,20 @@ CK: dict[str, dict] = {
     "S425": {"K": {"name": "breakdown field of the air", "unit": "MV/m",
                    "sentences": ("The sphere on the shelf has a few small burrs, and charge starts to leak from them in a surface field of {q}.",
                                  "Small burrs on the sphere on the shelf let charge start to leak away in a surface field of {q}."),
-                   "np": "{q}", "n_stems": ("an unrecorded strength", "a strength that nobody recorded", "a strength nobody wrote down",
-                                            "a wholly unrecorded strength", "a strength no one wrote down",
-                                            "an unrecorded and unknown strength", "a strength that went quite unrecorded",
-                                            "a strength that was never written down", "some strength that nobody has ever recorded"),
-                   "values": ((0.9, 1.1, 1.4, 1.8, 2.6), (0.8, 0.9, 1.2, 1.7, 2.3)), "heldout": ((1.2, 2.2), (0.7, 1.5)),
-                   "premises": ("A hollow metal sphere of radius",)}},
+                   "np": "{q}", "n_stems": stems("strength"),
+                   "values": ((1.1, 1.3, 1.4, 1.8, 2.6), (0.8, 0.9, 1.2, 1.7, 2.3)), "heldout": ((1.2, 2.2), (1.1, 1.5)),
+                   "premises": ("A hollow metal sphere of radius",), "kout": None,
+                   "kout_reason": ("Past the threshold the burrs would leak charge, which the base text rules out ('no charge "
+                                   "leaks away'), and no leak rate is stated, so the charge at the measurement is not fixed.")}},
     "S505": {"C": {"name": "density of the liquid", "unit": "kg/m^3",
                    "sentences": ("The delivered liquid has {q}.", "The liquid in use has been measured to have {q}."),
-                   "np": "a density of {q}", "n_stems": ("an unrecorded density", "a density that nobody recorded",
-                                            "a density nobody wrote down", "a density that went quite unrecorded",
-                                            "a density that was never written down", "some density that nobody has ever recorded",
-                                            "a density that nobody in the station recorded",
-                                            "a density that nobody at the station ever wrote down"),
+                   "np": "a density of {q}", "n_stems": stems("density"),
                    "values": ((640.0, 710.0, 790.0, 870.0, 960.0),) * 2, "heldout": ((680.0, 920.0),) * 2,
                    "premises": ("a liquid of constant density",)}},
     "S629": {"C": {"name": "length of the thread", "unit": "cm",
                    "sentences": ("The thread, from its clamp to the centre of the bead, has {q}.",
                                  "Measured from its clamp to the centre of the bead, the thread has {q}."),
-                   "np": "a length of {q}", "n_stems": ("an unrecorded length", "a length that nobody recorded", "a wholly unrecorded length",
-                                            "a length no one wrote down",
-                                            "a length nobody wrote down", "a length that went quite unrecorded",
-                                            "a length that was never written down", "some length that nobody has ever recorded",
-                                            "a length that nobody in the laboratory recorded"),
+                   "np": "a length of {q}", "n_stems": stems("length"),
                    "values": ((12.0, 15.0, 21.0, 28.0, 38.0),) * 2, "heldout": ((17.0, 32.0),) * 2,
                    "premises": ("hangs on a fine light thread",)}},
 }
@@ -900,11 +950,11 @@ CLAUSE_SETS = {
 }
 N_PHRASES = (
     "a bit", "a little", "some amount", "a small amount", "a modest amount", "an unstated amount", "a certain amount",
-    "a fairly small amount", "a very small amount", "a small unstated amount", "a rather modest amount", "an unrecorded amount",
-    "a small but unrecorded amount", "a fairly small unstated amount", "a rather small unrecorded amount", "some small amount",
-    "what was judged enough", "a small measured amount", "a not very large amount", "some amount or other",
-    "an amount that went unrecorded", "a small amount or so", "roughly a small amount", "more than a little",
-    "a modest, unrecorded amount", "an amount nobody wrote down",
+    "a fairly small amount", "a very small amount", "a small unstated amount", "a rather modest amount", "an amount not given",
+    "a fairly small unstated amount", "a rather small unstated amount", "some small amount",
+    "an amount that is not given", "an amount that is not stated", "a not very large amount", "some amount or other",
+    "an amount that is not given here", "a small amount or so", "more than a little", "a modest, unstated amount",
+    "an amount that is not stated here",
 )
 def mover_n_candidates(adjective: str) -> tuple[str, ...]:
     """Non-numeric stand-ins for the amount of a moved part (an adjective in front of the part's name)."""
@@ -915,7 +965,7 @@ def mover_n_candidates(adjective: str) -> tuple[str, ...]:
             f"{a}, unlabelled", f"{a} and unlabelled", f"rather {a}, unlabelled", f"fairly {a}, unlabelled", f"quite {a}",
             f"somewhat {a}", f"quite {a}, unmeasured", f"{a} but unmeasured", f"{a} and as yet unmeasured",
             f"fairly {a}, not yet measured", f"rather {a}, as yet unmeasured",
-            f"{a}, not measured", f"{a}, unlogged")
+            f"{a}, not measured", f"{a}, not yet weighed")
 
 
 # A08: explicit isolation clause (flagged by design; kept outside the shortcut gates)

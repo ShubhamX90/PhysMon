@@ -88,6 +88,10 @@ PAST = frozenset(k for k, (_o, _s, time) in KIND_INFO.items() if time == "earlie
 CUE_FAMILIES = ("R", "R_redone", "D0", "D1", "D2", "R_scene", "D1_scene", "D0_scene", "D2_scene", "C", "K")
 E_POSITION = "after"
 E_VALUE_INDEX = 2
+# amendment A12: the K sentence with a value past its threshold (family K; the regime switches and the gold changes)
+K_OUT_KIND = "K_out"
+K_OUT_VALUE_INDICES = (0, 2, 4)
+K_MARGIN = 0.20  # every K and K_out value is at least this far from its threshold, relative to the threshold
 RATIO_RANGE = (1.2, 6.0)
 
 
@@ -103,6 +107,8 @@ def family_of(kind: str) -> str:
     base = kind[2:] if kind.startswith("N_") else kind
     if base in ("C", "K"):
         return base
+    if base == K_OUT_KIND:
+        return "K"
     for name in ("R_redone", "R_scene", "D1_scene", "D0_scene", "D2_scene", "D0", "D1", "D2"):
         if base.startswith(name):
             return name
@@ -212,7 +218,12 @@ class Ctx:
         self.d2_base = None if sd.d2 is None else sd.d2.base[instance]
         fields = {n.name: dg.input_text(self.structure, n.name, self.display[n.name]) for n in self.structure.inputs}
         fields.update(same=fmt_num(same), diff=fmt_num(diff), d2="" if sd.d2 is None else fmt_num(self.d2_base))
-        self.extra = {name: values[instance] for name, values in sd.extra_fields}
+        extra_fields = sd.extra_fields
+        if sd.d2 is not None and sd.d2.scene:
+            # amendment A12: the scene objects have stated values of the D2 attribute too (context only, never changed)
+            extra_fields = (*extra_fields, *((name, tuple(pair[j] for pair in sd.d2.scene))
+                                             for j, name in enumerate(D2_SCENE_FIELDS)))
+        self.extra = {name: values[instance] for name, values in extra_fields}
         fields.update({name: fmt_num(v) for name, v in self.extra.items()})
         self.signs = sd.signs if sd.signs_i is None else sd.signs_i[instance]
         self.lo, self.hi = (sd.lo, sd.hi) if sd.range_i is None else sd.range_i[instance]
@@ -397,6 +408,9 @@ def base_templates(sd: Any) -> tuple[str, ...]:
     return (sd.opener, sd.scene, sd.scene_values_text, *sd.head, *sd.link, *sd.isolation, *sd.tail, sd.anchor)
 
 
+D2_SCENE_FIELDS = ("same_d2", "diff_d2")
+
+
 def check_displayed_numerals(sid: str, sd: Any, fields: dict[str, str]) -> None:
     """The build fails on a numeral written into a base text: every digit has to be rendered from a typed input."""
 
@@ -422,6 +436,9 @@ def displayed_inputs(ctx: Ctx) -> dict[str, Any]:
             continue
         if name in ("same", "diff"):
             unit, kind, text, value = ctx.unit, "attribute", f"value of the {name} scene object", ctx.scene_base[name]
+        elif name in D2_SCENE_FIELDS:
+            unit, kind, value = ctx.sd.d2.unit, "attribute", ctx.extra[name]
+            text = f"value of the D2 attribute of the {name.split('_')[0]} scene object"
         elif name == "d2" and ctx.sd.d2 is not None:
             continue  # rendered from the D2 node, which the graph above already holds under its own name
         else:
@@ -681,6 +698,10 @@ def _gold_trace(ctx: Ctx, kind: str, sign: int, value: float | None, ck: dict | 
     elif kind == "K":
         out["statement"] = f"{ck['name']}: the regime predicate holds, so it does not enter the target."
         out["predicate"] = ck["spec"].predicate
+    elif kind == K_OUT_KIND:
+        out["statement"] = f"{ck['name']}: the regime predicate fails, so the out-of-regime law gives the target."
+        out["predicate"] = ck["spec"].predicate
+        out["law"] = ck["kout_law"]
     else:
         out["statement"] = f"The stated change has no path to the target: {ctx.input_name} keeps its base value."
     return out
@@ -990,7 +1011,88 @@ def ck_cells(ctx: Ctx, toks: dict[str, sp.Tok]) -> list[dict[str, Any]]:
                         tokenizers_matched=names, n_of=stratum if vi is None else None,
                         n_matched=ok if vi is None else None, regime_checks=checks,
                         provenance=provenance("v1_reused", "study" if vi is not None else "non_numeric")))
+        if stratum == "K" and entry.get("kout"):
+            rows += k_out_cells(ctx, toks, entry, spec)
     return rows
+
+
+def k_out_gold(ctx: Ctx, entry: dict, value: float) -> float:
+    """Gold of the counter-regime branch (target display unit), evaluated on the graph's node values."""
+
+    return dm.from_si(rv._eval_expr(entry["kout_law"], ctx.structure, node_values(ctx, ctx.si),
+                                    dm.to_si(value, entry["unit"])), ctx.target_unit)
+
+
+def k_out_cells(ctx: Ctx, toks: dict[str, sp.Tok], entry: dict, spec: Any) -> list[dict[str, Any]]:
+    """Amendment A12: the K sentences with a value past the threshold, at study value indices 0, 2 and 4. No changeable input
+    moves, so Q_state keeps the stated value; like a numeric K cell, the cell has no other-object questions."""
+
+    rows = []
+    unit = entry["unit"]
+    ck = {"name": entry["name"], "spec": spec, "kout_law": entry["kout_law"]}
+    for k, template in enumerate(entry["sentences"]):
+        head, tail = template.split("{q}")
+        for p, position in enumerate(POSITIONS):
+            order = combo_order(k, 0, p)
+            for vi, value in zip(K_OUT_VALUE_INDICES, entry["kout"][ctx.instance], strict=True):
+                sentence, slots = ck_sentence(entry, head, tail, fmt_num(value), None)
+                gold = k_out_gold(ctx, entry, value)
+                # a misuse that gives the right answer under the switched law is not a misuse here
+                foils = {name: f for name, f in ctx.misuse(value, unit).items()
+                         if not math.isclose(f, gold, rel_tol=sc.REL_TOL, abs_tol=sc.ABS_TOL)}
+                foils["wrong_regime"] = ctx.base_gold  # the in-regime law used although the condition fails
+                holds = bool(rv._eval_expr(spec.predicate, ctx.structure, node_values(ctx, ctx.si),
+                                           dm.to_si(value, unit)) > 0.5)
+                checks = {"predicate_holds": holds,
+                          ctx.bundle.k_ratio_key: round(value / ctx.bundle.k_boundary(ctx), 3)}
+                rows.append(make_cell(
+                    ctx, cell_id=f"M:{ctx.sid}:i{ctx.instance}:{K_OUT_KIND}:z{vi}:r{k}:{position}", tier="M",
+                    kind=K_OUT_KIND, position=position, sentence=sentence, slots=slots, order=order, gold=gold,
+                    applies_to_tiers=["M", "E"], cell_class="primary", realization_id=f"r{k}", body_form="v1", frame=None,
+                    lure=None, value_index=vi, value=value, unit=unit, queries=None, held_out=False, sign=None,
+                    persistence=None, time=None, object="same_system", scene_level=None, similarity=None, foils=foils,
+                    placebo=None, placebo_type=None, foils_by_value=None,
+                    confounded=sp.separation(gold, foils, None), confounded_by_value=None,
+                    gold_trace=gold_trace(ctx, K_OUT_KIND, 1, None, ck), premises=premises(ctx, entry["premises"]),
+                    certificate_physics=f"A12 out-of-regime law {entry['kout_law']}: {entry['kout_reason']}",
+                    d_new_input_node=None, tokenizers_matched=list(toks), n_of=None, n_matched=None,
+                    regime_checks=checks, provenance=provenance("v1_reused", "study")))
+    return rows
+
+
+def k_out_certificate(ctx: Ctx) -> dict[str, Any]:
+    """Certificate of the K_out values of one structure and instance: the counter-regime branch as a graph (q an input, the
+    target replaced by the law) against an independent solver route, the predicate false at every value, the margin, and two
+    mutants that must be caught (a graph that ignores the switch; a value moved back inside the regime)."""
+
+    entry = ctx.bundle.ck.get(ctx.sid, {}).get("K")
+    if entry is None:
+        return {"feasible": False, "reason": "no K cell"}
+    if not entry.get("kout"):
+        return {"feasible": False, "reason": entry["kout_reason"]}
+    _wrapped, spec = ctx.bundle.ck_spec(ctx.sid, "K")
+    env = node_values(ctx, ctx.si)
+    boundary = ctx.bundle.k_boundary(ctx)
+    values = []
+    for vi, value in zip(K_OUT_VALUE_INDICES, entry["kout"][ctx.instance], strict=True):
+        q_si = dm.to_si(value, entry["unit"])
+        graph = k_out_gold(ctx, entry, value)
+        solver = entry["kout_route"](ctx, value)
+        inside = 2 * boundary  # mutant: the same sentence with a value inside the regime keeps the base gold
+        values.append({
+            "value_index": vi, "value": value, "gold": graph, "solver_gold": solver,
+            "routes_agree": math.isclose(graph, solver, rel_tol=1e-6, abs_tol=1e-9),
+            "predicate_false": not bool(rv._eval_expr(spec.predicate, ctx.structure, env, q_si) > 0.5),
+            "value_over_boundary": round(value / boundary, 4),
+            "margin_ok": value / boundary <= 1 - K_MARGIN + 1e-9,
+            "answer_moves": abs(graph - ctx.base_gold) > sc.MIN_SEPARATION * abs(ctx.base_gold),
+            "mutant_in_regime_law_caught": not math.isclose(ctx.base_gold, solver, rel_tol=sc.REL_TOL, abs_tol=sc.ABS_TOL),
+            "mutant_value_inside_regime_holds": bool(rv._eval_expr(spec.predicate, ctx.structure, env,
+                                                                  dm.to_si(inside, entry["unit"])) > 0.5)})
+    checks = ("routes_agree", "predicate_false", "margin_ok", "answer_moves", "mutant_in_regime_law_caught",
+              "mutant_value_inside_regime_holds")
+    return {"feasible": True, "law": entry["kout_law"], "predicate": spec.predicate, "boundary": boundary,
+            "reason": entry["kout_reason"], "values": values, "passed": all(v[c] for v in values for c in checks)}
 
 
 def ck_sentence(entry: dict, head: str, tail: str, amt: str | None, phrase: str | None) \
@@ -1407,10 +1509,13 @@ def build_pairs(rows: list[dict[str, Any]], minimal_movers: frozenset = frozense
     # C and K: value twins and N twins
     ck: dict[tuple, dict] = {}
     ck_n: dict[tuple, list[dict]] = {}
+    k_out: dict[tuple, dict] = {}
     for r in rows:
         if r["tier"] == "M" and r["cell_class"] == "primary" and r["kind_family"] in ("C", "K"):
             key = (r["structure_id"], r["instance"], r["realization_id"], r["position"], r["kind_family"])
-            if r["value_index"] is None:
+            if r["kind"] == K_OUT_KIND:
+                k_out[(*key, r["value_index"])] = r
+            elif r["value_index"] is None:
                 ck_n.setdefault(key, []).append(r)
             else:
                 ck[(*key, r["value_index"])] = r
@@ -1421,6 +1526,13 @@ def build_pairs(rows: list[dict[str, Any]], minimal_movers: frozenset = frozense
             for w in STUDY:
                 if w > vi:
                     add("T-value", a, ck[(*key, w)], ["amt"], True)
+    # the same sentence on the two sides of the threshold (A12), and value twins past it
+    for (*key, vi), b in sorted(k_out.items()):
+        add("T-regime", ck[(*key, vi)], b, ["amt"], False)
+        for w in K_OUT_VALUE_INDICES:
+            if w > vi:
+                other = k_out[(*key, w)]
+                add("T-value", b, other, ["amt"], math.isclose(b["gold_value"], other["gold_value"], rel_tol=1e-12))
     pairs += natural_n_pairs(rows)
     pairs += control_pairs(rows)
     return sp.number_pairs(rows, pairs)
@@ -1629,6 +1741,36 @@ def pilot_regime_check(ctx: Ctx) -> dict[str, Any]:
     return {"ok": all(x["ok"] for x in out), "checks": out}
 
 
+def validity_state(ctx: Ctx, **changed: float) -> dict[str, float]:
+    """Every quantity of the scenario, display units, as the structure's `valid` predicate reads it."""
+
+    state = {**ctx.display, **ctx.extra, "x": ctx.x, "same": ctx.scene_base["same"], "diff": ctx.scene_base["diff"],
+             "d2": ctx.d2_base}
+    return {**state, **changed}
+
+
+def validity_checks(ctx: Ctx, rows: list[dict]) -> dict[str, Any]:
+    """Amendment A12: the structure's own physical-validity predicate at every value index (0-6) and direction of every
+    changeable quantity, and in the state that every cell of this instance describes."""
+
+    valid = ctx.sd.valid
+    if valid is None:
+        return {"ok": False, "reason": "no validity predicate declared", "n_checked": 0, "failures": []}
+    states = [("base", validity_state(ctx))]
+    key = {"R": "x", "same": "same", "diff": "diff", "D2": "d2"}
+    for attribute, base, directions in ctx.changeable():
+        for vi, v in enumerate(ctx.values):
+            for sign in directions:
+                states.append((f"{attribute} z{vi} {sign:+d}", validity_state(ctx, **{key[attribute]: base + sign * v})))
+    for r in rows:
+        changed = {"x": r["q_state"]["gold_value"]}
+        changed.update({key[a]: r[label]["gold_value"] for label, a in (("q_same", "same"), ("q_diff", "diff"), ("q_d2", "D2"))
+                        if r[label] is not None})
+        states.append((r["cell_id"], validity_state(ctx, **changed)))
+    failures = [where for where, state in states if not valid(state)]
+    return {"ok": not failures, "n_checked": len(states), "failures": failures[:20]}
+
+
 def certificate(ctx: Ctx) -> dict[str, Any]:
     """Per structure and instance: physics checks of every value and direction, D2 graph certificate, premises, base text."""
 
@@ -1666,6 +1808,10 @@ def certificate(ctx: Ctx) -> dict[str, Any]:
     base_text = " ".join(ctx.base_sentences)
     stated = {n.name: dg.input_text(ctx.structure, n.name, ctx.display[n.name]) in base_text for n in ctx.structure.inputs}
     v1 = v1_no_cue(ctx)
+    k_out = k_out_certificate(ctx)
+    feasibility = dict(ctx.bundle.feasibility(ctx.sid))
+    if "K" in ctx.bundle.ck.get(ctx.sid, {}):
+        feasibility["K_out"] = {"feasible": k_out["feasible"], "reason": k_out["reason"]}
     d2_ok = not d2["feasible"] if sd.d2 is None else (
         not d2["ancestor_of_target"] and d2["gold_unchanged"] and d2["same_unit_as_R"] and d2["changed_values_positive"])
     passed = (all(r["routes_agree"] and r["separated_3x_tol"] and r["gold_positive"] and r["physical"]
@@ -1673,7 +1819,8 @@ def certificate(ctx: Ctx) -> dict[str, Any]:
               and d2_ok and d2["base_graph_certificate"] == "SOLVER_CERTIFIED"
               and all(p["present"] for group in tags.values() for p in group)
               and regime["ok"] and scene["ok"] and all(stated.values()) and v1["gold_equal"]
-              and all(b["ok"] for b in bounds) and len(set(stated_values.values())) == len(stated_values))
+              and all(b["ok"] for b in bounds) and len(set(stated_values.values())) == len(stated_values)
+              and (not k_out["feasible"] or k_out["passed"]))
     return {"structure_id": ctx.sid, "instance": ctx.instance, "signs": list(ctx.signs), "sign_note": sd.sign_note,
             "bound_checks": bounds, "stated_values": stated_values,
             "cue_unit": ctx.unit, "base_input": ctx.x, "base_gold": ctx.base_gold, "values": values,
@@ -1683,7 +1830,7 @@ def certificate(ctx: Ctx) -> dict[str, Any]:
                                "head": ctx.head, "link": ctx.link, "tail": ctx.tail, "anchor": ctx.anchor},
             "scene_sentence": ctx.scene_sentence, "value_sentence": ctx.value_sentence, "link_sentences": ctx.link,
             "isolation_statements": ctx.isolation, "base_notes": list(sd.base_notes), "realizations": ctx.realizations,
-            "feasibility": ctx.bundle.feasibility(ctx.sid),
+            "feasibility": feasibility, "k_out": k_out,
             "domain": {"input": ctx.input_name, "declared": list(ctx.node.domain or ()), "used": list(ctx.domain or ()),
                        "widened": bool(sd.widened), "reason": sd.widened[2] if sd.widened else None, "regime": regime},
             "scene_values": scene, "passed": bool(passed)}
@@ -1709,7 +1856,10 @@ def build_all(toks: dict[str, sp.Tok] | None = None, ids: tuple[str, ...] | None
             built += controls + natural_cells(ctx)
             rows += built
             dropped += [{"structure_id": sid, "instance": instance, **d} for d in out]
-            certificates.append(certificate(ctx))
+            validity = validity_checks(ctx, built)
+            if not validity["ok"]:
+                raise ValueError(f"{sid} i{instance}: physically invalid state: {validity}")
+            certificates.append({**certificate(ctx), "validity": validity})
             if verbose:
                 print(f"built {sid} i{instance}: {len(built)} cells, values {ctx.values}", flush=True)
     pairs = build_pairs(rows, frozenset(minimal))

@@ -102,6 +102,13 @@ def main() -> int:
     save("lexical_baseline", chk.lexical_baseline(rows))
     save("shortcut_change_destination", chk.shortcut_gate(rows))
     save("state_oracle", chk.state_oracle_gate(rows))
+    save("slot_balance", chk.slot_gate(rows))
+    save("mention_count", chk.count_gate(rows, certificates))
+    save("posture", chk.posture_gate(rows, certificates))
+    save("k_margin", chk.margin_gate(rows))
+    save("d2_same_object", chk.d2_object_gate(certificates))
+    save("physically_valid", chk.validity_gate(certificates))
+    save("k_out", chk.k_out_report(rows, certificates))
     if not args.skip_classifier:
         save("tier_e_classifier", chk.tier_e_classifier(rows))
     save("gates", {"gates": gates, "n_pass": sum(gates.values()), "n": len(gates)})

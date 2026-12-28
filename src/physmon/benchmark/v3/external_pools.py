@@ -235,3 +235,23 @@ def pool_orders(rows: list[dict]) -> dict[str, list[str]]:
     """For each pool, its eligible candidate ids in the fixed order (block-2 draws take a prefix of each)."""
     order = fixed_order(rows)
     return {name: [r["source_id"] for r in order if pred(r)] for name, (_, pred) in POOLS.items()}
+
+
+EPC_D_PER_SOURCE = 30
+
+
+def epc_order(order_ids: list[dict]) -> list[dict]:
+    """A10 addendum: EPC draws from the BACK of the committed order and block 2 from the front, so the two never meet."""
+
+    return list(reversed(order_ids))
+
+
+def epc_d(order_rows: list[dict], per_source: int = EPC_D_PER_SOURCE) -> dict[str, list[str]]:
+    """EPC-D feasibility sample: the first `per_source` candidates of each source in the EPC (reversed) order."""
+
+    out: dict[str, list[str]] = {}
+    for r in epc_order(order_rows):
+        ids = out.setdefault(r["source"], [])
+        if len(ids) < per_source:
+            ids.append(r["source_id"])
+    return out

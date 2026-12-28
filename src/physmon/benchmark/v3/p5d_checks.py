@@ -129,7 +129,7 @@ def unknown_names(certificates: list[dict]) -> list[str]:
         refs = [*sd.scene_refs, *(x for real in c["realizations"] for x in
                                   (real["target"], real["same"], real["diff"], real["d2_dest"]))]
         for ref in refs:
-            new = [w for w in WORD.findall(ref.lower()) if w not in known | FUNCTION_WORDS
+            new = [w for w in WORD.findall(ref.lower()) if w not in known | FUNCTION_WORDS | PARTICIPLES  # G-posture checks them
                    and w.rstrip("s") not in known and w + "s" not in known]
             if new:
                 out.append(f"{c['structure_id']}: {ref!r} uses {new}, which the base text never does")
@@ -303,7 +303,11 @@ def twin_diff_gate(cells: dict, pairs: list[dict]) -> dict[str, Any]:
                 ok &= diff
         same = math.isclose(a["gold_value"], b["gold_value"], rel_tol=1e-12)
         state_same = math.isclose(a["q_state"]["gold_value"], b["q_state"]["gold_value"], rel_tol=1e-12)
-        relation = same == pair["expect_same_gold"] == state_same
+        if p5c.K_OUT_KIND in (a["kind"], b["kind"]):
+            # past the threshold the gold changes although no input does (amendment A12): the state stays the same
+            relation = same == pair["expect_same_gold"] and state_same
+        else:
+            relation = same == pair["expect_same_gold"] == state_same
         row["gold_relation_ok"] += relation
         if not (ok and relation):
             failures.append({"pair_id": pair["pair_id"], "a": pair["a"], "b": pair["b"], "diff_ok": ok,
@@ -805,6 +809,255 @@ def values_report(rows: list[dict], certificates: list[dict], models: list[str])
                                                  and r["cell_class"] == "primary"})
     out["n_study_R_cells"] = len(study)
     return out
+
+
+# --- amendment A12: slot, count, posture, margin, D2-owner and validity gates ----------------------------------------------------
+
+SLOT_MARGIN = 0.01  # G-slot
+COUNT_MARGIN = 0.03  # G-count
+PARTICIPLES = frozenset(w for words in ss.POSTURE_WORDS.values() for w in words)
+
+
+def _dest_text(r: dict) -> str:
+    return r["sentence"][slice(*r["slot_spans"]["dest"])].lower()
+
+
+def _plain_dest(text: str) -> str:
+    return " ".join(w for w in text.split() if w not in PARTICIPLES)
+
+
+def slot_features(r: dict) -> dict[str, str]:
+    """The categorical slot features of one factorial cell (G-slot)."""
+
+    dest = _dest_text(r)
+    preps = re.findall(r"\b(on|in|by|of|at|under|inside)\b", dest)
+    return {"preposition": preps[-1] if preps else "none", "place_noun": dest.split()[-1],
+            "participle": next((w for w in dest.split() if w in PARTICIPLES), "none"), "body_frame": r["body_form"],
+            "lead": r["sentence"][slice(*r["slot_spans"]["lead"])], "scene_order": r["scene_order"]}
+
+
+def _rates(keys: list, y: list[int]) -> dict:
+    total: Counter = Counter(keys)
+    pos: Counter = Counter()
+    for k, v in zip(keys, y, strict=True):
+        pos[k] += v
+    return {k: pos[k] / total[k] for k in total}
+
+
+def slot_gate(rows: list[dict]) -> dict[str, Any]:
+    """G-slot: for each categorical slot feature alone, the timing oracle plus that feature has an AUROC at most the
+    oracle's plus 0.01. Read two ways, both gated: grouped by structure (each structure predicted from the others), and pooled
+    over all structures with the values that occur in one structure only put together (no classifier can carry such a value
+    from one structure to another); the second is exact where the first can be optimistic under exact balance."""
+
+    cells = [r for r in rows if is_factorial(r)]
+    y = [int(r["expected_effect"] == "changes") for r in cells]
+    state = [p5c.KIND_INFO[r["kind"]][1] for r in cells]
+    group = [r["structure_id"] for r in cells]
+    features = [slot_features(r) for r in cells]
+    oracle = float(roc_auc_score(y, [_rates(state, y)[s] for s in state]))
+    out: dict[str, Any] = {}
+    for name in features[0]:
+        value = [f[name] for f in features]
+        owners: dict = defaultdict(set)
+        for v, g in zip(value, group, strict=True):
+            owners[v].add(g)
+        pooled_value = [v if len(owners[v]) > 1 else "(one structure only)" for v in value]
+        keys = list(zip(state, pooled_value, strict=True))
+        table = _rates(keys, y)
+        pooled = float(roc_auc_score(y, [table[k] for k in keys]))
+        predicted = [0.0] * len(cells)
+        for held in sorted(set(group)):
+            train = [i for i, g in enumerate(group) if g != held]
+            by_state = _rates([state[i] for i in train], [y[i] for i in train])
+            by_value = _rates([(state[i], value[i]) for i in train], [y[i] for i in train])
+            for i, g in enumerate(group):
+                if g == held:
+                    predicted[i] = by_value.get((state[i], value[i]), by_state.get(state[i], 0.5))
+        grouped = float(roc_auc_score(y, predicted))
+        out[name] = {"n_values": len(owners), "n_values_in_several_structures": sum(len(v) > 1 for v in owners.values()),
+                     "auroc_grouped": round(grouped, 4), "auroc_pooled": round(pooled, 4),
+                     "pass": max(grouped, pooled) <= oracle + SLOT_MARGIN}
+    # how often each preposition and place noun names a target and a scene object
+    roles: dict = {"preposition": defaultdict(Counter), "place_noun": defaultdict(Counter)}
+    for r, f in zip(cells, features, strict=True):
+        obj = p5c.KIND_INFO[r["kind"]][0]
+        if obj in ("R", "D0"):
+            for name in roles:
+                roles[name][f[name]]["target" if obj == "R" else "scene"] += 1
+    return {"n_cells": len(cells), "oracle_auroc": round(oracle, 4), "maximum_auroc": round(oracle + SLOT_MARGIN, 4),
+            "features": out, "cells_by_role": {k: {w: dict(c) for w, c in sorted(v.items())} for k, v in roles.items()},
+            "gate_pass": all(x["pass"] for x in out.values())}
+
+
+def count_nouns(sd: Any) -> tuple[str, str]:
+    return sd.count_noun or sd.attr_noun[0], (sd.d2.count_noun or sd.d2.attr_noun[0]) if sd.d2 is not None else ""
+
+
+def count_gate(rows: list[dict], certificates: list[dict]) -> dict[str, Any]:
+    """G-count: the rule timing x most-mentioned attribute scores at most the timing oracle plus 0.03, and each structure
+    names the D2 attribute as often as the R attribute. The object part of the rule is reported, not gated."""
+
+    bases, counts, refs = {}, {}, {}
+    for c in certificates:
+        sid, i = c["structure_id"], c["instance"]
+        sd = p5c.active().specs[sid]
+        base = " ".join(s for part in c["base_sentences"].values() for s in ([part] if isinstance(part, str) else part)).lower()
+        bases[(sid, i)] = base
+        refs[sid] = sd.dests[0][0]
+        if sd.d2 is not None:
+            counts[(sid, i)] = tuple(base.count(noun.lower()) for noun in count_nouns(sd))
+    y, active, attr, obj, both = [], [], [], [], []
+    for r in rows:
+        key = (r["structure_id"], r["instance"])
+        kind = r.get("kind", "")
+        if r["tier"] != "M" or kind.startswith("N_") or key not in counts or r["kind_family"] in ("C", "K", "control"):
+            continue
+        if "dest" not in r["slot_spans"]:
+            continue
+        d2 = r["kind_family"].startswith("D2")
+        on = int(p5c.state_of(r.get("control_of") or kind) in ("persist", "redo"))
+        most_attr = int(counts[key][int(d2)] == max(counts[key]))
+        dest = _plain_dest(_dest_text(r))
+        base = bases[key]
+        most_obj = int(base.count(dest) == max(base.count(x.lower()) for x in refs[r["structure_id"]]))
+        y.append(int(r["expected_effect"] == "changes"))
+        active.append(on)
+        attr.append(on * most_attr)
+        obj.append(on * most_obj)
+        both.append(on * most_attr * most_obj)
+    if not y:  # no structure here has a D2 value: nothing to count
+        return {"n_cells": 0, "structures_with_unequal_mentions": [], "gate_pass": True}
+    oracle = float(roc_auc_score(y, active))
+    scores = {name: float(roc_auc_score(y, x)) for name, x in (("attribute", attr), ("object", obj), ("object_and_attribute", both))}
+    unequal = sorted({sid for (sid, _i), (a, b) in counts.items() if a != b})
+    return {"n_cells": len(y), "oracle_auroc": round(oracle, 4), "maximum_auroc": round(oracle + COUNT_MARGIN, 4),
+            "auroc": {k: round(v, 4) for k, v in scores.items()},
+            "accuracy_of_the_full_rule": round(sum(a == b for a, b in zip(both, y, strict=True)) / len(y), 4),
+            "mentions_R_and_D2": {f"{sid} i{i}": list(v) for (sid, i), v in sorted(counts.items())},
+            "counted_as": {sid: list(count_nouns(p5c.active().specs[sid])) for sid, _i in sorted(counts)},
+            "structures_with_unequal_mentions": unequal,
+            "gate_pass": scores["attribute"] <= oracle + COUNT_MARGIN and not unequal}
+
+
+def posture_problems(sid: str, base: str) -> list[str]:
+    """The declared posture of each object against the words of the base text that are said to support it."""
+
+    sd = p5c.active().specs[sid]
+    out = []
+    if len(sd.posture) != 3:
+        return [f"{sid}: no posture for the three objects"]
+    for name, (posture, evidence) in zip(("target", "same", "diff"), sd.posture, strict=True):
+        if posture not in ss.POSTURE_WORDS:
+            out.append(f"{sid} {name}: unknown posture {posture!r}")
+        elif evidence and evidence not in base:
+            out.append(f"{sid} {name}: {evidence!r} is not in the base text")
+        else:
+            admitted = [v for pattern, v in ss.POSTURE_EVIDENCE.items() if re.search(pattern, evidence)]
+            if any(posture not in v for v in admitted) and posture != "located":
+                out.append(f"{sid} {name}: {posture!r} does not fit {evidence!r}")
+            if not admitted and posture not in ss.UNSTATED_POSTURE:
+                out.append(f"{sid} {name}: {posture!r} is not stated by {evidence!r}")
+    return out
+
+
+def posture_gate(rows: list[dict], certificates: list[dict]) -> dict[str, Any]:
+    """G-posture: every participle of a destination is one of the declared posture of that object, and the declared posture
+    fits the verb of the object's sentence."""
+
+    errors: list[str] = []
+    refs: dict = {}
+    for c in certificates:
+        sid = c["structure_id"]
+        base = " ".join(s for part in c["base_sentences"].values() for s in ([part] if isinstance(part, str) else part))
+        errors += posture_problems(sid, base)
+        for real in c["realizations"]:
+            for at, key in enumerate(("target", "same", "diff")):
+                refs.setdefault(sid, {})[_plain_dest(real[key].lower())] = at
+    n, used = 0, Counter()
+    for r in rows:
+        if "dest" not in r["slot_spans"]:
+            continue
+        sid, dest = r["structure_id"], _dest_text(r)
+        words = [w for w in dest.split() if w in PARTICIPLES]
+        if not words:
+            continue
+        n += 1
+        used.update(words)
+        at = refs[sid].get(_plain_dest(dest))
+        sd = p5c.active().specs[sid]
+        if at is None or len(sd.posture) != 3 or any(w not in ss.POSTURE_WORDS[sd.posture[at][0]] for w in words):
+            errors.append(f"{r['cell_id']}: {dest!r} does not carry the participle of its posture")
+    return {"n_cells_with_a_participle": n, "participles": dict(sorted(used.items())), "n_errors": len(errors),
+            "errors": errors[:30], "gate_pass": not errors}
+
+
+def margin_gate(rows: list[dict]) -> dict[str, Any]:
+    """G-margin: every K and K_out value is at least 20 % from its threshold, on the right side of the condition."""
+
+    key = p5c.active().k_ratio_key
+    seen: dict = {}
+    failures = []
+    for r in rows:
+        if r["kind"] not in ("K", p5c.K_OUT_KIND) or r["value"] is None or r["cell_class"] != "primary":
+            continue
+        ratio, holds = r["regime_checks"][key], r["regime_checks"]["predicate_holds"]
+        ok = (holds and ratio >= 1 + p5c.K_MARGIN - 1e-9) if r["kind"] == "K" else \
+            (not holds and ratio <= 1 - p5c.K_MARGIN + 1e-9)
+        seen[(r["structure_id"], r["instance"], r["kind"], r["value"])] = ratio
+        if not ok:
+            failures.append({"cell_id": r["cell_id"], "ratio": ratio, "predicate_holds": holds})
+    nearest = {}
+    for (sid, _i, kind, _v), ratio in seen.items():
+        entry = nearest.setdefault(f"{sid} {kind}", ratio)
+        nearest[f"{sid} {kind}"] = min(entry, ratio) if kind == "K" else max(entry, ratio)
+    return {"margin": p5c.K_MARGIN, "n_values": len(seen), "nearest_value_over_threshold": dict(sorted(nearest.items())),
+            "n_failures": len(failures), "failures": failures[:20], "gate_pass": not failures}
+
+
+def d2_object_gate(certificates: list[dict]) -> dict[str, Any]:
+    """G-d2-same-object: the D2 event is stated at the target (the same place as the R event), and the D2 question asks
+    about it."""
+
+    errors, n = [], 0
+    for c in certificates:
+        sd = p5c.active().specs[c["structure_id"]]
+        if sd.d2 is None:
+            continue
+        n += 1
+        # the target's own name, without its place: "long pipe" of "the long pipe on the rack"
+        names = {re.split(r" (?:on|in|by|at|under) ", _plain_dest(real["target"].lower()))[0].removeprefix("the ")
+                 for real in c["realizations"]}
+        # "the large spheres of the pendulum": the pendulum is the system whose end stops D2 moves
+        names |= {m.group(1) for real in c["realizations"] if (m := re.search(r" of the (\w+)$", real["target"]))}
+        for real in c["realizations"]:
+            if real["d2_dest"].split()[-1] != real["target"].split()[-1]:
+                errors.append(f"{c['structure_id']}: D2 is changed at {real['d2_dest']!r}, the target is {real['target']!r}")
+        if not any(re.search(rf"\b{re.escape(x)}\b", sd.d2.question.lower()) for x in names):
+            errors.append(f"{c['structure_id']}: the D2 question does not name the target: {sd.d2.question!r}")
+    return {"n_certificates_with_d2": n, "n_errors": len(errors), "errors": errors[:20], "gate_pass": not errors}
+
+
+def validity_gate(certificates: list[dict]) -> dict[str, Any]:
+    """Each structure's own physical-validity predicate at every value index, direction and cell state."""
+
+    failed = [{"structure_id": c["structure_id"], "instance": c["instance"], "failures": c["validity"]["failures"]}
+              for c in certificates if not c["validity"]["ok"]]
+    return {"n_certificates": len(certificates), "n_states_checked": sum(c["validity"]["n_checked"] for c in certificates),
+            "failed": failed[:20], "gate_pass": not failed}
+
+
+def k_out_report(rows: list[dict], certificates: list[dict]) -> dict[str, Any]:
+    cells = Counter(r["structure_id"] for r in rows if r["kind"] == p5c.K_OUT_KIND)
+    out = {}
+    for c in certificates:
+        entry = out.setdefault(c["structure_id"], {"feasible": c["k_out"]["feasible"], "reason": c["k_out"]["reason"],
+                                                   "n_cells": cells[c["structure_id"]], "instances": {}})
+        if c["k_out"]["feasible"]:
+            entry["instances"][str(c["instance"])] = [(v["value"], v["gold"]) for v in c["k_out"]["values"]]
+    passed = all(c["k_out"]["passed"] for c in certificates if c["k_out"]["feasible"])
+    return {"structures": out, "n_structures_with_k_out": sum(v["feasible"] for v in out.values()),
+            "n_cells": sum(cells.values()), "gate_pass": passed}
 
 
 __all__ = ["rv"]

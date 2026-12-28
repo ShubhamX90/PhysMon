@@ -72,6 +72,11 @@ echo "auth:       $AUTHORIZATION_REF"
 nvidia-smi --query-gpu=name,driver_version,memory.total,memory.used --format=csv,noheader 2>&1 || true
 
 cd "$SNAPSHOT" || exit 23
+# Warm the file cache: a cold import of vLLM from Lustre scratch took 12.5 min on 2026-12-28 (J15.1-167), longer than
+# the runner's 600 s version check. This import has no time limit and changes nothing the runner records.
+warm_t0=$(date +%s)
+"$ENV_PREFIX/bin/python" -c "import torch, transformers, tokenizers, vllm" >/dev/null 2>&1 || echo "warm-up import failed (the runner will report it)"
+echo "warm-up:    $(( $(date +%s) - warm_t0 )) s"
 "$ENV_PREFIX/bin/python" "$RUNNER" work \
     --run-id "$RUN_ID" \
     --authorization-ref "$AUTHORIZATION_REF" \

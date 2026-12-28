@@ -451,3 +451,45 @@ Pilot 5d fails both gates. The cause is that the scene objects sit on generic fu
 - every fix removes a cue that a fixed, simple rule could use, and none of the rules looks at model behaviour;
 - the gates are written before the rebuild;
 - the same gates apply to all 502 structures and to block 2.
+
+**A10 addendum (2026-12-28): how block 2 and EPC stay disjoint.**
+- Block 2 takes each pool's committed order from the front.
+- EPC takes the committed order from the back: `external_pools.epc_order`.
+- A candidate opened by either use is recorded in one shared decision log, and the other use skips it.
+- **EPC-D sample** (`s330`, `results/m500_v2/external/epc_d_sample.json`): the last 30 candidates of each source in the committed order. No id falls in the first 3 × quota of any block-2 pool.
+
+**A12 addendum (2026-12-28, 17:00): what the rebuild did beyond the plan, and the rules it fixes for the other 482.**
+- **Applied:** all A12 items on the 20 structures. Both builds pass 27 of 27 gates and rebuild byte-identically. The before/after numbers are in J15.1-165.
+- **Three gate runs, all kept** (`/scratch/pabitra/physmon/m500_v2/fix21/{run1,run2}`, `final_520548.log`). Run 1 failed A8.1 in batch 1 (shared place nouns became anti-predictive under leave-one-structure-out: 0.38, CI excluding 0.5). Run 2 failed A8.2 in batch 1 (0.825 against 0.816): "lamp" and "heater" only ever named unchanged scene objects. Run 3 passed.
+- **Accepted, and turned into construction rules for every later batch, so no gate is passed by item-by-item renaming:**
+  1. **Lexical uniqueness.** Within a batch, no place noun and no scene-only object noun is reused across structures. A noun that names a scene object in one structure may not name only scene objects elsewhere. S42 lamp -> bell and S06 heater -> fan follow this rule.
+  2. **One participle per structure** where the three objects' postures differ: "located" (S14, S551, S606, S629). The participle cannot then separate target from scene.
+  3. **K_out is considered for every structure with a K family.** Each infeasible case gets a written reason. On the 20 there are 3 feasible (S06, S25, S42) and 5 infeasible, each with a reason in the spec. The K_out mechanism question stays conditional on at least 30 clusters (A12), decided after the 482 are built, not before.
+- **Gates on later batches are run once on the build as constructed.** A failure is reported with the batch, and any fix becomes a rule applied to every batch, recorded here.
+- **Zero golds.** The S06 and S42 K_out golds are exactly 0 (a blown fuse). They are graded exactly: the absolute tolerance of 1e-9 covers only floating-point noise.
+- **Pre-existing, unchanged:** `scripts/v2/s170_sampled_run.py` and `src/physmon/scoring/grading_views.py` differ from `g1_frozen_files_sha256.json`. Both were changed in recorded commits (A2 grader v2, commit 014bc977, and the vLLM start fix, dff5918d). Nothing in this session touched them. The frozen-hash file is left as it is, as the record of the G1 freeze.
+
+**A10 addendum 2 (2026-12-28, 17:45): EPC-D result and the EPC-C sampling rule.**
+- **EPC-D** (development only; `s331`, `results/m500_v2/external/epc_d_{records.json,yield.md}`): 90 candidates decided in order, 28 accepted.
+  - Yield: OpenStax 8 of 30, UGPhysics 12 of 30, PHYSICS-Verified 8 of 30. Pooled 31% (Clopper–Pearson 22%–42%).
+  - 34 items reached certification; all certify, and 244 of 244 planted errors were caught.
+  - Values were written down blind, before any source answer was opened. I checked the final graph values against that list.
+  - The screen was one agent, not firewalled. That is allowed for EPC-D, which is never a test.
+- **Manual changes made from EPC-D**, before any EPC-C candidate is opened (section 2, steps 1 and 7, each dated in the manual):
+  - a multi-part problem is kept as its first part;
+  - multiple choice is rejected;
+  - the outside-data rule;
+  - a duplicate check on law and input values, because the 8-gram check missed the one real duplicate.
+  - The manual's sha256 is recorded in the freeze record when the EPC-C adapter starts.
+- **EPC-C sampling rule (replaces "size fixed from the EPC-D yield"):**
+  - Per source, candidates are taken from the back of the committed order, skipping EPC-D ids and any id opened by block 2. Each is decided in turn, until the source's quota of accepted, certified items is reached or the pool runs out.
+  - Quotas: OpenStax 75, UGPhysics 60, PHYSICS-Verified 15, so 150 in all.
+  - PHYSICS-Verified is capped because only 123 are eligible: 30 went to EPC-D, and the block-2 hard stratum draws from the front.
+  - Every opened candidate is recorded. The number opened per source is reported.
+  - If a pool runs out, the shortfall is reported and no rule is relaxed.
+  - The domain mix is reported, not forced: the order within each source is already a seeded shuffle.
+- **Kept as the manual says, flagged for the physicist review:**
+  - a source answer with one significant figure gets a tolerance from its precision (for example UGPhysics Wave Optics/5330: our 1.887 against "2");
+  - 4 accepted OpenStax items have no published answer;
+  - 4 accepted items rest on a convention the text leaves open (listed in the records).
+- **Licences in the repository:** `epc_d_specs.py` holds source wording under CC BY-NC-SA 4.0 (OpenStax, UGPhysics) and MIT (PHYSICS-Verified, canary string kept in the file). The release stays split by licence (A10).

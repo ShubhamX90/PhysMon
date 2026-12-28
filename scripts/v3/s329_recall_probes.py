@@ -49,6 +49,23 @@ UNIT_WORDS = {"deg": ("degrees", "°"), "1/mol": ("per mole",), "N*m": ("N m per
 _FIELD = re.compile(r"\{(\w+)\}")
 _NAMED = re.compile(r"(?<=\S) = $")
 _DIGIT = re.compile(r"[0-9]")
+# amendment A12: a constant introduced as "symbol = value" is named in words, not cut down to a bare letter
+PHRASES = (
+    ("Take g = {g} m/s²", "Take g as the gravitational acceleration"),
+    ("with g = {g} m/s²", "with g as the gravitational acceleration"),
+    ("with c = {c} m/s", "with c as the speed of light"),
+    ("take the Stefan-Boltzmann constant σ = {sigma} W/(m²·K⁴)", "take σ as the Stefan-Boltzmann constant"),
+    ("Take G = {G} N m²/kg²", "Take G as the gravitational constant"),
+    ("with R_ref = {Rr} cm for the reference energy E_ref = {Er} MeV and the exponent p = {p}",
+     "with R_ref as the reference range at the reference energy E_ref and p as the exponent"),
+    ("Take Planck's constant to be h = {h} J·s", "Take h as Planck's constant"),
+)
+
+
+def phrased(template: str) -> str:
+    for numbered, words in PHRASES:
+        template = template.replace(numbered, words)
+    return template
 
 
 class ProbeError(ValueError):
@@ -130,12 +147,16 @@ def fields_of(sid: str, instance: int) -> dict[str, Any]:
     units = {n.name: (n.unit,) for n in structure.inputs}
     symbols = {n.name: SYMBOLS.get(n.name, n.name) for n in structure.inputs}
     r_input = sd.r_input or bundle.r_input(sid)
-    for name, value, mark in (("same", sd.scene_values[instance][0], "x"), ("diff", sd.scene_values[instance][1], "y")):
+    for name, value, mark in (("same", sd.scene_values[instance][0], "′"), ("diff", sd.scene_values[instance][1], "″")):
         values[name], units[name] = sp.fmt_num(value), units[r_input]
-        symbols[name] = f"{symbols[r_input]}_{mark}"
+        symbols[name] = f"{symbols[r_input]}{mark}"
     if sd.d2 is not None:
         values["d2"], units["d2"] = sp.fmt_num(sd.d2.base[instance]), (sd.d2.unit,)
         symbols["d2"] = f"{sd.d2.node.split('_')[-1][0]}_e"
+        for name, mark, at in (("same_d2", "′", 0), ("diff_d2", "″", 1)):
+            if sd.d2.scene:
+                values[name], units[name] = sp.fmt_num(sd.d2.scene[instance][at]), (sd.d2.unit,)
+                symbols[name] = symbols["d2"] + mark
     known = tuple(sorted({u for unit in units.values() for u in unit if u != "1"}))
     for name, pair in sd.extra_fields:  # their units are not declared: any unit of the structure may follow
         values[name], units[name] = sp.fmt_num(pair[instance]), known
@@ -160,7 +181,7 @@ def render(sid: str, instance: int) -> dict[str, Any]:
     gold_unit = structure.render.target_unit
     templates = body_templates(sd)
     numeric = prompt_of([t.format(**f["values"]) for t in templates], sd.question, gold_unit)
-    probe = prompt_of([letterise(t, f["symbols"], f["units"]) for t in templates], sd.question, gold_unit)
+    probe = prompt_of([letterise(phrased(t), f["symbols"], f["units"]) for t in templates], sd.question, gold_unit)
     return {"numeric": numeric, "probe": probe, "gold": dg.gold_for(structure, f["display"]), "gold_unit": gold_unit}
 
 

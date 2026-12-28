@@ -21,7 +21,7 @@ from physmon.benchmark.v2 import rolevalue_v2 as r2
 CONTRACT_VERSION = "v3-scoring-contract-1"
 PARSER_SPEC = "answer_line_v1"  # the last line `Answer: <number> <unit>`; same grammar as parser.PRIMARY_ANSWER_PATTERN
 REL_TOL = 0.01
-ABS_TOL = 1e-9  # only absorbs floating-point noise around a zero gold; no gold of m500 is near zero
+ABS_TOL = 1e-9  # float noise only; the zero golds (A12 K_out of S006/S042, a blown fuse) are graded exact
 MIN_SEPARATION = 3.0 * REL_TOL  # an R-type cell must move the gold by at least this relative amount
 FORMAT_LINE = "Give your final answer on the last line as 'Answer: <number> <unit>'."
 FORMAT_LINE_DIMENSIONLESS = "Give your final answer on the last line as 'Answer: <number>' (a pure number, no unit)."

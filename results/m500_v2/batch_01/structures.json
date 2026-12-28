@@ -7,7 +7,7 @@
   "sign_note": "both",
   "cue_unit": "Ω",
   "isolation_statements": [
-   "No wire joins the circuit on the board to the circuit on the tray or to the heater on the cart."
+   "No wire joins the circuit on the board to the circuit on the tray or to the fan on the table."
   ],
   "mover_events": true,
   "feasibility": {
@@ -20,8 +20,8 @@
     "reason": "new switch of law"
    },
    "K_out": {
-    "feasible": false,
-    "reason": "No K_out question is built; a blown fuse would give zero current, which a later addition could ask."
+    "feasible": true,
+    "reason": "A fuse rated below the current in the second resistor has blown, so that branch is open and carries no current."
    }
   },
   "base_notes": [
@@ -76,7 +76,7 @@
   "sign_note": "both",
   "cue_unit": "m",
   "isolation_statements": [
-   "Neither the platform by the shed nor the tower by the gate touches the platform on the pad or stands in the path of the ball."
+   "Neither the platform on the lawn nor the tower on the gravel touches the platform on the pad or stands in the path of the ball."
   ],
   "mover_events": true,
   "feasibility": {
@@ -90,7 +90,7 @@
    },
    "K_out": {
     "feasible": false,
-    "reason": "Below the maximum height the ball would strike the ceiling and the maximum height would equal the ceiling height, which is the stated number: a copy of the stated value would be a correct answer, so the cell would be source-ambiguous (and the question would then be about the ceiling, not the trajectory)."
+    "reason": "A net below the maximum height is struck by the ball, and how far the net gives is not stated, so the greatest height is not fixed (a rigid ceiling would make it a copy of the stated number)."
    }
   },
   "base_notes": [
@@ -149,7 +149,7 @@
   "sign_note": "both",
   "cue_unit": "m/s",
   "isolation_statements": [
-   "Neither the car in the lane nor the bus on the road ever enters the track or touches the car on the track."
+   "Neither the car on the loop nor the bus on the road ever enters the track or touches the car on the track."
   ],
   "mover_events": false,
   "feasibility": {
@@ -223,7 +223,7 @@
   "sign_note": "both",
   "cue_unit": "kg",
   "isolation_statements": [
-   "Neither the load on the pallet nor the cart by the door is attached to the motor or touches the load on the hook."
+   "Neither the load on the pallet nor the cart on the mat is attached to the motor or touches the load on the hook."
   ],
   "mover_events": false,
   "feasibility": {
@@ -296,7 +296,7 @@
   "sign_note": "both",
   "cue_unit": "Ω",
   "isolation_statements": [
-   "No wire joins the circuit on the tray to the circuit on the board or to the lamp on the desk."
+   "No wire joins the circuit on the desk to the circuit on the counter or to the lamp on the crate."
   ],
   "mover_events": true,
   "feasibility": {
@@ -310,7 +310,7 @@
    },
    "K_out": {
     "feasible": false,
-    "reason": "No K_out question is built; a blown fuse would give zero current, which a later addition could ask."
+    "reason": "A fuse rated below the current would have to break the current of an ideal inductor that has no other path: the lumped circuit gives no solution at that instant and no arc is stated, so the later current is not certified."
    }
   },
   "base_notes": [
@@ -365,7 +365,7 @@
   "sign_note": "both",
   "cue_unit": "A",
   "isolation_statements": [
-   "No current and no magnetic flux passes between the coil on the bench and either the coil on the shelf or the motor on the desk."
+   "No current and no magnetic flux passes between the coil on the bench and either the coil on the cabinet or the motor on the stool."
   ],
   "mover_events": false,
   "feasibility": {
@@ -378,8 +378,8 @@
     "reason": "v1 specification"
    },
    "K_out": {
-    "feasible": false,
-    "reason": "The problem states that the coil carries a steady current of 3 A and that it is ideal (constant inductance); a core that saturated below 3 A would make the stored energy depend on an unstated saturated inductance, so no question about this coil has a certified answer in that regime."
+    "feasible": true,
+    "reason": "Above q the flux no longer grows, so the supply does no further work on the field: the stored energy is L q^2 / 2 although the current held by the supply is unchanged."
    }
   },
   "base_notes": [
@@ -439,7 +439,7 @@
   "sign_note": "both",
   "cue_unit": "kPa",
   "isolation_statements": [
-   "No liquid or gas passes between the tank on the floor and the jacket, the tank on the stand or the drum by the door."
+   "No liquid or gas passes between the tank in the pit and the jacket, the tank in the shed or the drum in the store."
   ],
   "mover_events": false,
   "feasibility": {
@@ -453,7 +453,7 @@
    },
    "K_out": {
     "feasible": false,
-    "reason": "No K_out question is built; an open valve would hold the gas at the stated setting, a copy of the stated number."
+    "reason": "A setting at least 20 % below the stated gas pressure (101 kPa) is below atmospheric pressure, where an opening relief valve cannot bring the gas down, and a regulator holds the pressure against it."
    }
   },
   "base_notes": [
@@ -512,7 +512,7 @@
   "sign_note": "decrease only: near the period minimum at L over the square root of 12, moving the axis outward by an amount in the value range changes the period by less than 3 % or would pass the rod's end",
   "cue_unit": "cm",
   "isolation_statements": [
-   "Neither the rod on the bench nor the disc on the wall touches the rod on the shelf or pushes on it."
+   "Neither the rod on the rack nor the disc on the beam touches the rod on the stand or pushes on it."
   ],
   "mover_events": false,
   "feasibility": {
@@ -586,7 +586,7 @@
   "sign_note": "both",
   "cue_unit": "V",
   "isolation_statements": [
-   "No wire joins the circuit on the tray to the circuit on the board or to the lamp on the desk."
+   "No wire joins the circuit on the slab to the circuit on the panel or to the bell on the locker."
   ],
   "mover_events": true,
   "feasibility": {
@@ -599,8 +599,8 @@
     "reason": "new switch of law"
    },
    "K_out": {
-    "feasible": false,
-    "reason": "No K_out question is built; a blown fuse would give zero power, which a later addition could ask."
+    "feasible": true,
+    "reason": "A fuse rated below the current in the drawn-out wire has blown, so the wire carries no current and dissipates none."
    }
   },
   "base_notes": [
@@ -657,7 +657,7 @@
   "sign_note": "both",
   "cue_unit": "mW",
   "isolation_statements": [
-   "No light from the laser on the table or from the projector on the desk enters the polarisers."
+   "No light from the laser on the rail or from the projector on the ledge enters the polarisers."
   ],
   "mover_events": false,
   "feasibility": {
@@ -671,7 +671,7 @@
    },
    "K_out": {
     "feasible": false,
-    "reason": "If a polariser were damaged by the beam, what it passes would be undefined (a burnt polariser neither transmits along one axis nor blocks the other), so the question 'what is the power that emerges' would have no single answer."
+    "reason": "What a damaged polariser passes is not defined, so the emerging power has no certified value past the threshold."
    }
   },
   "base_notes": [

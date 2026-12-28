@@ -20,6 +20,9 @@ Work through the steps in order. The first failure gives the reason code.
 1. **Read the problem.**
    - Name the target quantity, its unit and the material assumptions: the model, the idealisations, the regime.
    - The target must be one number with a unit, or a dimensionless number. → `NOT_SINGLE_NUMERIC`
+   - *(2026-12-28, from EPC-D)* A multi-part problem is kept as its **first** part, if that part asks for one number and the text up to the end of that part stands on its own. Later parts are dropped and nothing else is reworded. Otherwise → `NOT_SINGLE_NUMERIC`.
+   - *(2026-12-28)* A multiple-choice problem → `MEANING_CHANGES`, because the changed-number twin would need new options.
+   - *(2026-12-28)* Outside data: physical constants, particle masses and atomic weights may be assumed, and are listed in the record. A material property, astronomical datum or model constant that the text does not state → `NEEDS_CONTEXT`, because the gold would depend on which value a model recalls.
    - The problem must be solvable from its text alone. A problem that needs a figure, a table outside the text or an earlier problem is rejected. → `NEEDS_FIGURE`, `NEEDS_CONTEXT`
 2. **Solve it independently, as a typed dependency graph.**
    - Use the solver interface (admission standard 2.1): typed, unit-checked nodes, with no step taken from the source's solution text.
@@ -48,6 +51,7 @@ Work through the steps in order. The first failure gives the reason code.
      - The cue sentences follow the tier-E rules, flag-word ban and premise rules.
    - If keeping the meaning is impossible, reject. → `MEANING_CHANGES`
 7. **Audit overlap.** Run the overlap detectors (admission standard 1.2) against dataset v1, m500_v2, block 2 and EPC. A near-duplicate is rejected. → `OVERLAP`
+   - *(2026-12-28, from EPC-D)* Also match on **law and input values**: two problems with the same target law and the same input numbers are duplicates, however reworded. In EPC-D the 8-gram check missed exactly this case.
 8. **Freeze.** Hash and commit the item and its scoring before any model sees it (B5.2 step 8).
 
 ## 3. Hard stratum (block 2, A10)

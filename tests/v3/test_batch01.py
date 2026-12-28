@@ -136,6 +136,10 @@ def test_golds_and_state_golds_follow_the_graph(built):
         ctx = built["contexts"][(r["structure_id"], r["instance"])]
         if r["kind_family"] == "control":
             continue
+        if r["kind"] == p5c.K_OUT_KIND:  # past the threshold the law switches; no input moves
+            assert r["expected_effect"] == "changes" and r["sign"] is None and r["q_state"]["gold_value"] == ctx.x
+            assert r["gold_value"] != ctx.base_gold and r["foils"]["wrong_regime"] == ctx.base_gold
+            continue
         if r["expected_effect"] == "changes":
             graph, solver = ctx.gold(r["sign"], r["value"])
             assert math.isclose(graph, solver, rel_tol=1e-6) and r["gold_value"] == graph
@@ -327,7 +331,37 @@ def test_every_k_value_of_every_structure_holds_its_condition(toks):
             boundary = p5c.active().k_boundary(ctx)
             for v in [*entry["K"]["values"][i], *entry["K"]["heldout"][i]]:
                 holds = rv._eval_expr(spec.predicate, ctx.structure, env, dm.to_si(v, entry["K"]["unit"]))
-                assert holds > 0.5 and v > boundary, (sid, i, v, boundary)
+                assert holds > 0.5 and v >= (1 + p5c.K_MARGIN) * boundary, (sid, i, v, boundary)
+            for v in (entry["K"]["kout"] or ((), ()))[i]:
+                holds = rv._eval_expr(spec.predicate, ctx.structure, env, dm.to_si(v, entry["K"]["unit"]))
+                assert holds < 0.5 and v <= (1 - p5c.K_MARGIN) * boundary, (sid, i, v, boundary)
+
+
+def test_k_out_is_certified_and_every_k_value_keeps_its_margin(built):
+    cells = built["rows"]
+    assert {r["structure_id"] for r in cells if r["kind"] == p5c.K_OUT_KIND} == {"S42", "S25"}
+    for c in built["certificates"]:
+        assert c["k_out"]["feasible"] == (c["structure_id"] in ("S42", "S25"))
+        assert c["k_out"]["passed"] if c["k_out"]["feasible"] else c["k_out"]["reason"]
+    assert chk.margin_gate(cells)["gate_pass"]
+    assert any(p["pair_type"] == "T-regime" for p in built["pairs"])
+    near = copy.deepcopy([r for r in cells if r["kind"] == p5c.K_OUT_KIND][:1])
+    near[0]["regime_checks"][p5c.active().k_ratio_key] = 0.95
+    assert not chk.margin_gate(near)["gate_pass"]
+
+
+def test_posture_owner_validity_and_mention_gates(built):
+    rows, certificates = built["rows"], built["certificates"]
+    for gate in (chk.posture_gate(rows, certificates), chk.d2_object_gate(certificates), chk.validity_gate(certificates)):
+        assert gate["gate_pass"], gate
+    assert chk.count_gate(rows, certificates)["gate_pass"]
+    dest = next(r for r in rows if "dest" in r["slot_spans"] and " resting " in r["sentence"])
+    broken = dict(dest, sentence=dest["sentence"].replace(" resting ", " driving "))
+    assert not chk.posture_gate([broken], certificates)["gate_pass"]
+    fewer = copy.deepcopy(certificates)
+    d2_noun = chk.count_nouns(p5c.active().specs[fewer[0]["structure_id"]])[1]
+    fewer[0]["base_sentences"]["tail"] = [*fewer[0]["base_sentences"]["tail"], f"Its {d2_noun} and {d2_noun} are noted."]
+    assert not chk.count_gate(rows, fewer)["gate_pass"]
 
 
 def test_the_values_of_one_c_or_k_quantity_have_one_digit_shape():
@@ -338,6 +372,8 @@ def test_the_values_of_one_c_or_k_quantity_have_one_digit_shape():
                 shapes = {"".join("d" if c.isdigit() else c for c in sp.fmt_num(v))
                           for v in [*x["values"][i], *x["heldout"][i]]}
                 assert len(shapes) == 1, (sid, stratum, i, shapes)
+                if x.get("kout"):
+                    assert len({"".join("d" if c.isdigit() else c for c in sp.fmt_num(v)) for v in x["kout"][i]}) == 1
 
 
 def test_the_batch_builder_changes_no_function_and_no_source():

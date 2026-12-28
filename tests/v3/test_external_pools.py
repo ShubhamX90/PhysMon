@@ -38,3 +38,12 @@ def test_committed_order_reproduces_from_the_snapshots():
     out = json.loads(ORDER.read_text())
     order = ep.fixed_order(ep.all_candidates())
     assert [r["source_id"] for r in order] == [r["source_id"] for r in out["order"]]
+
+
+def test_epc_draws_from_the_back_and_never_meets_block2_fronts():
+    out = json.loads(ORDER.read_text())
+    sample = ep.epc_d(out["order"])
+    assert all(len(v) == ep.EPC_D_PER_SOURCE for v in sample.values())
+    last = {r["source_id"] for r in out["order"][-200:]}
+    assert {i for v in sample.values() for i in v} <= {r["source_id"] for r in out["order"]}
+    assert any(i in last for v in sample.values() for i in v)

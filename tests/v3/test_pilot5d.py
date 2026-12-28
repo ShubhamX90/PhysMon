@@ -247,7 +247,8 @@ def test_compare_ratio_is_not_a_constant_and_k_tests_the_condition(built):
     k = [r for r in built["rows"] if r["kind"] == "K" and r["value"] is not None and r["cell_class"] == "primary"]
     assert k and all(r["regime_checks"]["predicate_holds"] for r in k)
     for i in p5c.INSTANCES:
-        near = {r["value"] for r in k if r["instance"] == i and 1.0 < r["regime_checks"]["value_over_surface_field"] <= 1.5}
+        # A12 keeps every value 20 % past the threshold, so "near" reaches 1.6 (1.5026 is the second value of instance 0)
+        near = {r["value"] for r in k if r["instance"] == i and 1.0 < r["regime_checks"]["value_over_surface_field"] <= 1.6}
         assert len(near) >= 2
 
 
@@ -369,3 +370,12 @@ def test_every_numeral_of_a_base_text_is_a_typed_input(built, toks):
     shown = p5c.displayed_inputs(dp)["dp"]
     assert (shown["value"], shown["unit"], shown["used_by_solver"]) == (60.0, "cm", False)
     assert any("which is 60 cm from the nozzle" in s for s in dp.base_sentences)
+
+
+def test_posture_owner_margin_and_validity_gates_of_a12(built):
+    rows, certificates = built["rows"], built["certificates"]
+    for gate in (chk.posture_gate(rows, certificates), chk.d2_object_gate(certificates), chk.validity_gate(certificates),
+                 chk.margin_gate(rows), chk.count_gate(rows, certificates), chk.k_out_report(rows, certificates)):
+        assert gate["gate_pass"], gate
+    assert not any(r["kind"] == p5c.K_OUT_KIND for r in rows)  # S425: nothing may leak past the threshold
+    assert not certificates[0]["k_out"]["feasible"] and certificates[0]["k_out"]["reason"]

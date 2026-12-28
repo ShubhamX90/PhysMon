@@ -18,6 +18,7 @@ def test_letterise():
     units = {"m": ("kg",), "g": ("m/s^2",), "c": ("1",)}
     assert s329.letterise("A block of mass {m} kg slides.", symbols, units) == "A block of mass m slides."
     assert s329.letterise("Take g = {g} m/s².", symbols, units) == "Take g."
+    assert s329.letterise(s329.phrased("Take g = {g} m/s²."), symbols, units) == "Take g as the gravitational acceleration."
     assert s329.letterise("The factor is {c}.", symbols, units) == "The factor is c."
     with pytest.raises(s329.ProbeError, match="does not follow"):
         s329.letterise("A mass of {m} grams.", symbols, units)
