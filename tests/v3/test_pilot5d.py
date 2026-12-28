@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import dataclasses
 import math
 from collections import Counter
 from pathlib import Path
@@ -61,7 +62,7 @@ def test_tier_e_has_six_kinds_per_structure_with_free_sentences():
     assert len(set(total)) == len(total) == 50 and all(s.count("{q}") == 1 for s in total)
 
 
-def test_state_clauses_are_anagram_pairs_of_at_most_nine_words(toks):
+def test_state_clauses_are_anagram_pairs_of_at_most_ten_words(toks):
     words = lambda text: sorted(chk.WORD.findall(text.lower()))  # noqa: E731
     for pool, sets in ss.CLAUSE_SETS.items():
         assert len(p5c.clause_sets(toks, pool)) == len(sets) >= 8
@@ -306,7 +307,7 @@ def test_n_cells_ask_about_every_object_the_cue_did_not_leave_changed(built):
         if r["tier"] != "M" or not r["kind"].startswith("N_"):
             continue
         ctx = built["contexts"][(r["structure_id"], r["instance"])]
-        # the condition cues (N_C, N_K) change no object: all their questions have the stated values
+        # the condition cue (N_C) changes no object: all their questions have the stated values
         obj, state, _time = p5c.KIND_INFO.get(r["kind"].removeprefix("N_"), ("", "", ""))
         obj = obj.removesuffix("_scene")
         for label in p5c.QUERIES:
@@ -333,3 +334,38 @@ def test_exam_full_prompts_are_twelve_distinct_cells_over_the_four_states(built)
         assert len({(r["instance"], r["scene_order"], r["position"]) for r in cells}) == 12
         states = Counter(p5c.state_of(r["kind"].removeprefix("N_")) for r in cells)
         assert states == dict.fromkeys(ss.CLAUSE_STATES, 3)
+
+
+def test_no_numeral_free_k_twin_roles_formulas_and_the_surface_gates(built):
+    assert chk.kind_gate(built["rows"])["gate_pass"]
+    kinds = {r["kind"] for r in built["rows"]}
+    assert "N_K" not in kinds and {"K", "N_C", "N_D0", "N_D1_undone", "N_D2"} <= kinds
+    assert not chk.kind_gate([*built["rows"], {"tier": "M", "cell_class": "primary", "kind": "N_K"}])["gate_pass"]
+    assert {r["role"] for r in built["rows"]} == {"FIRST_USE"}
+    report = chk.formula_gate(built["rows"], built["certificates"])
+    assert report["gate_pass"] and report["n_marker_checks"] > 0, report
+    assert not any(r["formula_given"] for r in built["rows"])  # none of these three keeps a model-specific formula
+    broken = copy.deepcopy(built["certificates"])
+    broken[-1]["base_sentences"]["tail"].append("The head lost is f times L over D.")
+    assert not chk.formula_gate(built["rows"], broken)["gate_pass"]
+    cells = chk._surface_cells(built["rows"])
+    assert 0.5 < chk.state_oracle(cells) < 1
+
+
+def test_every_numeral_of_a_base_text_is_a_typed_input(built, toks):
+    report = chk.numeral_gate(built["certificates"])
+    assert report["gate_pass"] and report["n_sentences"] > 50, report["errors"]
+    broken = copy.deepcopy(built["certificates"])
+    broken[0]["base_sentences"]["tail"].append("The room is 45 m long.")
+    assert not chk.numeral_gate(broken)["gate_pass"]
+    sd = ss.SPECS["S425"]
+    fields = dict.fromkeys(("Q", "R", "eps0", "same", "diff"), "1")
+    p5c.check_displayed_numerals("S425", sd, fields)
+    with pytest.raises(ValueError, match="written into the base text"):
+        p5c.check_displayed_numerals("S425", dataclasses.replace(sd, anchor="It is 45 m long."), fields)
+    with pytest.raises(ValueError, match="which no input defines"):
+        p5c.check_displayed_numerals("S425", sd, {})
+    dp = p5c.Ctx("S656", 0, toks)
+    shown = p5c.displayed_inputs(dp)["dp"]
+    assert (shown["value"], shown["unit"], shown["used_by_solver"]) == (60.0, "cm", False)
+    assert any("which is 60 cm from the nozzle" in s for s in dp.base_sentences)

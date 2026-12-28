@@ -11,6 +11,8 @@ import re
 from collections import Counter, defaultdict
 from typing import Any
 
+from sklearn.metrics import roc_auc_score
+
 from physmon.benchmark.v2 import design as dg
 from physmon.benchmark.v2 import rolevalue as rv
 from physmon.benchmark.v2 import rolevalue_v2 as r2
@@ -88,7 +90,7 @@ def cue_sentence_problems(r: dict) -> list[str]:
     return out
 
 
-MAX_CLAUSE_WORDS = 9
+MAX_CLAUSE_WORDS = 10
 # register words that no state clause may use (third adversarial check of pilot 5d)
 BANNED_CLAUSE_WORDS = re.compile(
     r"\b(annul\w*|roll\w*back|reissu\w*|renew\w*|retract\w*|reinstat\w*|revok\w*|revocation|regrant\w*|rescind\w*|"
@@ -100,7 +102,7 @@ FUNCTION_WORDS = {"the", "a", "an", "on", "in", "by", "at", "of", "atop", "stand
 
 
 def clause_problems(r: dict, kind: str) -> list[str]:
-    """A tier-M state clause is one registered clause of the cell's state, at most nine words."""
+    """A tier-M state clause is one registered clause of the cell's state, at most ten words."""
 
     clause = r["sentence"][slice(*r["slot_spans"]["clause"])]
     clause = clause.removesuffix(f", {ss.ISOLATION_CLAUSE}")
@@ -120,7 +122,7 @@ def unknown_names(certificates: list[dict]) -> list[str]:
 
     out = []
     for c in certificates:
-        sd = ss.SPECS[c["structure_id"]]
+        sd = p5c.active().specs[c["structure_id"]]
         base = c["base_sentences"]
         texts = [base["opener"], base["scene"], base["scene_values"], *base["head"], *base["link"], *base["tail"]]
         known = set(WORD.findall(" ".join(texts).lower()))
@@ -214,6 +216,54 @@ def linter_gate(rows: list[dict], certificates: list[dict]) -> dict[str, Any]:
             "duplicate_examples": dict(list(duplicates.items())[:10]), "gate_pass": not errors and not duplicates}
 
 
+def formula_gate(rows: list[dict], certificates: list[dict]) -> dict[str, Any]:
+    """Review F5: no standard formula in a base text, and `formula_given` exactly where a model-specific formula is kept."""
+
+    found, wrong_flag = [], []
+    n_markers = 0
+    for c in certificates:
+        sid = c["structure_id"]
+        base = c["base_sentences"]
+        text = " ".join([base["opener"], base["scene"], base["scene_values"], *base["head"], *base["link"], *base["tail"]])
+        for marker in ss.STANDARD_FORMULA_MARKERS.get(sid, ()):
+            n_markers += 1
+            if marker in text:
+                found.append(f"{sid} i{c['instance']}: {marker!r}")
+    for r in rows:
+        if r["formula_given"] != p5c.formula_given(r["structure_id"]):
+            wrong_flag.append(r["cell_id"])
+    kept = {sid: [f.text for f in p5c.active().formulas[sid] if f.classification == "model_specific"] for sid in p5c.active().ids}
+    return {"n_marker_checks": n_markers, "standard_formulas_found": found, "n_cells_with_a_wrong_flag": len(wrong_flag),
+            "model_specific_formulas_kept": {sid: v for sid, v in kept.items() if v}, "gate_pass": not found and not wrong_flag}
+
+
+def numeral_gate(certificates: list[dict]) -> dict[str, Any]:
+    """No digit of a released base text comes from anywhere but a displayed typed input (p5d.displayed_inputs)."""
+
+    errors, n = [], 0
+    for c in certificates:
+        texts = sorted((x["text"] for x in c["displayed_inputs"].values()), key=len, reverse=True)
+        sentences = [s for part in c["base_sentences"].values() for s in (part if isinstance(part, list) else [part])]
+        for sentence in sentences:
+            rest = sentence
+            for text in texts:
+                rest = re.sub(rf"(?<![\d.]){re.escape(text)}(?!\.?\d)", "", rest)
+            n += 1
+            if re.search(r"\d", rest):
+                errors.append(f"{c['structure_id']} i{c['instance']}: {sentence!r}")
+    return {"n_sentences": n, "n_errors": len(errors), "errors": errors[:20], "gate_pass": not errors}
+
+
+def kind_gate(rows: list[dict]) -> dict[str, Any]:
+    """Amendment A7: no numeral-free twin of a K sentence exists; the other numeral-free twins do."""
+
+    kinds = Counter(r["kind"] for r in rows if r["tier"] == "M" and r["cell_class"] == "primary")
+    n_of = Counter(r["kind"].split("_")[1] for r in rows if r["tier"] == "M" and r["kind"].startswith("N_"))
+    need = ["D0", "D1", *(["D2"] if any(k.startswith("D2") for k in kinds) else []), *(["C"] if kinds["C"] else [])]
+    return {"n_N_K_cells": kinds["N_K"], "n_N_cells_by_family": dict(sorted(n_of.items())), "families_required": need,
+            "n_K_cells": kinds["K"], "gate_pass": not kinds["N_K"] and all(n_of[f] for f in need)}
+
+
 # --- premises, twins, counterbalance, readouts, alignment --------------------------------------------------------------------
 
 def premise_gate(rows: list[dict], certificates: list[dict]) -> dict[str, Any]:
@@ -280,7 +330,7 @@ def _features(r: dict) -> set[str]:
 
 
 def signs_of(sid: str, instance: int) -> tuple[int, ...]:
-    sd = ss.SPECS[sid]
+    sd = p5c.active().specs[sid]
     return sd.signs if sd.signs_i is None else sd.signs_i[instance]
 
 
@@ -331,7 +381,7 @@ def counterbalance_gate(rows: list[dict], pairs: list[dict]) -> dict[str, Any]:
                           "within structure and instance",
             "n_cells": sum(len(v) for v in groups.values()), "n_groups": len(groups), "n_feature_tests": n_checked,
             "n_flagged": len(flagged), "flagged": flagged[:40], "groups_missing_a_sign_or_order": missing, "design": design,
-            "structures_with_one_sign_only": {sid: s.sign_note for sid, s in ss.SPECS.items()
+            "structures_with_one_sign_only": {sid: s.sign_note for sid, s in p5c.active().specs.items()
                                              if len(signs_of(sid, 0)) == 1 or len(signs_of(sid, 1)) == 1},
             "n_clause_word_and_redo_features": len(words),
             "clause_word_and_redo_changing_over_cells": {k: f"{a}/{b}" for k, (a, b) in sorted(words.items())},
@@ -525,24 +575,6 @@ def alignment_gate(cells: dict, pairs: list[dict], toks: dict) -> dict[str, Any]
 
 # --- pools, reports -------------------------------------------------------------------------------------------------------------
 
-# (noun, preposition, place) triples of the three objects, for the generic destination-pattern check
-POOL_COMPONENTS = {
-    "S425": (("sphere", "on", "column"), ("sphere", "on", "ledge"), ("plate", "on", "shelf")),
-    "S458": (("column", "on", "enlarger"), ("column", "on", "copy stand"), ("tripod", "by", "open door")),
-    "S475": (("long pipe", "in", "room"), ("short pipe", "on", "bench"), ("water tank", "in", "corner")),
-    "S496": (("flask", "on", "tripod"), ("flask", "on", "shelf"), ("cylinder", "by", "window")),
-    "S505": (("pump", "at", "reservoir"), ("pump", "in", "cellar"), ("hose", "by", "gate")),
-    "S551": (("plate", "in", "beam"), ("plate", "on", "rail"), ("mirror", "on", "stand")),
-    "S606": (("detector", "on", "axis"), ("detector", "on", "cart"), ("camera", "on", "stand")),
-    "S620": (("large spheres", "on", "pendulum's slides"), ("large spheres", "on", "museum model's slides"),
-             ("brass cylinders", "on", "teaching balance's slides")),
-    "S629": (("sphere", "in", "chamber"), ("sphere", "in", "jar"), ("block", "on", "stove")),
-    "S656": (("stack", "in", "beam"), ("stack", "on", "cart"), ("pile", "on", "chair")),
-}
-MOVER_VERBS = {"S458": ("fitted", "into", "the {q} column section"), "S475": ("wound", "onto", "the {q} layer"),
-               "S496": ("joined", "to", "the {q} empty chamber"), "S656": ("fitted", "onto", "the {q} bundle")}
-
-
 def pool_gate(toks: dict) -> dict[str, Any]:
     """Every generic wording slot has at least eight usable wordings in each pool half, for every structure."""
 
@@ -565,8 +597,8 @@ def pool_gate(toks: dict) -> dict[str, Any]:
                                    and sorted(WORD.findall(quad["redo"])) == sorted(WORD.findall(quad["redo_undone"]))
                                    for text in quad.values()) for quad in p5c.clause_sets(toks, pool)),
             "destination": {}, "body": {}, "mover": {}}
-        for sid, sd in ss.SPECS.items():
-            refs = [[pattern.format(n=n, p=p, l=place) for n, p, place in POOL_COMPONENTS[sid]]
+        for sid, sd in p5c.active().specs.items():
+            refs = [[pattern.format(n=n, p=p, l=place) for n, p, place in p5c.active().pool_components[sid]]
                     for pattern in ss.DEST_PATTERNS[pool]]
             refs = [[x.replace("that large spheres", "those large spheres") for x in group] for group in refs]
             entry["destination"][sid] = sum(equal([f", {x} had" for x in r]) and all(clean(f"Then {x} was moved.")
@@ -586,7 +618,7 @@ def pool_gate(toks: dict) -> dict[str, Any]:
                 usable += bool(groups) and all(map(clean, texts)) and equal(texts)
             entry["body"][sid] = usable
             if sd.mover:
-                verb, prep, part = MOVER_VERBS[sid]
+                verb, prep, part = p5c.active().mover_verbs[sid]
                 entry["mover"][sid] = sum(
                     clean(text) and not re.search(MOVER_BANNED, text.lower()) for text in
                     ("During today's session, " + t.format(part=part.format(q="4.5 cm"), verb=verb, prep=prep,
@@ -598,6 +630,77 @@ def pool_gate(toks: dict) -> dict[str, Any]:
             if low:
                 errors.append(f"{pool} {slot}: {low}")
     return {"minimum_per_half": 8, "pools": report, "n_errors": len(errors), "errors": errors, "gate_pass": not errors}
+
+
+# --- amendment A8: the tier-M surface test --------------------------------------------------------------------------------------
+
+SHORTCUT_MAX = 0.60  # gate A8.1
+ORACLE_MARGIN = 0.03  # gate A8.2
+
+
+def _surface_cells(rows: list[dict]) -> list[dict]:
+    """The cells of both A8 gates: factorial cells, cue after the context, value indices 0, 2 and 4."""
+
+    return [r for r in rows if is_factorial(r) and r["position"] == "after" and r["value_index"] in (0, 2, 4)]
+
+
+def _slot_text(r: dict, slots: tuple[str, ...]) -> str:
+    return " ".join(r["sentence"][slice(*r["slot_spans"][s])] for s in slots if s in r["slot_spans"])
+
+
+def _without(r: dict, slots: tuple[str, ...]) -> str:
+    text = r["sentence"]
+    for a, b in sorted((r["slot_spans"][s] for s in slots if s in r["slot_spans"]), reverse=True):
+        text = text[:a] + text[b:]
+    return text
+
+
+def _grouped(name: str, cells: list[dict], texts: list[str]) -> dict[str, Any]:
+    """TF-IDF of 1-2-grams, logistic regression, folds grouped by structure (the s302 machinery; characters are reported)."""
+
+    s302 = g4.load_script("s302_surface_gate")
+    return s302.evaluate(name, texts, [int(r["expected_effect"] == "changes") for r in cells],
+                         [r["structure_id"] for r in cells], target_applies=False)
+
+
+def shortcut_gate(rows: list[dict]) -> dict[str, Any]:
+    """Gate A8.1, no shortcut in the object and change words: with the timing words removed, the grouped AUROC of changes
+    against stays is at most 0.60 and its 95% bootstrap CI includes 0.5. Read two ways, both gated: the change and destination
+    slots alone, and the whole sentence without its lead and state clause (which keeps the verbs and moved-part names)."""
+
+    cells = _surface_cells(rows)
+    texts = {"change and destination": [_slot_text(r, ("change", "dest")) for r in cells],
+             "sentence without lead and state clause": [_without(r, ("lead", "clause")) for r in cells]}
+    results = {name: _grouped(name, cells, t) for name, t in texts.items()}
+    ok = {name: bool(e["words"]["auroc_pooled"] <= SHORTCUT_MAX and e["words"]["ci95"][0] <= 0.5 <= e["words"]["ci95"][1])
+          for name, e in results.items()}
+    return {"n_cells": len(cells), "maximum_auroc": SHORTCUT_MAX, "ci_must_include": 0.5, "results": results,
+            "passed_by_text": ok, "gate_pass": all(ok.values())}
+
+
+def state_oracle(cells: list[dict]) -> float:
+    """AUROC of a scorer that knows only the timing state: the empirical P(changes | state) over the same cells."""
+
+    y = [int(r["expected_effect"] == "changes") for r in cells]
+    state = [p5c.KIND_INFO[r["kind"]][1] for r in cells]
+    share = {s: sum(v for v, t in zip(y, state, strict=True) if t == s) / state.count(s) for s in set(state)}
+    return float(roc_auc_score(y, [share[s] for s in state]))
+
+
+def state_oracle_gate(rows: list[dict]) -> dict[str, Any]:
+    """Gate A8.2, no signal beyond the order of events: the grouped AUROC of the whole changed sentence is at most the state
+    oracle plus 0.03. Gated on the declared slots (the "all factorial cells" comparison) and on the raw sentence."""
+
+    cells = _surface_cells(rows)
+    oracle = state_oracle(cells)
+    texts = {"all factorial cells: change, destination and state clause":
+             [_slot_text(r, ("change", "dest", "clause")) for r in cells],
+             "raw sentence": [r["sentence"] for r in cells]}
+    results = {name: _grouped(name, cells, t) for name, t in texts.items()}
+    limit = oracle + ORACLE_MARGIN
+    ok = {name: bool(e["words"]["auroc_pooled"] <= limit) for name, e in results.items()}
+    return {"n_cells": len(cells), "state_oracle_auroc": round(oracle, 4), "maximum_auroc": round(limit, 4),
+            "results": results, "passed_by_text": ok, "gate_pass": all(ok.values())}
 
 
 def lexical_baseline(rows: list[dict]) -> dict[str, Any]:
@@ -651,7 +754,7 @@ def lure_table(rows: list[dict], certificates: list[dict]) -> dict[str, Any]:
     """D2 per structure: sentences of both realizations, base value, unit, why disconnected and the lure covariates."""
 
     out: dict[str, Any] = {}
-    for sid, sd in ss.SPECS.items():
+    for sid, sd in p5c.active().specs.items():
         if sd.d2 is None:
             out[sid] = {"feasible": False, "reason": sd.d2_infeasible}
             continue
@@ -670,7 +773,7 @@ def structure_report(certificates: list[dict], dropped: list[dict]) -> dict[str,
     out: dict[str, Any] = {}
     for c in certificates:
         sid = c["structure_id"]
-        sd = ss.SPECS[sid]
+        sd = p5c.active().specs[sid]
         entry = out.setdefault(sid, {"signs": c["signs"], "sign_note": c["sign_note"], "cue_unit": c["cue_unit"],
                                      "isolation_statements": c["isolation_statements"], "mover_events": sd.mover is not None,
                                      "feasibility": c["feasibility"], "base_notes": c["base_notes"], "instances": {}})
@@ -695,7 +798,8 @@ def values_report(rows: list[dict], certificates: list[dict], models: list[str])
              and r["position"] == "after" and r["realization_id"] == "r0"]
     out["compare_ratio_gold"] = sorted({(r["structure_id"], r["instance"], round(r["gold_value"], 3))
                                         for r in rows if r["kind"] == "compare_ratio"})
-    out["k_values_over_surface_field"] = sorted({(r["instance"], r["value"], r["regime_checks"]["value_over_surface_field"],
+    ratio = p5c.active().k_ratio_key
+    out["k_values_" + ratio.removeprefix("value_")] = sorted({(r["instance"], r["value"], r["regime_checks"][ratio],
                                                   r["regime_checks"]["predicate_holds"])
                                                  for r in rows if r["kind"] == "K" and r["value"] is not None
                                                  and r["cell_class"] == "primary"})

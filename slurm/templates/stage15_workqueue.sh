@@ -12,9 +12,10 @@
 #
 # Required variables: RUN_ID, SNAPSHOT (snapshot directory), ENV_PREFIX (conda environment prefix), SPEC_SHA256 (sha256 of
 # the committed spec.json), AUTHORIZATION_REF, TIME_BUDGET_S (seconds of work before the worker stops claiming shards).
-# Optional: ALLOC_CONF (PYTORCH_CUDA_ALLOC_CONF for the Hugging Face backend; leave empty for vLLM).
+# Optional: RUNNER (the run's runner script, default scripts/v2/s170_sampled_run.py); ALLOC_CONF (PYTORCH_CUDA_ALLOC_CONF for the Hugging Face backend; leave empty for vLLM).
 
 set -uo pipefail
+RUNNER="${RUNNER:-scripts/v2/s170_sampled_run.py}"
 
 for name in RUN_ID SNAPSHOT ENV_PREFIX SPEC_SHA256 AUTHORIZATION_REF TIME_BUDGET_S; do
     if [ -z "${!name:-}" ]; then
@@ -22,7 +23,7 @@ for name in RUN_ID SNAPSHOT ENV_PREFIX SPEC_SHA256 AUTHORIZATION_REF TIME_BUDGET
         exit 20
     fi
 done
-if [ ! -f "$SNAPSHOT/.physmon_git_commit" ] || [ ! -f "$SNAPSHOT/scripts/v2/s170_sampled_run.py" ]; then
+if [ ! -f "$SNAPSHOT/.physmon_git_commit" ] || [ ! -f "$SNAPSHOT/$RUNNER" ]; then
     echo "snapshot $SNAPSHOT is incomplete" >&2
     exit 21
 fi
@@ -71,7 +72,7 @@ echo "auth:       $AUTHORIZATION_REF"
 nvidia-smi --query-gpu=name,driver_version,memory.total,memory.used --format=csv,noheader 2>&1 || true
 
 cd "$SNAPSHOT" || exit 23
-"$ENV_PREFIX/bin/python" scripts/v2/s170_sampled_run.py work \
+"$ENV_PREFIX/bin/python" "$RUNNER" work \
     --run-id "$RUN_ID" \
     --authorization-ref "$AUTHORIZATION_REF" \
     --expect-spec-sha256 "$SPEC_SHA256" \

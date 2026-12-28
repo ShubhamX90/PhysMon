@@ -19,7 +19,6 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
 from physmon.benchmark.v3 import batch_build as bb  # noqa: E402
-from physmon.benchmark.v3 import p5d_checks as chk  # noqa: E402
 
 OUT = Path("/scratch/pabitra/physmon/m500_v2/batch_01")
 RESULTS = ROOT / "results/m500_v2/batch_01"
@@ -30,20 +29,6 @@ def script(name: str) -> ModuleType:
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
-
-
-def values_report(original):
-    """The pilot report names K values over the S425 surface field; here it is the value over each structure's boundary."""
-
-    def report(rows: list[dict], certificates: list[dict], models: list[str]) -> dict:
-        renamed = [{**r, "regime_checks": {**r["regime_checks"],
-                                           "value_over_surface_field": r["regime_checks"]["value_over_boundary"]}}
-                   if r.get("regime_checks") and "value_over_boundary" in r["regime_checks"] else r for r in rows]
-        out = original(renamed, certificates, models)
-        out["k_values_over_boundary"] = out.pop("k_values_over_surface_field")
-        return out
-
-    return report
 
 
 def main() -> int:
@@ -57,15 +42,9 @@ def main() -> int:
             print(f"wrote {out}", flush=True)
             return 0
         module = script("s318_pilot5d_gates" if step == "gates" else "s316_exam_packets_5d")
-        module.DEFAULT_DIR, module.RESULTS = OUT, RESULTS
-        sys.argv = [sys.argv[0], *rest]
-        if step == "gates":
-            original = chk.values_report
-            chk.values_report = values_report(original)
-            try:
-                return module.main()
-            finally:
-                chk.values_report = original
+        given = lambda flag: any(x == flag or x.startswith(f"{flag}=") for x in rest)  # noqa: E731
+        defaults = [x for flag, value in (("--dir", OUT), ("--results", RESULTS)) if not given(flag) for x in (flag, str(value))]
+        sys.argv = [sys.argv[0], *defaults, *rest]
         return module.main()
 
 

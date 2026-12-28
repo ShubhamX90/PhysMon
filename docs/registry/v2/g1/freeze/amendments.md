@@ -389,3 +389,65 @@ Pilot 5d fails both gates. The cause is that the scene objects sit on generic fu
 **Honest limits (stated in the paper).**
 - The adapters, authors and reviewers are Claude agents of the same family as the builders. Their independence is in context (firewall, fresh session, audited transcript), not in model family.
 - The cross-family judge and the solver certificate are the independent checks. The final physicist review measures what is left.
+
+## A12 · 2026-12-28 · findings of the fourth hostile review (fresh context, 20 structures), applied before scale-up
+
+**Decision (main session, owner's instruction of 2026-12-28 to fix every finding in the data).**
+- The review's verdict was FIX FIRST.
+- The physics is clean: all 79,292 batch-1 final golds were recomputed with no mismatch, every K condition and C cancellation was checked, and all 50 timing clauses were read.
+- What follows is applied to both builds before any structure beyond the 20 is built. No study-model output exists on any m500_v2 cell.
+
+**Text fixes.**
+1. **Participles fit the scene.** The shared r1 destination participle ("standing", "resting") contradicted the scene in 6,680 batch-1 cells. Examples: a load on a hook, a motor bolted to a beam, hanging rods, and cars "standing" while driving under cruise control.
+   - Each structure declares the posture of each object (standing, resting, hanging, mounted, running), and the participle comes from that declaration.
+   - A lint compares the participle with the verb of the object's scene sentence.
+2. **Place words are balanced between roles by construction.**
+   - In batch 1 every target was "on the …". All 4,112 in-force cells with a "by"/"in" destination were "unchanged", and some place nouns occurred only for scene objects.
+   - Each preposition and each place noun used in a batch is assigned to target and scene objects in equal numbers across the batch's structures.
+   - The 5 "by/in" scene destinations of batch 1 are rewritten accordingly.
+3. **The R and D2 attributes are named equally often.**
+   - A rule using only the timing state, the most-mentioned object and the most-mentioned attribute solved batch 1 at accuracy 1.0. The target was named 3–5 times against 2, and the R attribute 3–6 times against 1–3 for the D2 attribute.
+   - The batch template now names the D2 attribute as often as the R attribute. Scene objects get stated D2 values in the scene-values sentence, and the link sentence names it.
+   - Object salience is not changed: tracking which object changed is the task.
+4. **S14's D2 is a same-object attribute.** The old D2 was the mass of the motor, another object. It is replaced by an attribute of the load that does not enter the target.
+5. **Tier-E slips.**
+   - All 10 batch-1 D0 lines used a relative clause ("…, which stayed …") while R and D2 used "and …". The continuation form is now balanced across kinds.
+   - The ungrammatical N_D0 lines are rewritten: S06, S16, S10, S27, S62.
+   - Three more lines are rewritten: S14 D0 ("when the load was weighed again", which implies a measurement), S42 D2 (no timing), and S27/S14 D2 (awkward).
+6. **N stems read naturally.** No "nobody in the building ever wrote down", and no "weighed but unrecorded".
+7. **Scene plausibility, place words only:**
+   - S36: rods hang in frames on stands, not shelves;
+   - S10: "leg block" is renamed;
+   - S42: "6.5 V battery", not "battery cell";
+   - S27: the deep tank stands in a pit.
+
+**Design addition: K_out is built now where the physics allows** (admission standard 2.4: "K_out cells certified where feasible").
+- **Why.** A K cell whose condition holds is always "unchanged", so on its own it only tests whether a threshold sentence is ignored. The K_out cell is the same sentence with a value past the threshold, so the regime switches and the gold changes. It tests whether the model checks the condition. Building it after scale-up would mean new text, which is ruled out.
+- **What is built.**
+  - Kind `K_out`, family `K`, effect "changes".
+  - Values on the far side of the threshold, beyond the A12 margin rule below, at study value indices {0, 2, 4}.
+  - The gold comes from the counter-regime branch of the graph: for example, a blown fuse gives zero current, and an open relief valve holds the setting pressure.
+- **Infeasible cases** are recorded with a reason, never imputed.
+- **Analysis.** The freeze candidate's rule stands: regime checking is a mechanism question only if K_out exists in at least 30 clusters. Otherwise it is behaviour only.
+- **Margin rule.** Every K value and every K_out value is at least 20% away from its threshold, measured relative to the threshold. This keeps the condition check from turning into a precision test. The S06 fuse (0.55 A against 0.50 A) and the S16 fuse (0.65 A against 0.60 A) are widened.
+
+**New gates (both builds, and on the whole dataset at the end).**
+- **G-slot:** for each categorical slot feature alone, the timing oracle plus that feature has a grouped AUROC at most the oracle plus 0.01. The features are preposition, place noun × role, participle, body frame, lead and scene order. A8 gate 2 stays.
+- **G-count:** the AUROC of the counting rule (timing state × most-mentioned object × most-mentioned attribute) is at most the oracle plus 0.03, computed with the attribute part only. The object part is reported, not gated.
+- **G-posture:** the participle lint of fix 1.
+- **G-margin:** the 20% rule.
+- **G-d2-same-object:** the D2 attribute belongs to the target object.
+- **`physically_valid` is per structure.** The bounds that were checked by hand (for example S36 offset < L/2, S11 cruising speed < top speed) become per-structure validity predicates in the spec, and a build fails if any cell violates one.
+
+**Analysis rules fixed now.**
+- N cells are always "unchanged" by design. They are analysed only paired with their numeric twins, never pooled with numeric cells in a classifier or accuracy table.
+- Recall probes: a hit is read as recall only against the chance-match baseline of A9 C2. The probe fragments ("Take g.", "with c;") are rewritten as full phrases ("take g as the gravitational acceleration").
+
+**Data when written.**
+- No study-model output exists on any m500_v2 cell.
+- The numbers above come from the review's own scripts on the builds of 2026-12-28, 08:09.
+
+**Reviewer objection anticipated.** "You tuned the text to your own classifiers." Answer:
+- every fix removes a cue that a fixed, simple rule could use, and none of the rules looks at model behaviour;
+- the gates are written before the rebuild;
+- the same gates apply to all 502 structures and to block 2.

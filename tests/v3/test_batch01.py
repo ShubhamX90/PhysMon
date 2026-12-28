@@ -16,7 +16,6 @@ from physmon.benchmark.v3 import p5d as p5c
 from physmon.benchmark.v3 import p5d_checks as chk
 from physmon.benchmark.v3 import p5d_release as rl
 from physmon.benchmark.v3 import p5d_spec as ss
-from physmon.benchmark.v3 import pilot_specs as ps
 from physmon.benchmark.v3 import superset as sp
 from physmon.benchmark.v3 import superset_schema as sch
 
@@ -50,16 +49,17 @@ def built(toks, batch):
 
 
 def test_specs_cover_the_batch_and_state_their_limits():
-    assert set(ss.SPECS) == set(p5c.PILOT_IDS) == set(B.IDS) and len(B.IDS) == 10
+    assert set(p5c.active().specs) == set(p5c.active().ids) == set(B.IDS) and len(B.IDS) == 10
     drawn = json.loads((Path(__file__).resolve().parents[2] / "docs/registry/v2/g1/m500_v2_batch1.json").read_text())
     assert all(sid in json.dumps(drawn) for sid in B.IDS)
-    for sid, sd in ss.SPECS.items():
+    for sid, sd in p5c.active().specs.items():
         assert not any(c.isdigit() for c in sd.scene), sid
         assert sd.d2 is not None and not sd.d2_infeasible, sid
         assert (len(sd.signs) == 2) == (sd.sign_note == "both"), sid
         assert sd.isolation, sid
-        assert ("C" in ss.CK.get(sid, {})) != (sid in B.NO_C) and ("K" in ss.CK.get(sid, {})) != (sid in B.NO_K), sid
-    assert [s for s, sd in ss.SPECS.items() if sd.signs != (1, -1)] == ["S36"]
+        ck = p5c.active().ck.get(sid, {})
+        assert ("C" in ck) != (sid in B.NO_C) and ("K" in ck) != (sid in B.NO_K), sid
+    assert [s for s, sd in p5c.active().specs.items() if sd.signs != (1, -1)] == ["S36"]
 
 
 def test_registration_is_removed_on_exit_and_the_lean_id_is_reversible():
@@ -67,12 +67,12 @@ def test_registration_is_removed_on_exit_and_the_lean_id_is_reversible():
     with bb.registered("b01"):
         pass
     # leaving an inner registration restores the outer one, not the pilot
-    assert set(ss.SPECS) == set(B.IDS) and ps.load_structure("S36").instances[0]["d"] > 1
+    assert p5c.active().ids == B.IDS and p5c.active().load_structure("S36").instances[0]["d"] > 1
 
 
 def test_tier_e_has_six_kinds_per_structure_with_free_sentences():
     total = []
-    for sid in p5c.PILOT_IDS:
+    for sid in p5c.active().ids:
         blocks, phrase = p5c.tier_e_text(sid)
         assert set(blocks) == set(p5c.tier_e_kinds(sid)) and len(blocks) == 5 and phrase, sid
         total += [sentence for _sign, sentence in blocks.values()]
@@ -157,7 +157,7 @@ def test_direction_and_scene_order_are_crossed_inside_every_structure(built):
     for sid in SIDS:
         for i in p5c.INSTANCES:
             design = report["design"][f"{sid} i{i}"]
-            signs = {str(x) for x in ss.SPECS[sid].signs}
+            signs = {str(x) for x in p5c.active().specs[sid].signs}
             assert set(design["sign"]) == signs and set(design["scene_order"]) == set(p5c.ORDERS)
             assert len(design["sign_x_order"]) == 2 * len(signs)
     for r in [r for r in built["rows"][:3000] if r["kind"] != "base_reorder"]:  # the reorder control moves a head sentence
@@ -276,7 +276,7 @@ def test_n_cells_ask_about_every_object_the_cue_did_not_leave_changed(built):
         if r["tier"] != "M" or not r["kind"].startswith("N_"):
             continue
         ctx = built["contexts"][(r["structure_id"], r["instance"])]
-        # the condition cues (N_C, N_K) change no object: all their questions have the stated values
+        # the condition cue (N_C) changes no object: all their questions have the stated values
         obj, state, _time = p5c.KIND_INFO.get(r["kind"].removeprefix("N_"), ("", "", ""))
         obj = obj.removesuffix("_scene")
         for label in p5c.QUERIES:
@@ -317,14 +317,14 @@ def test_every_k_value_of_every_structure_holds_its_condition(toks):
     from physmon.benchmark.v2 import dimensions as dm
     from physmon.benchmark.v2 import rolevalue as rv
 
-    for sid, entry in ss.CK.items():
+    for sid, entry in p5c.active().ck.items():
         if "K" not in entry:
             continue
-        _wrapped, spec = sp.ck_spec(sid, "K")
+        _wrapped, spec = p5c.active().ck_spec(sid, "K")
         for i in p5c.INSTANCES:
             ctx = p5c.Ctx(sid, i, toks)
             env = p5c.node_values(ctx, ctx.si)
-            boundary = p5c.k_boundary(ctx)
+            boundary = p5c.active().k_boundary(ctx)
             for v in [*entry["K"]["values"][i], *entry["K"]["heldout"][i]]:
                 holds = rv._eval_expr(spec.predicate, ctx.structure, env, dm.to_si(v, entry["K"]["unit"]))
                 assert holds > 0.5 and v > boundary, (sid, i, v, boundary)
@@ -332,9 +332,38 @@ def test_every_k_value_of_every_structure_holds_its_condition(toks):
 
 def test_the_values_of_one_c_or_k_quantity_have_one_digit_shape():
     # "0.55 A" and "1.1 A" differ by a token for some tokenizers, which breaks the alignment of value and number-free twins
-    for sid, entry in ss.CK.items():
+    for sid, entry in p5c.active().ck.items():
         for stratum, x in entry.items():
             for i in p5c.INSTANCES:
                 shapes = {"".join("d" if c.isdigit() else c for c in sp.fmt_num(v))
                           for v in [*x["values"][i], *x["heldout"][i]]}
                 assert len(shapes) == 1, (sid, stratum, i, shapes)
+
+
+def test_the_batch_builder_changes_no_function_and_no_source():
+    source = Path(bb.__file__).read_text()
+    assert not [w for w in ("inspect.getsource", "exec(", "compile(", "setattr(", "import inspect") if w in source]
+    before = {name: getattr(p5c, name) for name in dir(p5c) if callable(getattr(p5c, name))}
+    pilot_tables = dict(ss.SPECS), dict(ss.CK)
+    with bb.registered("b01"):
+        assert all(getattr(p5c, name) is f for name, f in before.items())
+        assert (dict(ss.SPECS), dict(ss.CK)) == pilot_tables
+    assert p5c.PILOT.ids == p5c.PILOT_IDS
+
+
+def test_no_numeral_free_k_twin_and_every_cell_carries_its_drawn_role(built):
+    assert chk.kind_gate(built["rows"])["gate_pass"]
+    kinds = {r["kind"] for r in built["rows"]}
+    assert "N_K" not in kinds and {"K", "N_C", "N_D0", "N_D1_undone", "N_D2"} <= kinds
+    drawn = json.loads(p5c.ROLES_PATH.read_text())["roles"]
+    assert all(r["role"] == drawn[r["structure_id"]]["role"] == "FIRST_USE" for r in built["rows"])
+    assert chk.formula_gate(built["rows"], built["certificates"])["gate_pass"]
+    assert not any(r["formula_given"] for r in built["rows"])
+
+
+def test_the_s16_fuse_holds_for_the_largest_current_the_circuit_reaches(toks):
+    ck = p5c.active().ck["S16"]["K"]
+    for i in p5c.INSTANCES:
+        ctx = p5c.Ctx("S16", i, toks)
+        final = ctx.display["V"] / ctx.display["R"]  # the current keeps rising after it is measured
+        assert min(*ck["values"][i], *ck["heldout"][i]) > final > ctx.base_gold

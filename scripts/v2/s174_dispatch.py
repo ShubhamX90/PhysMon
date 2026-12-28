@@ -6,7 +6,8 @@ submitted early and do whatever registered work exists when they start. The acti
 (`/scratch/pabitra/physmon/queue/ACTIVE_RUNS.json`) is written only by `s173_submit_workqueue.py register`, after that run's
 checks: spec and shards committed at a pushed commit, an immutable snapshot of that commit, the spec's SHA-256. For each
 entry, in priority order, that is compatible with this node's GPU and has open shards, the dispatcher runs the entry's own
-snapshot (`<snapshot>/scripts/v2/s170_sampled_run.py work`) with the entry's environment, commit and spec hash, and the time
+snapshot (`<snapshot>/<entry runner> work`,
+default `scripts/v2/s170_sampled_run.py`) with the entry's environment, commit and spec hash, and the time
 left in this job. Records therefore carry the commit of the run's own snapshot, not of the worker's.
 
 The dispatcher never edits the list and never runs code from the live worktree. It exits when no compatible entry has open
@@ -77,7 +78,7 @@ def run_entry(entry: dict[str, Any], budget_s: float, authorization_ref: str) ->
         env["PYTORCH_CUDA_ALLOC_CONF"] = entry["alloc_conf"]
     else:
         env.pop("PYTORCH_CUDA_ALLOC_CONF", None)
-    cmd = [str(Path(entry["env_prefix"]) / "bin" / "python"), str(snapshot / "scripts/v2/s170_sampled_run.py"), "work",
+    cmd = [str(Path(entry["env_prefix"]) / "bin" / "python"), str(snapshot / entry.get("runner", "scripts/v2/s170_sampled_run.py")), "work",
            "--run-id", entry["run_id"], "--authorization-ref", authorization_ref, "--expect-spec-sha256", entry["spec_sha256"],
            "--time-budget-s", str(int(budget_s))]
     print(json.dumps({"event": "entry_start", "run_id": entry["run_id"], "commit": entry["commit"], "budget_s": int(budget_s),

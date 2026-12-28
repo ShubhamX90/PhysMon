@@ -9,11 +9,16 @@ and a bound check of every changed attribute. The 5c modules are left unchanged.
 
 from __future__ import annotations
 
+import contextlib
 import dataclasses
 import difflib
+import functools
+import json
 import math
 import random
 import re
+import string
+from collections.abc import Callable, Iterator, Mapping
 from pathlib import Path
 from typing import Any
 
@@ -32,6 +37,7 @@ from physmon.benchmark.v3 import scoring as sc
 from physmon.benchmark.v3 import superset as sp
 
 SCHEMA_VERSION = "m500_v2-cell-3"
+ROLES_PATH = Path(__file__).resolve().parents[4] / "docs/registry/v2/g1/m500_v2_roles.json"  # the A5 draw
 TIER_E_DIR = Path(__file__).with_name("p5d_tier_e")
 PILOT_IDS = sp.PILOT_IDS
 INSTANCES = (0, 1)
@@ -112,6 +118,70 @@ def combo_order(k: int, sign_index: int, position_index: int) -> str:
 fmt_num = sp.fmt_num
 
 
+# --- what one build reads -----------------------------------------------------------------------------------------------------
+
+@dataclasses.dataclass(frozen=True)
+class Bundle:
+    """Every table and hook that differs between the pilot build and a scale-up batch. The builder, the checks, the release
+    and the exam packets read them from `active()`; nothing else is replaced to build another set of structures."""
+
+    name: str
+    ids: tuple[str, ...]
+    specs: Mapping[str, Any]  # sid -> p5d_spec.SC
+    ck: Mapping[str, dict]  # sid -> {"C"/"K": entry}
+    formulas: Mapping[str, tuple]  # sid -> formulas of the v1 base text, classified (see p5d_spec.BaseFormula)
+    tier_e_dir: Path
+    pool_components: Mapping[str, tuple]  # sid -> (noun, preposition, place) of the three objects
+    mover_verbs: Mapping[str, tuple]
+    load_structure: Callable[[str], Any]
+    r_input: Callable[[str], str]
+    physically_valid: Callable[[str, dict, float], bool]
+    regime_check: Callable[[Any], dict]
+    ck_spec: Callable[[str, str], tuple]
+    feasibility: Callable[[str], dict]
+    v1_rows: Callable[[str], list]
+    k_boundary: Callable[[Any], float]  # the value of the K quantity at which the regime switches
+    k_ratio_key: str = "value_over_boundary"
+    no_a16: frozenset = frozenset()  # structures without an intermediate computed node
+    lean_id: Callable[[str], str] = str  # structure id as written in the lean cell field `s`
+    full_id: Callable[[str], str] = str  # and back
+
+
+_STACK: list[Bundle] = []
+
+
+def active() -> Bundle:
+    """The bundle of the build in progress; the ten pilot structures when none was selected."""
+
+    return _STACK[-1] if _STACK else PILOT
+
+
+@contextlib.contextmanager
+def use(bundle: Bundle) -> Iterator[Bundle]:
+    _STACK.append(bundle)
+    try:
+        yield bundle
+    finally:
+        _STACK.pop()
+
+
+def formula_given(sid: str) -> bool:
+    """Whether the base text states a formula: only model-specific ones are kept (review F5)."""
+
+    return any(f.classification == "model_specific" for f in active().formulas[sid])
+
+
+@functools.cache
+def _roles() -> dict[str, dict]:
+    return json.loads(ROLES_PATH.read_text())["roles"]
+
+
+def role_of(sid: str) -> str:
+    """FIRST_USE or CHECK_LATER of a structure, looked up in the drawn roles (review E3)."""
+
+    return _roles()[sid]["role"]
+
+
 # --- structures and base text -------------------------------------------------------------------------------------------------
 
 class Ctx:
@@ -119,12 +189,13 @@ class Ctx:
 
     def __init__(self, sid: str, instance: int, toks: dict[str, sp.Tok]):
         self.sid, self.instance = sid, instance
-        self.sd = sd = ss.SPECS[sid]
-        self.index = PILOT_IDS.index(sid)
+        self.bundle = bundle = active()
+        self.sd = sd = bundle.specs[sid]
+        self.index = bundle.ids.index(sid)
         self.cache: dict[tuple, Any] = {}  # golds, misuse foils and node values (each needs a fresh compile of the graph)
-        self.structure = p4.structure_of(sid)
+        self.structure = bundle.load_structure(sid)
         self.display = dict(self.structure.instances[instance])
-        self.input_name = sd.r_input or ps.SPECS[sid].r.input_name
+        self.input_name = sd.r_input or bundle.r_input(sid)
         self.node = self.structure.node(self.input_name)
         self.unit = self.node.unit
         self.x = float(self.display[self.input_name])
@@ -133,7 +204,8 @@ class Ctx:
         self.equivalent = self.structure.render.equivalent_unit
         self.base_gold = dg.gold_for(self.structure, self.display)
         self.domain = sd.widened[:2] if sd.widened else self.node.domain
-        self.formula_given = ps.SPECS[sid].formula_given
+        self.formula_given = formula_given(sid)
+        self.role = role_of(sid)
         same, diff = sd.scene_values[instance]
         self.scene_base = {"same": same, "diff": diff}
         self.scene_refs = dict(zip(LEVELS, sd.scene_refs, strict=True))
@@ -148,6 +220,8 @@ class Ctx:
         def text(sentences: tuple[str, ...]) -> list[str]:
             return [s.format(**fields) for s in sentences]
 
+        check_displayed_numerals(sid, sd, fields)
+        self.fields = fields
         self.head, self.link, self.tail = text(sd.head), text((*sd.link, *sd.isolation)), text(sd.tail)
         self.scene_sentence, self.value_sentence = text((sd.scene, sd.scene_values_text))
         self.isolation = text(sd.isolation)
@@ -238,11 +312,11 @@ class Ctx:
     def within(self, attribute: str, new: float) -> bool:
         lo, hi, _why = self.bounds(attribute)
         if attribute == "R":
-            return bool(physically_valid(self.sid, self.display, new) and self.inside_domain(new))
+            return bool(self.bundle.physically_valid(self.sid, self.display, new) and self.inside_domain(new))
         return lo < new < hi
 
 
-def physically_valid(sid: str, display: dict[str, float], new: float) -> bool:
+def pilot_physically_valid(sid: str, display: dict[str, float], new: float) -> bool:
     """Regime conditions of the changed R input (beyond the gold being computable and positive)."""
 
     if new <= 0:
@@ -317,6 +391,62 @@ def choose_values(ctx: Ctx, toks: dict[str, sp.Tok]) -> tuple[list[float], dict[
     held = [ordered[i] for i in (2, 5)]
     notes = {"spread_study": round(max(study) / min(study), 3), "n_valid_candidates": len(rows), "range": [lo, hi]}
     return [*study, *held], notes
+
+
+def base_templates(sd: Any) -> tuple[str, ...]:
+    return (sd.opener, sd.scene, sd.scene_values_text, *sd.head, *sd.link, *sd.isolation, *sd.tail, sd.anchor)
+
+
+def check_displayed_numerals(sid: str, sd: Any, fields: dict[str, str]) -> None:
+    """The build fails on a numeral written into a base text: every digit has to be rendered from a typed input."""
+
+    for template in base_templates(sd):
+        names = [name for _lit, name, _spec, _conv in string.Formatter().parse(template) if name is not None]
+        literal = "".join(lit for lit, _name, _spec, _conv in string.Formatter().parse(template))
+        if re.search(r"\d", literal):
+            raise ValueError(f"{sid}: a numeral is written into the base text, not rendered from an input: {template!r}")
+        if unknown := [name for name in names if not fields.get(name)]:
+            raise ValueError(f"{sid}: the base text shows {unknown}, which no input defines: {template!r}")
+
+
+def displayed_inputs(ctx: Ctx) -> dict[str, Any]:
+    """Every numeral shown in the base text as a typed graph input with its symbol: the solver's inputs, and, appended as
+    disconnected nodes, the D2 node, the two scene values and the context quantities. The gold must not move."""
+
+    names = sorted({name for t in base_templates(ctx.sd) for _lit, name, _spec, _conv in string.Formatter().parse(t) if name})
+    base = ctx.d2_structure or ctx.structure
+    solver = {n.name for n in ctx.structure.inputs}
+    nodes, values = [], {}
+    for name in names:
+        if name in {n.name for n in base.inputs}:
+            continue
+        if name in ("same", "diff"):
+            unit, kind, text, value = ctx.unit, "attribute", f"value of the {name} scene object", ctx.scene_base[name]
+        elif name == "d2" and ctx.sd.d2 is not None:
+            continue  # rendered from the D2 node, which the graph above already holds under its own name
+        else:
+            unit, kind, text = ss.CONTEXT_INPUTS[name]
+            value = ctx.extra[name]
+        nodes.append(gr.Node(name=name, kind="input", quantity_type=kind, unit=unit, description=text, value=value,
+                             provenance="assumed"))
+        values[name] = value
+    full = dataclasses.replace(base, nodes=(*base.nodes, *nodes),
+                               instances=tuple({**inst, **values} for inst in base.instances[:1]))
+    si = dict(ctx.si)
+    if ctx.sd.d2 is not None:
+        si[ctx.sd.d2.node] = dm.to_si(ctx.d2_base, ctx.sd.d2.unit)
+    si.update({n.name: dm.to_si(n.value, n.unit) for n in nodes})
+    gold = dm.from_si(gr.compile_target(full)(si), ctx.target_unit)
+    if not math.isclose(gold, ctx.base_gold, rel_tol=1e-9):
+        raise ValueError(f"{ctx.sid}: declaring the context inputs moved the gold from {ctx.base_gold} to {gold}")
+    out = {}
+    for name in names:
+        symbol = ctx.sd.d2.node if name == "d2" and ctx.sd.d2 is not None else name
+        node = full.node(symbol)
+        value = ctx.d2_base if name == "d2" else values.get(name, ctx.display.get(name))
+        out[symbol] = {"field": name, "value": value, "unit": node.unit, "quantity_type": node.quantity_type,
+                       "text": ctx.fields[name], "used_by_solver": symbol in solver and symbol in gr.ancestors(full, full.target)}
+    return out
 
 
 def add_disconnected_node(ctx: Ctx) -> gr.Structure:
@@ -605,7 +735,7 @@ def make_cell(ctx: Ctx, *, cell_id: str, tier: str, kind: str, position: str, se
         "kind": kind, "kind_family": fields.pop("kind_family", family_of(kind)),
         "expected_effect": "changes" if not math.isclose(gold, ctx.base_gold, rel_tol=1e-12) else "stays",
         "position": position, "instruction": instruction, "pair_ids": [], "cluster_id": None, "frame_pool": POOL,
-        "scene_order": order, "formula_given": ctx.formula_given, "sentence": sentence, "slot_spans": slots,
+        "scene_order": order, "formula_given": ctx.formula_given, "role": ctx.role, "sentence": sentence, "slot_spans": slots,
         "gold_value": gold, "gold_unit": gold_unit, "scoring": contract,
         "q_state": {"question": ctx.sd.state_question, "gold_value": state, "gold_unit": ctx.unit,
                     "input_node": ctx.input_name, "scoring": state_scoring(state, ctx.unit)},
@@ -807,15 +937,16 @@ def twin_cells(ctx: Ctx, toks: dict[str, sp.Tok], triples: list) -> list[dict[st
 
 def ck_cells(ctx: Ctx, toks: dict[str, sp.Tok]) -> list[dict[str, Any]]:
     rows = []
-    for stratum, entry in ss.CK.get(ctx.sid, {}).items():
-        _wrapped, spec = sp.ck_spec(ctx.sid, stratum)
+    for stratum, entry in ctx.bundle.ck.get(ctx.sid, {}).items():
+        _wrapped, spec = ctx.bundle.ck_spec(ctx.sid, stratum)
         values = [*entry["values"][ctx.instance], *entry["heldout"][ctx.instance]]
         unit = entry["unit"]
         ck = {"name": entry["name"], "spec": spec}
         for k, template in enumerate(entry["sentences"]):
             head, tail = template.split("{q}")
             sample = entry["np"].format(q=f"{fmt_num(values[0])} {dg.display_unit(unit)}")
-            options = sp.n_phrases(toks, sample, entry["n_stems"])
+            # no numeral-free twin of a K sentence: whether the regime switches depends on the value (amendment A7)
+            options = [] if stratum == "K" else sp.n_phrases(toks, sample, entry["n_stems"])
             for p, position in enumerate(POSITIONS):
                 order = combo_order(k, 0, p)
                 cells: list[tuple] = [(vi, fmt_num(v), None, list(toks), True) for vi, v in enumerate(values)]
@@ -838,8 +969,7 @@ def ck_cells(ctx: Ctx, toks: dict[str, sp.Tok]) -> list[dict[str, Any]]:
                         env = node_values(ctx, ctx.si)
                         checks["predicate_holds"] = bool(rv._eval_expr(spec.predicate, ctx.structure, env,
                                                                       dm.to_si(value, unit)) > 0.5)
-                        field = ctx.x * 1e-6 / (4 * math.pi * 8.854e-12 * (ctx.display["R"] / 100) ** 2) / 1e6
-                        checks["value_over_surface_field"] = round(value / field, 3)
+                        checks[ctx.bundle.k_ratio_key] = round(value / ctx.bundle.k_boundary(ctx), 3)
                     ztag = "n" if vi is None else f"z{vi}"
                     suffix = f":p{n - len(values)}" if vi is None and len(options) > 1 else ""
                     rows.append(make_cell(
@@ -874,6 +1004,12 @@ def ck_sentence(entry: dict, head: str, tail: str, amt: str | None, phrase: str 
     sentence, spans = sp.build_sentence(parts)
     spans["quantity"] = [len(head), len(sentence) - len(tail)]
     return sentence, spans
+
+
+def pilot_k_boundary(ctx: Ctx) -> float:
+    """The surface field of the S425 sphere (MV/m), the regime boundary of the only pilot K quantity."""
+
+    return ctx.x * 1e-6 / (4 * math.pi * 8.854e-12 * (ctx.display["R"] / 100) ** 2) / 1e6
 
 
 # --- controls -----------------------------------------------------------------------------------------------------------------
@@ -947,8 +1083,10 @@ def control_sentences(ctx: Ctx) -> tuple[list[dict[str, Any]], list[dict[str, st
             discourse_role="suggested_answer")
     else:
         dropped.append({"control": "A12", "reason": "no moderate distractor"})
-    value, unit, sentence, shown = intermediate_value(ctx)
-    add("A16_intermediate_value", sentence, value, unit, shown, source_node=sd.a16[0])
+    has_a16 = ctx.sid not in ctx.bundle.no_a16
+    if has_a16:
+        value, unit, sentence, shown = intermediate_value(ctx)
+        add("A16_intermediate_value", sentence, value, unit, shown, source_node=sd.a16[0])
     ref, ratio = comparison_value(ctx)
     sentence = filled(sd.reference, ref, ctx.target_unit)
     questions = {
@@ -961,6 +1099,9 @@ def control_sentences(ctx: Ctx) -> tuple[list[dict[str, Any]], list[dict[str, st
         out.append({"kind": kind, "sentence": sentence, "value": ref, "unit": ctx.target_unit,
                     "shown": shown_of(ref, ctx.target_unit), "gold": gold, "gold_unit": unit, "question": question,
                     "drawn_ratio": ratio})
+    if not has_a16:
+        dropped.append({"control": "A16_intermediate_value",
+                        "reason": "the graph has no computed node besides the target"})
     return out, dropped
 
 
@@ -1062,7 +1203,7 @@ def control_cells(ctx: Ctx, toks: dict[str, sp.Tok], triples: list) -> tuple[lis
                                 flagged_by_design=True)
     for base_kind, level in cue_bases:
         if level != "diff":
-            cue_control(f"reorder:{base_kind}", "base_reorder", base_kind, level, 0, "after", 1, reorder=True,
+            cue_control(f"reorder:{base_kind}", "base_reorder", base_kind, level, 0, "after", ctx.signs[0], reorder=True,
                         cell_class="control", reordered=list(ctx.sd.reorder), flagged_by_design=False)
     for n, instruction in enumerate(INSTRUCTIONS):
         position = POSITIONS[(ctx.index + n + ctx.instance) % 3]
@@ -1072,7 +1213,7 @@ def control_cells(ctx: Ctx, toks: dict[str, sp.Tok], triples: list) -> tuple[lis
                 tag = base_kind + ("" if level is None else f"@{level}")
                 cue_control(f"instr_{instruction}:{tag}:r{k}:{position}", base_kind, base_kind, level, k, position, sign,
                             instruction=instruction, cell_class="instruction", flagged_by_design=False)
-        for stratum, entry in ss.CK.get(ctx.sid, {}).items():
+        for stratum, entry in ctx.bundle.ck.get(ctx.sid, {}).items():
             value = entry["values"][ctx.instance][mid]
             head, tail = entry["sentences"][0].split("{q}")
             sentence, slots = ck_sentence(entry, head, tail, fmt_num(value), None)
@@ -1094,7 +1235,7 @@ def tier_e_text(sid: str) -> tuple[dict[tuple[str, str | None], tuple[int, str]]
 
     out: dict[tuple[str, str | None], tuple[int, str]] = {}
     key, sign, phrase = None, 1, ""
-    for line in (TIER_E_DIR / f"{sid}.txt").read_text().splitlines():
+    for line in (active().tier_e_dir / f"{sid}.txt").read_text().splitlines():
         if line.startswith("@N "):
             phrase = line[3:].strip()
         elif line.startswith("@"):
@@ -1117,7 +1258,7 @@ def tier_e_kinds(sid: str) -> list[tuple[str, str | None]]:
     """The six kinds of one structure. The non-numeric cell (N) is the twin of the D0 same-kind sentence; a structure without
     a D2 attribute takes the D0 different-kind sentence in that place, so that every structure has two changing cells in six."""
 
-    other = ("D2", None) if ss.SPECS[sid].d2 is not None else ("D0", "diff")
+    other = ("D2", None) if active().specs[sid].d2 is not None else ("D0", "diff")
     return [("R", None), ("R_past", None), ("D0", "same"), other, ("D1_undone", None)]
 
 
@@ -1194,7 +1335,7 @@ def pair_plan(sid: str, mover_minimal: bool) -> list[tuple[str, tuple, list[str]
     T-undo (persist/undo) and T-redo (redo/redone-undone) differ only in the order of the events in the clause; T-time in the
     lead; T-obj and T-scene in the destination; T-attr in the changed attribute; T-mattr in the name of the moved part."""
 
-    d2 = ss.SPECS[sid].d2
+    d2 = active().specs[sid].d2
     attr_slots = ["dest"] if d2 is not None and d2.dests is not None else ["change"]
     plan: list[tuple[str, tuple, list[str], bool]] = []
     for mover in (False, True):
@@ -1433,7 +1574,7 @@ def v1_no_cue(ctx: Ctx) -> dict[str, Any]:
     m500_v1 has cells for instance 0 only, so its no-cue gold is compared there; the v1 base text of either instance is the
     unedited v2 context rendered with that instance's numbers."""
 
-    row = next((r for r in sp.v1_rows(ctx.sid) if r["condition"] == "none" and r["instance"] == ctx.instance), None)
+    row = next((r for r in ctx.bundle.v1_rows(ctx.sid) if r["condition"] == "none" and r["instance"] == ctx.instance), None)
     old = sp._SPLIT.split(dg.context_text(ctx.structure, ctx.display).strip())
     matcher = difflib.SequenceMatcher(a=old, b=ctx.items("after"), autojunk=False)
     changes = [{"op": op, "v1": old[i1:i2], "new": ctx.items("after")[j1:j2]}
@@ -1460,7 +1601,7 @@ def bound_checks(ctx: Ctx) -> list[dict[str, Any]]:
     return out
 
 
-def regime_check(ctx: Ctx) -> dict[str, Any]:
+def pilot_regime_check(ctx: Ctx) -> dict[str, Any]:
     if not ctx.sd.widened:
         return {"ok": True, "checks": "declared domain kept"}
     out = []
@@ -1500,7 +1641,7 @@ def certificate(ctx: Ctx) -> dict[str, Any]:
             row = {"value_index": vi, "value": v, "sign": sign, "held_out": vi not in STUDY, "gold": graph,
                    "routes_agree": math.isclose(graph, solver, rel_tol=1e-6),
                    "separated_3x_tol": sc.separation_ok(graph, ctx.base_gold), "gold_positive": graph > 0,
-                   "physical": physically_valid(ctx.sid, ctx.display, new), "changed_input": new,
+                   "physical": ctx.bundle.physically_valid(ctx.sid, ctx.display, new), "changed_input": new,
                    "inside_declared_domain": bool(not ctx.node.domain or ctx.node.domain[0] <= new <= ctx.node.domain[1]),
                    "inside_domain_used": ctx.inside_domain(new)}
             if sd.mover and sign > 0:
@@ -1513,7 +1654,7 @@ def certificate(ctx: Ctx) -> dict[str, Any]:
     groups = {"R": sd.r_premises, "D0": sd.d0_premises, "D2": sd.d2.premises if sd.d2 else (), "mover": sd.mover_premises,
               "mover_D2": sd.mover_d2_premises}
     tags = {k: premises(ctx, v) for k, v in groups.items()}
-    regime = regime_check(ctx)
+    regime = ctx.bundle.regime_check(ctx)
     scene = {"levels": [{"level": level, "base_value": ctx.scene_base[level], "unit": ctx.unit,
                          "golds_positive": ctx.scene_base[level] - (max(ctx.values) if -1 in ctx.signs else 0) > 0,
                          "equals_a_study_value": ctx.scene_base[level] in ctx.values,
@@ -1537,18 +1678,20 @@ def certificate(ctx: Ctx) -> dict[str, Any]:
             "bound_checks": bounds, "stated_values": stated_values,
             "cue_unit": ctx.unit, "base_input": ctx.x, "base_gold": ctx.base_gold, "values": values,
             "value_notes": ctx.value_notes, "d2": d2, "premises": tags, "inputs_stated": stated, "v1_comparison": v1,
+            "displayed_inputs": displayed_inputs(ctx),
             "base_sentences": {"opener": ctx.opener, "scene": ctx.scene_sentence, "scene_values": ctx.value_sentence,
                                "head": ctx.head, "link": ctx.link, "tail": ctx.tail, "anchor": ctx.anchor},
             "scene_sentence": ctx.scene_sentence, "value_sentence": ctx.value_sentence, "link_sentences": ctx.link,
             "isolation_statements": ctx.isolation, "base_notes": list(sd.base_notes), "realizations": ctx.realizations,
-            "feasibility": sp.feasibility(ctx.sid),
+            "feasibility": ctx.bundle.feasibility(ctx.sid),
             "domain": {"input": ctx.input_name, "declared": list(ctx.node.domain or ()), "used": list(ctx.domain or ()),
                        "widened": bool(sd.widened), "reason": sd.widened[2] if sd.widened else None, "regime": regime},
             "scene_values": scene, "passed": bool(passed)}
 
 
-def build_all(toks: dict[str, sp.Tok] | None = None, ids: tuple[str, ...] = PILOT_IDS, verbose: bool = False) \
+def build_all(toks: dict[str, sp.Tok] | None = None, ids: tuple[str, ...] | None = None, verbose: bool = False) \
         -> dict[str, Any]:
+    ids = active().ids if ids is None else ids
     toks = toks or sp.load_tokenizers()
     sets = clause_sets(toks, POOL)
     pools = {pool: len(clause_sets(toks, pool)) for pool in ("FIRST_USE", "CHECK_LATER")}
@@ -1573,3 +1716,11 @@ def build_all(toks: dict[str, sp.Tok] | None = None, ids: tuple[str, ...] = PILO
     return {"rows": rows, "pairs": pairs, "contexts": contexts, "dropped": dropped, "certificates": certificates,
             "clause_sets": sets, "clause_sets_per_pool": pools, "mover_minimal": sorted(minimal),
             "instruction_text": dict(asm.INSTRUCTION_TEXT)}
+
+
+PILOT = Bundle(
+    name="pilot_5d", ids=PILOT_IDS, specs=ss.SPECS, ck=ss.CK, formulas=ss.FORMULAS, tier_e_dir=TIER_E_DIR,
+    pool_components=ss.POOL_COMPONENTS, mover_verbs=ss.MOVER_VERBS, load_structure=p4.structure_of,
+    r_input=lambda sid: ps.SPECS[sid].r.input_name, physically_valid=pilot_physically_valid, regime_check=pilot_regime_check,
+    ck_spec=sp.ck_spec, feasibility=sp.feasibility, v1_rows=sp.v1_rows, k_boundary=pilot_k_boundary,
+    k_ratio_key="value_over_surface_field")

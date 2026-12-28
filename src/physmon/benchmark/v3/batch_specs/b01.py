@@ -24,6 +24,8 @@ V1_SPEC_MODULE = {"S06": "roles_m250r3_a", "S10": "roles_m250r3_a", "S11": "role
 UNIT_CHANGES = {"S36": ("d", "cm", 100.0, (5.0, 45.0))}
 NO_F5 = "No formula is stated in the v1 base text of this structure, so none was removed."
 SPECS: dict[str, SC] = {}
+# no v1 base text of this batch states a formula (review F5)
+FORMULAS: dict[str, tuple] = {sid: () for sid in IDS}
 
 
 def _dests(target: str, same: str, diff: str) -> tuple:
@@ -668,7 +670,7 @@ CK: dict[str, dict] = {
                     ("The load on the hook starts at {q} above the floor.", "Before the lift, the load on the hook hangs at {q} above the floor."),
                     "a height of {q}", "height", (1.2, 2.4, 4.2), (1.4, 2.2), "lifts the load on a hook")},
     "S16": {"K": _k("rating of a fuse in series with the coil", "A", _fuse("the coil on the tray"),
-                    "{q}", "rating", ((0.55, 0.65, 0.75, 1.15, 1.55), (0.55, 0.65, 0.85, 1.15, 1.65)), ((0.85, 1.25), (0.75, 1.35)),
+                    "{q}", "rating", ((0.65, 0.75, 0.95, 1.35, 1.85), (0.65, 0.75, 0.85, 1.35, 1.95)), ((1.05, 1.55), (0.95, 1.65)),
                     "a coil of inductance")},
     "S25": {"C": _c("time over which the current was first brought up", "ms",
                     ("The current of the coil on the bench was first brought up from zero at a steady rate over {q}.",
@@ -708,15 +710,17 @@ CK: dict[str, dict] = {
 for _sid, _study, _held in (("S27", (0.5, 1.2, 2.4, 3.6, 4.5), (0.8, 1.6)), ("S36", (0.4, 0.7, 1.1, 1.6, 2.4), (0.9, 1.9))):
     CK[_sid]["C"].update(values=(_study,) * 2, heldout=(_held,) * 2)
 
-# node whose base value is the regime boundary of each K quantity (the predicate flips where the stated value equals it)
-K_BOUNDARY = {"S06": "I3", "S10": "H", "S16": "I", "S25": "Icur", "S27": "p0", "S42": "I", "S62": "P0"}
+# node (or expression of the inputs) whose base value is the regime boundary of each K quantity: the predicate flips where the
+# stated value equals it. It is the largest value the quantity reaches in the whole stated scenario, not only at the
+# measurement: the S16 current keeps rising after it is measured, towards V/R.
+K_BOUNDARY = {"S06": "I3", "S10": "H", "S16": "V/R", "S25": "Icur", "S27": "p0", "S42": "I", "S62": "P0"}
 
 
 def _new_k(predicate: str, law: str) -> SimpleNamespace:
     return SimpleNamespace(predicate=predicate, out_of_regime_law=law, wrong_law=None, intermediate_relations=(), expr_with_q=None)
 
 
-NEW_K = {"S06": _new_k("I3 < q", "0"), "S16": _new_k("I < q", "0"), "S42": _new_k("I < q", "0"),
+NEW_K = {"S06": _new_k("I3 < q", "0"), "S16": _new_k("V/R < q", "0"), "S42": _new_k("I < q", "0"),
          "S27": _new_k("p0 < q", "q + rho*g*h")}
 K_OUT = {
     "S06": (False, "No K_out question is built; a blown fuse would give zero current, which a later addition could ask."),

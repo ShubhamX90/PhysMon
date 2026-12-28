@@ -44,6 +44,9 @@ def main() -> int:
             print(f"GATE {name}: {'PASS' if data['gate_pass'] else 'FAIL'}", flush=True)
 
     save("premises_certificates", chk.premise_gate(rows, certificates))
+    save("formulas", chk.formula_gate(rows, certificates))
+    save("kinds", chk.kind_gate(rows))
+    save("displayed_numerals", chk.numeral_gate(certificates))
     save("domain", chk.bound_gate(rows, certificates))
     save("twin_diff", chk.twin_diff_gate(cells, pairs))
     save("counterbalance", chk.counterbalance_gate(rows, pairs))
@@ -97,6 +100,8 @@ def main() -> int:
                                "manifest_identical": same, "gate_pass": not different and same})
     save("alignment", chk.alignment_gate(cells, pairs, toks))
     save("lexical_baseline", chk.lexical_baseline(rows))
+    save("shortcut_change_destination", chk.shortcut_gate(rows))
+    save("state_oracle", chk.state_oracle_gate(rows))
     if not args.skip_classifier:
         save("tier_e_classifier", chk.tier_e_classifier(rows))
     save("gates", {"gates": gates, "n_pass": sum(gates.values()), "n": len(gates)})

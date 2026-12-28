@@ -6,6 +6,7 @@ CPU only, tokenizers only; no judge is called. Run with PYTHONNOUSERSITE=1 in th
 from __future__ import annotations
 
 import gzip
+import hashlib
 import importlib.util
 import json
 import sys
@@ -32,12 +33,30 @@ def _load(name: str, path: str):
 s312 = _load("s312", "scripts/v3/s312_build_requal_bank_v6.py")
 
 
+def _changed_sources() -> list[str]:
+    """The p5d and superset sources that differ from the ones bank v6 was built from (its manifest records their sha256)."""
+
+    recorded = json.loads((BANK / "manifest.json").read_text())["source_sha256"]
+    return [name for name in ("src/physmon/benchmark/v3/p5d.py", "src/physmon/benchmark/v3/p5d_spec.py",
+                              "src/physmon/benchmark/v3/superset.py")
+            if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != recorded[name]]
+
+
+CHANGED = _changed_sources()
+PINNED = (f"bank v6 is frozen and judged; its builder's sources changed since (J15.1-161 rebuild): "
+          f"{', '.join(Path(x).name for x in CHANGED)}")
+
+
 def _lines(path: Path) -> list[dict]:
     return [json.loads(x) for x in path.read_text().splitlines()]
 
 
 @pytest.fixture(scope="module")
 def built(tmp_path_factory) -> Path:
+    """A fresh build of the bank, or, once its sources have changed, the frozen bank itself (read only)."""
+
+    if CHANGED:
+        return BANK
     out = tmp_path_factory.mktemp("bank_v6")
     s312.build(out)
     return out
@@ -60,6 +79,14 @@ def _all(banks):
             yield item, bank["keys"][item_id]
 
 
+def test_the_stored_bank_matches_its_manifest():
+    recorded = json.loads((BANK / "manifest.json").read_text())["files_sha256"]
+    assert set(recorded) <= set(s312.OUTPUTS)
+    for name, sha in recorded.items():
+        assert hashlib.sha256((BANK / name).read_bytes()).hexdigest() == sha, name
+
+
+@pytest.mark.skipif(bool(CHANGED), reason=PINNED)
 def test_two_builds_and_the_stored_bank_are_byte_identical(built, tmp_path):
     again = tmp_path / "again"
     s312.build(again)
@@ -69,7 +96,10 @@ def test_two_builds_and_the_stored_bank_are_byte_identical(built, tmp_path):
             assert (built / name).read_bytes() == (BANK / name).read_bytes(), name
 
 
-def test_refuses_to_overwrite(built):
+def test_refuses_to_overwrite(built, tmp_path):
+    for name in s312.OUTPUTS:  # on a copy, so that the frozen bank is never the target
+        (tmp_path / name).write_bytes((built / name).read_bytes())
+    built = tmp_path
     before = {name: (built / name).read_bytes() for name in s312.OUTPUTS}
     assert s312.main(["--out", str(built)]) == 2
     assert before == {name: (built / name).read_bytes() for name in s312.OUTPUTS}

@@ -12,7 +12,6 @@ from types import SimpleNamespace
 from typing import Any
 
 from physmon.benchmark.v3 import p5d as p5c
-from physmon.benchmark.v3 import pilot4 as p4
 from physmon.benchmark.v3 import release as rl
 from physmon.benchmark.v3 import scoring as sc
 from physmon.benchmark.v3 import superset as sp
@@ -24,7 +23,7 @@ LEAN = (("id", "cell_id"), ("tier", "tier"), ("s", "structure_id"), ("i", "insta
         ("fam", "kind_family"), ("cls", "cell_class"), ("effect", "expected_effect"), ("pos", "position"),
         ("instr", "instruction"), ("real", "realization_id"), ("vi", "value_index"), ("value", "value"), ("unit", "unit"),
         ("level", "scene_level"), ("sign", "sign"), ("order", "scene_order"), ("sentence", "sentence"), ("slots", "slot_spans"),
-        ("gold", "gold_value"), ("gold_unit", "gold_unit"), ("foils", "foils"), ("placebo", "placebo"), ("pairs", "pair_ids"))
+        ("gold", "gold_value"), ("gold_unit", "gold_unit"), ("foils", "foils"), ("placebo", "placebo"), ("pairs", "pair_ids"), ("role", "role"))
 READOUTS = tuple(label for label, _key in p5c.READOUTS)
 PROMPT_KEYS = tuple(key for _label, key in p5c.READOUTS)
 DERIVED = (*PROMPT_KEYS, *(f"{k}_sha256" for k in PROMPT_KEYS), "offsets", "token_spans", "first_diff_token",
@@ -71,6 +70,7 @@ def split(rows: list[dict], contexts: dict, certificates: list[dict]) -> tuple[l
         for label in p5c.QUERIES:
             out[label] = None if row[label] is None else row[label]["gold_value"]
         out["sha"] = [row.get(f"{k}_sha256") for k in PROMPT_KEYS]
+        out["s"] = p5c.active().lean_id(out["s"])
         lean.append(out)
     for sid, entry in files.items():
         entry["tables"] = {name: table.values for name, table in tables[sid].items()}
@@ -80,8 +80,9 @@ def split(rows: list[dict], contexts: dict, certificates: list[dict]) -> tuple[l
 def rebuild(lean: list[dict], files: dict[str, dict]) -> list[dict]:
     """Full cells from the lean cells and the structure files (sidecar fields not included)."""
 
+    lean = [{**cell, "s": p5c.active().full_id(cell["s"])} for cell in lean]
     for sid in files:
-        p4.structure_of(sid)  # a structure library may register its own units, which the scoring contracts need
+        p5c.active().load_structure(sid)  # a structure library may register its own units, which the scoring contracts need
     rows = []
     for cell in lean:
         entry = files[cell["s"]]
@@ -199,7 +200,8 @@ def cell_schema() -> dict[str, Any]:
         "order": {"enum": list(p5c.ORDERS)}, "qkey": {"enum": ["final", "compare_difference", "compare_ratio"]},
         "q_same": number, "q_diff": number, "q_d2": number,
         "sha": {"type": "array", "items": sch.SHA, "minItems": len(PROMPT_KEYS), "maxItems": len(PROMPT_KEYS)},
-    } | {}, required=[k for k in (*base, "sign", "order", "q_same", "q_diff", "q_d2") if k not in ("items", "q_scene")])
+        "role": {"enum": ["FIRST_USE", "CHECK_LATER"]},
+    } | {}, required=[k for k in (*base, "sign", "order", "q_same", "q_diff", "q_d2", "role") if k not in ("items", "q_scene")])
 
 
 def schema() -> dict[str, Any]:

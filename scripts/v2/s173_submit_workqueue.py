@@ -43,6 +43,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 SNAPSHOT_ROOT = Path("/scratch/pabitra/physmon/snapshots")
 TEMPLATE = "slurm/templates/stage15_workqueue.sh"
 DISPATCH_TEMPLATE = "slurm/templates/stage15_dispatch.sh"
+DEFAULT_RUNNER = "scripts/v2/s170_sampled_run.py"  # a spec written by another runner names it in `runner`
 ACTIVE_RUNS = Path("/scratch/pabitra/physmon/queue/ACTIVE_RUNS.json")
 DEFAULT_DISPATCH_PYTHON = str(Path.home() / ".conda/envs/physmon/bin/python")
 SUBMISSIONS = REPO_ROOT / "docs/registry/v2/stage15_submissions.jsonl"
@@ -297,12 +298,14 @@ def cmd_register(args: argparse.Namespace) -> int:
     sealed = seal_problems(args.run_id, spec)
     if sealed:
         raise SystemExit(f"Refusing: {args.run_id} touches structures that are sealed or not yet assigned: {sealed}")
+    if spec.get("runner", DEFAULT_RUNNER) != args.runner:
+        raise SystemExit(f"Refusing: the spec's runner is {spec.get('runner', DEFAULT_RUNNER)}, not --runner {args.runner}")
     env_prefix = Path(spec["env_prefix"])
     if not (env_prefix / "bin" / "python").exists():
         raise SystemExit(f"Refusing: no python in {env_prefix}")
     head, spec_sha = check_repo(args.run_id)
     snapshot = make_snapshot(head)
-    probe = subprocess.run([str(env_prefix / "bin" / "python"), str(snapshot / "scripts/v2/s170_sampled_run.py"), "status",
+    probe = subprocess.run([str(env_prefix / "bin" / "python"), str(snapshot / args.runner), "status",
                             "--run-id", args.run_id, "--queue-root", str(Path(args.active).parent / args.run_id)],
                            capture_output=True, text=True, cwd=snapshot, timeout=900,
                            env={**os.environ, "PYTHONPATH": str(snapshot / "src"), "PYTHONNOUSERSITE": "1"})
@@ -310,7 +313,7 @@ def cmd_register(args: argparse.Namespace) -> int:
         raise SystemExit(f"Refusing: the run's environment cannot run the snapshot's code:\n{probe.stderr[-2000:]}")
     # the worker's own pre-flight from the snapshot in the run's environment: versions, spec and shard hashes, every
     # model file's SHA-256 (everything a GPU job checks before loading the model)
-    check = subprocess.run([str(env_prefix / "bin" / "python"), str(snapshot / "scripts/v2/s170_sampled_run.py"), "work",
+    check = subprocess.run([str(env_prefix / "bin" / "python"), str(snapshot / args.runner), "work",
                             "--run-id", args.run_id, "--authorization-ref", "register-preflight", "--check-only",
                             "--expect-spec-sha256", spec_sha, "--queue-root",
                             str(SNAPSHOT_ROOT.parent / "cache" / "tmp" / f"preflight_{args.run_id}_{os.getpid()}")],
@@ -333,7 +336,7 @@ def cmd_register(args: argparse.Namespace) -> int:
              "registered_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "active": True, "model_key": spec["model_key"],
              "min_driver_major": args.min_driver_major if args.min_driver_major is not None else
              (580 if spec["backend"] == "vllm" else 0),
-             "backend": spec["backend"], "purpose": spec.get("purpose"), "requires": list(args.requires)}
+             "backend": spec["backend"], "purpose": spec.get("purpose"), "requires": list(args.requires), "runner": args.runner}
     queue_dir = Path(args.active).parent / args.run_id
 
     def update(data: dict[str, Any]) -> dict[str, Any]:
@@ -394,12 +397,16 @@ def cmd_submit_run(args: argparse.Namespace) -> int:
     env_prefix = Path(spec["env_prefix"])
     if spec["backend"] != "vllm" and any(PARTITIONS[p]["blackwell"] for p in args.partitions):
         raise SystemExit("Refusing: Blackwell partitions only for the CUDA 13 vLLM environment")
+    sealed = seal_problems(args.run_id, spec)
+    if sealed:
+        raise SystemExit(f"Refusing: {args.run_id} touches structures that are sealed or not yet assigned: {sealed}")
     head, spec_sha = check_repo(args.run_id)
     snapshot = make_snapshot(head)
     print(json.dumps({"head": head, "snapshot": str(snapshot), "spec_sha256": spec_sha, "account_queue": account_queue()},
                      indent=2))
     exports = {"RUN_ID": args.run_id, "SNAPSHOT": str(snapshot), "ENV_PREFIX": str(env_prefix), "SPEC_SHA256": spec_sha,
-               "AUTHORIZATION_REF": args.authorization_ref, "ALLOC_CONF": args.alloc_conf}
+               "AUTHORIZATION_REF": args.authorization_ref, "ALLOC_CONF": args.alloc_conf,
+               "RUNNER": spec.get("runner", DEFAULT_RUNNER)}
     return submit(args.partitions, args, job_name=f"physmon_s15_{args.run_id[:24]}", exports=exports,
                   template=snapshot / TEMPLATE, record={"event": "submit-run", "run_id": args.run_id, "source_commit": head,
                                                         "spec_sha256": spec_sha})
@@ -410,6 +417,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     reg = sub.add_parser("register")
     reg.add_argument("--run-id", required=True)
+    reg.add_argument("--runner", default=DEFAULT_RUNNER, help="the script the run's workers execute; must match the spec")
     reg.add_argument("--priority", type=int, default=100, help="lower runs first")
     reg.add_argument("--min-gpu-memory-gb", type=float, default=70.0)
     reg.add_argument("--exclude-gpu", nargs="*", default=["V100"])

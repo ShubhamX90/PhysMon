@@ -65,7 +65,7 @@ def score(answer_text: str, c: dict[str, Any]) -> bool:
     if parsed is None:
         return False
     value, unit = parsed
-    unit = unit.replace("μ", "μ").strip()
+    unit = unit.replace("\u00b5", "\u03bc").strip()  # micro sign (U+00B5) -> Greek mu (U+03BC), the unit symbol used by the graph
     if c["unit_required"]:
         if unit not in c["accepted_units"]:
             return False
