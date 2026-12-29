@@ -2,8 +2,8 @@
 
     s335_batch_precheck.py --batch bNN [--out FILE.json]
 
-It reuses the gate functions of `p5d_checks` on the reduced build and adds two unit rules. It adds no acceptance criterion: the
-27 gates on the full build remain the test, and a pass here does not imply that they pass (instance i1 is not built).
+It reuses the gate functions of `p5d_checks` on the reduced build and adds two unit rules, the attribute-name balance (rule 11)
+and the noun roles across batches (rule 12). The 27 gates on the full build remain the test, and a pass here does not imply that they pass (instance i1 is not built).
 Exit status 1 when any check fails. No model, judge or LLM is called; only the three tokenizers are loaded.
 """
 
@@ -21,10 +21,66 @@ sys.path.insert(0, str(ROOT / "src"))
 from physmon.benchmark.v3 import batch_build as bb  # noqa: E402
 from physmon.benchmark.v3 import p5d  # noqa: E402
 from physmon.benchmark.v3 import p5d_checks as chk  # noqa: E402
+from physmon.benchmark.v3 import p5d_spec  # noqa: E402
 from physmon.benchmark.v3 import superset as sp  # noqa: E402
 
 UNIT_ONE = re.compile(r"\d 1(?=[ .,;]|$)")
 GROUPED = re.compile(r"(?<![\d.])\d{1,3}(?: \d{3})+(?![\d.])")
+HEAD_LIMIT = 3  # rule 11: a head noun may not be in this many structures in one role only
+AFTER_HEAD = re.compile(r"\s(?:of|from|to|at|in|on|between|round|around)\s")
+
+
+def head_noun(attribute: str) -> str:
+    """The last word of an attribute name before any preposition: "distance from the magnet" -> "distance"."""
+
+    return AFTER_HEAD.split(attribute)[0].split()[-1]
+
+
+def head_table(batch: object) -> dict[str, dict[str, list[str]]]:
+    """head noun -> the structures whose changed (R) and same-object (D2) attribute names end in it."""
+
+    table: dict[str, dict[str, list[str]]] = {}
+    for sid in batch.IDS:
+        sd = batch.SPECS[sid]
+        for role, noun in (("R", sd.attr_noun[0]), ("D2", sd.d2.attr_noun[0] if sd.d2 is not None else None)):
+            if noun is not None:
+                table.setdefault(head_noun(noun), {"R": [], "D2": []})[role].append(sid)
+    return dict(sorted(table.items()))
+
+
+def head_balance_problems(batch: object) -> list[str]:
+    """A12 addendum 3, rule 11."""
+
+    return [f"{head}: {role} only, in {len(roles[role])} structures {roles[role]}"
+            for head, roles in head_table(batch).items() for role, other in (("R", "D2"), ("D2", "R"))
+            if len(roles[role]) >= HEAD_LIMIT and not roles[other]]
+
+
+def noun_roles(pool: dict) -> dict[str, set[str]]:
+    """noun -> its roles among "target object" (the same-object noun counts), "scene object" and "place"."""
+
+    roles: dict[str, set[str]] = {}
+    for triples in pool.values():
+        target = triples[0][0]
+        for noun, _prep, place in triples:
+            roles.setdefault(noun, set()).add("target object" if noun == target else "scene object")
+            roles.setdefault(place, set()).add("place")
+    return roles
+
+
+def noun_role_problems(name: str) -> list[str]:
+    """A12 addendum 3, rule 12: a noun of an earlier build (pilot 5d, batches before this one) keeps its role."""
+
+    earlier: dict[str, dict[str, set[str]]] = {"pilot_5d": noun_roles(p5d_spec.POOL_COMPONENTS)}
+    for n in range(1, int(name[1:])):
+        earlier[f"b{n:02d}"] = noun_roles(bb.batch_module(f"b{n:02d}").POOL_COMPONENTS)
+    out = []
+    for noun, roles in sorted(noun_roles(bb.batch_module(name).POOL_COMPONENTS).items()):
+        seen = {build: found[noun] for build, found in earlier.items() if noun in found}
+        new = roles - set().union(*seen.values()) if seen else set()
+        if new:
+            out.append(f"{noun}: {sorted(new)} here, {({b: sorted(r) for b, r in seen.items()})} earlier")
+    return out
 
 
 def build_first_instances(toks: dict) -> tuple[list[dict], list[dict], list[dict]]:
@@ -89,6 +145,8 @@ def main() -> int:
         validity = chk.validity_gate(certificates)
         nulls = null_phrase_lengths(rows, pairs, toks)
         nouns = multi_token_nouns(batch, toks)
+        heads, head_problems = head_table(batch), head_balance_problems(batch)
+        role_problems = noun_role_problems(args.batch)
     unmatched = [f"{c['structure_id']} {r['form']}: {key}" for c in certificates for r in c["realizations"]
                  for key in ("dest_matched", "attr_matched") if not r.get(key, True)]
     sentences = sorted({r["sentence"] for r in rows})
@@ -103,6 +161,8 @@ def main() -> int:
         "physically_valid": (validity["gate_pass"], {}),
         "null_phrase_length": (not any(nulls.values()), {m: {"n": len(v), "examples": v[:5]} for m, v in nulls.items()}),
         "matched_destinations": (not unmatched, {"unmatched": unmatched}),
+        "attribute_head_balance": (not head_problems, {"violations": head_problems, "heads": heads}),
+        "noun_roles": (not role_problems, {"violations": role_problems}),
         "unit_rules": (not declared and not any(UNIT_ONE.search(s) or GROUPED.search(s) for s in sentences),
                        {"declared": declared, "unit_1": [s for s in sentences if UNIT_ONE.search(s)][:5],
                         "digit_grouping": [s for s in sentences if GROUPED.search(s)][:5]}),

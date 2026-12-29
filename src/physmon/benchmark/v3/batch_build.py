@@ -82,8 +82,11 @@ def _reporting(solver: Any) -> Any:
 
 
 def v1_spec(b: ModuleType, sid: str) -> Any:
-    return importlib.import_module(f"physmon.benchmark.v2.{b.V1_SPEC_MODULE[sid]}").SPECS[sid] if sid != "S27" else \
-        importlib.import_module("physmon.benchmark.v2.roles_m0v25").ROLE_SPECS[sid]
+    """The v1 role specification; the M0 modules hold theirs in `ROLE_SPECS` only."""
+
+    module = importlib.import_module(f"physmon.benchmark.v2.{b.V1_SPEC_MODULE[sid]}")
+    specs = getattr(module, "SPECS", {})
+    return specs[sid] if sid in specs else module.ROLE_SPECS[sid]
 
 
 def ck_spec(b: ModuleType, sid: str, stratum: str) -> tuple[Any, Any]:

@@ -514,3 +514,29 @@ Pilot 5d fails both gates. The cause is that the scene objects sit on generic fu
   - `p5d_spec.py`;
   - `batch_specs/display_units.py` registers 1/nm and mW/m² at run time, because `dimensions.py` is frozen;
   - S545 drops its "convertible unit" control, with a recorded reason: a dimensionless target has no other unit.
+
+**A12 addendum 3 (2026-12-29, 07:45): batch 3 run 1 failed 3 of 27 gates; diagnosis and rules 11 and 12.**
+- **Run 1 (job 521179, as constructed):** 24 of 27 gates pass.
+  - **A8.1 (change and destination) fails:** words AUROC 0.603, CI 0.556 to 0.634, so the CI excludes 0.5. Chars 0.680. The sentence without lead and state clause scores 0.607.
+  - **A8.2 fails:** 0.832 against 0.816.
+  - **posture fails:** 2 errors. S203's target evidence was declared as a string that does not match the base text. This is a declaration error; no prompt changes.
+  - Batches 1 and 2 scored 0.52 on A8.1.
+  - Pilot 5d, b01 and b02 stayed byte-identical. Run 1 is kept in `results/m500_v2/batch_03/run1/`.
+- **Likely cause, to be confirmed from the classifier's fold weights before any change:** the attribute names split by role. Every length-unit changed attribute is a "... length" (S236, S13, S35), while four same-object attributes are "... height" (S516, S236, S13, S35). The word "height" then always means "stays", and a classifier trained on other structures carries that across.
+- **Rule 11, attribute-name balance:** within a batch, no head noun of an attribute name ("height", "length", "mass", ...) may appear in three or more structures in only one role, changed (R) or same-object (D2). The pre-check s335 tests this. Values and physics are unchanged; only the choice of which measurement of the object is the D2 attribute, or its name, changes.
+- **Rule 12, noun roles across batches:** a noun reused from an earlier batch keeps its role there (place, target object or scene object). In b03 "dish" was a b02 place, so S516's object is renamed.
+- Run 2 follows with rules 11 and 12 and the posture declaration fixed. Its gates run once, and both runs are reported.
+- **Run 2 (job 521295):** 27 of 27 gates pass. A8.1 words 0.518 (CI 0.480 to 0.558) and 0.530; A8.2 0.794 and 0.795. Build manifest `16e194b7…`. Pilot 5d, b01 and b02 are byte-identical. Batch 3 is accepted.
+- **Diagnosis of run 1** (`/scratch/pabitra/physmon/m500_v2/b03/diagnosis_run1.md`): "height" is the largest weight and held-out effect. Removing it alone gives 0.566 and 0.815, so it is the main driver but not the whole excess.
+- **Run-2 changes in batch 3:**
+  - S516: "dish" became "basin"; D2 "wall height" became "handle length".
+  - S13: "pivot height" became "pivot elevation".
+  - S236: "floor height" became "floor clearance".
+  - S203: posture evidence fixed.
+- **Rule 12 on accepted batches:** b01 has one violation, "cart", a scene object there and a place in pilot 5d. Accepted batches are not changed. The case is recorded, and the pooled check below covers its effect.
+
+**A12 addendum 4 (2026-12-29, 10:30): a pooled shortcut check across batches, written before its first result.**
+- **Why:** batch 3's character-n-gram AUROC on A8.1 is 0.617 and 0.613 in run 2. Characters are reported but not gated by A8. The earlier builds sit between 0.486 and 0.520. With ten structures per batch, one fold is a tenth of the data, so a per-batch gate is noisy, and patterns that span batches are invisible to it. The final analyses pool batches.
+- **Check (`scripts/v3/s336_pooled_shortcut.py`):** the unchanged A8.1 and A8.2 gate functions run on the rows of all accepted builds together, with folds grouped by structure. Words are held to the A8 limits. Characters are held to the same limits (0.60, and the oracle plus 0.03) as a release-level check.
+- **When:** run now on the first 40 structures (pilot 5d and b01 to b03), then after every five batches and on the release.
+- **If it fails:** the diagnosis is done the same way (fold weights first). The fix is a construction rule applied to every batch built from then on. Accepted batches are changed only if a pooled failure is traced to them, and then through a dated amendment.
