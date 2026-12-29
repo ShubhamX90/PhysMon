@@ -540,3 +540,30 @@ Pilot 5d fails both gates. The cause is that the scene objects sit on generic fu
 - **Check (`scripts/v3/s336_pooled_shortcut.py`):** the unchanged A8.1 and A8.2 gate functions run on the rows of all accepted builds together, with folds grouped by structure. Words are held to the A8 limits. Characters are held to the same limits (0.60, and the oracle plus 0.03) as a release-level check.
 - **When:** run now on the first 40 structures (pilot 5d and b01 to b03), then after every five batches and on the release.
 - **If it fails:** the diagnosis is done the same way (fold weights first). The fix is a construction rule applied to every batch built from then on. Accepted batches are changed only if a pooled failure is traced to them, and then through a dated amendment.
+- **The pooled check's first submission (job 521365) crashed before computing anything.** It loaded the batch builds with the pilot bundle (KeyError 'S06'). The script now loads each build with its own bundle (`--builds name=dir`), and the check is resubmitted unchanged in substance (job 521627).
+
+**A12 addendum 5 (2026-12-29, 13:00): batch 4 run 1, and rule 13.**
+- **Run 1 (as constructed):** 25 of 27 gates pass.
+  - premises_certificates and domain fail for one reason: in S515 instance 1, a scene tank's depth (1.3 m) equals the target's base depth. This is a construction bug; the certificate gate caught it, and the pre-check missed it because it built instance 0 only.
+  - A8.1 passes on words 0.512 and characters 0.516. A8.2 passes on words 0.796.
+  - Earlier builds are byte-identical. Run 1 is kept in `results/m500_v2/batch_04/run1/`.
+- **Rule 13:** the pre-check tests every instance for scene, D0 or D2 values equal to a target input, a study value or another declared value of the same unit.
+- **Also fixed before run 2:** three awkward wordings the worker reported (S453 tier E, S252, S201). These are quality fixes. Run 2's gates test them.
+- **Unit re-rendering (`RENDER_CHANGES`, new in b04):** a gold printed in another unit (S252 GJ/Mm, S201 g, S581 aJ·fs and nm/fs) must equal the certified v1 gold times the exact conversion factor in every cell. The worker checks every cell.
+- **Physicist-review list:** S212 says "a voltage of" without "rms". The quantity cancels, so the answer does not depend on it, but the wording is checked.
+- **Run 2 (2026-12-29):** 27 of 27 gates pass. Manifest `6f733b23…`. Earlier builds are byte-identical. Batch 4 is accepted.
+  - Unit re-rendering: 20,929 of 20,929 cells match the v1 gold times the factor (largest relative difference 2.2e-16).
+  - `p5d_spec.py` gains the posture "flying" (S252, "a satellite flying in a fleet"). The change is additive.
+
+**Pooled check, first result (job 521627, first 40 structures; A12 addendum 4), reported as it came out:**
+- **A8.1 fails on its CI criterion:**
+  - words, change and destination: 0.547 (CI 0.503 to 0.584);
+  - sentence without lead and state clause: 0.566 (CI 0.524 to 0.604).
+  - Both are below 0.60, but neither CI includes 0.5.
+- **A8.2 passes:** 0.798 and 0.810 against 0.816, with oracle 0.786.
+- **Characters are within the limits:** A8.1 0.538 and 0.540; A8.2 0.615 and 0.725.
+- **Reading:** with 40 structures the CI is narrower than in a batch of 10. A small cross-batch word signal (about 0.55) now shows that no single batch could. The CI criterion is kept as written, and the result counts as a failure.
+- **Next, as pre-registered:**
+  - diagnosis from fold weights (job 521836, `/scratch/pabitra/physmon/m500_v2/pooled/diagnosis_first_40.md`);
+  - the pooled check on the first 50 (job 521837).
+  - Any fix is a construction rule for batches built from now on. Accepted batches change only if the failure is traced to them, by a dated amendment.

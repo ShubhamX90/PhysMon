@@ -111,12 +111,13 @@ class SC:
 
 # participle of a destination reference by the declared posture; the alternatives are tried in order until the tokens match
 POSTURE_WORDS = {"resting": ("resting", "sitting"), "standing": ("standing",), "hanging": ("hanging",),
-                 "mounted": ("mounted",), "driving": ("driving", "travelling"), "located": ("located",)}
+                 "mounted": ("mounted",), "driving": ("driving", "travelling"), "located": ("located",),
+                 "flying": ("flying",)}  # batch 4: a satellite or probe in orbit
 # posture words of a base sentence, and the postures that each admits
 POSTURE_EVIDENCE = {
     r"\b(hangs?|hanging|hung|hook)\b": ("hanging",), r"\b(drives?|driving|cruis\w*)\b": ("driving",),
     r"\b(mounted|bolted)\b": ("mounted", "resting"), r"\b(stands|standing|stood)\b|(?<!\ba )(?<!\bthe )\bstand\b": ("standing", "resting"),
-    r"\blegs\b": ("standing", "resting"), r"\b(sits?|sitting|rests?|resting|lies|lie|built|works|runs)\b": ("resting",),
+    r"\blegs\b": ("standing", "resting"), r"\b(flies|flying)\b": ("flying",), r"\b(sits?|sitting|rests?|resting|lies|lie|built|works|runs)\b": ("resting",),
 }
 UNSTATED_POSTURE = ("resting", "located")  # a thing on a surface, where the base text names no posture
 
@@ -1004,6 +1005,10 @@ STANDARD_FORMULA_MARKERS = {
     "S551": ("component times the gradient",),
     "S606": ("divided by the square root of eight", "two d sin"),
     "S629": ("T⁴ per unit area", "spread over four π r²"),
+    # batch 4
+    "S645": ("M L² over three", "two π times the square root"),
+    "S647": ("one plus (two ζ r)²",),
+    "S581": ("difference of one over two squared", "h c divided by"),
 }
 
 # Displayed numerals that the solver does not use: symbol -> (unit, quantity type, description). Every digit of a base text

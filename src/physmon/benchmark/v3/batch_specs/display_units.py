@@ -10,3 +10,8 @@ from physmon.benchmark.v2 import dimensions as dm
 # "W/m^2K" is the frozen "W/(m^2*K)" printed shorter, with no asterisk and no brackets (batch 3)
 for _name, _base, _scale in (("1/nm", "1/m", 1e9), ("mW/m^2", "W/m^2", 1e-3), ("W/m^2K", "W/(m^2*K)", 1.0)):
     dm.UNITS.setdefault(_name, dm.Unit(_name, dm.UNITS[_base].dim, dm.UNITS[_base].factor * _scale))
+
+# batch 4: energies of the orbit transfer (GJ, MJ), its radius (Mm), and the constants of the Balmer line without powers of ten
+for _name, _base, _scale in (("GJ", "J", 1e9), ("MJ", "J", 1e6), ("Mm", "m", 1e6), ("aJ*fs", "J*s", 1e-33),
+                             ("nm/fs", "m/s", 1e6)):
+    dm.UNITS.setdefault(_name, dm.Unit(_name, dm.UNITS[_base].dim, dm.UNITS[_base].factor * _scale))

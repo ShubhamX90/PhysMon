@@ -54,6 +54,9 @@ def load_structure(b: ModuleType, sid: str) -> Any:
     module = importlib.import_module(f"physmon.benchmark.v2.{b.V1_SPEC_MODULE[sid]}")
     s = module.STRUCTURE_FACTORIES[sid]()
     s = dataclasses.replace(s, solver=_reporting(s.solver))
+    if render := getattr(b, "RENDER_CHANGES", {}).get(sid):  # a target printed in another unit (batch 4)
+        s = dataclasses.replace(s, render=dataclasses.replace(s.render, target_unit=render["target_unit"],
+                                                              equivalent_unit=render["equivalent_unit"]))
     if sid not in b.UNIT_CHANGES:
         return s
     changes = b.UNIT_CHANGES[sid]
@@ -118,6 +121,8 @@ def v1_rows(b: ModuleType, cache: dict[str, list[dict]], sid: str) -> list[dict]
             for line in handle:
                 c = json.loads(line)
                 if c["structure_id"] in b.IDS:
+                    if render := getattr(b, "RENDER_CHANGES", {}).get(c["structure_id"]):  # the v1 gold in the new unit
+                        c = {**c, "gold_value": c["gold_value"] * render["factor"]}
                     cache.setdefault(c["structure_id"], []).append(c)
     return cache.get(sid, [])
 

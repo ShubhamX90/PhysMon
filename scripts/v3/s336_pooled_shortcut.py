@@ -5,18 +5,21 @@ unchanged, on the rows of several builds together. With folds grouped by structu
 pattern that recurs across batches is caught even where no single batch shows it. Words are gated as in A8.
 Character n-grams are reported as in A8, and also checked against the same limits (0.60; oracle + 0.03) as a release-level check.
 
-Usage: python scripts/v3/s336_pooled_shortcut.py --dirs <build> [<build> ...] --out results/m500_v2/pooled/<name>.json
+Usage: python scripts/v3/s336_pooled_shortcut.py --builds pilot=<dir> b01=<dir> ... --out results/m500_v2/pooled/<name>.json
+("pilot" loads with the pilot bundle; bNN with `batch_build.registered(bNN)`.)
 """
 
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
+from physmon.benchmark.v3 import batch_build as bb  # noqa: E402
 from physmon.benchmark.v3 import p5d_checks as chk  # noqa: E402
 from physmon.benchmark.v3 import p5d_release as rl  # noqa: E402
 
@@ -25,14 +28,17 @@ CHARS_MAX = 0.60
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dirs", type=Path, nargs="+", required=True)
+    parser.add_argument("--builds", nargs="+", required=True, help="name=dir, name being pilot or bNN")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
     rows: list[dict] = []
     sources = {}
-    for d in args.dirs:
-        release = rl.load(d)
+    for spec in args.builds:
+        name, _, path = spec.partition("=")
+        d = Path(path)
+        with (contextlib.nullcontext() if name == "pilot" else bb.registered(name)):
+            release = rl.load(d)
         sources[str(d)] = {"n_rows": len(release["rows"]),
                            "manifest_sha256_file": str(d / "manifest.json")}
         rows += release["rows"]
