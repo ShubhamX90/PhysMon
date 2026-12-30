@@ -190,6 +190,27 @@ def role_of(sid: str) -> str:
 
 # --- structures and base text -------------------------------------------------------------------------------------------------
 
+def _real_misuse_foils(structure: gr.Structure, si: dict[str, float], unit: str, value: float) -> dict[str, float]:
+    """`rv.misuse_foils` (frozen, unchanged) without the misuses whose answer is not a real number."""
+
+    target_unit = structure.render.target_unit
+    q_si = dm.to_si(value, unit)
+    foils = rv.copy_foils(value, unit, target_unit)
+    evaluate = gr.compile_target(structure)
+    for node in structure.inputs:
+        if dm.UNITS[node.unit].dim != dm.UNITS[unit].dim:
+            continue
+        for op in ("replace", "add", "subtract"):
+            wired = rv._wired(structure, si, rv.RelevantWiring(node.name, op, ""), q_si)
+            try:
+                answer = evaluate(wired)
+            except (TypeError, ValueError, ZeroDivisionError, OverflowError):
+                continue
+            if math.isfinite(answer):
+                foils[f"{op}:{node.name}"] = dm.from_si(answer, target_unit)
+    return foils
+
+
 class Ctx:
     """Everything that is fixed for one structure and instance."""
 
@@ -270,7 +291,10 @@ class Ctx:
         key = ("misuse", value, unit)
         if key not in self.cache:
             wiring = sp.SimpleNamespace(unit=unit)
-            out = rv.misuse_foils(self.structure, self.si, wiring, value)  # type: ignore[arg-type]
+            try:
+                out = rv.misuse_foils(self.structure, self.si, wiring, value)  # type: ignore[arg-type]
+            except TypeError:  # a misuse whose answer is complex (S51: a ratio below zero under a fractional power)
+                out = _real_misuse_foils(self.structure, self.si, unit, value)
             self.cache[key] = {k: v for k, v in out.items() if math.isfinite(v)}
         return dict(self.cache[key])
 
@@ -1106,7 +1130,10 @@ def ck_sentence(entry: dict, head: str, tail: str, amt: str | None, phrase: str 
     if phrase is not None:
         return sp.build_sentence([(None, head), ("quantity", phrase), (None, tail)])
     before, after = entry["np"].split("{q}")
-    parts = [(None, head), (None, before), *sp.quantity_parts(amt, entry["unit"], None), (None, after), (None, tail)]
+    quantity = sp.quantity_parts(amt, entry["unit"], None)
+    if entry["unit"] == "1":  # a dimensionless threshold is printed bare (A12 addendum 8): the amount only
+        quantity = quantity[:1]
+    parts = [(None, head), (None, before), *quantity, (None, after), (None, tail)]
     sentence, spans = sp.build_sentence(parts)
     spans["quantity"] = [len(head), len(sentence) - len(tail)]
     return sentence, spans

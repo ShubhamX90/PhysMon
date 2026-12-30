@@ -171,7 +171,8 @@ def display_unit_problems(b: ModuleType) -> list[str]:
         changes = b.UNIT_CHANGES.get(sid, ())
         for change in ((changes,) if changes and isinstance(changes[0], str) else changes):
             declared.append(("re-expressed " + change[0], change[1]))
-        out += [f"{sid} {what}: display unit '1'" for what, unit in declared if unit == "1"]
+        # a dimensionless K threshold is a C/K quantity without a unit and is printed bare (A12 addendum 8)
+        out += [f"{sid} {what}: display unit '1'" for what, unit in declared if unit == "1" and what != "C/K K"]
     return out
 
 

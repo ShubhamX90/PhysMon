@@ -633,3 +633,21 @@ Pilot 5d fails both gates. The cause is that the scene objects sit on generic fu
   - Reason-then-answer final accuracy: 0.074.
   - Q_state medians by state: persist 0.494, undo 0.428, redo 0.527, redo-undo 0.494.
 - **Research note for P4, recorded now:** a model that solves 2 to 7% of the base problems gives little behavioural signal on whether a cue changes its answer. This weighs on the primary-model choice, which the plan's G2 rule makes.
+
+**A12 addendum 9 (2026-12-31): b05 run 2, and rule 16 (preposition balance).**
+- **Run 2** (job 522827, after the outage) applies addendum 8: attribute words renamed to meet rule 11 (a) and (b), S51's K restored and printed bare, settings moved to new nouns.
+  - The two run-1 failures pass: A8.1 0.489 (CI 0.457 to 0.500) and 0.495 (0.467 to 0.500); A8.2 0.785 and 0.785, against 0.8157.
+  - **`slot_balance` fails,** which it did not in run 1: the pooled preposition feature is 0.800, against a limit of 0.7957 (oracle 0.7857 + 0.01).
+  - **Cause:** moving S393's three places to "in" left one "on" in the batch, "the kit on the campus" (S596), and it is a target. A preposition used in only one role is a role clue.
+  - The pre-check did not test slot features, so the build was the first place this showed.
+  - Run 2 is kept as it is.
+- **Rule 16, preposition balance:** the pre-check (s335) computes the slot features of the `slot_balance` gate on the batch spec before any build.
+  - It fails if any slot feature would exceed its gate limit.
+  - It also fails if a preposition is used in one role only across the batch.
+  - Run 3 gives the S596 target a new noun that takes "in" (rule 15). Nothing else in S596 changes.
+- **Run 3 is accepted (2026-12-31):** 27 of 27 gates (full build job 522912, identity job 522913). Manifest `c8233c72ef37b703eb0c003b3334f4db6586cf20503dae87c9da99d1d1913426`, the same in build and rebuild.
+  - The S596 target is now "the kit in the wing" (rule 15); its physics and values are unchanged.
+  - `slot_balance` 0.786 / 0.786; A8.1 0.500 / 0.500 (chars 0.505 / 0.518, CIs include 0.5); A8.2 0.786 / 0.786.
+  - **The s335 rule-16 check** runs the gate's own `p5d_checks.slot_gate` on the batch's instance-0 cells, together with the one-role preposition test. It has a test with a deliberately failing case.
+  - Pilot 5d and b01 to b04 rebuild to their accepted manifests; tests pass (26 for b05, 122 for the older builds).
+  - Runs 1 and 2 are kept in `results/m500_v2/batch_05/run1/` and `run2/`.

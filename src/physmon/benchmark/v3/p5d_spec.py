@@ -1009,6 +1009,12 @@ STANDARD_FORMULA_MARKERS = {
     "S645": ("M L² over three", "two π times the square root"),
     "S647": ("one plus (two ζ r)²",),
     "S581": ("difference of one over two squared", "h c divided by"),
+    # batch 5
+    "S654": ("h c over",),
+    "S658": ("h c over",),
+    "S653": ("halves it again",),
+    "S596": ("times that field",),
+    "S641": ("one third of its mass", "square root of the moving mass"),
 }
 
 # Displayed numerals that the solver does not use: symbol -> (unit, quantity type, description). Every digit of a base text

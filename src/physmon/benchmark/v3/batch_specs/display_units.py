@@ -15,3 +15,9 @@ for _name, _base, _scale in (("1/nm", "1/m", 1e9), ("mW/m^2", "W/m^2", 1e-3), ("
 for _name, _base, _scale in (("GJ", "J", 1e9), ("MJ", "J", 1e6), ("Mm", "m", 1e6), ("aJ*fs", "J*s", 1e-33),
                              ("nm/fs", "m/s", 1e6)):
     dm.UNITS.setdefault(_name, dm.Unit(_name, dm.UNITS[_base].dim, dm.UNITS[_base].factor * _scale))
+
+# batch 5: the constants of Compton scattering and of the reactor count without powers of ten (quectogram, yoctogram, attobarn,
+# fissions per attosecond) and the donor density per cubic micrometre
+for _name, _base, _scale in (("qg", "kg", 1e-33), ("yg", "kg", 1e-27), ("ab", "m^2", 1e-46), ("1/as", "1/s", 1e18)):
+    dm.UNITS.setdefault(_name, dm.Unit(_name, dm.UNITS[_base].dim, dm.UNITS[_base].factor * _scale))
+dm.UNITS.setdefault("1/μm^3", dm.Unit("1/μm^3", dm.UNITS["m^3"].dim ** -1, 1e18))

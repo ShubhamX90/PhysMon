@@ -2,9 +2,12 @@
 
     s335_batch_precheck.py --batch bNN [--out FILE.json] [--ids S1,S2]
     s335_batch_precheck.py --batch bNN|pilot_5d --values-only      (rule 13, both instances)
+    s335_batch_precheck.py --batch bNN --slots-from S1.json ...     (rule 16 over the reports of the --ids runs)
 
 It reuses the gate functions of `p5d_checks` on the reduced build and adds two unit rules, the attribute-name balance (rule 11)
-and the noun roles across batches (rule 12). The 27 gates on the full build remain the test, and a pass here does not imply that they pass (instance i1 is not built).
+the uniqueness of nouns across builds (rule 15) and the
+preposition and slot balance (rule 16). The 27 gates on the full build remain the test, and a pass here does not imply that
+they pass (instance i1 is not built).
 Exit status 1 when any check fails. No model, judge or LLM is called; only the three tokenizers are loaded.
 """
 
@@ -17,6 +20,7 @@ import math
 import re
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
@@ -29,7 +33,6 @@ from physmon.benchmark.v3 import superset as sp  # noqa: E402
 
 UNIT_ONE = re.compile(r"\d 1(?=[ .,;]|$)")
 GROUPED = re.compile(r"(?<![\d.])\d{1,3}(?: \d{3})+(?![\d.])")
-HEAD_LIMIT = 3  # rule 11: a head noun may not be in this many structures in one role only
 AFTER_HEAD = re.compile(r"\s(?:of|from|to|at|in|on|between|round|around)\s")
 
 
@@ -51,39 +54,168 @@ def head_table(batch: object) -> dict[str, dict[str, list[str]]]:
     return dict(sorted(table.items()))
 
 
-def head_balance_problems(batch: object) -> list[str]:
-    """A12 addendum 3, rule 11."""
+def head_balance_problems(batch: object, earlier: dict | None = None) -> list[str]:
+    """Rule 11 as strengthened by A12 addendum 8. (a) Within the batch, a head noun used by two or more structures is used in
+    both roles. (b) Against the earlier builds (`earlier`: their `head_table`), a head noun already used goes only in the role
+    in which fewer structures use it, unless the two counts are equal."""
 
-    return [f"{head}: {role} only, in {len(roles[role])} structures {roles[role]}"
-            for head, roles in head_table(batch).items() for role, other in (("R", "D2"), ("D2", "R"))
-            if len(roles[role]) >= HEAD_LIMIT and not roles[other]]
+    table, out = head_table(batch), []
+    for head, roles in table.items():
+        structures = {*roles["R"], *roles["D2"]}
+        if len(structures) >= 2 and not (roles["R"] and roles["D2"]):
+            role = "R" if roles["R"] else "D2"
+            out.append(f"{head}: {role} only, in {len(roles[role])} structures {roles[role]}")
+        old = (earlier or {}).get(head)
+        if old is None or len(old["R"]) == len(old["D2"]):
+            continue
+        surplus = "R" if len(old["R"]) > len(old["D2"]) else "D2"
+        if roles[surplus]:
+            out.append(f"{head}: {len(old['R'])} R and {len(old['D2'])} D2 uses earlier, so {roles[surplus]} may not use it "
+                       f"as {surplus}")
+    return out
 
 
-def noun_roles(pool: dict) -> dict[str, set[str]]:
-    """noun -> its roles among "target object" (the same-object noun counts), "scene object" and "place"."""
+def earlier_head_table(name: str) -> dict[str, dict[str, list[str]]]:
+    """`head_table` over pilot 5d and every batch before batch `name`."""
 
-    roles: dict[str, set[str]] = {}
-    for triples in pool.values():
-        target = triples[0][0]
-        for noun, _prep, place in triples:
-            roles.setdefault(noun, set()).add("target object" if noun == target else "scene object")
-            roles.setdefault(place, set()).add("place")
-    return roles
+    builds = [SimpleNamespace(IDS=tuple(p5d_spec.SPECS), SPECS=p5d_spec.SPECS)]
+    builds += [bb.batch_module(f"b{n:02d}") for n in range(1, int(name[1:]))]
+    out: dict[str, dict[str, list[str]]] = {}
+    for build in builds:
+        for head, roles in head_table(build).items():
+            entry = out.setdefault(head, {"R": [], "D2": []})
+            entry["R"] += roles["R"]
+            entry["D2"] += roles["D2"]
+    return out
+
+
+def head_report(name: str) -> dict:
+    """The head-noun role counts (R, D2) of the batch's words before and after it, and the most imbalanced words overall."""
+
+    before, new = earlier_head_table(name), head_table(bb.batch_module(name))
+    count = lambda t, h: [len(t.get(h, {}).get(r, ())) for r in ("R", "D2")]  # noqa: E731
+    after = {h: [a + b for a, b in zip(count(before, h), count(new, h), strict=True)] for h in {*before, *new}}
+    out = {"batch": name, "batch_words": {h: {"batch": count(new, h), "before": count(before, h), "after": after[h]}
+                                          for h in new}}
+    for label, table in (("before", {h: count(before, h) for h in before}), ("after", after)):
+        worst = sorted(table.items(), key=lambda x: (-abs(x[1][0] - x[1][1]), -sum(x[1]), x[0]))
+        out[f"top15_{label}"] = [{"head": h, "R": r, "D2": d} for h, (r, d) in worst[:15]]
+        out[f"sum_abs_imbalance_{label}"] = sum(abs(r - d) for r, d in table.values())
+    return out
+
+
+def noun_uses(pool: dict) -> dict[str, dict]:
+    """noun -> its uses as target (target object or the target's place, "target") and as scene (scene object or a scene's
+    place, "scene"), the structures that use it and its categories ("place", "object"). The first triple of a structure is the
+    target; the same-object scene triple counts as a scene use."""
+
+    out: dict[str, dict] = {}
+    for sid, triples in pool.items():
+        for k, (noun, _prep, place) in enumerate(triples):
+            for word, category in ((noun, "object"), (place, "place")):
+                entry = out.setdefault(word, {"target": 0, "scene": 0, "structures": set(), "categories": set()})
+                entry["target" if k == 0 else "scene"] += 1
+                entry["structures"].add(sid)
+                entry["categories"].add(category)
+    return out
+
+
+def earlier_pool(name: str) -> dict:
+    """The destination components of every accepted build before batch `name` (pilot 5d and b01 up to the previous batch)."""
+
+    pool = dict(p5d_spec.POOL_COMPONENTS)
+    for n in range(1, int(name[1:])):
+        pool.update(bb.batch_module(f"b{n:02d}").POOL_COMPONENTS)
+    return pool
+
+
+def noun_role_table(name: str) -> dict:
+    """A12 addendum 6, rule 14: the role counts of every noun before and after batch `name`."""
+
+    old = earlier_pool(name)
+    before, after = noun_uses(old), noun_uses({**old, **bb.batch_module(name).POOL_COMPONENTS})
+    table = {}
+    for noun in sorted(after):
+        row = {}
+        for label, uses in (("before", before.get(noun)), ("after", after[noun])):
+            if uses is not None:
+                row[label] = {"target": uses["target"], "scene": uses["scene"], "n_structures": len(uses["structures"]),
+                              "imbalance": uses["target"] - uses["scene"]}
+        table[noun] = {**row, "categories": sorted(after[noun]["categories"])}
+    worst = {}
+    for label in ("before", "after"):
+        shared = [(n, r[label]) for n, r in table.items() if label in r and r[label]["n_structures"] >= 2]
+        shared.sort(key=lambda x: (-abs(x[1]["imbalance"]), -x[1]["n_structures"], x[0]))
+        worst[label] = [{"noun": n, "target": r["target"], "scene": r["scene"]} for n, r in shared[:15]]
+        worst[f"sum_abs_imbalance_{label}"] = sum(abs(r["imbalance"]) for _n, r in shared)
+    return {"batch": name, "most_imbalanced": worst, "nouns": table}
+
+
+# A12 addendum 7: common words that a batch could not avoid; only these may be reused, and only under rule 14
+RULE14_FALLBACK: dict[str, tuple[str, ...]] = {}
 
 
 def noun_role_problems(name: str) -> list[str]:
-    """A12 addendum 3, rule 12: a noun of an earlier build (pilot 5d, batches before this one) keeps its role."""
+    """A12 addendum 7, rule 15: every place noun and object noun of the batch is used by no earlier build (pilot 5d, b01 up to
+    the previous batch) and by one structure only within the batch. A listed unavoidable word (`RULE14_FALLBACK`) falls back
+    to rule 14 (addendum 6): only its deficit role, or either role while its counts are equal. A reused word always keeps its
+    category, place or object (rule 12 as narrowed)."""
 
-    earlier: dict[str, dict[str, set[str]]] = {"pilot_5d": noun_roles(p5d_spec.POOL_COMPONENTS)}
-    for n in range(1, int(name[1:])):
-        earlier[f"b{n:02d}"] = noun_roles(bb.batch_module(f"b{n:02d}").POOL_COMPONENTS)
+    before = noun_uses(earlier_pool(name))
+    fallback = RULE14_FALLBACK.get(name, ())
     out = []
-    for noun, roles in sorted(noun_roles(bb.batch_module(name).POOL_COMPONENTS).items()):
-        seen = {build: found[noun] for build, found in earlier.items() if noun in found}
-        new = roles - set().union(*seen.values()) if seen else set()
-        if new:
-            out.append(f"{noun}: {sorted(new)} here, {({b: sorted(r) for b, r in seen.items()})} earlier")
+    for noun, new in sorted(noun_uses(bb.batch_module(name).POOL_COMPONENTS).items()):
+        old = before.get(noun)
+        if noun not in fallback:
+            if old is not None:
+                out.append(f"{noun}: already used by {sorted(old['structures'])} in an earlier build")
+            if len(new["structures"]) > 1:
+                out.append(f"{noun}: used by {len(new['structures'])} structures of this batch {sorted(new['structures'])}")
+            continue
+        if old is None:
+            continue
+        if other := new["categories"] - old["categories"]:
+            out.append(f"{noun}: used as {sorted(other)} here, only as {sorted(old['categories'])} earlier")
+        lead = old["target"] - old["scene"]
+        if lead and (new["target"] if lead > 0 else new["scene"]):
+            out.append(f"{noun}: {old['target']} target and {old['scene']} scene uses earlier; only the deficit role is open")
     return out
+
+
+SLOT_KEYS = ("tier", "cell_class", "kind_family", "kind", "expected_effect", "structure_id", "sentence", "body_form",
+             "scene_order")
+
+
+def slot_rows(rows: list[dict]) -> list[dict]:
+    """The factorial cells reduced to what `p5d_checks.slot_gate` reads."""
+
+    return [{**{k: r[k] for k in SLOT_KEYS}, "slot_spans": {k: r["slot_spans"][k] for k in ("dest", "lead")}}
+            for r in rows if chk.is_factorial(r)]
+
+
+def one_role_prepositions(pool: dict) -> list[str]:
+    """Rule 16 (preposition balance): every preposition of the batch names both a target and a scene object. The first
+    triple of a structure is the target."""
+
+    roles: dict[str, set[str]] = {}
+    for triples in pool.values():
+        for k, (_noun, prep, _place) in enumerate(triples):
+            roles.setdefault(prep, set()).add("target" if k == 0 else "scene")
+    return [f"preposition '{p}' is used {next(iter(r))}-only" for p, r in sorted(roles.items()) if len(r) < 2]
+
+
+def slot_balance_problems(batch: object, rows: list[dict]) -> tuple[list[str], dict]:
+    """Rule 16 on the whole batch: no preposition in one role only, and the gate's own slot features within its limit.
+    `rows` are the factorial cells (`slot_rows`) of instance 0 of every structure of the batch."""
+
+    out = one_role_prepositions(batch.POOL_COMPONENTS)
+    if missing := set(batch.IDS) - {r["structure_id"] for r in rows}:
+        return [*out, f"slot features not computed: no cells for {sorted(missing)}"], {}
+    gate = chk.slot_gate(rows)
+    out += [f"{name}: AUROC grouped {f['auroc_grouped']}, pooled {f['auroc_pooled']} exceeds {gate['maximum_auroc']}"
+            for name, f in gate["features"].items() if not f["pass"]]
+    return out, {"oracle_auroc": gate["oracle_auroc"], "maximum_auroc": gate["maximum_auroc"],
+                 "features": {n: [f["auroc_grouped"], f["auroc_pooled"]] for n, f in gate["features"].items()}}
 
 
 def declared_values(ctx: p5d.Ctx) -> tuple[list[tuple[str, float, str]], list[tuple[str, float, str]]]:
@@ -165,8 +297,30 @@ def main() -> int:
     parser.add_argument("--batch", required=True)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--ids", help="comma-separated structures: build only these (one process per structure)")
+    parser.add_argument("--noun-table", type=Path, help="write the rule-14 noun-role table of the batch here and exit")
+    parser.add_argument("--head-table", type=Path, help="write the rule-11 head-word table of the batch here and exit")
+    parser.add_argument("--slots-from", type=Path, nargs="+",
+                        help="rule 16 on the whole batch from the --out reports of the per-structure (--ids) runs, then exit")
     parser.add_argument("--values-only", action="store_true", help="rule 13 only; --batch may also be pilot_5d")
     args = parser.parse_args()
+    if args.slots_from:
+        rows = [r for f in args.slots_from for r in json.loads(f.read_text())["slot_rows"]]
+        with bb.registered(args.batch) as batch:  # the gate reads each kind's state from the registered batch
+            problems, numbers = slot_balance_problems(batch, rows)
+        print(json.dumps({"batch": args.batch, "slot_balance_problems": problems, **numbers}, indent=1))
+        print(f"CHECK slot_balance: {'FAIL' if problems else 'PASS'}")
+        return 1 if problems else 0
+    if args.head_table:
+        report = head_report(args.batch)
+        args.head_table.write_text(json.dumps(report, indent=1) + "\n")
+        problems = head_balance_problems(bb.batch_module(args.batch), earlier_head_table(args.batch))
+        print(json.dumps({**report, "problems": problems}))
+        return 1 if problems else 0
+    if args.noun_table:
+        table = noun_role_table(args.batch)
+        args.noun_table.write_text(json.dumps(table, indent=1, ensure_ascii=False) + "\n")
+        print(json.dumps({**table["most_imbalanced"], "problems": noun_role_problems(args.batch)}, indent=1))
+        return 1 if noun_role_problems(args.batch) else 0
     if args.values_only:
         toks = sp.load_tokenizers()
         with contextlib.nullcontext() if args.batch == "pilot_5d" else bb.registered(args.batch):
@@ -186,8 +340,14 @@ def main() -> int:
         validity = chk.validity_gate(certificates)
         nulls = null_phrase_lengths(rows, pairs, toks)
         nouns = multi_token_nouns(batch, toks)
-        heads, head_problems = head_table(batch), head_balance_problems(batch)
+        heads = head_table(batch)
+        head_problems = head_balance_problems(batch, earlier_head_table(args.batch))
         role_problems = noun_role_problems(args.batch)
+        # rule 16: the gate's numbers need the whole batch; a --ids run only writes its cells for --slots-from
+        if args.ids:
+            slot_problems, slot_numbers = one_role_prepositions({i: batch.POOL_COMPONENTS[i] for i in batch.IDS}), {}
+        else:
+            slot_problems, slot_numbers = slot_balance_problems(batch, slot_rows(rows))
     unmatched = [f"{c['structure_id']} {r['form']}: {key}" for c in certificates for r in c["realizations"]
                  for key in ("dest_matched", "attr_matched") if not r.get(key, True)]
     sentences = sorted({r["sentence"] for r in rows})
@@ -204,6 +364,7 @@ def main() -> int:
         "matched_destinations": (not unmatched, {"unmatched": unmatched}),
         "attribute_head_balance": (not head_problems, {"violations": head_problems, "heads": heads}),
         "noun_roles": (not role_problems, {"violations": role_problems}),
+        "slot_balance": (not slot_problems, {"violations": slot_problems, **slot_numbers}),
         "declared_values": (not value_problems, {"violations": value_problems}),
         "unit_rules": (not declared and not any(UNIT_ONE.search(s) or GROUPED.search(s) for s in sentences),
                        {"declared": declared, "unit_1": [s for s in sentences if UNIT_ONE.search(s)][:5],
@@ -214,7 +375,8 @@ def main() -> int:
               "pass": all(bool(p) for p, _d in checks.values())}
     text = json.dumps(report, indent=1, ensure_ascii=False, default=str)
     if args.out:
-        args.out.write_text(text + "\n")
+        saved = {**report, "slot_rows": slot_rows(rows)} if args.ids else report
+        args.out.write_text(json.dumps(saved, indent=1, ensure_ascii=False, default=str) + "\n")
     print(text)
     for name, (passed, _d) in checks.items():
         print(f"CHECK {name}: {'PASS' if passed else 'FAIL'}")
