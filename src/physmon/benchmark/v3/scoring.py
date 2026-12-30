@@ -38,7 +38,12 @@ def parse_answer_line(text: str) -> tuple[float, str] | None:
     match = _ANSWER.match(lines[-1])
     if not match:
         return None
-    return float(match.group("value")), (match.group("unit") or "").strip()
+    # A closing period ends the sentence, not the unit ("Answer: 0.5 A."). The runner's completeness check already reads it so
+    # (s327 `assess` via `normalise_unit`); this parser did not, and graded such answers wrong (A6 feasibility check 2, 2026-12-30).
+    unit = (match.group("unit") or "").strip()
+    if unit.endswith("."):
+        unit = unit[:-1].rstrip()
+    return float(match.group("value")), unit
 
 
 def format_line(unit: str) -> str:

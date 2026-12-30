@@ -567,3 +567,69 @@ Pilot 5d fails both gates. The cause is that the scene objects sit on generic fu
   - diagnosis from fold weights (job 521836, `/scratch/pabitra/physmon/m500_v2/pooled/diagnosis_first_40.md`);
   - the pooled check on the first 50 (job 521837).
   - Any fix is a construction rule for batches built from now on. Accepted batches change only if the failure is traced to them, by a dated amendment.
+
+**A12 addendum 6 (2026-12-29, 15:30): diagnosis of the pooled A8.1 failure, and rule 14.**
+- **Diagnosis** (`/scratch/pabitra/physmon/m500_v2/pooled/diagnosis_first_40.md`): the signal comes from place and destination nouns reused across structures in a consistent role.
+  - The largest held-out effect is "pad" (+0.058), then "counter", "water", "board", "table", "slab", "ledge", "bench", "rear", "edge", "desk" and "crate" (each 0.016 to 0.025).
+  - A target's place noun appears in the changing cells; a scene's place noun appears only in non-changing ones. When the same noun keeps the same role in another structure, a classifier trained on one structure carries it to the other.
+  - The signal is spread over many nouns. Removing the top 1, 3, 5 or 10 words does not bring the CI to include 0.5 on both texts. So no single rename fixes it.
+  - Per batch: pilot 0.595, b03 0.588, b02 0.539, b01 0.504.
+- **Rule 12 had made this worse:** it asked a reused noun to keep its role, target object versus scene object, and that is exactly what carries the signal. **Rule 12 is narrowed to the category only:** place versus object. A place noun is not reused as an object noun, and the reverse.
+- **Rule 14, dataset-wide role balance of reused nouns:**
+  - For every place or object noun used by two or more structures over all accepted builds, count its uses as target (or target's place) and as scene (or scene's place).
+  - A new batch may use an already-used noun only in its deficit role, or in either role while the counts are equal. Otherwise it uses a new noun.
+  - The imbalance of a noun therefore never grows, and the existing imbalance shrinks as batches are added.
+  - The pre-check s335 computes the table from all accepted builds and fails a batch that breaks the rule.
+- **Accepted batches are not changed now.** Rule 14 counterbalances them from the next batch on. The pooled check runs again after b09. If the pooled CI still excludes 0.5 then, and the diagnosis still points at nouns in accepted batches, those nouns are renamed by a dated amendment. A rename changes no value, gold or physics, and is followed by a full rebuild and re-gating of the batch.
+- **Pooled check on the first 50 (job 521837, with b04), reported as it came out:**
+  - **A8.1 fails:** 0.566 (CI 0.531 to 0.603) and 0.575 (0.544 to 0.611).
+  - **A8.2 now also fails:** 0.816 and 0.819, against the limit 0.8159 (oracle 0.7859).
+  - **Characters pass:** A8.1 0.575 and 0.580; A8.2 0.646 and 0.751.
+  - **Reading:** the signal grows as batches are pooled. That fits reused nouns: each new batch adds more cross-structure matches.
+  - **Next:** a diagnostic simulation (job 521845). Every content word used by 2 or more structures, but by no more than 20% or 40% of them, is made unique to its structure, and the unchanged gate functions run again. If that brings both gates within limits, renaming reused nouns is shown to be the right fix. The decision on accepted batches is then taken at once, not deferred to b09, because the failure is now on both gates.
+
+**A12 addendum 7 (2026-12-29, 17:00): the simulation confirms the cause; reused nouns in accepted builds are renamed.**
+- **Simulation (job 521845; `/scratch/pabitra/physmon/m500_v2/pooled/sim_unique_first_50.json`):** every content word used by 2 or more structures, but by at most 20% of them (69 to 88 words, depending on the text), was made unique to its structure. The unchanged gate functions then give:
+  - A8.1: 0.502 (CI 0.495 to 0.510) and 0.506 (0.502 to 0.512);
+  - A8.2: 0.787 and 0.788, against oracle 0.786.
+  - The 40% threshold gives the same.
+  - So the whole pooled excess is carried by reused content words. Nothing else in the texts carries it.
+- **Decision (the "traced to accepted batches" case of addendum 4):**
+  - **Rule 15, dataset-wide uniqueness of nouns.** Every place noun and every object noun (target, scene, D0 and destination nouns) is used by one structure only, across the whole dataset. Where a common surface or object word cannot be avoided, rule 14's role balance applies instead, and the word is listed. Rule 15 replaces rule 14 as the default; rule 14 remains the fallback. Attribute words such as "length" and "mass" stay under rule 11.
+  - **Rename pass on pilot 5d and b01 to b04:** every reused noun is kept in the first structure that used it (build order: pilot 5d, b01, ...) and renamed in the others, to a new noun used nowhere else. Renames change no value, gold, unit or physics. Each build is rebuilt and re-gated in full (27 gates). The new manifests replace the old ones as the accepted builds, with the old builds and gates kept. The pooled check then reruns on all accepted builds and must pass.
+  - b05 uses only nouns that no earlier build uses, so it needs no rename.
+- **The GPU paradigm pilot (A6) keeps its registered texts** (the pre-rename pilot 5d and b01 subsample). It chooses the readout paradigm, and no result of it enters the final analyses. It is not re-planned, so it keeps its place in the queue. This is stated here so that nobody reads its texts as the released ones.
+
+**A12 addendum 8 (2026-12-29, 19:00): batch 5 run 1, the attribute-word half of the same problem, rule 11 strengthened.**
+- **Run 1 (as constructed, rule 15 nouns throughout):** 25 of 27 gates pass.
+  - A8.1 fails on its CI: words 0.573 (CI 0.526 to 0.616) and 0.585.
+  - A8.2 fails: 0.819 and 0.820, against 0.8157.
+  - Characters pass. Run 1 is kept.
+- **Diagnosis** (`results/m500_v2/pooled/diagnosis_b05.md`): with every noun new, the signal sits entirely in attribute words: "load" (+0.069), "length" (+0.043, a stays-word here) and "distance" (+0.039). Removing those three words gives exactly 0.5. Rule 11 allowed a head word to be one-role in up to two structures, and in a batch of ten that is enough to carry across.
+- **Rule 11, strengthened:**
+  - (a) Within a batch, an attribute head word used by two or more structures must be used in both roles, R and D2.
+  - (b) Dataset-wide, the rule 14 logic applies to attribute head words: a word already used goes only in its deficit role, unless its counts are equal.
+  - The pre-check tests both.
+  - The rename pass on pilot 5d and b01 to b04 also brings their attribute head words to role balance where the physics allows another D2 measurement or name. Where it does not, the word is listed.
+- **S51 keeps its K family.** Rule 6 forbids printing the unit "1", not dimensionless quantities. A dimensionless K threshold, here the compression-ratio limit, is printed bare like any other dimensionless value. The worker's reading, which dropped the only K in the batch, is corrected.
+
+**A6 addendum (2026-12-30): the Llama pilot run, a scorer defect found by feasibility check 2, and the regrade.**
+- **Run:** `m500v2_pp_llama8b_20261228` completed on H200 (job 521075, 2026-12-30 17:44 to 19:45, after the Sharanga outage): 228 of 228 shards, 232,160 records, collected with `s327 collect`. The Qwen run's first job (521069) died in the outage before finishing any shard. It is requeued, with more copies on H100 and A100, because gpunode7 (H200) is now drained by Slurm.
+- **Defect.** The runner's completeness check reads "Answer: 0.5 A." as a complete answer, but `scoring.parse_answer_line` kept the closing period in the unit ("A.") and graded the answer wrong. 178,317 of the 210,913 complete answers end with a period. The runner's direct Q_state accuracy was 0.035; the declared-unit grading view, computed in the same records, gave 0.58.
+- **Fix, as A6 check 2 prescribes (the parser is fixed on the pilot records, and the data is not changed):**
+  - `scoring.parse_answer_line` drops one closing period from the unit, with a test in `tests/v3/test_scoring_period.py`.
+  - `scripts/v3/s337_regrade_pilot.py` writes `graded_records.jsonl.gz` beside the untouched `raw_records.jsonl.gz`, and keeps the runner's grades as `correct_runner`.
+  - **Transitions:** 89,259 wrong to correct; 0 correct to anything else; completion statuses unchanged.
+  - The contract version string is unchanged: the contract is the same, and only its parser was wrong.
+  - **Every pilot analysis uses the regraded file.** The Qwen run, registered at cf275998, will need the same regrade.
+- **Check 2 itself (parse rate ≥ 0.95 per format):**
+  - Direct answers: 1.000.
+  - Reason-then-answer: 0.698, which **fails**.
+  - The failure is not a parser failure. 20,618 of 70,256 reasoning samples hit the 1,536-token budget with no answer line. In about half of them, by a crude repetition test, the model is looping ("However, this is incorrect. ..."). Among reasoning samples that ended, the parse rate is 49,009 of 49,638 (0.987).
+  - As fixed in advance, an unparsed sample counts as not correct. The failure is recorded as it is. What it implies for the G3/G4 reasoning budget is decided in the A6 decision entry, after Qwen. It is not decided from Llama alone.
+- **Interim Llama-only numbers (s334 on the regraded file).** These are descriptive: P5's "every model" condition and P4 need Qwen.
+  - P1: 6 of 20 structures ≥ 0.80, so the T2 reasoning regime for Llama.
+  - P2: 0 of 20 structures ≥ 0.40. Direct final accuracy is 0.019, so direct finals are not usable for Llama.
+  - Reason-then-answer final accuracy: 0.074.
+  - Q_state medians by state: persist 0.494, undo 0.428, redo 0.527, redo-undo 0.494.
+- **Research note for P4, recorded now:** a model that solves 2 to 7% of the base problems gives little behavioural signal on whether a cue changes its answer. This weighs on the primary-model choice, which the plan's G2 rule makes.

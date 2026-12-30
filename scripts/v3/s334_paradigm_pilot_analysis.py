@@ -181,6 +181,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--runs", nargs="+", required=True)
     ap.add_argument("--out", default=str(RESULTS))
+    ap.add_argument("--records", default="raw_records.jsonl.gz",
+                    help="graded_records.jsonl.gz after the s337 regrade (A6 check 2 fix, 2026-12-30)")
     args = ap.parse_args()
     cells: dict[str, dict] = {}
     sets: list[dict] | None = None
@@ -194,10 +196,11 @@ def main() -> int:
             raise SystemExit(f"{b}: FIRST_USE clause sets differ between builds")
     runs = {}
     for run in args.runs:
-        path = RESULTS / run / "raw_records.jsonl.gz"
+        path = RESULTS / run / args.records
         runs[run] = [json.loads(line) for line in gzip.open(path, "rt", encoding="utf8")]
     res = analyse(runs, cells, sets or [])
     out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
     (out / "analysis.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
     (out / "analysis.md").write_text(markdown(res))
     print(markdown(res))
