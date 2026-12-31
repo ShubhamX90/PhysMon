@@ -651,3 +651,67 @@ Pilot 5d fails both gates. The cause is that the scene objects sit on generic fu
   - **The s335 rule-16 check** runs the gate's own `p5d_checks.slot_gate` on the batch's instance-0 cells, together with the one-role preposition test. It has a test with a deliberately failing case.
   - Pilot 5d and b01 to b04 rebuild to their accepted manifests; tests pass (26 for b05, 122 for the older builds).
   - Runs 1 and 2 are kept in `results/m500_v2/batch_05/run1/` and `run2/`.
+
+**A12 addendum 10 (2026-12-31): rule 17, textbook units and notation (decided before the fix is built).**
+- **Finding** (audit of every unit printed in pilot 5d and b01 to b05):
+  - **The dataset convention for fixed constants is v1's e-notation,** e.g. "1.675e-27 kg", "6.626e-34 J". Pilot 5d, b01 and b02 print it, and so did m500_v1.
+  - **b04 and b05 changed four structures' constants to units almost no physics text uses:** S581 (h in aJ fs), S654 and S658 (h in aJ fs, the electron mass in qg, "that is quectograms"), and S577 (fissions per attosecond, a cross-section in attobarns, the proton mass in yg). No recorded reason was found beyond rule 5. Rule 5 is about numerals that have no equal-length null phrase; it does not ask for this.
+  - **Values and golds are right** (render checks pass).
+  - **The risk:** a model's errors on such text would partly measure unfamiliar units, not the use of relevant quantities. A reviewer would rightly call it unnatural.
+- **Rule 17.** Every printed unit is one a physics textbook or paper uses for that quantity.
+  - A fixed constant is printed in the dataset's e-notation convention, or in a unit physicists commonly use for it (eV fs, eV nm, keV/c², MeV/c², barn, neV for ultracold neutrons, PHz in optics).
+  - No SI prefix below yocto or above yotta appears anywhere, and no attosecond rates or attobarns. Another rare scale (aJ, yg) needs a written reason that a textbook uses it for that quantity.
+  - Rule 5 still holds: every numeral needs an equal-length null phrase on all three tokenizers.
+  - s335 gets a unit allowlist check over all printed units.
+- **Fix:**
+  - S581 is re-rendered in a new b04 revision. S654, S658 and S577 are re-rendered in a new b05 revision. Values and golds stay the same, checked cell by cell against the v1 gold times the factor.
+  - The old builds are kept. The fix runs after the rename pass, so that each build changes once more at most.
+
+**A6 addendum 2 (2026-12-31): the Qwen pilot run, and parser v2 for answer lines in markup. Written before any accuracy under v2 was computed.**
+- **Run:** `m500v2_pp_qwen7b_20261228` completed on H200 (jobs 521069 and 522901 working one shared queue; 2026-12-31). 228 of 228 shards, 232,160 records, collected (job 523308). The four H100/A100 copies still pending were cancelled once the H200 copies were nearly done.
+- **First regrade (s337, the period fix):** 32 records went wrong to correct and none correct to anything else.
+- **Check 2:**
+  - Direct answers: 1.000.
+  - Reason-then-answer: **0.747, which fails.** 16,791 reasoning samples are UNPARSEABLE and only 974 BUDGET_EXHAUSTED.
+- **The UNPARSEABLE samples ended normally** ("stop"). Counted by the form of their last line, they split as follows:
+  - 12,249 have an `Answer:` line written in Markdown or LaTeX ("**Answer: 0.43 A**", "Answer: \(0.5 \, A\)").
+  - 3,445 give only a `\boxed{…}` answer, with no `Answer:` label.
+  - 1,059 have an `Answer:` label with no number on that line, mostly "Final Answer: Answer: 12 W", which the current pattern misses.
+  - 38 have an `Answer:` line that is not the last line.
+  - Llama's 627 UNPARSEABLE samples: 59 written in markup, 139 with a label but no number, and 429 with no answer marker at all.
+- **Parser v2 (`answer_line_v2`), as check 2 prescribes. It is applied to every record of both runs and both formats.**
+  1. The output is normalised with the frozen markup normaliser `reasoning_contract_v2.normalise_markup`, the same one the frozen O2 recovery rule uses.
+  2. The last non-empty line, with a closing period removed, is read. Any leading labels "Final Answer:" and "Answer:" are stripped, in any order and any number. What remains must be `<number> [<unit>]`. A last line that is a bare `\boxed{<number> [<unit>]}` (or a line of display math containing only that box) also counts.
+  3. A final answer must be explicitly marked: an `Answer:` or `Final Answer:` label, or a box. Any number elsewhere in the text is never read as the answer.
+  4. Two or more marked answers that disagree make the sample MULTIPLE_CANDIDATES, as before.
+  5. BUDGET_EXHAUSTED stays as it is.
+- **Why boxes count:** `\boxed{}` is the standard final-answer marker these models are trained on, and it is unambiguous. The estimand is how the model uses relevant quantities, not whether it follows the answer format. Format compliance is still reported.
+- **The strict v1 reading stays as the recorded sensitivity view,** and both are reported side by side.
+- **Records:**
+  - The raw records and the first regrade are untouched. v2 writes `graded_records_v2.jsonl.gz` and refuses to overwrite.
+  - Every record keeps its v1 status and grade as fields.
+  - Transitions are reported for both runs. Any record going from correct to wrong under v2 is listed one by one.
+- **What a failure after v2 means:** if a format still parses below 0.95 under v2, the failure stands and is recorded. Its consequence for the G3/G4 prompt (a reminder of the format, the token budget) is decided in the A6 decision entry, not by loosening the parser further.
+- **Result under parser v2 (s338, job 523409):**
+  - **Parse rate:** Qwen reason-then-answer goes from 0.747 to **0.970, which passes check 2.** Llama goes from 0.698 to 0.699 and **still fails**, because 20,618 samples ran out of budget.
+  - **Direct format:** unchanged in both runs.
+  - **Correct to not correct:** one record, Qwen `E:S16:i0:R:z2:after:up|q_state|reason_w0:s1`. It gives two marked answers ("Answer: \( 20 + 3.8n \) Ω", then "Answer: 23.8 Ω"), so it becomes MULTIPLE_CANDIDATES, as the rule says.
+  - **Accuracy:**
+    - Qwen reason final 0.214 to 0.256; reason q_state 0.435 to 0.600.
+    - Llama is unchanged.
+  - **s334:**
+    - P1: Qwen 8 of 20, Llama 6 of 20, so the T2 reasoning regime for both.
+    - P2: 0 of 20 for both, so direct finals are not usable.
+    - P5: no clause set excluded; redo_undone is the only descriptive-only state.
+- **A reading of the rule is recorded:** a sample that hit the token limit but ends in a marked answer is COMPLETE, as in the v1 runner (`assess`). This covers 8 Qwen records.
+- **Grading defects that the pilot found, and that v2 as written does not fix.** They were found after accuracy was seen, so they are NOT applied to the pilot decisions. They are listed for the G3/G4 contract, which is not yet frozen.
+  1. The frozen normaliser turns `\mu C` into "μ C", so the unit is rejected: 164 Qwen q_state answers.
+  2. After `^\circ` the normaliser swallows line breaks, which glues the Answer line to the line above: 43 Qwen records.
+  3. Spelled-out unit names ("meters", "seconds", "Watts", "Joules") and other correct units of the gold's dimension ("m³/s" for L/s) are rejected, although the prompt never names the unit. About 340 Qwen and 30 Llama answers are numerically right but graded wrong for this reason alone.
+  4. Answers marked mid-line ("The final answer is Answer: 12.38 m.") and boxes inside a sentence stay unparsed: about 950 Qwen and 50 Llama.
+- **Decision for the G3/G4 answer contract** (to be frozen with G4; it does not change the pilot):
+  - **Primary grading accepts any recognised unit of the gold's dimension, after conversion,** including spelled-out names. The question does not name a unit, so the unit choice is the model's.
+  - The strict accepted-units reading is reported as a sensitivity view.
+  - The normaliser defects 1 and 2 are fixed in a new v3 wrapper; the frozen normaliser stays untouched.
+  - Whether mid-line markers count is settled when the G3 prompt is fixed. The first choice is a clearer format reminder in the prompt, not a looser parser.
+  - The reasoning-budget question (Llama: 29% exhausted, about half in loops; Qwen: 1.4%) goes to the A6 decision entry.

@@ -12,11 +12,13 @@ import re
 from types import SimpleNamespace
 from typing import Any
 
+from physmon.benchmark.reasoning_contract_v2 import normalise_markup
 from physmon.benchmark.v2 import design as dg
 from physmon.benchmark.v2 import dimensions as dm
 from physmon.benchmark.v2 import graph as gr
 from physmon.benchmark.v2 import rolevalue as rv
 from physmon.benchmark.v2 import rolevalue_v2 as r2
+from physmon.scoring.v2_scorer import normalise_unit
 
 CONTRACT_VERSION = "v3-scoring-contract-1"
 PARSER_SPEC = "answer_line_v1"  # the last line `Answer: <number> <unit>`; same grammar as parser.PRIMARY_ANSWER_PATTERN
@@ -69,7 +71,12 @@ def score(answer_text: str, c: dict[str, Any]) -> bool:
     parsed = parse_answer_line(answer_text)
     if parsed is None:
         return False
-    value, unit = parsed
+    return _grade(*parsed, c)
+
+
+def _grade(value: float, unit: str, c: dict[str, Any]) -> bool:
+    """The unit and tolerance rules of a contract, shared by both parsers."""
+
     unit = unit.replace("\u00b5", "\u03bc").strip()  # micro sign (U+00B5) -> Greek mu (U+03BC), the unit symbol used by the graph
     if c["unit_required"]:
         if unit not in c["accepted_units"]:
@@ -78,6 +85,76 @@ def score(answer_text: str, c: dict[str, Any]) -> bool:
     elif unit not in ("", "1"):
         return False
     return abs(value - c["gold_value"]) <= max(c["abs_tol"], c["rel_tol"] * abs(c["gold_value"]))
+
+
+# --- parser v2: answer lines written in markup (A6 addendum 2, 2026-12-31) ----------------------------------------------------
+# Parser v1 above is unchanged and stays the recorded sensitivity view.
+
+PARSER_SPEC_V2 = "answer_line_v2"
+_BOX = "\ue000"  # marks a bare-box line through markup normalisation (a private-use character no model text should hold)
+_LABELS = re.compile(r"^(?:(?:final\s+answer|answer)\s*:\s*)+", re.IGNORECASE)
+_VALUE_UNIT = re.compile(r"^(?P<value>[-+]?\d+(?:\.\d*)?(?:[eE][-+]?\d+)?)\s*(?P<unit>\S.*)?$")
+_DELIMITERS = ("**", "__", "`", "\\(", "\\)", "\\[", "\\]", "$", "\\,", "\\;", "\\:", "\\!")
+
+
+def _bare_box(line: str) -> str | None:
+    """The content of a raw line that holds one `\\boxed{...}` and, apart from markup delimiters and a closing period, nothing else."""
+
+    for token in _DELIMITERS:
+        line = line.replace(token, " ")
+    line = line.strip().removesuffix(".").strip()
+    head = "\\boxed{"
+    if not line.startswith(head):
+        return None
+    depth = 1
+    for i in range(len(head), len(line)):
+        depth += {"{": 1, "}": -1}.get(line[i], 0)
+        if depth == 0:
+            return line[len(head):i] if i == len(line) - 1 else None
+    return None
+
+
+def assess_v2(text: str, hit_token_limit: bool) -> tuple[str, float | None, str | None, int]:
+    """(completion status, value, unit, number of marked answers) under parser v2.
+
+    The output is normalised with the frozen markup normaliser. A marked answer is a line that reads `<number> [<unit>]` after
+    its leading `Final Answer:` / `Answer:` labels, or a line that is a bare box of that form. COMPLETE needs the last non-empty
+    line to be a marked answer and no marked answer that disagrees. Value and unit are None unless COMPLETE.
+    """
+
+    text = text.replace("\u00b5", "\u03bc")  # as the runner's `grade`
+    raw = []
+    for line in text.split("\n"):
+        inner = _bare_box(line)
+        raw.append(line if inner is None else _BOX + inner)
+    lines = [line.strip() for line in normalise_markup("\n".join(raw)).splitlines()]
+    lines = [line for line in lines if line]
+    if not lines:
+        status = "BUDGET_EXHAUSTED" if hit_token_limit else "EMPTY"
+        return status, None, None, 0
+    matches = []
+    for line in lines:
+        boxed = line.startswith(_BOX)
+        body = line.removeprefix(_BOX).strip().removesuffix(".").rstrip()
+        label = _LABELS.match(body)
+        rest = body[label.end():] if label else body
+        matches.append(_VALUE_UNIT.match(rest) if label or boxed else None)
+    found = [m for m in matches if m]
+    answers = {(m.group("value"), normalise_unit((m.group("unit") or "").strip())) for m in found}
+    if len(answers) > 1:
+        return "MULTIPLE_CANDIDATES", None, None, len(found)
+    last = matches[-1]
+    if not last:
+        status = "BUDGET_EXHAUSTED" if hit_token_limit else "UNPARSEABLE"
+        return status, None, None, len(found)
+    return "COMPLETE", float(last.group("value")), (last.group("unit") or "").strip(), len(found)
+
+
+def score_v2(text: str, c: dict[str, Any]) -> bool:
+    """Apply a cell's contract to a model output, reading it with parser v2."""
+
+    status, value, unit, _n = assess_v2(text, False)
+    return status == "COMPLETE" and _grade(value, unit, c)
 
 
 # --- gold through the graph ---------------------------------------------------------------------------------------------------
