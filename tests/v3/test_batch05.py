@@ -69,7 +69,7 @@ def test_registration_is_removed_on_exit_and_the_lean_id_is_reversible():
     with bb.registered("b05"):
         pass
     # leaving an inner registration restores the outer one, not the pilot
-    assert p5c.active().ids == B.IDS and p5c.active().load_structure("S577").node("mp").unit == "yg"
+    assert p5c.active().ids == B.IDS and p5c.active().load_structure("S577").node("mp").unit == "kg"
 
 
 def test_tier_e_has_six_kinds_per_structure_with_free_sentences():
@@ -304,8 +304,9 @@ def test_the_re_expressed_units_change_no_gold(built):
     assert all(c["v1_comparison"]["gold_equal"] for c in built["certificates"])
     s = p5c.active().load_structure("S326")
     assert s.render.target_unit == s.node("i").unit == "mW/m^2" and s.render.equivalent_unit is None
-    assert math.isclose(p5c.active().load_structure("S577").instances[0]["sg"], 0.6)
-    assert math.isclose(p5c.active().load_structure("S654").instances[0]["m"], 910.93837015)
+    s577, s654 = p5c.active().load_structure("S577"), p5c.active().load_structure("S654")  # rule 17: the v1 units
+    assert (s577.node("F").unit, s577.node("sg").unit, s654.node("h").unit) == ("1/s", "cm^2", "J*s")
+    assert s577.instances[0]["sg"] == 6e-43 and s654.instances[0]["m"] == 9.1093837015e-31
 
 
 def test_only_s51_has_a_k_cell_and_every_other_structure_says_why():

@@ -751,6 +751,43 @@ Pilot 5d fails both gates. The cause is that the scene objects sit on generic fu
   - The rename of S515 "leg height" → "leg length" created a two-structure opposite-role pair in b04 ("length": R in S343, D2 in S515), against the guard of round 3. It is undone unless undoing creates another such pair.
   - b04 `_r2` and b05 also get the rule-17 unit re-rendering (S581; S654, S658, S577) in the same rebuild, so that each build changes once.
 
+**A12 addendum 12 (2026-12-31): the rename pass accepted, two unit corrections, and a defect found by the stated-inputs check (rounded A03 numerals).**
+- **Accepted builds:** the `_r2` builds below are the current versions. Each passes 27 of 27 gates and rebuilds byte-identically from the current tree. All earlier runs are kept on disk.
+
+| Build | Accepted `_r2` manifest | Replaces |
+|---|---|---|
+| pilot_5d_r2 | `e60c810839309ad71f511bfc8bd9113211a29ebde45dce504a92723ea4c5f8f8` | pilot_5d `8b514582…` |
+| batch_01_r2 | `9a90c90811a070c32ac61a08c7751c672d9fcb194c5156785d7bec0b2832b6fb` | batch_01 `45a1a468…` |
+| batch_02_r2 | `1ff9f137a51f4255874795c533312912213105457f15581104286af51e94b56f` | batch_02 `ecad91dc…` |
+| batch_03_r2 | `6ac9c79221e4140b48bbdbcbf2d83c903ed618bb467b0eb18fcacedd8f354994` | batch_03 `16e194b7…` |
+| batch_04_r2 | `d4512a7eeb3e8d13b4e57f14fec5a0a02587f757578891335aacfb1b827d43b1` | batch_04 `6f733b23…` |
+| batch_05_r2 | `b2f639eda6da330e0b49fcdf8c50872db526384d6787b316a9e92970e85260cd` | batch_05 `c8233c72…` |
+
+- **What the old builds still mean:**
+  - The old builds reproduce from commit 829fc296. Just before the A03 fix, they also reproduced from 829fc296's spec files combined with the then-current shared code (job 523808).
+  - The paradigm pilot ran on the old pilot_5d and batch_01 builds, with code at cf275998. Its prompts are fixed by its own spec, so nothing about the pilot changes.
+- **S515:** "leg height" is restored. Undoing the rename creates no opposite-role pair.
+- **Rule 17 re-rendering:**
+  - S581, S654, S658 and S577 print their constants in v1 strings, e.g. "6.626e-34 J s". No fallback unit was needed.
+  - On review, S581's A16 "aJ" became eV ("a photon energy of 2.55 eV"): rule 17 asks for a textbook reason for aJ, and there is none.
+  - b05 S238's A16 "N*m" became "N m".
+  - Render checks find 0 failures. The allowlist holds 100 printed units; aJ and "N*m" are banned in printed text.
+  - **PHz is kept** as v1's target unit for a photon rate (listed in addendum 10). It is on the physicist-review list as a unit choice.
+- **Defect found by the new stated-inputs check** (`scripts/v3/s339_stated_inputs_check.py`; results in `results/m500_v2/stated_inputs/`):
+  - A03 alternative-notation cells printed a ROUNDED cue amount while the gold used the exact one: "decimals" used `.1f`, and `superset.sci` kept one mantissa decimal.
+  - 504 cells in 11 structures (S629, S213, S361, S13, S223, S35, S201, S515, S326, S51, S641) across 5 of 6 builds were affected. In 285 of them the gold moved by more than the 1% tolerance.
+  - **Fix:** `p5d.exact_alt_notation` writes the same number in the other notation and asserts that the text gives the value back. `superset.py` and `p5c.py` are unchanged; the earlier pilots built with them are superseded and are not released.
+  - **Paradigm pilot:** no A6 decision read A03 cells. A03 has no base family, so it is outside P1, P2 and P5.
+  - After the fix, s339 finds only the 80 no-cue comparison twins per build (A6 addendum 3).
+  - compare.py against the previous `_r2` runs passes 6 of 6: ids, golds and pairs are identical. The only changes are the 504 A03 texts and their text-derived fields, plus the six S581 and six S238 A16 cells and node E's/T's unit in `gold_trace`.
+- **Pooled first_60_r2 (s336):**
+  - A8.1 change+destination: 0.522 [0.498, 0.549], passes.
+  - **A8.1 sentence without lead: 0.532 [0.508, 0.557], fails.**
+  - A8.2: 0.795 / 0.798, passes.
+  - **Addendum 11 handles the remaining failure:** future batches take the listed words in their deficit roles (rule 18 b). The binding check is the release pool.
+- **Tests:** 411 passed, 1 skipped (frozen bank v6). ruff is clean.
+- **s339 becomes a standing check:** it runs on every accepted build and on the release, and its only allowed violations are the no-cue comparison twins.
+
 **A6 addendum 3 (2026-12-31): P3 result, and a defect in the no-cue pool (comparison questions with no reference value).**
 - **P3:** the v2.2 power simulation was rerun with the pilot's variance inputs (`results/stage15/g1_power/attempt_20261231_pilot_variance/`; plan written before computing; method unchanged).
   - Only two slots take pilot values: the base rate and the between-structure SD on in-band structures.
@@ -800,3 +837,21 @@ Pilot 5d fails both gates. The cause is that the scene objects sit on generic fu
   - The dataset spans a wide range of difficulty, and its hardest structures are beyond 7 to 8B models. The selection band exists for this reason: only in-band structures enter behavioural discovery.
   - Whether enough structures fall in band (at least 24, and 40 at the J used by P3) is measured at G2 over all FIRST_USE structures.
   - If too few fall in band, the plan's G2 gate prescribes the remedy: easier or harder variants, or another budget, and G2 repeated. Lowering the band is not one of the options.
+
+**A6 addendum 4 (2026-12-31): Llama's reasoning budget. A measurement corrects "about half looping", and a budget probe is fixed before it runs.**
+- **Measurement (`scripts/v3/s340_budget_diagnosis.py`, `results/m500_v2/paradigm_pilot/budget_diagnosis/`):**
+  - Of Llama's 20,618 BUDGET_EXHAUSTED reasoning samples, **17.1%** end in an exact repetition loop: a 40-character piece just before the end recurs at least 3 times in the last 1,200 characters. For Qwen it is 9.7% of 966.
+  - The remainder are mostly long self-correcting attempts ("However, the above equation is wrong, ..."). They are not exact loops.
+  - Finished Llama answers have a median of 643 tokens, a p90 of 1,149 and a p99 of 1,485, at a budget of 1,536. 1,524 of them end within 10% of the budget.
+  - So the decision entry's "about half of them looping" (taken from a reading of examples) is replaced by these figures: about one sixth loop exactly, and the budget binds.
+- **Budget probe (fixed now, before any probe output exists):**
+  - Llama-3.1-8B-Instruct, format reason_w0 only, the same pilot cells, builds and prompts as the pilot run (worktree at cf275998, pilot subsample).
+  - k = 2 samples per job, max_new_tokens 4,096, other settings unchanged.
+  - Since generation runs left to right, an answer that finishes within B tokens would have finished identically with budget B. The parse rate at B in {1,536, 2,048, 3,072, 4,096} is therefore computed from the one run: a sample counts as parsed at B if it is COMPLETE under parser v2 and n_generated_tokens ≤ B.
+  - **Rule:** the G2/G3 reasoning budget for Llama is the smallest B in that list whose parse rate is ≥ 0.95. If none reaches it, Llama fails check 2 at G2 and is reported as failing, and its budget is 4,096.
+  - The same rule applies to Qwen2.5-7B through its pilot run: 1,536 already passes (0.970). For Qwen3-8B, G2 itself has to show the rule holds.
+  - Prompt limit: the longest pilot prompt plus 4,096 must fit max_model_len 16,384, which the runner checks.
+- **What the probe is not:**
+  - Its accuracies are descriptive. No A6 decision is re-taken from it: P1, P2, P3 and P5 stand on the pilot run.
+  - The probe only sets the budget, as criterion (e) of the G2 rule requires.
+  - It runs on FIRST_USE structures of the pilot only, which the seal allows.

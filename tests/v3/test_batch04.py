@@ -306,7 +306,8 @@ def test_the_re_expressed_units_change_no_gold(built):
     s = p5c.active().load_structure("S252")
     assert s.render.target_unit == s.node("W").unit == "GJ" and s.render.equivalent_unit == "MJ"
     assert math.isclose(p5c.Ctx("S252", 0, built["toks"]).base_gold, 2.638, rel_tol=1e-3)
-    assert math.isclose(p5c.active().load_structure("S581").instances[0]["h"], 0.6626)
+    s581 = p5c.active().load_structure("S581")  # rule 17: h and c as m500_v1 printed them
+    assert (s581.node("h").unit, s581.node("c").unit) == ("J*s", "m/s") and s581.instances[0]["h"] == 6.626e-34
 
 
 def test_every_k_value_of_every_structure_holds_its_condition(toks):

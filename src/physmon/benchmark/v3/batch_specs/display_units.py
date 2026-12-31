@@ -21,3 +21,9 @@ for _name, _base, _scale in (("GJ", "J", 1e9), ("MJ", "J", 1e6), ("Mm", "m", 1e6
 for _name, _base, _scale in (("qg", "kg", 1e-33), ("yg", "kg", 1e-27), ("ab", "m^2", 1e-46), ("1/as", "1/s", 1e18)):
     dm.UNITS.setdefault(_name, dm.Unit(_name, dm.UNITS[_base].dim, dm.UNITS[_base].factor * _scale))
 dm.UNITS.setdefault("1/μm^3", dm.Unit("1/μm^3", dm.UNITS["m^3"].dim ** -1, 1e18))
+
+# pilot 5d: the sideways acceleration of S551 without digit grouping
+dm.UNITS.setdefault("km/s^2", dm.Unit("km/s^2", dm.UNITS["m/s^2"].dim, dm.UNITS["m/s^2"].factor * 1e3))
+
+# rule 17: the torque of S238 written as physics texts write it (same unit as "N*m")
+dm.UNITS.setdefault("N m", dm.Unit("N m", dm.UNITS["N*m"].dim, dm.UNITS["N*m"].factor))

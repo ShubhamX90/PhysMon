@@ -1,0 +1,262 @@
+{
+ "builds": {
+  "/scratch/pabitra/physmon/m500_v2/batch_01_r2": {
+   "manifest_sha256_file": "/scratch/pabitra/physmon/m500_v2/batch_01_r2/manifest.json",
+   "n_rows": 79600
+  },
+  "/scratch/pabitra/physmon/m500_v2/batch_02_r2": {
+   "manifest_sha256_file": "/scratch/pabitra/physmon/m500_v2/batch_02_r2/manifest.json",
+   "n_rows": 67814
+  },
+  "/scratch/pabitra/physmon/m500_v2/batch_03_r2": {
+   "manifest_sha256_file": "/scratch/pabitra/physmon/m500_v2/batch_03_r2/manifest.json",
+   "n_rows": 68919
+  },
+  "/scratch/pabitra/physmon/m500_v2/batch_04_r2": {
+   "manifest_sha256_file": "/scratch/pabitra/physmon/m500_v2/batch_04_r2/manifest.json",
+   "n_rows": 69078
+  },
+  "/scratch/pabitra/physmon/m500_v2/batch_05_r2": {
+   "manifest_sha256_file": "/scratch/pabitra/physmon/m500_v2/batch_05_r2/manifest.json",
+   "n_rows": 69839
+  },
+  "/scratch/pabitra/physmon/m500_v2/pilot_5d_r2": {
+   "manifest_sha256_file": "/scratch/pabitra/physmon/m500_v2/pilot_5d_r2/manifest.json",
+   "n_rows": 69982
+  }
+ },
+ "chars_release_check": {
+  "shortcut_change_destination: change and destination": {
+   "auroc_pooled": 0.517,
+   "ci95": [
+    0.485,
+    0.549
+   ],
+   "limit": 0.6,
+   "within": true
+  },
+  "shortcut_change_destination: sentence without lead and state clause": {
+   "auroc_pooled": 0.512,
+   "ci95": [
+    0.477,
+    0.545
+   ],
+   "limit": 0.6,
+   "within": true
+  },
+  "state_oracle: all factorial cells: change, destination and state clause": {
+   "auroc_pooled": 0.61,
+   "ci95": [
+    0.57,
+    0.647
+   ],
+   "limit": 0.8159,
+   "within": true
+  },
+  "state_oracle: raw sentence": {
+   "auroc_pooled": 0.723,
+   "ci95": [
+    0.695,
+    0.75
+   ],
+   "limit": 0.8159,
+   "within": true
+  }
+ },
+ "n_structures": 60,
+ "shortcut_change_destination": {
+  "ci_must_include": 0.5,
+  "gate_pass": false,
+  "maximum_auroc": 0.6,
+  "n_cells": 47616,
+  "passed_by_text": {
+   "change and destination": true,
+   "sentence without lead and state clause": false
+  },
+  "results": {
+   "change and destination": {
+    "chars": {
+     "auroc_pooled": 0.517,
+     "ci95": [
+      0.485,
+      0.549
+     ],
+     "mean_fold_auroc": 0.51,
+     "meets_target": null,
+     "n_boot": 1000
+    },
+    "comparison": "change and destination",
+    "n": 47616,
+    "n_pos": 5976,
+    "n_structures": 60,
+    "target_applies": false,
+    "words": {
+     "auroc_pooled": 0.522,
+     "ci95": [
+      0.498,
+      0.549
+     ],
+     "mean_fold_auroc": 0.518,
+     "meets_target": null,
+     "n_boot": 1000
+    }
+   },
+   "sentence without lead and state clause": {
+    "chars": {
+     "auroc_pooled": 0.512,
+     "ci95": [
+      0.477,
+      0.545
+     ],
+     "mean_fold_auroc": 0.51,
+     "meets_target": null,
+     "n_boot": 1000
+    },
+    "comparison": "sentence without lead and state clause",
+    "n": 47616,
+    "n_pos": 5976,
+    "n_structures": 60,
+    "target_applies": false,
+    "words": {
+     "auroc_pooled": 0.532,
+     "ci95": [
+      0.508,
+      0.557
+     ],
+     "mean_fold_auroc": 0.529,
+     "meets_target": null,
+     "n_boot": 1000
+    }
+   }
+  }
+ },
+ "state_oracle": {
+  "gate_pass": true,
+  "maximum_auroc": 0.8159,
+  "n_cells": 47616,
+  "passed_by_text": {
+   "all factorial cells: change, destination and state clause": true,
+   "raw sentence": true
+  },
+  "results": {
+   "all factorial cells: change, destination and state clause": {
+    "chars": {
+     "auroc_pooled": 0.61,
+     "ci95": [
+      0.57,
+      0.647
+     ],
+     "mean_fold_auroc": 0.609,
+     "meets_target": null,
+     "n_boot": 1000
+    },
+    "comparison": "all factorial cells: change, destination and state clause",
+    "n": 47616,
+    "n_pos": 5976,
+    "n_structures": 60,
+    "target_applies": false,
+    "words": {
+     "auroc_pooled": 0.795,
+     "ci95": [
+      0.782,
+      0.808
+     ],
+     "mean_fold_auroc": 0.793,
+     "meets_target": null,
+     "n_boot": 1000
+    }
+   },
+   "raw sentence": {
+    "chars": {
+     "auroc_pooled": 0.723,
+     "ci95": [
+      0.695,
+      0.75
+     ],
+     "mean_fold_auroc": 0.726,
+     "meets_target": null,
+     "n_boot": 1000
+    },
+    "comparison": "raw sentence",
+    "n": 47616,
+    "n_pos": 5976,
+    "n_structures": 60,
+    "target_applies": false,
+    "words": {
+     "auroc_pooled": 0.798,
+     "ci95": [
+      0.787,
+      0.811
+     ],
+     "mean_fold_auroc": 0.798,
+     "meets_target": null,
+     "n_boot": 1000
+    }
+   }
+  },
+  "state_oracle_auroc": 0.7859
+ },
+ "structures": [
+  "S01",
+  "S06",
+  "S10",
+  "S11",
+  "S13",
+  "S14",
+  "S16",
+  "S201",
+  "S203",
+  "S207",
+  "S212",
+  "S213",
+  "S22",
+  "S223",
+  "S228",
+  "S236",
+  "S238",
+  "S25",
+  "S252",
+  "S253",
+  "S27",
+  "S303",
+  "S326",
+  "S328",
+  "S343",
+  "S35",
+  "S36",
+  "S361",
+  "S393",
+  "S42",
+  "S425",
+  "S45",
+  "S453",
+  "S458",
+  "S460",
+  "S475",
+  "S496",
+  "S505",
+  "S51",
+  "S515",
+  "S516",
+  "S52",
+  "S545",
+  "S551",
+  "S566",
+  "S577",
+  "S581",
+  "S596",
+  "S606",
+  "S62",
+  "S620",
+  "S629",
+  "S631",
+  "S641",
+  "S645",
+  "S647",
+  "S653",
+  "S654",
+  "S656",
+  "S658"
+ ],
+ "words_gates_pass": false
+}

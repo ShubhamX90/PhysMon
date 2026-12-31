@@ -8,8 +8,9 @@ mobility times field) and S641 (the effective mass and the period formula) state
 registered in `p5d_spec.STANDARD_FORMULA_MARKERS`) and only idealisations and constants stay. C entries reuse the v1 cancelling
 specification. One K family: S51's v1 compression-ratio limit (dimensionless, printed bare), with no K_out.
 
-Representation changes, values and golds unchanged: h, c and the electron mass of S654 and S658 in aJ fs, nm/fs and qg; the
-fission rate, cross-section and proton mass of S577 in 1/as, ab and yg; the S326 intensity printed in mW/m².
+Representation changes, values and golds unchanged: the S326 intensity printed in mW/m² and the S238
+intermediate torque as N m. The constants of S654, S658 and
+S577 are printed as m500_v1 printed them (A12 addendum 10, rule 17).
 """
 
 from __future__ import annotations
@@ -25,11 +26,8 @@ V1_SPEC_MODULE = {"S654": "roles_m250p4_b26", "S658": "roles_m250p4_b26", "S653"
                   "S393": "roles_m250p3_circ", "S326": "roles_m250p3_acwaves", "S51": "roles_m250r3_c",
                   "S641": "roles_m250p4_b25"}
 # (node, new unit, factor from the old display unit to the new one, new declared domain); computed nodes have no domain
-_LIGHT = (("h", "aJ*fs", 1e33, (0.66, 0.67)), ("c", "nm/fs", 1e-6, (290.0, 310.0)), ("m", "qg", 1e33, (900.0, 920.0)))
 UNIT_CHANGES: dict[str, tuple] = {
-    "S654": _LIGHT,
-    "S658": _LIGHT,
-    "S577": (("F", "1/as", 1e-18, (50.0, 150.0)), ("sg", "ab", 1e42, (0.55, 0.65)), ("mp", "yg", 1e27, (1.67, 1.68))),
+    "S238": (("T", "N m", 1.0, None),),  # computed node: the torque printed without an asterisk
     "S326": (("i", "mW/m^2", 1.0, None),),
 }
 # a target printed in another unit: render units and the factor applied to the v1 golds (S326: W/m² to mW/m²)
@@ -58,7 +56,7 @@ _sc(
         "A detector arm is mounted in a basement and turns about a thin block of carbon, on which falls a narrow, parallel beam of photons of wavelength λ = {lam} pm.",
         "Before any session, the swing angle of the arm in the basement, the angle between that arm and the direction of the incident beam, was {th}°.",
         "Each photon is scattered once by one electron, which is free and at rest before the collision, since its binding energy is far below the photon energy, and the detector records only photons scattered by electrons through the angle at which its arm stands.",
-        "The Planck constant is {h} aJ fs, the speed of light is {c} nm/fs and the electron mass is {m} qg, that is quectograms.",
+        "The Planck constant is {h} J s, the speed of light is {c} m/s and the electron mass is {m} kg.",
     ),
     link=(
         "Each swing angle here changes only when the arm or boom concerned is swung about its pivot, in the plane that holds its own beam.",
@@ -116,7 +114,7 @@ _sc(
         "The screen counts the photons that land on a ring of radius {rr} cm about the axis, and the target is so small that every scattered photon comes from one point on the axis.",
         "Before any session, the axial setback of the screen in the village, how far it stands from the target along the beam, was {Ld} cm.",
         "Each photon is scattered once by one electron, which is free and at rest before the collision, since its binding energy is far below the photon energy, and the electron takes the energy that the photon loses.",
-        "The Planck constant is {h} aJ fs, the speed of light is {c} nm/fs and the electron mass is {m} qg, that is quectograms.",
+        "The Planck constant is {h} J s, the speed of light is {c} m/s and the electron mass is {m} kg.",
     ),
     link=(
         "Each axial setback here changes only when that screen or film is slid along its own beam on its rail.",
@@ -227,9 +225,9 @@ _sc(
     "S577", refs=("the monitor in the market", "the monitor in the museum", "the gauge in the cinema"),
     opener="Everything described here concerns one power company.",
     head=(
-        "A liquid-scintillator monitor stands in a market, {d} m from the core of a reactor in which {F} fissions take place in every attosecond, a number that stays constant, and in each fission a mean of {nv} antineutrinos is emitted.",
-        "An antineutrino can be detected only by inverse beta decay on a free proton, with a mean cross-section of {sg} ab, that is attobarns, for each free proton.",
-        "A fraction {h} of the mass of the scintillator is free protons, each of mass {mp} yg, and the monitor holds {M} kg of scintillator and records a fraction {eps} of the interactions.",
+        "A liquid-scintillator monitor stands in a market, {d} m from the core of a reactor in which {F} fissions take place every second, a number that stays constant, and in each fission a mean of {nv} antineutrinos is emitted.",
+        "An antineutrino can be detected only by inverse beta decay on a free proton, with a mean cross-section of {sg} cm² for each free proton.",
+        "A fraction {h} of the mass of the scintillator is free protons, each of mass {mp} kg, and the monitor holds {M} kg of scintillator and records a fraction {eps} of the interactions.",
         "Before any session, the exposure time of the monitor in the market, the length of the exposure planned for it, was {t} d.",
     ),
     link=(
@@ -373,7 +371,7 @@ _sc(
     r_premises=("the rotor speed of the meter in the stadium", "changes only when the speed setting of that machine is turned up or down"),
     d0_physics="The other meter and the drill have motors of their own and share nothing with the meter in the stadium.",
     d0_premises=("Neither the meter in the motel nor the drill in the lodge shares oil, a cylinder or a motor with the meter in the stadium",),
-    a16=("T", "A torque exercise gives a torque of {v} N*m."),
+    a16=("T", "A torque exercise gives a torque of {v} N m."),
     a01_number="The hotel's service lift is numbered 37.",
     a01_text="The hotel has tall glass doors.",
     other="A mixer in a factory across town draws {v} {u} to turn its blade.",

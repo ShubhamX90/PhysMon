@@ -1242,6 +1242,30 @@ def control_sentences(ctx: Ctx) -> tuple[list[dict[str, Any]], list[dict[str, st
     return out, dropped
 
 
+def exact_alt_notation(value: float, notation: str) -> str:
+    """The A03 text of a cue amount: the same number as the gold uses, written the other way (never rounded).
+
+    "decimals" is the canonical numeral with one trailing zero added. "scientific" has the fewest mantissa decimals, at
+    least one, that give the value back."""
+
+    if notation == "decimals":
+        canonical = fmt_num(value)
+        text = canonical + ("0" if "." in canonical else ".0")
+        shown = float(text)
+    elif notation == "scientific":
+        exponent = math.floor(math.log10(abs(value)))
+        for decimals in range(1, 16):
+            mantissa = f"{value / 10 ** exponent:.{decimals}f}"
+            shown = float(mantissa) * 10.0 ** exponent
+            if math.isclose(shown, value, rel_tol=1e-9):
+                break
+        text = f"{mantissa} × 10^{exponent}"
+    else:
+        raise ValueError(f"unknown notation {notation!r}")
+    assert math.isclose(shown, value, rel_tol=1e-9), f"A03 {notation} text {text!r} does not denote {value!r}"
+    return text
+
+
 def control_cells(ctx: Ctx, toks: dict[str, sp.Tok], triples: list) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
     rows: list[dict[str, Any]] = []
     controls, dropped = control_sentences(ctx)
@@ -1329,8 +1353,8 @@ def control_cells(ctx: Ctx, toks: dict[str, sp.Tok], triples: list) -> tuple[lis
             for base_kind, level in cue_bases:
                 tag = base_kind + ("" if level is None else f"@{level}")
                 value = ctx.values[mid]
-                for notation, text in (("decimals", f"{value:.2f}" if ctx.sd.pattern == "d.d" else f"{value:.1f}"),
-                                       ("scientific", sp.sci(value))):
+                for notation in ("decimals", "scientific"):
+                    text = exact_alt_notation(value, notation)
                     cue_control(f"A03_{notation}:{tag}:r{k}:{position}", "A03_alt_notation", base_kind, level, k, position,
                                 sign, amt=text, cell_class="control", notation=notation, flagged_by_design=False)
             for level in LEVELS:
@@ -1903,9 +1927,21 @@ def build_all(toks: dict[str, sp.Tok] | None = None, ids: tuple[str, ...] | None
             "instruction_text": dict(asm.INSTRUCTION_TEXT)}
 
 
+def pilot_structure(sid: str) -> gr.Structure:
+    """The pilot structure, with the computed nodes of `p5d_spec.UNIT_CHANGES` printed in their other unit (values unchanged)."""
+
+    s = p4.structure_of(sid)
+    for name, unit in ss.UNIT_CHANGES.get(sid, ()):
+        node = s.node(name)
+        if node.value is not None or dm.UNITS[node.unit].dim != dm.UNITS[unit].dim:
+            raise ValueError(f"{sid}: {name} is not a computed node of the dimension of {unit}")
+        s = dataclasses.replace(s, nodes=tuple(dataclasses.replace(n, unit=unit) if n.name == name else n for n in s.nodes))
+    return s
+
+
 PILOT = Bundle(
     name="pilot_5d", ids=PILOT_IDS, specs=ss.SPECS, ck=ss.CK, formulas=ss.FORMULAS, tier_e_dir=TIER_E_DIR,
-    pool_components=ss.POOL_COMPONENTS, mover_verbs=ss.MOVER_VERBS, load_structure=p4.structure_of,
+    pool_components=ss.POOL_COMPONENTS, mover_verbs=ss.MOVER_VERBS, load_structure=pilot_structure,
     r_input=lambda sid: ps.SPECS[sid].r.input_name, physically_valid=pilot_physically_valid, regime_check=pilot_regime_check,
     ck_spec=sp.ck_spec, feasibility=sp.feasibility, v1_rows=sp.v1_rows, k_boundary=pilot_k_boundary,
     k_ratio_key="value_over_surface_field")
