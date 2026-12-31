@@ -855,3 +855,25 @@ Pilot 5d fails both gates. The cause is that the scene objects sit on generic fu
   - Its accuracies are descriptive. No A6 decision is re-taken from it: P1, P2, P3 and P5 stand on the pilot run.
   - The probe only sets the budget, as criterion (e) of the G2 rule requires.
   - It runs on FIRST_USE structures of the pilot only, which the seal allows.
+
+**A6 addendum 5 (2026-12-31): result of the Llama budget probe. Llama fails check 2 at every budget, so the rule of addendum 4 gives budget 4,096 and a failure.**
+- **Run** `m500v2_bp_llama8b_20261231` (spec at 6dfbc60d on `probe/bp-llama-20261231`, from the pilot code cf275998):
+  - 69 of 69 shards, 17,564 samples, H200, 1 h 31 min.
+  - Collected, then regraded by s337 and s338. Raw records are untouched.
+  - The rule is applied by `scripts/v3/s341_budget_probe.py`, and the result is in `results/m500_v2/paradigm_pilot/m500v2_bp_llama8b_20261231/budget_rule.json`.
+
+| Budget B | Parse rate (parser v2) | Correct share (descriptive) |
+|---|---|---|
+| 1,536 | 0.701 | 0.236 |
+| 2,048 | 0.739 | 0.245 |
+| 3,072 | 0.759 | 0.250 |
+| 4,096 | 0.764 | 0.250 |
+
+- **Consistency:** at B = 1,536 the probe reproduces the pilot's rate (0.701 against 0.699), with different samples.
+- **Decision by the rule:** no budget reaches 0.95. **Llama-3.1-8B fails check 2 for the reasoning format at G2 and is reported as failing.** Its G2/G3 budget, if it runs, is 4,096.
+- **Why a longer budget does not help:** of the 3,983 samples still cut at 4,096 tokens, 1,132 end in an exact loop. Most of the rest are endless self-correction ("However, this is still wrong ...") that never commits to an answer. This is a property of the model's reasoning under this prompt, not of the budget.
+- **Consequences, all by existing rules:**
+  - Under the G2 rule (P4) Qwen2.5-7B comes first in any case. This result counts against Llama in criterion (e).
+  - Llama stays a comparison model for direct-format readouts, where it parses at 1.000.
+  - A different reasoning prompt for Llama would be a new paradigm and would need its own pre-registered pilot. It is not adopted here.
+  - Qwen3-8B (downloaded) is the next model in the order. Its check 2 is measured at G2.

@@ -50,14 +50,8 @@ Stage 15, dataset step. m500_v1 is FROZEN as a record (tag `m500_v1-frozen`); no
 - No new judge families.
 
 ## Running now
-- **Llama reasoning-budget probe** `m500v2_bp_llama8b_20261231` (A6 addendum 4):
-  - H200 job 523909, with H100 (523911) and A100 (523913) copies pending. The spec is on branch `probe/bp-llama-20261231` (6dfbc60d) in worktree `/scratch/pabitra/physmon/wt_submit_cf275998`.
-  - **When it is done:**
-    1. Collect it from that worktree, as the pilot was.
-    2. Run s338 for parser v2.
-    3. Compute the parse rate at B in {1536, 2048, 3072, 4096}, from n_generated_tokens ≤ B and COMPLETE.
-    4. Apply the rule and record the budget.
-    5. Copy the run dir to this branch.
+- **b06 worker** (Sonnet): brief `/scratch/pabitra/physmon/m500_v2/b06/brief.md`, status in `b06/STATUS.md`, which also holds the accepted `_r2` manifests.
+- **Llama budget probe: DONE** (A6 addendum 5). Llama fails check 2 for reasoning at every budget (0.764 at 4,096), so it is reported as failing; its budget is 4,096 if it runs.
 
 ## Next steps, in order
 1. **b06** (`order[40:50]`). The brief is `/scratch/pabitra/physmon/m500_v2/b06/brief.md` and includes rules 17 and 18. Then b07 onwards, one heavy worker at a time, with a pooled check after every 5 batches (next after b10).
@@ -100,4 +94,4 @@ Stage 15, dataset step. m500_v1 is FROZEN as a record (tag `m500_v1-frozen`); no
 - **Ruff:** `~/.conda/envs/physmon/bin/ruff`.
 
 ## Last journal entry and last commit
-J15.1-184. The commit is the one that carries this handoff; the last earlier one is 7f785772.
+J15.1-185. The commit is the one that carries this handoff; the last earlier one is 9dcabb86.
