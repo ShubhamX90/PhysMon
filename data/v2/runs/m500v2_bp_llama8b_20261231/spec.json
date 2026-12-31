@@ -1,0 +1,231 @@
+{
+  "answer_formats": {
+    "direct_w0": "Reply with one line only, 'Answer: <number> <unit>', without any working.",
+    "direct_w1": "Do not show working. Write only the final line, in the form 'Answer: <number> <unit>'.",
+    "reason_w0": "Reason step by step, then give your final answer on the last line as 'Answer: <number> <unit>'.",
+    "reason_w1": "First work through the problem, and end with a last line of the form 'Answer: <number> <unit>'."
+  },
+  "backend": "vllm",
+  "batch_size": 8,
+  "builds": {
+    "/scratch/pabitra/physmon/m500_v2/batch_01": "45a1a4685db9549d4c705ac62bae623960a6b5d55ee88cdfc2efc82bdf67a1b8",
+    "/scratch/pabitra/physmon/m500_v2/pilot_5d": "8b5145823b2d70e21821295ffecb6f896eee120d60bc7c9e83f466b89cc5c8f0"
+  },
+  "created_utc": "2026-12-31T14:00:14Z",
+  "data_role": "EXPLORATION",
+  "dataset_dir": "/scratch/pabitra/physmon/m500_v2/pilot_5d /scratch/pabitra/physmon/m500_v2/batch_01",
+  "dataset_files_sha256": {
+    "subsample.json": "f5970aa97bcbefd66eb4268d4d6895d8c62a6e4df97a428b3cdb15ab188477ab"
+  },
+  "dry_run": false,
+  "dtype": "bfloat16",
+  "env": "physmon-vllm",
+  "env_expected": {
+    "python": "3.12.16",
+    "tokenizers": "0.23.3",
+    "torch": "2.14.0+cu130",
+    "transformers": "5.20.2",
+    "vllm": "0.33.0"
+  },
+  "env_prefix": "/scratch/pabitra/physmon/envs/physmon-vllm",
+  "est_shard_s": 1800.0,
+  "feasibility": {
+    "a6_check_1": "pass",
+    "mismatched_first": [],
+    "n_prompts_compared_with_apply_chat_template": 8782,
+    "n_span_problems": 0,
+    "n_tokenization_mismatches": 0,
+    "span_problems_first": [],
+    "span_readouts_checked": 922,
+    "span_sample_cells": 200,
+    "span_seed": 20261207,
+    "span_slots_checked": 5217
+  },
+  "formats": [
+    "reason_w0"
+  ],
+  "jobs_by_format_readout": {
+    "reason_w0|final": 4391,
+    "reason_w0|q_state": 4391
+  },
+  "max_model_len": 16384,
+  "max_new_tokens": {
+    "reason_w0": 4096
+  },
+  "max_prompt_tokens": 768,
+  "max_prompt_tokens_by_format": {
+    "reason_w0": 768
+  },
+  "model_files": {
+    ".gitattributes": {
+      "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+      "size": 1519
+    },
+    "LICENSE": {
+      "sha256": "64e1b2889b7892e6bbe7a7ed5bfe6ff793c61f9d584345f8f41cf9f5cb30a369",
+      "size": 7627
+    },
+    "README.md": {
+      "sha256": "ed0e2e86f7a40c38b793b0a04dfd993b2c1dfb34906804f96b999f0bbd8d70e6",
+      "size": 44044
+    },
+    "USE_POLICY.md": {
+      "sha256": "a568f2ebc73cec3fd74ba2afd992d4e945a8c7a9d851f9b66163aac834b7b859",
+      "size": 4691
+    },
+    "config.json": {
+      "sha256": "29e4c210b0d6ac178b16b2a255a568bdb23b581e50ca1ef6a6d071dd85704e6e",
+      "size": 855
+    },
+    "generation_config.json": {
+      "sha256": "189fb0c0d7fd8a527db217c0a60a0e013f0394cd8800f9697a666a9e75e5f7fd",
+      "size": 184
+    },
+    "model-00001-of-00004.safetensors": {
+      "sha256": "2b1879f356aed350030bb40eb45ad362c89d9891096f79a3ab323d3ba5607668",
+      "size": 4976698672
+    },
+    "model-00002-of-00004.safetensors": {
+      "sha256": "09d433f650646834a83c580877bd60c6d1f88f7755305c12576b5c7058f9af15",
+      "size": 4999802720
+    },
+    "model-00003-of-00004.safetensors": {
+      "sha256": "fc1cdddd6bfa91128d6e94ee73d0ce62bfcdb7af29e978ddcab30c66ae9ea7fa",
+      "size": 4915916176
+    },
+    "model-00004-of-00004.safetensors": {
+      "sha256": "92ecfe1a2414458b4821ac8c13cf8cb70aed66b5eea8dc5ad9eeb4ff309d6d7b",
+      "size": 1168138808
+    },
+    "model.safetensors.index.json": {
+      "sha256": "146776fce3f6db1103aa6f249e65ee5544c5923ce6f971b092eee79aa6e5d37b",
+      "size": 23950
+    },
+    "original/consolidated.00.pth": {
+      "sha256": "ab33d910f405204e5d388bc3521503584800461dc96808e287821dd451c1edac",
+      "size": 16060617592
+    },
+    "original/params.json": {
+      "sha256": "b15b6b31b2043c0400b028ecc25c8946e21d76ac260e9ac6a357ed8727c8865f",
+      "size": 199
+    },
+    "original/tokenizer.model": {
+      "sha256": "82e9d31979e92ab929cd544440f129d9ecd797b69e327f80f17e1c50d5551b55",
+      "size": 2183982
+    },
+    "special_tokens_map.json": {
+      "sha256": "6f38c73729248f6c127296386e3cdde96e254636cc58b4169d3fd32328d9a8ec",
+      "size": 296
+    },
+    "tokenizer.json": {
+      "sha256": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+      "size": 9085657
+    },
+    "tokenizer_config.json": {
+      "sha256": "177c7b61e616fecb84c17ce0591acb92c6c4d60e9ac5ababfb940ff23bbcd424",
+      "size": 55351
+    }
+  },
+  "model_key": "llama_primary",
+  "model_name": "meta-llama/Llama-3.1-8B-Instruct",
+  "model_path": "${PHYSMON_MODEL_ROOT}/Llama-3.1-8B-Instruct",
+  "model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "n_cells": 4391,
+  "n_jobs": 8782,
+  "n_pairs": 17564,
+  "n_samples": 2,
+  "parser_spec": "answer_line_v1",
+  "phase_id": "stage15",
+  "prompts_file_sha256": "3ea09e7e69c5ae01f1603e94b3526fa6445f88731c7276356f5e67037d826230",
+  "purpose": "m500_v2 Llama reasoning-budget probe (A6 addendum 4)",
+  "record_contract": "m500v2-run-1",
+  "run_id": "m500v2_bp_llama8b_20261231",
+  "runner": "scripts/v3/s327_m500v2_run.py",
+  "sample_offset": 0,
+  "sampling": {
+    "do_sample": true,
+    "min_p": 0.0,
+    "repetition_penalty": 1.0,
+    "source": "generation_config.json",
+    "temperature": 0.6,
+    "top_k": 0,
+    "top_p": 0.9
+  },
+  "scoring_contract_version": "v3-scoring-contract-1",
+  "seed_base": 20261112,
+  "shard_size": 128,
+  "shards": {
+    "shard_0000": "25546a29a44f979c64edc9d5b6175b15bf3df3ed3b31d376453d51e9c71a1579",
+    "shard_0001": "7e7c614c489312b835cbe230ac72d25608edc5ac3683edcc19e48820d3a7722f",
+    "shard_0002": "aa1d484af773a1a4a53e6cdb6662e83498424479c43926f29a61da52338d50f7",
+    "shard_0003": "d3b69572e1228ac9a2e6321db1d99ffe9392715b7fb541078605e9759936e2af",
+    "shard_0004": "7a81ff19bb4079977c553d1cd79ccb211ab535e1c0408f1adca2199a02b97b2a",
+    "shard_0005": "2fa4622bcaa2d3605a437359f4dd9a197f8d2648b377ebc0967104b6bf34c93e",
+    "shard_0006": "9115d7f5b6e9f4df5586dcd7cf9de42895d1363d9cc143639767a3fbdbe2be5b",
+    "shard_0007": "9fa74bc51b13b77ca7d9213d83e5d81b784991722500813aeb258e99c909d6f2",
+    "shard_0008": "27f4a1e64c4adcadc55e58553e0401880f398ca7ead124791bdd9ea6588ff587",
+    "shard_0009": "b993a93119a9d15b580ae95e4e6e33b2a52027318cba6729f117d46d78721501",
+    "shard_0010": "1eb2d61828a7a27c1f254b3cc7c41b5348390e45f9f4c6f8c5cb0b2ffb76464a",
+    "shard_0011": "2846f30cbfbd60446b2a470605685d1d1ea68d58ba172a643208c48c761091fb",
+    "shard_0012": "cbf55dcd294bec25e60c288c51743cebd0341d54ef92b81bb9ccedb4c3ca626c",
+    "shard_0013": "3b554a419e424f456dee6eaba5c643f1f606ec7dc7f7728bf3cd82a19e94c334",
+    "shard_0014": "ab72c1e3e3ec59334df6fc8738524261e8d13c26894fbd11a49d0f65fdaab33d",
+    "shard_0015": "367a2971772205f14ce270a882148cc8fccc833835c51afe1c502731dca6d256",
+    "shard_0016": "57124450ee14c5389f7dc471c22d927f56a9ae2c60e1cd09482f5dcc84e80611",
+    "shard_0017": "2ea9458be80cad1c67c7433eec6b2a75ab45759693e8c6bb2aef430ab5b5d400",
+    "shard_0018": "fa80a6df39afb2fb386bf0d655e984dd60d1ad08e630e04a637cca78ec13ac92",
+    "shard_0019": "d979b3c3836b7a1de9bf9f7915f3591a47d54df4fa818116a4d214f9726f8b31",
+    "shard_0020": "b1758cbe0b79de2e8109be3cd7353fc2b81abeb95ba62f8be7e325bcd27e074c",
+    "shard_0021": "c014278d62fd24733735e7c8866c84e2c5deb0c2e9d3d434995f6c2ecb2aa104",
+    "shard_0022": "95e39219347ecedbec466cffe5725398c29fd1c64f866daab08903ac1f6cbb57",
+    "shard_0023": "1f43d6a56cfaf349f43a5a376ce336f7671162a0abf7b422c88f0017de082bf5",
+    "shard_0024": "f986081abebe48481ec2f1e3c7b7ffdeacc33ed2d0c0ea26624199ea8cc93236",
+    "shard_0025": "9ced9ade6341f086012c67df21669936f527a0db3922b0508eb52bd4ba7ec2d1",
+    "shard_0026": "9a32f1cbd5bd391f75cafd142f01f2a597df1d9118c6c011a3edcb5de90ec732",
+    "shard_0027": "2af14512d9c5b120e5579d842f28d31e097810a729563e9904d98b46c93998ff",
+    "shard_0028": "a2b8588a640503de605babdc0b67028784c8b3c9943a5ebbd17535bb6ed03caa",
+    "shard_0029": "da42247ea71e7e4d97ba6269cbb6256286c71b16b151c31e5e81a01e31cff061",
+    "shard_0030": "dd41a82a0ac832b54b8645a6ba35165888c4d5de6a7e7d5fbe27002ffdc70d9f",
+    "shard_0031": "f67bb6571c9a45fe4130cc9eca084d7a855ead1c0e1042843b5b2b60304474b2",
+    "shard_0032": "4ceccc898066e8311d3aad8a8c0fe31a94eb579bea0750dbc585cd72bf8fc857",
+    "shard_0033": "0f1113a392748523b7c9b3d96c01b3cd161beaaace0a90bdfeb3f65d9c573d1f",
+    "shard_0034": "1f416d371038c295893dbda869ddd1413877cd94237016a06ce5a455abb50a20",
+    "shard_0035": "e0a58559fa509cd05c4ec246676c1333e18e4f5b9920520ef9254f28426b9a83",
+    "shard_0036": "1e8eecbbc98371574c1abc2378f6b6679c8172b07b4c4a837db05a33e5ae1cf8",
+    "shard_0037": "be5c54ee62b2c65556dea7fedaff6c817ab056552dcf80f1d65ae9ae6ab3adc0",
+    "shard_0038": "d8227bb79aee3e3b62f3655ac1739fc5b75a22967221637b524730213b8a36f0",
+    "shard_0039": "4307daa3c8f0a07788ca2e32af715aa73ba3f3953276afe6d91dfc80e55eb616",
+    "shard_0040": "638f61633b2d183d197501d9de9ec62e4369906a5e4a2276e346aca1bcd7714f",
+    "shard_0041": "4839282b0a9bb6a6b8ff6b2fa93cfeb3c0ec6668289c8ccde5f1c7918032e2d6",
+    "shard_0042": "f4011d7631955316fd631ec5aa032726d0f3998d25b0c0b4daa29b0143f1f473",
+    "shard_0043": "fcb1f9a490084ed041c0a63bffd349491a8b703d0b036326d0e70f75c1f3a840",
+    "shard_0044": "346814c7606e77cd1dfd157121c116a5690f33bc2978f97a40b266478eb080f6",
+    "shard_0045": "3b5eda62eb1b8ebe26dfda98b29f05cd44e6272a4b322d799baf8a00aa359946",
+    "shard_0046": "e3fe19ee43446b7571e22c90d44f6e3e9db220038bb92c0b0d6b6ab5cd847532",
+    "shard_0047": "e0933f1ab9de748e22144b830c887587be9dc13bcc794bd06458b3427dceafb0",
+    "shard_0048": "b660aeab2b234ae63f3f524addba0c749982cc12652c4687ea41428a08995be8",
+    "shard_0049": "f5c80c9a176e6f58cfaa0ec8391d8082492c8a8217c4750c19b2b0906f50cd2e",
+    "shard_0050": "458b3a9a620f5643cf2bc5511a96f21363f97129f65f1f32d12a6b5b5abdfbdd",
+    "shard_0051": "1abc08930c90dc92e846155fdfcbad8bdabb24859f0204d410d707981cf68a03",
+    "shard_0052": "d7adafc3473059f8b30005485234a8e6b87fd730c371fb5ece0b21a482c6805a",
+    "shard_0053": "552fcc8b3c88268c6063280775c2ca304cbdbb4c33b3aff7feca50a5d444be49",
+    "shard_0054": "5436c1d57115ffb6062b0dd2d8351129d195d89ca06ae9a316df034b006eaa5e",
+    "shard_0055": "ce7710012208bb9a2968330c288180358b244229a3c0bcd4e078bb3d69f03ced",
+    "shard_0056": "7b8ace0ecc99a21ddd7bdf396b9b587c43fedfa1d9f6adfb33fae941ab0187b4",
+    "shard_0057": "f5b58d79dcb1c8bc485c8cfc1b95e6b3483ea426f237dd470cc21f07f42de29a",
+    "shard_0058": "850d1e6459550f03f149c9721bf87afc0a862cd5de82275c34924542d3517e2e",
+    "shard_0059": "bea8031a87291cad57e809fe389b4b5b22d578e0cd10d1fe9e4d9ed9b902dbf5",
+    "shard_0060": "0f4bda5f9c7ada7bcae71a72840e6585b8de6618c0163f895062bf0ae266aa25",
+    "shard_0061": "fbb4b251771cd7183c03f5ed22bc486c5527eeee9b73aea54286d9b5d7f5e637",
+    "shard_0062": "efdd4e7d3dc41fe7a8e2a5e8f2304d6caa89d59b8578cb2e346a3227a8f257dd",
+    "shard_0063": "f22f9419c2f9048068d1c937b76afb24bfcd3082a7910b3245384fbb473142bb",
+    "shard_0064": "849849d2bc498591a35cdd152409ca3e76e43cc01b7f5e4bb5af97e618462bcc",
+    "shard_0065": "28b0cf34aebdec1bbb25ae37d8b7c35b185da798f44b59a2ab71d59c8fd92638",
+    "shard_0066": "d69bc4dafeffeeaf6806d8e095c568c18e9e496c8b9e974ff83dcb48f566997c",
+    "shard_0067": "505e89a7de187c8af9276e344588086d23667d8fd5b3b0cf4aaaa33fd59cc412",
+    "shard_0068": "ce269e457d7fdebd3078dff10cdd89d98a4f9d7c37ff2488bfdc26a5c504c463"
+  },
+  "source": "m500_v2_builds",
+  "subsample": "results/m500_v2/paradigm_pilot/subsample.json",
+  "tokenizer_name": "llama-3.1-8b-instruct"
+}
