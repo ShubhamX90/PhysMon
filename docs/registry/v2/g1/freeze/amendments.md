@@ -788,6 +788,29 @@ Pilot 5d fails both gates. The cause is that the scene objects sit on generic fu
 - **Tests:** 411 passed, 1 skipped (frozen bank v6). ruff is clean.
 - **s339 becomes a standing check:** it runs on every accepted build and on the release, and its only allowed violations are the no-cue comparison twins.
 
+**A12 addendum 13 (2027-01-01): batch 6 accepted (run 2), and rule 19, both decisive checks before any build.**
+- **b06 = order[40:50]:** S621, S356, S411, S418, S366, S367, S368, S47, S73 and S348.
+  - **Run 2 is accepted:** 27/27 gates; manifest `b5b93c8a1ef9de7a2eb0ebd8a38e4c31593604a9d2af75e6142161fd3e0b3743`; 67,508 cells; byte-identical rebuild.
+  - s339 finds only the 80 comparison twins, and the render check has 0 failures in 24,359 cells.
+  - **The six accepted `_r2` builds still rebuild to their manifests** with the changed shared code.
+- **Run 1 (`e07ad715…`, kept) failed in two ways:**
+  - **`foils`**, 18 cells of S348 i1 C: at v1's station pressures (89, 92, 91 kPa), the wrong-law foil T0·(p/101325 Pa)^(2/7) fell within 1% of gold, so the item could not separate the right law from the wrong one.
+  - **s339:** S366 and S367 i1 printed the silver atomic mass 107.9 while the gold read 107.87.
+- **Fixes in run 2:**
+  - S348 station pressures are 65, 72 and 79 kPa (held out 68, 75); the nearest foil is now 1.9% and 3.5% from gold.
+  - **`batch_build.load_structure` gives a printed given the figures the gold reads** (`_full_precision`). Only an input whose text does not parse back to its built value gets a longer format. In accepted builds nothing changes; in b06 only the silver mass changes.
+  - compare.py against run 1 shows golds equal. Only 92 S348 C/N_C cells and the S366/S367 i1 numerals differ.
+- **Rule 19 (s335, before every build):**
+  - (a) The `foils` gate's own function runs on every cell of both instances, including every C, K and scene value, declared and held out.
+  - (b) Every printed given is parsed back with s339's parser and must equal the value the gold reads, to 1e-9. This covers base-text inputs, scene and D2 values, cue amounts and comparison references.
+  - A negative control on the run 1 spec reproduces both failures exactly.
+  - `--rule19` runs these checks alone; they pass on all six accepted builds.
+  - s339 still runs after every build and on the release.
+- **Units approved for b06:** mm·K, T m/A, nΩ m, H, mV, μV, m³/s, A/m² and m³ (standard textbook units; added to the s335 allowlist).
+- **S348 changes in one direction only (increases):** a decrease large enough to move the temperature does not fit below 1.0 km. Over b06 the directions are 51.3% up, 46.3% down and 2.4% none; counterbalance passes.
+- **S47 gets K_out**, which v1 lacked: the question says the power is measured after the generator starts, so a blown fuse gives 0 W.
+- **70 structures are now built and accepted.** The next pooled check (s336) comes after b10, or earlier if requested.
+
 **A6 addendum 3 (2026-12-31): P3 result, and a defect in the no-cue pool (comparison questions with no reference value).**
 - **P3:** the v2.2 power simulation was rerun with the pilot's variance inputs (`results/stage15/g1_power/attempt_20261231_pilot_variance/`; plan written before computing; method unchanged).
   - Only two slots take pilot values: the base rate and the between-structure SD on in-band structures.

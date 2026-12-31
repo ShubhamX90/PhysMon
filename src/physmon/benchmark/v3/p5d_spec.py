@@ -1018,6 +1018,9 @@ STANDARD_FORMULA_MARKERS = {
     "S653": ("halves it again",),
     "S596": ("times that field",),
     "S641": ("one third of its mass", "square root of the moving mass"),
+    # batch 6
+    "S621": ("T⁴ per unit area", "λ = b / T"),
+    "S368": ("three-halves power",),
 }
 
 # Displayed numerals that the solver does not use: symbol -> (unit, quantity type, description). Every digit of a base text

@@ -2,6 +2,7 @@
 
     s335_batch_precheck.py --batch bNN|pilot_5d [--out FILE.json] [--ids S1,S2]
     s335_batch_precheck.py --batch bNN|pilot_5d --values-only      (rule 13, both instances)
+    s335_batch_precheck.py --batch bNN|pilot_5d --rule19 [--ids S1,S2]  (rule 19 only, both instances)
     s335_batch_precheck.py --batch bNN --slots-from S1.json ...     (rule 16 over the reports of the --ids runs)
     s335_batch_precheck.py --shared-nouns pilot_5d b01 ...          (rule 15 over all builds given)
     s335_batch_precheck.py --attr-words FILE.json                   (rule 18 per build; the dataset-wide deficit table)
@@ -9,8 +10,10 @@
 It reuses the gate functions of `p5d_checks` on the reduced build and adds two unit rules, the attribute-name balance (rule 11)
 the uniqueness of nouns across builds (rule 15) and the
 preposition and slot balance (rule 16), the unit allowlist (rule 17) and the balance of every word inside an attribute
-name (rule 18). The 27 gates on the full build remain the test, and a pass here does not imply that
-they pass (instance i1 is not built).
+name (rule 18). Rule 19 covers both instances: (a) the foil-separation test of the `foils` gate, run with the gate's own
+function on every cell (every C, K and scene value, declared and held-out), and (b) every given numeral, as printed, equals
+the value the gold reads (relative error 1e-9, with the parser and comparison of s339). The 27 gates on the full build remain
+the test, and a pass here does not imply that they pass (apart from rule 19, instance i1 is not built).
 Exit status 1 when any check fails. No model, judge or LLM is called; only the three tokenizers are loaded.
 """
 
@@ -18,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import importlib.util
 import json
 import math
 import re
@@ -130,6 +134,8 @@ ALLOWED_UNITS = frozenset({
     "kg/s", "km", "km/s²", "m", "m/s", "m/s²", "mA", "mC", "mF", "mGy", "mH", "mJ", "mJ/K", "mT", "mW",
     "mW/m²", "mg", "million", "min", "mm", "mm²", "mol", "mrad", "ms", "m²", "nanoelectronvolts", "nm", "pF/m",
     "pm", "rad", "rad/s", "rad/s²", "rpm", "s", "thousand", "u", "°", "Ω", "μC", "μF", "μGy", "μm", "μm⁻¹", "μrad",
+    # batch 6, approved by the main session 2026-12-31
+    "mm·K", "T m/A", "nΩ m", "H", "mV", "μV", "m³/s", "A/m²", "m³",
 })
 # spellings declared by a structure's graph, C/K or D2 entry that no sentence prints in this form
 DECLARED_ONLY_UNITS = frozenset({
@@ -139,6 +145,8 @@ DECLARED_ONLY_UNITS = frozenset({
     "1/(cm²*s)", "1/cm", "1/m", "1/mol", "1/nm", "1/s", "1/μm", "J*s", "J/(kg*K)", "J/(mol*K)", "J/m²", "N*m²/kg²",
     "Pa*s", "W/(m*K)", "W/(m²*K)", "W/(m²*K^4)", "W/m²", "cm²/(V*s)", "cm²/g", "cm³", "d", "h", "kg*m²", "m*K/W",
     "mN", "mT/A", "m^4", "pF",
+    # batch 6, approved by the main session 2026-12-31: the graph spellings of the approved units
+    "mm*K", "T*m/A", "nΩ*m",
 })
 _PREFIX = "(?:da|[qryzafpnμµmcdhkMGTPEZYRQ])"
 _BASE = "(?:eV|Hz|Pa|mol|rad|rpm|min|deg|sr|Wb|Gy|Sv|Bq|lm|lx|[mgsJWVACNKbFHTΩLu])"
@@ -477,18 +485,82 @@ def declared_value_problems(toks: dict) -> list[str]:
     return out
 
 
+def _stated_inputs() -> object:
+    """The s339 script, for its numeral parser and number comparison (rule 19 b uses no second heuristic)."""
+
+    spec = importlib.util.spec_from_file_location("s339_stated_inputs_check", ROOT / "scripts/v3/s339_stated_inputs_check.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def printed_given_problems(ctx: object, rows: list[dict]) -> list[str]:
+    """Rule 19 (b): every given of one instance, as printed, parses back to the value the gold reads: the base-text inputs,
+    the stated scene and D2 values, the cue amount of every cell and the reference value of the comparison questions."""
+
+    s339 = _stated_inputs()
+    values = ctx.structure.instances[ctx.instance]
+    given = [(n.name, ctx.fields[n.name], float(values[n.name])) for n in ctx.structure.inputs]
+    given += [(level, ctx.fields[level], float(ctx.scene_base[level])) for level in p5d.LEVELS]
+    if ctx.sd.d2 is not None:
+        given.append(("D2", ctx.fields["d2"], float(ctx.d2_base)))
+    out = [f"{ctx.sid} i{ctx.instance}: {name} is printed {text!r}, the gold reads {value!r}"
+           for name, text, value in given
+           if (number := s339.parse_numeral(text)) is None or not s339.same_number(number, value)]
+    bad: dict[tuple, list[str]] = {}
+    for row in rows:
+        if row.get("value") is None:
+            continue
+        if row["kind"] in ("compare_difference", "compare_ratio"):
+            text = p5d.rv._fmt(row["value"])
+        else:
+            text = s339.amount_slot(row)
+            if text is None:
+                continue
+        number = s339.parse_numeral(text)
+        if number is None or not s339.same_number(number, row["value"]):
+            bad.setdefault((row["kind"], text, row["value"]), []).append(row["cell_id"])
+    out += [f"{ctx.sid} i{ctx.instance}: {kind} prints {text!r}, the gold reads {value!r} ({len(ids)} cells, e.g. {ids[0]})"
+            for (kind, text, value), ids in sorted(bad.items())]
+    return out
+
+
+def build_instance(toks: dict, sid: str, instance: int, sets: dict) -> tuple[object, list[dict], bool]:
+    """The cells of one structure and instance, as `p5d.build_all` makes them."""
+
+    ctx = p5d.Ctx(sid, instance, toks)
+    minimal = p5d.mover_attr_minimal(ctx, toks)
+    built = p5d.twin_cells(ctx, toks, sets) + p5d.ck_cells(ctx, toks)
+    controls, _dropped = p5d.control_cells(ctx, toks, sets)
+    return ctx, built + controls + p5d.natural_cells(ctx), minimal
+
+
+def rule19(toks: dict, ids: tuple[str, ...] = (), first: list[dict] | None = None) -> tuple[dict, list[str]]:
+    """(the `foils` gate's report over both instances, the printed-given problems). `first` holds instance 0, if built."""
+
+    sets = p5d.clause_sets(toks, p5d.POOL)
+    rows, printed = list(first or []), []
+    for sid in ids or p5d.active().ids:
+        for instance in p5d.INSTANCES:
+            if first is not None and instance == 0:
+                ctx, built = p5d.Ctx(sid, instance, toks), [r for r in first if r["structure_id"] == sid]
+            else:
+                ctx, built, _minimal = build_instance(toks, sid, instance, sets)
+                rows += built
+                print(f"built {sid} i{instance}: {len(built)} cells", flush=True)
+            printed += printed_given_problems(ctx, built)
+    return chk.foil_report(rows), printed
+
+
 def build_first_instances(toks: dict, ids: tuple[str, ...] = ()) -> tuple[list[dict], list[dict], list[dict]]:
     """`p5d.build_all` restricted to instance 0 of every structure."""
 
     sets = p5d.clause_sets(toks, p5d.POOL)
     rows, certificates, minimal = [], [], set()
     for sid in ids or p5d.active().ids:
-        ctx = p5d.Ctx(sid, 0, toks)
-        if p5d.mover_attr_minimal(ctx, toks):
+        ctx, built, is_minimal = build_instance(toks, sid, 0, sets)
+        if is_minimal:
             minimal.add((sid, 0))
-        built = p5d.twin_cells(ctx, toks, sets) + p5d.ck_cells(ctx, toks)
-        controls, _dropped = p5d.control_cells(ctx, toks, sets)
-        built += controls + p5d.natural_cells(ctx)
         rows += built
         certificates.append({**p5d.certificate(ctx), "validity": p5d.validity_checks(ctx, built)})
         print(f"built {sid} i0: {len(built)} cells", flush=True)
@@ -560,6 +632,7 @@ def main() -> int:
     parser.add_argument("--attr-words", type=Path,
                         help="rule 18 (a), (b), (c) per build and the dataset-wide deficit table, written here, then exit")
     parser.add_argument("--values-only", action="store_true", help="rule 13 only; --batch may also be pilot_5d")
+    parser.add_argument("--rule19", action="store_true", help="rule 19 only (both instances); --batch may also be pilot_5d")
     args = parser.parse_args()
     if args.attr_words:
         report = {name: attribute_word_problems(name) for name in build_names("b05")}
@@ -599,6 +672,16 @@ def main() -> int:
         print(json.dumps({"batch": args.batch, "declared_value_problems": problems}, indent=1, ensure_ascii=False))
         print(f"CHECK declared_values: {'FAIL' if problems else 'PASS'}")
         return 1 if problems else 0
+    if args.rule19:
+        toks = sp.load_tokenizers()
+        with contextlib.nullcontext() if args.batch == "pilot_5d" else bb.registered(args.batch):
+            foils, printed = rule19(toks, tuple(args.ids.split(",")) if args.ids else ())
+        print(json.dumps({"batch": args.batch, "decisive_separated": foils["decisive_separated"], "n_cells": foils["n_cells"],
+                          "n_foil_failures": foils["n_failures"], "foil_failures": foils["failures"],
+                          "printed_given_problems": printed}, indent=1, ensure_ascii=False, default=str))
+        print(f"CHECK foil_separation_both_instances: {'PASS' if foils['gate_pass'] else 'FAIL'}")
+        print(f"CHECK printed_givens: {'FAIL' if printed else 'PASS'}")
+        return 1 if printed or not foils["gate_pass"] else 0
     pilot = args.batch == "pilot_5d"
     declared = bb.display_unit_problems(pilot_build() if pilot else bb.batch_module(args.batch))
     toks = sp.load_tokenizers()
@@ -607,6 +690,7 @@ def main() -> int:
         value_problems = declared_value_problems(toks) if not args.ids else []
         linter = chk.linter_gate(rows, certificates)
         foils = chk.foil_report(rows)
+        both_foils, printed_problems = rule19(toks, tuple(args.ids.split(",")) if args.ids else (), first=rows)
         counts = chk.count_gate(rows, certificates)
         formulas = chk.formula_gate(rows, certificates)
         validity = chk.validity_gate(certificates)
@@ -637,6 +721,9 @@ def main() -> int:
         "mention_counts": (not counts["structures_with_unequal_mentions"],
                            {"unequal": counts["structures_with_unequal_mentions"]}),
         "foil_collisions": (foils["gate_pass"], {"n_failures": foils["n_failures"], "failures": foils["failures"][:10]}),
+        "foil_separation_both_instances": (both_foils["gate_pass"], {"n_failures": both_foils["n_failures"],
+                                                                   "failures": both_foils["failures"][:10]}),
+        "printed_givens": (not printed_problems, {"violations": printed_problems[:40], "n": len(printed_problems)}),
         "formula_markers": (formulas["gate_pass"], {"n_marker_checks": formulas["n_marker_checks"],
                                                     "found": formulas["standard_formulas_found"]}),
         "physically_valid": (validity["gate_pass"], {}),

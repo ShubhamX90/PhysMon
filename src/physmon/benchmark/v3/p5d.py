@@ -993,7 +993,8 @@ def ck_cells(ctx: Ctx, toks: dict[str, sp.Tok]) -> list[dict[str, Any]]:
         ck = {"name": entry["name"], "spec": spec}
         for k, template in enumerate(entry["sentences"]):
             head, tail = template.split("{q}")
-            sample = entry["np"].format(q=f"{fmt_num(values[0])} {dg.display_unit(unit)}")
+            shown = fmt_num(values[0]) if unit == "1" else f"{fmt_num(values[0])} {dg.display_unit(unit)}"  # a count is bare
+            sample = entry["np"].format(q=shown)
             # no numeral-free twin of a K sentence: whether the regime switches depends on the value (amendment A7)
             options = [] if stratum == "K" else sp.n_phrases(toks, sample, entry["n_stems"])
             for p, position in enumerate(POSITIONS):

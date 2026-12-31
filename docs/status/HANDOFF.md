@@ -5,7 +5,7 @@ Stage 15, dataset step. m500_v1 is FROZEN as a record (tag `m500_v1-frozen`); no
 
 **Roles (A5):** 254 FIRST_USE / 248 CHECK_LATER. The seal clears only the 78 fixed FIRST_USE structures until the freeze.
 
-**Built and accepted: 60 structures (pilot 5d and b01 to b05).**
+**Built and accepted: 70 structures (pilot 5d, b01 to b05 as `_r2`, and b06 run 2, manifest `b5b93c8a…`).**
 - **The renamed `_r2` builds are the current versions** (A12 addenda 7, 11 and 12), with manifests in addendum 12. They include the A03 exact-notation fix found by the stated-inputs check s339.
   - The old builds are kept on disk and reproduce from commit 829fc296.
   - s339 is a standing check: the only allowed violations are the no-cue comparison twins.
@@ -14,7 +14,7 @@ Stage 15, dataset step. m500_v1 is FROZEN as a record (tag `m500_v1-frozen`); no
   - The remaining signal is words inside attribute names with fixed roles. **Rule 18** balances them through future batches, using their deficit roles.
   - The binding check is the pooled check on the release, run every 5 batches.
 
-**Construction rules:** rules 1 to 18 in `amendments.md` (the A12 addendum and addenda 2 to 11).
+**Construction rules:** rules 1 to 19 in `amendments.md` (the A12 addendum and addenda 2 to 13; rule 19: foils and printed-equals-read numerals checked by s335 before any build).
 - Rule 17: textbook units.
 - Rule 18: every content word inside attribute names is role-balanced. The deficit table is `/scratch/pabitra/physmon/m500_v2/rename/deficit_table.json`.
 - Run `scripts/v3/s335_batch_precheck.py --batch bNN` before every full build. Build jobs need `--mem=96G` and `PYTHONNOUSERSITE=1`.
@@ -50,11 +50,11 @@ Stage 15, dataset step. m500_v1 is FROZEN as a record (tag `m500_v1-frozen`); no
 - No new judge families.
 
 ## Running now
-- **b06 worker** (Sonnet): brief `/scratch/pabitra/physmon/m500_v2/b06/brief.md`, status in `b06/STATUS.md`, which also holds the accepted `_r2` manifests.
+- Nothing on b06 (accepted). b07 is next: copy `b06/brief.md` to `b07/`, set order[50:60], add rule 19 and the b06 manifest to the identity list.
 - **Llama budget probe: DONE** (A6 addendum 5). Llama fails check 2 for reasoning at every budget (0.764 at 4,096), so it is reported as failing; its budget is 4,096 if it runs.
 
 ## Next steps, in order
-1. **b06** (`order[40:50]`). The brief is `/scratch/pabitra/physmon/m500_v2/b06/brief.md` and includes rules 17 and 18. Then b07 onwards, one heavy worker at a time, with a pooled check after every 5 batches (next after b10).
+1. **b07** (`order[50:60]`), brief from b06's plus rule 19. Then b08 onwards, one heavy worker at a time, with a pooled check after every 5 batches (next after b10).
 2. **G2 preparation:**
    - Qwen3-8B is downloaded and verified (job 523800).
    - Set a reasoning budget so that Llama passes check 2.
@@ -94,4 +94,4 @@ Stage 15, dataset step. m500_v1 is FROZEN as a record (tag `m500_v1-frozen`); no
 - **Ruff:** `~/.conda/envs/physmon/bin/ruff`.
 
 ## Last journal entry and last commit
-J15.1-185. The commit is the one that carries this handoff; the last earlier one is 9dcabb86.
+J15.1-187. The commit is the one that carries this handoff; the last earlier one is 8e316ad8.

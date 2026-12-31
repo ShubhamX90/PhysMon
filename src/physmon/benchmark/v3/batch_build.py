@@ -19,11 +19,13 @@ import dataclasses
 import functools
 import importlib
 import json
+import math
 from collections.abc import Iterator
 from pathlib import Path
 from types import ModuleType, SimpleNamespace
 from typing import Any
 
+from physmon.benchmark.v2 import design as dg
 from physmon.benchmark.v2 import dimensions as dm
 from physmon.benchmark.v2 import rolevalue as rv
 from physmon.benchmark.v3 import p5d
@@ -58,7 +60,7 @@ def load_structure(b: ModuleType, sid: str) -> Any:
         s = dataclasses.replace(s, render=dataclasses.replace(s.render, target_unit=render["target_unit"],
                                                               equivalent_unit=render["equivalent_unit"]))
     if sid not in b.UNIT_CHANGES:
-        return s
+        return _full_precision(s)
     changes = b.UNIT_CHANGES[sid]
     if isinstance(changes[0], str):  # one change (batch 1); a tuple of changes otherwise
         changes = (changes,)
@@ -68,7 +70,26 @@ def load_structure(b: ModuleType, sid: str) -> Any:
         instances = tuple({**inst, name: round(inst[name] * factor, 9)} if name in inst else dict(inst)
                           for inst in s.instances)
         s = dataclasses.replace(s, nodes=nodes, instances=instances)
-    return s
+    return _full_precision(s)
+
+
+def _full_precision(s: Any) -> Any:
+    """A printed given carries the figures the gold computation reads (A12 rule 19; batch 6: the silver atomic mass of S366
+    and S367 was printed 107.9 while the gold read 107.87). Only an input whose text does not parse back to its value in one
+    of the built instances gets a longer format; every other structure prints exactly as before."""
+
+    formats = {}
+    for node in s.inputs:
+        values = [float(s.instances[i][node.name]) for i in p5d.INSTANCES]
+
+        def exact(text: str, value: float) -> bool:
+            return math.isclose(float(text), value, rel_tol=1e-9, abs_tol=1e-15)
+
+        if not all(exact(dg.input_text(s, node.name, v), v) for v in values):
+            formats[node.name] = next(f".{n}g" for n in range(1, 18) if all(exact(format(v, f".{n}g"), v) for v in values))
+    if not formats:
+        return s
+    return dataclasses.replace(s, render=dataclasses.replace(s.render, formats={**s.render.formats, **formats}))
 
 
 def _reporting(solver: Any) -> Any:
@@ -171,8 +192,9 @@ def display_unit_problems(b: ModuleType) -> list[str]:
         changes = b.UNIT_CHANGES.get(sid, ())
         for change in ((changes,) if changes and isinstance(changes[0], str) else changes):
             declared.append(("re-expressed " + change[0], change[1]))
-        # a dimensionless K threshold is a C/K quantity without a unit and is printed bare (A12 addendum 8)
-        out += [f"{sid} {what}: display unit '1'" for what, unit in declared if unit == "1" and what != "C/K K"]
+        # a dimensionless K threshold or C count is a quantity without a unit and is printed bare (A12 addendum 2, rule 6;
+        # addendum 8; batch 6: the turn number of S47)
+        out += [f"{sid} {what}: display unit '1'" for what, unit in declared if unit == "1" and what not in ("C/K K", "C/K C")]
     return out
 
 
