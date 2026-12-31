@@ -441,6 +441,10 @@ def smallest_k(grid, J, base, omega, omega_ph=0.0):
     return res
 
 
+def _main_baseline() -> str:
+    return "default_0.58" if "default_0.58" in BASELINES else next(iter(BASELINES))
+
+
 def write_report(out_dir: Path) -> None:
     summ = json.loads((out_dir / "summary.json").read_text())
     grid = summ.get("grid", [])
@@ -451,7 +455,7 @@ def write_report(out_dir: Path) -> None:
     lines += ["## Rules", ""] + [f"* **{r}**: {t}" for r, t in rs.AGREEMENT_RULE_TEXT.items()] + [""]
     if grid:
         idx = _index(grid)
-        base, om = "default_0.58", 0.2
+        base, om = _main_baseline(), 0.2
         for w, spec in WORLDS.items():
             lines += [f"## {w}: {spec['text']} (omega 0.2, baseline 0.58)", ""]
             relevant = spec["relevant"]
@@ -520,7 +524,7 @@ def write_report(out_dir: Path) -> None:
                   "|---|---|---|---|---|---|---|---|---|"]
         for k in KS:
             for label in ("one_phrasing_k", "pooled_2k"):
-                v = f3[f"default_0.58|k={k}|{label}"]["efficiency"]
+                v = f3[f"{_main_baseline()}|k={k}|{label}"]["efficiency"]
                 lines.append(f"| {k} | {label} | " + " | ".join(
                     f"{v[e]['sd_null_sampling']:.3f} | {v[e]['sampling_sd_over_margin']:.3f}" for e in
                     ("E1_empirical_logit", "E2_probability_scale", "E3_weighted_logit")) +
@@ -540,7 +544,14 @@ def main() -> None:
     ap.add_argument("--out", default=str(OUT_DIR))
     ap.add_argument("--js", default=",".join(map(str, JS)))
     ap.add_argument("--omega-ph", type=float, default=0.10)
+    ap.add_argument("--baselines", default=None, help="name=p,... replacing the built-in baseline rates (P3, pilot inputs)")
+    ap.add_argument("--sd-structure", type=float, default=None, help="between-structure SD of the base logit (P3)")
     a = ap.parse_args()
+    global BASELINES, SD_STRUCTURE  # inherited by the forked workers; unchanged unless the options are given
+    if a.baselines:
+        BASELINES = {n: float(v) for n, v in (x.split("=") for x in a.baselines.split(","))}
+    if a.sd_structure is not None:
+        SD_STRUCTURE = a.sd_structure
     out_dir = Path(a.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / "summary.json"
@@ -555,7 +566,8 @@ def main() -> None:
                           "sd_placebo_logit": SD_PLACEBO_LOGIT, "alpha": rs.ALPHA, "sesoi": rs.SESOI["F1"],
                           "sesoi_f3": rs.SESOI["F3"], "command": " ".join(sys.argv)}
     elif a.stage == "sensitivity":
-        summ["sensitivity_phrasing_by_structure"] = run_grid(a.n_sims, workers, (30, 40, 60), KS, ("default_0.58",), (0.20,),
+        summ["sensitivity_phrasing_by_structure"] = run_grid(a.n_sims, workers, (30, 40, 60), KS,
+                                                             (_main_baseline(),), (0.20,),
                                                              tuple(WORLDS), omega_ph=a.omega_ph)
     elif a.stage == "f3":
         summ["f3_study"] = f3_study()

@@ -39,11 +39,15 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
 from physmon.benchmark.v3 import pilot_select as ps  # noqa: E402
+from physmon.benchmark.v3 import pools  # noqa: E402
 from physmon.benchmark.v3.p5d import state_of  # noqa: E402
 
 RESULTS = ROOT / "results/m500_v2/paradigm_pilot"
 BUILDS = [Path("/scratch/pabitra/physmon/m500_v2/pilot_5d"), Path("/scratch/pabitra/physmon/m500_v2/batch_01")]
 PARSE_THRESHOLD = 0.95
+# P2 no-cue pool (A6 addendum 3): answerable no-cue cells by default; "all" reproduces the pool before the correction
+NO_CUE_POOLS = {"answerable": pools.answerable_no_cue, "all": lambda c: c["kind"] == "no_cue"}
+NO_CUE_POOL = [pools.answerable_no_cue]
 P1_ACC, P1_MIN_STRUCTURES = 0.80, 14
 P2_ACC, P2_MIN_STRUCTURES = 0.40, 10
 P5_GAP, P5_DESCRIPTIVE_MEDIAN = 0.25, 0.50
@@ -74,12 +78,13 @@ def cell_accuracy(records: list[dict]) -> dict[tuple, list[bool]]:
 def per_structure(acc: dict[tuple, list[bool]], cells: dict[str, dict], readout: str, fmt: str, keep) -> dict[str, float]:
     by_s: dict[str, list[float]] = defaultdict(list)
     for (cid, ro, f), xs in acc.items():
-        if ro == readout and f == fmt and keep(cells[cid]["kind"]):
+        if ro == readout and f == fmt and keep(cells[cid]):
             by_s[ps.structure_of(cells[cid])].append(sum(xs) / len(xs))
     return {s: sum(v) / len(v) for s, v in sorted(by_s.items())}
 
 
-def p1_keep(kind: str) -> bool:
+def p1_keep(cell: dict) -> bool:
+    kind = cell["kind"]
     return kind.startswith("N_") or (ps.base_family(kind) == "R")
 
 
@@ -98,7 +103,7 @@ def analyse(runs: dict[str, list[dict]], cells: dict[str, dict], sets: list[dict
         n1 = sum(v >= P1_ACC for v in s1.values())
         m["P1"] = {"per_structure": s1, "n_reaching": n1, "n_structures": len(s1),
                    "regime": "direct_q_state" if n1 >= P1_MIN_STRUCTURES else "T2_reasoning"}
-        s2 = per_structure(acc, cells, "final", "direct_w0", lambda k: k == "no_cue")
+        s2 = per_structure(acc, cells, "final", "direct_w0", NO_CUE_POOL[0])
         n2 = sum(v >= P2_ACC for v in s2.values())
         m["P2"] = {"per_structure": s2, "n_reaching": n2, "n_structures": len(s2),
                    "direct_final_usable": n2 >= P2_MIN_STRUCTURES}
@@ -183,7 +188,10 @@ def main() -> int:
     ap.add_argument("--out", default=str(RESULTS))
     ap.add_argument("--records", default="raw_records.jsonl.gz",
                     help="graded_records.jsonl.gz after the s337 regrade (A6 check 2 fix, 2026-12-30)")
+    ap.add_argument("--no-cue-pool", choices=sorted(NO_CUE_POOLS), default="answerable",
+                    help="answerable (A6 addendum 3) or all no-cue cells, as before the correction")
     args = ap.parse_args()
+    NO_CUE_POOL[0] = NO_CUE_POOLS[args.no_cue_pool]
     cells: dict[str, dict] = {}
     sets: list[dict] | None = None
     for b in BUILDS:

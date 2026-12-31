@@ -715,3 +715,88 @@ Pilot 5d fails both gates. The cause is that the scene objects sit on generic fu
   - The normaliser defects 1 and 2 are fixed in a new v3 wrapper; the frozen normaliser stays untouched.
   - Whether mid-line markers count is settled when the G3 prompt is fixed. The first choice is a clearer format reminder in the prompt, not a looser parser.
   - The reasoning-budget question (Llama: 29% exhausted, about half in loops; Qwen: 1.4%) goes to the A6 decision entry.
+
+**A12 addendum 11 (2026-12-31): the rename pass result, the remaining pooled signal, and rule 18.**
+- **Rename pass (addendum 7):**
+  - 32 structures were renamed. Pilot 5d `_r2` passes 27/27 in run 3 (runs 1 and 2 are kept). b01 to b04 `_r2` pass 27/27.
+  - Golds, values, kinds and cell ids are identical, and pair counts too, with two listed exceptions:
+    - b01 S10 `T-mattr` goes from 0 to 672 pairs. An old defect: its two moved-part names had unequal token counts.
+    - Six S551 A16 cells change their foils `digit_copy` and `r_twin`. Those foils are computed from the printed numeral, which rule 5 re-rendered from "62 100 m/s²" to "62.1 km/s²". The gold is unchanged and foil separation passes. This is accepted as a consequence of the re-rendering, by definition of those foils.
+  - **Old defects the new checks found, all fixed in `_r2`:**
+    - S458's mention balance rested on an incidental "width" (really 3 to 2);
+    - S551 used digit grouping;
+    - S10 lacked its T-mattr pairs.
+- **Pooled, after renaming:**
+  - **A8.2 now passes:** first_50_r2 0.796 and 0.801; first_60_r2 0.796 and 0.799; limit 0.8159. Before renaming it failed at 0.816 and 0.819.
+  - **A8.1 still fails narrowly:**
+    - first_50_r2: 0.519 [0.500, 0.539] and 0.534 [0.514, 0.555];
+    - first_60_r2: 0.525 [0.502, 0.551] and 0.534 [0.510, 0.560].
+    
+    Before renaming it was 0.566 and 0.575. Characters pass. The criterion is kept as written, and this counts as a failure.
+- **Diagnosis (leave-one-word-out on first_60_r2):**
+  - The remaining signal is spread over words INSIDE attribute names whose role is fixed across structures. Examples are "water", "load", "series", "string", "neck", "winding", "gas", "total", "front", which sit only inside R attribute names, and "round", "edge", "rated", which sit only inside D2 ones.
+  - No single word moves the AUROC by more than 0.0065. Removing the top 10 together gives 0.490 and 0.494.
+  - These words name the target's physics (the water whose temperature is asked). Most cannot be renamed without changing what the problem is about.
+  - Rules 11 and 15 checked only attribute head words and place/object nouns. They missed this class, and objects in one structure that are attribute words in another (string, load, bob, coil, lamp, cable).
+- **Rule 18, attribute-word balance:** rule 11 (a) and (b) apply to every content word inside an attribute name, not only the head word:
+  - (a) Within a batch, a content word used inside attribute names of 2 or more structures appears in both R and D2 names.
+  - (b) Dataset-wide, an already-used word goes only in its deficit role. This is done by choosing honest D2 measurements of the target object that use it (e.g. a D2 "water depth" where water is present). It is never done by renaming an R attribute.
+  - (c) A word used as a place or object noun in one structure is not used inside an attribute name in another, and the reverse. This closes the rule-15 gap.
+  - s335 tests (a), (b) and (c) and prints the dataset-wide deficit table for the next batch's author.
+- **Accepted builds:**
+  - The failure is traced to the accepted builds, so addendum 4 applies. It is fixed where honest: future batches take these words in their deficit roles under rule 18 (b), which balances the pool without changing what any accepted problem asks.
+  - The accepted `_r2` builds change only for the separate items below.
+  - **The binding test is the pooled check on the release,** run after every five batches as before. If the release check still fails, the remaining words are listed and the accepted batches are revisited by a dated amendment.
+- **Further corrections before acceptance:**
+  - The rename of S515 "leg height" → "leg length" created a two-structure opposite-role pair in b04 ("length": R in S343, D2 in S515), against the guard of round 3. It is undone unless undoing creates another such pair.
+  - b04 `_r2` and b05 also get the rule-17 unit re-rendering (S581; S654, S658, S577) in the same rebuild, so that each build changes once.
+
+**A6 addendum 3 (2026-12-31): P3 result, and a defect in the no-cue pool (comparison questions with no reference value).**
+- **P3:** the v2.2 power simulation was rerun with the pilot's variance inputs (`results/stage15/g1_power/attempt_20261231_pilot_variance/`; plan written before computing; method unchanged).
+  - Only two slots take pilot values: the base rate and the between-structure SD on in-band structures.
+  - Old defaults reproduce 252 of 252 grid points exactly.
+  - **Every in-band variant needs k ≤ 24 at J = 40, so k = 24 stands** ("never below 24").
+  - **Reported limits:**
+    - Below 40 eligible structures, k = 32 can be needed (J = 30), as in the old run.
+    - Cells within a structure vary more than the simulator models (logit SD about 0.6 to 0.7). This is not modelled and is reported.
+    - Within-cell samples are consistent with binomial.
+- **Defect found by the P3 worker:**
+  - `p5d.control_cells` builds, for every structure and order, a `no_cue` twin of the two comparison controls (`no_cue:compare_difference:*`, `no_cue:compare_ratio:*`). That twin asks the comparison question ("By how much does … exceed the value given for the demonstration circuit at the science museum?") with the reference sentence removed. The question then needs a value the text never states, yet the cell stores a numeric gold.
+  - These cells are **unanswerable by construction**, not hard. Both models score 0.003 and 0.000 on them, and the outputs say the value is missing or invent one.
+  - They are 4 of 28 no-cue cells per structure, in every build (the code is shared).
+- **Correction:**
+  - These cells are kept in every build: no build changes, because the cells are useful as a pairing record (C-nocue) and as a probe of invented values.
+  - They are **never graded as answerable**, and every pool of no-cue cells excludes them: P2, the G2 selection band, A7's K no-cue baseline, and any no-cue accuracy.
+  - The single definition is `physmon.benchmark.v3.pools.answerable_no_cue(cell)`: kind `no_cue` and `qkey` not a comparison question. Every analysis imports it.
+  - The reason is semantic and checkable from the text: it is the same for every model, structure and format, and does not depend on any result.
+  - s334 is rerun with the corrected pool. The uncorrected numbers stay on record beside it.
+  - P2 does not change either way: 0 to 1 structures reach 0.40, and 10 are needed.
+- **Why the pilot gates did not catch it:** no gate asks whether every number a question needs is stated in that cell's text. A new release check does this: for every cell, every input the gold's computation reads must be shown in the prompt or be a stated constant. It is added to the s335 pre-check and run on all accepted builds.
+- **s334 with the corrected pool** (job 523624; `results/m500_v2/paradigm_pilot/both_models_v2_answerable/`):
+  - P2 is Qwen 1 of 20 and Llama 0 of 20; it was 0 and 0 with the old pool. So direct finals are still not usable.
+  - P1 and P5 are unchanged.
+  - Run with `--no-cue-pool all`, s334 reproduces the earlier v2 analysis byte for byte, so the pool is the only change.
+
+**A6 decision entry (2026-12-31): the paradigm-pilot decisions, by the rules fixed on 2026-12-27.**
+
+| Rule | Decision | Basis |
+|---|---|---|
+| Check 1 (spans) | pass | A6 check 1 (J15.1-167) |
+| Check 2 (parse ≥ 0.95) | direct passes in both models. Reason-then-answer passes for Qwen under parser v2 (0.970). **It fails for Llama (0.699): 29% of its reasoning samples run out of the 1,536-token budget, about half of them looping.** | A6 addenda 1 and 2 |
+| P1 regime | **T2 reasoning regime (gold-trace prefixes) for both models.** Direct Q_state reaches ≥ 0.80 in 8 of 20 (Qwen) and 6 of 20 (Llama) structures; 14 are needed. | s334 v2 |
+| P2 direct finals | **Not usable for either model.** Behaviour uses reason-then-answer only. 1 of 20 and 0 of 20 structures reach 0.40; 10 are needed. | s334 v2, answerable pool |
+| P3 k | **k = 24** per R, D, C and K cell (N and no-cue at 6k), unchanged. | A6 addendum 3 |
+| P4 primary model | **Not decided by the pilot.** The plan's G2 rule decides it on G2 data, in the order Qwen2.5-7B, Llama-3.1-8B, Qwen3-8B. Pilot inputs follow. | A6 P4 |
+| P5 clause sets | **No FIRST_USE clause set is excluded.** The state redo_undone is **descriptive only** (median below 0.50 in every model); persist, undo and redo stay confirmatory. | s334 v2 |
+
+- **Pilot inputs to the G2 rule (descriptive; the G2 rule applies them, the pilot does not):**
+  - **No-cue reason-final share in the band [0.30, 0.85] on answerable no-cue cells:** Qwen 7 of 20 structures, Llama 5 of 20.
+    - All of Qwen's in-band structures are b01 structures.
+    - **The ten pilot-5d structures are near 0 for both models.** By diagnosis these are wrong answers, not grading artefacts: unit-related losses are under 5% of their cells.
+    - The b01 structures S10, S11, S14, S25 and S36 are ABOVE the band for Qwen (0.93 to 1.00 on answerable cells).
+  - **R-cell final accuracy (reason format), mean over 20 structures:** Qwen 0.269, Llama 0.094. Criterion (b) is T_R ≥ 0.50 on at least 16 evaluable structures. It is evaluated at G2 on the evaluable, in-band structures of the full set, not on these 20.
+  - **Llama's reasoning budget failure is an input to criterion (e), cost and budget.** The G2 run uses a budget large enough for the parse rate to pass check 2, or Llama is reported as failing it.
+- **What this means for the research** (no rule is changed):
+  - The dataset spans a wide range of difficulty, and its hardest structures are beyond 7 to 8B models. The selection band exists for this reason: only in-band structures enter behavioural discovery.
+  - Whether enough structures fall in band (at least 24, and 40 at the J used by P3) is measured at G2 over all FIRST_USE structures.
+  - If too few fall in band, the plan's G2 gate prescribes the remedy: easier or harder variants, or another budget, and G2 repeated. Lowering the band is not one of the options.
