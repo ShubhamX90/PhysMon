@@ -1034,6 +1034,9 @@ STANDARD_FORMULA_MARKERS = {
     # batch 9
     "S523": ("square root of the tension", "square of the angular frequency"),
     "S362": ("twice pi times", "plus one half, times"),
+    # batch 10
+    "S363": ("square root of two over the length", "sine of twice pi times"),
+    "S608": ("two d sin", "one + α"),
 }
 
 # Displayed numerals that the solver does not use: symbol -> (unit, quantity type, description). Every digit of a base text
