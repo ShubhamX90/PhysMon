@@ -67,10 +67,19 @@ def load_structure(b: ModuleType, sid: str) -> Any:
     for name, unit, factor, domain in changes:  # a computed node has no instance value: only its unit changes
         nodes = tuple(dataclasses.replace(n, unit=unit, domain=domain, value=None if n.value is None else n.value * factor)
                       if n.name == name else n for n in s.nodes)
-        instances = tuple({**inst, name: round(inst[name] * factor, 9)} if name in inst else dict(inst)
+        instances = tuple({**inst, name: _scaled(inst[name], factor)} if name in inst else dict(inst)
                           for inst in s.instances)
         s = dataclasses.replace(s, nodes=nodes, instances=instances)
     return _full_precision(s)
+
+
+def _scaled(value: float, factor: float) -> float:
+    """A re-expressed input, rounded to nine decimals unless that would change it (batch 7: the Stefan-Boltzmann constant of
+    S664 is 5.67e-8 in W/(m^2*K^4), and nine decimals leave 5.7e-8)."""
+
+    exact = value * factor
+    rounded = round(exact, 9)
+    return rounded if math.isclose(rounded, exact, rel_tol=1e-9) else float(f"{exact:.12g}")
 
 
 def _full_precision(s: Any) -> Any:

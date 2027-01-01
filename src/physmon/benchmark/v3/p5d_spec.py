@@ -1021,6 +1021,10 @@ STANDARD_FORMULA_MARKERS = {
     # batch 6
     "S621": ("T⁴ per unit area", "λ = b / T"),
     "S368": ("three-halves power",),
+    # batch 7
+    "S584": ("sin²", "cos²"),
+    "S655": ("m c²",),
+    "S665": ("equals the heat rejected",),
 }
 
 # Displayed numerals that the solver does not use: symbol -> (unit, quantity type, description). Every digit of a base text

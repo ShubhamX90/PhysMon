@@ -1,22 +1,22 @@
-# Handoff · 2026-12-31 IST · Claude Opus 5.5 main session (owner Shubham), branch atharv/m500-b25
+# Handoff · 2027-01-01 IST · Claude Opus 5.5 main session (owner Shubham), branch atharv/m500-b25
 
 ## State in one paragraph
 Stage 15, dataset step. m500_v1 is FROZEN as a record (tag `m500_v1-frozen`); no model may run on it. The fixed dataset is **m500_v2**: 502 structures, with the text layer in `src/physmon/benchmark/v3/`.
 
 **Roles (A5):** 254 FIRST_USE / 248 CHECK_LATER. The seal clears only the 78 fixed FIRST_USE structures until the freeze.
 
-**Built and accepted: 70 structures (pilot 5d, b01 to b05 as `_r2`, and b06 run 2, manifest `b5b93c8a…`).**
+**Built and accepted: 80 structures (pilot 5d, b01 to b05 as `_r2`, b06 run 2 `b5b93c8a…`, and b07 `6420dcfa…`).**
 - **The renamed `_r2` builds are the current versions** (A12 addenda 7, 11 and 12), with manifests in addendum 12. They include the A03 exact-notation fix found by the stated-inputs check s339.
   - The old builds are kept on disk and reproduce from commit 829fc296.
   - s339 is a standing check: the only allowed violations are the no-cue comparison twins.
 - The current tree builds the `_r2` versions.
-- **Pooled first-60 check (s336):** A8.2 passes. A8.1 is borderline on one text (sentence without lead); see addendum 12.
-  - The remaining signal is words inside attribute names with fixed roles. **Rule 18** balances them through future batches, using their deficit roles.
-  - The binding check is the pooled check on the release, run every 5 batches.
+- **Pooled first-80 check (s336, two-sided):** passes. A8.1 0.503 and 0.507, CIs include 0.5 (the first-60 borderline failure is gone); A8.2 0.786 (limit 0.816). `results/m500_v2/pooled/first_80.json`.
+  - The binding check is the pooled check on the release; next pooled run after b10 or b12.
 
-**Construction rules:** rules 1 to 19 in `amendments.md` (the A12 addendum and addenda 2 to 13; rule 19: foils and printed-equals-read numerals checked by s335 before any build).
+**Construction rules:** rules 1 to 19 in `amendments.md` (the A12 addendum and addenda 2 to 14; rule 19: foils, printed-equals-read numerals and the K margin checked by s335 before any build).
+- **Gate readings (A12 addendum 14):** `k_margin` reads a K that holds below its boundary on that side; A8.1 has a batch-level below-chance branch (role-flipping attribute words removed must give chance). The pooled s336 check runs with the branch off. Both recomputed byte-identically on all accepted builds.
 - Rule 17: textbook units.
-- Rule 18: every content word inside attribute names is role-balanced. The deficit table is `/scratch/pabitra/physmon/m500_v2/rename/deficit_table.json`.
+- Rule 18: every content word inside attribute names is role-balanced. Regenerate the deficit table and noun list for each batch (b07's: `/scratch/pabitra/physmon/m500_v2/b07/`).
 - Run `scripts/v3/s335_batch_precheck.py --batch bNN` before every full build. Build jobs need `--mem=96G` and `PYTHONNOUSERSITE=1`.
 
 **Paradigm pilot (A6): DONE, decisions recorded (A6 decision entry).**
@@ -29,7 +29,7 @@ Stage 15, dataset step. m500_v1 is FROZEN as a record (tag `m500_v1-frozen`); no
   - P4 is decided by the G2 rule.
 - **Check 2:**
   - Qwen reasoning passes (0.970).
-  - Llama reasoning fails (0.699) because outputs run out of budget. G2/G3 must give Llama a longer budget, or report it failing.
+  - Llama reasoning fails at every budget (0.764 at 4,096; A6 addendum 5), so it is reported as failing check 2 for reasoning.
 - **No-cue comparison twins are unanswerable by construction.** They are excluded from every no-cue pool by `src/physmon/benchmark/v3/pools.py`; G2 band selection must use `pools.answerable_no_cue`.
 - **Pilot-5d structures are near 0 accuracy for both models.** In-band: Qwen 7/20, Llama 5/20.
 - **G3/G4 grading contract to-dos (A6 addendum 2):**
@@ -50,14 +50,13 @@ Stage 15, dataset step. m500_v1 is FROZEN as a record (tag `m500_v1-frozen`); no
 - No new judge families.
 
 ## Running now
-- Nothing on b06 (accepted). b07 is next: copy `b06/brief.md` to `b07/`, set order[50:60], add rule 19 and the b06 manifest to the identity list.
+- Nothing. b08 is next: copy `b07/brief.md` to `b08/`, set order[60:70], add the b07 manifest to the identity list and rule 19 (c).
 - **Llama budget probe: DONE** (A6 addendum 5). Llama fails check 2 for reasoning at every budget (0.764 at 4,096), so it is reported as failing; its budget is 4,096 if it runs.
 
 ## Next steps, in order
-1. **b07** (`order[50:60]`), brief from b06's plus rule 19. Then b08 onwards, one heavy worker at a time, with a pooled check after every 5 batches (next after b10).
+1. **b08** (`order[60:70]`), brief from b07's. Then b09 onwards, one heavy worker at a time, with a pooled check after every 5 batches (next after b10).
 2. **G2 preparation:**
    - Qwen3-8B is downloaded and verified (job 523800).
-   - Set a reasoning budget so that Llama passes check 2.
    - Band selection uses `pools.answerable_no_cue`.
    - Count how many structures are in band once enough batches exist.
 3. **Block-2 adaptation** in the committed order, EPC cue sentences, EPC-C (after the G4 code freeze) and EPC-N.
@@ -94,4 +93,4 @@ Stage 15, dataset step. m500_v1 is FROZEN as a record (tag `m500_v1-frozen`); no
 - **Ruff:** `~/.conda/envs/physmon/bin/ruff`.
 
 ## Last journal entry and last commit
-J15.1-187. The commit is the one that carries this handoff; the last earlier one is 8e316ad8.
+J15.1-188. The commit is the one that carries this handoff; the last earlier one is 3fa1f881.

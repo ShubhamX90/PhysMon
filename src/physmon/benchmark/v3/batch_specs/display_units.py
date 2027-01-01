@@ -27,3 +27,6 @@ dm.UNITS.setdefault("km/s^2", dm.Unit("km/s^2", dm.UNITS["m/s^2"].dim, dm.UNITS[
 
 # rule 17: the torque of S238 written as physics texts write it (same unit as "N*m")
 dm.UNITS.setdefault("N m", dm.Unit("N m", dm.UNITS["N*m"].dim, dm.UNITS["N*m"].factor))
+
+# batch 7: the Stefan-Boltzmann constant of S664 in the dataset's e-notation (the frozen table has no fourth-power unit)
+dm.UNITS.setdefault("W/(m^2*K^4)", dm.Unit("W/(m^2*K^4)", dm.UNITS["W/(m^2*K)"].dim * dm.UNITS["K"].dim ** -3, 1.0))

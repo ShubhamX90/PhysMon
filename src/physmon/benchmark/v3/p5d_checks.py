@@ -667,19 +667,77 @@ def _grouped(name: str, cells: list[dict], texts: list[str]) -> dict[str, Any]:
                          [r["structure_id"] for r in cells], target_applies=False)
 
 
-def shortcut_gate(rows: list[dict]) -> dict[str, Any]:
+_TOKEN = re.compile(r"(?u)\b\w\w+\b")  # the TfidfVectorizer default token pattern
+FLIP_LEAN = 0.02  # a word leans to a role in a structure when its changes-share differs from the structure's by more
+
+
+def role_flipping_words(cells: list[dict], texts: list[str]) -> dict[str, dict[str, float]]:
+    """Words that lean to "changes" in one structure and to "stays" in another (A12 addendum 14; s342's definition)."""
+
+    lean: dict = defaultdict(dict)
+    for sid in sorted({r["structure_id"] for r in cells}):
+        idx = [i for i, r in enumerate(cells) if r["structure_id"] == sid]
+        y = [int(cells[i]["expected_effect"] == "changes") for i in idx]
+        base = sum(y) / len(y)
+        holders: dict = defaultdict(list)
+        for i, v in zip(idx, y, strict=True):
+            for w in set(_TOKEN.findall(texts[i].lower())):
+                holders[w].append(v)
+        for w, v in holders.items():
+            if abs(sum(v) / len(v) - base) > FLIP_LEAN:
+                lean[w][sid] = round(sum(v) / len(v) - base, 3)
+    return {w: d for w, d in sorted(lean.items()) if min(d.values()) < 0 < max(d.values())}
+
+
+def _attribute_words() -> set[str]:
+    """Every word inside the R and D2 attribute names of the active batch (the words rule 18 (a) puts in both roles)."""
+
+    words: set[str] = set()
+    for sd in p5c.active().specs.values():
+        for names in (sd.attr_noun, sd.attr_of, *((sd.d2.attr_noun, sd.d2.attr_of) if sd.d2 is not None else ())):
+            for name in names:
+                words |= set(_TOKEN.findall(name.lower()))
+    return words
+
+
+def shortcut_gate(rows: list[dict], below_chance_branch: bool = True) -> dict[str, Any]:
     """Gate A8.1, no shortcut in the object and change words: with the timing words removed, the grouped AUROC of changes
     against stays is at most 0.60 and its 95% bootstrap CI includes 0.5. Read two ways, both gated: the change and destination
-    slots alone, and the whole sentence without its lead and state clause (which keeps the verbs and moved-part names)."""
+    slots alone, and the whole sentence without its lead and state clause (which keeps the verbs and moved-part names).
+
+    Below-chance branch (A12 addendum 14, batch level only): a reading whose AUROC is at most 0.60 but whose CI lies wholly
+    below 0.5 is read again with the role-flipping words removed. It passes if every such word is an attribute-name word
+    (the words rule 18 (a) puts in both roles) and the ablated AUROC is at most 0.60 with a CI that includes 0.5. A CI wholly
+    above 0.5 still fails. The pooled checks (s336, binding at release) call this with the branch off."""
 
     cells = _surface_cells(rows)
     texts = {"change and destination": [_slot_text(r, ("change", "dest")) for r in cells],
              "sentence without lead and state clause": [_without(r, ("lead", "clause")) for r in cells]}
     results = {name: _grouped(name, cells, t) for name, t in texts.items()}
-    ok = {name: bool(e["words"]["auroc_pooled"] <= SHORTCUT_MAX and e["words"]["ci95"][0] <= 0.5 <= e["words"]["ci95"][1])
-          for name, e in results.items()}
-    return {"n_cells": len(cells), "maximum_auroc": SHORTCUT_MAX, "ci_must_include": 0.5, "results": results,
-            "passed_by_text": ok, "gate_pass": all(ok.values())}
+
+    def within(w: dict) -> bool:
+        return bool(w["auroc_pooled"] <= SHORTCUT_MAX and w["ci95"][0] <= 0.5 <= w["ci95"][1])
+
+    ok = {name: within(e["words"]) for name, e in results.items()}
+    out: dict[str, Any] = {"n_cells": len(cells), "maximum_auroc": SHORTCUT_MAX, "ci_must_include": 0.5,
+                           "results": results, "passed_by_text": ok}
+    below = {name for name, e in results.items() if not ok[name] and e["words"]["auroc_pooled"] <= SHORTCUT_MAX
+             and e["words"]["ci95"][1] < 0.5}
+    if below_chance_branch and below:
+        attribute_words = _attribute_words()
+        branch = {}
+        for name in sorted(below):
+            flips = role_flipping_words(cells, texts[name])
+            ablated = [" ".join(w for w in _TOKEN.findall(t.lower()) if w not in flips) for t in texts[name]]
+            words = _grouped(name + " (role-flipping words removed)", cells, ablated)["words"]
+            outside = sorted(set(flips) - attribute_words)
+            branch[name] = {"role_flipping_words": flips, "not_attribute_words": outside, "ablated_words": words,
+                            "pass": bool(flips) and not outside and within(words)}
+            ok[name] = branch[name]["pass"]
+        out["below_chance_branch"] = branch
+        out["passed_by_text"] = ok
+    out["gate_pass"] = all(ok.values())
+    return out
 
 
 def state_oracle(cells: list[dict]) -> float:
@@ -996,23 +1054,33 @@ def margin_gate(rows: list[dict]) -> dict[str, Any]:
     """G-margin: every K and K_out value is at least 20 % from its threshold, on the right side of the condition."""
 
     key = p5c.active().k_ratio_key
+    picked = [r for r in rows if r["kind"] in ("K", p5c.K_OUT_KIND) and r["value"] is not None
+              and r["cell_class"] == "primary"]
+    # A12 addendum 14: the side of the boundary on which a structure's K predicate holds. "Above" (K ratio > 1) is every
+    # structure up to batch 6 and is read exactly as before. "Below" is a predicate such as q < r (S422): a structure
+    # whose K values all have ratio < 1. K must then be at least 20 % below the boundary and K_out at least 20 % above it.
+    k_sids = {r["structure_id"] for r in picked if r["kind"] == "K"}
+    below = {sid for sid in k_sids
+             if all(r["regime_checks"][key] < 1 for r in picked if r["structure_id"] == sid and r["kind"] == "K")}
     seen: dict = {}
     failures = []
-    for r in rows:
-        if r["kind"] not in ("K", p5c.K_OUT_KIND) or r["value"] is None or r["cell_class"] != "primary":
-            continue
+    for r in picked:
         ratio, holds = r["regime_checks"][key], r["regime_checks"]["predicate_holds"]
-        ok = (holds and ratio >= 1 + p5c.K_MARGIN - 1e-9) if r["kind"] == "K" else \
-            (not holds and ratio <= 1 - p5c.K_MARGIN + 1e-9)
+        far_above, far_below = ratio >= 1 + p5c.K_MARGIN - 1e-9, ratio <= 1 - p5c.K_MARGIN + 1e-9
+        k_side, out_side = (far_below, far_above) if r["structure_id"] in below else (far_above, far_below)
+        ok = (holds and k_side) if r["kind"] == "K" else (not holds and out_side)
         seen[(r["structure_id"], r["instance"], r["kind"], r["value"])] = ratio
         if not ok:
             failures.append({"cell_id": r["cell_id"], "ratio": ratio, "predicate_holds": holds})
     nearest = {}
     for (sid, _i, kind, _v), ratio in seen.items():
         entry = nearest.setdefault(f"{sid} {kind}", ratio)
-        nearest[f"{sid} {kind}"] = min(entry, ratio) if kind == "K" else max(entry, ratio)
-    return {"margin": p5c.K_MARGIN, "n_values": len(seen), "nearest_value_over_threshold": dict(sorted(nearest.items())),
-            "n_failures": len(failures), "failures": failures[:20], "gate_pass": not failures}
+        nearest[f"{sid} {kind}"] = min(entry, ratio) if (kind == "K") != (sid in below) else max(entry, ratio)
+    out = {"margin": p5c.K_MARGIN, "n_values": len(seen), "nearest_value_over_threshold": dict(sorted(nearest.items())),
+           "n_failures": len(failures), "failures": failures[:20], "gate_pass": not failures}
+    if below:
+        out["k_holds_below_boundary"] = sorted(below)
+    return out
 
 
 def d2_object_gate(certificates: list[dict]) -> dict[str, Any]:

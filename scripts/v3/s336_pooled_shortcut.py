@@ -44,7 +44,7 @@ def main() -> int:
         rows += release["rows"]
     ids = sorted({r["structure_id"] for r in rows})
     out = {"builds": sources, "n_structures": len(ids), "structures": ids,
-           "shortcut_change_destination": chk.shortcut_gate(rows),
+           "shortcut_change_destination": chk.shortcut_gate(rows, below_chance_branch=False),
            "state_oracle": chk.state_oracle_gate(rows)}
     chars = {}
     limits = {"shortcut_change_destination": CHARS_MAX, "state_oracle": out["state_oracle"]["maximum_auroc"]}

@@ -12,7 +12,8 @@ the uniqueness of nouns across builds (rule 15) and the
 preposition and slot balance (rule 16), the unit allowlist (rule 17) and the balance of every word inside an attribute
 name (rule 18). Rule 19 covers both instances: (a) the foil-separation test of the `foils` gate, run with the gate's own
 function on every cell (every C, K and scene value, declared and held-out), and (b) every given numeral, as printed, equals
-the value the gold reads (relative error 1e-9, with the parser and comparison of s339). The 27 gates on the full build remain
+the value the gold reads (relative error 1e-9, with the parser and comparison of s339), and (c) the `k_margin` gate on every
+K and K_out cell (A12 addendum 14). The 27 gates on the full build remain
 the test, and a pass here does not imply that they pass (apart from rule 19, instance i1 is not built).
 Exit status 1 when any check fails. No model, judge or LLM is called; only the three tokenizers are loaded.
 """
@@ -136,6 +137,8 @@ ALLOWED_UNITS = frozenset({
     "pm", "rad", "rad/s", "rad/s²", "rpm", "s", "thousand", "u", "°", "Ω", "μC", "μF", "μGy", "μm", "μm⁻¹", "μrad",
     # batch 6, approved by the main session 2026-12-31
     "mm·K", "T m/A", "nΩ m", "H", "mV", "μV", "m³/s", "A/m²", "m³",
+    # batch 7, approved by the main session 2027-01-01
+    "W/K", "W/m²", "kV/m", "mN", "nC",
 })
 # spellings declared by a structure's graph, C/K or D2 entry that no sentence prints in this form
 DECLARED_ONLY_UNITS = frozenset({
@@ -147,6 +150,8 @@ DECLARED_ONLY_UNITS = frozenset({
     "mN", "mT/A", "m^4", "pF",
     # batch 6, approved by the main session 2026-12-31: the graph spellings of the approved units
     "mm*K", "T*m/A", "nΩ*m",
+    # batch 7, approved by the main session 2027-01-01
+    "MeV/m", "W/K", "kV/m", "nC",
 })
 _PREFIX = "(?:da|[qryzafpnμµmcdhkMGTPEZYRQ])"
 _BASE = "(?:eV|Hz|Pa|mol|rad|rpm|min|deg|sr|Wb|Gy|Sv|Bq|lm|lx|[mgsJWVACNKbFHTΩLu])"
@@ -535,8 +540,9 @@ def build_instance(toks: dict, sid: str, instance: int, sets: dict) -> tuple[obj
     return ctx, built + controls + p5d.natural_cells(ctx), minimal
 
 
-def rule19(toks: dict, ids: tuple[str, ...] = (), first: list[dict] | None = None) -> tuple[dict, list[str]]:
-    """(the `foils` gate's report over both instances, the printed-given problems). `first` holds instance 0, if built."""
+def rule19(toks: dict, ids: tuple[str, ...] = (), first: list[dict] | None = None) -> tuple[dict, list[str], dict]:
+    """(the `foils` gate's report over both instances, the printed-given problems, the `k_margin` gate's report over both
+    instances). `first` holds instance 0, if built."""
 
     sets = p5d.clause_sets(toks, p5d.POOL)
     rows, printed = list(first or []), []
@@ -549,7 +555,7 @@ def rule19(toks: dict, ids: tuple[str, ...] = (), first: list[dict] | None = Non
                 rows += built
                 print(f"built {sid} i{instance}: {len(built)} cells", flush=True)
             printed += printed_given_problems(ctx, built)
-    return chk.foil_report(rows), printed
+    return chk.foil_report(rows), printed, chk.margin_gate(rows)
 
 
 def build_first_instances(toks: dict, ids: tuple[str, ...] = ()) -> tuple[list[dict], list[dict], list[dict]]:
@@ -675,13 +681,14 @@ def main() -> int:
     if args.rule19:
         toks = sp.load_tokenizers()
         with contextlib.nullcontext() if args.batch == "pilot_5d" else bb.registered(args.batch):
-            foils, printed = rule19(toks, tuple(args.ids.split(",")) if args.ids else ())
+            foils, printed, margin = rule19(toks, tuple(args.ids.split(",")) if args.ids else ())
         print(json.dumps({"batch": args.batch, "decisive_separated": foils["decisive_separated"], "n_cells": foils["n_cells"],
                           "n_foil_failures": foils["n_failures"], "foil_failures": foils["failures"],
-                          "printed_given_problems": printed}, indent=1, ensure_ascii=False, default=str))
+                          "printed_given_problems": printed, "k_margin": margin}, indent=1, ensure_ascii=False, default=str))
         print(f"CHECK foil_separation_both_instances: {'PASS' if foils['gate_pass'] else 'FAIL'}")
         print(f"CHECK printed_givens: {'FAIL' if printed else 'PASS'}")
-        return 1 if printed or not foils["gate_pass"] else 0
+        print(f"CHECK k_margin_both_instances: {'PASS' if margin['gate_pass'] else 'FAIL'}")
+        return 1 if printed or not foils["gate_pass"] or not margin["gate_pass"] else 0
     pilot = args.batch == "pilot_5d"
     declared = bb.display_unit_problems(pilot_build() if pilot else bb.batch_module(args.batch))
     toks = sp.load_tokenizers()
@@ -690,7 +697,7 @@ def main() -> int:
         value_problems = declared_value_problems(toks) if not args.ids else []
         linter = chk.linter_gate(rows, certificates)
         foils = chk.foil_report(rows)
-        both_foils, printed_problems = rule19(toks, tuple(args.ids.split(",")) if args.ids else (), first=rows)
+        both_foils, printed_problems, margin = rule19(toks, tuple(args.ids.split(",")) if args.ids else (), first=rows)
         counts = chk.count_gate(rows, certificates)
         formulas = chk.formula_gate(rows, certificates)
         validity = chk.validity_gate(certificates)
@@ -724,6 +731,8 @@ def main() -> int:
         "foil_separation_both_instances": (both_foils["gate_pass"], {"n_failures": both_foils["n_failures"],
                                                                    "failures": both_foils["failures"][:10]}),
         "printed_givens": (not printed_problems, {"violations": printed_problems[:40], "n": len(printed_problems)}),
+        "k_margin_both_instances": (margin["gate_pass"], {"n_failures": margin["n_failures"], "failures": margin["failures"][:10],
+                                                          "nearest": margin["nearest_value_over_threshold"]}),
         "formula_markers": (formulas["gate_pass"], {"n_marker_checks": formulas["n_marker_checks"],
                                                     "found": formulas["standard_formulas_found"]}),
         "physically_valid": (validity["gate_pass"], {}),
