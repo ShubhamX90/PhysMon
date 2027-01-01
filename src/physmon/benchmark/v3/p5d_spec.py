@@ -1025,6 +1025,12 @@ STANDARD_FORMULA_MARKERS = {
     "S584": ("sin²", "cos²"),
     "S655": ("m c²",),
     "S665": ("equals the heat rejected",),
+    # batch 8
+    "S626": ("divided by four π r²", "momentum I/c"),
+    "S536": ("exponential of minus", "ten times the common logarithm"),
+    "S534": ("sum of c and the speed", "c divided by its frequency"),
+    "S525": ("square root of g times",),
+    "S309": ("π D sin",),
 }
 
 # Displayed numerals that the solver does not use: symbol -> (unit, quantity type, description). Every digit of a base text

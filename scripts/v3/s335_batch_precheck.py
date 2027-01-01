@@ -139,6 +139,8 @@ ALLOWED_UNITS = frozenset({
     "mm·K", "T m/A", "nΩ m", "H", "mV", "μV", "m³/s", "A/m²", "m³",
     # batch 7, approved by the main session 2027-01-01
     "W/K", "W/m²", "kV/m", "mN", "nC",
+    # batch 8, approved by the main session 2027-01-01
+    "AU", "MHz", "mm/s", "dB",
 })
 # spellings declared by a structure's graph, C/K or D2 entry that no sentence prints in this form
 DECLARED_ONLY_UNITS = frozenset({
@@ -152,6 +154,8 @@ DECLARED_ONLY_UNITS = frozenset({
     "mm*K", "T*m/A", "nΩ*m",
     # batch 7, approved by the main session 2027-01-01
     "MeV/m", "W/K", "kV/m", "nC",
+    # batch 8, approved by the main session 2027-01-01
+    "K/W", "N*m²", "km/s",
 })
 _PREFIX = "(?:da|[qryzafpnμµmcdhkMGTPEZYRQ])"
 _BASE = "(?:eV|Hz|Pa|mol|rad|rpm|min|deg|sr|Wb|Gy|Sv|Bq|lm|lx|[mgsJWVACNKbFHTΩLu])"

@@ -830,6 +830,17 @@ Pilot 5d fails both gates. The cause is that the scene objects sit on generic fu
 - **Pooled check over all 80 accepted structures (s336, original two-sided rule, branch off; `results/m500_v2/pooled/first_80.json`; the job log calls it first_70, renamed because it holds 80):** A8.1 change and destination 0.503 [0.482, 0.525], sentence without lead and state clause 0.507 [0.487, 0.527]; A8.2 0.786 and 0.786 against a limit of 0.816. **Both pass.** The first-60 failure of the sentence-without-lead reading (0.532 [0.508, 0.557], addendum 12) is gone, as rule 18 (b) intended. Characters (reported): 0.495, 0.489, 0.595, 0.711. The release pool remains the binding check.
 - **80 structures are built and accepted.**
 
+**A12 addendum 15 (2027-01-01): batch 8 accepted.**
+- **b08 = order[60:70]:** S37, S663, S626, S450, S536, S534, S525, S309, S336 and S430. Manifest `fcb1ba2c19d7167e2446cf9b3523da8c6b77dd2c793fe43edf13faf043c0e723`; 67,790 cells; byte-identical rebuild.
+- **27/27 on the single gate run.** A8.1 words 0.500 [0.500, 0.500] on both texts without the below-chance branch; A8.2 0.786 (limit 0.816). s335 (rules 1–19, including 19 (c)) passed before the build. s339: only the 80 comparison twins. Render check 0 failures in 67,790 cells. test_batch08 27 passed; pilot and b01–b07 tests 203 passed; ruff clean. All eight accepted manifests rebuild byte-identically (the only shared change is formula markers in `p5d_spec.py`).
+- **No K or K_out in b08** (v1 reasons per structure in `b08.py`). C in S37, S626, S534, S309 and S336.
+- **C values moved from v1 for digit-shape balance, with the foils gate passing:** S37 mass, S626 distance (0.72 → 0.7 AU), S534 distance, S309 focal length. **S626 has no A16 cell:** its intermediate values (about 6.5e18 N m²) cannot be printed as a short sentence.
+- **Units approved:** AU, MHz, mm/s, dB (printed); K/W, N*m², km/s (declared only).
+- **Reported, not gated:**
+  - 9 of 20 structure-instances have study values spanning less than 3× (S37 orbit altitudes about 1.3–1.4×, set by the physics of a low orbit). Listed for the physicist review.
+  - **Tier-E predictability subset:** in every build so far only R sentences fall in the [0.4, 0.6] window (min kind share 0.0). With about 1 in 6 tier-E sentences changing, out-of-fold probabilities sit near the base rate, so a fixed window around 0.5 selects by class. Tier E is descriptive only (freeze candidate §7.3), so nothing is gated on it. The release report will use the terciles and the covariate (which do not depend on the base rate) and will state this limitation of the fixed window; the window itself is not changed.
+- **90 structures are built and accepted.**
+
 **A6 addendum 3 (2026-12-31): P3 result, and a defect in the no-cue pool (comparison questions with no reference value).**
 - **P3:** the v2.2 power simulation was rerun with the pilot's variance inputs (`results/stage15/g1_power/attempt_20261231_pilot_variance/`; plan written before computing; method unchanged).
   - Only two slots take pilot values: the base rate and the between-structure SD on in-band structures.
