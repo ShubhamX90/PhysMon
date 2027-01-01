@@ -1031,6 +1031,9 @@ STANDARD_FORMULA_MARKERS = {
     "S534": ("sum of c and the speed", "c divided by its frequency"),
     "S525": ("square root of g times",),
     "S309": ("π D sin",),
+    # batch 9
+    "S523": ("square root of the tension", "square of the angular frequency"),
+    "S362": ("twice pi times", "plus one half, times"),
 }
 
 # Displayed numerals that the solver does not use: symbol -> (unit, quantity type, description). Every digit of a base text
