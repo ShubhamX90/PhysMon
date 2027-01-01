@@ -5,7 +5,7 @@ Stage 15, dataset step. m500_v1 is FROZEN as a record (tag `m500_v1-frozen`); no
 
 **Roles (A5):** 254 FIRST_USE / 248 CHECK_LATER. The seal clears only the 78 fixed FIRST_USE structures until the freeze.
 
-**Built and accepted: 110 structures (pilot 5d, b01 to b05 as `_r2`, b06 run 2 `b5b93c8a…`, b07 `6420dcfa…`, b08 `fcb1ba2c…`, b09 `645f338c…` and b10 `39d7d8df…`).**
+**Built and accepted: 120 structures (pilot 5d, b01 to b05 as `_r2`, b06 run 2 `b5b93c8a…`, b07 to b11; registry `docs/registry/v2/g1/m500_v2_accepted_builds.json`, checked by `scripts/v3/s343_accepted_builds_check.py`).**
 - **The renamed `_r2` builds are the current versions** (A12 addenda 7, 11 and 12), with manifests in addendum 12. They include the A03 exact-notation fix found by the stated-inputs check s339.
   - The old builds are kept on disk and reproduce from commit 829fc296.
   - s339 is a standing check: the only allowed violations are the no-cue comparison twins.
@@ -13,10 +13,10 @@ Stage 15, dataset step. m500_v1 is FROZEN as a record (tag `m500_v1-frozen`); no
 - **Pooled first-110 check (s336, two-sided):** passes. A8.1 0.497 and 0.499, CIs include 0.5; A8.2 0.786 (limit 0.816). `results/m500_v2/pooled/first_110.json` (first_80.json kept).
   - The binding check is the pooled check on the release; next pooled run after b15.
 
-**Construction rules:** rules 1 to 19 in `amendments.md` (the A12 addendum and addenda 2 to 17; rule 19: foils, printed-equals-read numerals and the K margin checked by s335 before any build).
+**Construction rules:** rules 1 to 19 in `amendments.md` (the A12 addendum and addenda 2 to 18; rule 19: foils, printed-equals-read numerals and the K margin checked by s335 before any build).
 - **Gate readings (A12 addendum 14):** `k_margin` reads a K that holds below its boundary on that side; A8.1 has a batch-level below-chance branch (role-flipping attribute words removed must give chance). The pooled s336 check runs with the branch off. Both recomputed byte-identically on all accepted builds.
 - Rule 17: textbook units.
-- Rule 18: every content word inside attribute names is role-balanced. Regenerate the deficit table and noun list for each batch (b10's: `/scratch/pabitra/physmon/m500_v2/b10/`). From b10: value windows at least 3× wide where margins and physics allow (addendum 16).
+- Rule 18: every content word inside attribute names is role-balanced. Regenerate the deficit table and noun list for each batch (b11's: `/scratch/pabitra/physmon/m500_v2/b11/`). From b10: value windows at least 3× wide where margins and physics allow (addendum 16).
 - Run `scripts/v3/s335_batch_precheck.py --batch bNN` before every full build. Build jobs need `--mem=96G` and `PYTHONNOUSERSITE=1`.
 
 **Paradigm pilot (A6): DONE, decisions recorded (A6 decision entry).**
@@ -50,11 +50,11 @@ Stage 15, dataset step. m500_v1 is FROZEN as a record (tag `m500_v1-frozen`); no
 - No new judge families.
 
 ## Running now
-- Nothing. b11 (order[90:100]) is next: copy `b10/brief.md` to `b11/`, add the b10 manifest to the identity list. Identity rebuilds at most two at a time. Submit CPU jobs with `--partition=compute` (the default big_compute refuses 4-CPU jobs).
+- Nothing. **Scale-up is paused (A12 addendum 18)** until rule 20 on scene-noun naturalness is written, tested on the accepted nouns and added to s335. Then b12 = order[100:110], brief from `b11/brief.md`. Identity rebuilds at most two at a time. Submit CPU jobs with `--partition=compute`.
 - **Llama budget probe: DONE** (A6 addendum 5). Llama fails check 2 for reasoning at every budget (0.764 at 4,096), so it is reported as failing; its budget is 4,096 if it runs.
 
 ## Next steps, in order
-1. **b11** (`order[90:100]`) onwards, one heavy worker at a time, with a pooled check after every 5 batches (next after b15).
+1. **Rule 20 (scene-noun naturalness)**: word-frequency floor and object–place fit, measured on the 120 accepted structures, added to s335; then b12 onwards, one heavy worker at a time, with a pooled check after every 5 batches (next after b15). Physicist flagged items: `docs/registry/v2/g1/physicist_review_list.md`.
 2. **G2 preparation:**
    - Qwen3-8B is downloaded and verified (job 523800).
    - Band selection uses `pools.answerable_no_cue`.
@@ -93,4 +93,4 @@ Stage 15, dataset step. m500_v1 is FROZEN as a record (tag `m500_v1-frozen`); no
 - **Ruff:** `~/.conda/envs/physmon/bin/ruff`.
 
 ## Last journal entry and last commit
-J15.1-191. The commit is the one that carries this handoff; the last earlier one is d5e65309.
+J15.1-192. The commit is the one that carries this handoff; the last earlier one is 0c789fd8.

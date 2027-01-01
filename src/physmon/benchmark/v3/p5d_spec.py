@@ -1037,6 +1037,10 @@ STANDARD_FORMULA_MARKERS = {
     # batch 10
     "S363": ("square root of two over the length", "sine of twice pi times"),
     "S608": ("two d sin", "one + α"),
+    # batch 11
+    "S254": ("exp(−αx)",),
+    "S531": ("area of a sphere", "common logarithm"),
+    "S659": ("times (r_ref/r) squared", "to the power of x over"),
 }
 
 # Displayed numerals that the solver does not use: symbol -> (unit, quantity type, description). Every digit of a base text
