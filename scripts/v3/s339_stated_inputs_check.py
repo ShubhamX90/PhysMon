@@ -1,6 +1,10 @@
 """Release check of A6 addendum 3: every given input that a cell's gold computation reads is stated in that cell's prompt.
 
-    s339_stated_inputs_check.py BUILD_DIR [BUILD_DIR ...] [--out DIR]
+    s339_stated_inputs_check.py BUILD_DIR [BUILD_DIR ...] [--out DIR] [--batch b10r]
+
+A build does not record its spec module, and the search takes the first module that holds its ids. `--batch` names the
+module instead (a suffixed one, such as a rule-20 "b10r", is never found by the search); all builds given are then read
+with it. Instance 1 is read with the spec's `instance1` text where the spec declares one.
 
 Read-only on the builds. The prompts are the ones the runner sees: the release is loaded by `p5d_release.load` inside
 `s327_m500v2_run.bundle_of` (every prompt is rebuilt and checked against its sha256). The runner later changes only the
@@ -47,6 +51,7 @@ from physmon.benchmark.v2 import design as dg  # noqa: E402
 from physmon.benchmark.v2 import dimensions as dm  # noqa: E402
 from physmon.benchmark.v2 import graph as gr  # noqa: E402
 from physmon.benchmark.v2 import rolevalue as rv  # noqa: E402
+from physmon.benchmark.v3 import batch_build as bb  # noqa: E402
 from physmon.benchmark.v3 import p5d, p5d_release, pools  # noqa: E402
 from physmon.benchmark.v3 import scoring as sc  # noqa: E402
 
@@ -84,7 +89,10 @@ class Instance:
 
     def __init__(self, bundle: Any, sid: str, instance: int, info: dict[str, Any], structure: gr.Structure):
         self.sid, self.instance, self.structure = sid, instance, structure
-        self.sd = sd = bundle.specs[sid]
+        sd = bundle.specs[sid]
+        if instance == 1 and sd.instance1 is not None:  # rule 20: instance 1 has its own text
+            sd = sd.instance1
+        self.sd = sd
         certificate = info["certificate"]
         shown = certificate["displayed_inputs"]
         given = certificate["stated_values"]
@@ -327,9 +335,8 @@ def clean(report: dict[str, Any]) -> bool:
                 or report["twins_without_violation"] or report["answerable_no_cue_with_violation"])
 
 
-def check_build(build: Path) -> dict[str, Any]:
-    runner = _runner()
-    with runner.bundle_of(build):
+def check_build(build: Path, batch: str | None = None) -> dict[str, Any]:
+    with bb.registered(batch) if batch else _runner().bundle_of(build):
         release = p5d_release.load(build, sidecars=False)
         report = check_release(release, p5d.active())
     return {"build": str(build), "manifest_sha256": hashlib.sha256((build / "manifest.json").read_bytes()).hexdigest(),
@@ -354,6 +361,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("builds", nargs="+", type=Path)
     parser.add_argument("--out", type=Path, help="directory for one JSON report and one violation list per build")
     parser.add_argument("--limit", type=int, default=10, help="examples printed per list (the files hold all)")
+    parser.add_argument("--batch", help="the spec module of batch_specs to read the builds with")
     args = parser.parse_args(argv)
     if args.out:
         out = args.out.resolve()
@@ -363,7 +371,7 @@ def main(argv: list[str] | None = None) -> int:
     ok = True
     for build in args.builds:
         try:
-            report = check_build(build)
+            report = check_build(build, args.batch)
         except (OSError, ValueError) as error:  # not checked (mid-write, or built from other spec text): never a pass
             print(f"== {build}\n  NOT CHECKED: {error}", flush=True)
             ok = False

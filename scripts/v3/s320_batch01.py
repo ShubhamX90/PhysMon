@@ -4,7 +4,8 @@
     s320_batch01.py gates --dir DIR --compare REBUILD_DIR
     s320_batch01.py exam --dir DIR
 
-`--batch bNN` runs the same steps for a later batch (default b01).
+`--batch bNN` runs the same steps for a later batch (default b01). The name may carry a suffix ("b10r"); the default
+directories then carry it too (batch_10r).
 
 Each step runs the pilot-5d script (s317, s318, s316) unchanged, with the batch's specifications registered by
 `physmon.benchmark.v3.batch_build`. No model, judge or LLM is called; only the three tokenizers are loaded.
@@ -13,6 +14,7 @@ Each step runs the pilot-5d script (s317, s318, s316) unchanged, with the batch'
 from __future__ import annotations
 
 import importlib.util
+import re
 import sys
 from pathlib import Path
 from types import ModuleType
@@ -33,6 +35,14 @@ def script(name: str) -> ModuleType:
     return module
 
 
+def batch_label(name: str) -> str:
+    """"batch_02" for "b02", "batch_10r" for "b10r": the directory name of a batch."""
+
+    if m := re.fullmatch(r"b(\d+)([a-z0-9_]*)", name):
+        return f"batch_{int(m[1]):02d}{m[2]}"
+    raise SystemExit(f"not a batch name: {name!r}")
+
+
 def main() -> int:
     if len(sys.argv) < 2 or sys.argv[1] not in ("build", "gates", "exam"):
         raise SystemExit(__doc__)
@@ -41,7 +51,7 @@ def main() -> int:
     if "--batch" in rest:  # a later batch of the same layout: --batch b02
         at = rest.index("--batch")
         name, rest = rest[at + 1], rest[:at] + rest[at + 2 :]
-        label = f"batch_{int(name[1:]):02d}"
+        label = batch_label(name)
         out_dir, results = OUT.parent / label, RESULTS.parent / label
     with bb.registered(name) as batch:
         if step == "build":

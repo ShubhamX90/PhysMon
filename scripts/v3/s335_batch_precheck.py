@@ -15,6 +15,9 @@ function on every cell (every C, K and scene value, declared and held-out), and 
 the value the gold reads (relative error 1e-9, with the parser and comparison of s339), and (c) the `k_margin` gate on every
 K and K_out cell (A12 addendum 14). The 27 gates on the full build remain
 the test, and a pass here does not imply that they pass (apart from rule 19, instance i1 is not built).
+A batch name may carry a suffix ("b10r"): the batches before it are read with the same suffix where such a module exists.
+For rule-20 specs (objects told apart by a person's name, `object_names`) rule 15 applies to the names instead of the nouns,
+and the destination trios of the instance-1 text are checked for token counts as well.
 Exit status 1 when any check fails. No model, judge or LLM is called; only the three tokenizers are loaded.
 """
 
@@ -42,6 +45,28 @@ from physmon.benchmark.v3 import superset as sp  # noqa: E402
 UNIT_ONE = re.compile(r"\d 1(?=[ .,;]|$)")
 GROUPED = re.compile(r"(?<![\d.])\d{1,3}(?: \d{3})+(?![\d.])")
 AFTER_HEAD = re.compile(r"\s(?:of|from|to|at|in|on|between|round|around)\s")
+
+
+def batch_number(name: str) -> int:
+    """11 for "b11" and for a suffixed name such as "b11r"."""
+
+    if m := re.fullmatch(r"b(\d+)[a-z0-9_]*", name):
+        return int(m[1])
+    raise ValueError(f"not a batch name: {name!r}")
+
+
+def earlier_names(name: str) -> list[str]:
+    """The batch spec modules before batch `name`: of a suffixed batch, the ones with the same suffix where they exist."""
+
+    number = batch_number(name)
+    suffix = name[len(re.match(r"b\d+", name)[0]):]
+    specs = Path(bb.__file__).with_name("batch_specs")
+    return [f"b{n:02d}{suffix}" if suffix and (specs / f"b{n:02d}{suffix}.py").exists() else f"b{n:02d}"
+            for n in range(1, number)]
+
+
+def is_rule20(build: object) -> bool:
+    return any(getattr(sd, "object_names", ()) for sd in build.SPECS.values())
 
 
 def head_noun(attribute: str) -> str:
@@ -87,7 +112,7 @@ def earlier_head_table(name: str) -> dict[str, dict[str, list[str]]]:
     """`head_table` over pilot 5d and every batch before batch `name`."""
 
     builds = [SimpleNamespace(IDS=tuple(p5d_spec.SPECS), SPECS=p5d_spec.SPECS)]
-    builds += [bb.batch_module(f"b{n:02d}") for n in range(1, int(name[1:]))]
+    builds += [bb.batch_module(n) for n in earlier_names(name)]
     out: dict[str, dict[str, list[str]]] = {}
     for build in builds:
         for head, roles in head_table(build).items():
@@ -285,7 +310,7 @@ def word_table(names: list[str]) -> dict[str, dict[str, list[str]]]:
 def build_names(name: str) -> list[str]:
     """Pilot 5d and every batch up to and including `name`, in build order."""
 
-    return ["pilot_5d"] if name == "pilot_5d" else ["pilot_5d", *(f"b{n:02d}" for n in range(1, int(name[1:]) + 1))]
+    return ["pilot_5d"] if name == "pilot_5d" else ["pilot_5d", *earlier_names(name), name]
 
 
 def attribute_word_problems(name: str) -> dict[str, list[str]]:
@@ -351,8 +376,8 @@ def earlier_pool(name: str) -> dict:
     """The destination components of every accepted build before batch `name` (pilot 5d and b01 up to the previous batch)."""
 
     pool = dict(p5d_spec.POOL_COMPONENTS)
-    for n in range(1, int(name[1:])):
-        pool.update(bb.batch_module(f"b{n:02d}").POOL_COMPONENTS)
+    for n in earlier_names(name):
+        pool.update(bb.batch_module(n).POOL_COMPONENTS)
     return pool
 
 
@@ -382,12 +407,36 @@ def noun_role_table(name: str) -> dict:
 RULE14_FALLBACK: dict[str, tuple[str, ...]] = {}
 
 
+def name_use_problems(name: str) -> list[str]:
+    """Rule 15 for a rule-20 batch: every name is used by one structure of the dataset only, and not as a noun earlier."""
+
+    batch = bb.batch_module(name)
+    earlier = {word.lower(): sorted(use["structures"]) for word, use in noun_uses(earlier_pool(name)).items()}
+    users: dict[str, list[str]] = {}
+    out = []
+    for sid in batch.IDS:
+        names = batch.SPECS[sid].object_names
+        if len(names) != 3:
+            out.append(f"{sid}: {len(names)} names declared, not three")
+        for person in names:
+            users.setdefault(person.lower(), []).append(sid)
+    for person, sids in sorted(users.items()):
+        if person in earlier:
+            out.append(f"{person}: already used by {earlier[person]} in an earlier build")
+        if len(sids) > 1:
+            out.append(f"{person}: used {len(sids)} times in this batch {sids}")
+    return out
+
+
 def noun_role_problems(name: str) -> list[str]:
     """A12 addendum 7, rule 15: every place noun and object noun of the batch is used by no earlier build (pilot 5d, b01 up to
     the previous batch) and by one structure only within the batch. A listed unavoidable word (`RULE14_FALLBACK`) falls back
     to rule 14 (addendum 6): only its deficit role, or either role while its counts are equal. A reused word always keeps its
-    category, place or object (rule 12 as narrowed)."""
+    category, place or object (rule 12 as narrowed). In a rule-20 batch the nouns are ordinary words that may be reused, and
+    the rule applies to the names (`name_use_problems`)."""
 
+    if is_rule20(bb.batch_module(name)):
+        return name_use_problems(name)
     before = noun_uses(earlier_pool(name))
     fallback = RULE14_FALLBACK.get(name, ())
     out = []
@@ -436,7 +485,9 @@ def shared_noun_problems(names: list[str]) -> list[str]:
         build = (SimpleNamespace(IDS=tuple(p5d_spec.SPECS), SPECS=p5d_spec.SPECS, POOL_COMPONENTS=p5d_spec.POOL_COMPONENTS)
                  if name == "pilot_5d" else bb.batch_module(name))
         for sid in build.IDS:
-            for noun in structure_nouns(build, sid):
+            # a rule-20 structure is told apart by its names; its nouns may be reused
+            names_of = getattr(build.SPECS[sid], "object_names", ())
+            for noun in names_of or structure_nouns(build, sid):
                 users.setdefault(noun, []).append(sid)
     return [f"{noun}: used by {sids}" for noun, sids in sorted(users.items())
             if len(sids) > 1 and noun not in SHARED_NOUN_EXCEPTIONS]
@@ -629,9 +680,11 @@ def slot_token_problems(batch: object, toks: dict) -> list[str]:
         sd = batch.SPECS[sid]
         if sd.mover and sd.mover == sd.mover_d2 and all(sd.mover_parts) and not p5d.matched(toks, sd.mover_parts):
             out.append(f"{sid}: moved parts {list(sd.mover_parts)} differ in token count")
-        for k, options in enumerate(sd.dests):
-            if not any(p5d.matched(toks, d, ", {} had") for d in options):
-                out.append(f"{sid}: no destination trio of realization {k} has equal token counts")
+        second = getattr(sd, "instance1", None)
+        for spec, where in ((sd, ""), *(((second, " of instance 1"),) if second is not None else ())):
+            for k, options in enumerate(spec.dests):
+                if not any(p5d.matched(toks, d, ", {} had") for d in options):
+                    out.append(f"{sid}: no destination trio of realization {k}{where} has equal token counts")
     return out
 
 
