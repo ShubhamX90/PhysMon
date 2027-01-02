@@ -106,6 +106,11 @@ class SC:
     # amendment A12: whether one state of the scenario (p5d.validity_state) is physically possible
     valid: Callable[[Mapping[str, float]], bool] | None = None
     count_noun: str = ""  # how a mention of the R attribute is counted (gate G-count); "" = attr_noun[0]
+    # rule 20 draft (objects told apart by a person's name), all off by default:
+    # the whole text spec of instance 1 where its text differs from instance 0 (the two object nouns are swapped)
+    instance1: SC | None = None
+    object_nouns: tuple[str, ...] = ()  # declared nouns of (target, same, diff) in this instance's text
+    object_names: tuple[str, ...] = ()  # declared names of (target, same, diff); marks the names form for the pool gate
 
 
 # --- amendment A12: postures, participles and number-free stems -----------------------------------------------------------------
@@ -877,6 +882,15 @@ DEST_PATTERNS = {
     "CHECK_LATER": ("that {n} {p} the {l}", "the {n} kept {p} the {l}", "the {n} placed {p} the {l}", "the {n} set {p} the {l}",
                     "the {n} sited {p} the {l}", "the {n} there {p} the {l}", "the {n} positioned {p} the {l}",
                     "the {n} situated {p} the {l}", "the {n} installed {p} the {l}"),
+}
+# the names form of DEST_PATTERNS (rule 20 draft): {n} the object noun, {name} the person's first name
+NAME_DEST_PATTERNS = {
+    "FIRST_USE": ("{name}'s {n}", "the {n} {name} set up", "the {n} that {name} set up", "the {n} of {name}",
+                  "the {n} set up by {name}", "the {n} {name} uses", "the {n} used by {name}", "the {n} that {name} uses",
+                  "the {n} {name} built"),
+    "CHECK_LATER": ("the {n} {name} made", "the {n} made by {name}", "the {n} built by {name}", "the {n} {name} owns",
+                    "the {n} owned by {name}", "the {n} kept by {name}", "the {n} {name} keeps", "the {n} tended by {name}",
+                    "the {n} {name} tends"),
 }
 BODY_TEMPLATES = {
     "FIRST_USE": ("{of} {dest} was [increased|reduced] by {q}", "{dest} had {q} [added to|taken off] {its} {noun}",

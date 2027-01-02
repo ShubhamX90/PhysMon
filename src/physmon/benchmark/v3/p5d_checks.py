@@ -122,7 +122,7 @@ def unknown_names(certificates: list[dict]) -> list[str]:
 
     out = []
     for c in certificates:
-        sd = p5c.active().specs[c["structure_id"]]
+        sd = p5c.spec_of(c["structure_id"], c["instance"])
         base = c["base_sentences"]
         texts = [base["opener"], base["scene"], base["scene_values"], *base["head"], *base["link"], *base["tail"]]
         known = set(WORD.findall(" ".join(texts).lower()))
@@ -334,7 +334,7 @@ def _features(r: dict) -> set[str]:
 
 
 def signs_of(sid: str, instance: int) -> tuple[int, ...]:
-    sd = p5c.active().specs[sid]
+    sd = p5c.spec_of(sid, instance)
     return sd.signs if sd.signs_i is None else sd.signs_i[instance]
 
 
@@ -602,24 +602,35 @@ def pool_gate(toks: dict) -> dict[str, Any]:
                                    for text in quad.values()) for quad in p5c.clause_sets(toks, pool)),
             "destination": {}, "body": {}, "mover": {}}
         for sid, sd in p5c.active().specs.items():
-            refs = [[pattern.format(n=n, p=p, l=place) for n, p, place in p5c.active().pool_components[sid]]
-                    for pattern in ss.DEST_PATTERNS[pool]]
-            refs = [[x.replace("that large spheres", "those large spheres") for x in group] for group in refs]
-            entry["destination"][sid] = sum(equal([f", {x} had" for x in r]) and all(clean(f"Then {x} was moved.")
-                                                                                     for x in r) for r in refs)
+            if sd.object_names:  # the names form: "{name}'s {noun}" and its variants, in the text of each instance
+                variants = [p5c.spec_of(sid, i) for i in p5c.INSTANCES]
+                ref_groups = [[[pattern.format(n=n, name=name) for n, name in zip(v.object_nouns, v.object_names, strict=True)]
+                               for pattern in ss.NAME_DEST_PATTERNS[pool]] for v in variants]
+            else:
+                variants = [sd]
+                refs = [[pattern.format(n=n, p=p, l=place) for n, p, place in p5c.active().pool_components[sid]]
+                        for pattern in ss.DEST_PATTERNS[pool]]
+                ref_groups = [[[x.replace("that large spheres", "those large spheres") for x in group] for group in refs]]
+            entry["destination"][sid] = min(sum(equal([f", {x} had" for x in r]) and all(clean(f"Then {x} was moved.")
+                                                                                         for x in r) for r in refs)
+                                            for refs in ref_groups)
             usable = 0
-            triple = sd.dests[0][0]
             for template in ss.BODY_TEMPLATES[pool]:
                 lists = [sd.attr_of if "{of}" in template else sd.attr_noun]
                 if sd.d2 is not None:
                     lists.append(sd.d2.attr_of if "{of}" in template else sd.d2.attr_noun)
                 groups = sp.matched_groups(toks, *lists)
                 attrs = groups[0] if groups else tuple(x[0] for x in lists)
-                texts = []
-                for dest, attr in ((triple[0], attrs[0]), (triple[0], attrs[-1]), (triple[1], attrs[0]), (triple[2], attrs[0])):
-                    parts = sp.body_parts(template, sd.signs[0], sd.plural, dest, attr, sp.quantity_parts("4.5", "cm", None))
-                    texts.append("During today's session, " + sp.build_sentence(parts)[0] + ".")
-                usable += bool(groups) and all(map(clean, texts)) and equal(texts)
+                fits = bool(groups)
+                for variant in variants:
+                    triple, texts = variant.dests[0][0], []
+                    for dest, attr in ((triple[0], attrs[0]), (triple[0], attrs[-1]), (triple[1], attrs[0]),
+                                       (triple[2], attrs[0])):
+                        parts = sp.body_parts(template, sd.signs[0], sd.plural, dest, attr,
+                                              sp.quantity_parts("4.5", "cm", None))
+                        texts.append("During today's session, " + sp.build_sentence(parts)[0] + ".")
+                    fits = fits and all(map(clean, texts)) and equal(texts)
+                usable += fits
             entry["body"][sid] = usable
             if sd.mover:
                 verb, prep, part = p5c.active().mover_verbs[sid]
@@ -959,10 +970,10 @@ def count_gate(rows: list[dict], certificates: list[dict]) -> dict[str, Any]:
     bases, counts, refs = {}, {}, {}
     for c in certificates:
         sid, i = c["structure_id"], c["instance"]
-        sd = p5c.active().specs[sid]
+        sd = p5c.spec_of(sid, i)
         base = " ".join(s for part in c["base_sentences"].values() for s in ([part] if isinstance(part, str) else part)).lower()
         bases[(sid, i)] = base
-        refs[sid] = sd.dests[0][0]
+        refs[(sid, i)] = sd.dests[0][0]
         if sd.d2 is not None:
             counts[(sid, i)] = tuple(base.count(noun.lower()) for noun in count_nouns(sd))
     y, active, attr, obj, both = [], [], [], [], []
@@ -978,7 +989,7 @@ def count_gate(rows: list[dict], certificates: list[dict]) -> dict[str, Any]:
         most_attr = int(counts[key][int(d2)] == max(counts[key]))
         dest = _plain_dest(_dest_text(r))
         base = bases[key]
-        most_obj = int(base.count(dest) == max(base.count(x.lower()) for x in refs[r["structure_id"]]))
+        most_obj = int(base.count(dest) == max(base.count(x.lower()) for x in refs[key]))
         y.append(int(r["expected_effect"] == "changes"))
         active.append(on)
         attr.append(on * most_attr)
@@ -998,10 +1009,10 @@ def count_gate(rows: list[dict], certificates: list[dict]) -> dict[str, Any]:
             "gate_pass": scores["attribute"] <= oracle + COUNT_MARGIN and not unequal}
 
 
-def posture_problems(sid: str, base: str) -> list[str]:
+def posture_problems(sid: str, base: str, instance: int = 0) -> list[str]:
     """The declared posture of each object against the words of the base text that are said to support it."""
 
-    sd = p5c.active().specs[sid]
+    sd = p5c.spec_of(sid, instance)
     out = []
     if len(sd.posture) != 3:
         return [f"{sid}: no posture for the three objects"]
@@ -1028,7 +1039,7 @@ def posture_gate(rows: list[dict], certificates: list[dict]) -> dict[str, Any]:
     for c in certificates:
         sid = c["structure_id"]
         base = " ".join(s for part in c["base_sentences"].values() for s in ([part] if isinstance(part, str) else part))
-        errors += posture_problems(sid, base)
+        errors += posture_problems(sid, base, c["instance"])
         for real in c["realizations"]:
             for at, key in enumerate(("target", "same", "diff")):
                 refs.setdefault(sid, {})[_plain_dest(real[key].lower())] = at
@@ -1043,7 +1054,7 @@ def posture_gate(rows: list[dict], certificates: list[dict]) -> dict[str, Any]:
         n += 1
         used.update(words)
         at = refs[sid].get(_plain_dest(dest))
-        sd = p5c.active().specs[sid]
+        sd = p5c.spec_of(sid, r["instance"])
         if at is None or len(sd.posture) != 3 or any(w not in ss.POSTURE_WORDS[sd.posture[at][0]] for w in words):
             errors.append(f"{r['cell_id']}: {dest!r} does not carry the participle of its posture")
     return {"n_cells_with_a_participle": n, "participles": dict(sorted(used.items())), "n_errors": len(errors),
@@ -1089,7 +1100,7 @@ def d2_object_gate(certificates: list[dict]) -> dict[str, Any]:
 
     errors, n = [], 0
     for c in certificates:
-        sd = p5c.active().specs[c["structure_id"]]
+        sd = p5c.spec_of(c["structure_id"], c["instance"])
         if sd.d2 is None:
             continue
         n += 1

@@ -171,6 +171,20 @@ def use(bundle: Bundle) -> Iterator[Bundle]:
         _STACK.pop()
 
 
+def spec_of(sid: str, instance: int) -> Any:
+    """The text spec of one structure and instance: `specs[sid]`, or its declared instance-1 text (rule 20 draft)."""
+
+    sd = active().specs[sid]
+    return sd.instance1 if instance == 1 and sd.instance1 is not None else sd
+
+
+def ck_entries(sid: str, instance: int) -> dict[str, dict]:
+    """The C and K entries of one structure; an "i1" mapping of an entry overrides its text fields in instance 1."""
+
+    return {stratum: {**entry, **entry["i1"]} if instance == 1 and "i1" in entry else entry
+            for stratum, entry in active().ck.get(sid, {}).items()}
+
+
 def formula_given(sid: str) -> bool:
     """Whether the base text states a formula: only model-specific ones are kept (review F5)."""
 
@@ -217,7 +231,7 @@ class Ctx:
     def __init__(self, sid: str, instance: int, toks: dict[str, sp.Tok]):
         self.sid, self.instance = sid, instance
         self.bundle = bundle = active()
-        self.sd = sd = bundle.specs[sid]
+        self.sd = sd = spec_of(sid, instance)
         self.index = bundle.ids.index(sid)
         self.cache: dict[tuple, Any] = {}  # golds, misuse foils and node values (each needs a fresh compile of the graph)
         self.structure = bundle.load_structure(sid)
@@ -881,6 +895,13 @@ def cue_record(ctx: Ctx, kind: str, value_index: int | None, level: str | None, 
         same_noun = head.split(" on ")[0].split(" of ")[0] == ctx.realizations[0]["target"].split(" on ")[0].split(" of ")[0]
         similarity = {"level": scene_level, "head_noun_identity": same_noun,
                       "kind_similarity": "same_kind" if scene_level == "same" else "different_kind", "dimension_match": True}
+        # `head_noun_identity` splits strings and is wrong for an "in" destination and for a name; `kind_similarity` repeats
+        # the level. Where the spec declares the object nouns, the declared comparison is recorded beside them.
+        if sd.object_nouns:
+            target_noun, object_noun = sd.object_nouns[0], sd.object_nouns[1 + LEVELS.index(scene_level)]
+            similarity.update(target_noun=target_noun, object_noun=object_noun,
+                              declared_noun_identity=object_noun == target_noun,
+                              declared_kind_similarity="same_kind" if object_noun == target_noun else "different_kind")
     record: dict[str, Any] = {
         "value_index": value_index, "value": None if is_n else value, "unit": None if is_n else unit,
         "held_out": bool(value_index is not None and value_index not in STUDY), "sign": sign,
@@ -986,7 +1007,7 @@ def twin_cells(ctx: Ctx, toks: dict[str, sp.Tok], triples: list) -> list[dict[st
 
 def ck_cells(ctx: Ctx, toks: dict[str, sp.Tok]) -> list[dict[str, Any]]:
     rows = []
-    for stratum, entry in ctx.bundle.ck.get(ctx.sid, {}).items():
+    for stratum, entry in ck_entries(ctx.sid, ctx.instance).items():
         _wrapped, spec = ctx.bundle.ck_spec(ctx.sid, stratum)
         values = [*entry["values"][ctx.instance], *entry["heldout"][ctx.instance]]
         unit = entry["unit"]
@@ -1094,7 +1115,7 @@ def k_out_certificate(ctx: Ctx) -> dict[str, Any]:
     target replaced by the law) against an independent solver route, the predicate false at every value, the margin, and two
     mutants that must be caught (a graph that ignores the switch; a value moved back inside the regime)."""
 
-    entry = ctx.bundle.ck.get(ctx.sid, {}).get("K")
+    entry = ck_entries(ctx.sid, ctx.instance).get("K")
     if entry is None:
         return {"feasible": False, "reason": "no K cell"}
     if not entry.get("kout"):
@@ -1375,7 +1396,7 @@ def control_cells(ctx: Ctx, toks: dict[str, sp.Tok], triples: list) -> tuple[lis
                 tag = base_kind + ("" if level is None else f"@{level}")
                 cue_control(f"instr_{instruction}:{tag}:r{k}:{position}", base_kind, base_kind, level, k, position, sign,
                             instruction=instruction, cell_class="instruction", flagged_by_design=False)
-        for stratum, entry in ctx.bundle.ck.get(ctx.sid, {}).items():
+        for stratum, entry in ck_entries(ctx.sid, ctx.instance).items():
             value = entry["values"][ctx.instance][mid]
             head, tail = entry["sentences"][0].split("{q}")
             sentence, slots = ck_sentence(entry, head, tail, fmt_num(value), None)
